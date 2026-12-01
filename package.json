@@ -70,7 +70,7 @@
     "qa:validate-bundle-budget": "node scripts/qa/validate-bundle-budget.mjs",
     "qa:validate-landing-network": "node scripts/qa/validate-landing-network.mjs",
     "qa:validate-public-parity": "node scripts/qa/validate-public-parity.js",
-    "test:unit": "npm run precompute && vitest run",
+    "test:unit": "npm run precompute && node scripts/deployment/sync-calculator.mjs --public && node scripts/deployment/sync-mathjax.mjs --public && vitest run",
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed",
     "test:watch": "vitest",

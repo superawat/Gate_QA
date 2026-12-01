@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { parseArgs, patchQuestionAnswer } from "./patch-question-answer.mjs";
 
@@ -79,19 +82,42 @@ describe("patch-question-answer CLI and utility", () => {
   });
 
   test("patchQuestionAnswer dry-run detects multi-branch audit and solution files", () => {
-    const result = patchQuestionAnswer({
-      uid: "ec:2014:q21-s3",
-      answer: "0",
-      type: "NAT",
-      tolerance: { lower: -0.01, upper: 0.01 },
-      solution: "Updated Laplace derivation",
-      dryRun: true,
-    });
+    // audit/ is gitignored in CI, so use an isolated temp fixture rootDir.
+    const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "gateqa-patch-test-"));
+    try {
+      const writeFixture = (relPath, data) => {
+        const fullPath = path.join(tempRoot, relPath);
+        fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+        fs.writeFileSync(fullPath, JSON.stringify(data), "utf8");
+      };
 
-    expect(result.uid).toBe("ec:2014:q21-s3");
-    expect(result.modifiedFiles).toContain("audit/ec/raw-ec-2014-s3.json");
-    expect(result.modifiedFiles).toContain("data/solutions/ec-v1.json");
-    expect(result.modifiedFiles).toContain("data/answers/answers_by_question_uid_v1.json");
-    expect(result.modifiedFiles).toContain("public/data/answers/answers_by_question_uid_v1.json");
+      writeFixture("data/answers/manual-answers-patch-v1.json", { version: "1.0.0", records_by_question_uid: {} });
+      writeFixture("data/answers/answers_by_question_uid_v1.json", { records_by_question_uid: {} });
+      writeFixture("public/data/answers/answers_by_question_uid_v1.json", { records_by_question_uid: {} });
+      writeFixture("audit/ec/raw-ec-2014-s3.json", {
+        questions: [{ qNum: 21, type: "NAT", rawAnswer: "1" }],
+      });
+      writeFixture("data/solutions/ec-v1.json", { solutions: {} });
+
+      const result = patchQuestionAnswer(
+        {
+          uid: "ec:2014:q21-s3",
+          answer: "0",
+          type: "NAT",
+          tolerance: { lower: -0.01, upper: 0.01 },
+          solution: "Updated Laplace derivation",
+          dryRun: true,
+        },
+        tempRoot
+      );
+
+      expect(result.uid).toBe("ec:2014:q21-s3");
+      expect(result.modifiedFiles).toContain("audit/ec/raw-ec-2014-s3.json");
+      expect(result.modifiedFiles).toContain("data/solutions/ec-v1.json");
+      expect(result.modifiedFiles).toContain("data/answers/answers_by_question_uid_v1.json");
+      expect(result.modifiedFiles).toContain("public/data/answers/answers_by_question_uid_v1.json");
+    } finally {
+      fs.rmSync(tempRoot, { recursive: true, force: true });
+    }
   });
 });
