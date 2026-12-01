@@ -2,6 +2,12 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from "
 
 const MathRuntimeContext = createContext({ mathModule: null });
 
+const rawBaseUrl = import.meta.env.BASE_URL || "/";
+const normalizedBaseUrl = rawBaseUrl.endsWith("/") ? rawBaseUrl : `${rawBaseUrl}/`;
+
+export const MATHJAX_SRC = `${normalizedBaseUrl}mathjax/tex-mml-chtml.js`;
+export const MATHJAX_FONT_URL = `${normalizedBaseUrl}mathjax/output/chtml/fonts/woff-v2`;
+
 const MATHJAX_CONFIG = {
   tex: {
     inlineMath: [
@@ -9,6 +15,9 @@ const MATHJAX_CONFIG = {
       ["\\(", "\\)"],
     ],
     processEscapes: true,
+  },
+  chtml: {
+    fontURL: MATHJAX_FONT_URL,
   },
   svg: {
     fontCache: "global",
@@ -87,7 +96,7 @@ export function MathRuntimeProvider({ children }) {
     const { MathJaxContext } = mathModule;
     return (
       <MathRuntimeContext.Provider value={value}>
-        <MathJaxContext config={MATHJAX_CONFIG}>
+        <MathJaxContext config={MATHJAX_CONFIG} src={MATHJAX_SRC}>
           {children}
         </MathJaxContext>
       </MathRuntimeContext.Provider>

@@ -235,5 +235,21 @@ describe("DetailedSolutionView", () => {
       expect(inlineCodeElements[0].textContent).toBe("child_dict");
       expect(inlineCodeElements[1].textContent).toBe("printf");
     });
+
+    test("strips unsafe CSS positioning and url() from detailed solution HTML", () => {
+      const unsafeSolution = {
+        concept: "Security",
+        markdown:
+          '<style>.evil{display:none}</style><div style="position: fixed; inset: 0; background-color: url(https://evil.test); color: navy;">Derivation</div>',
+      };
+      const { container } = render(
+        <DetailedSolutionView solution={unsafeSolution} isVisible={true} />
+      );
+      expect(container.querySelector("style")).toBeNull();
+      expect(container.innerHTML).not.toContain("position:");
+      expect(container.innerHTML).not.toContain("inset:");
+      expect(container.innerHTML).not.toContain("url(");
+      expect(container.innerHTML).toContain("color: navy");
+    });
   });
 });

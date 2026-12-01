@@ -137,17 +137,17 @@ ALTER TABLE public.sync_log ENABLE ROW LEVEL SECURITY;
 ## 4. Functions & Triggers
 
 ### `public.handle_new_auth_user()`
-Automatically provisions or updates a `public.profiles` record whenever a user is created or updated in `auth.users` via OAuth.
+Automatically provisions or updates a `public.profiles` record whenever a user is created or updated in `auth.users` via OAuth (`SET search_path = ''`, schema-qualified references, `EXECUTE` revoked from `PUBLIC`/`anon`/`authenticated`; migration `20261201000200_harden_handle_new_auth_user.sql`).
 
 ```sql
 CREATE OR REPLACE FUNCTION public.handle_new_auth_user()
 RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path TO 'public'
+SET search_path = ''
 AS $function$
 begin
-  insert into public.profiles (id, email, full_name, avatar_url)
+  insert into public.profiles as p (id, email, full_name, avatar_url)
   values (
     new.id,
     new.email,
@@ -156,19 +156,21 @@ begin
   )
   on conflict (id) do update set
     email = excluded.email,
-    full_name = coalesce(excluded.full_name, profiles.full_name),
-    avatar_url = coalesce(excluded.avatar_url, profiles.avatar_url),
-    updated_at = now();
+    full_name = coalesce(excluded.full_name, p.full_name),
+    avatar_url = coalesce(excluded.avatar_url, p.avatar_url),
+    updated_at = pg_catalog.now();
   return new;
 end;
 $function$;
+
+REVOKE ALL ON FUNCTION public.handle_new_auth_user() FROM PUBLIC, anon, authenticated;
 
 -- Trigger Binding:
 CREATE TRIGGER on_auth_user_created
   AFTER INSERT OR UPDATE OF email, raw_user_meta_data
   ON auth.users
   FOR EACH ROW
-  EXECUTE FUNCTION handle_new_auth_user();
+  EXECUTE FUNCTION public.handle_new_auth_user();
 ```
 
 ---
@@ -246,7 +248,7 @@ CREATE TRIGGER on_auth_user_created
 
 ## 6. Tiered Upsert Fallback Mechanism
 
-To prevent sync failures during remote schema updates or legacy database setups, the cloud sync engine implements a **3-Tier Graceful Degradation Strategy**:
+To prevent sync failures during remote schema updates or legacy database setups, the cloud sync engine implements a **3-Tier Graceful Degradation Strategy** (while short-circuiting immediately on PostgreSQL `23514` `check_violation` errors so oversized payloads do not cascade into fallback retries):
 
 1. **Tier 1 (Complete Schema)**:
    - Upserts all columns: `solved_questions`, `bookmarks`, `notes`, `aptitude_solved`, `aptitude_bookmarks`, `da_solved`, `da_bookmarks`, `progress_records`, `mock_history`.
@@ -275,6 +277,10 @@ Is User Signed In?
                  ├── NO  ─> Retain in queue, sync automatically on 'online' event
                  └── YES ─> Send upsert payload to Supabase
                                  │
-                                 ├── SUCCESS ─> Record sync_log audit entry
-                                 └── FAILURE ─> Trigger Tier 2/3 fallback or retry with backoff
+                                 ├── SUCCESS ─> Record bounded sync_log audit entry (auto-pruned to <= 10/user in DB)
+                                 └── FAILURE ─> Trigger Tier 2/3 fallback (unless 23514 check_violation) or retry with backoff
 ```
+
+### Database Size & Retention Guardrails (DEC-323)
+- Migration `supabase/migrations/20261201000000_bound_jsonb_and_prune_sync_log.sql` adds `CHECK` constraints bounding `pg_column_size(...)` across `user_progress`, `user_tracker`, and `sync_log`, adds composite/timestamp indexes on `sync_log`, and installs `public.prune_user_sync_log()` (`AFTER INSERT` trigger, `SECURITY DEFINER`, `SET search_path = ''`) to keep at most 10 `sync_log` rows per user.
+- Client inserts in `src/utils/cloudSyncManager.js` use `buildBoundedSyncLogEntry()` (`device_info <= 512` chars, `action <= 64` chars, `payload_snapshot <= 8192` bytes) and `normalizeTrackerScalarPrefs()`.

@@ -21,7 +21,13 @@ import { AptitudeQuestionService } from "../services/AptitudeQuestionService";
 import { BranchQuestionService } from "../services/BranchQuestionService";
 import { getShortcutKey, shouldIgnorePlainShortcut } from "../utils/keyboardShortcuts";
 import { resolveHorizontalSwipeNavigation } from "../utils/mobileGestures";
-import { buildSolvePath, parsePageParam, HOME_ROUTE, PRACTICE_ROUTE } from "../utils/routes";
+import {
+  buildSolvePath,
+  parsePageParam,
+  splitInternalRoute,
+  HOME_ROUTE,
+  PRACTICE_ROUTE,
+} from "../utils/routes";
 import { writeLastSession } from "../utils/lastSession";
 import { readPracticeShuffleEnabled } from "../utils/practicePreference";
 import { getDisplayQuestionTypeLabel, MTA_EXPLANATION_TEXT } from "../utils/questionType";
@@ -374,8 +380,12 @@ const SolvePage = ({
   }, [goToNextQuestion, navigateToQuestion, questionUid]);
 
   const handleBackToResults = useCallback(() => {
-    if (location.state?.returnTo) {
-      navigate(location.state.returnTo);
+    // `returnTo` arrives through router state, which is attacker-influenceable
+    // if any future caller derives it from a query param or deep link. Only
+    // same-origin internal paths are allowed through to `navigate()`.
+    const returnTarget = splitInternalRoute(location.state?.returnTo);
+    if (returnTarget.pathname) {
+      navigate(returnTarget);
       return;
     }
     const parsedPage = parsePageParam(activeSearch);

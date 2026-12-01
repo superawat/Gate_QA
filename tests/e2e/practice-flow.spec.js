@@ -142,3 +142,61 @@ test("share button copies a deep-link URL", async ({ context, page }) => {
     expect(copiedText).not.toContain("?question=");
   }
 });
+
+test("self-hosted MathJax typesets math under CSP with zero cdnjs requests or violations", async ({ page }) => {
+  const cspViolations = [];
+  const cdnjsRequests = [];
+  const localMathjaxRequests = [];
+
+  await page.addInitScript(() => {
+    window.__gateqaCspViolations = [];
+    document.addEventListener("securitypolicyviolation", (event) => {
+      window.__gateqaCspViolations.push({
+        violatedDirective: event.violatedDirective,
+        blockedURI: event.blockedURI,
+      });
+    });
+  });
+
+  page.on("request", (request) => {
+    const url = request.url();
+    if (url.includes("cdnjs.cloudflare.com")) {
+      cdnjsRequests.push(url);
+    }
+    if (url.includes("/mathjax/")) {
+      localMathjaxRequests.push(url);
+    }
+  });
+
+  page.on("console", (msg) => {
+    if (msg.type() === "error" && /content security policy/i.test(msg.text())) {
+      cspViolations.push(msg.text());
+    }
+  });
+
+  await page.goto(appPath("/practice/question/go%3A527"));
+  await expect(page.locator("mjx-container").first()).toBeVisible({ timeout: 15000 });
+
+  const domViolations = await page.evaluate(() => window.__gateqaCspViolations || []);
+  expect(domViolations).toEqual([]);
+  expect(cspViolations).toEqual([]);
+  expect(cdnjsRequests).toEqual([]);
+  expect(localMathjaxRequests.some((url) => url.endsWith("/mathjax/tex-mml-chtml.js"))).toBe(true);
+});
+
+test("SPA redirect normalizes ?//evil.com without throwing SecurityError", async ({ page }) => {
+  const pageErrors = [];
+  page.on("pageerror", (error) => {
+    pageErrors.push(error.message || String(error));
+  });
+
+  await page.goto(appPath("/?//evil.com"));
+  await expect(page).toHaveURL(/^http:\/\/127\.0\.0\.1:\d+\/$/);
+  await expect(page.getByRole("link", { name: /GATE QA home/i })).toBeVisible();
+
+  await page.goto(appPath("/?//practice&subjects=algorithms"));
+  await expect(page).toHaveURL(/^http:\/\/127\.0\.0\.1:\d+\/practice\?subjects=algorithms$/);
+  await waitForPracticeList(page);
+
+  expect(pageErrors).toEqual([]);
+});

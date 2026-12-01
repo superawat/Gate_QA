@@ -116,7 +116,7 @@ One row per user containing the cloud backup. `user_id` is both the primary key 
 | `isro_solved_removals` | `jsonb` | Yes | `null` | ISRO CS unsolve tombstones mapping question UID to removal epoch timestamp |
 | `isro_solved_timestamps` | `jsonb` | Yes | `null` | ISRO CS solve timestamps mapping question UID to solve epoch timestamp |
 
-ISRO attempt histories live under `progress_records.isro`. Migration `20261123091644_add_isro_progress_sync.sql` adds the five native ISRO ID/removal columns. Until that migration is applied, the client falls back to embedding ISRO IDs and tombstones inside `progress_records`, alongside the existing DA fallback. The migration is present locally but has not been applied to the hosted database; the captured `supabase/db-schema/` snapshots therefore remain unchanged. The application calls `upsert()` for this table, so the authenticated role needs `SELECT`, `INSERT`, and `UPDATE` access for rows it owns, and treats null or missing removal columns as empty sets.
+ISRO attempt histories live under `progress_records.isro`. Migration `20261123091644_add_isro_progress_sync.sql` adds the five native ISRO ID/removal columns (applied to the hosted database on 2026-12-01; verified `5` `isro_*` columns on `public.user_progress`), while the client retains fallback compatibility inside `progress_records` alongside the existing DA fallback. The application calls `upsert()` for this table, so the authenticated role needs `SELECT`, `INSERT`, and `UPDATE` access for rows it owns, and treats null or missing removal columns as empty sets.
 
 ### `public.sync_log`
 
@@ -131,7 +131,7 @@ Append-only audit records for synchronization events.
 | `device_info` | `text` | Yes | null | Browser user-agent and platform metadata |
 | `created_at` | `timestamptz` | Yes | `now()` | Timestamp of audit entry |
 
-> **Sampled Logging (DEC-139)**: To conserve API Gateway requests and Supabase Log Ingestion quotas, `sync_log` writes are sampled. 100% of failed syncs and initial `first_login_merge` actions are logged for diagnostic auditing. Routine successful syncs are sampled at ~1%. Inserts are wrapped in defensive `try / catch` so server logging errors never block client operations. The client application never reads from this table.
+> **Sampled Logging (DEC-139) & Bounded Retention (DEC-323)**: To conserve API Gateway requests and Supabase Log Ingestion quotas, `sync_log` writes are sampled. 100% of failed syncs and initial `first_login_merge` actions are logged for diagnostic auditing. Routine successful syncs are sampled at ~1%. Inserts are wrapped in defensive `try / catch` so server logging errors never block client operations. Client inserts clamp `device_info` ($\le 512$ chars), `action` ($\le 64$ chars), and `payload_snapshot` ($\le 8\text{ KB}$). Migration `20261201000000_bound_jsonb_and_prune_sync_log.sql` (local; pending hosted apply) enforces matching `CHECK` constraints, adds secondary indexes `(user_id, created_at DESC, id DESC)` and `(created_at DESC)`, and installs an `AFTER INSERT` trigger retaining at most 10 rows per user. The client application never reads from this table.
 
 ### `public.user_tracker`
 
@@ -232,15 +232,22 @@ RLS is enabled on every public user-data table. Ownership is checked with the au
 All database functions in the cluster adhere to the Supabase Database Advisor & Security Linter guidelines:
 
 ### 1. `public.handle_new_auth_user()`
+- **Migration**: Tracked in `supabase/migrations/20261201000200_harden_handle_new_auth_user.sql` (applied to hosted DB on 2026-12-01; `proconfig = ["search_path=\"\""]`) alongside baseline schema migration `supabase/migrations/20260801000000_baseline_core_schema.sql`.
 - **Trigger**: `on_auth_user_created` on `auth.users` (`AFTER INSERT OR UPDATE`).
 - **Security**: `SECURITY DEFINER` (executes with creator privileges to sync profile rows).
-- **Search Path**: Explicitly pinned via `SET search_path = public` to prevent search path mutation attacks.
+- **Search Path (DEC-328)**: Explicitly pinned via `SET search_path = ''` with schema-qualified `public.profiles` and `pg_catalog.now()` calls to eliminate `function_search_path_mutable`.
 - **Grants**: Executable privileges revoked from `public`, `anon`, and `authenticated`.
 
 ### 2. `public.handle_user_tracker_updated_at()`
 - **Trigger**: `set_user_tracker_timestamp` on `public.user_tracker` (`BEFORE UPDATE`).
 - **Security**: `SECURITY INVOKER` (default).
 - **Search Path Hardening (DEC-057)**: Explicitly pinned via `SET search_path = ''` with fully qualified `pg_catalog.timezone()` and `pg_catalog.now()` calls. This completely eliminates the `function_search_path_mutable` warning (Supabase Linter rule `0011_function_search_path_mutable`) and defends against malicious search path hijacking.
+
+### 3. `public.prune_user_sync_log()` & JSONB Size Constraints (DEC-323)
+- **Migration**: `supabase/migrations/20261201000000_bound_jsonb_and_prune_sync_log.sql` (applied to the hosted database on 2026-12-01 alongside `20261123091644_add_isro_progress_sync.sql`; verified `39` `*_check` constraints and `prune_user_sync_log -> search_path=""`).
+- **Trigger**: `trg_prune_user_sync_log` on `public.sync_log` (`AFTER INSERT`, `FOR EACH ROW`), pruning rows beyond the latest 10 entries per `user_id` via composite index `sync_log_user_id_created_at_idx`.
+- **Security**: `SECURITY DEFINER` with `SET search_path = ''` and `REVOKE ALL ... FROM PUBLIC, anon, authenticated` so `authenticated` users (who hold `INSERT`-only privileges on `sync_log`) cannot invoke it directly via RPC.
+- **Database `CHECK` Bounds**: Caps `pg_column_size(...)` across all `user_progress` JSONB columns (`262144`–`1048576` bytes), `user_tracker` JSONB columns (`8192` bytes on `visible_columns`, `262144` bytes on track maps, `char_length <= 32` on exam dates), and `sync_log` (`payload_snapshot <= 8192` bytes, `device_info <= 512` chars, `action <= 64` chars).
 
 ---
 

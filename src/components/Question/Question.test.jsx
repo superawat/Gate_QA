@@ -250,4 +250,23 @@ describe("Question Component - Mobile & Responsive Layout", () => {
     rerender(<Question question={newQuestion} />);
     expect(screen.queryByText("Graph Algorithms")).toBeNull();
   });
+
+  test("strips dangerous CSS positioning and url() from inline style attributes while keeping safe styles", () => {
+    const questionWithUnsafeStyle = {
+      question_uid: "test:unsafe-style",
+      title: "Unsafe Style Test",
+      question:
+        '<style>body { display: none; }</style><p style="position: fixed; z-index: 9999; background-color: url(https://evil.test/track); text-align: center;">Safe stem</p>',
+      options: [{ label: "A", text: "Choice A", html: "Choice A" }],
+      answer_meta: { type: "MCQ", answer: "A" },
+    };
+
+    const { container } = render(<Question question={questionWithUnsafeStyle} />);
+    const htmlBody = container.querySelector(".question-html-body");
+    expect(htmlBody.querySelector("style")).toBeNull();
+    expect(htmlBody.innerHTML).not.toContain("position:");
+    expect(htmlBody.innerHTML).not.toContain("z-index");
+    expect(htmlBody.innerHTML).not.toContain("url(");
+    expect(htmlBody.innerHTML).toContain("text-align: center");
+  });
 });

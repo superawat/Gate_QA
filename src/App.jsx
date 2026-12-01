@@ -25,6 +25,7 @@ import { readLastSession } from "./utils/lastSession";
 import {
   buildSolvePath,
   getLegacyRedirectTarget,
+  splitInternalRoute,
   GATE_YEAR_ROUTE,
   HOME_ROUTE,
   TRACKER_ROUTE,
@@ -260,14 +261,14 @@ const PracticeRoutes = ({
       source: location.pathname === HOME_ROUTE ? "home" : "header",
     });
 
-    if (typeof session?.route === "string" && session.route.trim()) {
-      const [pathname, rawSearch = ""] = session.route.split("?");
-      navigate(
-        {
-          pathname: pathname || PRACTICE_ROUTE,
-          search: rawSearch ? `?${rawSearch}` : "",
-        }
-      );
+    if (session?.route) {
+      // `readLastSession` already validates, but re-validate at the navigation
+      // boundary so no unvalidated value can ever reach `navigate()`.
+      const { pathname, search } = splitInternalRoute(session.route, PRACTICE_ROUTE);
+      navigate({
+        pathname: pathname || PRACTICE_ROUTE,
+        search,
+      });
       return;
     }
 

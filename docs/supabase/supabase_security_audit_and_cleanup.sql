@@ -16,10 +16,10 @@ create or replace function public.handle_new_auth_user()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 begin
-  insert into public.profiles (id, email, full_name, avatar_url)
+  insert into public.profiles as p (id, email, full_name, avatar_url)
   values (
     new.id,
     new.email,
@@ -28,9 +28,9 @@ begin
   )
   on conflict (id) do update set
     email = excluded.email,
-    full_name = coalesce(excluded.full_name, profiles.full_name),
-    avatar_url = coalesce(excluded.avatar_url, profiles.avatar_url),
-    updated_at = now();
+    full_name = coalesce(excluded.full_name, p.full_name),
+    avatar_url = coalesce(excluded.avatar_url, p.avatar_url),
+    updated_at = pg_catalog.now();
   return new;
 end;
 $$;

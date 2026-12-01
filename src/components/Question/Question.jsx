@@ -1,5 +1,4 @@
 import React, { useMemo, useState, useEffect } from "react";
-import DOMPurify from "dompurify";
 import { FaCheckCircle, FaStar } from "react-icons/fa";
 import AnswerPanel from "../AnswerPanel/AnswerPanel";
 import { useFilterActions } from "../../contexts/FilterContext";
@@ -11,6 +10,7 @@ import { getQuestionSolutionLink } from "../../utils/solutionLink";
 import { formatCodeSnippets, formatInlineCode } from "../../utils/codeSnippet";
 import DetailedSolutionView from "../QuestionDetail/DetailedSolutionView";
 import { extractEmbeddedOptions } from "../../utils/stripEmbeddedOptions";
+import { sanitizeQuestionHtml } from "../../utils/htmlSanitizer";
 
 function Question({
   question = {},
@@ -72,9 +72,7 @@ function Question({
           .replace(/\n<li>/g, "<br><li>")
       )
     );
-    return DOMPurify.sanitize(questionHtml, {
-      ADD_ATTR: ["data-lang", "style"],
-    });
+    return sanitizeQuestionHtml(questionHtml);
   }, [question.question_uid, question.question, question.questionHtml, question.options, question.normalizedOptions]);
 
   const isMalformed = question.malformed || !sanitizedQuestionHtml.trim();

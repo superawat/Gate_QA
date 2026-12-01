@@ -597,8 +597,14 @@
         } catch (e) {}
 
         window.addEventListener('message', function(event) {
+            if (event.origin !== window.location.origin) {
+                return;
+            }
+            if (event.source && event.source !== window.parent && event.source !== window) {
+                return;
+            }
             if (event.data && event.data.type === 'GATEQA_SET_THEME') {
-                applyTheme(event.data.theme);
+                applyTheme(event.data.theme === 'dark' ? 'dark' : 'light');
             }
         });
     </script>

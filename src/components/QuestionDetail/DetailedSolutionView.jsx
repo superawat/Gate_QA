@@ -1,5 +1,4 @@
 import React, { useMemo } from "react";
-import DOMPurify from "dompurify";
 import { FiBookOpen, FiMessageSquare } from "react-icons/fi";
 import { FaFlag } from "react-icons/fa";
 import { MathContent } from "../Math/MathRuntime";
@@ -8,6 +7,7 @@ import { getQuestionSolutionLink, getGateOverflowSearchUrl } from "../../utils/s
 import { formatCodeSnippets, formatInlineCode } from "../../utils/codeSnippet";
 import { normalizeHtmlAssetUrls } from "../../utils/htmlAssets";
 import { cleanLatexHtml } from "../../utils/latexClean";
+import { sanitizeQuestionHtml } from "../../utils/htmlSanitizer";
 
 export default function DetailedSolutionView({
   solution,
@@ -72,10 +72,8 @@ export default function DetailedSolutionView({
     // 6. Clean LaTeX and normalize asset URLs
     formatted = normalizeHtmlAssetUrls(cleanLatexHtml(formatted));
 
-    // 7. Sanitize HTML, ensuring data-lang and style attributes are preserved (exact same as Question)
-    return DOMPurify.sanitize(formatted, {
-      ADD_ATTR: ["data-lang", "style"],
-    });
+    // 7. Sanitize HTML, preserving data-lang and safe non-positioning inline styles
+    return sanitizeQuestionHtml(formatted);
   }, [markdown]);
 
   const renderHeader = () => (

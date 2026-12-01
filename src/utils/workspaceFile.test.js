@@ -10,6 +10,7 @@ import { MOCK_TEST_HISTORY_STORAGE_KEY } from "./mockTestHistory";
 import {
   WORKSPACE_IMPORTED_EVENT,
   WORKSPACE_SCHEMA_VERSION,
+  MAX_WORKSPACE_FILE_BYTES,
   buildWorkspaceSnapshot,
   importWorkspaceSnapshot,
   readWorkspaceFile,
@@ -189,5 +190,79 @@ describe("workspaceFile", () => {
     expect(result.csvContent).toContain("Mock Test,go:1,correct,1,1,0,2026-05-03T10:00:00.000Z,45,mock-1,Full Mock - 2026 Set 1,2");
     expect(result.csvContent).toContain("Mock Test,go:2,incorrect,1,0,1,2026-05-03T10:00:00.000Z,75,mock-1,Full Mock - 2026 Set 1,-0.33");
     expect(result.csvContent).toContain("Mock Test,go:3,unanswered,1,0,0,2026-05-03T10:00:00.000Z,0,mock-1,Full Mock - 2026 Set 1,0");
+  });
+
+  // ── LOW / INFO-2: prototype-key guard + import size cap ────────────────────
+  test("ignores hostile __proto__/constructor keys from imported JSON", () => {
+    const storage = createMemoryStorage();
+    // Raw JSON so `JSON.parse` creates own `__proto__` data properties.
+    const payload = [
+      '{"version":"1.0.0","data":{',
+      '"gate":{"solvedQuestions":["GATE-1"],',
+      '"solvedRemovals":{"__proto__":1,"GATE-OLD":1000},',
+      '"solvedTimestamps":{"__proto__":1},',
+      '"metadata":{"__proto__":{"polluted":true}},',
+      '"progress":{"__proto__":{"attempts":9},"GATE-1":{"attempts":1}}},',
+      '"sessions":{"scratchpadNotes":{"__proto__":{"text":"polluted"}}},',
+      '"preferences":{"streakFreeze":{"__proto__":{"available":1}}}',
+      '}}',
+    ].join("");
+
+    const result = importWorkspaceSnapshot(payload, storage);
+
+    expect(result.ok).toBe(true);
+    expect(JSON.parse(storage.getItem("gate_qa_solved_removals"))).toEqual({ "GATE-OLD": 1000 });
+    expect(Object.keys(JSON.parse(storage.getItem("gate_qa_solved_timestamps")))).toEqual(["GATE-1"]);
+    expect(JSON.parse(storage.getItem(USER_STATE_STORAGE_KEYS.metadata))).toEqual({});
+    expect(Object.keys(JSON.parse(storage.getItem(USER_STATE_STORAGE_KEYS.progress)))).toEqual(["GATE-1"]);
+    expect(JSON.parse(storage.getItem(USER_NOTES_STORAGE_KEY))).toEqual({});
+    expect(JSON.parse(storage.getItem("gateqa_streak_freeze_v1"))).toEqual({});
+    expect(({}).polluted).toBeUndefined();
+  });
+
+  test("treats non-object workspace sections as empty instead of throwing", () => {
+    const storage = createMemoryStorage();
+
+    const result = importWorkspaceSnapshot({
+      version: WORKSPACE_SCHEMA_VERSION,
+      data: {
+        gate: "not-an-object",
+        aptitude: ["not", "an", "object"],
+        sessions: null,
+        preferences: 42,
+        mockHistory: { not: "an array" },
+      },
+    }, storage);
+
+    expect(result.ok).toBe(true);
+    expect(JSON.parse(storage.getItem(USER_STATE_STORAGE_KEYS.solved))).toEqual([]);
+    expect(JSON.parse(storage.getItem(MOCK_TEST_HISTORY_STORAGE_KEY))).toEqual([]);
+  });
+
+  test("rejects workspace files above the 10 MB import cap without reading them", async () => {
+    const text = vi.fn(async () => "{}");
+    const oversized = { name: "huge.json", size: MAX_WORKSPACE_FILE_BYTES + 1, text };
+
+    await expect(readWorkspaceFile(oversized)).rejects.toThrow(/too large/i);
+    expect(text).not.toHaveBeenCalled();
+  });
+
+  test("strips prototype keys inside mockHistory and mockAttempt during workspace import", () => {
+    const storage = createMemoryStorage();
+    const payload = [
+      '{"version":"1.0.0","data":{',
+      '"sessions":{"mockAttempt":{"__proto__":{"polluted":true},"attemptId":"a1"}},',
+      '"mockHistory":[{"__proto__":{"polluted":true},"attemptId":"m1"},"bad-entry"]',
+      "}}",
+    ].join("");
+
+    const result = importWorkspaceSnapshot(payload, storage);
+
+    expect(result.ok).toBe(true);
+    const importedHistory = JSON.parse(storage.getItem(MOCK_TEST_HISTORY_STORAGE_KEY));
+    const importedAttempt = JSON.parse(storage.getItem("gateqa_mock_attempt_v1"));
+    expect(importedHistory).toEqual([{ attemptId: "m1" }]);
+    expect(importedAttempt).toEqual({ attemptId: "a1" });
+    expect(({}).polluted).toBeUndefined();
   });
 });

@@ -22,6 +22,7 @@ import { supabase } from "../services/supabase";
 import { clearSyncQueue } from "./syncQueue";
 import { mergeSyncedRevisionSummary, summarizeRevisionEvents } from "./trackerRevisionSummary";
 import { readMockTestHistory } from "./mockTestHistory";
+import { isSafeObjectKey, safeObjectEntries, safeObjectKeys, setSafeProperty } from "./safeObjectKeys";
 
 export const SYNC_META_KEY = "gateqa_sync_meta";
 
@@ -149,6 +150,114 @@ export function getDerivedDirtyState(meta = getSyncMeta()) {
 }
 
 export const defaultSyncLogSampler = () => Math.random() < 0.01;
+
+export const SYNC_LOG_LIMITS = {
+  maxActionChars: 64,
+  maxDeviceInfoChars: 512,
+  maxErrorChars: 500,
+  maxSnapshotBytes: 8192,
+};
+
+export const TRACKER_SCALAR_LIMITS = {
+  maxExamDateChars: 32,
+  allowedTracks: new Set(["cse", "da"]),
+  allowedCountdownModes: new Set(["hero", "compact", "hidden"]),
+};
+
+function truncateText(value, maxChars, fallback = "") {
+  if (typeof value !== "string") {
+    return value == null ? fallback : String(value).slice(0, maxChars);
+  }
+  return value.length > maxChars ? value.slice(0, maxChars) : value;
+}
+
+/**
+ * Estimates UTF-8 byte length of a JSON-serializable value.
+ */
+export function measureJsonByteSize(value) {
+  const serialized = JSON.stringify(value ?? null);
+  if (typeof TextEncoder !== "undefined") {
+    return new TextEncoder().encode(serialized).length;
+  }
+  return serialized.length;
+}
+
+/**
+ * Builds a sync_log insert payload bounded to database CHECK constraint limits.
+ */
+export function buildBoundedSyncLogEntry({
+  userId,
+  action,
+  payloadSnapshot = null,
+  deviceInfo,
+} = {}) {
+  const rawDevice =
+    deviceInfo !== undefined
+      ? deviceInfo
+      : typeof navigator !== "undefined"
+        ? navigator.userAgent
+        : "web";
+
+  let boundedSnapshot = null;
+  if (payloadSnapshot && typeof payloadSnapshot === "object" && !Array.isArray(payloadSnapshot)) {
+    boundedSnapshot = { ...payloadSnapshot };
+    if (typeof boundedSnapshot.error === "string") {
+      boundedSnapshot.error = truncateText(boundedSnapshot.error, SYNC_LOG_LIMITS.maxErrorChars);
+    }
+    if (typeof boundedSnapshot.errorCode === "string") {
+      boundedSnapshot.errorCode = truncateText(
+        boundedSnapshot.errorCode,
+        SYNC_LOG_LIMITS.maxActionChars
+      );
+    }
+    if (measureJsonByteSize(boundedSnapshot) > SYNC_LOG_LIMITS.maxSnapshotBytes) {
+      boundedSnapshot = {
+        ...(typeof boundedSnapshot.stage === "string"
+          ? { stage: truncateText(boundedSnapshot.stage, SYNC_LOG_LIMITS.maxActionChars) }
+          : {}),
+        ...(boundedSnapshot.summaryVersion != null
+          ? { summaryVersion: boundedSnapshot.summaryVersion }
+          : {}),
+        truncated: true,
+      };
+    }
+  }
+
+  return {
+    user_id: userId,
+    action: truncateText(action || "unknown", SYNC_LOG_LIMITS.maxActionChars, "unknown"),
+    payload_snapshot: boundedSnapshot,
+    device_info: truncateText(rawDevice || "web", SYNC_LOG_LIMITS.maxDeviceInfoChars, "web"),
+  };
+}
+
+function normalizeTrackerScalarPrefs(prefs = {}) {
+  const activeTrack = TRACKER_SCALAR_LIMITS.allowedTracks.has(prefs.activeTrack)
+    ? prefs.activeTrack
+    : "cse";
+  const countdownDisplayMode = TRACKER_SCALAR_LIMITS.allowedCountdownModes.has(
+    prefs.countdownDisplayMode
+  )
+    ? prefs.countdownDisplayMode
+    : "hero";
+  return {
+    active_track: activeTrack,
+    exam_date_cse: truncateText(
+      prefs.examDateCse || "2027-02-06",
+      TRACKER_SCALAR_LIMITS.maxExamDateChars,
+      "2027-02-06"
+    ),
+    exam_date_da: truncateText(
+      prefs.examDateDa || "2027-02-07",
+      TRACKER_SCALAR_LIMITS.maxExamDateChars,
+      "2027-02-07"
+    ),
+    countdown_display_mode: countdownDisplayMode,
+    show_countdown_widget: Boolean(
+      prefs.showCountdownWidget !== undefined ? prefs.showCountdownWidget : true
+    ),
+  };
+}
 
 /**
  * Creates a timestamped local snapshot backup in localStorage before syncing.
@@ -391,19 +500,23 @@ export function extractQuestionIdArray(rawInput) {
     return String(value).trim();
   };
 
+  const collectIds = (candidates) => Array.from(new Set(
+    candidates.map(toId).filter((id) => Boolean(id) && isSafeObjectKey(id))
+  ));
+
   if (Array.isArray(rawInput)) {
-    return Array.from(new Set(rawInput.map(toId).filter(Boolean)));
+    return collectIds(rawInput);
   }
 
   if (typeof rawInput === "object") {
-    const keys = Object.keys(rawInput);
+    const keys = safeObjectKeys(rawInput);
     if (keys.length === 0) {
       return [];
     }
 
     const isNumericIndexed = keys.every((key) => /^\d+$/.test(key));
-    const candidates = isNumericIndexed ? Object.values(rawInput) : keys;
-    return Array.from(new Set(candidates.map(toId).filter(Boolean)));
+    const candidates = isNumericIndexed ? keys.map((key) => rawInput[key]) : keys;
+    return collectIds(candidates);
   }
 
   return [];
@@ -413,10 +526,12 @@ export function extractQuestionIdArray(rawInput) {
  * Merges two personal note maps using the Longest Note Wins policy.
  */
 function mergeNotes(localNotes = {}, cloudNotes = {}) {
-  const allKeys = new Set([
-    ...Object.keys(localNotes || {}),
-    ...Object.keys(cloudNotes || {}),
-  ]);
+  const allKeys = new Set(
+    [
+      ...safeObjectKeys(localNotes),
+      ...safeObjectKeys(cloudNotes),
+    ].filter(isSafeObjectKey)
+  );
   const merged = {};
 
   for (const uid of allKeys) {
@@ -480,17 +595,17 @@ export function extractTimestampMap(rawInput) {
     const result = {};
     parsed.forEach((id) => {
       if (typeof id === "string" && id.trim()) {
-        result[id.trim()] = 1;
+        setSafeProperty(result, id.trim(), 1);
       }
     });
     return result;
   }
   const result = {};
-  for (const [key, val] of Object.entries(parsed)) {
+  for (const [key, val] of safeObjectEntries(parsed)) {
     if (typeof key !== "string" || !key.trim()) continue;
     const num = Number(val);
     if (!Number.isNaN(num) && num > 0) {
-      result[key.trim()] = num;
+      setSafeProperty(result, key.trim(), num);
     }
   }
   return result;
@@ -528,12 +643,12 @@ export function mergeLwwElementSet(
   const cloudSolvedSet = new Set(cloudSolvedIds);
 
   const allUids = new Set([
-    ...localSolvedIds,
-    ...cloudSolvedIds,
-    ...Object.keys(localRemovals),
-    ...Object.keys(cloudRemovals),
-    ...Object.keys(localTimestamps),
-    ...Object.keys(cloudTimestamps),
+    ...localSolvedIds.filter(isSafeObjectKey),
+    ...cloudSolvedIds.filter(isSafeObjectKey),
+    ...safeObjectKeys(localRemovals),
+    ...safeObjectKeys(cloudRemovals),
+    ...safeObjectKeys(localTimestamps),
+    ...safeObjectKeys(cloudTimestamps),
   ]);
 
   const mergedSolved = [];
@@ -551,10 +666,10 @@ export function mergeLwwElementSet(
 
     if (tSolve > tRemove) {
       mergedSolved.push(uid);
-      mergedTimestamps[uid] = tSolve;
+      setSafeProperty(mergedTimestamps, uid, tSolve);
     } else {
       if (tRemove > 0) {
-        mergedRemovals[uid] = tRemove;
+        setSafeProperty(mergedRemovals, uid, tRemove);
       }
     }
   }
@@ -693,10 +808,12 @@ function mergeProgressEntry(localEntry = {}, cloudEntry = {}) {
 }
 
 function mergeProgressRecords(localProgress = {}, cloudProgress = {}) {
-  const allKeys = new Set([
-    ...Object.keys(localProgress || {}),
-    ...Object.keys(cloudProgress || {}),
-  ]);
+  const allKeys = new Set(
+    [
+      ...safeObjectKeys(localProgress),
+      ...safeObjectKeys(cloudProgress),
+    ].filter(isSafeObjectKey)
+  );
   const merged = {};
   allKeys.forEach((key) => {
     merged[key] = mergeProgressEntry(localProgress[key] || {}, cloudProgress[key] || {});
@@ -1003,16 +1120,17 @@ export async function syncUserData(userId, options = {}) {
         // PGRST116 is "Row not found" — expected for new users (preserved for fallback compatibility)
         console.error("[CloudSync] Fetch cloud error:", fetchErr);
         try {
-          await supabase.from("sync_log").insert({
-            user_id: userId,
-            action: "sync_failed",
-            payload_snapshot: {
-              stage: "fetch",
-              error: fetchErr.message || String(fetchErr),
-              errorCode: fetchErr.code || null,
-            },
-            device_info: typeof navigator !== "undefined" ? navigator.userAgent : "web",
-          });
+          await supabase.from("sync_log").insert(
+            buildBoundedSyncLogEntry({
+              userId,
+              action: "sync_failed",
+              payloadSnapshot: {
+                stage: "fetch",
+                error: fetchErr.message || String(fetchErr),
+                errorCode: fetchErr.code || null,
+              },
+            })
+          );
         } catch {}
         return { success: false, error: fetchErr };
       }
@@ -1083,8 +1201,8 @@ export async function syncUserData(userId, options = {}) {
 
         let { error: upsertErr } = await supabase.from("user_progress").upsert(upsertPayload);
 
-        // Resilient fallback: Tier 2 (if DA/removals columns are missing on older schema, preserve aptitude columns and embed in progress_records)
-        if (upsertErr) {
+        // Resilient fallback: Tier 2 (only for legacy missing-column errors, never CHECK constraint violations 23514)
+        if (upsertErr && upsertErr.code !== "23514") {
           console.warn("[CloudSync] Initial upsert error, attempting Tier 2 fallback (preserving Aptitude columns):", upsertErr);
           const fallbackPayload = {
             user_id: userId,
@@ -1120,7 +1238,7 @@ export async function syncUserData(userId, options = {}) {
           upsertErr = fallbackResult.error;
 
           // Resilient fallback: Tier 3 (if even aptitude columns or new removals are missing on a minimal legacy schema, embed all in progress_records)
-          if (upsertErr) {
+          if (upsertErr && upsertErr.code !== "23514") {
             console.warn("[CloudSync] Tier 2 upsert error, attempting Tier 3 core baseline fallback:", upsertErr);
             const coreBaselinePayload = {
               user_id: userId,
@@ -1159,16 +1277,17 @@ export async function syncUserData(userId, options = {}) {
         if (upsertErr) {
           console.error("[CloudSync] Upsert error:", upsertErr);
           try {
-            await supabase.from("sync_log").insert({
-              user_id: userId,
-              action: "sync_failed",
-              payload_snapshot: {
-                stage: "upsert",
-                error: upsertErr.message || String(upsertErr),
-                errorCode: upsertErr.code || null,
-              },
-              device_info: typeof navigator !== "undefined" ? navigator.userAgent : "web",
-            });
+            await supabase.from("sync_log").insert(
+              buildBoundedSyncLogEntry({
+                userId,
+                action: "sync_failed",
+                payloadSnapshot: {
+                  stage: "upsert",
+                  error: upsertErr.message || String(upsertErr),
+                  errorCode: upsertErr.code || null,
+                },
+              })
+            );
           } catch {}
           return { success: false, error: upsertErr };
         }
@@ -1183,22 +1302,23 @@ export async function syncUserData(userId, options = {}) {
         const shouldLog = isFirstLogin || (typeof shouldSampleSuccess === "function" ? shouldSampleSuccess() : false);
         if (shouldLog) {
           try {
-            await supabase.from("sync_log").insert({
-              user_id: userId,
-              action: isFirstLogin ? "first_login_merge" : "incremental_sync",
-              payload_snapshot: {
-                summaryVersion:        1,
-                solvedCount:           (merged.solved_questions || []).length,
-                bookmarkCount:         (merged.bookmarks || []).length,
-                notesCount:            Object.keys(merged.notes || {}).length,
-                mockCount:             (merged.mock_history || []).length,
-                standardProgressCount: Object.keys(merged.progress_records?.standard || {}).length,
-                aptitudeProgressCount: Object.keys(merged.progress_records?.aptitude || {}).length,
-                daProgressCount:       Object.keys(merged.progress_records?.da || {}).length,
-                isroProgressCount:     Object.keys(merged.progress_records?.isro || {}).length,
-              },
-              device_info: typeof navigator !== "undefined" ? navigator.userAgent : "web",
-            });
+            await supabase.from("sync_log").insert(
+              buildBoundedSyncLogEntry({
+                userId,
+                action: isFirstLogin ? "first_login_merge" : "incremental_sync",
+                payloadSnapshot: {
+                  summaryVersion:        1,
+                  solvedCount:           (merged.solved_questions || []).length,
+                  bookmarkCount:         (merged.bookmarks || []).length,
+                  notesCount:            Object.keys(merged.notes || {}).length,
+                  mockCount:             (merged.mock_history || []).length,
+                  standardProgressCount: Object.keys(merged.progress_records?.standard || {}).length,
+                  aptitudeProgressCount: Object.keys(merged.progress_records?.aptitude || {}).length,
+                  daProgressCount:       Object.keys(merged.progress_records?.da || {}).length,
+                  isroProgressCount:     Object.keys(merged.progress_records?.isro || {}).length,
+                },
+              })
+            );
           } catch (logErr) {
             console.warn("[CloudSync] Audit log insert warning:", logErr);
           }
@@ -1321,7 +1441,10 @@ export async function syncUserData(userId, options = {}) {
 export function mergeTrackerTheory(localTheory = {}, cloudTheory = {}) {
   const local = localTheory && typeof localTheory === "object" ? localTheory : {};
   const cloud = cloudTheory && typeof cloudTheory === "object" ? cloudTheory : {};
-  const allTopicIds = new Set([...Object.keys(local), ...Object.keys(cloud)]);
+  const allTopicIds = new Set([
+    ...safeObjectKeys(local),
+    ...safeObjectKeys(cloud),
+  ].filter(isSafeObjectKey));
   const merged = {};
 
   for (const topicId of allTopicIds) {
@@ -1350,7 +1473,10 @@ export function mergeTrackerTheory(localTheory = {}, cloudTheory = {}) {
 export function mergeTrackerNotes(localNotes = {}, cloudNotes = {}) {
   const local = localNotes && typeof localNotes === "object" ? localNotes : {};
   const cloud = cloudNotes && typeof cloudNotes === "object" ? cloudNotes : {};
-  const allTopicIds = new Set([...Object.keys(local), ...Object.keys(cloud)]);
+  const allTopicIds = new Set([
+    ...safeObjectKeys(local),
+    ...safeObjectKeys(cloud),
+  ].filter(isSafeObjectKey));
   const merged = {};
 
   for (const topicId of allTopicIds) {
@@ -1375,7 +1501,10 @@ export function mergeTrackerNotes(localNotes = {}, cloudNotes = {}) {
 export function mergeTrackerRevisionsSummary(localRevisions = {}, cloudRevisionsSummary = {}) {
   const local = localRevisions && typeof localRevisions === "object" ? localRevisions : {};
   const cloud = cloudRevisionsSummary && typeof cloudRevisionsSummary === "object" ? cloudRevisionsSummary : {};
-  const allTopicIds = new Set([...Object.keys(local), ...Object.keys(cloud)]);
+  const allTopicIds = new Set([
+    ...safeObjectKeys(local),
+    ...safeObjectKeys(cloud),
+  ].filter(isSafeObjectKey));
   const mergedCloudSummaries = {};
 
   for (const topicId of allTopicIds) {
@@ -1523,11 +1652,7 @@ export async function syncTrackerData(userId, options = {}) {
     if (shouldUpsertTracker) {
       trackerUpsertPayload = {
         user_id: userId,
-        active_track: mergedPrefs.activeTrack,
-        exam_date_cse: mergedPrefs.examDateCse,
-        exam_date_da: mergedPrefs.examDateDa,
-        countdown_display_mode: mergedPrefs.countdownDisplayMode,
-        show_countdown_widget: mergedPrefs.showCountdownWidget,
+        ...normalizeTrackerScalarPrefs(mergedPrefs),
         cse_theory: mergedCseTheory,
         cse_revisions: mergedCseRevisionsSummary,
         cse_notes: mergedCseNotes,

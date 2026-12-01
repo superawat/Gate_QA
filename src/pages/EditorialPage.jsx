@@ -36,6 +36,7 @@ import SEOHead, { buildBreadcrumbSchema, buildWebPageSchema } from "../component
 import { SITE_URL } from "../constants/siteConfig";
 import { getAdjacentBlogArticles } from "../utils/blog";
 import { buildBlogArticlePath, BLOG_ROUTE } from "../utils/routes";
+import { sanitizeEditorialHtml } from "../utils/htmlSanitizer";
 
 /* ─── Motion variants ──────────────────────────────────────────────────────── */
 const fadeUp = {
@@ -289,7 +290,7 @@ const Callout = ({ variant, text }) => {
       <div className={`ep-callout__icon-wrap ${v.text}`}>{v.icon}</div>
       <div>
         <p className={`ep-callout__label ${v.text}`}>{v.label}</p>
-        <p className="ep-callout__text" dangerouslySetInnerHTML={{ __html: text }} />
+        <p className="ep-callout__text" dangerouslySetInnerHTML={{ __html: sanitizeEditorialHtml(text) }} />
       </div>
     </div>
   );
@@ -375,7 +376,7 @@ function renderBodyItems(bodyItems) {
   return bodyItems.map(({ item, idx }) => {
     if (typeof item === "string") {
       return (
-        <p key={idx} className="ep-prose" dangerouslySetInnerHTML={{ __html: item }} />
+        <p key={idx} className="ep-prose" dangerouslySetInnerHTML={{ __html: sanitizeEditorialHtml(item) }} />
       );
     }
 
@@ -391,7 +392,7 @@ function renderBodyItems(bodyItems) {
           {item.items.map((li, i) => (
             <li key={i} className="ep-ul__item">
               <span className="ep-ul__dot" />
-              <span dangerouslySetInnerHTML={{ __html: li }} />
+              <span dangerouslySetInnerHTML={{ __html: sanitizeEditorialHtml(li) }} />
             </li>
           ))}
         </ul>
@@ -417,7 +418,7 @@ function renderBodyItems(bodyItems) {
                       key={cIdx}
                       data-label={item.headers[cIdx] || ""}
                       className={cIdx === 0 ? "ep-table__td ep-table__td--head" : "ep-table__td"}
-                      dangerouslySetInnerHTML={{ __html: cell }}
+                      dangerouslySetInnerHTML={{ __html: sanitizeEditorialHtml(cell) }}
                     />
                   ))}
                 </tr>
@@ -444,25 +445,25 @@ function renderBodyItems(bodyItems) {
               <div className="ep-diff-panel__header">
                 <span className="ep-diff-panel__tag">GATE CS 2026</span>
               </div>
-              <div className="ep-diff-panel__body" dangerouslySetInnerHTML={{ __html: item.prevSyllabus }} />
+              <div className="ep-diff-panel__body" dangerouslySetInnerHTML={{ __html: sanitizeEditorialHtml(item.prevSyllabus) }} />
             </div>
 
             <div className="ep-diff-panel ep-diff-panel--next">
               <div className="ep-diff-panel__header">
                 <span className="ep-diff-panel__tag ep-diff-panel__tag--active">GATE CS 2027</span>
               </div>
-              <div className="ep-diff-panel__body" dangerouslySetInnerHTML={{ __html: item.nextSyllabus }} />
+              <div className="ep-diff-panel__body" dangerouslySetInnerHTML={{ __html: sanitizeEditorialHtml(item.nextSyllabus) }} />
             </div>
           </div>
 
           <div className="ep-diff-block__meta">
             <div className="ep-diff-meta__col">
               <span className="ep-diff-meta__label">Changes</span>
-              <p className="ep-diff-meta__text" dangerouslySetInnerHTML={{ __html: item.changes }} />
+              <p className="ep-diff-meta__text" dangerouslySetInnerHTML={{ __html: sanitizeEditorialHtml(item.changes) }} />
             </div>
             <div className="ep-diff-meta__col">
               <span className="ep-diff-meta__label">Impact</span>
-              <p className="ep-diff-meta__text" dangerouslySetInnerHTML={{ __html: item.impact }} />
+              <p className="ep-diff-meta__text" dangerouslySetInnerHTML={{ __html: sanitizeEditorialHtml(item.impact) }} />
             </div>
           </div>
         </div>
@@ -519,7 +520,7 @@ function renderBodyItems(bodyItems) {
               {item.okItems.map((li, i) => (
                 <li key={i} className="ep-split-callout__item">
                   <span className="ep-split-callout__item-dot ep-split-callout__item-dot--ok" />
-                  <span dangerouslySetInnerHTML={{ __html: li }} />
+                  <span dangerouslySetInnerHTML={{ __html: sanitizeEditorialHtml(li) }} />
                 </li>
               ))}
             </ul>
@@ -533,7 +534,7 @@ function renderBodyItems(bodyItems) {
               {item.warnItems.map((li, i) => (
                 <li key={i} className="ep-split-callout__item">
                   <span className="ep-split-callout__item-dot ep-split-callout__item-dot--warn" />
-                  <span dangerouslySetInnerHTML={{ __html: li }} />
+                  <span dangerouslySetInnerHTML={{ __html: sanitizeEditorialHtml(li) }} />
                 </li>
               ))}
             </ul>

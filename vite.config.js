@@ -2,7 +2,18 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig(async ({ mode }) => {
-  const plugins = [react()];
+  const devCspRelaxPlugin = {
+    name: 'gateqa-dev-csp-relax',
+    apply: 'serve',
+    transformIndexHtml(html) {
+      return html.replace(
+        "script-src 'self' https://www.googletagmanager.com https://gc.zgo.at;",
+        "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://gc.zgo.at;"
+      );
+    },
+  };
+
+  const plugins = [react(), devCspRelaxPlugin];
 
   if (mode === 'analyze') {
     const { visualizer } = await import('rollup-plugin-visualizer');

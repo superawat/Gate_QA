@@ -241,8 +241,8 @@ Gate_QA/
 |   `-- .gitkeep                  # never read by frontend
 |
 |-- .github/workflows/
-|   |-- node.js.yml                          # Build + deploy to GitHub Pages
-|   `-- gate-question-pipeline.yml           # 6-stage automated GATE question pipeline (FEAT-003)
+|   `-- node.js.yml                          # Split CI (read-only test_and_build) + GitHub Pages deploy; SHA-pinned actions
+|                                            # (gate-question-pipeline.yml retired in DEC-242)
 |
 `-- dist/
     `-- build artifacts
@@ -257,7 +257,7 @@ Gate_QA/
 - Build-time precompute generator: `scripts/precompute-subtopics.mjs`
 - Data integrity gate: `scripts/qa/validate-data.js`
 - Historical paper audit/repair flow: `scripts/qa/`
-- Automated data pipeline: `scripts/pipeline/` + `.github/workflows/gate-question-pipeline.yml`
+- Data pipeline scripts: `scripts/pipeline/` (automated `gate-question-pipeline.yml` retired in DEC-242)
 - Pipeline documentation: `docs/DATA_PIPELINE.md`
 
 ## Archived Python scripts

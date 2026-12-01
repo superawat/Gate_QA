@@ -1,5 +1,9 @@
 -- sync_log_cleanup_sql_editor.sql
 --
+-- Note (DEC-323): Automated 10-row-per-user pruning on INSERT is defined in
+-- supabase/migrations/20261201000000_bound_jsonb_and_prune_sync_log.sql.
+-- This script remains available for manual one-off pruning and storage inspection.
+--
 -- Safe cleanup for Supabase SQL Editor.
 --
 -- IMPORTANT:

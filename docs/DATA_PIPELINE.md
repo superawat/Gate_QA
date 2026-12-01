@@ -472,8 +472,8 @@ From `public/`:
 
 ## CI touchpoints
 
-- `node.js.yml`: build/deploy on main and build on PR, including `qa:validate-public-parity`
-- `gate-question-pipeline.yml`: automated GATE question pipeline (FEAT-003), including parity verification before deploy
+- `node.js.yml`: split `test_and_build` (`contents: read`, fork-PR safe, includes `qa:validate-public-parity`) and `deploy` (`main` push only, write-scoped to `gh-pages` deploy) with SHA-pinned actions
+- `gate-question-pipeline.yml`: retired in DEC-242; run `scripts/pipeline/*.mjs` manually when importing a new year
 
 ## Tech Debt (TECH-DEBT-001)
 

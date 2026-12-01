@@ -1,5 +1,4 @@
 import React, { useMemo, useRef, useState, useEffect } from "react";
-import DOMPurify from "dompurify";
 import { useMockTest } from "../../contexts/MockTestContext";
 import { QuestionService } from "../../services/QuestionService";
 import {
@@ -15,6 +14,7 @@ import { cleanLatexHtml } from "../../utils/latexClean";
 import { formatCodeSnippets, formatInlineCode } from "../../utils/codeSnippet";
 import { MTA_EXPLANATION_TEXT } from "../../utils/questionType";
 import { resolveQuestionType } from "../../utils/questionTypeResolution.js";
+import { sanitizeQuestionHtml } from "../../utils/htmlSanitizer";
 
 const OPTION_LABELS = QuestionService.OPTION_LABELS;
 
@@ -242,11 +242,9 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
             const questionHtmlForDisplay = (displayOptions.length > 0 && isTypeResolved && !isNAT && !isMultiNAT)
                 ? stripEmbeddedOptions(rawQuestionHtml)
                 : rawQuestionHtml;
-            return DOMPurify.sanitize(questionHtmlForDisplay || "", {
-                ADD_ATTR: ["data-lang", "style"],
-            });
+            return sanitizeQuestionHtml(questionHtmlForDisplay || "");
         } catch {
-            return DOMPurify.sanitize(String(currentQuestion?.question || ""));
+            return sanitizeQuestionHtml(String(currentQuestion?.question || ""));
         }
     }, [currentQuestion?.question_uid, currentQuestion?.question, displayOptions.length, isTypeResolved, isNAT, isMultiNAT]);
 
@@ -255,7 +253,7 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
             return displayOptions.map((option, index) => {
                 const rawOpt = String(option?.html || option?.text || "");
                 const optionHtml = normalizeHtmlAssetUrls(cleanLatexHtml(rawOpt));
-                const sanitizedHtml = optionHtml ? DOMPurify.sanitize(optionHtml) : "";
+                const sanitizedHtml = optionHtml ? sanitizeQuestionHtml(optionHtml) : "";
                 return {
                     ...option,
                     sanitizedHtml,
@@ -265,7 +263,7 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
         } catch {
             return displayOptions.map((option, index) => ({
                 ...option,
-                sanitizedHtml: DOMPurify.sanitize(String(option?.html || option?.text || "")),
+                sanitizedHtml: sanitizeQuestionHtml(String(option?.html || option?.text || "")),
                 index,
             }));
         }

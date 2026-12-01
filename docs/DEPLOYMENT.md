@@ -51,22 +51,18 @@ For production deployments on GitHub Pages (`https://gateqa.in/`), configure the
 
 ### `.github/workflows/node.js.yml`
 
-- triggers: push/pull_request on `main`
-- uses the Node 24 baseline (`actions/checkout@v6`, `actions/setup-node@v6`, `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true`)
-- runs `npm ci`, `npm run test:unit`, `npm run qa:validate-data`, `npm run build`, and `npm run qa:validate-public-parity`
-- verifies `.nojekyll`, calculator, and generated public artifacts
-- deploys to `gh-pages` on push to `main`
+- triggers: `push` and `pull_request` on `main` (with workflow concurrency cancelling superseded PR runs while keeping `main` deploys serialized)
+- permissions & secret isolation:
+  - workflow default `permissions: contents: read`
+  - `test_and_build` job (`permissions: contents: read`, `persist-credentials: false`): checks out, runs on `ubuntu-24.04` / Node 24 (`FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true`), and gates `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` injection plus `Verify production auth configuration` strictly to `push` on `refs/heads/main` so PRs (including external fork PRs without secrets) build and test in Guest Mode fallback
+  - `test_and_build` runs `npm ci`, `npm run test:unit`, `npm run qa:validate-data`, `npm run build`, Playwright Chromium install, `npm run test:e2e`, `npm run qa:a11y:axe`, `npm run qa:validate-bundle-budget`, `npm run qa:validate-landing-network`, `npm run lighthouse:mobile`, and `npm run qa:validate-public-parity`, verifies `.nojekyll`, `CNAME`, calculator bundle, and generated public artifacts, and uploads `gateqa-dist` (`include-hidden-files: true`, `retention-days: 1`) on `push` to `main`
+  - `deploy` job (`needs: test_and_build`, `if: github.event_name == 'push' && github.ref == 'refs/heads/main'`, `permissions: contents: write, pages: write, id-token: write`): checks out with `persist-credentials: false`, downloads `gateqa-dist` into `dist`, re-verifies `.nojekyll`, `CNAME`, calculator, and generated public artifacts, and deploys `dist` to `gh-pages` via `JamesIves/github-pages-deploy-action`
+- action pinning: all third-party actions (`actions/checkout` v6.1.0, `actions/setup-node` v6.5.0, `actions/upload-artifact` v7.0.2, `actions/download-artifact` v8.0.2, `JamesIves/github-pages-deploy-action` v4.9.0) are pinned to immutable 40-character commit SHAs
 
-### `.github/workflows/gate-question-pipeline.yml`
+### `.github/workflows/gate-question-pipeline.yml` (Retired in DEC-242)
 
-- trigger: cron retry window (Apr 1-5, Oct 1-5) + manual with optional `force_year`
-- uses the Node 24 baseline (`actions/checkout@v6`, `actions/setup-node@v6`, `actions/github-script@v8`, `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true`)
-- job timeout is `330` minutes to cover robots-compliant scrape/backfill runs
-- 6-stage pipeline: scrape → normalise → answer backfill → merge → validate → build/deploy
-- runs `npm run qa:validate-public-parity` before deploying updated artifacts
-- see `docs/DATA_PIPELINE.md` for full stage documentation
-- auto-creates GitHub Issue on failure; live site remains on last successful deploy
-- scheduled retries skip themselves once `nextTargetYear` is ahead of the current calendar year, so the release-window cron does not keep probing the future after a successful import
+- removed in DEC-242 to prevent unverified automated scrapes, cron issue noise, and race conditions with manual curation runbooks
+- run `scripts/pipeline/*.mjs` locally per `docs/DATA_PIPELINE.md` when ingesting a new exam year
 
 ## Manual deploy
 

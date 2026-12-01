@@ -24,6 +24,33 @@ function getCalculatorUrl(isDark = false) {
   return `${normalizedBase}calculator/calculator.html?theme=${isDark ? "dark" : "light"}`;
 }
 
+function getCalculatorTargetOrigin() {
+  if (typeof window === "undefined") {
+    return null;
+  }
+  const origin = window.location?.origin;
+  if (!origin || origin === "null") {
+    return null;
+  }
+  return origin;
+}
+
+function postCalculatorTheme(iframeElement, isDark) {
+  const contentWindow = iframeElement?.contentWindow;
+  const targetOrigin = getCalculatorTargetOrigin();
+  if (!contentWindow || !targetOrigin) {
+    return;
+  }
+  try {
+    contentWindow.postMessage(
+      { type: "GATEQA_SET_THEME", theme: isDark ? "dark" : "light" },
+      targetOrigin
+    );
+  } catch {
+    // Ignore detached or cross-origin iframe errors
+  }
+}
+
 export default function CalculatorWidget({ isOpen, onClose, anchorRef }) {
   const panelRef = useRef(null);
   const iframeRef = useRef(null);
@@ -58,14 +85,7 @@ export default function CalculatorWidget({ isOpen, onClose, anchorRef }) {
     const checkTheme = () => {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       setIsDarkTheme(isDark);
-      if (iframeRef.current && iframeRef.current.contentWindow) {
-        try {
-          iframeRef.current.contentWindow.postMessage(
-            { type: "GATEQA_SET_THEME", theme: isDark ? "dark" : "light" },
-            "*"
-          );
-        } catch (e) {}
-      }
+      postCalculatorTheme(iframeRef.current, isDark);
     };
 
     const observer = new MutationObserver(checkTheme);
@@ -287,14 +307,7 @@ export default function CalculatorWidget({ isOpen, onClose, anchorRef }) {
     setIsLoading(false);
     setHasFrameError(false);
     if (frameTimeoutRef.current) clearTimeout(frameTimeoutRef.current);
-    if (iframeRef.current && iframeRef.current.contentWindow) {
-      try {
-        iframeRef.current.contentWindow.postMessage(
-          { type: "GATEQA_SET_THEME", theme: isDarkTheme ? "dark" : "light" },
-          "*"
-        );
-      } catch (e) {}
-    }
+    postCalculatorTheme(iframeRef.current, isDarkTheme);
   };
 
   const handleFrameError = () => {

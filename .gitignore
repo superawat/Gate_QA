@@ -62,6 +62,9 @@ suspicious_posts.json
 # generated calculator assets (source is in /calculator)
 /public/calculator/
 
+# generated MathJax 3.2.2 assets (source is in node_modules/mathjax-full)
+/public/mathjax/
+
 # generated dev server logs
 artifacts/dev-server/
 
@@ -89,12 +92,15 @@ playwright-report/
 plan/
 supabase/
 
-# Track the ISRO cloud-sync migration while keeping other local Supabase state ignored.
+# Track the ISRO cloud-sync and security-hardening migrations while keeping other local Supabase state ignored.
 !supabase/
 supabase/*
 !supabase/migrations/
 supabase/migrations/*
+!supabase/migrations/20260801000000_baseline_core_schema.sql
 !supabase/migrations/20261123091644_add_isro_progress_sync.sql
+!supabase/migrations/20261201000000_bound_jsonb_and_prune_sync_log.sql
+!supabase/migrations/20261201000200_harden_handle_new_auth_user.sql
 
 aptitude-ssc/
 artifacts/aptitude-pipeline/

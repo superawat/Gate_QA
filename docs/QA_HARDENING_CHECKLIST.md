@@ -1,4 +1,4 @@
-﻿# QA Hardening Checklist
+# QA Hardening Checklist
 
 Use this checklist for release hardening and periodic maintenance validation.
 
@@ -93,8 +93,8 @@ Expected thresholds:
 
 ## Pillar 5: Automation and maintenance
 
-- [ ] `node.js.yml` still builds/deploys
-- [ ] `gate-question-pipeline.yml` runs successfully (manual dispatch test)
+- [ ] `node.js.yml` passes `test_and_build` (`contents: read`, fork-PR safe) and deploys via isolated `deploy` job on `main` pushes with SHA-pinned actions
+- [ ] `gate-question-pipeline.yml` remains retired (DEC-242); manual pipeline runs follow `docs/DATA_PIPELINE.md`
 - [ ] docs do not reference removed Python scripts without archive note
 - [ ] docs do not reference removed npm script `audit:canonical`
 

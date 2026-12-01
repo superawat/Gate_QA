@@ -5,13 +5,15 @@ import {
   writeStorageJson,
 } from "./localStorageState";
 import { APTITUDE_ENABLED_CHANGE_EVENT, APTITUDE_ENABLED_STORAGE_KEY } from "./aptitudePreference";
-import { LAST_SESSION_STORAGE_KEY } from "./lastSession";
+import { LAST_SESSION_STORAGE_KEY, sanitizeLastSession } from "./lastSession";
 import { MOCK_TEST_HISTORY_STORAGE_KEY } from "./mockTestHistory";
+import { isPlainRecord, safeObjectEntries, toSafeRecord } from "./safeObjectKeys";
 
 export const WORKSPACE_SCHEMA_VERSION = "1.0.0";
 export const WORKSPACE_FILE_EXTENSION = ".json";
 export const WORKSPACE_MIME_TYPE = "application/json";
 export const WORKSPACE_IMPORTED_EVENT = "gateqa:workspace-imported";
+export const MAX_WORKSPACE_FILE_BYTES = 10 * 1024 * 1024;
 
 const USER_NOTES_STORAGE_KEY = "gate_qa_user_notes";
 const STREAK_FREEZE_STORAGE_KEY = "gateqa_streak_freeze_v1";
@@ -122,7 +124,7 @@ export const buildWorkspaceSnapshot = (storage = getDefaultStorage()) => ({
       progress: readStorageJson(APTITUDE_USER_STATE_STORAGE_KEYS.progress, {}, storage),
     },
     sessions: {
-      lastSession: readStorageJson(LAST_SESSION_STORAGE_KEY, null, storage),
+      lastSession: sanitizeLastSession(readStorageJson(LAST_SESSION_STORAGE_KEY, null, storage)),
       mockAttempt: readMockAttemptState(storage),
       scratchpadNotes: readStorageJson(USER_NOTES_STORAGE_KEY, {}, storage),
     },
@@ -137,11 +139,14 @@ export const buildWorkspaceSnapshot = (storage = getDefaultStorage()) => ({
 });
 
 const normalizeWorkspacePayload = (payload) => {
+  if (typeof payload === "string" && payload.length > MAX_WORKSPACE_FILE_BYTES) {
+    throw new Error("Workspace file is too large.");
+  }
   const parsed = typeof payload === "string" ? JSON.parse(payload) : payload;
-  if (!parsed || typeof parsed !== "object") {
+  if (!isPlainRecord(parsed)) {
     throw new Error("Workspace file is not a JSON object.");
   }
-  if (!parsed.data || typeof parsed.data !== "object") {
+  if (!isPlainRecord(parsed.data)) {
     throw new Error("Workspace file is missing its data section.");
   }
   return parsed;
@@ -165,20 +170,33 @@ export const importWorkspaceSnapshot = (payload, storage = getDefaultStorage()) 
     return { ok: false, reason: "invalid_workspace", error };
   }
 
-  const { gate = {}, aptitude = {}, sessions = {}, preferences = {}, mockHistory = [] } = workspace.data;
+  const data = workspace.data;
+  const gate = isPlainRecord(data.gate) ? data.gate : {};
+  const aptitude = isPlainRecord(data.aptitude) ? data.aptitude : {};
+  const sessions = isPlainRecord(data.sessions) ? data.sessions : {};
+  const preferences = isPlainRecord(data.preferences) ? data.preferences : {};
+  const mockHistory = Array.isArray(data.mockHistory)
+    ? data.mockHistory.filter(isPlainRecord).map((entry) => toSafeRecord(entry))
+    : [];
+  const safeMockAttempt = isPlainRecord(sessions.mockAttempt)
+    ? toSafeRecord(sessions.mockAttempt)
+    : null;
+  const safeDailyGoal = isPlainRecord(preferences.dailyGoal)
+    ? toSafeRecord(preferences.dailyGoal)
+    : preferences.dailyGoal;
 
   const now = Date.now();
   const gateSolved = compactStringArray(gate.solvedQuestions);
-  const gateRemovals = typeof gate.solvedRemovals === "object" && gate.solvedRemovals ? { ...gate.solvedRemovals } : {};
-  const gateTimestamps = typeof gate.solvedTimestamps === "object" && gate.solvedTimestamps ? { ...gate.solvedTimestamps } : {};
+  const gateRemovals = toSafeRecord(gate.solvedRemovals);
+  const gateTimestamps = toSafeRecord(gate.solvedTimestamps);
   gateSolved.forEach((id) => {
     delete gateRemovals[id];
     if (!gateTimestamps[id]) gateTimestamps[id] = now;
   });
 
   const aptSolved = compactStringArray(aptitude.solvedQuestions);
-  const aptRemovals = typeof aptitude.solvedRemovals === "object" && aptitude.solvedRemovals ? { ...aptitude.solvedRemovals } : {};
-  const aptTimestamps = typeof aptitude.solvedTimestamps === "object" && aptitude.solvedTimestamps ? { ...aptitude.solvedTimestamps } : {};
+  const aptRemovals = toSafeRecord(aptitude.solvedRemovals);
+  const aptTimestamps = toSafeRecord(aptitude.solvedTimestamps);
   aptSolved.forEach((id) => {
     delete aptRemovals[id];
     if (!aptTimestamps[id]) aptTimestamps[id] = now;
@@ -190,33 +208,33 @@ export const importWorkspaceSnapshot = (payload, storage = getDefaultStorage()) 
     writeWorkspaceJson(storage, "gate_qa_solved_timestamps", gateTimestamps),
     writeStorageJson(USER_STATE_STORAGE_KEYS.bookmarked, compactStringArray(gate.bookmarkedQuestions), storage),
     writeWorkspaceJson(storage, "gate_qa_bookmark_removals", compactStringArray(gate.bookmarkRemovals)),
-    writeWorkspaceJson(storage, USER_STATE_STORAGE_KEYS.metadata, gate.metadata || {}),
-    writeWorkspaceJson(storage, USER_STATE_STORAGE_KEYS.progress, gate.progress || {}),
+    writeWorkspaceJson(storage, USER_STATE_STORAGE_KEYS.metadata, toSafeRecord(gate.metadata)),
+    writeWorkspaceJson(storage, USER_STATE_STORAGE_KEYS.progress, toSafeRecord(gate.progress)),
     writeStorageJson(APTITUDE_USER_STATE_STORAGE_KEYS.solved, aptSolved, storage),
     writeWorkspaceJson(storage, "gateqa-apt-solved-removals", aptRemovals),
     writeWorkspaceJson(storage, "gateqa-apt-solved-timestamps", aptTimestamps),
     writeStorageJson(APTITUDE_USER_STATE_STORAGE_KEYS.bookmarked, compactStringArray(aptitude.bookmarkedQuestions), storage),
     writeWorkspaceJson(storage, "gateqa-apt-bookmark-removals", compactStringArray(aptitude.bookmarkRemovals)),
-    writeWorkspaceJson(storage, APTITUDE_USER_STATE_STORAGE_KEYS.metadata, aptitude.metadata || {}),
-    writeWorkspaceJson(storage, APTITUDE_USER_STATE_STORAGE_KEYS.progress, aptitude.progress || {}),
-    writeWorkspaceJson(storage, USER_NOTES_STORAGE_KEY, sessions.scratchpadNotes || {}),
-    writeWorkspaceJson(storage, MOCK_TEST_HISTORY_STORAGE_KEY, Array.isArray(mockHistory) ? mockHistory : []),
-    writeWorkspaceJson(storage, LAST_SESSION_STORAGE_KEY, sessions.lastSession),
-    writeWorkspaceJson(storage, MOCK_ATTEMPT_STORAGE_KEY, sessions.mockAttempt),
-    writeWorkspaceJson(storage, STREAK_FREEZE_STORAGE_KEY, preferences.streakFreeze || {}),
+    writeWorkspaceJson(storage, APTITUDE_USER_STATE_STORAGE_KEYS.metadata, toSafeRecord(aptitude.metadata)),
+    writeWorkspaceJson(storage, APTITUDE_USER_STATE_STORAGE_KEYS.progress, toSafeRecord(aptitude.progress)),
+    writeWorkspaceJson(storage, USER_NOTES_STORAGE_KEY, toSafeRecord(sessions.scratchpadNotes)),
+    writeWorkspaceJson(storage, MOCK_TEST_HISTORY_STORAGE_KEY, mockHistory),
+    writeWorkspaceJson(storage, LAST_SESSION_STORAGE_KEY, sanitizeLastSession(sessions.lastSession)),
+    writeWorkspaceJson(storage, MOCK_ATTEMPT_STORAGE_KEY, safeMockAttempt),
+    writeWorkspaceJson(storage, STREAK_FREEZE_STORAGE_KEY, toSafeRecord(preferences.streakFreeze)),
   ];
 
-  if (typeof window !== "undefined" && window.sessionStorage && sessions.mockAttempt) {
+  if (typeof window !== "undefined" && window.sessionStorage && safeMockAttempt) {
     try {
-      window.sessionStorage.setItem(MOCK_ATTEMPT_STORAGE_KEY, JSON.stringify(sessions.mockAttempt));
+      window.sessionStorage.setItem(MOCK_ATTEMPT_STORAGE_KEY, JSON.stringify(safeMockAttempt));
     } catch {}
   }
 
   if (preferences.theme === "light" || preferences.theme === "dark") {
     writes.push(writeRaw(storage, THEME_STORAGE_KEY, preferences.theme));
   }
-  if (preferences.dailyGoal !== null && preferences.dailyGoal !== undefined) {
-    writes.push(writePreferenceRaw(storage, DAILY_GOAL_STORAGE_KEY, preferences.dailyGoal));
+  if (safeDailyGoal !== null && safeDailyGoal !== undefined) {
+    writes.push(writePreferenceRaw(storage, DAILY_GOAL_STORAGE_KEY, safeDailyGoal));
   }
   if (preferences.aptitudeEnabled !== null && preferences.aptitudeEnabled !== undefined) {
     const enabled = preferences.aptitudeEnabled === true
@@ -274,8 +292,8 @@ const csvEscape = (value) => {
 };
 
 const buildProgressCsvRows = ({ source, progress = {} }) => (
-  Object.entries(progress || {}).flatMap(([key, entry]) => {
-    if (!entry || typeof entry !== "object") return [];
+  safeObjectEntries(progress).flatMap(([key, entry]) => {
+    if (!isPlainRecord(entry)) return [];
     const durationSec = entry.totalDurationMs ? Math.round(entry.totalDurationMs / 1000) : 0;
     return [[
       source,
@@ -414,7 +432,14 @@ export const readWorkspaceFile = async (file) => {
   if (!file || typeof file.text !== "function") {
     throw new Error("No backup file selected.");
   }
+  const declaredSize = Number(file.size);
+  if (Number.isFinite(declaredSize) && declaredSize > MAX_WORKSPACE_FILE_BYTES) {
+    throw new Error("Workspace file is too large.");
+  }
   const text = await file.text();
+  if (typeof text !== "string" || text.length > MAX_WORKSPACE_FILE_BYTES) {
+    throw new Error("Workspace file is too large.");
+  }
   return normalizeWorkspacePayload(text);
 };
 

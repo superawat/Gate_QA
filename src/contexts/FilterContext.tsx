@@ -1,6 +1,6 @@
 // @ts-nocheck
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, useDeferredValue, useRef } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { QuestionService } from '../services/QuestionService';
 import { DaQuestionService } from '../services/DaQuestionService';
 import { IsroQuestionService } from '../services/IsroQuestionService';
@@ -668,6 +668,17 @@ export const FilterProvider = ({
     });
     const previousStructuredTagsRef = useRef(structuredTags);
     const lastHydratedSearchRef = useRef(null);
+    // Tracks a URL → state hydration that has been queued but not yet applied.
+    // React Router v7 wraps navigations in `React.startTransition`, so the
+    // location can lag one commit behind the filter state; without this guard
+    // the hydrate and serialize effects rewrite each other's URLs forever.
+    const pendingUrlHydrationRef = useRef(null);
+    // Searches this provider has written to the URL itself. React Router v7
+    // applies navigations inside `React.startTransition`, so an older write can
+    // land after a newer one; without this, hydrating that stale location would
+    // resurrect filters the user just pruned.
+    const writtenSearchesRef = useRef([]);
+    const navigationType = useNavigationType();
     const hasAppliedInitialManifestRef = useRef(false);
 
     const [filters, setFilters] = useState(() => {
@@ -1713,7 +1724,16 @@ export const FilterProvider = ({
         if (lastHydratedSearchRef.current === currentSearch) {
             return;
         }
+
+        // Our own URL writes use `replace`; when one of those lands late (after
+        // a newer write), it must not be re-hydrated into filter state.
+        if (navigationType === 'REPLACE' && writtenSearchesRef.current.includes(currentSearch)) {
+            lastHydratedSearchRef.current = currentSearch;
+            return;
+        }
+
         lastHydratedSearchRef.current = currentSearch;
+        pendingUrlHydrationRef.current = { search: currentSearch, baseFilters: filters };
 
         const params = new URLSearchParams(currentSearch);
         const urlTypes = params.get('types');
@@ -1766,7 +1786,17 @@ export const FilterProvider = ({
             }
             return merged;
         });
-    }, [defaultSelectedTypes, isInitialized, isPracticePath, location.search, questionService, urlHydrationSubtopicToSubjectSlug]);
+    }, [defaultSelectedTypes, isInitialized, isPracticePath, location.search, navigationType, questionService, urlHydrationSubtopicToSubjectSlug]);
+
+    // Clears the pending hydration marker as soon as the queued `setFilters`
+    // from the effect above has produced new filter state. Runs before the
+    // URL-serialization effect so the reconciled state can be written out.
+    useEffect(() => {
+        const pending = pendingUrlHydrationRef.current;
+        if (pending && filters !== pending.baseFilters) {
+            pendingUrlHydrationRef.current = null;
+        }
+    }, [filters]);
 
     useEffect(() => {
         if (!isInitialized || !isPracticePath) return;
@@ -1827,8 +1857,25 @@ export const FilterProvider = ({
 
         const nextSearch = params.toString() ? `?${params.toString()}` : '';
         if (nextSearch === location.search) {
+            // The URL already reflects the filter state, so any queued
+            // hydration has settled.
+            pendingUrlHydrationRef.current = null;
             return;
         }
+
+        if (pendingUrlHydrationRef.current?.search === (location.search || '')) {
+            // State has not absorbed the current URL yet. Writing the stale
+            // filter state here would bounce the location back and forth.
+            return;
+        }
+        pendingUrlHydrationRef.current = null;
+
+        // Remember our own writes so a late-arriving `replace` navigation is
+        // not mistaken for an external URL change.
+        writtenSearchesRef.current = [
+            ...writtenSearchesRef.current.filter((search) => search !== nextSearch),
+            nextSearch,
+        ].slice(-20);
 
         lastHydratedSearchRef.current = nextSearch;
         navigate(

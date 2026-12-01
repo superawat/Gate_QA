@@ -4,6 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://superawat.goatcounter.com https://*.googleusercontent.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://superawat.goatcounter.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+  />
   <meta name="theme-color" content="#0d1117" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -22,27 +26,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="GateQA — GATE CS PYQs, Mock Tests, Aptitude Practice & Calculator" />
   <meta name="twitter:description" content="Practice 3500+ GATE CS PYQs from 1987–2026, 36000+ Aptitude questions, subject-wise mock tests, GATE calculator, insights, notes and bookmarks. Free and offline-first." />
-  <script>
-    (function () {
-      try {
-        var isMockWindow = /\/mock(?:\/|$)/.test(window.location.pathname);
-        var storedTheme = window.localStorage.getItem("gate_qa_theme");
-        var isStoredThemeValid = storedTheme === "light" || storedTheme === "dark";
-        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        var theme = isMockWindow
-          ? "light"
-          : (isStoredThemeValid ? storedTheme : (prefersDark ? "dark" : "light"));
-        document.documentElement.setAttribute("data-theme", theme);
-        window.__GATEQA_INITIAL_THEME__ = theme;
-        var metaThemeColor = document.querySelector('meta[name="theme-color"]');
-        if (metaThemeColor) {
-          metaThemeColor.setAttribute("content", theme === "dark" ? "#0d1117" : "#f9fafb");
-        }
-      } catch (error) {
-        document.documentElement.setAttribute("data-theme", "light");
-      }
-    }());
-  </script>
+  <script src="/js/theme-init.js"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -87,13 +71,7 @@
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1RQ2SSMN6E"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-1RQ2SSMN6E');
-  </script>
+  <script src="/js/gtag-init.js"></script>
 
   <style>
     html {
@@ -183,27 +161,7 @@
     }
   </style>
 
-  <script>
-    (function (location) {
-      if (location.search[1] !== "/") {
-        return;
-      }
-
-      var decoded = location.search
-        .slice(1)
-        .split("&")
-        .map(function (segment) {
-          return segment.replace(/~and~/g, "&");
-        })
-        .join("?");
-
-      window.history.replaceState(
-        null,
-        "",
-        location.pathname.slice(0, -1) + decoded + location.hash
-      );
-    }(window.location));
-  </script>
+  <script src="/js/spa-redirect.js"></script>
 </head>
 
 <body>
@@ -241,14 +199,7 @@
       />
       <p id="app-splash-text">Loading GateQA</p>
     </div>
-    <script>
-      (function () {
-        if (window.__GATEQA_INITIAL_THEME__ === "light") {
-          var logo = document.getElementById("app-splash-logo");
-          if (logo) logo.src = "/images/loaders/gateqa_loader_light.webp";
-        }
-      }());
-    </script>
+    <script src="/js/splash-init.js"></script>
   </div>
   <script type="module" src="/src/index.jsx"></script>
 </body>

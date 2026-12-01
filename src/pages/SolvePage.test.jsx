@@ -646,6 +646,24 @@ describe("SolvePage", () => {
     });
   });
 
+  test.each([
+    "//evil.example/phish",
+    "https://evil.example/phish",
+    "/\\evil.example",
+    "javascript:alert(1)",
+  ])("back to results ignores unsafe returnTo route %s", async (returnTo) => {
+    renderSolvePage({
+      route: "/practice/question/go%3A1",
+      locationState: { returnTo },
+    });
+
+    fireEvent.click(await screen.findByRole("button", { name: /filter|back to results/i }));
+
+    await waitFor(() => {
+      expect(screen.getByTestId("location-probe").textContent).toBe("/practice");
+    });
+  });
+
   test("renders hierarchical hero chips with primary topic and accessible secondary learning path chips", async () => {
     const questionWithTaxonomy = buildQuestion("go:333214", {
       title: "GATE CSE 2020 | Question 17",

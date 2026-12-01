@@ -33,6 +33,9 @@ import {
   isProgressDirty,
   isTrackerDirty,
   getDerivedDirtyState,
+  SYNC_LOG_LIMITS,
+  buildBoundedSyncLogEntry,
+  measureJsonByteSize,
 } from "./cloudSyncManager";
 import * as supabaseService from "../services/supabase";
 
@@ -1726,6 +1729,201 @@ describe("cloudSyncManager - Snapshot & Full Sync Integration", () => {
       expect(getSyncMeta().lastSuccessfulProgressSync).not.toBeNull();
       expect(getSyncMeta().lastSuccessfulTrackerSync).toBeNull(); // tracker still failed
     });
+  });
+
+  describe("MEDIUM-1 / DEC-323: Bounded sync_log payloads, check-violation guard, and tracker scalar clamping", () => {
+    test("buildBoundedSyncLogEntry clamps oversized device_info, error, action, and payload_snapshot", () => {
+      const hugeDevice = "Mozilla/5.0 " + "x".repeat(900);
+      const hugeError = "E".repeat(900);
+      const entry = buildBoundedSyncLogEntry({
+        userId: "user-bounded-1",
+        action: "a".repeat(120),
+        deviceInfo: hugeDevice,
+        payloadSnapshot: {
+          stage: "upsert",
+          error: hugeError,
+          errorCode: "C".repeat(100),
+          extra: "z".repeat(9000),
+        },
+      });
+
+      expect(entry.action.length).toBe(SYNC_LOG_LIMITS.maxActionChars);
+      expect(entry.device_info.length).toBe(SYNC_LOG_LIMITS.maxDeviceInfoChars);
+      expect(entry.payload_snapshot).toEqual({
+        stage: "upsert",
+        truncated: true,
+      });
+      expect(measureJsonByteSize(entry.payload_snapshot)).toBeLessThanOrEqual(
+        SYNC_LOG_LIMITS.maxSnapshotBytes
+      );
+
+      const moderateEntry = buildBoundedSyncLogEntry({
+        userId: "user-bounded-2",
+        action: "sync_failed",
+        deviceInfo: hugeDevice,
+        payloadSnapshot: {
+          stage: "fetch",
+          error: hugeError,
+          errorCode: "PGRST500",
+        },
+      });
+      expect(moderateEntry.payload_snapshot.error.length).toBe(SYNC_LOG_LIMITS.maxErrorChars);
+      expect(moderateEntry.payload_snapshot.errorCode).toBe("PGRST500");
+    });
+
+    test("syncUserData skips Tier 2/3 fallback retries on Postgres 23514 check_violation", async () => {
+      markLocalProgressUpdated();
+      const mockUpsert = vi.fn().mockResolvedValue({
+        error: { code: "23514", message: 'new row violates check constraint "user_progress_notes_size_check"' },
+      });
+      const mockInsert = vi.fn().mockResolvedValue({ error: null });
+      const mockSingle = vi.fn().mockResolvedValue({ data: { bookmarks: [] }, error: null });
+      const mockFrom = vi.fn((table) => {
+        if (table === "user_progress") {
+          return {
+            select: vi.fn().mockReturnValue({ eq: vi.fn().mockReturnValue({ maybeSingle: mockSingle, single: mockSingle }) }),
+            upsert: mockUpsert,
+          };
+        }
+        if (table === "sync_log") {
+          return { insert: mockInsert };
+        }
+        return {};
+      });
+      vi.spyOn(supabaseService, "supabase", "get").mockReturnValue({ from: mockFrom });
+
+      const result = await syncUserData("user-check-23514");
+      expect(result.success).toBe(false);
+      expect(result.error.code).toBe("23514");
+      expect(mockUpsert).toHaveBeenCalledTimes(1);
+      expect(mockInsert).toHaveBeenCalledWith(
+        expect.objectContaining({
+          action: "sync_failed",
+          payload_snapshot: expect.objectContaining({
+            stage: "upsert",
+            errorCode: "23514",
+          }),
+        })
+      );
+    });
+
+    test("syncTrackerData clamps invalid tracks, display modes, and oversized exam date strings", async () => {
+      localStorage.setItem(
+        LOCAL_STORAGE_KEYS.trackerPrefs,
+        JSON.stringify({
+          activeTrack: "invalid_track",
+          countdownDisplayMode: "giant_mode",
+          examDateCse: "2027-02-06-" + "x".repeat(80),
+          examDateDa: "2027-02-07-" + "y".repeat(80),
+          updatedAt: new Date().toISOString(),
+        })
+      );
+
+      const mockTrackerUpsert = vi.fn().mockResolvedValue({ error: null });
+      const mockSingle = vi.fn().mockResolvedValue({ data: null, error: null });
+      const mockFrom = vi.fn((table) => {
+        if (table === "user_tracker") {
+          return {
+            select: vi.fn().mockReturnValue({ eq: vi.fn().mockReturnValue({ maybeSingle: mockSingle, single: mockSingle }) }),
+            upsert: mockTrackerUpsert,
+          };
+        }
+        return {};
+      });
+      vi.spyOn(supabaseService, "supabase", "get").mockReturnValue({ from: mockFrom });
+
+      const result = await syncTrackerData("user-tracker-clamp");
+      expect(result.success).toBe(true);
+      expect(mockTrackerUpsert).toHaveBeenCalledWith(
+        expect.objectContaining({
+          active_track: "cse",
+          countdown_display_mode: "hero",
+          exam_date_cse: expect.stringMatching(/^2027-02-06-/),
+          exam_date_da: expect.stringMatching(/^2027-02-07-/),
+        })
+      );
+      const sentPayload = mockTrackerUpsert.mock.calls[0][0];
+      expect(sentPayload.exam_date_cse.length).toBeLessThanOrEqual(32);
+      expect(sentPayload.exam_date_da.length).toBeLessThanOrEqual(32);
+    });
+  });
+});
+
+describe("cloudSyncManager - Prototype-Key Guards (LOW / INFO-2)", () => {
+  // `JSON.parse` creates an OWN `__proto__` data property, which is exactly the
+  // shape a tampered workspace file or a hostile Supabase row produces.
+  const hasOwn = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+
+  test("filters prototype keys out of merged note maps", () => {
+    const notes = JSON.parse(
+      '{"__proto__":{"text":"polluted"},"constructor":{"prototype":{"polluted":true}},"go:1":"Legit note"}'
+    );
+
+    const result = unionMergeData({ notes }, { notes: {} });
+
+    expect(result.notes["go:1"]).toBe("Legit note");
+    expect(Object.keys(result.notes)).toEqual(["go:1"]);
+    expect(hasOwn(result.notes, "__proto__")).toBe(false);
+    expect(hasOwn(result.notes, "constructor")).toBe(false);
+    expect(Object.getPrototypeOf(result.notes)).toBe(Object.prototype);
+    expect(({}).polluted).toBeUndefined();
+  });
+
+  test("extractTimestampMap drops prototype keys from object and legacy array shapes", () => {
+    const parsed = JSON.parse('{"__proto__":1700000000000,"constructor":2,"go:1":1700000000000}');
+
+    const map = extractTimestampMap(parsed);
+    expect(Object.keys(map)).toEqual(["go:1"]);
+    expect(map["go:1"]).toBe(1700000000000);
+    expect(Object.getPrototypeOf(map)).toBe(Object.prototype);
+
+    expect(Object.keys(extractTimestampMap(["__proto__", "go:2"]))).toEqual(["go:2"]);
+  });
+
+  test("extractQuestionIdArray ignores prototype-id entries", () => {
+    expect(extractQuestionIdArray(["__proto__", "constructor", "go:1"])).toEqual(["go:1"]);
+    expect(extractQuestionIdArray(JSON.parse('{"__proto__":"x","go:2":"y"}'))).toEqual(["go:2"]);
+  });
+
+  test("mergeLwwElementSet never writes prototype keys into removal/timestamp maps", () => {
+    const removed = JSON.parse('{"__proto__":9000}');
+    const solvedAt = JSON.parse('{"__proto__":9000}');
+
+    const merged = mergeLwwElementSet(["__proto__", "go:1"], [], removed, {}, solvedAt, {});
+
+    expect(merged.mergedSolved).toEqual(["go:1"]);
+    expect(Object.keys(merged.mergedRemovals)).toEqual([]);
+    expect(Object.keys(merged.mergedTimestamps)).toEqual(["go:1"]);
+    expect(Object.getPrototypeOf(merged.mergedRemovals)).toBe(Object.prototype);
+    expect(Object.getPrototypeOf(merged.mergedTimestamps)).toBe(Object.prototype);
+  });
+
+  test("filters prototype keys out of merged progress records", () => {
+    const standard = JSON.parse('{"__proto__":{"attempts":9},"go:1":{"attempts":2}}');
+
+    const result = unionMergeData({ progress: {} }, { progress_records: { standard } });
+
+    expect(Object.keys(result.progress_records.standard)).toEqual(["go:1"]);
+    expect(Object.getPrototypeOf(result.progress_records.standard)).toBe(Object.prototype);
+    expect(({}).polluted).toBeUndefined();
+  });
+
+  test("filters prototype keys out of Preparation Tracker merges", () => {
+    const theory = JSON.parse('{"__proto__":{"isCompleted":true},"cse-ds":{"isCompleted":true,"completedAt":"2026-01-01T00:00:00Z"}}');
+    const notes = JSON.parse('{"__proto__":{"text":"polluted"},"cse-ds":{"text":"legit","updatedAt":"2026-01-01T00:00:00Z"}}');
+    const revisions = JSON.parse('{"__proto__":[]}');
+
+    const mergedTheory = mergeTrackerTheory(theory, {});
+    const mergedNotes = mergeTrackerNotes(notes, {});
+    const mergedRevisions = mergeTrackerRevisionsSummary(revisions, {});
+
+    expect(Object.keys(mergedTheory)).toEqual(["cse-ds"]);
+    expect(Object.keys(mergedNotes)).toEqual(["cse-ds"]);
+    expect(hasOwn(mergedRevisions, "__proto__")).toBe(false);
+    for (const merged of [mergedTheory, mergedNotes, mergedRevisions]) {
+      expect(Object.getPrototypeOf(merged)).toBe(Object.prototype);
+    }
+    expect(({}).polluted).toBeUndefined();
   });
 });
 
