@@ -4201,6 +4201,31 @@ describe("evaluateAnswer", () => {
           expect(evaluateAnswer(record, "-0.01")).toEqual({ status: "evaluated", correct: true });
           expect(evaluateAnswer(record, "0.02")).toEqual({ status: "evaluated", correct: false });
         });
+
+        test("evaluates go:44 (GATE CSE 2012 Q12) as MCQ Option B ({epsilon})", () => {
+          const record = {
+            type: "MCQ",
+            answer: "B",
+            tolerance: null,
+          };
+          expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "b")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: false });
+        });
+
+        test("evaluates go:422872 (GATE CSE 2024 Set 2 Q25) as NAT 3 (LNDS distance)", () => {
+          const record = {
+            type: "NAT",
+            answer: 3,
+            tolerance: { abs: 0 },
+          };
+          expect(evaluateAnswer(record, 3)).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "3")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, 4)).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, 2)).toEqual({ status: "evaluated", correct: false });
+        });
       });
     });
   });

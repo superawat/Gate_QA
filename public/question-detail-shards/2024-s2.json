@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T12:38:14.453Z",
+  "generatedAt": "2026-12-01T07:40:16.826Z",
   "shardKey": "2024-s2",
   "yearSetKey": "2024-s2",
   "yearSetIdentity": "cse:2024:set-2",
@@ -1853,15 +1853,19 @@
       "taxonomy": {
         "primary": {
           "subjectSlug": "algorithms",
-          "subjectLabel": "Algorithms",
-          "subtopicSlug": "sorting",
-          "subtopicLabel": "Sorting"
+          "topicSlug": "algorithm-design-techniques",
+          "subtopicSlug": "dynamic-programming",
+          "subjectLabel": "Algorithms"
         },
         "secondary": [],
-        "conceptTags": []
+        "conceptTags": [
+          "longest-non-decreasing-subsequence",
+          "dynamic-programming",
+          "array-distance"
+        ]
       },
       "detailed_solution": {
-        "concept": "gatecse-2024-set2: numerical-answers",
+        "concept": "Algorithms - Dynamic Programming (Longest Non-Decreasing Subsequence)",
         "markdown": "Elements we keep must already be in non-decreasing order; all others can be replaced by suitable values. So\n\ndistance = $n-$ (length of longest non-decreasing subsequence).\n\nIn [2, 5, 3, 1, 4, 2, 6] the longest non-decreasing subsequence is 2, 3, 4, 6 (length 4).\n\nDistance $=7-4=3$ (e.g. [2, 2, 3, 3, 4, 4, 6]).",
         "images": []
       }

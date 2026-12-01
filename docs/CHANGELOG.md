@@ -1,4 +1,49 @@
 # Changelog
+- **30 November 2026 Question Audit & Data Integrity Resolutions (`go:490`, `go:44`, `go:422872`) (DEC-321, 2026-12-01)**:
+  - **1. `go:490` (GATE CSE 2008 Q67, Operating System)**:
+    - *Issue*: Reported by `wwwchirag904@gmail.com` ("Wrong option marked correct").
+    - *Verification*: Confirmed already resolved in **DEC-312 (2026-11-22)** and re-verified in **DEC-317 (2026-11-26)** across all authoritative registries (`data/answers/manual-answers-patch-v1.json`, `data/answers/answers_by_question_uid_v1.json`, `public/data/answers/answers_by_question_uid_v1.json`, `public/data/answers/answers_by_exam_uid_v1.json`, `public/questions-with-answers.json`, `public/question-detail-shards/2008-s0.json`) with **Option B (`24, 24, 24`)** and full 3-level PTE derivation.
+  - **2. `go:44` (GATE CSE 2012 Q12, Theory of Computation)**:
+    - *Issue*: Reported by `dk9555575@gmail.com` ("NFA image is not available for this question.").
+    - *Root Cause*: `public/questions-with-answers.json` and `public/question-detail-shards/2012-s0.json` contained a dead external HTTP hotlink (`http://gatecse.in/w/images/c/c5/2012_12.png`, returning 404).
+    - *Resolution*: Restored the original archived NFA diagram to `public/question-images/go-44-2012-12.png` (8,170 bytes, visually verified), replaced the dead hotlink in `public/questions-with-answers.json` with `/question-images/go-44-2012-12.png` and descriptive `alt` text, and rebuilt `public/question-detail-shards/2012-s0.json`.
+  - **3. `go:422872` (GATE CSE 2024 Set 2 Q25, Algorithms)**:
+    - *Issue*: User reported question appeared under `Sorting` filter instead of `Dynamic Programming`.
+    - *Root Cause*: Noisy GateOverflow tags (`sorting`, `minimum-spanning-tree`, `recurrence-relation`, etc.) caused `precompute-subtopics.mjs` to classify primary subtopic as `sorting` (`Sorting`) rather than `dynamic-programming` (`Dynamic Programming`, Longest Non-Decreasing Subsequence). Additionally, `data/solutions/cse-v1.json` held a mismatched DBMS Join solution (`Join on R.A=S.A`).
+    - *Resolution*: Added curated taxonomy override in `data/taxonomy/curated-question-taxonomy-v1.json` (`algorithms` → `algorithm-design-techniques` → `dynamic-programming`), replaced the mismatched DBMS solution in `data/solutions/cse-v1.json` with a step-by-step LNDS Dynamic Programming derivation (NAT `3`), and rebuilt subtopics, `public/question-detail-shards/2024-s2.json`, and `public/question-search-index.json`.
+  - **Verification**: Added regression tests for `go:44` and `go:422872` in `src/utils/evaluateAnswer.test.js`. `npm run test:unit` (`116` files, `1,648` passed, `6` skipped), `npm run typecheck`, and `npm run qa:validate-data` (`0` errors) all passed.
+- **Phase 6.5 Special Aptitude: Wave 2 Reasoning Detailed Solutions Completion (2,249 / 2,249 Solved, `chunk-apt-wave2-reasoning-01.json`, 18,041 / 36,836 Aptitude Coverage) (DEC-320, 2026-11-26)**:
+  - Authored authentic, concise, strictly to-the-point pedagogical detailed solutions across all 2,249 questions in the 7 Wave 2 Reasoning topics in `public/data/aptitude/reasoning/`:
+    - `blood-relation.json`: 446 / 446 (100%, 18 batches) — operator-by-operator coded relation decoding with gender/generation tracking ($+1$ parent, $0$ sibling/spouse, $-1$ child) and step-by-step relationship chains.
+    - `arithmetic-reasoning.json`: 412 / 412 (100%, 17 batches) — systematic figure counting (1-unit, 2-unit, 3-unit, full bounding figures) and algebraic linear equation derivations.
+    - `word-arrangement.json`: 393 / 393 (100%, 16 batches) — letter-by-letter alphabetical precedence comparisons and sorted dictionary index sequences.
+    - `sitting-arrangement.json`: 306 / 306 (100%, 13 batches) — clue-by-clue linear/circular seating deductions and standard dice opposite-face rules (two-common-face & clockwise rotation).
+    - `mathematical-operations.json`: 262 / 262 (100%, 11 batches) — operator substitution with strict BODMAS/PEMDAS evaluation and pattern-decoding formulas.
+    - `word-formation.json`: 232 / 232 (100%, 10 batches) — parent-word letter frequency checks, prefix/suffix/anagram rules, and semantic analogies.
+    - `missing-number.json`: 198 / 198 (100%, 8 batches) — row-wise, column-wise, and geometric diagram mathematical relations.
+  - Orchestrated via `scripts/pipeline/workflow_wave2_reasoning.py` across 93 batches (`data/solutions/chunks/aptitude/batches_wave2_reasoning/`), consolidated via `scripts/pipeline/merge_wave2_reasoning.py` into `data/solutions/chunks/aptitude/chunk-apt-wave2-reasoning-01.json`, and ingested into `public/data/aptitude/reasoning/*.json`.
+  - Structural audit confirmed 2,249 / 2,249 solutions with 0 short stubs (< 40 chars); `npm run qa:validate-aptitude` passed (`36,836` questions validated), `npm run typecheck` passed, and `npm run test:unit` passed (`116` test files, `1,646` tests passed, `6` skipped).
+- **Phase 6.5 Special Aptitude: Wave 3 Reasoning Detailed Solutions Completion (2,896 / 2,896 Solved, `chunk-apt-wave3-reasoning-01.json`, 15,792 / 36,836 Aptitude Coverage) (DEC-319, 2026-11-26)**:
+  - Authored and verified authentic, concise, strictly to-the-point pedagogical detailed solutions for all 2,896 questions across all 4 Wave 3 Reasoning topics in `public/data/aptitude/reasoning/`:
+    - `coding-decoding.json`: 982 / 982 (100%, 40 batches) — forward/backward positional shifts, complementary opposite pairs ($A \leftrightarrow Z$, sum $= 27$), internal alphabetical sorting/reversals, numeric positional encodings, and cross-sentence code isolation.
+    - `statement-and-conclusion.json`: 691 / 691 (100%, 28 batches) — formal set-theoretic / Euler-Venn propositions ($A \subseteq B$, $B \cap C \neq \emptyset$, $C \cap D = \emptyset$), individual conclusion evaluation with counterexamples and complementary $I$/$E$ pair checks.
+    - `odd-one-out.json`: 586 / 586 (100%, 24 batches) — letter cluster step differences, arithmetic properties (squares/cubes/primes/divisibility), and semantic category classification.
+    - `miscellaneous.json`: 637 / 637 (100%, 26 batches) — embedded figures/spatial patterns (preserving `[Image: ...]` references in `scripts/pipeline/prepare_wave3_reasoning.py`), mirror/paper-folding symmetries, and operator/symbol equations.
+  - Orchestrated via `scripts/pipeline/workflow_wave3_reasoning.py` across 118 batches (`data/solutions/chunks/aptitude/batches_wave3_reasoning/`), consolidated via `scripts/pipeline/merge_wave3_reasoning.py` into `data/solutions/chunks/aptitude/chunk-apt-wave3-reasoning-01.json`, and ingested into `public/data/aptitude/reasoning/*.json`.
+  - Structural & quality audit confirmed 2,896 / 2,896 solutions with 0 stubs and 0 answer-key mismatches; `npm run qa:validate-aptitude` passed (`36,836` questions validated), `npm run typecheck` passed, and `npm run test:unit` passed (`116` test files, `1,646` tests passed, `6` skipped).
+- **Scoped Question Data Correction Pipeline & Agent Skill Routing (DEC-318, 2026-11-26)**:
+  - **Motivation**: Prevent single-question discrepancy fixes from triggering full multi-branch/CSE shard rebuilds (which overwrote downstream fixes such as `me-2017-s2.json` Q59 options `1/4, 1/3, 1/2` from raw `01-Apr, 01-Mar, 01-Feb` and created diff churn across unrelated shards).
+  - **Skill & Agent Routing**:
+    - Created `.agents/skills/question-data-pipeline/SKILL.md` with track-by-track routing (`go:`, `isro:`, `ec/ee/me/ce:`, `da:`, `APT-`), upstream source-of-truth rules, solution override priority, and verification gates.
+    - Updated `AGENTS.md` and `.agents/AGENTS.md` (Sections 1 and 5/6) so every agent session is immediately routed to `question-data-pipeline` and scoped rebuild commands.
+    - Updated `docs/QUESTION_DATA_CORRECTION_RUNBOOK.md` with the scoped multi-branch rebuild workflow.
+  - **Pipeline Script Upgrades**:
+    - Added `--branch` / `--shard` / `--include-cse` flags and change-only `answers_by_question_uid_v1.json` saving to `scripts/pipeline/build-branch-shards.mjs`.
+    - Added `--shard` / `--branch` / `--force-v1` scoping to `scripts/pipeline/enrich-shards-with-solutions.mjs`.
+    - Added `--branch` scoping to `scripts/pipeline/build-branch-search-indices.mjs`.
+    - Extended `scripts/pipeline/patch-question-answer.mjs` to support CSE `--solution` updates and multi-branch (`ec`/`ee`/`me`/`ce`/`pp`) dual-keys, upstream `audit/` updates, `data/solutions/{branch}-v1.json`, and scoped `--rebuild`.
+    - Backported `"1/4", "1/3", "1/2", "1"` into `audit/me/raw-me-2017-s2.json` (`qNum: 59`).
+  - **Verification**: Expanded `scripts/pipeline/patch-question-answer.test.js` to test multi-branch patching and scoped CLI flag parsing.
 - **26 November 2026 Question Audit & Data Integrity Resolutions (`go:411890`, `isro:cs:2020:q20`, `go:490`, `ec:2014:q21-s3`) (DEC-317, 2026-11-26)**:
   - **1. `go:411890` (GATE CH 2023 GA Q3, General Aptitude)**:
     - *Issue*: Reported by `isaheliroy@gmail.com` ("wrong sltn given").

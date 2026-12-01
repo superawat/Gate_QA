@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2026-10-11",
+  "updatedAt": "2026-12-01",
   "description": "Curated multi-level question taxonomy assignments for GATE CSE (pilot cross-topic indexing)",
   "questions": {
     "go:333214": {
@@ -124,6 +124,25 @@
       },
       "rationale": "GATE CSE 2026 Set 2 Q53 tests conditional probability P(E1 | E2) of obtaining at least two heads in tosses {2, 4, 6} given equal heads and tails in tosses {1, 2, 3, 5} for an unbiased 6-toss coin experiment. Belongs to Engineering Mathematics (Probability & Statistics / Conditional Probability).",
       "syllabusRef": "GATE CSE Section 1 (Engineering Mathematics / Probability and Statistics)"
+    },
+    "go:422872": {
+      "question_uid": "go:422872",
+      "exam_uid": "cse:2024:set2:main:q25",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "algorithms",
+          "topicSlug": "algorithm-design-techniques",
+          "subtopicSlug": "dynamic-programming"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "longest-non-decreasing-subsequence",
+          "dynamic-programming",
+          "array-distance"
+        ]
+      },
+      "rationale": "GATE CSE 2024 Set 2 Q25 computes the minimum replacements to make an array non-decreasing, which equals n minus the length of the Longest Non-Decreasing Subsequence (LNDS) — a classic Dynamic Programming problem.",
+      "syllabusRef": "GATE CSE Algorithms (Algorithm Design: Dynamic Programming)"
     }
   }
 }
