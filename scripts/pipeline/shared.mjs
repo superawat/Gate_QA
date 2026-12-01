@@ -76,3 +76,49 @@ export async function fetchTextWithRetry(
 
     throw new Error(`Unreachable retry state for ${url}`);
 }
+
+/**
+ * Parses shared scoping CLI flags (`--branch`, `--shard`, `--include-cse`, `--force-v1`)
+ * for pipeline build and enrichment scripts.
+ */
+export function parsePipelineScopeArgs(argv = process.argv.slice(2)) {
+    const branches = new Set();
+    const shards = new Set();
+    let includeCse = false;
+    let forceV1 = false;
+
+    const addItems = (raw, targetSet, normalizeFn) => {
+        String(raw || "")
+            .split(",")
+            .map((s) => normalizeFn(s.trim().toLowerCase()))
+            .filter(Boolean)
+            .forEach((item) => targetSet.add(item));
+    };
+
+    for (let i = 0; i < argv.length; i += 1) {
+        const arg = argv[i];
+        if (arg === "--include-cse") {
+            includeCse = true;
+        } else if (arg === "--force-v1") {
+            forceV1 = true;
+        } else if (arg.startsWith("--branch=")) {
+            addItems(arg.slice("--branch=".length), branches, (s) => s);
+        } else if (arg === "--branch" && argv[i + 1]) {
+            addItems(argv[++i], branches, (s) => s);
+        } else if (arg.startsWith("--shard=")) {
+            addItems(arg.slice("--shard=".length), shards, (s) => s.replace(/\.json$/i, ""));
+        } else if (arg === "--shard" && argv[i + 1]) {
+            addItems(argv[++i], shards, (s) => s.replace(/\.json$/i, ""));
+        }
+    }
+
+    const isScoped = branches.size > 0 || shards.size > 0;
+    return {
+        branches,
+        shards,
+        isScoped,
+        includeCse,
+        runCse: includeCse || !isScoped,
+        forceV1,
+    };
+}

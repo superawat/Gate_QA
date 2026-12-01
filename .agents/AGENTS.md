@@ -10,6 +10,7 @@ This document outlines core principles, architecture standards, and the LLM memo
 Before doing research or writing code:
 1. **Read `.llm-memory/INDEX.md`**: Snapshots of project topology, recent decisions, progress, and UI/pipeline patterns.
 2. **Check `.agents/skills/`**:
+   - `question-data-pipeline/`: **Mandatory workflow for ANY question discrepancy** (wrong answer key, MCQ/MSQ/NAT/MTA type conversion, broken stem/LaTeX/options/diagrams, mismatched detailed solution, or taxonomy fix across CSE, DA, ISRO, EC/EE/ME/CE, and Special Aptitude).
    - `supabase/`: Guidelines and rules for Supabase SDK, Auth, and Cloud Sync.
    - `supabase-postgres-best-practices/`: SQL performance, indexing, and Row Level Security (RLS) standards.
    - `baseline-ui/`: Anti-slop UI standards, high information density, tabular numbers, and fast interactions.
@@ -82,9 +83,11 @@ Before doing research or writing code:
 
 ## 6. Question & Answer Maintenance Protocol
 
-Whenever fixing question answers, converting question types (MCQ/MSQ/NAT/MTA), repairing formulas/options, or resolving taxonomy/diagram issues:
-1. **Follow the Runbook & Resolution Plan**: Refer to [`docs/QUESTION_DATA_CORRECTION_RUNBOOK.md`](file:///docs/QUESTION_DATA_CORRECTION_RUNBOOK.md) and [`docs/QUESTION_JSON_RESOLUTION_PLAN.md`](file:///docs/QUESTION_JSON_RESOLUTION_PLAN.md) for the 6-phase protocol, 6 JSON problem archetypes, and exact file checklists.
-2. **Patch Authoritative Store**: Always update `data/answers/manual-answers-patch-v1.json`, `answers_by_question_uid_v1.json` (both `data/` and `public/data/`), runtime answer indices (`public/data/answers/`), and `public/questions-with-answers.json`.
-3. **Rebuild Static Shards**: Run `node scripts/precompute-subtopics.mjs && node scripts/build-public-artifacts.mjs`.
-4. **Add Regression Tests**: Add test cases in `src/utils/evaluateAnswer.test.js` and verify with `npm run test:unit`.
-5. **Sync Memory & Changelog**: Log changes in `docs/CHANGELOG.md`, `.llm-memory/decisions.md` (DEC-XXX), `.llm-memory/progress.md`, and `.llm-memory/bugs.md`.
+Whenever fixing question answers, converting question types (MCQ/MSQ/NAT/MTA), repairing formulas/options, resolving mismatched detailed solutions, or fixing taxonomy/diagram issues (including user reports in `plan/.../*.md`):
+1. **Load the Pipeline Skill First**: Read [`.agents/skills/question-data-pipeline/SKILL.md`](file:///.agents/skills/question-data-pipeline/SKILL.md), [`docs/QUESTION_DATA_CORRECTION_RUNBOOK.md`](file:///docs/QUESTION_DATA_CORRECTION_RUNBOOK.md), and [`docs/QUESTION_JSON_RESOLUTION_PLAN.md`](file:///docs/QUESTION_JSON_RESOLUTION_PLAN.md) before editing any question data.
+2. **Use Automation & Fix Upstream Sources**: Prefer `node scripts/pipeline/patch-question-answer.mjs` for answer/type/solution patches. Always fix the authoritative upstream source (`audit/{branch}/...` for EC/EE/ME/CE, `public/questions-with-answers.json` + `data/answers/` + `data/solutions/cse-v1.json` for CSE, `data/isro/` + `public/data/isro/` for ISRO), never only downstream shards.
+3. **Scoped Rebuilds Only (No Global Churn)**:
+   - CSE/GA: `node scripts/precompute-subtopics.mjs && node scripts/build-public-artifacts.mjs` (or `node scripts/pipeline/enrich-shards-with-solutions.mjs --shard=<shardKey> --force-v1` when updating only a solution).
+   - EC/EE/ME/CE: `node scripts/pipeline/build-branch-shards.mjs --shard=<branch>-<year>-s<set>` + `enrich-shards-with-solutions.mjs --shard=<branch>-<year>-s<set> --force-v1` + `build-branch-search-indices.mjs --branch=<branch>`. Never run unscoped `build-branch-shards.mjs` for single-question fixes.
+4. **Verify Scope & Regression Tests**: Check `git status --short` / `git diff --stat` for unintended shard changes, add regression tests in `src/utils/evaluateAnswer.test.js`, and run `npm run test:unit` and `npm run typecheck`.
+5. **Sync Memory & Changelog**: Log changes in `docs/CHANGELOG.md` (`DEC-XXX`), `.llm-memory/decisions.md`, `.llm-memory/progress.md`, `.llm-memory/bugs.md`, `.llm-memory/INDEX.md`, and the source issue file.

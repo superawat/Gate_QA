@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { fetchTextWithRetry } from "./shared.mjs";
+import { fetchTextWithRetry, parsePipelineScopeArgs } from "./shared.mjs";
 
 describe("pipeline shared helpers", () => {
   beforeEach(() => {
@@ -52,5 +52,23 @@ describe("pipeline shared helpers", () => {
 
     expect(global.fetch).toHaveBeenCalledTimes(2);
     expect(logger.warn).toHaveBeenCalledTimes(1);
+  });
+
+  test("parsePipelineScopeArgs isolates target branch, shard, and override flags", () => {
+    const shardOpts = parsePipelineScopeArgs(["--shard=ec-2014-s3.json"]);
+    expect(shardOpts.isScoped).toBe(true);
+    expect(shardOpts.runCse).toBe(false);
+    expect(Array.from(shardOpts.shards)).toEqual(["ec-2014-s3"]);
+
+    const enrichOpts = parsePipelineScopeArgs(["--shard", "2023-additional", "--force-v1", "--branch=cse,ec"]);
+    expect(enrichOpts.forceV1).toBe(true);
+    expect(enrichOpts.isScoped).toBe(true);
+    expect(Array.from(enrichOpts.shards)).toEqual(["2023-additional"]);
+    expect(Array.from(enrichOpts.branches)).toEqual(["cse", "ec"]);
+
+    const defaultOpts = parsePipelineScopeArgs([]);
+    expect(defaultOpts.isScoped).toBe(false);
+    expect(defaultOpts.runCse).toBe(true);
+    expect(defaultOpts.forceV1).toBe(false);
   });
 });

@@ -446,8 +446,14 @@ Whenever modifying question data:
   - When updating stems or formulas, update `preview` and `searchText` in `public/data/{branch}/search-index.json` (or run `node scripts/pipeline/build-branch-search-indices.mjs`).
 - **Git Timestamp Churn Mitigation**:
   - `build-branch-shards.mjs` stamps `generatedAt: new Date().toISOString()` across all branch shards. Always revert unchanged shards whose only difference is `generatedAt` (`git checkout public/question-detail-shards/{branch}/...`) to maintain a clean git working tree.
-- **Rebuild Workflow**:
-  ```bash
+- **Scoped Rebuild Workflow (Mandatory for targeted question fixes — avoids touching unrelated shards)**:
+  ```powershell
+  node scripts/pipeline/build-branch-shards.mjs --shard=<branch>-<year>-s<set>
+  node scripts/pipeline/enrich-shards-with-solutions.mjs --shard=<branch>-<year>-s<set> --force-v1
+  node scripts/pipeline/build-branch-search-indices.mjs --branch=<branch>
+  ```
+- **Full Rebuild Workflow (Only for pipeline-wide batch releases)**:
+  ```powershell
   node scripts/pipeline/build-branch-shards.mjs
   node scripts/pipeline/patch-authentic-solutions.mjs
   node scripts/pipeline/enrich-shards-with-solutions.mjs

@@ -121,7 +121,11 @@ export function patchQuestionAnswer(options, rootDir = process.cwd()) {
   const isIsro = uid.startsWith("isro:");
   const isCse = uid.startsWith("go:");
   const isDa = uid.startsWith("da:");
-  const isBranch = uid.startsWith("pp:");
+  const branchMatch = uid.match(/^(?:pp:)?(ec|ee|me|ce):(\d{4}):(?:(ga):)?q(\d+)(?:-s(\d+))?$/i);
+  const isBranch = Boolean(branchMatch);
+  const branchName = branchMatch ? branchMatch[1].toLowerCase() : null;
+  const branchYear = branchMatch ? branchMatch[2] : null;
+  const branchSet = branchMatch?.[5] ? Number(branchMatch[5]) : 1;
 
   // Auto-detect existing record to preserve type or exam_uid if not explicitly specified
   const manualPatchPath = path.join(rootDir, "data/answers/manual-answers-patch-v1.json");
@@ -192,6 +196,18 @@ export function patchQuestionAnswer(options, rootDir = process.cwd()) {
   safeWriteJson(manualPatchPath, manualPatchData, dryRun);
   modifiedFiles.push("data/answers/manual-answers-patch-v1.json");
 
+  // 1b. If multi-branch, also register dual key (bare + pp:) in manual-answers-patch-v1.json & answers_by_question_uid_v1.json
+  const branchDualUid = isBranch
+    ? (uid.startsWith("pp:") ? uid.slice(3) : `pp:${uid}`)
+    : null;
+  if (branchDualUid) {
+    manualPatchData.records_by_question_uid[branchDualUid] = patchRecord;
+    manualPatchData.stats = {
+      records: Object.keys(manualPatchData.records_by_question_uid).length,
+    };
+    safeWriteJson(manualPatchPath, manualPatchData, dryRun);
+  }
+
   // 2. Update data/answers/answers_by_question_uid_v1.json & public/data/answers/answers_by_question_uid_v1.json
   const answerRecord = {
     answer_uid: answerUid,
@@ -217,8 +233,10 @@ export function patchQuestionAnswer(options, rootDir = process.cwd()) {
     if (data) {
       if (data.records_by_question_uid) {
         data.records_by_question_uid[uid] = answerRecord;
+        if (branchDualUid) data.records_by_question_uid[branchDualUid] = answerRecord;
       } else {
         data[uid] = answerRecord;
+        if (branchDualUid) data[branchDualUid] = answerRecord;
       }
       safeWriteJson(fullPath, data, dryRun);
       modifiedFiles.push(relPath);
@@ -357,13 +375,92 @@ export function patchQuestionAnswer(options, rootDir = process.cwd()) {
         modifiedFiles.push("public/questions-with-answers.json");
       }
     }
+
+    // 6e. Update data/solutions/cse-v1.json if --solution is provided
+    if (options.solution) {
+      const cseSolRel = "data/solutions/cse-v1.json";
+      const cseSolPath = path.join(rootDir, cseSolRel);
+      const cseSol = safeReadJson(cseSolPath);
+      if (cseSol) {
+        const solMap = cseSol.solutions || cseSol;
+        solMap[uid] = {
+          question_uid: uid,
+          verified_answer: finalAnswer,
+          concept_summary: options.concept || solMap[uid]?.concept_summary || "Detailed Solution",
+          solution_markdown: options.solution,
+        };
+        safeWriteJson(cseSolPath, cseSol, dryRun);
+        modifiedFiles.push(cseSolRel);
+      }
+    }
+  } else if (isBranch) {
+    // 6f. Update upstream raw audit JSON (rawAnswer / tolerance) & data/solutions/{branch}-v1.json
+    const rawCandidates = [
+      `audit/${branchName}/raw-${branchName}-${branchYear}-s${branchSet}.json`,
+      `audit/${branchName}/raw-${branchName}-${branchYear}.json`,
+    ];
+    for (const relPath of rawCandidates) {
+      const fullPath = path.join(rootDir, relPath);
+      const rawData = safeReadJson(fullPath);
+      if (rawData && Array.isArray(rawData.questions)) {
+        const isGa = Boolean(branchMatch[3]);
+        const targetQNum = isGa && rawData.questions.length === 65
+          ? 55 + Number(branchMatch[4])
+          : Number(branchMatch[4]);
+        const q = rawData.questions.find((item) => Number(item.qNum) === targetQNum);
+        if (q) {
+          q.type = type;
+          if (type === "MCQ" && typeof finalAnswer === "string") {
+            const idx = ["A", "B", "C", "D", "E"].indexOf(finalAnswer.toUpperCase());
+            if (idx >= 0) q.rawAnswer = idx;
+          } else if (finalAnswer !== undefined) {
+            q.rawAnswer = finalAnswer;
+          }
+          if (tolerance !== undefined) {
+            q.tolerance = tolerance;
+          }
+          safeWriteJson(fullPath, rawData, dryRun);
+          modifiedFiles.push(relPath);
+        }
+        break;
+      }
+    }
+
+    if (options.solution) {
+      const solRel = `data/solutions/${branchName}-v1.json`;
+      const solPath = path.join(rootDir, solRel);
+      const solData = safeReadJson(solPath);
+      if (solData) {
+        const solMap = solData.solutions || solData;
+        const solKey = solMap[uid] ? uid : (branchDualUid && solMap[branchDualUid] ? branchDualUid : uid);
+        solMap[solKey] = {
+          ...(solMap[solKey] || {}),
+          question_uid: solKey,
+          verified_answer: finalAnswer,
+          tolerance,
+          concept_summary: options.concept || solMap[solKey]?.concept_summary || `${branchName.toUpperCase()} Core Engineering`,
+          solution_markdown: options.solution,
+        };
+        safeWriteJson(solPath, solData, dryRun);
+        modifiedFiles.push(solRel);
+      }
+    }
   }
 
-  // 7. Trigger static artifact rebuild if requested
+  // 7. Trigger scoped static artifact rebuild if requested
   if (options.rebuild && !dryRun) {
-    console.log("\n[rebuild] Triggering artifact build pipeline...");
-    execSync("node scripts/precompute-subtopics.mjs", { cwd: rootDir, stdio: "inherit" });
-    execSync("node scripts/build-public-artifacts.mjs", { cwd: rootDir, stdio: "inherit" });
+    console.log("\n[rebuild] Triggering scoped artifact build pipeline...");
+    if (isBranch) {
+      const shardKey = `${branchName}-${branchYear}-s${branchSet}`;
+      execSync(`node scripts/pipeline/build-branch-shards.mjs --shard=${shardKey}`, { cwd: rootDir, stdio: "inherit" });
+      execSync(`node scripts/pipeline/enrich-shards-with-solutions.mjs --shard=${shardKey} --force-v1`, { cwd: rootDir, stdio: "inherit" });
+      execSync(`node scripts/pipeline/build-branch-search-indices.mjs --branch=${branchName}`, { cwd: rootDir, stdio: "inherit" });
+    } else if (isIsro) {
+      console.log("[rebuild] ISRO bank reads directly from public/data/isro/*.json — no shard rebuild needed.");
+    } else {
+      execSync("node scripts/precompute-subtopics.mjs", { cwd: rootDir, stdio: "inherit" });
+      execSync("node scripts/build-public-artifacts.mjs", { cwd: rootDir, stdio: "inherit" });
+    }
   }
 
   return {

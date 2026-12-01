@@ -11,12 +11,15 @@
  * 4. Ensures all static shards are valid JSON under 250 KB uncompressed.
  *
  * Usage:
- *   node scripts/pipeline/build-branch-shards.mjs
+ *   node scripts/pipeline/build-branch-shards.mjs                     # Full rebuild (all branches + CSE)
+ *   node scripts/pipeline/build-branch-shards.mjs --branch=ec         # Rebuild only EC shards
+ *   node scripts/pipeline/build-branch-shards.mjs --shard=ec-2014-s3  # Rebuild only ec-2014-s3.json
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parsePipelineScopeArgs } from "./shared.mjs";
 import { synthesizeMissingSolution } from "./solution-synthesizer-helper.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -189,7 +192,13 @@ function loadAnswersRegistry() {
   return answersData;
 }
 
-function saveAnswersRegistry(answersData) {
+function saveAnswersRegistry(answersData, previousSnapshot = null) {
+  const nextRecordsSnapshot = JSON.stringify(answersData.records_by_question_uid);
+  if (previousSnapshot && previousSnapshot === nextRecordsSnapshot) {
+    console.log(`⚡ Authoritative answers unchanged (${Object.keys(answersData.records_by_question_uid).length} records)`);
+    return;
+  }
+
   answersData.generated_at = new Date().toISOString();
   answersData.stats = { total_records: Object.keys(answersData.records_by_question_uid).length };
 
@@ -201,8 +210,9 @@ function saveAnswersRegistry(answersData) {
   console.log(`📁 Updated authoritative answers: ${ANSWERS_DATA_PATH} (${answersData.stats.total_records} records)`);
 }
 
-async function buildNewBranchShards() {
+async function buildNewBranchShards(cliOpts = { branches: new Set(), shards: new Set(), isScoped: false }) {
   const answersData = loadAnswersRegistry();
+  const previousAnswersSnapshot = JSON.stringify(answersData.records_by_question_uid || {});
   let totalShardsBuilt = 0;
   let totalQuestionsBuilt = 0;
 
@@ -216,7 +226,13 @@ async function buildNewBranchShards() {
     }
   }
 
-  for (const branch of BRANCHES) {
+  const targetBranches = cliOpts.branches?.size
+    ? BRANCHES.filter((b) => cliOpts.branches.has(b))
+    : cliOpts.shards?.size
+    ? BRANCHES.filter((b) => Array.from(cliOpts.shards).some((s) => s.startsWith(`${b}-`)))
+    : BRANCHES;
+
+  for (const branch of targetBranches) {
     const auditDir = path.join(AUDIT_DIR, branch);
     if (!fs.existsSync(auditDir)) continue;
 
@@ -238,6 +254,9 @@ async function buildNewBranchShards() {
       const year = rawData.year;
       const set = rawData.set || 1;
       const shardKey = `${branch}-${year}-s${set}`;
+      if (cliOpts.shards?.size && !cliOpts.shards.has(shardKey.toLowerCase())) {
+        continue;
+      }
       const yearSetKey = `${branch}-${year}-s${set}`;
       const yearSetIdentity = `${branch}:${year}:set-${set}`;
       const totalQuestionsInPaper = rawData.questions?.length || 0;
@@ -380,29 +399,37 @@ async function buildNewBranchShards() {
     }
   }
 
-  saveAnswersRegistry(answersData);
+  saveAnswersRegistry(answersData, previousAnswersSnapshot);
   return { totalShardsBuilt, totalQuestionsBuilt };
 }
 
 async function main() {
+  const cliOpts = parsePipelineScopeArgs();
   console.log(`========================================================`);
   console.log(`🚀 [PHASE 5 BUILD] Static Shards & Taxonomy Isolation`);
+  if (cliOpts.isScoped) {
+    console.log(`🎯 [SCOPED] Branches: ${cliOpts.branches.size ? Array.from(cliOpts.branches).join(",") : "auto"} | Shards: ${cliOpts.shards.size ? Array.from(cliOpts.shards).join(",") : "all"}`);
+  }
   console.log(`========================================================\n`);
 
   fs.mkdirSync(SHARDS_DIR, { recursive: true });
 
-  // 1. Enrich existing CSE shards with detailed solutions
-  await attachSolutionsToCseShards();
+  // 1. Enrich existing CSE shards with detailed solutions (only on full rebuild or --include-cse)
+  if (cliOpts.runCse) {
+    await attachSolutionsToCseShards();
+  }
 
-  // 2. Build new branch shards (EC, EE, ME, CE)
-  const result = await buildNewBranchShards();
+  // 2. Build branch shards (EC, EE, ME, CE)
+  const result = await buildNewBranchShards(cliOpts);
 
   console.log(`\n========================================================`);
   console.log(`🎉 [PHASE 5 COMPLETE] Built ${result.totalShardsBuilt} new shards (${result.totalQuestionsBuilt} questions)`);
   console.log(`========================================================\n`);
 }
 
-main().catch((err) => {
-  console.error("[FATAL]", err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error("[FATAL]", err);
+    process.exit(1);
+  });
+}

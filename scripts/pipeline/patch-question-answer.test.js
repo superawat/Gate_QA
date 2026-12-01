@@ -66,6 +66,7 @@ describe("patch-question-answer CLI and utility", () => {
       uid: "go:422811",
       answer: "D",
       type: "MCQ",
+      solution: "Test derivation",
       dryRun: true,
     });
 
@@ -74,5 +75,23 @@ describe("patch-question-answer CLI and utility", () => {
     expect(result.type).toBe("MCQ");
     expect(result.modifiedFiles).toContain("data/answers/manual-answers-patch-v1.json");
     expect(result.modifiedFiles).toContain("public/questions-with-answers.json");
+    expect(result.modifiedFiles).toContain("data/solutions/cse-v1.json");
+  });
+
+  test("patchQuestionAnswer dry-run detects multi-branch audit and solution files", () => {
+    const result = patchQuestionAnswer({
+      uid: "ec:2014:q21-s3",
+      answer: "0",
+      type: "NAT",
+      tolerance: { lower: -0.01, upper: 0.01 },
+      solution: "Updated Laplace derivation",
+      dryRun: true,
+    });
+
+    expect(result.uid).toBe("ec:2014:q21-s3");
+    expect(result.modifiedFiles).toContain("audit/ec/raw-ec-2014-s3.json");
+    expect(result.modifiedFiles).toContain("data/solutions/ec-v1.json");
+    expect(result.modifiedFiles).toContain("data/answers/answers_by_question_uid_v1.json");
+    expect(result.modifiedFiles).toContain("public/data/answers/answers_by_question_uid_v1.json");
   });
 });

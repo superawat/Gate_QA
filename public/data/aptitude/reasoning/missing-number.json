@@ -29,7 +29,8 @@
       "originalQNum": "1",
       "topic": "Missing Number",
       "catalogId": "43d57fde14a9cb6b"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise. In each column, the number in the third row is obtained from the numbers in the first and second rows according to the relation:\n$$\\text{Row 3} = 2 \\times (\\text{Row 1} + \\text{Row 2}) + 6$$\n\nRearranging to find the missing value in the second row:\n$$\\text{Row 2} = \\frac{\\text{Row 3} - 6}{2} - \\text{Row 1}$$\n\n- **Column 1:**\n  $$2 \\times (4 + 15) + 6 = 2 \\times 19 + 6 = 38 + 6 = 44$$\n\n- **Column 3:**\n  $$2 \\times (6 + 21) + 6 = 2 \\times 27 + 6 = 54 + 6 = 60$$\n\n- **Column 2:**\n  $$\\text{Row 2} = \\frac{68 - 6}{2} - 7 = \\frac{62}{2} - 7 = 31 - 7 = 24$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6776",
@@ -61,7 +62,8 @@
       "originalQNum": "1",
       "topic": "Missing Number",
       "catalogId": "066343bff8a36c13"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, add the first two numbers together, and then add the number obtained by reversing the digits of that sum to find the third number:\n$$\\text{Sum} = \\text{Col 1} + \\text{Col 2}, \\quad \\text{Col 3} = \\text{Sum} + \\text{Reverse}(\\text{Sum})$$\n\n- **Row 1:**\n  $$\\text{Sum} = 23 + 5 = 28$$\n  $$\\text{Reverse}(28) = 82 \\implies 28 + 82 = 110$$\n\n- **Row 2:**\n  $$\\text{Sum} = 56 + 9 = 65$$\n  $$\\text{Reverse}(65) = 56 \\implies 65 + 56 = 121$$\n\n- **Row 3:**\n  $$\\text{Sum} = 49 + 3 = 52$$\n  $$\\text{Reverse}(52) = 25 \\implies 52 + 25 = 77$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6777",
@@ -93,7 +95,8 @@
       "originalQNum": "1",
       "topic": "Missing Number",
       "catalogId": "7dc9f13c2dfc357c"
-    }
+    },
+    "detailed_solution": "The pattern operates across each triplet $(A, B, C)$. The third number is obtained by subtracting three times the second number from the first number:\n$$C = A - 3B$$\n\n- **First set $(16, 4, 4)$:**\n  $$16 - (3 \\times 4) = 16 - 12 = 4$$\n\n- **Second set $(30, 5, 15)$:**\n  $$30 - (3 \\times 5) = 30 - 15 = 15$$\n\n- **Third set $(8, 2, ?)$:**\n  $$? = 8 - (3 \\times 2) = 8 - 6 = 2$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6778",
@@ -125,7 +128,8 @@
       "originalQNum": "1",
       "topic": "Missing Number",
       "catalogId": "ee147ac4ddd05f37"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise. In each column, the middle number ($\\text{Row 2}$) is obtained by multiplying the third row number by one less than the first row number:\n$$\\text{Row 2} = (\\text{Row 1} - 1) \\times \\text{Row 3}$$\n\n- **Column 1:**\n  $$(6 - 1) \\times 8 = 5 \\times 8 = 40$$\n\n- **Column 2:**\n  $$(21 - 1) \\times 25 = 20 \\times 25 = 500$$\n\n- **Column 3:**\n  $$? = (14 - 1) \\times 7 = 13 \\times 7 = 91$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6779",
@@ -157,7 +161,8 @@
       "originalQNum": "1",
       "topic": "Missing Number",
       "catalogId": "3f2776639a58b659"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the middle number is three times the sum of the first and third numbers:\n$$\\text{Middle Term} = 3 \\times (\\text{First Term} + \\text{Third Term})$$\n\n- **First row:**\n  $$3 \\times (5 + 8) = 3 \\times 13 = 39$$\n\n- **Second row:**\n  $$3 \\times (7 + 5) = 3 \\times 12 = 36$$\n\n- **Third row:**\n  $$? = 3 \\times (11 + 9) = 3 \\times 20 = 60$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6780",
@@ -189,7 +194,8 @@
       "originalQNum": "1",
       "topic": "Missing Number",
       "catalogId": "120e6d166f59ab63"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by multiplying half of the first number by the second number:\n$$\\text{Third Term} = \\left(\\frac{\\text{First Term}}{2}\\right) \\times \\text{Second Term}$$\n\n- **First row:**\n  $$\\left(\\frac{24}{2}\\right) \\times 9 = 12 \\times 9 = 108$$\n\n- **Second row:**\n  $$\\left(\\frac{38}{2}\\right) \\times 5 = 19 \\times 5 = 95$$\n\n- **Third row:**\n  $$? = \\left(\\frac{12}{2}\\right) \\times 17 = 6 \\times 17 = 102$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6781",
@@ -221,7 +227,8 @@
       "originalQNum": "1",
       "topic": "Series",
       "catalogId": "e0ed8731a8c93796"
-    }
+    },
+    "detailed_solution": "The sequence follows a recursive doubling pattern with a constant subtraction of $1$:\n$$T_{n} = 2 \\times T_{n-1} - 1$$\n\n- $9 \\times 2 - 1 = 18 - 1 = 17$\n- $17 \\times 2 - 1 = 34 - 1 = 33$\n- $33 \\times 2 - 1 = 66 - 1 = 65$\n- $65 \\times 2 - 1 = 130 - 1 = 129$\n- $? = 129 \\times 2 - 1 = 258 - 1 = 257$\n\nAlternatively, the successive differences double at each step:\n- $17 - 9 = 8 = 2^3$\n- $33 - 17 = 16 = 2^4$\n- $65 - 33 = 32 = 2^5$\n- $129 - 65 = 64 = 2^6$\n- $? = 129 + 128 = 257 \\quad (\\text{where } 128 = 2^7)$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6782",
@@ -459,7 +466,8 @@
         "topic": "Series",
         "catalogId": "50674b9e15cfe30b"
       }
-    ]
+    ],
+    "detailed_solution": "The sequence of boxes contains six elements distributed among the four corners and two central vertical positions. The sequence alternates between two transformation steps:\n\n1. **Step $1 \\to 2$ and Step $3 \\to 4$:**\n   - The four corner elements rotate counter-clockwise by one position:\n     $$\\text{Top-Right} \\to \\text{Top-Left} \\to \\text{Bottom-Left} \\to \\text{Bottom-Right} \\to \\text{Top-Right}$$\n   - The two inner central elements swap vertical positions with each other.\n\n2. **Step $2 \\to 3$ and Step $4 \\to 5$:**\n   - The upper-central element shifts to the **Top-Left** corner.\n   - The Bottom-Left corner element shifts to the **Top-Right** corner.\n   - The Top-Left corner element shifts to the **upper-central** position.\n   - The Bottom-Right corner element shifts to the **lower-central** position.\n   - The Top-Right corner element shifts to the **Bottom-Left** corner.\n   - The lower-central element shifts to the **Bottom-Right** corner.\n\nApplying the second transformation step to **Panel 4** (Top-Left: $\\text{D}$, Top-Right: $\\text{E}$, Upper-Center: $\\uparrow$, Lower-Center: $\\text{S}$, Bottom-Left: $\\Delta$, Bottom-Right: $\\text{Z}$):\n- Upper-Center ($\\uparrow$) moves to **Top-Left**.\n- Bottom-Left ($\\Delta$) moves to **Top-Right**.\n- Top-Left ($\\text{D}$) moves to **Upper-Center**.\n- Bottom-Right ($\\text{Z}$) moves to **Lower-Center**.\n- Top-Right ($\\text{E}$) moves to **Bottom-Left**.\n- Lower-Center ($\\text{S}$) moves to **Bottom-Right**.\n\nThis uniquely produces the figure shown in Option D.\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6783",
@@ -491,7 +499,8 @@
       "originalQNum": "2",
       "topic": "Missing Number",
       "catalogId": "43d57fde14a9cb6b"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise. The numbers in the first row are perfect squares ($5^2, 8^2, 9^2$). In each column, subtracting the principal square root of the first row number from the second row number yields the third row number:\n$$\\text{Row 3} = \\text{Row 2} - \\sqrt{\\text{Row 1}}$$\n\n- **Column 1:**\n  $$23 - \\sqrt{25} = 23 - 5 = 18$$\n\n- **Column 2:**\n  $$41 - \\sqrt{64} = 41 - 8 = 33$$\n\n- **Column 3:**\n  $$? = 38 - \\sqrt{81} = 38 - 9 = 29$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6784",
@@ -523,7 +532,8 @@
       "originalQNum": "2",
       "topic": "Missing Number",
       "catalogId": "58229af64eba95ee"
-    }
+    },
+    "detailed_solution": "The pattern operates across each triplet $(A, B, C)$. The relation between the three terms is:\n$$C = A - B + 4$$\n\n- **First set $(6, 4, 6)$:**\n  $$C = 6 - 4 + 4 = 6$$\n\n- **Second set $(18, 9, 13)$:**\n  $$C = 18 - 9 + 4 = 9 + 4 = 13$$\n\n- **Third set $(8, 6, ?)$:**\n  $$? = 8 - 6 + 4 = 2 + 4 = 6$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6785",
@@ -555,7 +565,8 @@
       "originalQNum": "2",
       "topic": "Missing Number",
       "catalogId": "7c0278adfeb4f0ff"
-    }
+    },
+    "detailed_solution": "The pattern operates across each triplet $(A, B, C)$. The third number is obtained by adding the second number to twice the first number:\n$$C = 2A + B$$\n\n- **First set $(2, 1, 5)$:**\n  $$2(2) + 1 = 4 + 1 = 5$$\n\n- **Second set $(5, 12, 22)$:**\n  $$2(5) + 12 = 10 + 12 = 22$$\n\n- **Third set $(6, 2, ?)$:**\n  $$? = 2(6) + 2 = 12 + 2 = 14$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6786",
@@ -587,7 +598,8 @@
       "originalQNum": "2",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by subtracting the square of the second number from the cube of the first number:\n$$\\text{Col 3} = (\\text{Col 1})^3 - (\\text{Col 2})^2$$\n\n- **Row 1:**\n  $$7^3 - 13^2 = 343 - 169 = 174$$\n\n- **Row 2:**\n  $$9^3 - 25^2 = 729 - 625 = 104$$\n\n- **Row 3:**\n  $$? = 11^3 - 30^2 = 1331 - 900 = 431$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6787",
@@ -619,7 +631,8 @@
       "originalQNum": "2",
       "topic": "Missing Number",
       "catalogId": "066343bff8a36c13"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is equal to twice the difference between the first and second numbers:\n$$\\text{Col 3} = 2 \\times (\\text{Col 1} - \\text{Col 2})$$\n\n- **Row 1:**\n  $$2 \\times (15 - 3) = 2 \\times 12 = 24$$\n\n- **Row 2:**\n  $$2 \\times (21 - 6) = 2 \\times 15 = 30$$\n\n- **Row 3:**\n  $$? = 2 \\times (49 - 5) = 2 \\times 44 = 88$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6788",
@@ -651,7 +664,8 @@
       "originalQNum": "2",
       "topic": "Analogy",
       "catalogId": "82deb9efd8b2b22f"
-    }
+    },
+    "detailed_solution": "The alphanumeric analogy operates through two distinct transformations:\n\n1. **Outer Letter Shifts ($+1$ forward shift):**\n   - First letter: $\\text{H} (8) + 1 = 9 \\to \\text{I}$; for $\\text{JUMP}$: $\\text{J} (10) + 1 = 11 \\to \\text{K}$.\n   - Last letter: $\\text{T} (20) + 1 = 21 \\to \\text{U}$; for $\\text{JUMP}$: $\\text{P} (16) + 1 = 17 \\to \\text{Q}$.\n   - The transformed code must start with $\\text{K}$ and end with $\\text{Q}$.\n\n2. **Middle Number Calculation:**\n   - In $\\text{HUNT}$, the sum of the alphabetical positions is:\n     $$\\text{H}(8) + \\text{U}(21) + \\text{N}(14) + \\text{T}(20) = 63$$\n     Subtracting the number of letters ($4$) gives the middle number:\n     $$63 - 4 = 59$$\n   - In $\\text{JUMP}$, the sum of the alphabetical positions is:\n     $$\\text{J}(10) + \\text{U}(21) + \\text{M}(13) + \\text{P}(16) = 60$$\n     Applying the analogous adjustment yields:\n     $$60 - 2 = 58$$\n\nCombining the outer letters and inner number yields $\\text{K58Q}$.\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6789",
@@ -683,7 +697,8 @@
       "originalQNum": "2",
       "topic": "Missing Number",
       "catalogId": "1adcc672aca08bcb"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the difference between the first and second numbers is divided by $4$, and the cube of the resulting quotient gives the third number:\n$$\\text{Col 3} = \\left(\\frac{\\text{Col 1} - \\text{Col 2}}{4}\\right)^3$$\n\n- **First row:**\n  $$\\left(\\frac{24 - 12}{4}\\right)^3 = \\left(\\frac{12}{4}\\right)^3 = 3^3 = 27$$\n\n- **Second row:**\n  $$\\left(\\frac{29 - 13}{4}\\right)^3 = \\left(\\frac{16}{4}\\right)^3 = 4^3 = 64$$\n\n- **Third row:**\n  $$? = \\left(\\frac{32 - 24}{4}\\right)^3 = \\left(\\frac{8}{4}\\right)^3 = 2^3 = 8$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6790",
@@ -715,7 +730,8 @@
       "originalQNum": "2",
       "topic": "Series",
       "catalogId": "64c4fa485a83eec8"
-    }
+    },
+    "detailed_solution": "The sequence follows a decreasing pattern with consecutive multiples of $3$:\n$$97 - 6 = 91 \\quad (3 \\times 2)$$\n$$91 - 9 = 82 \\quad (3 \\times 3)$$\n$$82 - 12 = 70 \\quad (3 \\times 4)$$\n$$70 - 15 = 55 \\quad (3 \\times 5)$$\n\nContinuing the pattern, the next difference is $18$ ($3 \\times 6$):\n$$? = 55 - 18 = 37$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6791",
@@ -747,7 +763,8 @@
       "originalQNum": "3",
       "topic": "Missing Number",
       "catalogId": "43d57fde14a9cb6b"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise. In each column, the middle number ($\\text{Row 2}$) is determined by the top number ($\\text{Row 1}$) and the bottom number ($\\text{Row 3}$) according to the linear relation:\n$$\\text{Row 2} = 3 \\times \\text{Row 1} - 2 \\times \\text{Row 3}$$\n\n- **Column 1:**\n  $$3(14) - 2(12) = 42 - 24 = 18$$\n\n- **Column 2:**\n  $$3(16) - 2(21) = 48 - 42 = 6$$\n\n- **Column 3:**\n  $$? = 3(13) - 2(17) = 39 - 34 = 5$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6792",
@@ -779,7 +796,8 @@
       "originalQNum": "3",
       "topic": "Missing Number",
       "catalogId": "58229af64eba95ee"
-    }
+    },
+    "detailed_solution": "The pattern operates across each triplet $(A, B, C)$. The third number is obtained by multiplying the product of the first and second numbers by $3$ and subtracting $2$:\n$$C = 3(A \\times B) - 2$$\n\n- **First set $(6, 2, 34)$:**\n  $$3(6 \\times 2) - 2 = 3(12) - 2 = 36 - 2 = 34$$\n\n- **Second set $(1, 5, 13)$:**\n  $$3(1 \\times 5) - 2 = 3(5) - 2 = 15 - 2 = 13$$\n\n- **Third set $(9, 1, ?)$:**\n  $$? = 3(9 \\times 1) - 2 = 3(9) - 2 = 27 - 2 = 25$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6793",
@@ -811,7 +829,8 @@
       "originalQNum": "3",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by adding one-third of the second number to the square of the first number:\n$$\\text{Col 3} = (\\text{Col 1})^2 + \\frac{\\text{Col 2}}{3}$$\n\n- **Row 1:**\n  $$6^2 + \\frac{18}{3} = 36 + 6 = 42$$\n\n- **Row 3:**\n  $$7^2 + \\frac{36}{3} = 49 + 12 = 61$$\n\n- **Row 2:**\n  $$? = 5^2 + \\frac{15}{3} = 25 + 5 = 30$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6794",
@@ -843,7 +862,8 @@
       "originalQNum": "3",
       "topic": "Missing Number",
       "catalogId": "6b727579b1fff411"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise. In each column, the third row number is related to the first and second row numbers by:\n$$\\text{Row 3} = 2 \\times (\\text{Row 1} + \\text{Row 2}) + 6$$\n\nRearranging to solve for the missing middle number ($\\text{Row 2}$):\n$$\\text{Row 2} = \\frac{\\text{Row 3} - 6}{2} - \\text{Row 1}$$\n\n- **Column 1:**\n  $$\\frac{44 - 6}{2} - 4 = \\frac{38}{2} - 4 = 19 - 4 = 15$$\n\n- **Column 3:**\n  $$\\frac{60 - 6}{2} - 6 = \\frac{54}{2} - 6 = 27 - 6 = 21$$\n\n- **Column 2:**\n  $$? = \\frac{68 - 6}{2} - 7 = \\frac{62}{2} - 7 = 31 - 7 = 24$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6795",
@@ -875,7 +895,8 @@
       "originalQNum": "3",
       "topic": "Missing Number",
       "catalogId": "c8510d23d320e16d"
-    }
+    },
+    "detailed_solution": "The series progresses by multiplying each term by $3$ and adding consecutive integers starting from $2$:\n$$T_{n} = 3 \\times T_{n-1} + (n + 1)$$\n\n- $20 \\times 3 + 2 = 60 + 2 = 62$\n- $62 \\times 3 + 3 = 186 + 3 = 189$\n- $189 \\times 3 + 4 = 567 + 4 = 571$\n- $? = 571 \\times 3 + 5 = 1713 + 5 = 1718$\n- Verify next term: $1718 \\times 3 + 6 = 5154 + 6 = 5160$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6796",
@@ -907,7 +928,8 @@
       "originalQNum": "3",
       "topic": "Missing Number",
       "catalogId": "68ac8039bdaa78b8"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the numbers form an arithmetic progression with a constant common difference of $+18$:\n$$\\text{Col 3} = \\text{Col 2} + 18$$\n\n- **First row:**\n  $$72 - 54 = 18 \\implies 72 + 18 = 90$$\n\n- **Second row:**\n  $$97 - 79 = 18 \\implies 97 + 18 = 115$$\n\n- **Third row:**\n  $$101 - 83 = 18 \\implies ? = 101 + 18 = 119$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6797",
@@ -939,7 +961,8 @@
       "originalQNum": "3",
       "topic": "Series",
       "catalogId": "11449aaaf490a49d"
-    }
+    },
+    "detailed_solution": "The sequence can be solved by analyzing successive differences:\n\n- **First-order differences:**\n  $$31 - 9 = 22$$\n  $$73 - 31 = 42$$\n  $$141 - 73 = 68$$\n  $$241 - 141 = 100$$\n\n- **Second-order differences:**\n  $$42 - 22 = 20$$\n  $$68 - 42 = 26$$\n  $$100 - 68 = 32$$\n\n- **Third-order differences:**\n  $$26 - 20 = 6$$\n  $$32 - 26 = 6$$\n\nWith a constant third-order difference of $+6$:\n- Next second-order difference: $32 + 6 = 38$\n- Next first-order difference: $100 + 38 = 138$\n- Next term: $? = 241 + 138 = 379$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6798",
@@ -971,7 +994,8 @@
       "originalQNum": "4",
       "topic": "Missing Number",
       "catalogId": "43d57fde14a9cb6b"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by dividing the difference between twice the second number and the first number by $6$:\n$$\\text{Col 3} = \\frac{2 \\times \\text{Col 2} - \\text{Col 1}}{6}$$\n\n- **Row 1:**\n  $$\\frac{2(32) - 22}{6} = \\frac{64 - 22}{6} = \\frac{42}{6} = 7$$\n\n- **Row 2:**\n  $$\\frac{2(24) - 18}{6} = \\frac{48 - 18}{6} = \\frac{30}{6} = 5$$\n\n- **Row 3:**\n  $$? = \\frac{2(40) - 32}{6} = \\frac{80 - 32}{6} = \\frac{48}{6} = 8$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6799",
@@ -1003,7 +1027,8 @@
       "originalQNum": "4",
       "topic": "Missing Number",
       "catalogId": "a451484ad0362037"
-    }
+    },
+    "detailed_solution": "The pattern operates across each triplet $(A, B, C)$. In each set, the third number is the product of the first and second numbers:\n$$C = A \\times B$$\n\n- **First set $(2, 2, 4)$:**\n  $$2 \\times 2 = 4$$\n\n- **Second set $(1, 6, 6)$:**\n  $$1 \\times 6 = 6$$\n\n- **Third set $(7, 2, ?)$:**\n  $$? = 7 \\times 2 = 14$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6800",
@@ -1035,7 +1060,8 @@
       "originalQNum": "4",
       "topic": "Missing Number",
       "catalogId": "207bb0ecf25b35ca"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise according to the linear relation:\n$$\\text{Row } i: (\\text{Col 1} \\times 3) + (\\text{Col 2} \\times 2) = \\text{Col 3}$$\n\nApplying this rule to each row:\n- **Row 1:** $(7 \\times 3) + (9 \\times 2) = 21 + 18 = 39$\n- **Row 2:** $(4 \\times 3) + (8 \\times 2) = 12 + 16 = 28$\n- **Row 3:** $(6 \\times 3) + (7 \\times 2) = 18 + 14 = 32$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6801",
@@ -1067,7 +1093,8 @@
       "originalQNum": "4",
       "topic": "Missing Number",
       "catalogId": "ee147ac4ddd05f37"
-    }
+    },
+    "detailed_solution": "The given $3 \\times 3$ grid follows a column-wise pattern:\n$$\\text{Row 3} = \\frac{\\text{Row 1} \\times \\text{Row 2}}{4}$$\n\nApplying this operation to each column:\n- **Column 1:** $\\dfrac{28 \\times 36}{4} = 7 \\times 36 = 252$\n- **Column 2:** $\\dfrac{30 \\times 32}{4} = 30 \\times 8 = 240$\n- **Column 3:** $\\dfrac{36 \\times 18}{4} = 9 \\times 18 = 162$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6802",
@@ -1099,7 +1126,8 @@
       "originalQNum": "4",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise based on the difference of squares:\n$$\\text{Row 3} = (\\text{Row 2})^2 - (\\text{Row 1})^2$$\n\nVerifying the given columns:\n- **Column 1:** $14^2 - 11^2 = 196 - 121 = 75$\n- **Column 2:** $16^2 - 15^2 = 256 - 225 = 31$\n\nApplying this relation to Column 3:\n$$(\\text{Row 2})^2 - 9^2 = 88$$\n$$(\\text{Row 2})^2 - 81 = 88$$\n$$(\\text{Row 2})^2 = 169 \\implies \\text{Row 2} = \\sqrt{169} = 13$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6803",
@@ -1131,7 +1159,8 @@
       "originalQNum": "4",
       "topic": "Missing Number",
       "catalogId": "c8510d23d320e16d"
-    }
+    },
+    "detailed_solution": "Determine the difference between consecutive terms in the series:\n$$35 - 24 = +11$$\n$$46 - 35 = +11$$\n$$57 - 46 = +11$$\n$$68 - 57 = +11$$\n\nThe sequence progresses in an arithmetic progression with a constant common difference of $+11$.\n\nThe missing term is:\n$$68 + 11 = 79$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6804",
@@ -1163,7 +1192,8 @@
       "originalQNum": "4",
       "topic": "Missing Number",
       "catalogId": "e1e6c3981e1ef9f0"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise according to the relation:\n$$\\text{Col 3} = \\text{Col 1} + 4 \\times (\\text{Col 1} - \\text{Col 2}) = 5 \\times \\text{Col 1} - 4 \\times \\text{Col 2}$$\n\nApplying this formula to each row:\n- **Row 1:** $12 + 4 \\times (12 - 7) = 12 + 4(5) = 12 + 20 = 32$\n- **Row 2:** $17 + 4 \\times (17 - 13) = 17 + 4(4) = 17 + 16 = 33$\n- **Row 3:** $14 + 4 \\times (14 - 8) = 14 + 4(6) = 14 + 24 = 38$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6805",
@@ -1195,7 +1225,8 @@
       "originalQNum": "4",
       "topic": "Missing Number",
       "catalogId": "0bc013df99b9f387"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise, where the middle term is the sum of the cube of the first number and the square of the third number:\n$$\\text{Col 2} = (\\text{Col 1})^3 + (\\text{Col 3})^2$$\n\nTesting each row:\n- **Row 1:** $3^3 + 4^2 = 27 + 16 = 43$\n- **Row 2:** $6^3 + 5^2 = 216 + 25 = 241$\n- **Row 3:** $2^3 + 11^2 = 8 + 121 = 129$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6806",
@@ -1227,7 +1258,8 @@
       "originalQNum": "4",
       "topic": "Series",
       "catalogId": "24c05a798150e276"
-    }
+    },
+    "detailed_solution": "Find the differences between successive terms of the series:\n$$7 - 3 = 4$$\n$$13 - 7 = 6$$\n$$21 - 13 = 8$$\n$$31 - 21 = 10$$\n\nThe difference between consecutive terms increases by $+2$ at each step ($+4, +6, +8, +10, \\dots$).\n\nThe next difference is $10 + 2 = 12$. Therefore, the missing term is:\n$$31 + 12 = 43$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6807",
@@ -1259,7 +1291,8 @@
       "originalQNum": "4",
       "topic": "Series",
       "catalogId": "556ff2871bdc164a"
-    }
+    },
+    "detailed_solution": "The terms in the series represent the squares of consecutive decreasing integers:\n$$144 = 12^2$$\n$$121 = 11^2$$\n$$100 = 10^2$$\n$$81 = 9^2$$\n$$64 = 8^2$$\n$$49 = 7^2$$\n\nFollowing the decreasing order of base values, the next term is:\n$$6^2 = 36$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6808",
@@ -1291,7 +1324,8 @@
       "originalQNum": "4",
       "topic": "Miscellaneous",
       "catalogId": "39b4d7c4010c8f25"
-    }
+    },
+    "detailed_solution": "The terms follow the recursive relation $T_{n+1} = (T_n)^2 + 1$:\n- $T_1 = 1$\n- $T_2 = 1^2 + 1 = 2$\n- $T_3 = 2^2 + 1 = 5$\n- $T_4 = 5^2 + 1 = 26$\n\nVerifying the subsequent terms:\n- $T_5 = 26^2 + 1 = 676 + 1 = 677$\n- $T_6 = 677^2 + 1 = 458329 + 1 = 458330$\n\nThe pattern holds consistently, and the missing number is $26$.\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6809",
@@ -1323,7 +1357,8 @@
       "originalQNum": "4",
       "topic": "Missing Number",
       "catalogId": "c92a59856c63a875"
-    }
+    },
+    "detailed_solution": "The given sequence represents the chronological developmental stages in the life cycle of a flowering plant:\n$$\\text{Seed} \\longrightarrow \\text{Seedling} \\longrightarrow \\text{Plant} \\longrightarrow \\text{Fruit}$$\n\n1. A **Seed** germinates to form a **Seedling**.\n2. The seedling matures into an adult **Plant**.\n3. The mature plant flowers and produces **Fruit**.\n\nRoot, leaf, and stem are structural parts of a plant rather than sequential stages of development. Thus, the next stage in the sequence is Fruit.\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6810",
@@ -1355,7 +1390,8 @@
       "originalQNum": "5",
       "topic": "Missing Number",
       "catalogId": "43d57fde14a9cb6b"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise according to the relation:\n$$\\text{Row 3} = (\\text{Row 1} + 1)(\\text{Row 2} + 1) - 1$$\n$$\\text{or equivalently: } \\text{Row 3} = (\\text{Row 1} \\times \\text{Row 2}) + \\text{Row 1} + \\text{Row 2}$$\n\nApplying this rule to each column:\n- **Column 1:** $(6 + 1)(8 + 1) - 1 = (7 \\times 9) - 1 = 63 - 1 = 62$\n- **Column 2:** $(11 + 1)(3 + 1) - 1 = (12 \\times 4) - 1 = 48 - 1 = 47$\n- **Column 3:** $(14 + 1)(? + 1) - 1 = 89$\n$$15 \\times (? + 1) = 90$$\n$$? + 1 = 6 \\implies ? = 5$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6811",
@@ -1387,7 +1423,8 @@
       "originalQNum": "5",
       "topic": "Missing Number",
       "catalogId": "ee147ac4ddd05f37"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise where the middle value is obtained by adding the bottom number to the square of the top number:\n$$\\text{Row 2} = (\\text{Row 1})^2 + \\text{Row 3}$$\n\nVerifying across columns:\n- **Column 1:** $7^2 + 4 = 49 + 4 = 53$\n- **Column 2:** $11^2 + 6 = 121 + 6 = 127$\n- **Column 3:** $14^2 + 3 = 196 + 3 = 199$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6812",
@@ -1419,7 +1456,8 @@
       "originalQNum": "5",
       "topic": "Missing Number",
       "catalogId": "58229af64eba95ee"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise according to the relation:\n$$\\text{Col 3} = \\text{Col 1} - \\frac{\\text{Col 2}}{2}$$\n\nApplying this formula across the rows:\n- **Row 1:** $14 - \\dfrac{10}{2} = 14 - 5 = 9$\n- **Row 2:** $6 - \\dfrac{8}{2} = 6 - 4 = 2$\n- **Row 3:** $8 - \\dfrac{4}{2} = 8 - 2 = 6$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6813",
@@ -1470,7 +1508,8 @@
         "topic": "Missing Number",
         "catalogId": "58229af64eba95ee"
       }
-    ]
+    ],
+    "detailed_solution": "The pattern operates row-wise according to the relation:\n$$\\text{Col 3} = \\frac{\\text{Col 1}}{2} + \\text{Col 2}$$\n\nApplying this rule to each row:\n- **Row 1:** $\\dfrac{6}{2} + 8 = 3 + 8 = 11$\n- **Row 2:** $\\dfrac{2}{2} + 1 = 1 + 1 = 2$\n- **Row 3:** $\\dfrac{6}{2} + 7 = 3 + 7 = 10$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6814",
@@ -1502,7 +1541,8 @@
       "originalQNum": "5",
       "topic": "Series",
       "catalogId": "50674b9e15cfe30b"
-    }
+    },
+    "detailed_solution": "Analyze the sequence of the five elements $(\\square, \\text{B}, \\text{T}, 2, \\bigcirc)$ across consecutive boxes from positions $1$ to $5$:\n- **Box 1:** $\\square, \\text{B}, \\text{T}, 2, \\bigcirc$\n- **Box 2:** $\\text{B}, \\square, \\text{T}, \\bigcirc, 2$\n- **Box 3:** $\\square, \\text{T}, \\bigcirc, 2, \\text{B}$\n- **Box 4:** $\\text{T}, \\square, \\bigcirc, \\text{B}, 2$\n\nObserve the alternating transformation rules:\n1. **From Box 1 to Box 2:** Positions $(1, 2)$ swap, position $3$ remains unchanged, and positions $(4, 5)$ swap.\n2. **From Box 2 to Box 3:** Cyclic shift left by $1$ position (the element at position $1$ moves to position $5$).\n3. **From Box 3 to Box 4:** Positions $(1, 2)$ swap, position $3$ remains unchanged, and positions $(4, 5)$ swap.\n4. **From Box 4 to Box 5:** Following the alternating rule, apply a cyclic shift left by $1$ position:\n   - The first element $\\text{T}$ moves to position $5$.\n   - The remaining elements shift left by one position, producing the sequence:\n   $$\\square \\quad \\bigcirc \\quad \\text{B} \\quad 2 \\quad \\text{T}$$\n\nThis exactly matches the configuration in Option D.\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6815",
@@ -1534,7 +1574,8 @@
       "originalQNum": "5",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The $4 \\times 3$ grid follows a column-wise balance equation where the sum of the first two rows equals the sum of the last two rows:\n$$\\text{Row 1} + \\text{Row 2} = \\text{Row 3} + \\text{Row 4}$$\n\nTesting each column:\n- **Column 1:** $18 + 7 = 25$ and $8 + 17 = 25$ ($25 = 25$)\n- **Column 3:** $19 + 9 = 28$ and $14 + 14 = 28$ ($28 = 28$)\n\nApplying the rule to Column 2:\n$$\\text{Row 1} + \\text{Row 2} = 24 + 8 = 32$$\n$$\\text{Row 3} + \\text{Row 4} = 11 + ? = 32$$\n$$? = 32 - 11 = 21$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6816",
@@ -1566,7 +1607,8 @@
       "originalQNum": "5",
       "topic": "Missing Number",
       "catalogId": "b2edea5fe8e83e7a"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise, utilizing the square root of the top row's perfect square:\n$$\\text{Row 3} = \\text{Row 2} - \\sqrt{\\text{Row 1}}$$\n\nApplying this formula to each column:\n- **Column 1:** $23 - \\sqrt{25} = 23 - 5 = 18$\n- **Column 2:** $41 - \\sqrt{64} = 41 - 8 = 33$\n- **Column 3:** $38 - \\sqrt{81} = 38 - 9 = 29$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6817",
@@ -1598,7 +1640,8 @@
       "originalQNum": "5",
       "topic": "Missing Number",
       "catalogId": "7a7161747d636971"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise, where the third number is three times the product of the first two numbers:\n$$\\text{Col 3} = \\text{Col 1} \\times \\text{Col 2} \\times 3$$\n\nEvaluating each row:\n- **Row 1:** $6 \\times 1 \\times 3 = 18$\n- **Row 2:** $5 \\times 4 \\times 3 = 60$\n- **Row 3:** $6 \\times 2 \\times 3 = 36$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6818",
@@ -1630,7 +1673,8 @@
       "originalQNum": "5",
       "topic": "Series",
       "catalogId": "5dd7712ac250579e"
-    }
+    },
+    "detailed_solution": "Track the movement of each component across the sequence:\n1. **Outer semi-shaded circles:**\n   - **Figure 1:** Contains $4$ circles (at the top-left, top-right, bottom-left, and bottom-right positions).\n   - **Figure 2:** Contains $3$ circles (top-left circle is removed).\n   - **Figure 3:** Contains $2$ circles (bottom-left circle is removed, leaving top-right and bottom-right).\n   - **Figure 4:** Following the removal pattern, the bottom-right circle is removed, leaving exactly $1$ semi-shaded circle at the **top-right** position.\n\n2. **Inner small circle (dot):**\n   - In Figure 1, the dot is near the top-left edge of the diamond.\n   - In Figure 2, it moves to the bottom-left edge.\n   - In Figure 3, it moves to the bottom-right edge.\n   - In Figure 4, completing the counter-clockwise rotation along the corners, the dot moves to the **top-right** edge.\n\nOption D correctly displays the diamond with the internal dot at the top-right position and a single remaining outer semi-shaded circle at the top-right corner.\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6819",
@@ -1662,7 +1706,8 @@
       "originalQNum": "5",
       "topic": "Series",
       "catalogId": "4c58cdc9e8b2cbe8"
-    }
+    },
+    "detailed_solution": "Analyze the three rows across the sequential frames:\n1. **Middle Row:**\n   - **Frame 1:** $\\Delta \\quad \\square \\quad \\text{Z} \\quad \\uparrow$\n   - **Frame 2:** The last element $\\uparrow$ cyclically shifts to the front $\\to \\uparrow \\quad \\Delta \\quad \\square \\quad \\text{Z}$.\n   - **Frame 3:** Elements swap in pairs: $(1, 2) \\to (\\Delta, \\uparrow)$ and $(3, 4) \\to (\\text{Z}, \\square)$, giving $\\Delta \\quad \\uparrow \\quad \\text{Z} \\quad \\square$.\n   - **Frame 4:** The last element $\\square$ cyclically shifts to the front $\\to \\square \\quad \\Delta \\quad \\uparrow \\quad \\text{Z}$.\n   - **Frame 5:** Applying the pairwise swap rule to Frame 4: $(1, 2) \\to (\\Delta, \\square)$ and $(3, 4) \\to (\\text{Z}, \\uparrow)$, yielding:\n     $$\\Delta \\quad \\square \\quad \\text{Z} \\quad \\uparrow$$\n\n2. **Top and Bottom Rows:**\n   - In Frames 1 and 2, the letter set $\\{\\text{B}, \\text{L}, \\text{O}, \\text{T}\\}$ occupies the top row, and the set $\\{8, =, \\text{C}, \\text{V}\\}$ occupies the bottom row.\n   - In Frames 3 and 4, the two sets swap rows.\n   - In Frame 5, the letter set returns to the top row, organized as $\\text{O} \\quad \\text{T} \\quad \\text{B} \\quad \\text{L}$, and the bottom row becomes $\\text{C} \\quad \\text{V} \\quad 8 \\quad =$.\n\nCombining these matching rows corresponds uniquely to Option A.\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6820",
@@ -1694,7 +1739,8 @@
       "originalQNum": "5",
       "topic": "Missing Number",
       "catalogId": "2a1c2abdf23f150c"
-    }
+    },
+    "detailed_solution": "The numbers in each row follow a constant additive progression across columns:\n$$\\text{Col 2} - \\text{Col 1} = +2$$\n$$\\text{Col 3} - \\text{Col 2} = +4$$\n\nVerifying each row:\n- **Row 1:** $11 + 2 = 13$, and $13 + 4 = 17$\n- **Row 2:** $33 + 2 = 35$, and $35 + 4 = 39$\n- **Row 3:** $189 + 2 = 191$, and the missing number is:\n  $$\\text{Col 3} = 191 + 4 = 195$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6821",
@@ -1726,7 +1772,8 @@
       "originalQNum": "5",
       "topic": "Missing Number",
       "catalogId": "030b7d2e1127aa64"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise, where the third number equals the square of the difference between the second and first numbers:\n$$\\text{Col 3} = (\\text{Col 2} - \\text{Col 1})^2 = |\\text{Col 1} - \\text{Col 2}|^2$$\n\nApplying this relation to each row:\n- **Row 1:** $(13 - 8)^2 = 5^2 = 25$\n- **Row 2:** $(7 - 12)^2 = (-5)^2 = 25$\n- **Row 3:** $(15 - 9)^2 = 6^2 = 36$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6822",
@@ -1758,7 +1805,8 @@
       "originalQNum": "5",
       "topic": "Miscellaneous",
       "catalogId": "eb1530addb7dcb83"
-    }
+    },
+    "detailed_solution": "The series follows the recursive pattern $T_{n+1} = T_n \\times k + k$ (or equivalently $T_{n+1} = (T_n + 1) \\times k$), where the multiplier $k$ increases by $1$ at each step starting from $k = 2$:\n- $T_2 = 2 \\times 2 + 2 = 6$\n- $T_3 = 6 \\times 3 + 3 = 21$\n- $T_4 = 21 \\times 4 + 4 = 88$\n- $T_5 = 88 \\times 5 + 5 = 445$\n\nTo find the missing term ($k = 6$):\n$$T_6 = 445 \\times 6 + 6 = 2670 + 6 = 2676$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6823",
@@ -1790,7 +1838,8 @@
       "originalQNum": "5",
       "topic": "Series",
       "catalogId": "2994b9d896c1ef64"
-    }
+    },
+    "detailed_solution": "The sequence outlines the sequential phases of conflict resolution and peace-building:\n$$\\text{Chaos} \\longrightarrow \\text{Conflict} \\longrightarrow \\text{Negotiation} \\longrightarrow \\text{Resolution} \\longrightarrow \\text{Harmony}$$\n\n1. **Chaos** (unrest and breakdown of order) escalates into an active **Conflict** between opposing sides.\n2. The conflicting parties initiate **Negotiation** to communicate and address grievances.\n3. Negotiation achieves a **Resolution** (a formal settlement or agreement).\n4. Successful resolution ultimately establishes **Harmony** (peaceful order).\n\nThus, the missing intermediate stage between Chaos and Negotiation is Conflict.\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6824",
@@ -1822,7 +1871,8 @@
       "originalQNum": "6",
       "topic": "Missing Number",
       "catalogId": "ee147ac4ddd05f37"
-    }
+    },
+    "detailed_solution": "The diagram consists of a central number $3$ and a five-pointed star. Moving clockwise starting from the top vertex, each outer number is formed by placing the consecutive integer $n$ ($n = 1, 2, 3, 4, 5$) followed by its cube $n^3$, where the central number $3$ denotes the cubic power:\n- **Top arm ($n = 1$):** $1$ followed by $1^3 = 1 \\implies 11$\n- **Top-right arm ($n = 2$):** $2$ followed by $2^3 = 8 \\implies 28$\n- **Bottom-right arm ($n = 3$):** $3$ followed by $3^3 = 27 \\implies 327$\n- **Bottom-left arm ($n = 4$):** $4$ followed by $4^3 = 64 \\implies 464$\n- **Top-left arm ($n = 5$):** $5$ followed by $5^3 = 125 \\implies 5125$\n\nTherefore, the missing number corresponding to $n = 4$ is $464$.\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6825",
@@ -1854,7 +1904,8 @@
       "originalQNum": "6",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise. In each column, the number in the fourth row is obtained by multiplying the numbers in the first and second rows, and dividing by the number in the third row:\n$$\\text{Row 4} = \\frac{\\text{Row 1} \\times \\text{Row 2}}{\\text{Row 3}}$$\n\nRearranging to find the missing value in the second row:\n$$\\text{Row 2} = \\frac{\\text{Row 4} \\times \\text{Row 3}}{\\text{Row 1}}$$\n\n- **Column 1:**\n  $$\\frac{24 \\times 6}{12} = \\frac{144}{12} = 12$$\n\n- **Column 2:**\n  $$\\frac{36 \\times 3}{2} = \\frac{108}{2} = 54$$\n\n- **Column 3:**\n  $$\\text{Row 2} = \\frac{24 \\times 24}{32} = \\frac{576}{32} = 18$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6826",
@@ -1886,7 +1937,8 @@
       "originalQNum": "6",
       "topic": "Missing Number",
       "catalogId": "3e57c09523a63d16"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the middle number is obtained by subtracting the square of the third number from the first number:\n$$\\text{Col 2} = \\text{Col 1} - (\\text{Col 3})^2$$\n\n- **Row 1:**\n  $$243 - 9^2 = 243 - 81 = 162$$\n\n- **Row 2:**\n  $$108 - 6^2 = 108 - 36 = 72$$\n\n- **Row 3:**\n  $$? = 48 - 4^2 = 48 - 16 = 32$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6827",
@@ -1918,7 +1970,8 @@
       "originalQNum": "6",
       "topic": "Missing Number",
       "catalogId": "43d57fde14a9cb6b"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the middle number is obtained by subtracting twice the third number from five times the first number:\n$$\\text{Col 2} = 5 \\times \\text{Col 1} - 2 \\times \\text{Col 3}$$\n\n- **Row 1:**\n  $$5 \\times 3 - 2 \\times 2 = 15 - 4 = 11$$\n\n- **Row 2:**\n  $$5 \\times 5 - 2 \\times 7 = 25 - 14 = 11$$\n\n- **Row 3:**\n  $$? = 5 \\times 13 - 2 \\times 18 = 65 - 36 = 29$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6828",
@@ -1969,7 +2022,8 @@
         "topic": "Missing Number",
         "catalogId": "58229af64eba95ee"
       }
-    ]
+    ],
+    "detailed_solution": "The pattern operates across each triplet $(A, B, C)$. The middle number is obtained by adding the third number to three times the first number:\n$$B = 3A + C$$\n\n- **First set $(5, 19, 4)$:**\n  $$3 \\times 5 + 4 = 15 + 4 = 19$$\n\n- **Second set $(1, 7, 4)$:**\n  $$3 \\times 1 + 4 = 3 + 4 = 7$$\n\n- **Third set $(6, ?, 1)$:**\n  $$? = 3 \\times 6 + 1 = 18 + 1 = 19$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6829",
@@ -2001,7 +2055,8 @@
       "originalQNum": "6",
       "topic": "Miscellaneous",
       "catalogId": "aca1692dadd0b4a9"
-    }
+    },
+    "detailed_solution": "Interchanging the mathematical signs as specified:\n- '$+$' and '$-$' are interchanged\n- '$\\times$' and '$\\div$' are interchanged\n\nThe original equation:\n$$61 - 42 \\times 6 \\div 9 + 27 = ?$$\n\nbecomes:\n$$61 + 42 \\div 6 \\times 9 - 27$$\n\nEvaluating following the BODMAS rule:\n1. Division:\n   $$42 \\div 6 = 7$$\n2. Multiplication:\n   $$7 \\times 9 = 63$$\n3. Addition:\n   $$61 + 63 = 124$$\n4. Subtraction:\n   $$124 - 27 = 97$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6830",
@@ -2033,7 +2088,8 @@
       "originalQNum": "6",
       "topic": "Missing Number",
       "catalogId": "1806eebd45d13f84"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by multiplying the square root of the first number by the second number:\n$$\\text{Col 3} = \\sqrt{\\text{Col 1}} \\times \\text{Col 2}$$\n\n- **Row 1:**\n  $$\\sqrt{16} \\times 12 = 4 \\times 12 = 48$$\n\n- **Row 2:**\n  $$\\sqrt{9} \\times 8 = 3 \\times 8 = 24$$\n\n- **Row 3:**\n  $$? = \\sqrt{4} \\times 24 = 2 \\times 24 = 48$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6831",
@@ -2065,7 +2121,8 @@
       "originalQNum": "6",
       "topic": "Missing Number",
       "catalogId": "d86b582a0b7bb37f"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the middle number is obtained by adding half of the first number to three times the third number:\n$$\\text{Col 2} = \\frac{\\text{Col 1}}{2} + 3 \\times \\text{Col 3}$$\n\n- **Row 1:**\n  $$\\frac{16}{2} + 3 \\times 9 = 8 + 27 = 35$$\n\n- **Row 2:**\n  $$\\frac{18}{2} + 3 \\times 8 = 9 + 24 = 33$$\n\n- **Row 3:**\n  $$? = \\frac{34}{2} + 3 \\times 5 = 17 + 15 = 32$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6832",
@@ -2097,7 +2154,8 @@
       "originalQNum": "6",
       "topic": "Series",
       "catalogId": "24c05a798150e276"
-    }
+    },
+    "detailed_solution": "The given sequence is:\n$$8, 19, 41, 85, ?, 349$$\n\nEach successive term is obtained by multiplying the previous term by $2$ and adding $3$:\n$$T_n = 2 \\times T_{n-1} + 3$$\n\n- $8 \\times 2 + 3 = 16 + 3 = 19$\n- $19 \\times 2 + 3 = 38 + 3 = 41$\n- $41 \\times 2 + 3 = 82 + 3 = 85$\n- $? = 85 \\times 2 + 3 = 170 + 3 = 173$\n- $173 \\times 2 + 3 = 346 + 3 = 349$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6833",
@@ -2129,7 +2187,8 @@
       "originalQNum": "6",
       "topic": "Series",
       "catalogId": "2994b9d896c1ef64"
-    }
+    },
+    "detailed_solution": "The given sequence is:\n$$0, 6, 24, 60, ?, 210$$\n\nThe $n$-th term follows the cubic formula $n^3 - n$:\n$$T_n = n^3 - n$$\n\n- For $n = 1$: $1^3 - 1 = 1 - 1 = 0$\n- For $n = 2$: $2^3 - 2 = 8 - 2 = 6$\n- For $n = 3$: $3^3 - 3 = 27 - 3 = 24$\n- For $n = 4$: $4^3 - 4 = 64 - 4 = 60$\n- For $n = 5$: $? = 5^3 - 5 = 125 - 5 = 120$\n- For $n = 6$: $6^3 - 6 = 216 - 6 = 210$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6834",
@@ -2161,7 +2220,8 @@
       "originalQNum": "6",
       "topic": "Series",
       "catalogId": "0e4f15972cff9262"
-    }
+    },
+    "detailed_solution": "The given sequence is:\n$$7, 14, 28, 35, ?, 77$$\n\nDividing each term by $7$ reveals the sequence of multipliers:\n$$\\frac{7}{7} = 1, \\quad \\frac{14}{7} = 2, \\quad \\frac{28}{7} = 4, \\quad \\frac{35}{7} = 5, \\quad \\frac{?}{7} = m, \\quad \\frac{77}{7} = 11$$\n\nThe multipliers alternate between adding $1$ and multiplying by $2$:\n$$1 \\xrightarrow{+1} 2 \\xrightarrow{\\times 2} 4 \\xrightarrow{+1} 5 \\xrightarrow{\\times 2} 10 \\xrightarrow{+1} 11$$\n\nThus, the missing multiplier is $10$:\n$$? = 7 \\times 10 = 70$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6835",
@@ -2193,7 +2253,8 @@
       "originalQNum": "6",
       "topic": "Miscellaneous",
       "catalogId": "c92a59856c63a875"
-    }
+    },
+    "detailed_solution": "The given sequence is:\n$$30, 56, 90, 132, ?$$\n\nEach term can be expressed as the product of consecutive even-odd integers:\n- $30 = 5 \\times 6$\n- $56 = 7 \\times 8$\n- $90 = 9 \\times 10$\n- $132 = 11 \\times 12$\n- $? = 13 \\times 14 = 182$\n\nAlternatively, calculating the differences between consecutive terms:\n- $56 - 30 = 26$\n- $90 - 56 = 34 \\quad (+8)$\n- $132 - 90 = 42 \\quad (+8)$\n- Next difference $= 42 + 8 = 50$\n$$? = 132 + 50 = 182$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6836",
@@ -2225,7 +2286,8 @@
       "originalQNum": "7",
       "topic": "Missing Number",
       "catalogId": "43d57fde14a9cb6b"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise. In each column, the number in the third row is the product of the numbers in the first and second rows:\n$$\\text{Row 3} = \\text{Row 1} \\times \\text{Row 2}$$\n\n- **Column 1:**\n  $$3 \\times 23 = 69$$\n\n- **Column 2:**\n  $$5 \\times 27 = 135$$\n\n- **Column 3:**\n  $$? = 7 \\times 31 = 217$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6837",
@@ -2257,7 +2319,8 @@
       "originalQNum": "7",
       "topic": "Missing Number",
       "catalogId": "4fd2ff8a75385450"
-    }
+    },
+    "detailed_solution": "The pattern operates across each triplet $(A, B, C)$. The third number is obtained by multiplying the sum of the first two numbers by $3$:\n$$C = 3 \\times (A + B)$$\n\n- **First set $(4, 2, 18)$:**\n  $$3 \\times (4 + 2) = 3 \\times 6 = 18$$\n\n- **Second set $(1, 7, 24)$:**\n  $$3 \\times (1 + 7) = 3 \\times 8 = 24$$\n\n- **Third set $(5, 4, ?)$:**\n  $$? = 3 \\times (5 + 4) = 3 \\times 9 = 27$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6838",
@@ -2289,7 +2352,8 @@
       "originalQNum": "7",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the middle number is the difference between the squares of the first and third numbers:\n$$\\text{Col 2} = (\\text{Col 1})^2 - (\\text{Col 3})^2$$\n\nRearranging to solve for the third column:\n$$\\text{Col 3} = \\sqrt{(\\text{Col 1})^2 - \\text{Col 2}}$$\n\n- **Row 1:**\n  $$15^2 - 12^2 = 225 - 144 = 81$$\n\n- **Row 2:**\n  $$18^2 - 15^2 = 324 - 225 = 99$$\n\n- **Row 3:**\n  $$? = \\sqrt{17^2 - 120} = \\sqrt{289 - 120} = \\sqrt{169} = 13$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6839",
@@ -2321,7 +2385,8 @@
       "originalQNum": "7",
       "topic": "Missing Number",
       "catalogId": "066343bff8a36c13"
-    }
+    },
+    "detailed_solution": "Tracing the numbers along the perimeter of the triangle in clockwise order starting from the top-left vertex:\n$$3 \\to 18 \\to 6 \\to 27 \\to 9 \\to ?$$\n\nThis sequence consists of two intertwined series, each scaling by a factor of $3$:\n1. The numbers at the vertices:\n   $$3 \\xrightarrow{\\times 3} 9 \\xrightarrow{\\times 3} 27$$\n2. The numbers at the edge midpoints:\n   $$6 \\xrightarrow{\\times 3} 18 \\xrightarrow{\\times 3} 54$$\n\nThus:\n$$? = 18 \\times 3 = 54$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6840",
@@ -2353,7 +2418,8 @@
       "originalQNum": "7",
       "topic": "Missing Number",
       "catalogId": "ee147ac4ddd05f37"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is twice the difference between the first and second numbers:\n$$\\text{Col 3} = 2 \\times (\\text{Col 1} - \\text{Col 2})$$\n\n- **Row 1:**\n  $$2 \\times (10 - 3) = 2 \\times 7 = 14$$\n\n- **Row 2:**\n  $$2 \\times (49 - 15) = 2 \\times 34 = 68$$\n\n- **Row 3:**\n  $$? = 2 \\times (33 - 19) = 2 \\times 14 = 28$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6841",
@@ -2385,7 +2451,8 @@
       "originalQNum": "7",
       "topic": "Missing Number",
       "catalogId": "bf539e850f7177e7"
-    }
+    },
+    "detailed_solution": "The relationship in each pair follows the rule:\n$$n : n^3 + 1$$\n\n- For the first pair ($16 : 4097$):\n  $$16^3 + 1 = 4096 + 1 = 4097$$\n\n- Applying the identical rule to the second pair ($18 : ?$):\n  $$? = 18^3 + 1 = 5832 + 1 = 5833$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6842",
@@ -2417,7 +2484,8 @@
       "originalQNum": "7",
       "topic": "Missing Number",
       "catalogId": "1806eebd45d13f84"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by adding half of the first number to six times the second number:\n$$\\text{Col 3} = \\frac{\\text{Col 1}}{2} + 6 \\times \\text{Col 2}$$\n\n- **Row 1:**\n  $$\\frac{14}{2} + 6 \\times 4 = 7 + 24 = 31$$\n\n- **Row 2:**\n  $$\\frac{38}{2} + 6 \\times 10 = 19 + 60 = 79$$\n\n- **Row 3:**\n  $$? = \\frac{30}{2} + 6 \\times 8 = 15 + 48 = 63$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6843",
@@ -2449,7 +2517,8 @@
       "originalQNum": "7",
       "topic": "Miscellaneous",
       "catalogId": "e063858aff553ac2"
-    }
+    },
+    "detailed_solution": "The given sequence is:\n$$3, 7, 15, 31, 63, ?$$\n\nEach successive term is obtained by multiplying the previous term by $2$ and adding $1$:\n$$T_n = 2 \\times T_{n-1} + 1$$\n\n- $3 \\times 2 + 1 = 6 + 1 = 7$\n- $7 \\times 2 + 1 = 14 + 1 = 15$\n- $15 \\times 2 + 1 = 30 + 1 = 31$\n- $31 \\times 2 + 1 = 62 + 1 = 63$\n- $? = 63 \\times 2 + 1 = 126 + 1 = 127$\n\nAlternatively, each term corresponds to $2^{n+1} - 1$:\n$$2^{6+1} - 1 = 2^7 - 1 = 128 - 1 = 127$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6844",
@@ -2481,7 +2550,8 @@
       "originalQNum": "8",
       "topic": "Missing Number",
       "catalogId": "34a6253d3573627a"
-    }
+    },
+    "detailed_solution": "The pattern operates across each triplet $(A, B, C)$. The middle number is obtained by adding three times the third number to the first number:\n$$B = A + 3C$$\n\nRearranging to find the third number:\n$$C = \\frac{B - A}{3}$$\n\n- **First set $(5, 14, 3)$:**\n  $$5 + 3 \\times 3 = 5 + 9 = 14$$\n\n- **Second set $(3, 24, 7)$:**\n  $$3 + 3 \\times 7 = 3 + 21 = 24$$\n\n- **Third set $(9, 30, ?)$:**\n  $$? = \\frac{30 - 9}{3} = \\frac{21}{3} = 7$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6845",
@@ -2513,7 +2583,8 @@
       "originalQNum": "8",
       "topic": "Missing Number",
       "catalogId": "ee147ac4ddd05f37"
-    }
+    },
+    "detailed_solution": "The pattern progresses clockwise around the sectors of the circular diagram starting from $4$:\n$$4, 10, 20, 34, 52, ?, 100, 130$$\n\nCalculating the differences between consecutive sectors:\n- $10 - 4 = 6$\n- $20 - 10 = 10 \\quad (+4)$\n- $34 - 20 = 14 \\quad (+4)$\n- $52 - 34 = 18 \\quad (+4)$\n\nThe difference increases by $4$ at each step. Following this arithmetic progression of differences:\n$$\\text{Next difference} = 18 + 4 = 22$$\n$$? = 52 + 22 = 74$$\n\nChecking the remaining sectors:\n- $100 - 74 = 26 \\quad (22 + 4 = 26)$\n- $130 - 100 = 30 \\quad (26 + 4 = 30)$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6846",
@@ -2545,7 +2616,8 @@
       "originalQNum": "8",
       "topic": "Missing Number",
       "catalogId": "066343bff8a36c13"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by subtracting the sum of the first two numbers from their product:\n$$\\text{Col 3} = (\\text{Col 1} \\times \\text{Col 2}) - (\\text{Col 1} + \\text{Col 2})$$\n\n- **Row 1:**\n  $$(7 \\times 3) - (7 + 3) = 21 - 10 = 11$$\n\n- **Row 2:**\n  $$(4 \\times 9) - (4 + 9) = 36 - 13 = 23$$\n\n- **Row 3:**\n  $$? = (11 \\times 7) - (11 + 7) = 77 - 18 = 59$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6847",
@@ -2577,7 +2649,8 @@
       "originalQNum": "8",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is the difference between the squares of the first two numbers:\n$$\\text{Col 3} = (\\text{Col 1})^2 - (\\text{Col 2})^2$$\n\n- **Row 1:**\n  $$15^2 - 9^2 = 225 - 81 = 144$$\n\n- **Row 3:**\n  $$22^2 - 17^2 = 484 - 289 = 195$$\n\n- **Row 2:**\n  $$? = 18^2 - 12^2 = 324 - 144 = 180$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6848",
@@ -2609,7 +2682,8 @@
       "originalQNum": "8",
       "topic": "Missing Number",
       "catalogId": "d7029f4de249ba0a"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise across the three columns $(\\text{Col 1}, \\text{Col 2}, \\text{Col 3})$. In each row:\n$$\\text{Col 2} = 4 \\times \\text{Col 1} - 2$$\n$$\\text{Col 3} = 2 \\times \\text{Col 2} + 4$$\n\nChecking across each row:\n- **Row 1:**\n  $$\\text{Col 2} = 4 \\times 9 - 2 = 36 - 2 = 34$$\n  $$\\text{Col 3} = 2 \\times 34 + 4 = 68 + 4 = 72$$\n\n- **Row 2:**\n  $$\\text{Col 2} = 4 \\times 7 - 2 = 28 - 2 = 26$$\n  $$\\text{Col 3} = 2 \\times 26 + 4 = 52 + 4 = 56$$\n\n- **Row 3:**\n  $$\\text{Col 2} = 4 \\times 23 - 2 = 92 - 2 = 90$$\n  $$? = 2 \\times 90 + 4 = 180 + 4 = 184$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6849",
@@ -2641,7 +2715,8 @@
       "originalQNum": "8",
       "topic": "Missing Number",
       "catalogId": "ef5290a9f11a22a5"
-    }
+    },
+    "detailed_solution": "The relationship in each pair follows the rule:\n$$n : n(n + 1)$$\n\n- For the first pair ($8 : 72$):\n  $$8 \\times (8 + 1) = 8 \\times 9 = 72$$\n\n- Applying the identical rule to the second pair ($9 : ?$):\n  $$? = 9 \\times (9 + 1) = 9 \\times 10 = 90$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6850",
@@ -2673,7 +2748,8 @@
       "originalQNum": "8",
       "topic": "Miscellaneous",
       "catalogId": "06f8dd08dbb9441d"
-    }
+    },
+    "detailed_solution": "The pattern alternates between two operations:\n1. Adding $1$ to the preceding term.\n2. Multiplying by $3$ and adding consecutive odd numbers ($+1, +3, +5, \\dots$).\n\nStep-by-step progression:\n- Term 1: $3$\n- Term 2: $3 + 1 = 4$\n- Term 3: $4 \\times 3 + 1 = 12 + 1 = 13$\n- Term 4: $13 + 1 = 14$\n- Term 5: $14 \\times 3 + 3 = 42 + 3 = 45$\n- Term 6: $45 + 1 = 46$\n- Term 7: $46 \\times 3 + 5 = 138 + 5 = 143$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6851",
@@ -2705,7 +2781,8 @@
       "originalQNum": "8",
       "topic": "Series",
       "catalogId": "d2d830e41d479e2a"
-    }
+    },
+    "detailed_solution": "Analyze the differences between consecutive terms:\n- $130 - 109 = 21$\n- $109 - 90 = 19$\n- $90 - 73 = 17$\n- $73 - 58 = 15$\n\nThe terms decrease by consecutive odd numbers in descending order ($21, 19, 17, 15, \\dots$). The next difference must be $13$:\n$$58 - 13 = 45$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6852",
@@ -2737,7 +2814,8 @@
       "originalQNum": "8",
       "topic": "Series",
       "catalogId": "11449aaaf490a49d"
-    }
+    },
+    "detailed_solution": "The given sequence lists consecutive letters of the classical Greek alphabet:\n- $\\text{Eta } (\\mathrm{H}, \\eta)$ — 7th letter\n- $\\text{Theta } (\\Theta, \\theta)$ — 8th letter\n- $\\text{Iota } (\\mathrm{I}, \\iota)$ — 9th letter\n- $\\text{Kappa } (\\mathrm{K}, \\kappa)$ — 10th letter\n\nThe letter that immediately follows Kappa in the Greek alphabet is:\n- $\\text{Lambda } (\\Lambda, \\lambda)$ — 11th letter\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6853",
@@ -2769,7 +2847,8 @@
       "originalQNum": "9",
       "topic": "Missing Number",
       "catalogId": "43d57fde14a9cb6b"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The third column is five times the difference between the second and first columns:\n$$\\text{Col 3} = 5 \\times (\\text{Col 2} - \\text{Col 1})$$\n\nTesting across the rows:\n- **Row 1:**\n  $$5 \\times (34 - 12) = 5 \\times 22 = 110$$\n- **Row 2:**\n  $$5 \\times (13 - 6) = 5 \\times 7 = 35$$\n- **Row 3:**\n  $$5 \\times (? - 9) = 60 \\implies ? - 9 = \\frac{60}{5} = 12 \\implies ? = 12 + 9 = 21$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6854",
@@ -2801,7 +2880,8 @@
       "originalQNum": "9",
       "topic": "Missing Number",
       "catalogId": "1940f43bce47747c"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The third number is three times the quotient of the first number divided by the second number:\n$$\\text{Col 3} = 3 \\times \\left(\\frac{\\text{Col 1}}{\\text{Col 2}}\\right)$$\n\nTesting across the rows:\n- **Row 1:**\n  $$3 \\times \\left(\\frac{4}{2}\\right) = 3 \\times 2 = 6$$\n- **Row 2:**\n  $$3 \\times \\left(\\frac{9}{3}\\right) = 3 \\times 3 = 9$$\n- **Row 3:**\n  $$3 \\times \\left(\\frac{24}{6}\\right) = 3 \\times 4 = 12$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6855",
@@ -2833,7 +2913,8 @@
       "originalQNum": "9",
       "topic": "Missing Number",
       "catalogId": "ee147ac4ddd05f37"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise across the four columns. The fourth column is obtained by dividing the first column by the second column, and then multiplying by the third column:\n$$\\text{Col 4} = \\left(\\frac{\\text{Col 1}}{\\text{Col 2}}\\right) \\times \\text{Col 3}$$\n\nTesting across the rows:\n- **Row 1:**\n  $$\\left(\\frac{10}{4}\\right) \\times 14 = \\frac{5}{2} \\times 14 = 35$$\n- **Row 2:**\n  $$\\left(\\frac{15}{3}\\right) \\times 5 = 5 \\times 5 = 25$$\n- **Row 3:**\n  $$\\left(\\frac{14}{7}\\right) \\times 6 = 2 \\times 6 = 12$$\n- **Row 4:**\n  $$\\left(\\frac{18}{?}\\right) \\times 8 = 16 \\implies \\frac{18}{?} = \\frac{16}{8} = 2 \\implies ? = \\frac{18}{2} = 9$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6856",
@@ -2865,7 +2946,8 @@
       "originalQNum": "9",
       "topic": "Missing Number",
       "catalogId": "70e1f0b0ffd9d809"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The third number is five times the difference between the first and second numbers:\n$$\\text{Col 3} = 5 \\times (\\text{Col 1} - \\text{Col 2})$$\n\nTesting across the rows:\n- **Row 1:**\n  $$5 \\times (7 - 5) = 5 \\times 2 = 10$$\n- **Row 2:**\n  $$5 \\times (2 - 1) = 5 \\times 1 = 5$$\n- **Row 3:**\n  $$5 \\times (16 - 6) = 5 \\times 10 = 50$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6857",
@@ -2897,7 +2979,8 @@
       "originalQNum": "9",
       "topic": "Missing Number",
       "catalogId": "d7029f4de249ba0a"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The numbers in each row follow the ratio $1 : 3 : 5$, where the third column is five times the first column:\n$$\\text{Col 3} = 5 \\times \\text{Col 1} = \\frac{5}{3} \\times \\text{Col 2}$$\n\nTesting across the rows:\n- **First row:**\n  $$\\text{Col 1} = 12, \\quad \\text{Col 2} = 12 \\times 3 = 36, \\quad \\text{Col 3} = 12 \\times 5 = 60$$\n- **Second row:**\n  $$\\text{Col 1} = 24, \\quad \\text{Col 2} = 24 \\times 3 = 72, \\quad \\text{Col 3} = 24 \\times 5 = 120$$\n- **Third row:**\n  $$\\text{Col 1} = 33, \\quad \\text{Col 2} = 33 \\times 3 = 99, \\quad \\text{Col 3} = 33 \\times 5 = 165$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6858",
@@ -2929,7 +3012,8 @@
       "originalQNum": "9",
       "topic": "Missing Number",
       "catalogId": "1d25cd5d195a423e"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The third column is the sum of the cube of the first column and the square of the second column:\n$$\\text{Col 3} = \\text{Col 1}^3 + \\text{Col 2}^2$$\n\nTesting across the rows:\n- **First row:**\n  $$2^3 + 3^2 = 8 + 9 = 17$$\n- **Second row:**\n  $$4^3 + 6^2 = 64 + 36 = 100$$\n- **Third row:**\n  $$5^3 + 2^2 = 125 + 4 = 129$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6859",
@@ -2961,7 +3045,8 @@
       "originalQNum": "9",
       "topic": "Missing Number",
       "catalogId": "b6251cf702865c6a"
-    }
+    },
+    "detailed_solution": "The relation between the first pair of numbers is established by taking the sum of the digits of the first number and cubing it:\n- For $24$:\n  $$\\text{Sum of digits} = 2 + 4 = 6$$\n  $$6^3 = 216$$\n\nApplying the same logic to $32$:\n- For $32$:\n  $$\\text{Sum of digits} = 3 + 2 = 5$$\n  $$5^3 = 125$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6860",
@@ -2993,7 +3078,8 @@
       "originalQNum": "9",
       "topic": "Missing Number",
       "catalogId": "e56381c0f5977f58"
-    }
+    },
+    "detailed_solution": "In the first pair, the second number is obtained by dividing the first number by $7$:\n$$\\frac{574}{7} = 82$$\n\nApplying the identical operation to the second pair:\n$$\\frac{21}{7} = 3$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6861",
@@ -3025,7 +3111,8 @@
       "originalQNum": "9",
       "topic": "Missing Number",
       "catalogId": "3a9cc5f306b7f134"
-    }
+    },
+    "detailed_solution": "In the first pair ($7 : 392$), the relation is:\n$$7^3 + 7^2 = 343 + 49 = 392$$\nOr equivalently:\n$$7^2 \\times (7 + 1) = 49 \\times 8 = 392$$\n\nApplying the identical relation to $8$:\n$$8^3 + 8^2 = 512 + 64 = 576$$\nOr:\n$$8^2 \\times (8 + 1) = 64 \\times 9 = 576$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6862",
@@ -3057,7 +3144,8 @@
       "originalQNum": "9",
       "topic": "Missing Number",
       "catalogId": "c65fdab7811bfa2a"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The third column is obtained by adding the first column to seven times half of the second column:\n$$\\text{Col 3} = \\text{Col 1} + 7 \\times \\left(\\frac{\\text{Col 2}}{2}\\right)$$\n\nTesting across the rows:\n- **First row:**\n  $$6 + 7 \\times \\left(\\frac{8}{2}\\right) = 6 + 7 \\times 4 = 6 + 28 = 34$$\n- **Second row:**\n  $$3 + 7 \\times \\left(\\frac{2}{2}\\right) = 3 + 7 \\times 1 = 3 + 7 = 10$$\n- **Third row:**\n  $$11 + 7 \\times \\left(\\frac{18}{2}\\right) = 11 + 7 \\times 9 = 11 + 63 = 74$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6863",
@@ -3089,7 +3177,8 @@
       "originalQNum": "9",
       "topic": "Missing Number",
       "catalogId": "493ad5dca360b771"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The third column is the sum of half of the first column and the second column:\n$$\\text{Col 3} = \\frac{\\text{Col 1}}{2} + \\text{Col 2}$$\n\nTesting across the rows:\n- **First row:**\n  $$\\frac{124}{2} + 38 = 62 + 38 = 100$$\n- **Second row:**\n  $$\\frac{78}{2} + 25 = 39 + 25 = 64$$\n- **Third row:**\n  $$\\frac{94}{2} + 31 = 47 + 31 = 78$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6864",
@@ -3121,7 +3210,8 @@
       "originalQNum": "10",
       "topic": "Missing Number",
       "catalogId": "99fe8f4c56f40ceb"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The third number is obtained by adding the first two numbers and subtracting $2$:\n$$\\text{Col 3} = (\\text{Col 1} + \\text{Col 2}) - 2$$\n\nTesting across the rows:\n- **Row 1:**\n  $$(3 + 5) - 2 = 8 - 2 = 6$$\n- **Row 2:**\n  $$(5 + 12) - 2 = 17 - 2 = 15$$\n- **Row 3:**\n  $$(9 + 4) - 2 = 13 - 2 = 11$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6865",
@@ -3153,7 +3243,8 @@
       "originalQNum": "10",
       "topic": "Missing Number",
       "catalogId": "58229af64eba95ee"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The third number is obtained by adding the first two numbers and subtracting $2$:\n$$\\text{Col 3} = (\\text{Col 1} + \\text{Col 2}) - 2$$\n\nTesting across the rows:\n- **Row 1:**\n  $$(3 + 5) - 2 = 8 - 2 = 6$$\n- **Row 2:**\n  $$(5 + 12) - 2 = 17 - 2 = 15$$\n- **Row 3:**\n  $$(9 + 4) - 2 = 13 - 2 = 11$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6866",
@@ -3185,7 +3276,8 @@
       "originalQNum": "10",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The third column is obtained by multiplying the first and second columns, then adding half of the second column:\n$$\\text{Col 3} = (\\text{Col 1} \\times \\text{Col 2}) + \\frac{\\text{Col 2}}{2}$$\n\nTesting across the rows:\n- **Row 1:**\n  $$(12 \\times 8) + \\frac{8}{2} = 96 + 4 = 100$$\n- **Row 2:**\n  $$(18 \\times 6) + \\frac{6}{2} = 108 + 3 = 111$$\n- **Row 3:**\n  $$(15 \\times 4) + \\frac{4}{2} = 60 + 2 = 62$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6867",
@@ -3217,7 +3309,8 @@
       "originalQNum": "10",
       "topic": "Missing Number",
       "catalogId": "43d57fde14a9cb6b"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The middle number (Column 2) is obtained by taking the square of the difference between the third and first columns, and then subtracting $1$:\n$$\\text{Col 2} = (\\text{Col 3} - \\text{Col 1})^2 - 1$$\n\nTesting across the rows:\n- **Row 1:**\n  $$(13 - 7)^2 - 1 = 6^2 - 1 = 36 - 1 = 35$$\n- **Row 2:**\n  $$(14 - 9)^2 - 1 = 5^2 - 1 = 25 - 1 = 24$$\n- **Row 3:**\n  $$(? - 13)^2 - 1 = 120 \\implies (? - 13)^2 = 121$$\n  Taking the positive square root:\n  $$? - 13 = 11 \\implies ? = 11 + 13 = 24$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6868",
@@ -3249,7 +3342,8 @@
       "originalQNum": "10",
       "topic": "Missing Number",
       "catalogId": "6eddd851be9c162a"
-    }
+    },
+    "detailed_solution": "In the first pair ($11 : 23$), the relationship is:\n$$11 \\times 2 + 1 = 22 + 1 = 23$$\n\nApplying the identical rule to the second pair:\n$$13 \\times 2 + 1 = 26 + 1 = 27$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6869",
@@ -3281,7 +3375,8 @@
       "originalQNum": "10",
       "topic": "Missing Number",
       "catalogId": "4a8ee1c9ac2614f9"
-    }
+    },
+    "detailed_solution": "Analyze the terms as cubes of consecutive integers:\n- In the first pair:\n  $$27 = 3^3$$\n  $$64 = 4^3 = (3 + 1)^3$$\n\n- In the second pair:\n  $$125 = 5^3$$\n  Following the same pattern, the missing number is the cube of the next consecutive integer $(5 + 1)$:\n  $$6^3 = 216$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6870",
@@ -3313,7 +3408,8 @@
       "originalQNum": "10",
       "topic": "Series",
       "catalogId": "887c2d68fa13e6c7"
-    }
+    },
+    "detailed_solution": "Examine each term as the square of an integer:\n- $4 = 2^2$\n- $9 = 3^2$\n- $25 = 5^2$\n- $? = p^2$\n- $121 = 11^2$\n\nThe bases ($2, 3, 5, p, 11$) are consecutive prime numbers. The prime number immediately following $5$ is $7$:\n$$? = 7^2 = 49$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6871",
@@ -3345,7 +3441,8 @@
       "originalQNum": "10",
       "topic": "Missing Number",
       "catalogId": "fd01adde16f6aed0"
-    }
+    },
+    "detailed_solution": "In the first pair ($7 : 294$), the relation is:\n$$7^3 - 7^2 = 343 - 49 = 294$$\nOr equivalently:\n$$7^2 \\times (7 - 1) = 49 \\times 6 = 294$$\n\nApplying the identical relation to $8$:\n$$8^3 - 8^2 = 512 - 64 = 448$$\nOr:\n$$8^2 \\times (8 - 1) = 64 \\times 7 = 448$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6872",
@@ -3377,7 +3474,8 @@
       "originalQNum": "10",
       "topic": "Analogy",
       "catalogId": "1408066032a58670"
-    }
+    },
+    "detailed_solution": "Compare the positional values of the letters in the English alphabet ($A=1, B=2, \\dots, Z=26$) for the first pair:\n- $B (2) \\xrightarrow{+10} L (12)$\n- $F (6) \\xrightarrow{+10} P (16)$\n- $G (7) \\xrightarrow{+10} Q (17)$\n- $K (11) \\xrightarrow{+10} U (21)$\n\nEach letter of the first group is shifted forward by $+10$ to yield the second group.\nTo find the missing term that shifts by $+10$ to produce $\\text{QUVZ}$, subtract $10$ positions from each letter of $\\text{QUVZ}$:\n- $Q (17) \\xrightarrow{-10} G (7)$\n- $U (21) \\xrightarrow{-10} K (11)$\n- $V (22) \\xrightarrow{-10} L (12)$\n- $Z (26) \\xrightarrow{-10} P (16)$\n\nThe resulting letter cluster is $\\text{GKLP}$.\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6873",
@@ -3409,7 +3507,8 @@
       "originalQNum": "10",
       "topic": "Missing Number",
       "catalogId": "bf50335f09bb2daf"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The third column is obtained by multiplying the sum of the first and second columns by $-3$:\n$$\\text{Col 3} = -3 \\times (\\text{Col 1} + \\text{Col 2})$$\n\nTesting across the rows:\n- **First row:**\n  $$-3 \\times [58 + (-28)] = -3 \\times 30 = -90$$\n- **Second row:**\n  $$-3 \\times [(-17) + 21] = -3 \\times 4 = -12$$\n- **Third row:**\n  $$-3 \\times [(-8) + (-7)] = -3 \\times (-15) = 45$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6874",
@@ -3441,7 +3540,8 @@
       "originalQNum": "10",
       "topic": "Missing Number",
       "catalogId": "ee147ac4ddd05f37"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise. The third row is obtained by multiplying the numbers in the first and second rows, then subtracting $100$:\n$$\\text{Row 3} = (\\text{Row 1} \\times \\text{Row 2}) - 100$$\n\nTesting across the columns:\n- **Column 1:**\n  $$(21 \\times 19) - 100 = 399 - 100 = 299$$\n- **Column 2:**\n  $$(18 \\times 22) - 100 = 396 - 100 = 296$$\n- **Column 3:**\n  $$(32 \\times ?) - 100 = 348 \\implies 32 \\times ? = 448 \\implies ? = \\frac{448}{32} = 14$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6875",
@@ -3473,7 +3573,8 @@
       "originalQNum": "10",
       "topic": "Series",
       "catalogId": "7d4ddf627db5e7a2"
-    }
+    },
+    "detailed_solution": "The sequence progresses by adding consecutive powers of $2$, or equivalently by multiplying each term by $2$ and adding $2$:\n$$T_n = 2 \\times T_{n-1} + 2$$\n\n- $2 \\times 2 + 2 = 6$\n- $6 \\times 2 + 2 = 14$\n- $14 \\times 2 + 2 = 30$\n- $30 \\times 2 + 2 = 62$\n- $? = 62 \\times 2 + 2 = 124 + 2 = 126$\n\nAlternatively, examining the successive differences:\n- $6 - 2 = 4 = 2^2$\n- $14 - 6 = 8 = 2^3$\n- $30 - 14 = 16 = 2^4$\n- $62 - 30 = 32 = 2^5$\n- $? = 62 + 2^6 = 62 + 64 = 126$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6876",
@@ -3505,7 +3606,8 @@
       "originalQNum": "11",
       "topic": "Missing Number",
       "catalogId": "f5411ef19b19d00e"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by multiplying the second number by $2$ and subtracting $3$:\n$$\\text{Col 3} = 2 \\times \\text{Col 2} - 3$$\n\nEquivalently, the middle number is derived from the first number by $\\text{Col 2} = 3 \\times \\text{Col 1} + 4$, making $\\text{Col 3} = 6 \\times \\text{Col 1} + 5$.\n\n- **Row 1:**\n  $$2 \\times 28 - 3 = 56 - 3 = 53$$\n\n- **Row 2:**\n  $$2 \\times 25 - 3 = 50 - 3 = 47$$\n\n- **Row 3:**\n  $$? = 2 \\times 43 - 3 = 86 - 3 = 83$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6877",
@@ -3537,7 +3639,8 @@
       "originalQNum": "11",
       "topic": "Missing Number",
       "catalogId": "ee147ac4ddd05f37"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise across the $3 \\times 3$ grid. In each column, the bottom number ($\\text{Row 3}$) is obtained by multiplying the top number ($\\text{Row 1}$) by one-third of the middle number ($\\text{Row 2}$):\n$$\\text{Row 3} = \\text{Row 1} \\times \\left(\\frac{\\text{Row 2}}{3}\\right)$$\n\nRearranging to solve for the missing element in the first row of Column 3:\n$$\\text{Row 1} = \\frac{\\text{Row 3}}{\\text{Row 2} / 3}$$\n\n- **Column 1:**\n  $$42 \\times \\left(\\frac{18}{3}\\right) = 42 \\times 6 = 252$$\n\n- **Column 2:**\n  $$37 \\times \\left(\\frac{24}{3}\\right) = 37 \\times 8 = 296$$\n\n- **Column 3:**\n  $$? = \\frac{540}{36 / 3} = \\frac{540}{12} = 45$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6878",
@@ -3569,7 +3672,8 @@
       "originalQNum": "11",
       "topic": "Missing Number",
       "catalogId": "58229af64eba95ee"
-    }
+    },
+    "detailed_solution": "The pattern operates across each triplet $(A, B, C)$. In each triplet, the middle number $B$ is obtained by adding three times the third number $C$ to the first number $A$:\n$$B = A + 3C \\implies C = \\frac{B - A}{3}$$\n\n- **First set $(5, 14, 3)$:**\n  $$5 + 3(3) = 5 + 9 = 14$$\n\n- **Second set $(3, 24, 7)$:**\n  $$3 + 3(7) = 3 + 21 = 24$$\n\n- **Third set $(9, 30, ?)$:**\n  $$? = \\frac{30 - 9}{3} = \\frac{21}{3} = 7$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6879",
@@ -3601,7 +3705,8 @@
       "originalQNum": "11",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise in the $3 \\times 3$ matrix. In each column, the bottom number ($\\text{Row 3}$) is the product of the top number ($\\text{Row 1}$) and one more than the middle number ($\\text{Row 2}$):\n$$\\text{Row 3} = \\text{Row 1} \\times (\\text{Row 2} + 1)$$\n\nRearranging to solve for the missing middle number:\n$$\\text{Row 2} = \\frac{\\text{Row 3}}{\\text{Row 1}} - 1$$\n\n- **Column 1:**\n  $$7 \\times (3 + 1) = 7 \\times 4 = 28$$\n\n- **Column 2:**\n  $$9 \\times (8 + 1) = 9 \\times 9 = 81$$\n\n- **Column 3:**\n  $$? = \\frac{50}{5} - 1 = 10 - 1 = 9$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6880",
@@ -3633,7 +3738,8 @@
       "originalQNum": "11",
       "topic": "Missing Number",
       "catalogId": "43d57fde14a9cb6b"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise across the $3 \\times 3$ grid. In each column, the numbers in the second and third rows are derived from the preceding rows as follows:\n$$\\text{Row 2} = (\\text{Row 1})^2 - 4$$\n$$\\text{Row 3} = 4 \\times \\text{Row 2} - 2$$\n\nEquivalently, expressing $\\text{Row 3}$ directly in terms of $\\text{Row 1}$:\n$$\\text{Row 3} = 4 \\times [(\\text{Row 1})^2 - 4] - 2 = 4(\\text{Row 1})^2 - 18$$\n\n- **Column 1:**\n  $$\\text{Row 2} = 3^2 - 4 = 9 - 4 = 5$$\n  $$\\text{Row 3} = 4(5) - 2 = 20 - 2 = 18$$\n\n- **Column 3:**\n  $$\\text{Row 2} = 8^2 - 4 = 64 - 4 = 60$$\n  $$\\text{Row 3} = 4(60) - 2 = 240 - 2 = 238$$\n\n- **Column 2:**\n  $$\\text{Row 2} = 6^2 - 4 = 36 - 4 = 32$$\n  $$\\text{Row 3} = 4(32) - 2 = 128 - 2 = 126$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6881",
@@ -3665,7 +3771,8 @@
       "originalQNum": "11",
       "topic": "Missing Number",
       "catalogId": "4a8ee1c9ac2614f9"
-    }
+    },
+    "detailed_solution": "The analogy follows the mathematical rule where the second term is obtained by adding the base number to its cube:\n$$n : n^3 + n$$\n\n- **First pair ($16 : 4112$):**\n  $$16^3 + 16 = 4096 + 16 = 4112$$\n\n- **Second pair ($14 : ?$):**\n  $$? = 14^3 + 14 = 2744 + 14 = 2758$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6882",
@@ -3697,7 +3804,8 @@
       "originalQNum": "11",
       "topic": "Missing Number",
       "catalogId": "c8510d23d320e16d"
-    }
+    },
+    "detailed_solution": "The analogy follows the pattern of consecutive even perfect squares:\n$$x^2 : (x + 2)^2$$\n\n- **First pair ($324 : 400$):**\n  $$324 = 18^2$$\n  $$400 = (18 + 2)^2 = 20^2$$\n\n- **Second pair ($196 : ?$):**\n  $$196 = 14^2$$\n  $$? = (14 + 2)^2 = 16^2 = 256$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6883",
@@ -3748,7 +3856,8 @@
         "topic": "Analogy",
         "catalogId": "1408066032a58670"
       }
-    ]
+    ],
+    "detailed_solution": "The letter analogy rearranges the four letter positions ($1, 2, 3, 4$) by swapping the outer letters ($1$ and $4$) while keeping the middle two letters ($2$ and $3$) in their original positions:\n$$[1, 2, 3, 4] \\longrightarrow [4, 2, 3, 1]$$\n\n- **First word pair ($\\text{RBAT} : \\text{TBAR}$):**\n  - $\\text{R} (1) \\to 4$\n  - $\\text{B} (2) \\to 2$\n  - $\\text{A} (3) \\to 3$\n  - $\\text{T} (4) \\to 1$\n  - Result: $\\text{T B A R}$\n\n- **Second word pair ($\\text{MNPE} : ?$):**\n  - $\\text{M} (1) \\to 4$\n  - $\\text{N} (2) \\to 2$\n  - $\\text{P} (3) \\to 3$\n  - $\\text{E} (4) \\to 1$\n  - Result: $\\text{E N P M}$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6884",
@@ -3780,7 +3889,8 @@
       "originalQNum": "11",
       "topic": "Missing Number",
       "catalogId": "b56b8a628ea71b57"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is equal to $8$ times the first number:\n$$\\text{Col 3} = 8 \\times \\text{Col 1}$$\n\nAdditionally, the middle number is given by $\\text{Col 2} = 4 \\times \\text{Col 1} + 2$, which gives the equivalent relation $\\text{Col 3} = 2 \\times (\\text{Col 2} - 2)$.\n\n- **Row 1:**\n  $$15 \\times 8 = 120 \\quad (\\text{or } 2 \\times (62 - 2) = 120)$$\n\n- **Row 3:**\n  $$21 \\times 8 = 168 \\quad (\\text{or } 2 \\times (86 - 2) = 168)$$\n\n- **Row 2:**\n  $$? = 18 \\times 8 = 144 \\quad (\\text{or } 2 \\times (74 - 2) = 144)$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6885",
@@ -3812,7 +3922,8 @@
       "originalQNum": "11",
       "topic": "Missing Number",
       "catalogId": "5df284ce77a29532"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is equal to $8$ times the first number:\n$$\\text{Col 3} = 8 \\times \\text{Col 1}$$\n\nAdditionally, the middle number satisfies $\\text{Col 2} = 4 \\times \\text{Col 1} - 2$, which gives the equivalent relation $\\text{Col 3} = 2 \\times (\\text{Col 2} + 2)$.\n\n- **First row:**\n  $$13 \\times 8 = 104 \\quad (\\text{or } 2 \\times (50 + 2) = 104)$$\n\n- **Third row:**\n  $$18 \\times 8 = 144 \\quad (\\text{or } 2 \\times (70 + 2) = 144)$$\n\n- **Second row:**\n  $$? = 11 \\times 8 = 88 \\quad (\\text{or } 2 \\times (42 + 2) = 88)$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6886",
@@ -3844,7 +3955,8 @@
       "originalQNum": "11",
       "topic": "Series",
       "catalogId": "205a4213ac2fa3c1"
-    }
+    },
+    "detailed_solution": "The sequence is a geometric progression where each term is obtained by multiplying the preceding term by $3$:\n$$T_n = 3 \\times T_{n-1}$$\n\n- $2 \\times 3 = 6$\n- $6 \\times 3 = 18$\n- $18 \\times 3 = 54$\n- $? = 54 \\times 3 = 162$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6887",
@@ -3876,7 +3988,8 @@
       "originalQNum": "11",
       "topic": "Series",
       "catalogId": "ca0a00452c66cab9"
-    }
+    },
+    "detailed_solution": "The terms of the sequence represent the products of consecutive integers starting from $5$, or alternatively $n^2 + n$ for odd integers $n$:\n$$T_k = n(n + 1) \\quad \\text{for } n = 5, 7, 9, 11, 13$$\n\n- $5 \\times 6 = 30$\n- $7 \\times 8 = 56$\n- $9 \\times 10 = 90$\n- $11 \\times 12 = 132$\n- $? = 13 \\times 14 = 182$\n\nAlternatively, examining the successive differences:\n- $56 - 30 = 26$\n- $90 - 56 = 34 \\quad (26 + 8)$\n- $132 - 90 = 42 \\quad (34 + 8)$\n- $? = 132 + (42 + 8) = 132 + 50 = 182$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6888",
@@ -3908,7 +4021,8 @@
       "originalQNum": "12",
       "topic": "Series",
       "catalogId": "2dce20a4952573b2"
-    }
+    },
+    "detailed_solution": "The figure series follows two alternating and rotating visual rules:\n\n1. **Outer Dotted Bands:**\n   - In Figure 1, the two shaded dotted bands are positioned **vertically** on the left and right.\n   - In Figure 2, the bands shift to the **horizontal** position (top and bottom).\n   - In Figure 3, the bands alternate back to the **vertical** position.\n   - Therefore, in Figure 4, the shaded bands must be **horizontal** (top and bottom).\n\n2. **Inner Angular Shape:**\n   - The central shaded element rotates **$90^\\circ$ clockwise** at each successive step:\n     - **Figure 1:** The diagonal strip containing white dots points downwards to the left, with the sharp vertex pointing rightwards.\n     - **Figure 2:** Rotates $90^\\circ$ clockwise; the dotted strip points upwards to the left, with the sharp vertex pointing upwards.\n     - **Figure 3:** Rotates $90^\\circ$ clockwise; the dotted strip points upwards to the right, with the sharp vertex pointing rightwards.\n     - **Figure 4:** Rotating an additional $90^\\circ$ clockwise positions the dotted strip pointing downwards to the right, with the sharp vertical vertex pointing downwards on the left.\n\nThis configuration precisely matches **Figure B**.\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6889",
@@ -3940,7 +4054,8 @@
       "originalQNum": "12",
       "topic": "Missing Number",
       "catalogId": "58229af64eba95ee"
-    }
+    },
+    "detailed_solution": "The pattern operates across each triplet $(A, B, C)$. In each triplet, the third number is the product of the first and second numbers:\n$$C = A \\times B$$\n\n- **First set $(2, 2, 4)$:**\n  $$2 \\times 2 = 4$$\n\n- **Second set $(1, 6, 6)$:**\n  $$1 \\times 6 = 6$$\n\n- **Third set $(7, 2, ?)$:**\n  $$? = 7 \\times 2 = 14$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6890",
@@ -3972,7 +4087,8 @@
       "originalQNum": "12",
       "topic": "Missing Number",
       "catalogId": "dd396d2721c20760"
-    }
+    },
+    "detailed_solution": "The pattern operates across each triplet $(A, B, C)$. The third number is obtained by subtracting the second number from the first number and adding $4$:\n$$C = A - B + 4$$\n\n- **First set $(6, 4, 6)$:**\n  $$6 - 4 + 4 = 2 + 4 = 6$$\n\n- **Second set $(18, 9, 13)$:**\n  $$18 - 9 + 4 = 9 + 4 = 13$$\n\n- **Third set $(8, 6, ?)$:**\n  $$? = 8 - 6 + 4 = 2 + 4 = 6$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6891",
@@ -4004,7 +4120,8 @@
       "originalQNum": "12",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The pattern operates column-wise in the $3 \\times 3$ grid. In each column, the top number ($\\text{Row 1}$) is obtained by multiplying the bottom number ($\\text{Row 3}$) by the middle number ($\\text{Row 2}$) decreased by $10$:\n$$\\text{Row 1} = (\\text{Row 2} - 10) \\times \\text{Row 3}$$\n\nRearranging to solve for the missing value in the third row:\n$$\\text{Row 3} = \\frac{\\text{Row 1}}{\\text{Row 2} - 10}$$\n\n- **Column 1:**\n  $$(14 - 10) \\times 15 = 4 \\times 15 = 60$$\n\n- **Column 2:**\n  $$(18 - 10) \\times 19 = 8 \\times 19 = 152$$\n\n- **Column 3:**\n  $$? = \\frac{161}{17 - 10} = \\frac{161}{7} = 23$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6892",
@@ -4036,7 +4153,8 @@
       "originalQNum": "12",
       "topic": "Missing Number",
       "catalogId": "1389a04b49289c4f"
-    }
+    },
+    "detailed_solution": "The pattern operates across each triplet $(A, B, C)$. The third number is obtained by subtracting $2$ from three times the product of the first and second numbers:\n$$C = 3(A \\times B) - 2$$\n\n- **First set $(6, 2, 34)$:**\n  $$3(6 \\times 2) - 2 = 3(12) - 2 = 36 - 2 = 34$$\n\n- **Second set $(1, 5, 13)$:**\n  $$3(1 \\times 5) - 2 = 3(5) - 2 = 15 - 2 = 13$$\n\n- **Third set $(9, 1, ?)$:**\n  $$? = 3(9 \\times 1) - 2 = 3(9) - 2 = 27 - 2 = 25$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6893",
@@ -4068,7 +4186,8 @@
       "originalQNum": "12",
       "topic": "Series",
       "catalogId": "4c58cdc9e8b2cbe8"
-    }
+    },
+    "detailed_solution": "The circular figure series consists of three intersecting diameters with fixed opposing pairs of terminal symbols rotating together **$90^\\circ$ counter-clockwise** at each step:\n\n1. **Arrow and Oval Diameter:**\n   - **Figure 1:** Arrow points **UP** ($12$ o'clock); Oval is at **DOWN** ($6$ o'clock).\n   - **Figure 2:** Rotates $90^\\circ$ counter-clockwise $\\to$ Arrow points **LEFT** ($9$ o'clock); Oval is at **RIGHT** ($3$ o'clock).\n   - **Figure 3:** Rotates $90^\\circ$ counter-clockwise $\\to$ Arrow points **DOWN** ($6$ o'clock); Oval is at **UP** ($12$ o'clock).\n   - **Figure 4:** Rotating an additional $90^\\circ$ counter-clockwise $\\to$ Arrow points **RIGHT** ($3$ o'clock); Oval is at **LEFT** ($9$ o'clock).\n\n2. **Square and Double-Bar Diameter:**\n   - **Figure 1:** Square is at top-left ($10$ o'clock); Double-bar is at bottom-right ($4$ o'clock).\n   - **Figure 2:** Square is at bottom-left ($7$ o'clock); Double-bar is at top-right ($1$ o'clock).\n   - **Figure 3:** Square is at bottom-right ($4$ o'clock); Double-bar is at top-left ($10$ o'clock).\n   - **Figure 4:** Rotating $90^\\circ$ counter-clockwise brings the Square to **top-right ($1$ o'clock)** and the Double-bar to **bottom-left ($7$ o'clock)**.\n\n3. **Solid Circle and Arc Diameter:**\n   - Rotating $90^\\circ$ counter-clockwise from Figure 3 (Solid circle at $8$ o'clock, Arc at $2$ o'clock) places the **Solid circle at $5$ o'clock** and the **Arc at $11$ o'clock**.\n\nThis complete arrangement matches **Figure B**.\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6894",
@@ -4100,7 +4219,8 @@
       "originalQNum": "12",
       "topic": "Missing Number",
       "catalogId": "43d57fde14a9cb6b"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise across the $3 \\times 3$ grid. In each row, the first number is equal to half the sum of the squares of the second and third numbers:\n$$\\text{Col 1} = \\frac{(\\text{Col 2})^2 + (\\text{Col 3})^2}{2}$$\n\nRearranging to solve for the missing third column number:\n$$\\text{Col 3} = \\sqrt{2 \\times \\text{Col 1} - (\\text{Col 2})^2}$$\n\n- **Row 1:**\n  $$\\frac{9^2 + 3^2}{2} = \\frac{81 + 9}{2} = \\frac{90}{2} = 45$$\n\n- **Row 2:**\n  $$\\frac{10^2 + 12^2}{2} = \\frac{100 + 144}{2} = \\frac{244}{2} = 122$$\n\n- **Row 3:**\n  $$? = \\sqrt{2(116) - 6^2} = \\sqrt{232 - 36} = \\sqrt{196} = 14$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6895",
@@ -4132,7 +4252,8 @@
       "originalQNum": "12",
       "topic": "Missing Number",
       "catalogId": "90401aed92d13e14"
-    }
+    },
+    "detailed_solution": "The number analogy operates by squaring the first number and reversing the digits of the resulting square:\n$$n \\longrightarrow \\text{Reverse}(n^2)$$\n\n- **First pair ($13 : 961$):**\n  $$13^2 = 169$$\n  $$\\text{Reverse}(169) = 961$$\n\n- **Second pair ($15 : ?$):**\n  $$15^2 = 225$$\n  $$? = \\text{Reverse}(225) = 522$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6896",
@@ -4164,7 +4285,8 @@
       "originalQNum": "12",
       "topic": "Missing Number",
       "catalogId": "031e12b92b15c6b2"
-    }
+    },
+    "detailed_solution": "The number analogy operates by taking the sum of the squares of the constituent digits of the given number:\n$$d_1 d_2 \\longrightarrow d_1^2 + d_2^2$$\n\n- **First pair ($53 : 34$):**\n  $$5^2 + 3^2 = 25 + 9 = 34$$\n\n- **Second pair ($34 : ?$):**\n  $$? = 3^2 + 4^2 = 9 + 16 = 25$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6897",
@@ -4215,7 +4337,8 @@
         "topic": "Mathematical Operations",
         "catalogId": "7e364528335cae99"
       }
-    ]
+    ],
+    "detailed_solution": "Given the mathematical expression:\n$$41 - 54 \\times 6 \\div 9 + 7$$\n\nInterchanging the signs as specified:\n- '$+$' $\\longleftrightarrow$ '$-$'\n- '$\\times$' $\\longleftrightarrow$ '$\\div$'\n\nThe modified expression becomes:\n$$41 + 54 \\div 6 \\times 9 - 7$$\n\nApplying the BODMAS / operator precedence rules:\n1. **Division:**\n   $$54 \\div 6 = 9$$\n2. **Multiplication:**\n   $$9 \\times 9 = 81$$\n3. **Addition:**\n   $$41 + 81 = 122$$\n4. **Subtraction:**\n   $$122 - 7 = 115$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6898",
@@ -4247,7 +4370,8 @@
       "originalQNum": "12",
       "topic": "Missing Number",
       "catalogId": "bbf5141bd26f2e3d"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is equal to the difference between the squares of the second and first numbers:\n$$\\text{Col 3} = (\\text{Col 2})^2 - (\\text{Col 1})^2$$\n\n- **First row:**\n  $$9^2 - 5^2 = 81 - 25 = 56$$\n\n- **Second row:**\n  $$7^2 - 4^2 = 49 - 16 = 33$$\n\n- **Third row:**\n  $$? = 11^2 - 10^2 = 121 - 100 = 21$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6899",
@@ -4279,7 +4403,8 @@
       "originalQNum": "12",
       "topic": "Missing Number",
       "catalogId": "030b7d2e1127aa64"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by subtracting the second number from the first number:\n$$\\text{Col 3} = \\text{Col 1} - \\text{Col 2}$$\n\n- **First row:**\n  $$162 - 91 = 71$$\n\n- **Second row:**\n  $$218 - 126 = 92$$\n\n- **Third row:**\n  $$? = 194 - 79 = 115$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6900",
@@ -4311,7 +4436,8 @@
       "originalQNum": "12",
       "topic": "Missing Number",
       "catalogId": "d6f10bf7b10ec4f0"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The relationship between the numbers in each row is:\n$$\\text{Third Number} = 3 \\times \\text{First Number} - \\frac{\\text{Second Number}}{3}$$\n\nRow-wise verification:\n- **Row 1:** $3 \\times 19 - \\frac{81}{3} = 57 - 27 = 30$\n- **Row 2:** $3 \\times 42 - \\frac{57}{3} = 126 - 19 = 107$\n- **Row 3:** $3 \\times 23 - \\frac{45}{3} = 69 - 15 = 54$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6901",
@@ -4343,7 +4469,8 @@
       "originalQNum": "13",
       "topic": "Missing Number",
       "catalogId": "850e9abe230d9ce7"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The relationship between the columns in each row is:\n$$\\text{Col 3} = \\left(\\frac{\\text{Col 1}}{4} \\times 5\\right) + \\text{Col 2}$$\n\nRow-wise verification:\n- **Row 1:** $\\left(\\frac{16}{4} \\times 5\\right) + 15 = (4 \\times 5) + 15 = 20 + 15 = 35$\n- **Row 2:** $\\left(\\frac{12}{4} \\times 5\\right) + 18 = (3 \\times 5) + 18 = 15 + 18 = 33$\n- **Row 3:** $\\left(\\frac{8}{4} \\times 5\\right) + 17 = (2 \\times 5) + 17 = 10 + 17 = 27$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6902",
@@ -4375,7 +4502,8 @@
       "originalQNum": "13",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The pattern operates across three figures, each containing five numbers in a cross layout (Top, Bottom, Left, Right, and Center). The mathematical relation to determine the central number is:\n$$\\text{Center} = \\left(\\frac{\\text{Left}}{\\text{Bottom}}\\right) + \\left(\\frac{\\text{Top}}{\\text{Right}}\\right)$$\n\nApplying this rule to each figure:\n- **Figure 1:** $\\text{Center} = \\frac{56}{14} + \\frac{28}{7} = 4 + 4 = 8$\n- **Figure 2:** $\\text{Center} = \\frac{65}{13} + \\frac{54}{18} = 5 + 3 = 8$\n- **Figure 3:** $\\text{Center} = \\frac{84}{12} + \\frac{32}{8} = 7 + 4 = 11$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6903",
@@ -4407,7 +4535,8 @@
       "originalQNum": "13",
       "topic": "Missing Number",
       "catalogId": "dfa78dfd092b4b09"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The relationship between the columns in each row is:\n$$\\text{Col 3} = (\\text{Col 1} + \\text{Col 2}) \\times 6$$\n\nRow-wise verification:\n- **Row 1:** $(6 + 9) \\times 6 = 15 \\times 6 = 90$\n- **Row 2:** $(12 + 8) \\times 6 = 20 \\times 6 = 120$\n- **Row 3:** $(13 + 6) \\times 6 = 19 \\times 6 = 114$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6904",
@@ -4439,7 +4568,8 @@
       "originalQNum": "13",
       "topic": "Missing Number",
       "catalogId": "43d57fde14a9cb6b"
-    }
+    },
+    "detailed_solution": "The matrix pattern operates column-wise. The relationship between the rows in each column is:\n$$\\text{Row 3} = \\text{Row 2} \\times (\\text{Row 1} + 1)$$\n\nColumn-wise verification:\n- **Column 1:** $3 \\times (23 + 1) = 3 \\times 24 = 72$\n- **Column 2:** $4 \\times (32 + 1) = 4 \\times 33 = 132$\n- **Column 3:** $5 \\times (16 + 1) = 5 \\times 17 = 85$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6905",
@@ -4471,7 +4601,8 @@
       "originalQNum": "13",
       "topic": "Missing Number",
       "catalogId": "7c0278adfeb4f0ff"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise for each triad $(a, b, c)$. The relationship between the numbers is:\n$$\\text{Third Number} = \\text{First Number} - \\frac{\\text{Second Number}}{2}$$\n\nRow-wise verification:\n- **Set 1:** $14 - \\frac{10}{2} = 14 - 5 = 9$\n- **Set 2:** $6 - \\frac{8}{2} = 6 - 4 = 2$\n- **Set 3:** $8 - \\frac{4}{2} = 8 - 2 = 6$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6906",
@@ -4503,7 +4634,8 @@
       "originalQNum": "13",
       "topic": "Missing Number",
       "catalogId": "75ce221f5ba0c13f"
-    }
+    },
+    "detailed_solution": "The analogy follows the pattern of $n : (n^3 - 1)$:\n- For the first pair:\n  $$6^3 - 1 = 216 - 1 = 215$$\n- Applying the same rule to the second pair:\n  $$8^3 - 1 = 512 - 1 = 511$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6907",
@@ -4535,7 +4667,8 @@
       "originalQNum": "13",
       "topic": "Miscellaneous",
       "catalogId": "de427025604bfb49"
-    }
+    },
+    "detailed_solution": "Given expression:\n$$93 - 7 \\div 65 \\times 13 + 34$$\n\nInterchanging the signs ($+ \\leftrightarrow -$ and $\\times \\leftrightarrow \\div$):\n$$93 + 7 \\times 65 \\div 13 - 34$$\n\nApplying the BODMAS order of operations:\n1. **Division:** $65 \\div 13 = 5$\n2. **Multiplication:** $7 \\times 5 = 35$\n3. **Addition:** $93 + 35 = 128$\n4. **Subtraction:** $128 - 34 = 94$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6908",
@@ -4567,7 +4700,8 @@
       "originalQNum": "14",
       "topic": "Missing Number",
       "catalogId": "407fe8bbd83782f1"
-    }
+    },
+    "detailed_solution": "The pattern operates across three figures, each containing five numbers in a cross layout (Top, Bottom, Left, Right, and Center). The mathematical relation to determine the central number is:\n$$\\text{Center} = \\left(\\frac{\\text{Left}}{\\text{Bottom}}\\right) - \\left(\\frac{\\text{Top}}{\\text{Right}}\\right)$$\n\nApplying this rule to each figure:\n- **Figure 1:** $\\text{Center} = \\frac{72}{12} - \\frac{12}{4} = 6 - 3 = 3$\n- **Figure 2:** $\\text{Center} = \\frac{63}{9} - \\frac{36}{12} = 7 - 3 = 4$\n- **Figure 3:** $\\text{Center} = \\frac{98}{14} - \\frac{60}{15} = 7 - 4 = 3$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6909",
@@ -4599,7 +4733,8 @@
       "originalQNum": "14",
       "topic": "Missing Number",
       "catalogId": "42f41bf994c941ac"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. The relationship between the columns in each row is:\n$$\\text{Col 3} = \\text{Col 1} + 7 \\times (\\text{Col 1} - \\text{Col 2})$$\n\nRow-wise verification:\n- **Row 1:** $15 + 7 \\times (15 - 11) = 15 + 7 \\times 4 = 15 + 28 = 43$\n- **Row 2:** $13 + 7 \\times (13 - 8) = 13 + 7 \\times 5 = 13 + 35 = 48$\n- **Row 3:** $9 + 7 \\times (9 - 7) = 9 + 7 \\times 2 = 9 + 14 = 23$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6910",
@@ -4631,7 +4766,8 @@
       "originalQNum": "14",
       "topic": "Missing Number",
       "catalogId": "8ac77ca19b53f51b"
-    }
+    },
+    "detailed_solution": "The pattern operates across three figures, each containing five numbers in a cross layout (Top, Bottom, Left, Right, and Center). The mathematical relation to determine the central number is:\n$$\\text{Center} = \\left(\\frac{\\text{Left}}{\\text{Bottom}}\\right) + \\left(\\frac{\\text{Top}}{\\text{Right}}\\right)$$\n\nApplying this rule to each figure:\n- **Figure 1:** $\\text{Center} = \\frac{56}{14} + \\frac{28}{7} = 4 + 4 = 8$\n- **Figure 2:** $\\text{Center} = \\frac{65}{13} + \\frac{54}{18} = 5 + 3 = 8$\n- **Figure 3:** $\\text{Center} = \\frac{84}{12} + \\frac{32}{8} = 7 + 4 = 11$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6911",
@@ -4663,7 +4799,8 @@
       "originalQNum": "14",
       "topic": "Miscellaneous",
       "catalogId": "1ffcdfd9eccfc964"
-    }
+    },
+    "detailed_solution": "Given expression:\n$$121 \\times 11 - 28 \\div 3 + 17$$\n\nInterchanging the signs ($+ \\leftrightarrow -$ and $\\times \\leftrightarrow \\div$):\n$$121 \\div 11 + 28 \\times 3 - 17$$\n\nApplying the BODMAS order of operations:\n1. **Division:** $121 \\div 11 = 11$\n2. **Multiplication:** $28 \\times 3 = 84$\n3. **Addition:** $11 + 84 = 95$\n4. **Subtraction:** $95 - 17 = 78$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6912",
@@ -4714,7 +4851,8 @@
         "topic": "Mathematical Operations",
         "catalogId": "15ec4b979c924002"
       }
-    ]
+    ],
+    "detailed_solution": "Given expression:\n$$31 \\div 3 - 186 \\times 6 + 17$$\n\nInterchanging the signs ($+ \\leftrightarrow -$ and $\\times \\leftrightarrow \\div$):\n$$31 \\times 3 + 186 \\div 6 - 17$$\n\nApplying the BODMAS order of operations:\n1. **Division:** $186 \\div 6 = 31$\n2. **Multiplication:** $31 \\times 3 = 93$\n3. **Addition:** $93 + 31 = 124$\n4. **Subtraction:** $124 - 17 = 107$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6913",
@@ -4765,7 +4903,8 @@
         "topic": "Series",
         "catalogId": "238e9325ff4f7973"
       }
-    ]
+    ],
+    "detailed_solution": "The series follows the pattern where each successive term is obtained by doubling the preceding term and adding $1$:\n$$T_{n} = 2 \\times T_{n-1} + 1$$\n\nAlternatively, the difference between consecutive terms doubles at each step:\n- $19 - 9 = 10$\n- $39 - 19 = 20 = 10 \\times 2$\n- $79 - 39 = 40 = 20 \\times 2$\n- $159 - 79 = 80 = 40 \\times 2$\n\nThe next difference is $80 \\times 2 = 160$:\n$$\\text{Missing Term} = 159 + 160 = 319$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6914",
@@ -4797,7 +4936,8 @@
       "originalQNum": "15",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The matrix pattern operates row-wise. The relationship between the columns in each row is:\n$$\\text{Col 3} = (\\text{Col 1} + 1) \\times \\left(\\frac{\\text{Col 2} + 1}{2}\\right)$$\n\nRow-wise verification:\n- **Row 1:** $(14 + 1) \\times \\left(\\frac{21 + 1}{2}\\right) = 15 \\times 11 = 165$\n- **Row 3:** $(10 + 1) \\times \\left(\\frac{17 + 1}{2}\\right) = 11 \\times 9 = 99$\n- **Row 2:** $(13 + 1) \\times \\left(\\frac{19 + 1}{2}\\right) = 14 \\times 10 = 140$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6915",
@@ -4829,7 +4969,8 @@
       "originalQNum": "15",
       "topic": "Series",
       "catalogId": "4c58cdc9e8b2cbe8"
-    }
+    },
+    "detailed_solution": "The sequence of figures follows two distinct rules:\n1. **Rotation of Central Shaded Region:**\n   Inside the sun motif, the shaded semicircular region rotates $90^\\circ$ clockwise from one box to the next:\n   $$\\text{Box 1 (Bottom)} \\to \\text{Box 2 (Left)} \\to \\text{Box 3 (Top)} \\to \\text{Box 4 (Right)}$$\n   Therefore, in Box 3, the shaded semicircle must be at the top.\n\n2. **Letter Pattern and Positions:**\n   Consecutive letters from the English alphabet are placed diagonally in alternating directions:\n   - **Box 1:** Bottom-left $= \\text{G}$, Top-right $= \\text{H}$\n   - **Box 2:** Top-left $= \\text{I}$, Bottom-right $= \\text{J}$\n   - **Box 3:** Bottom-left $= \\text{L}$, Top-right $= \\text{K}$\n   - **Box 4:** Top-left $= \\text{N}$, Bottom-right $= \\text{M}$\n\nMatching these features, Box 3 contains the shaded region at the top with $\\text{L}$ at the bottom-left and $\\text{K}$ at the top-right.\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6916",
@@ -4861,7 +5002,8 @@
       "originalQNum": "15",
       "topic": "Missing Number",
       "catalogId": "9942e96100b88539"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise where each successive number decreases by a common difference of $23$:\n- **Row 1:**\n  $$187 - 23 = 164, \\quad 164 - 23 = 141$$\n- **Row 2:**\n  $$215 - 23 = 192, \\quad 192 - 23 = 169$$\n- **Row 3:**\n  $$178 - 23 = 155, \\quad 155 - 23 = 132$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6917",
@@ -4893,7 +5035,8 @@
       "originalQNum": "15",
       "topic": "Miscellaneous",
       "catalogId": "ef5290a9f11a22a5"
-    }
+    },
+    "detailed_solution": "The sequence decreases by a constant arithmetic difference of $7$ between successive terms:\n- $94 - 7 = 87$\n- $87 - 7 = 80$\n- $80 - 7 = 73$\n- $73 - 7 = 66$\n\nThe missing term is:\n$$66 - 7 = 59$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6918",
@@ -4925,7 +5068,8 @@
       "originalQNum": "15",
       "topic": "Series",
       "catalogId": "5aad43c951e4652f"
-    }
+    },
+    "detailed_solution": "The given sequence consists of consecutive prime numbers in increasing order:\n$$13, 17, 19, 23, 29, \\dots$$\n\nThe next prime number immediately following $29$ is $31$.\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6919",
@@ -4957,7 +5101,8 @@
       "originalQNum": "15",
       "topic": "Series",
       "catalogId": "205a4213ac2fa3c1"
-    }
+    },
+    "detailed_solution": "The sequence consists of cubes of consecutive positive integers starting from $2$:\n- $2^3 = 8$\n- $3^3 = 27$\n- $4^3 = 64$\n- $5^3 = 125$\n- $6^3 = 216$\n\nThe next term is $7^3$:\n$$7^3 = 343$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6920",
@@ -4989,7 +5134,8 @@
       "originalQNum": "15",
       "topic": "Series",
       "catalogId": "7d4ddf627db5e7a2"
-    }
+    },
+    "detailed_solution": "Each term in the sequence starting from the third term is the product of the two preceding terms:\n- $\\text{Term 3} = 3 \\times 6 = 18$\n- $\\text{Term 4} = 6 \\times 18 = 108$\n\nVerification with the fifth term:\n$$\\text{Term 5} = 18 \\times 108 = 1944$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6921",
@@ -5021,7 +5167,8 @@
       "originalQNum": "16",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The matrix pattern operates column-wise. The relationship between the rows in each column is:\n$$\\text{Row 3} = (\\text{Row 1} \\times \\text{Row 2}) - 2$$\n\nColumn-wise verification:\n- **Column 1:** $(9 \\times 5) - 2 = 45 - 2 = 43$\n- **Column 2:** $(7 \\times 4) - 2 = 28 - 2 = 26$\n- **Column 3:** $(9 \\times 7) - 2 = 63 - 2 = 61$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6922",
@@ -5053,7 +5200,8 @@
       "originalQNum": "16",
       "topic": "Miscellaneous",
       "catalogId": "eda3eb699dee50a9"
-    }
+    },
+    "detailed_solution": "Given expression:\n$$63 \\times 7 \\div 13 - 64 + 42$$\n\nInterchanging the signs ($+ \\leftrightarrow -$ and $\\times \\leftrightarrow \\div$):\n$$63 \\div 7 \\times 13 + 64 - 42$$\n\nApplying the BODMAS order of operations:\n1. **Division:** $63 \\div 7 = 9$\n2. **Multiplication:** $9 \\times 13 = 117$\n3. **Addition:** $117 + 64 = 181$\n4. **Subtraction:** $181 - 42 = 139$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6923",
@@ -5085,7 +5233,8 @@
       "originalQNum": "16",
       "topic": "Miscellaneous",
       "catalogId": "63f85b6a6c1fe922"
-    }
+    },
+    "detailed_solution": "Given expression:\n$$11 \\div 12 - 78 \\times 6 + 57$$\n\nInterchanging the signs ($+ \\leftrightarrow -$ and $\\times \\leftrightarrow \\div$):\n$$11 \\times 12 + 78 \\div 6 - 57$$\n\nApplying the BODMAS order of operations:\n1. **Division:** $78 \\div 6 = 13$\n2. **Multiplication:** $11 \\times 12 = 132$\n3. **Addition:** $132 + 13 = 145$\n4. **Subtraction:** $145 - 57 = 88$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6924",
@@ -5117,7 +5266,8 @@
       "originalQNum": "16",
       "topic": "Missing Number",
       "catalogId": "b0611a3771c444bd"
-    }
+    },
+    "detailed_solution": "The matrix pattern operates row-wise. The relationship between the numbers in each row is:\n$$\\text{Middle Number} = (\\text{First Number} \\times \\text{Third Number}) + 18$$\n\nRow-wise verification:\n- **Row 1:** $(10 \\times 4) + 18 = 40 + 18 = 58$\n- **Row 2:** $(8 \\times 2) + 18 = 16 + 18 = 34$\n- **Row 3:** $(6 \\times ?) + 18 = 90$\n\nSolving for the missing number:\n$$6 \\times ? = 90 - 18 = 72 \\implies ? = \\frac{72}{6} = 12$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6925",
@@ -5149,7 +5299,8 @@
       "originalQNum": "17",
       "topic": "Missing Number",
       "catalogId": "d7029f4de249ba0a"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, subtracting $1$ from each of the first two numbers and multiplying them gives the third number:\n$$\\text{Col 3} = (\\text{Col 1} - 1) \\times (\\text{Col 2} - 1)$$\n\n- **Row 1:**\n  $$(9 - 1) \\times (7 - 1) = 8 \\times 6 = 48$$\n\n- **Row 2:**\n  $$(12 - 1) \\times (5 - 1) = 11 \\times 4 = 44$$\n\n- **Row 3:**\n  $$(8 - 1) \\times (13 - 1) = 7 \\times 12 = 84$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6926",
@@ -5181,7 +5332,8 @@
       "originalQNum": "17",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by adding $5$ times the first number and $6$ times the second number:\n$$\\text{Col 3} = 5 \\times \\text{Col 1} + 6 \\times \\text{Col 2}$$\n\n- **Row 1:**\n  $$(5 \\times 8) + (6 \\times 6) = 40 + 36 = 76$$\n\n- **Row 3:**\n  $$(5 \\times 7) + (6 \\times 13) = 35 + 78 = 113$$\n\n- **Row 2:**\n  $$(5 \\times 12) + (6 \\times 10) = 60 + 60 = 120$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6927",
@@ -5213,7 +5365,8 @@
       "originalQNum": "17",
       "topic": "Missing Number",
       "catalogId": "bbf5141bd26f2e3d"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by subtracting $3$ from the product of the first two numbers:\n$$\\text{Col 3} = (\\text{Col 1} \\times \\text{Col 2}) - 3$$\n\n- **Row 1:**\n  $$(5 \\times 16) - 3 = 80 - 3 = 77$$\n\n- **Row 3:**\n  $$(8 \\times 19) - 3 = 152 - 3 = 149$$\n\n- **Row 2:**\n  $$(13 \\times 12) - 3 = 156 - 3 = 153$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6928",
@@ -5245,7 +5398,8 @@
       "originalQNum": "17",
       "topic": "Miscellaneous",
       "catalogId": "3a9cc5f306b7f134"
-    }
+    },
+    "detailed_solution": "The given number series follows a division pattern where each successive term is obtained by dividing the preceding term by $6$:\n$$T_n = \\frac{T_{n-1}}{6}$$\n\n- First term: $1296$\n- Second term: $\\frac{1296}{6} = 216$\n- Third term: $\\frac{216}{6} = 36$\n- Fourth term: $\\frac{36}{6} = 6$\n- Fifth term: $\\frac{6}{6} = 1$\n- Sixth term: $\\frac{1}{6} \\approx 0.16$\n\nThus, the missing terms are $1$ and $0.16$.\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6929",
@@ -5277,7 +5431,8 @@
       "originalQNum": "17",
       "topic": "Miscellaneous",
       "catalogId": "b6251cf702865c6a"
-    }
+    },
+    "detailed_solution": "The given number series decreases by a constant difference of $8$ at each step:\n$$T_n = T_{n-1} - 8$$\n\n- $90 - 8 = 82$\n- $82 - 8 = 74$\n- $74 - 8 = 66$\n- $66 - 8 = 58$\n- $58 - 8 = 50$\n\nThus, the missing term is $58$.\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6930",
@@ -5309,7 +5464,8 @@
       "originalQNum": "17",
       "topic": "Miscellaneous",
       "catalogId": "bf539e850f7177e7"
-    }
+    },
+    "detailed_solution": "The terms of the series represent $n^2 - 1$ for consecutive integers starting from $n = 3$:\n$$T_n = n^2 - 1$$\n\n- $3^2 - 1 = 9 - 1 = 8$\n- $4^2 - 1 = 16 - 1 = 15$\n- $5^2 - 1 = 25 - 1 = 24$\n- $6^2 - 1 = 36 - 1 = 35$\n- $7^2 - 1 = 49 - 1 = 48$\n- $8^2 - 1 = 64 - 1 = 63$\n\nAlternatively, the differences between consecutive terms increase by $2$:\n$$+7, \\ +9, \\ +11, \\ +13, \\ +15$$\n$$48 + 15 = 63$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6931",
@@ -5341,7 +5497,8 @@
       "originalQNum": "18",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by subtracting $2$ from the first number and multiplying the result by the second number:\n$$\\text{Col 3} = (\\text{Col 1} - 2) \\times \\text{Col 2}$$\n\n- **Row 1:**\n  $$(12 - 2) \\times 7 = 10 \\times 7 = 70$$\n\n- **Row 2:**\n  $$(15 - 2) \\times 6 = 13 \\times 6 = 78$$\n\n- **Row 3:**\n  $$(11 - 2) \\times 9 = 9 \\times 9 = 81$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6932",
@@ -5373,7 +5530,8 @@
       "originalQNum": "18",
       "topic": "Missing Number",
       "catalogId": "fde7d3b9053cc52d"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise across each set $(A, B, C)$. In each row, $6$ times the first number equals the product of the second and third numbers:\n$$6 \\times A = B \\times C \\implies C = \\frac{6 \\times A}{B}$$\n\n- **First set $(3, 9, 2)$:**\n  $$6 \\times 3 = 18 = 9 \\times 2$$\n\n- **Second set $(8, 6, 8)$:**\n  $$6 \\times 8 = 48 = 6 \\times 8$$\n\n- **Third set $(5, 3, ?)$:**\n  $$6 \\times 5 = 30 = 3 \\times ? \\implies ? = \\frac{30}{3} = 10$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6933",
@@ -5424,7 +5582,8 @@
         "topic": "Missing Number",
         "catalogId": "58229af64eba95ee"
       }
-    ]
+    ],
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is the sum of the square of the first number and the cube of the second number:\n$$\\text{Col 3} = (\\text{Col 1})^2 + (\\text{Col 2})^3$$\n\n- **Row 1:**\n  $$15^2 + 3^3 = 225 + 27 = 252$$\n\n- **Row 2:**\n  $$11^2 + 5^3 = 121 + 125 = 246$$\n\n- **Row 3:**\n  $$9^2 + 6^3 = 81 + 216 = 297$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6934",
@@ -5456,7 +5615,8 @@
       "originalQNum": "18",
       "topic": "Missing Number",
       "catalogId": "d7029f4de249ba0a"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by adding the first two numbers and dividing the sum by $3$:\n$$\\text{Col 3} = \\frac{\\text{Col 1} + \\text{Col 2}}{3}$$\n\n- **Row 1:**\n  $$\\frac{86 + 82}{3} = \\frac{168}{3} = 56$$\n\n- **Row 2:**\n  $$\\frac{74 + 67}{3} = \\frac{141}{3} = 47$$\n\n- **Row 3:**\n  $$\\frac{54 + 48}{3} = \\frac{102}{3} = 34$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6935",
@@ -5488,7 +5648,8 @@
       "originalQNum": "18",
       "topic": "Missing Number",
       "catalogId": "650f7ee94b55295c"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise across the columns:\n$$\\text{Col 2} = (4 \\times \\text{Col 1}) + 3$$\n$$\\text{Col 3} = (3 \\times \\text{Col 2}) + 6$$\n\n- **Row 1:**\n  $$\\text{Col 2} = (4 \\times 12) + 3 = 48 + 3 = 51$$\n  $$\\text{Col 3} = (3 \\times 51) + 6 = 153 + 6 = 159$$\n\n- **Row 2:**\n  $$\\text{Col 2} = (4 \\times 9) + 3 = 36 + 3 = 39$$\n  $$\\text{Col 3} = (3 \\times 39) + 6 = 117 + 6 = 123$$\n\n- **Row 3:**\n  $$\\text{Col 2} = (4 \\times 8) + 3 = 32 + 3 = 35$$\n  $$\\text{Col 3} = (3 \\times 35) + 6 = 105 + 6 = 111$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6936",
@@ -5539,7 +5700,8 @@
         "topic": "Series",
         "catalogId": "5aad43c951e4652f"
       }
-    ]
+    ],
+    "detailed_solution": "The series follows an alternating sequence of adding $3$ and multiplying by $2$:\n- $15 + 3 = 18$\n- $18 \\times 2 = 36$\n- $36 + 3 = 39$\n- $39 \\times 2 = 78$\n- $78 + 3 = 81$\n\nThus, the next term in the series is $81$.\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6937",
@@ -5571,7 +5733,8 @@
       "originalQNum": "19",
       "topic": "Missing Number",
       "catalogId": "e3082ec85686d4a1"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by doubling the first number and adding the second number:\n$$\\text{Col 3} = (2 \\times \\text{Col 1}) + \\text{Col 2}$$\n\n- **Row 1:**\n  $$(2 \\times 17) + 26 = 34 + 26 = 60$$\n\n- **Row 2:**\n  $$(2 \\times 8) + 15 = 16 + 15 = 31$$\n\n- **Row 3:**\n  $$(2 \\times 11) + 19 = 22 + 19 = 41$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6938",
@@ -5603,7 +5766,8 @@
       "originalQNum": "19",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by multiplying the first number by one-fourth of the second number:\n$$\\text{Col 3} = \\text{Col 1} \\times \\frac{\\text{Col 2}}{4}$$\n\n- **Row 1:**\n  $$13 \\times \\frac{16}{4} = 13 \\times 4 = 52$$\n\n- **Row 2:**\n  $$15 \\times \\frac{24}{4} = 15 \\times 6 = 90$$\n\n- **Row 3:**\n  $$23 \\times \\frac{36}{4} = 23 \\times 9 = 207$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6939",
@@ -5635,7 +5799,8 @@
       "originalQNum": "19",
       "topic": "Missing Number",
       "catalogId": "3fd2304d9c14beda"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the numbers satisfy the relation:\n$$\\text{Col 3} = (3 \\times \\text{Col 1}) - \\frac{\\text{Col 2}}{2}$$\n\n- **Row 1:**\n  $$(3 \\times 14) - \\frac{64}{2} = 42 - 32 = 10$$\n\n- **Row 2:**\n  $$(3 \\times 7) - \\frac{18}{2} = 21 - 9 = 12$$\n\n- **Row 3:**\n  $$(3 \\times 23) - \\frac{88}{2} = 69 - 44 = 25$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6940",
@@ -5667,7 +5832,8 @@
       "originalQNum": "19",
       "topic": "Missing Number",
       "catalogId": "e56381c0f5977f58"
-    }
+    },
+    "detailed_solution": "The analogy follows the relationship $n^2 : n^3$:\n\n- For the first pair:\n  $$225 = 15^2 \\quad \\text{and} \\quad 3375 = 15^3$$\n\n- For the second pair:\n  $$256 = 16^2$$\n  Therefore, the missing term is:\n  $$16^3 = 4096$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6941",
@@ -5718,7 +5884,8 @@
         "topic": "Series",
         "catalogId": "64c4fa485a83eec8"
       }
-    ]
+    ],
+    "detailed_solution": "The differences between consecutive terms form an arithmetic progression with a common difference of $+3$:\n- $14 - 7 = 7$\n- $24 - 14 = 10 \\quad (7 + 3)$\n- $37 - 24 = 13 \\quad (10 + 3)$\n- $53 - 37 = 16 \\quad (13 + 3)$\n\nThe next difference must be:\n$$16 + 3 = 19$$\n\nAdding this to the last term:\n$$53 + 19 = 72$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6942",
@@ -5750,7 +5917,8 @@
       "originalQNum": "19",
       "topic": "Miscellaneous",
       "catalogId": "61672ebb7b978dc6"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is the sum of the first two numbers:\n$$\\text{Col 3} = \\text{Col 1} + \\text{Col 2}$$\n\n- **Row 1:**\n  $$5 + 7 = 12$$\n\n- **Row 2:**\n  $$4 + 9 = 13$$\n\n- **Row 3:**\n  $$6 + 8 = 14$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6943",
@@ -5782,7 +5950,8 @@
       "originalQNum": "20",
       "topic": "Missing Number",
       "catalogId": "950b2e50ac64bf36"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the middle number is the sum of the cube of the first number and the square of the third number:\n$$\\text{Col 2} = (\\text{Col 1})^3 + (\\text{Col 3})^2$$\n\n- **Row 1:**\n  $$2^3 + 7^2 = 8 + 49 = 57$$\n\n- **Row 2:**\n  $$6^3 + 3^2 = 216 + 9 = 225$$\n\n- **Row 3:**\n  $$5^3 + 2^2 = 125 + 4 = 129$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6944",
@@ -5814,7 +5983,8 @@
       "originalQNum": "20",
       "topic": "Missing Number",
       "catalogId": "df89dda1f126349d"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by subtracting the sum of the first two numbers from their product:\n$$\\text{Col 3} = (\\text{Col 1} \\times \\text{Col 2}) - (\\text{Col 1} + \\text{Col 2})$$\n\n- **Row 1:**\n  $$(5 \\times 6) - (5 + 6) = 30 - 11 = 19$$\n\n- **Row 2:**\n  $$(7 \\times 7) - (7 + 7) = 49 - 14 = 35$$\n\n- **Row 3:**\n  $$(8 \\times 9) - (8 + 9) = 72 - 17 = 55$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6945",
@@ -5846,7 +6016,8 @@
       "originalQNum": "20",
       "topic": "Missing Number",
       "catalogId": "1862736c48651bf4"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the second number is obtained by subtracting $1.5$ times the first number from the third number:\n$$\\text{Col 2} = \\text{Col 3} - (1.5 \\times \\text{Col 1})$$\n\n- **Row 1:**\n  $$16 - (1.5 \\times 4) = 16 - 6 = 10$$\n\n- **Row 2:**\n  $$13 - (1.5 \\times 6) = 13 - 9 = 4$$\n\n- **Row 3:**\n  $$26 - (1.5 \\times 8) = 26 - 12 = 14$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6946",
@@ -5878,7 +6049,8 @@
       "originalQNum": "20",
       "topic": "Missing Number",
       "catalogId": "17426ce470949de0"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise across the columns:\n$$\\text{Col 2} = (7 \\times \\text{Col 1}) - 3$$\n$$\\text{Col 3} = (3 \\times \\text{Col 2}) + 7$$\n\n- **Row 1:**\n  $$\\text{Col 2} = (7 \\times 6) - 3 = 42 - 3 = 39$$\n  $$\\text{Col 3} = (3 \\times 39) + 7 = 117 + 7 = 124$$\n\n- **Row 3:**\n  $$\\text{Col 2} = (7 \\times 11) - 3 = 77 - 3 = 74$$\n  $$\\text{Col 3} = (3 \\times 74) + 7 = 222 + 7 = 229$$\n\n- **Row 2:**\n  $$\\text{Col 2} = (7 \\times 8) - 3 = 56 - 3 = 53$$\n  $$\\text{Col 3} = (3 \\times 53) + 7 = 159 + 7 = 166$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6947",
@@ -5929,7 +6101,8 @@
         "topic": "Series",
         "catalogId": "64c4fa485a83eec8"
       }
-    ]
+    ],
+    "detailed_solution": "The series follows an alternating pattern of multiplying by $2$ and subtracting $2$:\n- $20 \\times 2 = 40$\n- $40 - 2 = 38$\n- $38 \\times 2 = 76$\n- $76 - 2 = 74$\n- $74 \\times 2 = 148$\n\nThus, the missing number is $148$.\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6948",
@@ -5980,7 +6153,8 @@
         "topic": "Series",
         "catalogId": "238e9325ff4f7973"
       }
-    ]
+    ],
+    "detailed_solution": "Each term in the series follows the relation $T_n = 2 \\times T_{n-1} + 1$ (or $2^k - 1$):\n- $63 = 2^6 - 1$\n- $127 = (2 \\times 63) + 1 = 2^7 - 1$\n- $255 = (2 \\times 127) + 1 = 2^8 - 1$\n- $511 = (2 \\times 255) + 1 = 2^9 - 1$\n- $1023 = (2 \\times 511) + 1 = 2^{10} - 1$\n\nThe next term is:\n$$(2 \\times 1023) + 1 = 2046 + 1 = 2047 \\quad (\\text{or } 2^{11} - 1 = 2048 - 1 = 2047)$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6949",
@@ -6012,7 +6186,8 @@
       "originalQNum": "20",
       "topic": "Miscellaneous",
       "catalogId": "c73cc0219efbe5cf"
-    }
+    },
+    "detailed_solution": "The series consists of the squares of consecutive decreasing integers starting from $11$:\n- $11^2 = 121$\n- $10^2 = 100$\n- $9^2 = 81$\n- $8^2 = 64$\n- $7^2 = 49$\n\nThe next term is:\n$$6^2 = 36$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6950",
@@ -6044,7 +6219,8 @@
       "originalQNum": "21",
       "topic": "Missing Number",
       "catalogId": "1f3ff329a5bc7292"
-    }
+    },
+    "detailed_solution": "The matrix pattern operates row-wise. In each row, the third number is obtained from the first and second numbers using the relation:\n$$\\text{Col 3} = (\\text{Col 1} \\times \\text{Col 2}) - \\frac{\\text{Col 2}}{2}$$\n\n- **Row 1:**\n  $$(13 \\times 6) - \\frac{6}{2} = 78 - 3 = 75$$\n\n- **Row 3:**\n  $$(18 \\times 4) - \\frac{4}{2} = 72 - 2 = 70$$\n\n- **Row 2:**\n  Applying the same rule to the second row:\n  $$\\text{Col 3} = (15 \\times 8) - \\frac{8}{2} = 120 - 4 = 116$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6951",
@@ -6076,7 +6252,8 @@
       "originalQNum": "21",
       "topic": "Missing Number",
       "catalogId": "03af37fa1e38d45f"
-    }
+    },
+    "detailed_solution": "The pattern consists of three numerical groups. In each group, the central number is determined from the outer four numbers ($\\text{Top}$, $\\text{Bottom}$, $\\text{Left}$, $\\text{Right}$) according to the relation:\n$$\\text{Middle} = \\left(\\frac{\\text{Left}}{\\text{Bottom}}\\right) \\times \\left(\\frac{\\text{Top}}{\\text{Right}}\\right)$$\n\n- **Group 1:**\n  $$\\text{Middle} = \\left(\\frac{91}{13}\\right) \\times \\left(\\frac{8}{2}\\right) = 7 \\times 4 = 28$$\n\n- **Group 2:**\n  $$\\text{Middle} = \\left(\\frac{68}{17}\\right) \\times \\left(\\frac{55}{11}\\right) = 4 \\times 5 = 20$$\n\n- **Group 3:**\n  Applying the same rule to find the missing middle number:\n  $$\\text{Middle} = \\left(\\frac{27}{9}\\right) \\times \\left(\\frac{56}{7}\\right) = 3 \\times 8 = 24$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6952",
@@ -6108,7 +6285,8 @@
       "originalQNum": "21",
       "topic": "Missing Number",
       "catalogId": "295cdea455872f54"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by multiplying the sum of the first two numbers by $\\frac{3}{5}$:\n$$\\text{Col 3} = (\\text{Col 1} + \\text{Col 2}) \\times \\frac{3}{5}$$\n\n- **First row:**\n  $$(73 + 52) \\times \\frac{3}{5} = 125 \\times \\frac{3}{5} = 75$$\n\n- **Second row:**\n  $$(64 + 41) \\times \\frac{3}{5} = 105 \\times \\frac{3}{5} = 63$$\n\n- **Third row:**\n  Applying the same rule to the third row:\n  $$(68 + 47) \\times \\frac{3}{5} = 115 \\times \\frac{3}{5} = 69$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6953",
@@ -6140,7 +6318,8 @@
       "originalQNum": "21",
       "topic": "Missing Number",
       "catalogId": "84c8b9c2b73f22a1"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by multiplying the second number by $5$ and subtracting the first number:\n$$\\text{Col 3} = (\\text{Col 2} \\times 5) - \\text{Col 1}$$\n\n- **First row:**\n  $$(9 \\times 5) - 18 = 45 - 18 = 27$$\n\n- **Second row:**\n  $$(36 \\times 5) - 40 = 180 - 40 = 140$$\n\n- **Third row:**\n  Applying the same rule to the third row:\n  $$(13 \\times 5) - 40 = 65 - 40 = 25$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6954",
@@ -6172,7 +6351,8 @@
       "originalQNum": "21",
       "topic": "Missing Number",
       "catalogId": "17426ce470949de0"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is the product of the first two numbers multiplied by $5$:\n$$\\text{Col 3} = \\text{Col 1} \\times \\text{Col 2} \\times 5$$\n\n- **First row:**\n  $$3 \\times 2 \\times 5 = 6 \\times 5 = 30$$\n\n- **Second row:**\n  $$7 \\times 5 \\times 5 = 35 \\times 5 = 175$$\n\n- **Third row:**\n  Applying the same rule to the third row:\n  $$4 \\times 6 \\times 5 = 24 \\times 5 = 120$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6955",
@@ -6204,7 +6384,8 @@
       "originalQNum": "21",
       "topic": "Missing Number",
       "catalogId": "b71bf28b800ee7bf"
-    }
+    },
+    "detailed_solution": "Each frame contains four elements occupying the Top-Left ($\\text{TL}$), Center ($\\text{C}$), Bottom-Left ($\\text{BL}$), and Bottom-Right ($\\text{BR}$) positions. The progression alternates between two rules:\n\n1. **Frames $1 \\to 2$ and $3 \\to 4$:**\n   - The elements at $\\text{TL}$ and $\\text{BR}$ swap positions: $\\text{TL} \\leftrightarrow \\text{BR}$.\n   - The elements at $\\text{BL}$ and $\\text{C}$ swap positions: $\\text{BL} \\leftrightarrow \\text{C}$.\n\n2. **Frames $2 \\to 3$ and $4 \\to 5$:**\n   - The elements at $\\text{BR}$, $\\text{C}$, and $\\text{BL}$ undergo a cyclic shift: $\\text{BR} \\to \\text{C}$, $\\text{C} \\to \\text{BL}$, and $\\text{BL} \\to \\text{BR}$.\n   - The element at $\\text{TL}$ exits the grid and is replaced by a brand-new element.\n\nApplying the second transformation to Frame 4:\n- The symbol $\\Delta$ at $\\text{BR}$ moves to the Center ($\\text{C}$).\n- The letter $\\text{B}$ at $\\text{C}$ moves to Bottom-Left ($\\text{BL}$).\n- The letter $\\text{V}$ at $\\text{BL}$ moves to Bottom-Right ($\\text{BR}$).\n- The letter $\\text{X}$ at $\\text{TL}$ is replaced by a new letter, $\\text{C}$.\n\nThis yields the configuration depicted in Option A ($\\text{TL} = \\text{C}$, $\\text{C} = \\Delta$, $\\text{BL} = \\text{B}$, $\\text{BR} = \\text{V}$).\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6956",
@@ -6236,7 +6417,8 @@
       "originalQNum": "22",
       "topic": "Missing Number",
       "catalogId": "a43746a95294ac0d"
-    }
+    },
+    "detailed_solution": "In each pair of words, adjacent consecutive letters are grouped into pairs from left to right and their positions are interchanged:\n\n- **Pair 1:** $\\text{BIRTHDAY} \\to \\text{IBTRDHYA}$\n  $$\\text{BI} \\to \\text{IB}, \\quad \\text{RT} \\to \\text{TR}, \\quad \\text{HD} \\to \\text{DH}, \\quad \\text{AY} \\to \\text{YA}$$\n\n- **Pair 2:** $\\text{BLAZER} \\to \\text{LBZARE}$\n  $$\\text{BL} \\to \\text{LB}, \\quad \\text{AZ} \\to \\text{ZA}, \\quad \\text{ER} \\to \\text{RE}$$\n\n- **Pair 3:** $\\text{REMOVE} \\to ?$\n  Applying the adjacent-pair reversal to $\\text{REMOVE}$:\n  $$\\text{RE} \\to \\text{ER}$$\n  $$\\text{MO} \\to \\text{OM}$$\n  $$\\text{VE} \\to \\text{EV}$$\n\nCombining the rearranged pairs yields $\\text{EROMEV}$.\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6957",
@@ -6268,7 +6450,8 @@
       "originalQNum": "22",
       "topic": "Missing Number",
       "catalogId": "de0e3c184712f702"
-    }
+    },
+    "detailed_solution": "Analyze the relationship in the first numerical pair $81 : 729$:\n$$81 = 9^2 \\quad \\text{and} \\quad 729 = 9^3$$\nThus, the relationship follows the pattern $x^2 : x^3$, where $x = \\sqrt{81} = 9$.\n\nApplying the same relation to the second pair:\n$$49 = 7^2 \\implies x = 7$$\nThe missing number is:\n$$? = 7^3 = 343$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6958",
@@ -6300,7 +6483,8 @@
       "originalQNum": "22",
       "topic": "Missing Number",
       "catalogId": "bf50335f09bb2daf"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is equal to half of the first number added to one-third of the second number:\n$$\\text{Col 3} = \\frac{\\text{Col 1}}{2} + \\frac{\\text{Col 2}}{3}$$\n\n- **First row:**\n  $$\\frac{32}{2} + \\frac{51}{3} = 16 + 17 = 33$$\n\n- **Second row:**\n  $$\\frac{28}{2} + \\frac{33}{3} = 14 + 11 = 25$$\n\n- **Third row:**\n  Applying the same rule to the third row:\n  $$\\text{Col 3} = \\frac{16}{2} + \\frac{27}{3} = 8 + 9 = 17$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6959",
@@ -6332,7 +6516,8 @@
       "originalQNum": "22",
       "topic": "Missing Number",
       "catalogId": "650f7ee94b55295c"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by multiplying the first number by the second number plus $1$:\n$$\\text{Col 3} = \\text{Col 1} \\times (\\text{Col 2} + 1)$$\n\n- **First row:**\n  $$17 \\times (8 + 1) = 17 \\times 9 = 153$$\n\n- **Second row:**\n  $$19 \\times (6 + 1) = 19 \\times 7 = 133$$\n\n- **Third row:**\n  Applying the same rule to the third row:\n  $$13 \\times (7 + 1) = 13 \\times 8 = 104$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6960",
@@ -6364,7 +6549,8 @@
       "originalQNum": "22",
       "topic": "Miscellaneous",
       "catalogId": "72938e8882820b32"
-    }
+    },
+    "detailed_solution": "Analyze the difference between consecutive terms in the series:\n$$5 - 3 = 2 = 2^1$$\n$$9 - 5 = 4 = 2^2$$\n$$17 - 9 = 8 = 2^3$$\n$$33 - 17 = 16 = 2^4$$\n$$65 - 33 = 32 = 2^5$$\n\nThe difference between successive terms doubles at each step ($+2^k$). Following this pattern, the next difference must be $2^6 = 64$:\n$$? = 65 + 64 = 129$$\n\nAlternatively, each term follows the recurrence relation $T_n = 2T_{n-1} - 1$:\n$$2 \\times 65 - 1 = 130 - 1 = 129$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6961",
@@ -6396,7 +6582,8 @@
       "originalQNum": "22",
       "topic": "Miscellaneous",
       "catalogId": "447c8b62a2ebda20"
-    }
+    },
+    "detailed_solution": "Express each term in the series as the square of consecutive decreasing integers:\n$$100 = 10^2$$\n$$81 = 9^2$$\n$$64 = 8^2$$\n$$49 = 7^2$$\n$$36 = 6^2$$\n\nContinuing the sequence of decreasing integers ($10, 9, 8, 7, 6, 5$):\n$$? = 5^2 = 25$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6962",
@@ -6428,7 +6615,8 @@
       "originalQNum": "23",
       "topic": "Miscellaneous",
       "catalogId": "3d3bbdc2b176c997"
-    }
+    },
+    "detailed_solution": "Apply the given operator interchanges:\n- $+$ and $-$ are swapped: $+ \\leftrightarrow -$\n- $\\times$ and $\\div$ are swapped: $\\times \\leftrightarrow \\div$\n\nOriginal expression:\n$$11 \\div 8 - 78 \\times 6 + 37$$\n\nSubstituting the interchanged operators:\n$$11 \\times 8 + 78 \\div 6 - 37$$\n\nApplying the standard order of operations ($\\text{BODMAS}$):\n1. **Division:**\n   $$78 \\div 6 = 13$$\n2. **Multiplication:**\n   $$11 \\times 8 = 88$$\n3. **Addition & Subtraction:**\n   $$88 + 13 - 37 = 101 - 37 = 64$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6963",
@@ -6460,7 +6648,8 @@
       "originalQNum": "23",
       "topic": "Missing Number",
       "catalogId": "f198a1ad051ecc2b"
-    }
+    },
+    "detailed_solution": "The numbers arranged in the $3 \\times 3$ grid are:\n$$\\begin{matrix} 12 & 15 & 11 \\\\ 14 & 5 & 17 \\\\ 16 & ? & 19 \\end{matrix}$$\n\nAnalyzing the columns:\n- **Column 1:**\n  $$12 \\xrightarrow{+2} 14 \\xrightarrow{+2} 16$$\n  Forms an arithmetic progression with a constant common difference of $+2$.\n\n- **Column 3:**\n  $$11 \\xrightarrow{+6} 17 \\xrightarrow{+2} 19$$\n  Increases by $+6$ in the first step, then $+2$ in the second step.\n\n- **Column 2:**\n  Consistent with the second step of each column adding $+2$:\n  $$15 \\xrightarrow{-10} 5 \\xrightarrow{+2} 7$$\n  Therefore, the missing number is $5 + 2 = 7$.\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6964",
@@ -6492,7 +6681,8 @@
       "originalQNum": "23",
       "topic": "Miscellaneous",
       "catalogId": "2c70d005aa2b6faf"
-    }
+    },
+    "detailed_solution": "Analyze the difference between consecutive terms in the series:\n$$7 - 3 = 4 = 2^2$$\n$$15 - 7 = 8 = 2^3$$\n$$31 - 15 = 16 = 2^4$$\n$$63 - 31 = 32 = 2^5$$\n\nThe difference between successive terms doubles at each step ($+2^{k+1}$). The next difference must be $2^6 = 64$:\n$$? = 63 + 64 = 127$$\n\nAlternatively, each term follows the recurrence relation $T_n = 2T_{n-1} + 1$:\n$$2 \\times 63 + 1 = 126 + 1 = 127$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6965",
@@ -6543,7 +6733,8 @@
         "topic": "Series",
         "catalogId": "d2d830e41d479e2a"
       }
-    ]
+    ],
+    "detailed_solution": "Express each term in the series as the square of consecutive decreasing integers:\n$$81 = 9^2$$\n$$64 = 8^2$$\n$$49 = 7^2$$\n$$36 = 6^2$$\n$$25 = 5^2$$\n\nContinuing the sequence of decreasing natural numbers ($9, 8, 7, 6, 5, 4$):\n$$? = 4^2 = 16$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-6966",
@@ -6575,7 +6766,8 @@
       "originalQNum": "24",
       "topic": "Missing Number",
       "catalogId": "0bc013df99b9f387"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by multiplying the sum of the first two numbers by $4$ and adding $4$:\n$$\\text{Col 3} = (\\text{Col 1} + \\text{Col 2}) \\times 4 + 4$$\n\n- **First row:**\n  $$(9 + 21) \\times 4 + 4 = 30 \\times 4 + 4 = 120 + 4 = 124$$\n\n- **Second row:**\n  $$(11 + 25) \\times 4 + 4 = 36 \\times 4 + 4 = 144 + 4 = 148$$\n\n- **Third row:**\n  Applying the same rule to the third row:\n  $$(17 + ?) \\times 4 + 4 = 220$$\n  $$(17 + ?) \\times 4 = 216$$\n  $$17 + ? = \\frac{216}{4} = 54$$\n  $$? = 54 - 17 = 37$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6967",
@@ -6607,7 +6799,8 @@
       "originalQNum": "24",
       "topic": "Missing Number",
       "catalogId": "a71e355c036eac57"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by subtracting one-fifth of the second number from twice the first number:\n$$\\text{Col 3} = (2 \\times \\text{Col 1}) - \\left(\\frac{\\text{Col 2}}{5}\\right)$$\n\n- **First row:**\n  $$(2 \\times 12) - \\left(\\frac{25}{5}\\right) = 24 - 5 = 19$$\n\n- **Second row:**\n  $$(2 \\times 35) - \\left(\\frac{50}{5}\\right) = 70 - 10 = 60$$\n\n- **Third row:**\n  Applying the same rule to the third row:\n  $$\\text{Col 3} = (2 \\times 24) - \\left(\\frac{70}{5}\\right) = 48 - 14 = 34$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6968",
@@ -6639,7 +6832,8 @@
       "originalQNum": "24",
       "topic": "Miscellaneous",
       "catalogId": "68b2665e3bbce039"
-    }
+    },
+    "detailed_solution": "Analyze the difference between successive terms in the series:\n$$10 - 5 = 5$$\n$$17 - 10 = 7$$\n$$26 - 17 = 9$$\n$$37 - 26 = 11$$\n\nThe differences form an increasing arithmetic sequence of consecutive odd numbers ($+5, +7, +9, +11$). The next difference must be $+13$:\n$$? = 37 + 13 = 50$$\n\nAlternatively, each term can be expressed in the form $n^2 + 1$ for integers $n \\ge 2$:\n$$2^2 + 1 = 5, \\quad 3^2 + 1 = 10, \\quad 4^2 + 1 = 17, \\quad 5^2 + 1 = 26, \\quad 6^2 + 1 = 37$$\n$$? = 7^2 + 1 = 49 + 1 = 50$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-6969",
@@ -6671,7 +6865,8 @@
       "originalQNum": "25",
       "topic": "Missing Number",
       "catalogId": "b3abde4e732e2dbd"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained by subtracting $4$ times the second number from $3$ times the first number:\n$$\\text{Col 3} = (3 \\times \\text{Col 1}) - (4 \\times \\text{Col 2})$$\n\n- **First row:**\n  $$(3 \\times 67) - (4 \\times 25) = 201 - 100 = 101$$\n\n- **Second row:**\n  $$(3 \\times 55) - (4 \\times 17) = 165 - 68 = 97$$\n\n- **Third row:**\n  Applying the same rule to the third row:\n  $$(3 \\times 45) - (4 \\times 19) = 135 - 76 = 59$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6970",
@@ -6703,7 +6898,8 @@
       "originalQNum": "25",
       "topic": "Missing Number",
       "catalogId": "bfd9d794876d1868"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the second number is the sum of twice the first number and three times the third number:\n$$\\text{Col 2} = (2 \\times \\text{Col 1}) + (3 \\times \\text{Col 3}) \\iff \\text{Col 3} = \\frac{\\text{Col 2} - (2 \\times \\text{Col 1})}{3}$$\n\n- **First row:**\n  $$\\text{Col 3} = \\frac{50 - (2 \\times 13)}{3} = \\frac{50 - 26}{3} = \\frac{24}{3} = 8$$\n\n- **Second row:**\n  $$\\text{Col 3} = \\frac{39 - (2 \\times 12)}{3} = \\frac{39 - 24}{3} = \\frac{15}{3} = 5$$\n\n- **Third row:**\n  Applying the same rule to find the missing number:\n  $$\\text{Col 3} = \\frac{51 - (2 \\times 15)}{3} = \\frac{51 - 30}{3} = \\frac{21}{3} = 7$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-6971",
@@ -6735,7 +6931,8 @@
       "originalQNum": "25",
       "topic": "Missing Number",
       "catalogId": "3e7fa3531619171e"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is obtained from the first and second numbers according to the relation:\n$$\\text{Col 3} = \\frac{\\text{Col 2} - \\left(\\frac{\\text{Col 1}}{2}\\right)}{3}$$\n\n- **First row:**\n  $$\\text{Col 3} = \\frac{22 - \\left(\\frac{14}{2}\\right)}{3} = \\frac{22 - 7}{3} = \\frac{15}{3} = 5$$\n\n- **Second row:**\n  $$\\text{Col 3} = \\frac{42 - \\left(\\frac{18}{2}\\right)}{3} = \\frac{42 - 9}{3} = \\frac{33}{3} = 11$$\n\n- **Third row:**\n  Applying the same rule to find the missing number:\n  $$\\text{Col 3} = \\frac{35 - \\left(\\frac{22}{2}\\right)}{3} = \\frac{35 - 11}{3} = \\frac{24}{3} = 8$$\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-6972",
@@ -6767,6 +6964,7 @@
       "originalQNum": "25",
       "topic": "Missing Number",
       "catalogId": "b56b8a628ea71b57"
-    }
+    },
+    "detailed_solution": "The pattern operates row-wise. In each row, the third number is one-fourth of the sum of the first two numbers:\n$$\\text{Col 3} = \\frac{\\text{Col 1} + \\text{Col 2}}{4}$$\n\n- **First row:**\n  $$\\frac{32 + 40}{4} = \\frac{72}{4} = 18$$\n\n- **Second row:**\n  $$\\frac{38 + 46}{4} = \\frac{84}{4} = 21$$\n\n- **Third row:**\n  Applying the same rule to the third row:\n  $$\\frac{33 + 43}{4} = \\frac{76}{4} = 19$$\n\nHence, Option B is the correct answer."
   }
 ]

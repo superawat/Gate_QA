@@ -29,7 +29,8 @@
       "product": "Chapter Wise Tests for All SSC Exams : 2026 (EDUQUITY BASED) Exam: SSC",
       "tier": "SSC CGL Tier 1",
       "testType": "Chapter Tests"
-    }
+    },
+    "detailed_solution": "1. **Assign linear positions**:\n   - Let the 6 positions in the line from left to right be $1, 2, 3, 4, 5, 6$ (all facing North).\n\n2. **Deduce positions clue-by-clue**:\n   - **Yukti is at one corner** and **Hatim is fourth to the left of Yukti**:\n     - Since Hatim sits to the left of Yukti, Yukti cannot be at the leftmost end ($1$).\n     - Thus, **Yukti is at position 6**.\n     - Hatim sits at position: $6 - 4 = \\mathbf{2}$.\n   - **Gaurav is fourth to the left of Amit**:\n     - The only available positions with a difference of $4$ are $1$ and $5$ (since position $2$ is already occupied by Hatim).\n     - Thus, **Gaurav is at position 1** and **Amit is at position 5**.\n   - **Zaid is third to the right of Gaurav**:\n     - Position of Zaid $= 1 + 3 = \\mathbf{4}$.\n   - The remaining position $3$ must be occupied by **Varun**.\n\n3. **Final arrangement from left to right**:\n   $$\\mathbf{1: \\text{Gaurav}} \\quad \\mathbf{2: \\text{Hatim}} \\quad \\mathbf{3: \\text{Varun}} \\quad \\mathbf{4: \\text{Zaid}} \\quad \\mathbf{5: \\text{Amit}} \\quad \\mathbf{6: \\text{Yukti}}$$\n\n4. **Identify the person second to the left of Zaid**:\n   - Zaid is at position $4$.\n   - The person sitting second to the left of Zaid is at position $4 - 2 = 2$, which is **Hatim**.\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-8720",
@@ -80,7 +81,8 @@
         "topic": "Directions",
         "catalogId": "af2c18568ba5d1e8"
       }
-    ]
+    ],
+    "detailed_solution": "1. **Trace movements sequentially on a Cartesian plane** with the house at origin $(0, 0)$:\n   - **Backdoor exit**: The house faces North, so its backdoor faces **South**. Walking $25\\text{ m}$ straight from the backdoor means moving South:\n     $$(x_1, y_1) = (0, -25)$$\n   - **First left turn**: Facing South, a left turn points **East**. Walking $36\\text{ m}$:\n     $$(x_2, y_2) = (0 + 36, -25) = (36, -25)$$\n   - **Second left turn**: Facing East, a left turn points **North**. Walking $47\\text{ m}$:\n     $$(x_3, y_3) = (36, -25 + 47) = (36, 22)$$\n   - **Third left turn**: Facing North, a left turn points **West**. Walking $36\\text{ m}$:\n     $$(x_4, y_4) = (36 - 36, 22) = (0, 22)$$\n\n2. **Determine final distance and direction relative to the house**:\n   - Displacement along the East-West axis: $\\Delta x = 0\\text{ m}$.\n   - Displacement along the North-South axis: $\\Delta y = +22\\text{ m}$.\n   - Distance $= \\sqrt{0^2 + 22^2} = \\mathbf{22\\text{ m}}$.\n   - Since $\\Delta y > 0$, Gaurav is directly **North** of his house.\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-8721",
@@ -112,7 +114,8 @@
       "originalQNum": "1",
       "topic": "Directions",
       "catalogId": "2b9c4c8718a0069a"
-    }
+    },
+    "detailed_solution": "1. **Analyze the spatial coordinates of each town**:\n   - Let coordinates $(x, y)$ represent Easting ($+x$) / Westing ($-x$) and Northing ($+y$) / Southing ($-y$).\n   - **Town Q is to the south of Town R**: $x_Q = x_R$ and $y_Q < y_R$.\n   - **Town P is to the east of Town Q**: $x_P > x_Q = x_R$ and $y_P = y_Q$.\n   - **Town R is to the east of Town S**: $x_R > x_S$ and $y_R = y_S$.\n   - **Town S is to the west of Town T**: $S, R, T$ lie along the same latitude ($y_S = y_R = y_T$), with $x_S < x_T$.\n\n2. **Determine the relative East-West alignment**:\n   - **Town P is to the south-west of Town T**:\n     - This requires $x_P < x_T$ and $y_P < y_T$.\n   - Combining the x-coordinates:\n     $$x_S < x_R < x_P < x_T$$\n   - Since $y_R = y_T$ and $x_R < x_T$, Town R lies on the same horizontal line and directly to the **West** of Town T.\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-8722",
@@ -144,7 +147,8 @@
       "originalQNum": "2",
       "topic": "Directions",
       "catalogId": "f51625f2107f1caf"
-    }
+    },
+    "detailed_solution": "1. **Analyze the spatial coordinates of each town**:\n   - Let coordinates $(x, y)$ represent Easting ($+x$) / Westing ($-x$) and Northing ($+y$) / Southing ($-y$).\n   - **Town M is to the north of Town N**: $x_M = x_N$ and $y_M > y_N$.\n   - **Town N is to the east of Town O**: $y_N = y_O$ and $x_N > x_O$.\n   - **Town O is to the west of Town P**: $O, N, P$ lie along the same horizontal line ($y_O = y_N = y_P$), with $x_O < x_P$.\n   - **Town P is to the south of Town Q**: $x_Q = x_P$ and $y_Q > y_P$.\n\n2. **Deduce the relative position of Town N with respect to Town P**:\n   - **Town M is to the south-west of Town Q**:\n     - By definition of south-west, $x_M < x_Q$ and $y_M < y_Q$.\n   - Substitute $x_M = x_N$ and $x_Q = x_P$:\n     $$x_N < x_P$$\n   - Since $y_N = y_P$ and $x_N < x_P$, Town N lies directly to the **West** of Town P.\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-8723",
@@ -176,7 +180,8 @@
       "product": "Chapter Wise Tests for All SSC Exams : 2026 (EDUQUITY BASED) Exam: SSC",
       "tier": "SSC CGL Tier 1",
       "testType": "Chapter Tests"
-    }
+    },
+    "detailed_solution": "1. **Trace Srinjia's movements sequentially** starting from home $(0, 0)$:\n   - Walks $9\\text{ km}$ towards the West:\n     $$(x_1, y_1) = (-9, 0)$$\n   - Turns South and walks $11\\text{ km}$:\n     $$(x_2, y_2) = (-9, -11)$$\n   - Walks $13\\text{ km}$ towards the East:\n     $$(x_3, y_3) = (-9 + 13, -11) = (4, -11)$$\n   - Finally walks $4\\text{ km}$ towards the West:\n     $$(x_4, y_4) = (4 - 4, -11) = (0, -11)$$\n\n2. **Calculate the straight-line distance from the initial position**:\n   $$\\text{Displacement} = \\sqrt{\\Delta x^2 + \\Delta y^2} = \\sqrt{0^2 + (-11)^2} = \\mathbf{11\\text{ km}}$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-8724",
@@ -208,7 +213,8 @@
       "originalQNum": "4",
       "topic": "Directions",
       "catalogId": "4848f5c94086dadd"
-    }
+    },
+    "detailed_solution": "1. **Calculate the net angular rotation**:\n   - Assign positive $(+)$ for clockwise turns and negative $(-)$ for anticlockwise turns:\n     - Turn 1: $90^\\circ$ clockwise $= +90^\\circ$\n     - Turn 2: $180^\\circ$ anticlockwise $= -180^\\circ$\n     - Turn 3: $135^\\circ$ anticlockwise $= -135^\\circ$\n     - Turn 4: $180^\\circ$ clockwise $= +180^\\circ$\n   - Total net rotation:\n     $$\\Delta \\theta = +90^\\circ - 180^\\circ - 135^\\circ + 180^\\circ = -45^\\circ\\text{ ($45^\\circ$ anticlockwise)}$$\n\n2. **Find the initial direction**:\n   - Since $\\text{Final Direction} = \\text{Initial Direction} - 45^\\circ$:\n     $$\\text{Initial Direction} = \\text{Final Direction} + 45^\\circ\\text{ (clockwise)}$$\n   - The final direction is **North-East** ($45^\\circ$).\n   - Rotating $45^\\circ$ clockwise from North-East gives **East** ($90^\\circ$).\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-8725",
@@ -240,7 +246,8 @@
       "originalQNum": "4",
       "topic": "Directions",
       "catalogId": "eb77fe2044a4f3d7"
-    }
+    },
+    "detailed_solution": "1. **Analyze the relationship in the given pair**:\n   - **North** and **South** are direct opposites (antonyms representing diametrically opposite cardinal directions).\n\n2. **Evaluate the options**:\n   - **Ductile : Bendable** $\\to$ Synonyms (both describe material capability to deform under tensile stress).\n   - **Whole : Total** $\\to$ Synonyms (both signify completeness).\n   - **Frown : Smile** $\\to$ **Antonyms** (opposite facial expressions conveying disapproval/sadness vs. pleasure/happiness).\n   - **Integrity : Honesty** $\\to$ Synonyms (moral uprightness).\n\n3. The pair **Frown : Smile** exhibits the identical antonymous relationship.\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-8726",
@@ -272,7 +279,8 @@
       "product": "Chapter Wise Tests for All SSC Exams : 2026 (EDUQUITY BASED) Exam: SSC",
       "tier": "SSC CGL Tier 1",
       "testType": "Chapter Tests"
-    }
+    },
+    "detailed_solution": "1. **Analyze the pattern in 'BOARD' $\\to$ 'PCZES'**:\n   - Split into: first two letters, middle letter, last two letters.\n   - **First two letters (B, O)**: Cross-shifted by $+1$:\n     $$O + 1 = P, \\quad B + 1 = C \\implies \\mathbf{PC}$$\n   - **Middle letter (A)**: Shifted by $-1$:\n     $$A - 1 = Z \\implies \\mathbf{Z}$$\n   - **Last two letters (R, D)**: Cross-shifted by $+1$:\n     $$D + 1 = E, \\quad R + 1 = S \\implies \\mathbf{ES}$$\n   - Combined: $\\mathbf{PCZES}$.\n\n2. **Verify with 'CRAMP' $\\to$ 'SDZQN'**:\n   - First two: $R + 1 = S$, $C + 1 = D \\implies \\mathbf{SD}$\n   - Middle: $A - 1 = Z \\implies \\mathbf{Z}$\n   - Last two: $P + 1 = Q$, $M + 1 = N \\implies \\mathbf{QN}$\n   - Combined: $\\mathbf{SDZQN}$ (Confirmed).\n\n3. **Apply the exact rule to 'SOUTH'**:\n   - **First two letters (S, O)**:\n     $$O + 1 = P, \\quad S + 1 = T \\implies \\mathbf{PT}$$\n   - **Middle letter (U)**:\n     $$U - 1 = T \\implies \\mathbf{T}$$\n   - **Last two letters (T, H)**:\n     $$H + 1 = I, \\quad T + 1 = U \\implies \\mathbf{IU}$$\n   - Combining the segments gives: $\\mathbf{PTTIU}$.\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-8727",
@@ -304,7 +312,8 @@
       "product": "Chapter Wise Tests for All SSC Exams : 2026 (EDUQUITY BASED) Exam: SSC",
       "tier": "SSC CGL Tier 1",
       "testType": "Chapter Tests"
-    }
+    },
+    "detailed_solution": "1. **Analyze the relationship in the given pair**:\n   - **North** and **South** are antonyms representing opposite cardinal directions.\n\n2. **Evaluate the options**:\n   - **Ductile : Bendable** $\\to$ Synonyms.\n   - **Whole : Total** $\\to$ Synonyms.\n   - **Weep : Smile** $\\to$ **Antonyms** (opposite emotional expressions signifying sorrow vs. joy).\n   - **Integrity : Honesty** $\\to$ Synonyms.\n\n3. The pair **Weep : Smile** shares the identical antonymous relationship.\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-8728",
@@ -336,7 +345,8 @@
       "originalQNum": "6",
       "topic": "Directions",
       "catalogId": "6f74872c4a8e50fb"
-    }
+    },
+    "detailed_solution": "1. **Calculate the net rotation applied to the option figure**:\n   - First rotation: $270^\\circ$ anticlockwise ($-270^\\circ$)\n   - Second rotation: $45^\\circ$ clockwise ($+45^\\circ$)\n   - Net rotation:\n     $$\\Delta \\theta = -270^\\circ + 45^\\circ = -225^\\circ\\text{ ($225^\\circ$ anticlockwise, or equivalently $135^\\circ$ clockwise)}$$\n\n2. **Determine the reverse transformation from the given figure**:\n   - To find the starting figure, apply the inverse rotation to the question figure:\n     $$\\text{Reverse Rotation} = +225^\\circ\\text{ clockwise (or $135^\\circ$ anticlockwise)}$$\n\n3. **Match with the option figures**:\n   - Applying a $225^\\circ$ anticlockwise rotation ($135^\\circ$ clockwise) to **Option C** aligns all its elements identically with the given question figure.\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-8729",
@@ -368,7 +378,8 @@
       "originalQNum": "6",
       "topic": "Analogy",
       "catalogId": "de7da71051ff9918"
-    }
+    },
+    "detailed_solution": "1. **Analyze the relationship in the given pair**:\n   - **New Zealand : Wellington** represents the relationship of **Country : Capital City**.\n   - Wellington is the official capital city of New Zealand.\n\n2. **Evaluate the options**:\n   - **Egypt : Tunis** $\\to$ Incorrect (Tunis is the capital of Tunisia; the capital of Egypt is Cairo).\n   - **South Korea : Suwon Si** $\\to$ Incorrect (The capital of South Korea is Seoul).\n   - **China : Hong Kong** $\\to$ Incorrect (Hong Kong is a Special Administrative Region; the capital of China is Beijing).\n   - **Ethiopia : Addis Ababa** $\\to$ **Correct** (Addis Ababa is the constitutional capital city of Ethiopia).\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-8730",
@@ -400,7 +411,8 @@
       "originalQNum": "8",
       "topic": "Miscellaneous",
       "catalogId": "b9ff997814b42994"
-    }
+    },
+    "detailed_solution": "1. **Compare the words character-by-character**:\n   - All five words begin with the letter **W**.\n   - Compare the second letter:\n     - Words 1, 2, 3, and 5 start with **Wa-**.\n     - Word 4 starts with **We-** (**West**). Since 'a' precedes 'e', Word 4 must appear last.\n\n2. **Order the words starting with 'Wa-' alphabetically by their third letter**:\n   - Word 1: Wa**g**e $\\to$ 3rd letter is **g**\n   - Word 2: Wa**i**st $\\to$ 3rd letter is **i**\n   - Word 3: Wa**s**te $\\to$ 3rd letter is **s**\n   - Word 5: Wa**v**e $\\to$ 3rd letter is **v**\n   - Alphabetical order of 3rd letters: $\\text{g} < \\text{i} < \\text{s} < \\text{v}$, which gives the order:\n     $$\\mathbf{1 \\to 2 \\to 3 \\to 5}$$\n\n3. **Combine with the remaining word**:\n   - Placing Word 4 at the end yields the sequence:\n     $$\\mathbf{1, 2, 3, 5, 4}$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-8731",
@@ -432,7 +444,8 @@
       "originalQNum": "9",
       "topic": "Directions",
       "catalogId": "118af25ff8f4b1dc"
-    }
+    },
+    "detailed_solution": "1. **Identify the logical ordering principle**:\n   - The entities follow a hierarchical geographical inclusion order from largest (macro) to smallest (micro):\n     $$\\text{Continent} \\to \\text{Sub-region} \\to \\text{Country} \\to \\text{State} \\to \\text{Town}$$\n\n2. **Arrange the entities step-by-step**:\n   - **5. Asia**: The overarching continent.\n   - **3. South-East Asia**: The broader Asian continental region.\n   - **2. India**: The nation located in the Asian landmass.\n   - **4. Kerala**: A southern state within India.\n   - **1. Haripad**: A town/municipality within Kerala.\n\n3. **Final descending sequence**:\n   $$\\mathbf{5, 3, 2, 4, 1}$$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-8732",
@@ -464,7 +477,8 @@
       "product": "Chapter Wise Tests for All SSC Exams : 2026 (EDUQUITY BASED) Exam: SSC",
       "tier": "SSC CGL Tier 1",
       "testType": "Chapter Tests"
-    }
+    },
+    "detailed_solution": "1. **Calculate the net angular rotation**:\n   - Assigning positive $(+)$ for clockwise turns and negative $(-)$ for anticlockwise turns:\n     - Turn 1: $90^\\circ$ clockwise $= +90^\\circ$\n     - Turn 2: $180^\\circ$ anticlockwise $= -180^\\circ$\n     - Turn 3: $135^\\circ$ anticlockwise $= -135^\\circ$\n     - Turn 4: $180^\\circ$ clockwise $= +180^\\circ$\n   - Total net rotation:\n     $$\\Delta \\theta = +90^\\circ - 180^\\circ - 135^\\circ + 180^\\circ = -45^\\circ\\text{ ($45^\\circ$ anticlockwise)}$$\n\n2. **Determine the initial facing direction**:\n   - Given the final direction is **North-East** ($45^\\circ$):\n     $$\\text{Initial Direction} = \\text{Final Direction} + 45^\\circ\\text{ (clockwise)}$$\n   - Turning $45^\\circ$ clockwise from North-East points due **East**.\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-8733",
@@ -496,7 +510,8 @@
       "originalQNum": "11",
       "topic": "Odd one out",
       "catalogId": "f98be6dd61903632"
-    }
+    },
+    "detailed_solution": "1. **Set up the 8 floors (1 to 8 from bottom to top) and deduce positions**:\n   - **Kuldeep lives on the lowermost floor**:\n     $$\\text{Floor 1} = \\mathbf{\\text{Kuldeep}}$$\n   - **Only three people live between Kuldeep and Ajit**:\n     $$\\text{Floor of Ajit} = 1 + 3 + 1 = \\mathbf{5} \\implies \\text{Floor 5} = \\mathbf{\\text{Ajit}}$$\n   - **Ankit lives on the 4th floor**:\n     $$\\text{Floor 4} = \\mathbf{\\text{Ankit}}$$\n   - **Only two people live between Ankit and Pankaj**:\n     - Below Ankit: Floor $4 - 3 = 1$ is already occupied by Kuldeep.\n     - Above Ankit: Floor $4 + 3 = 7 \\\\implies \\text{Floor 7} = \\mathbf{\\text{Pankaj}}$.\n   - **Only five people live between Navin and Sachin**:\n     - Difference in floor numbers $= 5 + 1 = 6$.\n     - Among available unoccupied floors $\\{8, 6, 3, 2\\}$, the only pair with difference 6 is Floors 8 and 2.\n     - Thus, Navin and Sachin occupy Floors 8 and 2 in some order.\n   - **Harish lives on an odd-numbered floor**:\n     - The remaining floors are 3 and 6; the odd floor is 3.\n     - Thus, $\\text{Floor 3} = \\mathbf{\\text{Harish}}$, which leaves $\\text{Floor 6} = \\mathbf{\\text{Ashish}}$.\n   - **Only one person lives between Ashish and Navin**:\n     - Ashish is on Floor 6. A difference of 2 floors means Navin is on Floor $6 + 2 = 8$.\n     - Consequently, $\\text{Floor 8} = \\mathbf{\\text{Navin}}$ and $\\text{Floor 2} = \\mathbf{\\text{Sachin}}$.\n\n2. **Complete floor layout (Top to Bottom)**:\n   $$\\text{Floor 8: Navin} \\quad | \\quad \\text{Floor 7: Pankaj} \\quad | \\quad \\text{Floor 6: Ashish} \\quad | \\quad \\text{Floor 5: Ajit}$$\n   $$\\text{Floor 4: Ankit} \\quad | \\quad \\text{Floor 3: Harish} \\quad | \\quad \\text{Floor 2: Sachin} \\quad | \\quad \\text{Floor 1: Kuldeep}$$\n\n3. **Answer the specific question**:\n   - The person immediately below Pankaj (Floor 7) is **Ashish** (Floor 6).\n   - The person living three floors below Ashish is on Floor $6 - 3 = 3$, who is **Harish**.\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-8734",
@@ -528,7 +543,8 @@
       "originalQNum": "11",
       "topic": "Directions",
       "catalogId": "6f74872c4a8e50fb"
-    }
+    },
+    "detailed_solution": "1. **Calculate the net rotation applied to the option figure**:\n   - First rotation: $180^\\circ$ clockwise ($+180^\\circ$)\n   - Second rotation: $45^\\circ$ anticlockwise ($-45^\\circ$)\n   - Net rotation:\n     $$\\Delta \\theta = +180^\\circ - 45^\\circ = +135^\\circ\\text{ ($135^\\circ$ clockwise)}$$\n\n2. **Determine the reverse transformation**:\n   - To obtain the required starting option figure, rotate the question figure in the reverse direction:\n     $$\\text{Reverse Rotation} = 135^\\circ\\text{ anticlockwise (or $225^\\circ$ clockwise)}$$\n\n3. **Identify the matching option figure**:\n   - Rotating **Option A** by $135^\\circ$ clockwise ($180^\\circ$ clockwise followed by $45^\\circ$ anticlockwise) precisely yields the orientation and geometry of the given question figure.\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-8735",
@@ -560,7 +576,8 @@
       "originalQNum": "12",
       "topic": "Idioms",
       "catalogId": "8b6c08a11bd15ac8"
-    }
+    },
+    "detailed_solution": "1. **Analyze the idiom**:\n   - The phrase **\"to and fro\"** is a well-established English idiom meaning back and forth repeatedly, or moving in one direction and then immediately reversing.\n\n2. **Evaluate the context and options**:\n   - In the sentence, *\"strolling in the garden to and fro\"*, the anxious duke is pacing back and forth repeatedly.\n   - **Forward and backward** accurately captures this continuous directional reversal.\n   - Options referring to specific compass bearings (\"north to south\", \"west to east\") or vertical movement (\"upward and downward\") do not convey the idiomatic meaning.\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-8736",
@@ -592,7 +609,8 @@
       "originalQNum": "12",
       "topic": "Analogy",
       "catalogId": "c0e3cd94195fd752"
-    }
+    },
+    "detailed_solution": "1. **Analyze the relationship in the given pair**:\n   - **Egypt : Nile** represents the relationship of **Country : Major / Primary National River**.\n   - The Nile is the principal river and primary lifeline flowing through Egypt.\n\n2. **Evaluate the options**:\n   - **Russia : Mississippi** $\\to$ Incorrect (The Mississippi is located in North America / United States).\n   - **South Korea : Mekong** $\\to$ Incorrect (The Mekong flows through China and Southeast Asian nations, not South Korea).\n   - **Brazil : Colorado** $\\to$ Incorrect (The Colorado River is in the United States and Mexico; Brazil's primary river is the Amazon).\n   - **Myanmar : Irrawaddy** $\\to$ **Correct** (The Irrawaddy / Ayeyarwady is the principal river and most critical commercial waterway of Myanmar).\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-8737",
@@ -624,7 +642,8 @@
       "originalQNum": "13",
       "topic": "Miscellaneous",
       "catalogId": "1cdd42dcef22302f"
-    }
+    },
+    "detailed_solution": "To convert the direct speech sentence into indirect speech:\n\n1. **Reporting Verb:** The reporting verb \"said to\" in the past tense changes to **\"told\"** followed directly by the object: *\"Arun told the receptionist\"*.\n2. **Conjunction:** The inverted commas are replaced by the conjunction **\"that\"**.\n3. **Pronoun Shift:** The first-person subject pronoun *\"I\"* refers to the speaker Arun (masculine third person), changing to **\"he\"**.\n4. **Tense Shift:** The reported speech is in the Simple Present tense (*\"like having\"*). When the reporting verb is in the past tense, the verb shifts to the Simple Past tense: *\"like\"* becomes **\"liked\"** (*\"liked having South Indian breakfast\"*).\n\nCombining these changes gives:\n*\"Arun told the receptionist that he liked having South Indian breakfast.\"*\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-8738",
@@ -656,7 +675,8 @@
       "originalQNum": "14",
       "topic": "Odd one out",
       "catalogId": "75ce221f5ba0c13f"
-    }
+    },
+    "detailed_solution": "There are 7 boxes arranged vertically from position 1 (bottommost) to position 7 (topmost):\n\n1. **Position of Brown Box:** The number of boxes below the brown box equals the number of boxes above it. Out of 7 positions, the middle position is:\n   $$\\frac{7 + 1}{2} = 4$$\n   Therefore, **Brown = Position 4** (with 3 boxes below: 1, 2, 3; and 3 boxes above: 5, 6, 7).\n\n2. **Positions of Teal and Violet Boxes:** The teal box is above brown ($> 4$) but below violet. Since the violet box is not at the top ($\\ne 7$), the only valid positions in the upper half ($5, 6, 7$) are:\n   - **Teal = Position 5**\n   - **Violet = Position 6**\n\n3. **Position of Maroon Box:** Two boxes are placed between maroon and brown (position 4). \n   - Position 7 is available above brown ($4 + 2 + 1 = 7$). However, if Maroon is placed at 7, the remaining positions are 1, 2, and 3. Since the blue box is immediately below cyan, and neither can be at the bottom (1), Cyan would be at 3 and Blue at 2, forcing Yellow to the bottom (1), which contradicts the condition that Yellow is not at the bottom.\n   - Therefore, Maroon must be placed below Brown:\n     $$\\text{Maroon} = 4 - 2 - 1 = \\textbf{Position 1}$$\n\n4. **Positions of Cyan, Blue, and Yellow:** \n   - Cyan is immediately above Blue, and neither is at position 1 or 7. Thus, **Cyan = Position 3** and **Blue = Position 2**.\n   - The remaining topmost position is occupied by **Yellow = Position 7**.\n\n**Final Stack Arrangement (Top to Bottom):**\n- **7:** Yellow (Odd)\n- **6:** Violet (Even)\n- **5:** Teal (Odd)\n- **4:** Brown (Even)\n- **3:** Cyan (Odd)\n- **2:** Blue (Even)\n- **1:** Maroon (Odd)\n\nComparing the given options by their position numbers:\n- **Maroon:** Position 1 (Odd-numbered position)\n- **Brown:** Position 4 (Even-numbered position)\n- **Yellow:** Position 7 (Odd-numbered position)\n- **Teal:** Position 5 (Odd-numbered position)\n\nAll options except **Brown** are placed at odd-numbered positions.\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-8739",
@@ -688,7 +708,8 @@
       "originalQNum": "14",
       "topic": "Directions",
       "catalogId": "e1b8bf2da16d8d17"
-    }
+    },
+    "detailed_solution": "Let Cartesian coordinates $(x, y)$ represent the positions of the towns:\n\n1. Let **Town D** be at the origin $(0, 0)$.\n2. **Town C is to the east of Town D:**\n   $$x_C > 0, \\quad y_C = 0 \\implies C = (c, 0) \\quad \\text{where } c > 0$$\n3. **Town E is to the north of Town C:**\n   $$x_E = c, \\quad y_E > 0$$\n4. **Town F is to the south of Town E:**\n   Town F lies on the same vertical line as E and C:\n   $$x_F = c$$\n5. **Town G is to the west of Town F:**\n   Town G shares the same latitude as F:\n   $$y_G = y_F, \\quad x_G < x_F = c$$\n6. **Town D is to the north-east of Town G:**\n   Since Town D is at $(0, 0)$, for D to be north-east of G:\n   $$x_D > x_G \\implies x_G < 0$$\n   $$y_D > y_G \\implies 0 > y_G$$\n   Since $y_F = y_G$, this establishes:\n   $$y_F < 0$$\n\nComparing the coordinates of **Town C** $(c, 0)$ and **Town F** $(c, y_F)$:\n- Both towns share the exact same x-coordinate ($x_C = x_F = c$).\n- Since $y_C = 0 > y_F$, Town C lies directly along the positive y-axis relative to Town F.\n\nTherefore, Town C is to the **North** with respect to Town F.\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-8740",
@@ -739,7 +760,8 @@
         "topic": "Coding - Decoding",
         "catalogId": "c260a6c9991fa0fb"
       }
-    ]
+    ],
+    "detailed_solution": "To determine the coding pattern, map each letter to its 1-based alphabetical positional value ($A=1, B=2, \\dots, Z=26$):\n\n1. **Analyze 'FILM':**\n   - $\\text{F} = 6 \\implies 6 + 3 = 9$\n   - $\\text{I} = 9 \\implies 9 + 3 = 12$\n   - $\\text{L} = 12 \\implies 12 + 3 = 15$\n   - $\\text{M} = 13 \\implies 13 + 3 = 16$\n   - Concatenating the values: $9\\,12\\,15\\,16 \\implies \\mathbf{9121516}$\n\n2. **Verify with 'EAST':**\n   - $\\text{E} = 5 \\implies 5 + 3 = 8$\n   - $\\text{A} = 1 \\implies 1 + 3 = 4$\n   - $\\text{S} = 19 \\implies 19 + 3 = 22$\n   - $\\text{T} = 20 \\implies 20 + 3 = 23$\n   - Concatenating the values: $8\\,4\\,22\\,23 \\implies \\mathbf{842223}$\n\nThe rule is: **$\\text{Alphabetical Position} + 3$** for each letter.\n\n3. **Apply the rule to 'HOME':**\n   - $\\text{H} = 8 \\implies 8 + 3 = 11$\n   - $\\text{O} = 15 \\implies 15 + 3 = 18$\n   - $\\text{M} = 13 \\implies 13 + 3 = 16$\n   - $\\text{E} = 5 \\implies 5 + 3 = 8$\n\nConcatenating the resulting numbers gives **1118168**.\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-8741",
@@ -771,7 +793,8 @@
       "originalQNum": "16",
       "topic": "Data Interpretation",
       "catalogId": "0b31d51c12fee184"
-    }
+    },
+    "detailed_solution": "From the provided District-wise primary school teachers table:\n\n| District | Male teachers | Female teachers |\n| :--- | :---: | :---: |\n| East | 1650 | 2375 |\n| North | 1075 | 2651 |\n| West | 1280 | 1520 |\n| South | 1170 | 1085 |\n| Central | 690 | 859 |\n\nCalculate the difference $(\\text{Female teachers} - \\text{Male teachers})$ for each district:\n- **East:** $2375 - 1650 = \\mathbf{725}$ (which is $> 500$)\n- **North:** $2651 - 1075 = \\mathbf{1576}$ (which is $> 500$)\n- **West:** $1520 - 1280 = 240$ (which is $\\ngtr 500$)\n- **South:** $1085 - 1170 = -85$ (males exceed females)\n- **Central:** $859 - 690 = 169$ (which is $\\ngtr 500$)\n\nThe number of female teachers exceeds male teachers by more than 500 in **East and North**.\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-8742",
@@ -803,7 +826,8 @@
       "originalQNum": "17",
       "topic": "Miscellaneous",
       "catalogId": "4dcf06dd76d4ac8b"
-    }
+    },
+    "detailed_solution": "To determine the most logical and coherent paragraph order:\n\n1. **Sentence R** introduces the primary subject, location, and context: *\"I was on the Chele La mountain pass in west Bhutan.\"* This serves as the necessary opening sentence.\n2. **Sentence S** describes the immediate adverse surroundings and conditions at this location: *\"The weather was ominous and it was raining too.\"*\n3. **Sentence P** begins with the connective transition phrase *\"Despite that\"* (directly referencing the bad weather and rain mentioned in S): *\"Despite that my guide Raj Lama sent me hiking up yet another trail to try to get a better view.\"*\n4. **Sentence Q** concludes the narrative by expressing the narrator's direct reaction to the guide's decision: *\"I was not impressed, and I let him know.\"*\n\nThus, the logical and chronological sequence is **R-S-P-Q** (**RSPQ**).\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-8743",
@@ -835,7 +859,8 @@
       "originalQNum": "17",
       "topic": "Directions",
       "catalogId": "000b6a59ffcf80c0"
-    }
+    },
+    "detailed_solution": "1. **Analyze the first pair (Africa : Algeria):**\n   - **Africa** is a continent.\n   - **Algeria** is a sovereign nation located within the continent of Africa.\n   - The relationship is: **$\\text{Continent} : \\text{Country within that continent}$**.\n\n2. **Apply the relationship to South America : ?:**\n   - We must identify the country located in the continent of **South America**.\n\n3. **Evaluate the options:**\n   - **Canada:** Located in North America.\n   - **Argentina:** Located in South America.\n   - **Mexico:** Located in North America.\n   - **Germany:** Located in Europe.\n\nTherefore, **Argentina** completes the analogy.\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-8744",
@@ -867,7 +892,8 @@
       "originalQNum": "17",
       "topic": "Directions",
       "catalogId": "586945d196bd47a5"
-    }
+    },
+    "detailed_solution": "Let Cartesian coordinates $(x, y)$ represent the geographic positions of the towns:\n\n1. **Town F is to the south of Town G:**\n   $$x_F = x_G, \\quad y_F < y_G$$\n2. **Town E is to the east of Town F:**\n   $$x_E > x_F = x_G, \\quad y_E = y_F$$\n3. **Town G is to the east of Town H:**\n   $$x_G > x_H, \\quad y_G = y_H$$\n4. **Town H is to the west of Town I:**\n   Town I lies along the same horizontal line as H:\n   $$y_I = y_H = y_G, \\quad x_I > x_H$$\n   Notice that Towns H, G, and I all share the exact same latitude ($y_H = y_G = y_I$).\n5. **Town E is to the south-west of Town I:**\n   For Town E to be south-west of Town I:\n   $$x_E < x_I \\quad \\text{and} \\quad y_E < y_I$$\n   From step 2, $x_G < x_E$. Combining this with $x_E < x_I$ gives:\n   $$x_G < x_I$$\n\nSince $y_G = y_I$ and $x_G < x_I$, Town G lies on the same horizontal line and directly to the **West** of Town I.\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-8745",
@@ -918,7 +944,8 @@
         "topic": "Directions",
         "catalogId": "d7f580187132938c"
       }
-    ]
+    ],
+    "detailed_solution": "1. Eight friends ($P, Q, R, S, T, U, V, W$) sit at equal distances around a circular table facing the centre, arranged in **anticlockwise order**.\n2. The 8 standard cardinal and intercardinal compass directions arranged in an **anticlockwise** sequence are:\n   $$\\text{South-East (SE)} \\to \\text{East (E)} \\to \\text{North-East (NE)} \\to \\text{North (N)} \\to \\text{North-West (NW)} \\to \\text{West (W)} \\to \\text{South-West (SW)} \\to \\text{South (S)}$$\n3. We are given that **Q is sitting in the South-East**:\n   - $\\text{Q} \\to \\text{South-East}$\n   - $\\text{R} \\to \\text{East}$\n   - $\\text{S} \\to \\text{North-East}$\n   - $\\text{T} \\to \\text{North}$\n   - $\\text{U} \\to \\text{North-West}$\n   - $\\text{V} \\to \\text{West}$\n   - $\\mathbf{W} \\to \\textbf{South-West}$\n   - $\\text{P} \\to \\text{South}$\n\nAlternatively, traversing clockwise (backwards in the list) from Q:\n$$\\text{Q (SE)} \\xrightarrow{\\text{clockwise}} \\text{P (S)} \\xrightarrow{\\text{clockwise}} \\text{W (SW)}$$\n\nThus, W is sitting in the **South West** position.\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-8746",
@@ -950,7 +977,8 @@
       "originalQNum": "18",
       "topic": "Number System",
       "catalogId": "f7b215f9d87ec18b"
-    }
+    },
+    "detailed_solution": "1. **Relative Speed:**\n   Malay and Neha move along the circular field in the same direction:\n   - Malay's speed = $7\\text{ rounds/hour}$\n   - Neha's speed = $11\\text{ rounds/hour}$\n   \n   Since both travel in the same direction, their relative speed of separation is:\n   $$v_{\\text{rel}} = 11 - 7 = 4\\text{ rounds per hour}$$\n\n2. **Time to First Meeting:**\n   They first cross each other when the faster runner gains exactly 1 full round over the slower runner:\n   $$t = \\frac{1\\text{ round}}{v_{\\text{rel}}} = \\frac{1}{4}\\text{ hour} = \\frac{1}{4} \\times 60\\text{ minutes} = 15\\text{ minutes}$$\n\n3. **Crossing Time:**\n   They start at $02:45\\text{ p.m.}$:\n   $$02:45\\text{ p.m.} + 15\\text{ minutes} = \\mathbf{03:00\\text{ p.m.}}$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-8747",
@@ -982,7 +1010,8 @@
       "originalQNum": "18",
       "topic": "Data Interpretation",
       "catalogId": "87d9338a5d175ec1"
-    }
+    },
+    "detailed_solution": "From the provided District-wise primary school teachers table:\n\n| District | Male teachers | Female teachers |\n| :--- | :---: | :---: |\n| East | 1650 | 2375 |\n| North | 1075 | 2651 |\n| West | 1280 | 1520 |\n| South | 1170 | 1085 |\n| Central | 690 | 859 |\n\n1. **Calculate the total number of male teachers in East, North, and West:**\n   $$\\text{Male}_{\\text{East + North + West}} = 1650 + 1075 + 1280 = 4005$$\n\n2. **Calculate the total number of female teachers in East and South:**\n   $$\\text{Female}_{\\text{East + South}} = 2375 + 1085 = 3460$$\n\n3. **Compute the difference:**\n   $$\\text{Difference} = 4005 - 3460 = \\mathbf{545}$$\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-8748",
@@ -1014,7 +1043,8 @@
       "originalQNum": "18",
       "topic": "Number System",
       "catalogId": "646a1e7eb1360f7c"
-    }
+    },
+    "detailed_solution": "1. The airplane's journey forms two perpendicular displacement vectors from its initial position:\n   - Displacement along the East axis: $\\Delta x = 14\\text{ km}$\n   - Displacement along the North axis: $\\Delta y = 48\\text{ km}$\n\n2. Because East and North are mutually perpendicular ($\\theta = 90^\\circ$), the straight-line distance $d$ from the starting point is given by the Pythagorean theorem:\n   $$d = \\sqrt{(\\Delta x)^2 + (\\Delta y)^2} = \\sqrt{14^2 + 48^2}$$\n\n3. Calculate the values:\n   $$14^2 = 196$$\n   $$48^2 = 2304$$\n   $$d = \\sqrt{196 + 2304} = \\sqrt{2500} = \\mathbf{50\\text{ km}}$$\n\n*(Note: This corresponds to the Pythagorean triplet $2 \\times (7, 24, 25) = (14, 48, 50)$).*\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-8749",
@@ -1046,7 +1076,8 @@
       "originalQNum": "19",
       "topic": "Directions",
       "catalogId": "106079f71cfcbda1"
-    }
+    },
+    "detailed_solution": "1. **Analyze the given pair (Uttar Pradesh : Lucknow):**\n   - **Uttar Pradesh** is an Indian state.\n   - **Lucknow** is the official capital city of Uttar Pradesh.\n   - The established relationship is: **$\\text{State} : \\text{Capital City}$**.\n\n2. **Evaluate each option against this exact relationship and order:**\n   - **Sikkim : Trivandrum:** Incorrect. The capital of Sikkim is Gangtok (Trivandrum is the capital of Kerala).\n   - **Rajasthan : Sikar:** Incorrect. Sikar is a district/city, whereas Jaipur is the capital of Rajasthan.\n   - **West Bengal : Kolkata:** **Correct.** Kolkata is the capital city of the state of West Bengal.\n   - **Chennai : Tamil Nadu:** Incorrect. The order is reversed ($\\text{Capital} : \\text{State}$ instead of $\\text{State} : \\text{Capital}$).\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-8750",
@@ -1078,7 +1109,8 @@
       "originalQNum": "20",
       "topic": "Coding - Decoding",
       "catalogId": "b6251cf702865c6a"
-    }
+    },
+    "detailed_solution": "1. **Analyze the pattern in 'ORTHN' $\\to$ 'NHTRO':**\n   Assign position indices (1 to 5) to the letters of the original word:\n   $$\\text{O}_1 \\, \\text{R}_2 \\, \\text{T}_3 \\, \\text{H}_4 \\, \\text{N}_5$$\n   In the coded word, the letters appear in reverse order:\n   $$\\text{N}_5 \\, \\text{H}_4 \\, \\text{T}_3 \\, \\text{R}_2 \\, \\text{O}_1 = \\text{\"NHTRO\"}$$\n   The rule is simply reversing the string: $\\text{reverse}(\\text{\"ORTHN\"}) = \\text{\"NHTRO\"}$.\n\n2. **Apply the reversal rule to 'NORTH':**\n   $$\\text{N}_1 \\, \\text{O}_2 \\, \\text{R}_3 \\, \\text{T}_4 \\, \\text{H}_5$$\n   Writing the letters in reverse order:\n   $$\\text{H}_5 \\, \\text{T}_4 \\, \\text{R}_3 \\, \\text{O}_2 \\, \\text{N}_1 = \\mathbf{\\text{\"HTRON\"}}$$\n\nHence, Option B is the correct answer."
   },
   {
     "uid": "APT-RSN-8751",
@@ -1110,7 +1142,8 @@
       "originalQNum": "20",
       "topic": "Number System",
       "catalogId": "5b6a5f9003d9e664"
-    }
+    },
+    "detailed_solution": "1. **Relative Speed:**\n   Seema and Priya move in the same direction around the circular track:\n   - Seema's speed = $3\\text{ rounds/hour}$\n   - Priya's speed = $8\\text{ rounds/hour}$\n   \n   Their relative speed of separation is:\n   $$v_{\\text{rel}} = 8 - 3 = 5\\text{ rounds per hour}$$\n\n2. **Time to First Meeting:**\n   They first cross each other when Priya laps Seema by 1 complete round:\n   $$t = \\frac{1\\text{ round}}{5\\text{ rounds/hour}} = \\frac{1}{5}\\text{ hour} = \\frac{1}{5} \\times 60\\text{ minutes} = 12\\text{ minutes}$$\n\n3. **Crossing Time:**\n   - Starting time: $11:54\\text{ p.m.}$\n   - Adding 6 minutes reaches midnight: $11:54\\text{ p.m.} + 6\\text{ min} = 12:00\\text{ a.m.}$\n   - Adding the remaining 6 minutes: $12:00\\text{ a.m.} + 6\\text{ min} = \\mathbf{12:06\\text{ a.m.}}$\n\nHence, Option C is the correct answer."
   },
   {
     "uid": "APT-RSN-8752",
@@ -1142,7 +1175,8 @@
       "originalQNum": "21",
       "topic": "Directions",
       "catalogId": "c93032de4681e54f"
-    }
+    },
+    "detailed_solution": "Let Cartesian coordinates $(x, y)$ represent the geographic positions of the towns:\n\n1. **Town K is to the east of Town L:**\n   $$x_K > x_L, \\quad y_K = y_L$$\n2. **Town L is to the west of Town M:**\n   $$x_M > x_L, \\quad y_M = y_L = y_K$$\n   Towns L, K, and M all lie on the same horizontal line ($y_L = y_K = y_M$).\n3. **Town J is to the north of Town K:**\n   $$x_J = x_K, \\quad y_J > y_K$$\n4. **Town M is to the south of Town N:**\n   $$x_N = x_M, \\quad y_N > y_M$$\n5. **Town J is to the south-west of Town N:**\n   For Town J to be south-west of Town N:\n   $$x_J < x_N \\quad \\text{and} \\quad y_J < y_N$$\n   Substituting $x_J = x_K$ and $x_N = x_M$:\n   $$x_K < x_M$$\n\nSince $y_K = y_M$ and $x_K < x_M$, Town K lies directly to the **West** of Town M.\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-8753",
@@ -1174,7 +1208,8 @@
       "originalQNum": "23",
       "topic": "Directions",
       "catalogId": "f3423b5a93d0cb07"
-    }
+    },
+    "detailed_solution": "Let Cartesian coordinates $(x, y)$ represent the geographic positions of the towns:\n\n1. **Town C is to the west of Town D:**\n   $$x_C < x_D, \\quad y_C = y_D$$\n2. **Town E is to the east of Town C:**\n   $$x_E > x_C, \\quad y_E = y_C = y_D$$\n   Towns C, E, and D all share the same latitude ($y_C = y_E = y_D$).\n3. **Town G is to the north of Town E:**\n   $$x_G = x_E, \\quad y_G > y_E$$\n4. **Town G is to the north-west of Town D:**\n   For Town G to be north-west of Town D:\n   $$x_G < x_D \\quad \\text{and} \\quad y_G > y_D$$\n   Since $x_E = x_G$, it directly follows that:\n   $$x_E < x_D$$\n\nSince $y_E = y_D$ and $x_E < x_D$, Town E lies directly to the **West** of Town D.\n\nHence, Option D is the correct answer."
   },
   {
     "uid": "APT-RSN-8754",
@@ -1206,7 +1241,8 @@
       "originalQNum": "23",
       "topic": "Directions",
       "catalogId": "aec7244c909a98d1"
-    }
+    },
+    "detailed_solution": "Let Cartesian coordinates $(x, y)$ represent the geographic positions of the towns:\n\n1. **Town I is to the east of Town H:**\n   $$x_I > x_H, \\quad y_I = y_H$$\n2. **Town J is to the west of Town I:**\n   $$x_J < x_I, \\quad y_J = y_I = y_H$$\n   Towns H, I, and J all lie along the same horizontal line ($y_H = y_I = y_J$).\n3. **Town G is to the south of Town H:**\n   $$x_G = x_H, \\quad y_G < y_H$$\n4. **Town K is to the north of Town J:**\n   $$x_K = x_J, \\quad y_K > y_J$$\n5. **Town G is to the south-east of Town K:**\n   For Town G to be south-east of Town K:\n   $$x_G > x_K \\quad \\text{and} \\quad y_G < y_K$$\n   Substituting $x_G = x_H$ and $x_K = x_J$:\n   $$x_H > x_J$$\n\nSince $y_H = y_J$ and $x_H > x_J$, Town H lies directly to the **East** of Town J.\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-8755",
@@ -1238,7 +1274,8 @@
       "originalQNum": "28",
       "topic": "Directions",
       "catalogId": "bf14cb717afe7e4e"
-    }
+    },
+    "detailed_solution": "Let Cartesian coordinates $(x, y)$ represent the geographic positions of the towns:\n\n1. **Town C is to the east of Town B:**\n   $$x_C > x_B, \\quad y_C = y_B$$\n2. **Town D is to the west of Town C:**\n   $$x_D < x_C, \\quad y_D = y_C = y_B$$\n   Towns B, C, and D all lie along the same horizontal line ($y_B = y_C = y_D$).\n3. **Town A is to the south of Town B:**\n   $$x_A = x_B, \\quad y_A < y_B$$\n4. **Town E is to the north of Town D:**\n   $$x_E = x_D, \\quad y_E > y_D$$\n5. **Town A is to the south-east of Town E:**\n   For Town A to be south-east of Town E:\n   $$x_A > x_E \\quad \\text{and} \\quad y_A < y_E$$\n   Substituting $x_A = x_B$ and $x_E = x_D$:\n   $$x_B > x_D$$\n\nSince $y_B = y_D$ and $x_B > x_D$, Town B lies directly to the **East** of Town D.\n\nHence, Option A is the correct answer."
   },
   {
     "uid": "APT-RSN-8756",
@@ -1270,6 +1307,7 @@
       "originalQNum": "29",
       "topic": "Directions",
       "catalogId": "de8abd5681debf6a"
-    }
+    },
+    "detailed_solution": "Let Cartesian coordinates $(x, y)$ represent the geographic positions of the towns:\n\n1. **Town N is to the east of Town O:**\n   $$x_N > x_O, \\quad y_N = y_O$$\n2. **Town P is to the north of Town N:**\n   $$x_P = x_N, \\quad y_P > y_N$$\n3. **Town Q is to the south of Town P:**\n   Town Q lies on the same vertical line as P and N:\n   $$x_Q = x_P = x_N$$\n4. **Town R is to the west of Town Q:**\n   $$x_R < x_Q, \\quad y_R = y_Q$$\n5. **Town O is to the north-east of Town R:**\n   For Town O to be north-east of Town R:\n   $$x_O > x_R \\quad \\text{and} \\quad y_O > y_R$$\n   Since $y_N = y_O$ and $y_R = y_Q$, substituting gives:\n   $$y_N > y_Q$$\n\nComparing the positions of **Town N** and **Town Q**:\n- Both towns have the same x-coordinate ($x_N = x_Q$).\n- Town N has a greater y-coordinate ($y_N > y_Q$).\n\nTherefore, Town N lies directly to the **North** with respect to Town Q.\n\nHence, Option D is the correct answer."
   }
 ]

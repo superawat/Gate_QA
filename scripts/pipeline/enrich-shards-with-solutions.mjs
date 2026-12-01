@@ -14,11 +14,14 @@
  *
  * Usage:
  *   node scripts/pipeline/enrich-shards-with-solutions.mjs
+ *   node scripts/pipeline/enrich-shards-with-solutions.mjs --shard=2023-additional --force-v1
+ *   node scripts/pipeline/enrich-shards-with-solutions.mjs --branch=ec
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parsePipelineScopeArgs } from "./shared.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
@@ -102,12 +105,16 @@ export function loadAllSolutionsMap() {
   return map;
 }
 
-export function enrichShardsWithSolutions(shardsDir = SHARDS_DIR) {
+export function enrichShardsWithSolutions(shardsDir = SHARDS_DIR, options = {}) {
   const solutionsMap = loadAllSolutionsMap();
   console.log(`[SOLUTIONS] Loaded ${solutionsMap.size} detailed solutions into registry.`);
 
+  const targetShards = options.shards?.size ? options.shards : null;
+  const targetBranches = options.branches?.size ? options.branches : null;
+  const forceV1 = Boolean(options.forceV1);
+
   const targetDirs = [shardsDir];
-  if (shardsDir === SHARDS_DIR && fs.existsSync(DA_SHARDS_DIR)) {
+  if (shardsDir === SHARDS_DIR && !targetShards && !targetBranches && fs.existsSync(DA_SHARDS_DIR)) {
     targetDirs.push(DA_SHARDS_DIR);
   }
 
@@ -120,7 +127,13 @@ export function enrichShardsWithSolutions(shardsDir = SHARDS_DIR) {
   let totalFilesScanned = 0;
 
   for (const dir of targetDirs) {
-    const shardFiles = fs.readdirSync(dir).filter((f) => f.endsWith(".json"));
+    const shardFiles = fs.readdirSync(dir).filter((f) => {
+      if (!f.endsWith(".json")) return false;
+      const base = f.replace(/\.json$/i, "").toLowerCase();
+      if (targetShards && !targetShards.has(base)) return false;
+      if (targetBranches && !Array.from(targetBranches).some((b) => base.startsWith(`${b}-`))) return false;
+      return true;
+    });
     totalFilesScanned += shardFiles.length;
 
     for (const file of shardFiles) {
@@ -153,10 +166,11 @@ export function enrichShardsWithSolutions(shardsDir = SHARDS_DIR) {
             images: sol.images || [],
           };
 
+          const existingImages = Array.isArray(q.detailed_solution?.images) ? q.detailed_solution.images : [];
           if (
             !q.detailed_solution ||
             q.detailed_solution.markdown !== newSol.markdown ||
-            JSON.stringify(q.detailed_solution.images || []) !== JSON.stringify(newSol.images)
+            JSON.stringify(existingImages) !== JSON.stringify(newSol.images)
           ) {
             q.detailed_solution = newSol;
             modified = true;
@@ -169,6 +183,24 @@ export function enrichShardsWithSolutions(shardsDir = SHARDS_DIR) {
           q.detailed_solution = null;
           modified = true;
           purgedBoilerplateCount++;
+        } else if (forceV1 && sol && sol.markdown) {
+          // Scoped explicit override from v1 registry (e.g. replacing mismatched solution)
+          const nextConcept = sol.concept || q.taxonomy?.primary?.subjectLabel || "";
+          if (
+            !q.detailed_solution ||
+            q.detailed_solution.markdown !== sol.markdown ||
+            q.detailed_solution.concept !== nextConcept
+          ) {
+            q.detailed_solution = {
+              concept: nextConcept,
+              markdown: sol.markdown,
+              images: sol.images || [],
+            };
+            modified = true;
+            enrichedFromV1++;
+          } else {
+            retainedExisting++;
+          }
         } else if (q.detailed_solution && q.detailed_solution.markdown) {
           // Keep existing valid authentic solution
           retainedExisting++;
@@ -216,5 +248,6 @@ export function enrichShardsWithSolutions(shardsDir = SHARDS_DIR) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  enrichShardsWithSolutions();
+  const cliOpts = parsePipelineScopeArgs();
+  enrichShardsWithSolutions(SHARDS_DIR, cliOpts);
 }

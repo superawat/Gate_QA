@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parsePipelineScopeArgs } from "./shared.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
@@ -12,10 +13,13 @@ const DATA_DIR = path.join(PUBLIC_DIR, "data");
 
 const BRANCHES = ["ec", "ee", "me", "ce"];
 
-export function generateBranchSearchIndices() {
+export function generateBranchSearchIndices(options = {}) {
   const stats = {};
+  const targetBranches = options.branches?.size
+    ? BRANCHES.filter((b) => options.branches.has(b))
+    : BRANCHES;
 
-  for (const branch of BRANCHES) {
+  for (const branch of targetBranches) {
     const branchDir = path.join(DATA_DIR, branch);
     fs.mkdirSync(branchDir, { recursive: true });
 
@@ -221,6 +225,7 @@ export function generateBranchSearchIndices() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const stats = generateBranchSearchIndices();
+  const cliOpts = parsePipelineScopeArgs();
+  const stats = generateBranchSearchIndices(cliOpts);
   console.log("Summary:", stats);
 }
