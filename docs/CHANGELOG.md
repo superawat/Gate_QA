@@ -1,4 +1,18 @@
 # Changelog
+- **2 December 2026 Question Audit & Data Integrity Resolutions (`go:1924`, `go:426526`, `go:8478`, `go:44`) (DEC-330, 2026-12-02)**:
+  - **1. `go:1924` (GATE CSE 2014 Set 1 Q46, Engineering Mathematics)**:
+    - *Issue*: User reported `"answer is clearly 2 ,just by finding f''(x)"`.
+    - *Verification & Proof*: Verified official IIT Kharagpur NAT key **`-2`** is correct across all answer registries (`manual-answers-patch-v1.json`, `answers_by_question_uid_v1.json`, `answers_by_exam_uid_v1.json`, `public/questions-with-answers.json`, `public/question-detail-shards/2014-s1.json`): $f(x)=x\sin x \implies f''(x)=2\cos x - x\sin x \implies f''(x)+f(x)+t\cos x = (2+t)\cos x = 0 \implies t = -2$ (the `+t cos x = 0` term is on the LHS, not RHS). Added an explicit step-by-step derivation in `scripts/pipeline/patch-authentic-solutions.mjs` (`AUTHENTIC_PATCHES`) and rebuilt `public/question-detail-shards/2014-s1.json`.
+  - **2. `go:426526` (GATE ECE 2024 GA Q10 / 2024 Additional Questions, General Aptitude)**:
+    - *Issue*: Reported by `shruthimahadevan2022@gmail.com` (`"the option is correct but the explanation part is wrong"`).
+    - *Root Cause & Resolution*: Answer key (`MCQ` Option `A`, `14:11`) was valid, but `data/solutions/cse-v1.json` and `public/question-detail-shards/2024-additional.json` contained a mismatched DBMS ER-diagram solution. Replaced it in `data/solutions/cse-v1.json` with a step-by-step paper-folding perimeter derivation ($P_A = 2(24+4) = 56\text{ cm}$, $P_B = 2(6+16) = 44\text{ cm}$, $P_A:P_B = 56:44 = 14:11$, Option A) and ran `node scripts/pipeline/enrich-shards-with-solutions.mjs --shard=2024-additional --force-v1`.
+  - **3. `go:8478` (GATE CSE 2015 Set 3 Q26, Programming in C)**:
+    - *Issue*: User reported `"braces missing for array declaration"`.
+    - *Root Cause & Resolution*: Scraped `<pre>` C code block was missing `[]` on both array declarations and `()` on `main()` (`int main  {`, `static int a = {...}`, `static int *p = {...}`). Restored `int main()`, `static int a[] = {...}`, and `static int *p[] = {...}` across `public/questions-with-answers.json`, `public/questions-filtered-with-ids.json`, and `public/questions-filtered.json`, and rebuilt `public/question-detail-shards/2015-s3.json` and `public/question-search-index.json`.
+  - **4. `go:44` (GATE CSE 2012 Q12, Theory of Computation)**:
+    - *Issue*: Reported by `dk9555575@gmail.com` (dead `gatecse.in` 404 NFA image).
+    - *Resolution*: Confirmed primary bank, `public/question-images/go-44-2012-12.png`, and `public/question-detail-shards/2012-s0.json` were already fixed in **DEC-321**, and synchronized the fallback banks `public/questions-filtered-with-ids.json` and `public/questions-filtered.json` to `/question-images/go-44-2012-12.png`.
+  - **Verification**: Added regression tests for `go:1924`, `go:426526`, and `go:8478` in `src/utils/evaluateAnswer.test.js` (`go:44` already covered). `npm run test:unit` (`123` passed / `1` skipped file, `1,738` passed / `6` skipped), `npm run typecheck`, and `npm run qa:validate-data` (`0` errors) all passed.
 - **SPA Redirect Protocol-Relative Path Normalization & `replaceState` Guard (DEC-329, 2026-12-01)**:
   - Remediated `[MEDIUM-4]` from `plan/dec_26/1st_dec_security.md` in [`public/js/spa-redirect.js`](file:///public/js/spa-redirect.js):
     - Normalized decoded SPA paths by collapsing leading slashes and backslashes (`"/" + decoded.replace(/^[/\\]+/, "")` and `(basePath + normalizedDecoded).replace(/^[/\\]+/, "/")`), and resolved `basePath` safely regardless of trailing slash.

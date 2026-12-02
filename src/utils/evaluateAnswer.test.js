@@ -4226,6 +4226,42 @@ describe("evaluateAnswer", () => {
           expect(evaluateAnswer(record, 4)).toEqual({ status: "evaluated", correct: false });
           expect(evaluateAnswer(record, 2)).toEqual({ status: "evaluated", correct: false });
         });
+
+        test("evaluates go:1924 (GATE CSE 2014 Set 1 Q46) as NAT -2 (not +2)", () => {
+          const record = {
+            type: "NAT",
+            answer: -2,
+            tolerance: { lower: -2, upper: -2, abs: 0.01 },
+          };
+          expect(evaluateAnswer(record, -2)).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "-2")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, 2)).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "2")).toEqual({ status: "evaluated", correct: false });
+        });
+
+        test("evaluates go:426526 (GATE ECE 2024 GA Q10) as MCQ Option A (14:11 perimeter ratio)", () => {
+          const record = {
+            type: "MCQ",
+            answer: "A",
+            tolerance: null,
+          };
+          expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "a")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: false });
+        });
+
+        test("evaluates go:8478 (GATE CSE 2015 Set 3 Q26) as NAT 140", () => {
+          const record = {
+            type: "NAT",
+            answer: 140,
+            tolerance: { lower: 140, upper: 140, abs: 0.01 },
+          };
+          expect(evaluateAnswer(record, 140)).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "140")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, 130)).toEqual({ status: "evaluated", correct: false });
+        });
       });
     });
   });

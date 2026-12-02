@@ -5692,6 +5692,12 @@ All side effects (such as post-increment \`j++\`) in a statement are fully appli
     markdown: "### 1. Variable Definitions\nLet the daily incoming orders be $d$ (in truck-loads per day) and the initial backlog be $B$ (in truck-loads). Each truck clears $1$ truck-load per day.\n\n---\n\n### 2. Setting Up Equations\nUsing 7 trucks, all orders are cleared by the end of the 4th day:\n$$B + 4d = 7 \\times 4 = 28 \\quad \\text{...(1)}$$\n\nUsing 3 trucks, all orders are cleared by the end of the 10th day:\n$$B + 10d = 3 \\times 10 = 30 \\quad \\text{...(2)}$$\n\nSubtract (1) from (2):\n$$6d = 2 \\implies d = \\frac{1}{3}$$\n\nSubstitute into (1):\n$$B + 4\\left(\\frac{1}{3}\\right) = 28 \\implies B = 28 - \\frac{4}{3} = \\frac{84 - 4}{3} = \\frac{80}{3}$$\n\n---\n\n### 3. Minimum Trucks for 5-Day Clearance\nWe need the smallest integer $t$ such that after 5 days no backlog remains:\n$$B + 5d \\le 5t$$\n$$\\frac{80}{3} + 5\\left(\\frac{1}{3}\\right) = \\frac{80 + 5}{3} = \\frac{85}{3} \\approx 28.333$$\n\nSo:\n$$5t \\ge \\frac{85}{3} \\implies t \\ge \\frac{85}{15} = \\frac{17}{3} \\approx 5.667$$\n\nThe smallest integer satisfying this is:\n$$t = 6$$\n\n---\n\n### 4. Option Evaluation\n* **Option A (4)**: Insufficient capacity ($5\\times4=20 < 28.33$).\n* **Option B (5)**: Insufficient ($5\\times5=25 < 28.33$).\n* **Option C (6)**: **Correct** ($5\\times6=30 \\ge 28.33$).\n* **Option D (7)**: Sufficient but not the minimum.\n\nTherefore, the correct answer is **Option C (6)**.",
     images: []
   },
+
+  "go:1924": {
+    concept: "Engineering Mathematics - Calculus (Second Derivative)",
+    markdown: "### 1. Compute $f'(x)$ and $f''(x)$\nGiven:\n$$f(x) = x \\sin x$$\n\nApplying the product rule:\n$$f'(x) = \\frac{d}{dx}(x)\\sin x + x\\frac{d}{dx}(\\sin x) = \\sin x + x \\cos x$$\n\nDifferentiating again with respect to $x$:\n$$f''(x) = \\cos x + (1 \\cdot \\cos x + x(-\\sin x)) = 2\\cos x - x\\sin x$$\n\n---\n\n### 2. Substitute into the Given Equation\nThe problem states:\n$$f''(x) + f(x) + t \\cos x = 0$$\n\nSubstituting $f''(x) = 2\\cos x - x\\sin x$ and $f(x) = x\\sin x$:\n$$(2\\cos x - x\\sin x) + x\\sin x + t\\cos x = 0$$\n$$(2 + t)\\cos x = 0$$\n\nFor this identity to hold for all $x$:\n$$2 + t = 0 \\implies t = -2$$\n\n*(Note: $+t\\cos x$ is on the **left-hand side** of $= 0$; moving $2\\cos x$ to the right-hand side gives $t\\cos x = -2\\cos x$, so $t = -2$, not $+2$.)*\n\n---\n\nTherefore, the correct answer is **$-2$**.",
+    images: []
+  },
 };
 
 export function applyAuthenticPatches() {

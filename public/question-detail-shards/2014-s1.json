@@ -3189,8 +3189,8 @@
         "conceptTags": []
       },
       "detailed_solution": {
-        "concept": "Engineering Mathematics - Calculus",
-        "markdown": "$f'=\\sin x+x\\cos x$, $f''=2\\cos x-x\\sin x$.\n\n$f''+f=2\\cos x$, so $2\\cos x+t\\cos x=0\\Rightarrow t=-2$.",
+        "concept": "Engineering Mathematics - Calculus (Second Derivative)",
+        "markdown": "### 1. Compute $f'(x)$ and $f''(x)$\nGiven:\n$$f(x) = x \\sin x$$\n\nApplying the product rule:\n$$f'(x) = \\frac{d}{dx}(x)\\sin x + x\\frac{d}{dx}(\\sin x) = \\sin x + x \\cos x$$\n\nDifferentiating again with respect to $x$:\n$$f''(x) = \\cos x + (1 \\cdot \\cos x + x(-\\sin x)) = 2\\cos x - x\\sin x$$\n\n---\n\n### 2. Substitute into the Given Equation\nThe problem states:\n$$f''(x) + f(x) + t \\cos x = 0$$\n\nSubstituting $f''(x) = 2\\cos x - x\\sin x$ and $f(x) = x\\sin x$:\n$$(2\\cos x - x\\sin x) + x\\sin x + t\\cos x = 0$$\n$$(2 + t)\\cos x = 0$$\n\nFor this identity to hold for all $x$:\n$$2 + t = 0 \\implies t = -2$$\n\n*(Note: $+t\\cos x$ is on the **left-hand side** of $= 0$; moving $2\\cos x$ to the right-hand side gives $t\\cos x = -2\\cos x$, so $t = -2$, not $+2$.)*\n\n---\n\nTherefore, the correct answer is **$-2$**.",
         "images": []
       }
     },
