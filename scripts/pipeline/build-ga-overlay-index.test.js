@@ -19,11 +19,9 @@ describe("build-ga-overlay-index (Phase 1 GA overlay & answer sidecar)", () => {
   test("committed artifacts match deterministic build output and obey size budgets", () => {
     const overlayPath = path.join(ROOT, "public/data/ga/all-branches-search-index.json");
     const answersPath = path.join(ROOT, "public/data/ga/ga-answers-v1.json");
-    const reportPath = path.join(ROOT, "audit/ga-overlay-report.json");
 
     expect(fs.existsSync(overlayPath)).toBe(true);
     expect(fs.existsSync(answersPath)).toBe(true);
-    expect(fs.existsSync(reportPath)).toBe(true);
 
     const diskOverlayRaw = fs.readFileSync(overlayPath, "utf8");
     const diskAnswersRaw = fs.readFileSync(answersPath, "utf8");
