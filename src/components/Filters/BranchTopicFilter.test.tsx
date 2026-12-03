@@ -3,9 +3,10 @@
  */
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { describe, test, expect, vi } from "vitest";
+import { describe, test, expect, vi, beforeEach } from "vitest";
 import BranchTopicFilter from "./BranchTopicFilter";
 import { FilterStateContext, FilterActionsContext } from "../../contexts/FilterContext";
+import { writeAllGateGaEnabled } from "../../utils/allGateGaPreference";
 
 describe("BranchTopicFilter", () => {
   const createMockState = (overrides = {}) => ({
@@ -180,6 +181,10 @@ describe("BranchTopicFilter", () => {
   });
 
   describe("General Aptitude (GA) option in engineering branch cards", () => {
+    beforeEach(() => {
+      writeAllGateGaEnabled(false);
+    });
+
     test("renders General Aptitude checkbox on EC card when GA is present in branch data", () => {
       const mockState = createMockState({
         structuredTags: {

@@ -27,6 +27,7 @@ export class BranchQuestionService {
   private static questionsByUid: Map<string, QuestionRow> = new Map();
   private static loadingPromises: Map<string, Promise<QuestionRow[]>> = new Map();
   private static detailShardCache: Map<string, Record<string, any>> = new Map();
+  private static detailShardPromises: Map<string, Promise<Record<string, any>>> = new Map();
 
   static isLoaded(branch: string): boolean {
     return this.questionsByBranch.has(branch) && (this.questionsByBranch.get(branch)?.length ?? 0) > 0;
@@ -165,6 +166,7 @@ export class BranchQuestionService {
     this.questionsByUid.clear();
     this.loadingPromises.clear();
     this.detailShardCache.clear();
+    this.detailShardPromises.clear();
   }
 
   static getStructuredTags(branch: string): StructuredTags {
@@ -214,17 +216,27 @@ export class BranchQuestionService {
     if (this.detailShardCache.has(key)) {
       return this.detailShardCache.get(key)!;
     }
-
-    const url = `${baseUrl()}question-detail-shards/${encodeURIComponent(key)}.json`;
-    const res = await fetch(url, { cache: "no-cache" });
-    if (!res.ok) {
-      throw new Error(`Failed to load shard ${key} (${res.status})`);
+    if (this.detailShardPromises.has(key)) {
+      return this.detailShardPromises.get(key)!;
     }
 
-    const payload = await res.json();
-    const records = payload.recordsByQuestionUid || {};
-    this.detailShardCache.set(key, records);
-    return records;
+    const url = `${baseUrl()}question-detail-shards/${encodeURIComponent(key)}.json`;
+    const promise = fetch(url, { cache: "no-cache" })
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error(`Failed to load shard ${key} (${res.status})`);
+        }
+        const payload = await res.json();
+        const records = payload.recordsByQuestionUid || {};
+        this.detailShardCache.set(key, records);
+        return records;
+      })
+      .finally(() => {
+        this.detailShardPromises.delete(key);
+      });
+
+    this.detailShardPromises.set(key, promise);
+    return promise;
   }
 
   static async ensureQuestionDetail(questionOrUid: any): Promise<QuestionRow | null> {

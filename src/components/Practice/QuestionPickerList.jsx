@@ -8,10 +8,17 @@ import { DaQuestionService } from "../../services/DaQuestionService";
 import { IsroQuestionService } from "../../services/IsroQuestionService";
 import { BranchQuestionService } from "../../services/BranchQuestionService";
 import { isDaQuestion as isDaQuestionByMetadata, isIsroQuestion as isIsroQuestionByMetadata, isItQuestion, getQuestionTrack } from "../../utils/examTrack";
+import { getDistinctOtherSourcePapers } from "../../utils/gaOverlayHydrator";
 
 const prefetchQuestionShard = (question) => {
   if (!question) return;
   preloadSolveExperience();
+  if (question._isGaOverlay) {
+    import("../../services/GaOverlayService")
+      .then(({ GaOverlayService }) => GaOverlayService.ensureQuestionDetail(question))
+      .catch(() => {});
+    return;
+  }
   const uid = String(question.question_uid || "").trim();
   const track = getQuestionTrack(question);
   if (isIsroQuestionByMetadata(question)) {
@@ -92,6 +99,7 @@ const QuestionPickerList = ({
         const isBookmarked = isQuestionBookmarked(question);
         const status = getStatusLabel({ isSolved, isBookmarked });
         const StatusIcon = status.icon;
+        const otherPapers = getDistinctOtherSourcePapers(question);
 
         return (
           <button
@@ -140,6 +148,15 @@ const QuestionPickerList = ({
                       className="inline-flex rounded-full border border-cyan-300 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/40 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-cyan-800 dark:text-cyan-300"
                     >
                       GATE IT
+                    </span>
+                  ) : null}
+                  {otherPapers.length > 0 ? (
+                    <span
+                      data-testid="ga-papers-badge-mobile"
+                      title={`Also asked in: ${otherPapers.map((sp) => sp?.label || "").filter(Boolean).join(" • ")}`}
+                      className="inline-flex rounded-full border border-indigo-300/60 dark:border-indigo-700/60 bg-indigo-50/70 dark:bg-indigo-950/40 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-indigo-700 dark:text-indigo-300 tabular-nums"
+                    >
+                      +{otherPapers.length} {otherPapers.length === 1 ? "paper" : "papers"}
                     </span>
                   ) : null}
                   <span className="tabular-nums">{question?.yearSetLabel || "Unknown Year"}</span>
@@ -195,6 +212,15 @@ const QuestionPickerList = ({
                     className="inline-flex rounded-full border border-cyan-300 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/40 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-cyan-800 dark:text-cyan-300"
                   >
                     GATE IT
+                  </span>
+                ) : null}
+                {otherPapers.length > 0 ? (
+                  <span
+                    data-testid="ga-papers-badge"
+                    title={`Also asked in: ${otherPapers.map((sp) => sp?.label || "").filter(Boolean).join(" • ")}`}
+                    className="inline-flex rounded-full border border-indigo-300/60 dark:border-indigo-700/60 bg-indigo-50/70 dark:bg-indigo-950/40 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-indigo-700 dark:text-indigo-300 tabular-nums"
+                  >
+                    +{otherPapers.length} {otherPapers.length === 1 ? "paper" : "papers"}
                   </span>
                 ) : null}
               </div>

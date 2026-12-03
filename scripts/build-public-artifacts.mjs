@@ -13,6 +13,7 @@ import { buildTrackYearSetKey, getQuestionTrack, isItQuestion } from "../src/uti
 import { resolveQuestionType } from "../src/utils/questionTypeResolution.js";
 import { buildHomepageSearchCatalog } from "./build-homepage-search-catalog.mjs";
 import { enrichShardsWithSolutions } from "./pipeline/enrich-shards-with-solutions.mjs";
+import { buildGaOverlayArtifacts } from "./pipeline/build-ga-overlay-index.mjs";
 
 const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, "public");
@@ -2301,6 +2302,7 @@ async function buildArtifacts() {
   await buildDaPublicArtifacts();
   enrichShardsWithSolutions(DETAIL_SHARDS_DIR);
   await buildHomepageSearchCatalog({ searchIndex });
+  buildGaOverlayArtifacts({ rootDir: ROOT, write: true });
 
   console.log(
     `[build-public-artifacts] Generated manifest, mock catalog, search index, and ${detailShards.size} detail shards for ${publicQuestionCount} questions` +

@@ -3,6 +3,7 @@ import { FiZap, FiActivity, FiSettings } from "react-icons/fi";
 import { FaHardHat } from "react-icons/fa";
 import { BranchQuestionService } from "../../services/BranchQuestionService";
 import { useFilterActions, useFilterState } from "../../contexts/FilterContext";
+import { useAllGateGaEnabled } from "../../utils/allGateGaPreference";
 
 const BRANCH_CONFIGS: Record<
   string,
@@ -47,6 +48,10 @@ const BRANCH_CONFIGS: Record<
 export default function BranchTopicFilter({ branch = "ec" }: { branch: string }) {
   const filterState = useFilterState() as any;
   const filterActions = useFilterActions() as any;
+  const [localAllGateGaEnabled] = useAllGateGaEnabled();
+  const isAllBranchGaActive = typeof filterState?.gaOverlayEnabled === "boolean"
+    ? filterState.gaOverlayEnabled
+    : (typeof filterState?.allGateGaEnabled === "boolean" ? filterState.allGateGaEnabled : localAllGateGaEnabled);
 
   const track = String(branch || "ec").toLowerCase();
   const config = BRANCH_CONFIGS[track] || BRANCH_CONFIGS.ec;
@@ -64,8 +69,9 @@ export default function BranchTopicFilter({ branch = "ec" }: { branch: string })
   const setIncludeBranch = filterActions[setIncludeKey] || (() => {});
   const updateFilters = filterActions.updateFilters;
 
-  const { structuredTags = {}, filters = {} } = filterState;
-  const { subjects = [], structuredSubtopics = {} } = structuredTags;
+  const { structuredTags = {}, practiceStructuredTags, filters = {} } = filterState;
+  const activeTags = practiceStructuredTags ?? structuredTags;
+  const { subjects = [], structuredSubtopics = {} } = activeTags;
   const { selectedSubjects = [], selectedSubtopics = [] } = filters;
 
   const [expandedSubjectSlugs, setExpandedSubjectSlugs] = useState<Set<string>>(() => new Set());
@@ -342,9 +348,9 @@ export default function BranchTopicFilter({ branch = "ec" }: { branch: string })
       {error ? <p className="mt-2 text-xs font-medium text-[color:var(--color-danger-text)]">{error}</p> : null}
 
       {/* ── Expanded Branch Subjects Section (visible only when includeBranch is ON) ── */}
-      {includeBranch && (branchSubjects.length > 0 || hasGaSubject) ? (
+      {includeBranch && (branchSubjects.length > 0 || (!isAllBranchGaActive && hasGaSubject)) ? (
         <div className="mt-3 border-t border-[color:var(--color-border)]/50 pt-3 space-y-1">
-          {hasGaSubject && (
+          {!isAllBranchGaActive && hasGaSubject && (
             <div className="flex min-w-0 flex-col">
               <div className="flex items-center justify-between gap-2 py-1">
                 <label className="flex min-w-0 cursor-pointer items-center">

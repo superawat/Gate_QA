@@ -80,6 +80,8 @@ vi.mock("./shells/MockShell", () => ({
 
 vi.mock("./contexts/FilterContext", () => ({
   FilterProvider: ({ children }) => children,
+  FilterStateContext: React.createContext(null),
+  FilterActionsContext: React.createContext(null),
   useFilterState: () => stableFilterState,
   useFilterActions: () => stableFilterActions,
 }));

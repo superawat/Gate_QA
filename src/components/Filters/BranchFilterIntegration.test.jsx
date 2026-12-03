@@ -8,6 +8,7 @@ import { BrowserRouter } from "react-router-dom";
 import FilterSidebar from "./FilterSidebar";
 import { FilterStateContext, FilterActionsContext } from "../../contexts/FilterContext";
 import { writeBranchPreferences, readBranchPreferences } from "../../utils/branchPreference";
+import { writeAllGateGaEnabled } from "../../utils/allGateGaPreference";
 
 describe("BranchFilterIntegration in FilterSidebar", () => {
   beforeEach(() => {
@@ -228,6 +229,7 @@ describe("BranchFilterIntegration in FilterSidebar", () => {
 
   test("selecting General Aptitude on EC card triggers updateFilters with selectedGaBranches", () => {
     writeBranchPreferences(["ec", "cse"], "ec");
+    writeAllGateGaEnabled(false);
 
     const mockUpdateFilters = vi.fn();
     const mockFilterState = {
@@ -320,6 +322,7 @@ describe("BranchFilterIntegration in FilterSidebar", () => {
 
   test("selecting General Aptitude on CSE card triggers updateFilters with selectedGaBranches: ['cse']", () => {
     writeBranchPreferences(["cse"], "cse");
+    writeAllGateGaEnabled(false);
 
     const mockUpdateFilters = vi.fn();
     const mockFilterState = {
@@ -365,6 +368,7 @@ describe("BranchFilterIntegration in FilterSidebar", () => {
 
   test("selecting General Aptitude on DA card triggers updateFilters with selectedSubjects: ['da:general-aptitude']", () => {
     writeBranchPreferences(["da"], "da");
+    writeAllGateGaEnabled(false);
 
     const mockUpdateFilters = vi.fn();
     const mockFilterState = {
@@ -407,6 +411,96 @@ describe("BranchFilterIntegration in FilterSidebar", () => {
     expect(mockUpdateFilters).toHaveBeenCalledWith({
       selectedSubjects: ["da:general-aptitude"],
     });
+  });
+
+  test("collapses per-branch GA checkboxes when gaOverlayEnabled is true while keeping technical subjects and AptitudeTopicFilter independent", () => {
+    writeBranchPreferences(["cse", "da", "ec"], "cse");
+    localStorage.setItem("gateqa-aptitude-enabled", "true");
+
+    const mockFilterState = {
+      filteredQuestions: [{ question_uid: "go:1" }],
+      practiceFilteredQuestions: [{ question_uid: "go:1" }, { question_uid: "me:2011:ga:q2" }],
+      totalQuestions: 10,
+      practiceTotalQuestions: 1003,
+      gaOverlayEnabled: true,
+      allGateGaEnabled: true,
+      filters: {
+        selectedTypes: ["MCQ", "MSQ", "NAT"],
+        selectedSubjects: [],
+        selectedSubtopics: [],
+        selectedYearSets: [],
+        selectedGaBranches: [],
+        yearRange: [2010, 2026],
+      },
+      structuredTags: {
+        minYear: 2015,
+        maxYear: 2026,
+        subjects: [
+          { slug: "algorithms", label: "Algorithms" },
+          { slug: "da:probability-and-statistics", label: "Probability & Statistics" },
+          { slug: "da:general-aptitude", label: "General Aptitude" },
+          { slug: "ec-analog-circuits", label: "Analog Circuits" },
+          { slug: "english", label: "English" },
+          { slug: "quant", label: "Quant" },
+        ],
+      },
+      practiceStructuredTags: {
+        minYear: 2010,
+        maxYear: 2026,
+        subjects: [
+          { slug: "ga", label: "General Aptitude", count: 993 },
+          { slug: "algorithms", label: "Algorithms" },
+          { slug: "da:probability-and-statistics", label: "Probability & Statistics" },
+          { slug: "da:general-aptitude", label: "General Aptitude" },
+          { slug: "ec-analog-circuits", label: "Analog Circuits" },
+          { slug: "english", label: "English" },
+          { slug: "quant", label: "Quant" },
+        ],
+        structuredSubtopics: {
+          ga: [{ slug: "quantitative-aptitude", label: "Quantitative Aptitude" }],
+        },
+      },
+      isCseEnrolled: true,
+      isDaEnrolled: true,
+      isEcEnrolled: true,
+      includeCse: true,
+      includeDa: true,
+      includeEc: true,
+      selectedBranches: ["cse", "da"],
+      activeBranch: "cse",
+    };
+
+    const { container } = render(
+      <BrowserRouter>
+        <FilterStateContext.Provider value={mockFilterState}>
+          <FilterActionsContext.Provider value={{ updateFilters: vi.fn() }}>
+            <FilterSidebar />
+          </FilterActionsContext.Provider>
+        </FilterStateContext.Provider>
+      </BrowserRouter>
+    );
+
+    // Practice pool counts & year bounds are displayed
+    expect(screen.getByText("2 / 1003 results")).toBeTruthy();
+
+    // Global All-Branch GATE GA card renders above branch cards
+    const allGaCard = screen.getByTestId("ga-all-branches-sidebar-card");
+    const cseSection = container.querySelector(".gate-cse-section-wrapper");
+    expect(Boolean(allGaCard.compareDocumentPosition(cseSection) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+
+    // Per-branch GA checkboxes are collapsed in CSE, DA, and EC cards
+    expect(screen.queryByRole("checkbox", { name: "General Aptitude for CSE" })).toBeNull();
+    expect(screen.queryByRole("checkbox", { name: "General Aptitude" })).toBeNull();
+
+    // Technical subjects remain visible across all enrolled cards
+    expect(screen.getByText("Algorithms")).toBeTruthy();
+    expect(screen.getByText("Probability & Statistics")).toBeTruthy();
+    expect(screen.getByText("Analog Circuits")).toBeTruthy();
+
+    // Special Aptitude Practice (Beta) stays completely independent
+    expect(screen.getByText("Special Aptitude Practice")).toBeTruthy();
+    expect(screen.getByText("English")).toBeTruthy();
+    expect(screen.getByText("Quant")).toBeTruthy();
   });
 });
 

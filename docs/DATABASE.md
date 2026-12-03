@@ -308,6 +308,7 @@ GateQA uses strict key namespacing in browser `localStorage` to guarantee comple
 Static datasets are organized cleanly under `public/data/`:
 - **GATE CSE**: `public/questions-with-answers.json`, `public/question-search-index.json`, `public/question-detail-shards/*.json`, `public/data/answers/`.
 - **GATE DA**: `public/data/da/questions-with-answers.json`, `public/data/da/manifest.json`, `public/data/da/search-index.json`, `public/data/da/shards/*.json`, `public/mock_catalog_da_v1.json`.
+- **Unified All-Branch GATE GA (`DEC-332`)**: `public/data/ga/all-branches-search-index.json` (`993` deduplicated GATE GA questions across `cse`, `da`, `ec`, `ee`, `me`, `ce`; `402.15 KB` raw / `106.65 KB` gzip) and `public/data/ga/ga-answers-v1.json` (`1,266` GA UIDs; `53.87 KB` raw / `4.99 KB` gzip), generated deterministically from build-time manifest `data/ga/verified-equivalence.json`.
 - **Aptitude**: `public/aptitude-search-index.json`, `public/data/aptitude/{english,quant,reasoning}/*.json` (62 subtopic shards).
 - **ISRO CS**: `public/data/isro/isro-all.json` (1,070 questions, ~1.5 MB), `public/data/isro/answers-isro.json` (answer key registry), `public/data/isro/isro-<year>.json` (individual examination papers for 2007–2025).
 

@@ -7,8 +7,9 @@ import { IsroQuestionService } from '../services/IsroQuestionService';
 import { AptitudeQuestionService } from '../services/AptitudeQuestionService';
 import { BranchQuestionService } from '../services/BranchQuestionService';
 import { AnswerService } from '../services/AnswerService';
-import { FILTER_QUERY_KEYS, PRACTICE_ROUTE } from '../utils/routes';
+import { FILTER_QUERY_KEYS, PRACTICE_ROUTE, TRACKER_ROUTE, INSIGHTS_ROUTE } from '../utils/routes';
 import { useAptitudeEnabled } from '../utils/aptitudePreference';
+import { ALL_GATE_GA_BRANCHES, useAllGateGaEnabled } from '../utils/allGateGaPreference';
 import { useDaEnabled, writeDaEnabled } from '../utils/daPreference';
 import { useIsroEnabled, writeIsroEnabled } from '../utils/isroPreference';
 import { APTITUDE_USER_STATE_STORAGE_KEYS } from '../utils/localStorageState';
@@ -18,6 +19,7 @@ import {
     buildTrackYearSetKey,
     getQuestionTrack,
     getQuestionYearSetIdentity,
+    isAptitudeQuestion,
     isBranchGaQuestion,
     isDaQuestion as isDaQuestionByMetadata,
     isIsroQuestion as isIsroQuestionByMetadata,
@@ -29,6 +31,8 @@ import {
     readBranchPreferences,
     BRANCH_PREFERENCE_EVENT,
 } from '../utils/branchPreference';
+import { normalizeBranchQuestionUid } from '../utils/branchQuestionIdentity';
+import { collectQuestionAliasUids, resolveQuestionAliasGroup } from '../utils/gaProgressAlias';
 
 export const FilterStateContext = createContext();
 export const FilterActionsContext = createContext();
@@ -350,12 +354,25 @@ const normalizeYearSetTokens = (rawTokens, questionService = QuestionService) =>
     return Array.from(unique).sort((a, b) => yearSetComparator(a, b, questionService));
 };
 
+const GATE_GA_SUBJECT_TOKENS = new Set([
+    'ga',
+    'general-aptitude',
+    'quantitative-aptitude',
+    'verbal-aptitude',
+    'analytical-aptitude',
+    'spatial-aptitude',
+]);
+
 const normalizeSubjectSlugs = (rawSubjects, questionService = QuestionService) => {
     const values = Array.isArray(rawSubjects) ? rawSubjects : [];
     const unique = new Set();
 
     values.forEach((rawSubject) => {
         const token = String(rawSubject || '').trim();
+        if (GATE_GA_SUBJECT_TOKENS.has(token.toLowerCase())) {
+            unique.add('ga');
+            return;
+        }
         if (token.toLowerCase().startsWith('da:')) {
             const daSlug = DaQuestionService.normalizeSubjectSlug(token.slice(3));
             if (daSlug) {
@@ -615,6 +632,377 @@ const urlHasTrackYearSets = (track: string): boolean => {
     }
 };
 
+const normalizeTrackTokenForGa = (track) => {
+    const token = String(track || '').trim().toLowerCase();
+    return token === 'cs' ? 'cse' : token;
+};
+
+const buildQuestionFilterMeta = (question, answerService, questionService) => {
+    const answer = answerService.getAnswerForQuestion(question);
+    const resolvedType = answer
+        ? questionService.normalizeTypeToken(answer.type)
+        : questionService.normalizeTypeToken(question.type);
+    const subtopicSlugs = Array.isArray(question.subtopics)
+        ? question.subtopics
+            .map((subtopic) => questionService.slugifyToken(subtopic?.slug || subtopic?.label || subtopic))
+            .filter(Boolean)
+        : [];
+    const taxonomy = question.taxonomy || (typeof questionService.resolveQuestionTaxonomy === 'function' ? questionService.resolveQuestionTaxonomy(question) : null);
+    const track = getQuestionTrack(question);
+    const sourceTracks = new Set();
+    if (Array.isArray(question.source_tracks) && question.source_tracks.length > 0) {
+        question.source_tracks.forEach((t) => {
+            const norm = normalizeTrackTokenForGa(t);
+            if (norm) sourceTracks.add(norm);
+        });
+    }
+    if (Array.isArray(question.source_papers)) {
+        question.source_papers.forEach((sp) => {
+            const norm = normalizeTrackTokenForGa(sp?.track);
+            if (norm) sourceTracks.add(norm);
+        });
+    }
+    const normPrimaryTrack = normalizeTrackTokenForGa(track);
+    if (normPrimaryTrack) sourceTracks.add(normPrimaryTrack);
+
+    const isGaOverlayRow = Boolean(question?._isGaOverlay);
+    const rawSubjectSlug = isGaOverlayRow
+        ? 'ga'
+        : isIsroQuestionByMetadata(question)
+            ? getIsroFilterSubjectKey(question)
+            : isDaQuestionByMetadata(question)
+                ? getDaFilterSubjectKey(question)
+                : (question.subjectSlug && question.subjectSlug !== 'unknown'
+                    ? question.subjectSlug
+                    : (taxonomy?.primary?.subjectSlug && taxonomy.primary.subjectSlug !== 'unknown'
+                        ? taxonomy.primary.subjectSlug
+                        : (question.subjectSlug || 'unknown')));
+    const primarySubjectKey = rawSubjectSlug || 'unknown';
+    const primarySubtopicSlug = taxonomy?.primary?.subtopicSlug || subtopicSlugs[0] || null;
+    const primaryTopicSlug = taxonomy?.primary?.topicSlug || null;
+
+    const paths = [
+        {
+            subjectSlug: primarySubjectKey,
+            subtopicSlug: primarySubtopicSlug,
+            topicSlug: primaryTopicSlug,
+        }
+    ];
+
+    if (isGaOverlayRow && (sourceTracks.has('da') || isDaQuestionByMetadata(question))) {
+        paths.push({
+            subjectSlug: 'da:general-aptitude',
+            subtopicSlug: primarySubtopicSlug,
+            topicSlug: primaryTopicSlug,
+        });
+    }
+
+    if (!isGaOverlayRow && !isIsroQuestionByMetadata(question) && !isDaQuestionByMetadata(question) && Array.isArray(taxonomy?.secondary)) {
+        for (const sec of taxonomy.secondary) {
+            if (sec && sec.subjectSlug) {
+                paths.push({
+                    subjectSlug: sec.subjectSlug,
+                    subtopicSlug: sec.subtopicSlug || null,
+                    topicSlug: sec.topicSlug || null,
+                });
+            }
+        }
+    }
+
+    const pathSubjectSlugs = new Set(paths.map((p) => p.subjectSlug));
+    const pathSubtopicSlugs = new Set(paths.map((p) => p.subtopicSlug).filter(Boolean));
+
+    const primaryYearSetIdentity = getQuestionYearSetIdentity(question) || question.yearSetIdentity || null;
+    let sourceYearSetIdentities = null;
+    if (Array.isArray(question.source_papers) && question.source_papers.length > 0) {
+        sourceYearSetIdentities = new Set();
+        if (primaryYearSetIdentity) sourceYearSetIdentities.add(primaryYearSetIdentity);
+        question.source_papers.forEach((sp) => {
+            const spYsi = sp?.yearSetIdentity || (sp?.track && (sp?.year || question?.year)
+                ? buildTrackYearSetKey(sp.track, sp.year || question.year, sp.set, Boolean(sp.isAdditional))
+                : null);
+            if (spYsi) sourceYearSetIdentities.add(spYsi);
+        });
+    }
+
+    const rawYear = Number.isFinite(question.exam?.year)
+        ? question.exam.year
+        : (Number.isFinite(question.year) ? question.year : 0);
+    const trackingIds = collectQuestionAliasUids(question, null, (q) => getQuestionTrackingId(q, answerService));
+
+    return {
+        questionId: getQuestionTrackingId(question, answerService),
+        trackingIds,
+        track,
+        sourceTracks,
+        resolvedType,
+        resolvedTypeUpper: String(resolvedType || '').toUpperCase(),
+        subjectSlug: primarySubjectKey,
+        subtopicSlugs,
+        subtopicSlugSet: new Set(subtopicSlugs),
+        paths,
+        pathSubjectSlugs,
+        pathSubtopicSlugs,
+        yearSetKey: question.exam?.yearSetKey || question.yearSetKey || null,
+        yearSetIdentity: primaryYearSetIdentity,
+        sourceYearSetIdentities,
+        year: rawYear,
+        searchText: String(question.searchText || '').toLowerCase(),
+    };
+};
+
+const mergeGaOverlayStructuredTags = (baseTags, gaOverlayTags, gaCount) => {
+    if (!gaOverlayTags) return baseTags;
+    const base = baseTags || {};
+    const baseSubjects = Array.isArray(base.subjects) ? base.subjects : [];
+    const gaSubjects = Array.isArray(gaOverlayTags.subjects) ? gaOverlayTags.subjects : [];
+    const nextSubjects = baseSubjects.filter((s) => s?.slug !== 'ga');
+    if (gaSubjects.length > 0 && gaCount > 0) {
+        nextSubjects.push({ slug: 'ga', label: 'General Aptitude', count: gaCount });
+    }
+
+    const nextStructuredSubtopics = { ...(base.structuredSubtopics || {}) };
+    if (Array.isArray(gaOverlayTags.structuredSubtopics?.ga) && gaOverlayTags.structuredSubtopics.ga.length > 0) {
+        nextStructuredSubtopics.ga = gaOverlayTags.structuredSubtopics.ga;
+    }
+
+    const nextStructuredTopics = { ...(base.structuredTopics || {}) };
+    if (Array.isArray(gaOverlayTags.structuredTopics?.['General Aptitude'])) {
+        nextStructuredTopics['General Aptitude'] = gaOverlayTags.structuredTopics['General Aptitude'];
+    }
+
+    const seenYearSets = new Set();
+    const nextYearSets = [];
+    for (const ys of (base.yearSets || [])) {
+        const key = ys?.key || ys?.yearSetIdentity || ys?.identity;
+        if (!key || seenYearSets.has(key)) continue;
+        seenYearSets.add(key);
+        nextYearSets.push(ys);
+    }
+    for (const ys of (gaOverlayTags.yearSets || [])) {
+        const key = ys?.key || ys?.yearSetIdentity || ys?.identity;
+        if (!key || seenYearSets.has(key)) continue;
+        seenYearSets.add(key);
+        nextYearSets.push(ys);
+    }
+
+    const hasBaseSpan = baseSubjects.length > 0 && Number.isFinite(Number(base.minYear)) && Number.isFinite(Number(base.maxYear));
+    const minYear = hasBaseSpan
+        ? Math.min(Number(base.minYear), Number(gaOverlayTags.minYear || base.minYear))
+        : Number(gaOverlayTags.minYear || DEFAULT_MIN_YEAR);
+    const maxYear = hasBaseSpan
+        ? Math.max(Number(base.maxYear), Number(gaOverlayTags.maxYear || base.maxYear))
+        : Number(gaOverlayTags.maxYear || DEFAULT_MAX_YEAR);
+
+    const questionTypes = Array.from(new Set([
+        ...(base.questionTypes || ['MCQ', 'MSQ', 'NAT']),
+        ...(gaOverlayTags.questionTypes || []),
+    ]));
+
+    return {
+        ...base,
+        minYear,
+        maxYear,
+        yearSets: nextYearSets,
+        years: nextYearSets.map((ys) => ys.key),
+        subjects: nextSubjects,
+        topics: nextSubjects.map((s) => s.slug),
+        structuredSubtopics: nextStructuredSubtopics,
+        structuredTopics: nextStructuredTopics,
+        questionTypes,
+        hideYearFilters: nextYearSets.length === 0,
+    };
+};
+
+const filterQuestionPool = ({
+    questions,
+    metaMap,
+    filters,
+    minYear,
+    maxYear,
+    defaultSelectedTypes,
+    subtopicToSubjectSlug,
+    solvedQuestionSet,
+    bookmarkedQuestionSet,
+    answerService,
+    questionService,
+    searchTokens,
+}) => {
+    if (!questions.length) return [];
+
+    const {
+        selectedYearSets,
+        selectedSubjects,
+        selectedSubtopics,
+        selectedGaBranches = [],
+        yearRange,
+        hideSolved,
+        showOnlySolved,
+        showOnlyBookmarked,
+    } = filters;
+
+    const selectedTypes = normalizeSelectedTypes(filters.selectedTypes, { allowedTypes: defaultSelectedTypes });
+    const selectedTypeSet = new Set(selectedTypes.map((type) => type.toUpperCase()));
+    const selectedYearSet = new Set(selectedYearSets);
+    const selectedSubjectSet = new Set(selectedSubjects);
+    const selectedSubtopicSet = new Set(selectedSubtopics);
+    const selectedGaSubjectSlugs = new Set(
+        selectedGaBranches.map((branch) => (branch === 'da' ? 'da:general-aptitude' : 'ga')).concat(
+            selectedGaBranches.includes('da') ? ['ga'] : []
+        )
+    );
+    const isTypeConstrained = selectedTypes.length < defaultSelectedTypes.length;
+    const isRangeConstrained = yearRange
+        && yearRange.length === 2
+        && (yearRange[0] > minYear || yearRange[1] < maxYear);
+
+    const subtopicsByParentSubject = new Map();
+    const multiMap = subtopicToSubjectSlug?.allParents;
+
+    selectedSubtopics.forEach((subtopicSlug) => {
+        const parentSlugs = multiMap?.get(subtopicSlug);
+        if (parentSlugs && parentSlugs.size > 0) {
+            parentSlugs.forEach((parentSlug) => {
+                if (!subtopicsByParentSubject.has(parentSlug)) {
+                    subtopicsByParentSubject.set(parentSlug, new Set());
+                }
+                subtopicsByParentSubject.get(parentSlug).add(subtopicSlug);
+            });
+        } else {
+            const parentSlug = subtopicToSubjectSlug.get(subtopicSlug);
+            if (!parentSlug) return;
+            if (!subtopicsByParentSubject.has(parentSlug)) {
+                subtopicsByParentSubject.set(parentSlug, new Set());
+            }
+            subtopicsByParentSubject.get(parentSlug).add(subtopicSlug);
+        }
+    });
+
+    return questions.filter((q) => {
+        const meta = metaMap.get(q.question_uid);
+        const questionId = meta?.questionId || getQuestionTrackingId(q, answerService);
+        const trackingIds = meta?.trackingIds;
+        const isSolved = trackingIds && trackingIds.length > 0
+            ? trackingIds.some((id) => solvedQuestionSet.has(id))
+            : (questionId ? solvedQuestionSet.has(questionId) : false);
+        const isBookmarked = trackingIds && trackingIds.length > 0
+            ? trackingIds.some((id) => bookmarkedQuestionSet.has(id))
+            : (questionId ? bookmarkedQuestionSet.has(questionId) : false);
+        const resolvedTypeUpper = meta?.resolvedTypeUpper || questionService.normalizeTypeToken(q.type).toUpperCase();
+
+        if (hideSolved && isSolved) return false;
+        if (showOnlySolved && !isSolved) return false;
+        if (showOnlyBookmarked && !isBookmarked) return false;
+
+        if (selectedYearSets.length > 0) {
+            const matchesYearSet = meta?.sourceYearSetIdentities
+                ? selectedYearSets.some((ys) => meta.sourceYearSetIdentities.has(ys))
+                : Boolean(meta?.yearSetIdentity && selectedYearSet.has(meta.yearSetIdentity));
+            if (!matchesYearSet) return false;
+        }
+
+        if (isRangeConstrained) {
+            const qYearNum = meta?.year || 0;
+            if (qYearNum <= 0 || qYearNum < yearRange[0] || qYearNum > yearRange[1]) {
+                return false;
+            }
+        }
+
+        // Subject and Branch-GA filtering with OR composition; exclude Special Aptitude from GA branch pills.
+        const qTrack = normalizeTrackTokenForGa(meta?.track || getQuestionTrack(q));
+        const isGaMatch = selectedGaBranches.length > 0
+            && !isAptitudeQuestion(q)
+            && isBranchGaQuestion(q)
+            && (meta?.sourceTracks
+                ? selectedGaBranches.some((branch) => meta.sourceTracks.has(branch))
+                : selectedGaBranches.includes(qTrack));
+
+        if (isGaMatch) {
+            const gaPath = meta?.paths?.find((path) => selectedGaSubjectSlugs.has(path.subjectSlug));
+            const gaSubtopicFilters = gaPath
+                ? subtopicsByParentSubject.get(gaPath.subjectSlug)
+                : undefined;
+            if (gaSubtopicFilters?.size) {
+                const subtopicSlugs = meta?.subtopicSlugs || [];
+                const matchesSelectedGaSubtopic = Boolean(
+                    (gaPath?.subtopicSlug && gaSubtopicFilters.has(gaPath.subtopicSlug))
+                    || subtopicSlugs.some((slug) => gaSubtopicFilters.has(slug))
+                );
+                if (!matchesSelectedGaSubtopic) {
+                    return false;
+                }
+            }
+        }
+
+        const hasSubjectOrSubtopicFilters = selectedSubjects.length > 0 || selectedSubtopics.length > 0;
+        const hasGaBranchFilters = selectedGaBranches.length > 0;
+
+        if (hasSubjectOrSubtopicFilters || hasGaBranchFilters) {
+            if (!isGaMatch) {
+                if (!hasSubjectOrSubtopicFilters) {
+                    return false;
+                }
+
+                const paths = meta?.paths;
+                if (paths && paths.length > 0) {
+                    const subtopicSlugs = meta?.subtopicSlugs || [];
+                    const hasMatchingPath = paths.some((path, pathIdx) => {
+                        if (selectedSubjects.length > 0 && !selectedSubjectSet.has(path.subjectSlug)) {
+                            return false;
+                        }
+                        if (selectedSubtopics.length > 0) {
+                            const isPrimary = pathIdx === 0;
+                            const matchesSubtopic = (path.subtopicSlug && selectedSubtopicSet.has(path.subtopicSlug))
+                                || (isPrimary && subtopicSlugs.some((slug) => selectedSubtopicSet.has(slug)));
+                            if (!matchesSubtopic) {
+                                return false;
+                            }
+                        }
+                        return true;
+                    });
+                    if (!hasMatchingPath) {
+                        return false;
+                    }
+                } else {
+                    const qSubjectSlug = meta?.subjectSlug || q.subjectSlug || 'unknown';
+                    if (selectedSubjects.length > 0 && !selectedSubjectSet.has(qSubjectSlug)) {
+                        return false;
+                    }
+                    if (selectedSubtopics.length > 0) {
+                        const qSubtopicSlugs = meta?.subtopicSlugs || [];
+                        const hasMatchingSubtopic = qSubtopicSlugs.some((slug) => selectedSubtopicSet.has(slug));
+                        if (!hasMatchingSubtopic) {
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+
+        if (isTypeConstrained) {
+            const matches = selectedTypeSet.has(resolvedTypeUpper)
+                || ((resolvedTypeUpper === 'MULTI_NAT' || resolvedTypeUpper === 'MULTI_BLANK_NAT') && selectedTypeSet.has('NAT'));
+            if (!matches) {
+                return false;
+            }
+        }
+
+        if (searchTokens.length > 0) {
+            const searchText = meta?.searchText || '';
+            if (!searchText) {
+                return false;
+            }
+            for (let i = 0; i < searchTokens.length; i++) {
+                if (!searchText.includes(searchTokens[i])) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    });
+};
+
 export const FilterProvider = ({
     children,
     initialManifest = null,
@@ -630,12 +1018,32 @@ export const FilterProvider = ({
     initialIncludeCse = null as boolean | null,
     initialIncludeDa = null as boolean | null,
     initialIncludeIsro = null as boolean | null,
+    disableGaOverlay = false,
 }) => {
     const location = useLocation();
     const navigate = useNavigate();
     const [aptitudeEnabled, setAptitudeEnabled] = useAptitudeEnabled();
+    const [allGateGaEnabled, setAllGateGaEnabled] = useAllGateGaEnabled();
+    const gaBranchesSourceRef = useRef((() => {
+        if (typeof window === 'undefined') return 'none';
+        try {
+            return new URLSearchParams(window.location.search || '').get('gaBranches') ? 'url' : 'none';
+        } catch {
+            return 'none';
+        }
+    })());
     const canMergeAptitude = progressScope === 'gate' && questionService === QuestionService;
     const shouldMergeAptitude = canMergeAptitude && aptitudeEnabled;
+    const isAptitudeTrackUrl = useMemo(() => {
+        try {
+            return new URLSearchParams(location.search || '').get('track') === 'aptitude';
+        } catch {
+            return false;
+        }
+    }, [location.search]);
+    const shouldMergeGaOverlay = canMergeAptitude && !disableGaOverlay && allGateGaEnabled && !isAptitudeTrackUrl;
+    const shouldMergeGaOverlayRef = useRef(shouldMergeGaOverlay);
+    shouldMergeGaOverlayRef.current = shouldMergeGaOverlay;
 
     useEffect(() => {
         if (location.pathname.includes('/question/APT-') || location.search.includes('track=aptitude')) {
@@ -915,7 +1323,9 @@ export const FilterProvider = ({
             setIncludeEeState(false);
             setIncludeMeState(false);
             setIncludeCeState(false);
-            setFilters(prev => (prev.selectedGaBranches && prev.selectedGaBranches.length > 0 ? { ...prev, selectedGaBranches: [] } : prev));
+            if (!shouldMergeGaOverlayRef.current) {
+                setFilters(prev => (prev.selectedGaBranches && prev.selectedGaBranches.length > 0 ? { ...prev, selectedGaBranches: [] } : prev));
+            }
             if (aptitudeEnabled) {
                 setAptitudeEnabled(false);
             }
@@ -927,7 +1337,9 @@ export const FilterProvider = ({
             setIncludeEeState(false);
             setIncludeMeState(false);
             setIncludeCeState(false);
-            setFilters(prev => (prev.selectedGaBranches && prev.selectedGaBranches.length > 0 ? { ...prev, selectedGaBranches: [] } : prev));
+            if (!shouldMergeGaOverlayRef.current) {
+                setFilters(prev => (prev.selectedGaBranches && prev.selectedGaBranches.length > 0 ? { ...prev, selectedGaBranches: [] } : prev));
+            }
             if (aptitudeEnabled) {
                 setAptitudeEnabled(false);
             }
@@ -939,7 +1351,9 @@ export const FilterProvider = ({
             setIncludeEeState(trackParam === 'ee');
             setIncludeMeState(trackParam === 'me');
             setIncludeCeState(trackParam === 'ce');
-            setFilters(prev => (prev.selectedGaBranches && prev.selectedGaBranches.some(b => b !== trackParam) ? { ...prev, selectedGaBranches: prev.selectedGaBranches.filter(b => b === trackParam) } : prev));
+            if (!shouldMergeGaOverlayRef.current) {
+                setFilters(prev => (prev.selectedGaBranches && prev.selectedGaBranches.some(b => b !== trackParam) ? { ...prev, selectedGaBranches: prev.selectedGaBranches.filter(b => b === trackParam) } : prev));
+            }
             if (aptitudeEnabled) {
                 setAptitudeEnabled(false);
             }
@@ -1017,6 +1431,66 @@ export const FilterProvider = ({
     const isMeEnrolled = hasBranchSelection && selectedBranches.includes(EXAM_TRACKS.ME);
     const isCeEnrolled = hasBranchSelection && selectedBranches.includes(EXAM_TRACKS.CE);
     const shouldIncludeIsro = isCseEnrolled && Boolean(includeIsro);
+
+    const prevShouldMergeGaOverlayRef = useRef(shouldMergeGaOverlay);
+    useEffect(() => {
+        const wasEnabled = prevShouldMergeGaOverlayRef.current;
+        prevShouldMergeGaOverlayRef.current = shouldMergeGaOverlay;
+        if (wasEnabled === shouldMergeGaOverlay) {
+            return;
+        }
+
+        if (shouldMergeGaOverlay) {
+            if (gaBranchesSourceRef.current === 'url') {
+                return;
+            }
+            setFilters((prev) => {
+                const hasUiGaBranches = Array.isArray(prev.selectedGaBranches) && prev.selectedGaBranches.length > 0;
+                const hasDaGaSubject = prev.selectedSubjects.includes('da:general-aptitude');
+                const hasGaSubject = prev.selectedSubjects.includes('ga');
+                if (!hasUiGaBranches && !hasDaGaSubject && !hasGaSubject) {
+                    return prev;
+                }
+                gaBranchesSourceRef.current = 'ui';
+                return {
+                    ...prev,
+                    selectedGaBranches: [...ALL_GATE_GA_BRANCHES],
+                    selectedSubjects: prev.selectedSubjects.filter(
+                        (slug) => slug !== 'da:general-aptitude' && slug !== 'ga'
+                    ),
+                };
+            });
+            return;
+        }
+
+        if (gaBranchesSourceRef.current === 'url') {
+            return;
+        }
+        const enrolledActiveGaBranches = new Set();
+        if (isCseEnrolled && includeCse) enrolledActiveGaBranches.add('cse');
+        if (isEcEnrolled && includeEc) enrolledActiveGaBranches.add('ec');
+        if (isEeEnrolled && includeEe) enrolledActiveGaBranches.add('ee');
+        if (isMeEnrolled && includeMe) enrolledActiveGaBranches.add('me');
+        if (isCeEnrolled && includeCe) enrolledActiveGaBranches.add('ce');
+        setFilters((prev) => {
+            const currentGa = Array.isArray(prev.selectedGaBranches) ? prev.selectedGaBranches : [];
+            if (currentGa.length === 0) return prev;
+            const nextGa = currentGa.filter((branch) => enrolledActiveGaBranches.has(branch));
+            if (nextGa.length === currentGa.length) return prev;
+            gaBranchesSourceRef.current = nextGa.length > 0 ? 'ui' : 'none';
+            return {
+                ...prev,
+                selectedGaBranches: nextGa,
+            };
+        });
+    }, [
+        shouldMergeGaOverlay,
+        isCseEnrolled, includeCse,
+        isEcEnrolled, includeEc,
+        isEeEnrolled, includeEe,
+        isMeEnrolled, includeMe,
+        isCeEnrolled, includeCe,
+    ]);
     const [daQuestions, setDaQuestions] = useState(() => (
         DaQuestionService.loaded ? normalizeQuestionPool(DaQuestionService.questions) : []
     ));
@@ -1054,12 +1528,80 @@ export const FilterProvider = ({
     const [aptitudeError, setAptitudeError] = useState('');
     const [isProgressStorageAvailable, setIsProgressStorageAvailable] = useState(true);
     const [hasLoadedProgressState, setHasLoadedProgressState] = useState(false);
+    const [gaOverlayQuestions, setGaOverlayQuestions] = useState([]);
+    const [gaOverlayTags, setGaOverlayTags] = useState(null);
+    const [gaOverlayLoading, setGaOverlayLoading] = useState(false);
+    const [gaOverlayError, setGaOverlayError] = useState('');
+    const [gaOverlayRetryNonce, setGaOverlayRetryNonce] = useState(0);
+
     const urlHydrationSubtopicToSubjectSlug = useMemo(
-        () => buildSubtopicToSubjectSlugMap(structuredTags.structuredSubtopics, questionService),
-        [structuredTags.structuredSubtopics, questionService]
+        () => buildSubtopicToSubjectSlugMap(
+            shouldMergeGaOverlay && gaOverlayTags?.structuredSubtopics?.ga
+                ? { ...(structuredTags.structuredSubtopics || {}), ga: gaOverlayTags.structuredSubtopics.ga }
+                : structuredTags.structuredSubtopics,
+            questionService
+        ),
+        [structuredTags.structuredSubtopics, shouldMergeGaOverlay, gaOverlayTags, questionService]
     );
     const isPracticePath = location.pathname === PRACTICE_ROUTE
         || location.pathname.startsWith(`${PRACTICE_ROUTE}/question/`);
+    const isTrackerPath = location.pathname === TRACKER_ROUTE
+        || location.pathname.startsWith(`${TRACKER_ROUTE}/`);
+    const isInsightsPath = location.pathname === INSIGHTS_ROUTE
+        || location.pathname.startsWith(`${INSIGHTS_ROUTE}/`);
+    const urlHasGaBranches = useMemo(() => {
+        try {
+            return Boolean(new URLSearchParams(location.search || '').get('gaBranches'));
+        } catch {
+            return false;
+        }
+    }, [location.search]);
+    const shouldFetchGaOverlay = shouldMergeGaOverlay
+        && (isPracticePath || isTrackerPath || isInsightsPath || urlHasGaBranches);
+
+    const retryGaOverlay = useCallback(() => {
+        setGaOverlayError('');
+        setGaOverlayRetryNonce((n) => n + 1);
+    }, []);
+
+    useEffect(() => {
+        if (!shouldMergeGaOverlay) {
+            setGaOverlayQuestions([]);
+            setGaOverlayTags(null);
+            setGaOverlayLoading(false);
+            setGaOverlayError('');
+            return undefined;
+        }
+        if (!shouldFetchGaOverlay) {
+            return undefined;
+        }
+
+        let cancelled = false;
+        const loadGaOverlay = async () => {
+            setGaOverlayLoading(true);
+            setGaOverlayError('');
+            try {
+                const { GaOverlayService } = await import('../services/GaOverlayService');
+                const rows = await GaOverlayService.init();
+                if (cancelled) return;
+                setGaOverlayQuestions(normalizeQuestionPool(rows));
+                setGaOverlayTags(GaOverlayService.getStructuredTags());
+                setGaOverlayError('');
+            } catch (error) {
+                if (cancelled) return;
+                setGaOverlayQuestions([]);
+                setGaOverlayTags(null);
+                setGaOverlayError(error?.message || 'Unable to load Unified GATE GA questions.');
+            } finally {
+                if (!cancelled) setGaOverlayLoading(false);
+            }
+        };
+
+        void loadGaOverlay();
+        return () => {
+            cancelled = true;
+        };
+    }, [shouldMergeGaOverlay, shouldFetchGaOverlay, gaOverlayRetryNonce]);
 
     useEffect(() => {
         if (!shouldMergeAptitude) {
@@ -1214,7 +1756,9 @@ export const FilterProvider = ({
                 const nextSubjects = prev.selectedSubjects.filter((s) => !String(s || '').startsWith('ec-') && !String(s || '').startsWith('ec:'));
                 const nextSubtopics = prev.selectedSubtopics.filter((st) => !String(st || '').startsWith('ec-') && !String(st || '').startsWith('ec:'));
                 const nextYearSets = prev.selectedYearSets.filter((ys) => !String(ys || '').toLowerCase().startsWith('ec:'));
-                const nextGaBranches = (prev.selectedGaBranches || []).filter((b) => b !== 'ec');
+                const nextGaBranches = shouldMergeGaOverlayRef.current
+                    ? (prev.selectedGaBranches || [])
+                    : (prev.selectedGaBranches || []).filter((b) => b !== 'ec');
                 if (
                     nextSubjects.length === prev.selectedSubjects.length
                     && nextSubtopics.length === prev.selectedSubtopics.length
@@ -1267,7 +1811,9 @@ export const FilterProvider = ({
                 const nextSubjects = prev.selectedSubjects.filter((s) => !String(s || '').startsWith('ee-') && !String(s || '').startsWith('ee:'));
                 const nextSubtopics = prev.selectedSubtopics.filter((st) => !String(st || '').startsWith('ee-') && !String(st || '').startsWith('ee:'));
                 const nextYearSets = prev.selectedYearSets.filter((ys) => !String(ys || '').toLowerCase().startsWith('ee:'));
-                const nextGaBranches = (prev.selectedGaBranches || []).filter((b) => b !== 'ee');
+                const nextGaBranches = shouldMergeGaOverlayRef.current
+                    ? (prev.selectedGaBranches || [])
+                    : (prev.selectedGaBranches || []).filter((b) => b !== 'ee');
                 if (
                     nextSubjects.length === prev.selectedSubjects.length
                     && nextSubtopics.length === prev.selectedSubtopics.length
@@ -1320,7 +1866,9 @@ export const FilterProvider = ({
                 const nextSubjects = prev.selectedSubjects.filter((s) => !String(s || '').startsWith('me-') && !String(s || '').startsWith('me:'));
                 const nextSubtopics = prev.selectedSubtopics.filter((st) => !String(st || '').startsWith('me-') && !String(st || '').startsWith('me:'));
                 const nextYearSets = prev.selectedYearSets.filter((ys) => !String(ys || '').toLowerCase().startsWith('me:'));
-                const nextGaBranches = (prev.selectedGaBranches || []).filter((b) => b !== 'me');
+                const nextGaBranches = shouldMergeGaOverlayRef.current
+                    ? (prev.selectedGaBranches || [])
+                    : (prev.selectedGaBranches || []).filter((b) => b !== 'me');
                 if (
                     nextSubjects.length === prev.selectedSubjects.length
                     && nextSubtopics.length === prev.selectedSubtopics.length
@@ -1373,7 +1921,9 @@ export const FilterProvider = ({
                 const nextSubjects = prev.selectedSubjects.filter((s) => !String(s || '').startsWith('ce-') && !String(s || '').startsWith('ce:'));
                 const nextSubtopics = prev.selectedSubtopics.filter((st) => !String(st || '').startsWith('ce-') && !String(st || '').startsWith('ce:'));
                 const nextYearSets = prev.selectedYearSets.filter((ys) => !String(ys || '').toLowerCase().startsWith('ce:'));
-                const nextGaBranches = (prev.selectedGaBranches || []).filter((b) => b !== 'ce');
+                const nextGaBranches = shouldMergeGaOverlayRef.current
+                    ? (prev.selectedGaBranches || [])
+                    : (prev.selectedGaBranches || []).filter((b) => b !== 'ce');
                 if (
                     nextSubjects.length === prev.selectedSubjects.length
                     && nextSubtopics.length === prev.selectedSubtopics.length
@@ -1477,80 +2027,113 @@ export const FilterProvider = ({
 
     const questionFilterMetaByUid = useMemo(() => {
         const map = new Map();
-
         allQuestions.forEach((question) => {
             const uid = String(question?.question_uid || '').trim();
-            if (!uid) {
-                return;
-            }
-
-            const answer = answerService.getAnswerForQuestion(question);
-            const resolvedType = answer
-                ? questionService.normalizeTypeToken(answer.type)
-                : questionService.normalizeTypeToken(question.type);
-            const subtopicSlugs = Array.isArray(question.subtopics)
-                ? question.subtopics
-                    .map(subtopic => questionService.slugifyToken(subtopic?.slug || subtopic?.label || subtopic))
-                    .filter(Boolean)
-                : [];
-            const taxonomy = question.taxonomy || (typeof questionService.resolveQuestionTaxonomy === 'function' ? questionService.resolveQuestionTaxonomy(question) : null);
-            const rawSubjectSlug = isIsroQuestion(question)
-                ? getIsroFilterSubjectKey(question)
-                : isDaQuestion(question)
-                    ? getDaFilterSubjectKey(question)
-                    : (question.subjectSlug && question.subjectSlug !== 'unknown'
-                        ? question.subjectSlug
-                        : (taxonomy?.primary?.subjectSlug && taxonomy.primary.subjectSlug !== 'unknown'
-                            ? taxonomy.primary.subjectSlug
-                            : (question.subjectSlug || 'unknown')));
-            const primarySubjectKey = rawSubjectSlug || 'unknown';
-
-            const primarySubtopicSlug = taxonomy?.primary?.subtopicSlug || subtopicSlugs[0] || null;
-            const primaryTopicSlug = taxonomy?.primary?.topicSlug || null;
-
-            const paths = [
-                {
-                    subjectSlug: primarySubjectKey,
-                    subtopicSlug: primarySubtopicSlug,
-                    topicSlug: primaryTopicSlug,
-                }
-            ];
-
-            if (!isIsroQuestion(question) && !isDaQuestion(question) && Array.isArray(taxonomy?.secondary)) {
-                for (const sec of taxonomy.secondary) {
-                    if (sec && sec.subjectSlug) {
-                        paths.push({
-                            subjectSlug: sec.subjectSlug,
-                            subtopicSlug: sec.subtopicSlug || null,
-                            topicSlug: sec.topicSlug || null,
-                        });
-                    }
-                }
-            }
-
-            const pathSubjectSlugs = new Set(paths.map(p => p.subjectSlug));
-            const pathSubtopicSlugs = new Set(paths.map(p => p.subtopicSlug).filter(Boolean));
-
-            map.set(uid, {
-                questionId: getQuestionTrackingId(question, answerService),
-                track: getQuestionTrack(question),
-                resolvedType,
-                resolvedTypeUpper: String(resolvedType || '').toUpperCase(),
-                subjectSlug: primarySubjectKey,
-                subtopicSlugs,
-                subtopicSlugSet: new Set(subtopicSlugs),
-                paths,
-                pathSubjectSlugs,
-                pathSubtopicSlugs,
-                yearSetKey: question.exam?.yearSetKey || null,
-                yearSetIdentity: getQuestionYearSetIdentity(question),
-                year: Number.isFinite(question.exam?.year) ? question.exam.year : 0,
-                searchText: String(question.searchText || '').toLowerCase(),
-            });
+            if (!uid) return;
+            map.set(uid, buildQuestionFilterMeta(question, answerService, questionService));
         });
-
         return map;
     }, [allQuestions, answerService, questionService]);
+
+    const hasActiveGaOverlay = shouldMergeGaOverlay && gaOverlayQuestions.length > 0;
+
+    const gaOverlayMetaByUid = useMemo(() => {
+        const map = new Map();
+        if (!hasActiveGaOverlay) return map;
+        gaOverlayQuestions.forEach((question) => {
+            const uid = String(question?.question_uid || '').trim();
+            if (!uid) return;
+            map.set(uid, buildQuestionFilterMeta(question, answerService, questionService));
+        });
+        return map;
+    }, [hasActiveGaOverlay, gaOverlayQuestions, answerService, questionService]);
+
+    const practiceQuestions = useMemo(() => {
+        if (!hasActiveGaOverlay) return allQuestions;
+        const nonGaQuestions = allQuestions.filter((q) => !isBranchGaQuestion(q) || isAptitudeQuestion(q));
+        return [...nonGaQuestions, ...gaOverlayQuestions];
+    }, [allQuestions, hasActiveGaOverlay, gaOverlayQuestions]);
+
+    const practiceQuestionMap = useMemo(() => {
+        if (!hasActiveGaOverlay) return questionByUidMap;
+        const map = new Map(questionByUidMap);
+        gaOverlayQuestions.forEach((question) => {
+            const uid = String(question?.question_uid || '').trim();
+            if (uid) map.set(uid, question);
+            if (question?.legacy_uid) {
+                map.set(String(question.legacy_uid).trim(), question);
+            }
+            if (Array.isArray(question?.alias_uids)) {
+                question.alias_uids.forEach((aliasUid) => {
+                    const cleanAlias = String(aliasUid || '').trim();
+                    if (cleanAlias) map.set(cleanAlias, question);
+                });
+            }
+            if (Array.isArray(question?.source_papers)) {
+                question.source_papers.forEach((sp) => {
+                    const paperUid = String(sp?.uid || '').trim();
+                    if (paperUid) map.set(paperUid, question);
+                });
+            }
+        });
+        return map;
+    }, [questionByUidMap, hasActiveGaOverlay, gaOverlayQuestions]);
+
+    const practiceQuestionFilterMetaByUid = useMemo(() => {
+        if (!hasActiveGaOverlay) return questionFilterMetaByUid;
+        const map = new Map(questionFilterMetaByUid);
+        gaOverlayMetaByUid.forEach((meta, uid) => {
+            map.set(uid, meta);
+        });
+        return map;
+    }, [questionFilterMetaByUid, gaOverlayMetaByUid, hasActiveGaOverlay]);
+
+    const practiceStructuredTags = useMemo(() => {
+        if (!shouldMergeGaOverlay || !gaOverlayTags) return structuredTags;
+        return mergeGaOverlayStructuredTags(structuredTags, gaOverlayTags, gaOverlayQuestions.length);
+    }, [shouldMergeGaOverlay, gaOverlayTags, gaOverlayQuestions.length, structuredTags]);
+
+    const previousPracticeTagsRef = useRef(practiceStructuredTags);
+
+    useEffect(() => {
+        const prevTags = previousPracticeTagsRef.current;
+        previousPracticeTagsRef.current = practiceStructuredTags;
+        const nextMin = Number(practiceStructuredTags?.minYear || 0);
+        const nextMax = Number(practiceStructuredTags?.maxYear || 0);
+        if (nextMin <= 0 || nextMax <= 0) return;
+
+        setFilters((prev) => {
+            const prevMin = Number(prevTags?.minYear || 0);
+            const prevMax = Number(prevTags?.maxYear || 0);
+            const wasAtFullSpan = (
+                Array.isArray(prev.yearRange)
+                && prev.yearRange.length === 2
+                && prevMin > 0
+                && prevMax > 0
+                && Number(prev.yearRange[0]) === prevMin
+                && Number(prev.yearRange[1]) === prevMax
+            );
+            const isOutOfRange = (
+                !Array.isArray(prev.yearRange)
+                || prev.yearRange.length !== 2
+                || prev.yearRange[0] < nextMin
+                || prev.yearRange[1] > nextMax
+                || prev.yearRange[0] > prev.yearRange[1]
+            );
+            if (!wasAtFullSpan && !isOutOfRange) {
+                return prev;
+            }
+            if (prev.yearRange[0] === nextMin && prev.yearRange[1] === nextMax) {
+                return prev;
+            }
+            return {
+                ...prev,
+                yearRange: [nextMin, nextMax],
+            };
+        });
+    }, [practiceStructuredTags]);
+
+    const mockEligibleQuestions = allQuestions;
 
     useEffect(() => {
         if (
@@ -1666,6 +2249,23 @@ export const FilterProvider = ({
 
             previousStructuredTagsRef.current = tags;
             setIsInitialized(true);
+        } else if (hasActiveGaOverlay) {
+            setStructuredTags({
+                minYear: DEFAULT_MIN_YEAR,
+                maxYear: DEFAULT_MAX_YEAR,
+                yearSets: [],
+                years: [],
+                subjects: [],
+                topics: [],
+                structuredSubtopics: {},
+                structuredTopics: {},
+                questionTypes: ['MCQ', 'MSQ', 'NAT'],
+                hideYearFilters: true
+            });
+            setTotalQuestions(0);
+            if (!isInitialized) {
+                setIsInitialized(true);
+            }
         } else if (isInitialized) {
             setStructuredTags({
                 minYear: DEFAULT_MIN_YEAR,
@@ -1697,6 +2297,7 @@ export const FilterProvider = ({
         isCeEnrolled,
         shouldIncludeIsro,
         shouldMergeAptitude,
+        hasActiveGaOverlay,
         activeAptitudeQuestions.length,
         activeCseQuestions.length,
         activeDaQuestions.length,
@@ -1744,6 +2345,7 @@ export const FilterProvider = ({
         const rawSubtopicTokens = params.get('subtopics')?.split(',').filter(Boolean) || [];
         const rawGaBranchTokens = params.get('gaBranches')?.split(',').map(b => b.trim().toLowerCase()).filter(Boolean) || [];
         const validGaBranches = rawGaBranchTokens.filter(b => ['cse', 'da', 'ec', 'ee', 'me', 'ce'].includes(b));
+        gaBranchesSourceRef.current = validGaBranches.length > 0 ? 'url' : 'none';
 
         const urlFilters = {
             selectedYearSets: normalizeYearSetTokens(rawYearTokens, questionService),
@@ -1815,8 +2417,8 @@ export const FilterProvider = ({
             && Number.isFinite(normalizedYearRange[0])
             && Number.isFinite(normalizedYearRange[1]);
         const isDefaultYearRange = hasValidYearRange
-            && normalizedYearRange[0] === Number(structuredTags.minYear)
-            && normalizedYearRange[1] === Number(structuredTags.maxYear);
+            && normalizedYearRange[0] === Number(practiceStructuredTags.minYear)
+            && normalizedYearRange[1] === Number(practiceStructuredTags.maxYear);
 
         if (selectedYearSets.length) {
             params.set(
@@ -1894,8 +2496,8 @@ export const FilterProvider = ({
         navigate,
         defaultSelectedTypes,
         questionService,
-        structuredTags.minYear,
-        structuredTags.maxYear
+        practiceStructuredTags.minYear,
+        practiceStructuredTags.maxYear
     ]);
 
     useEffect(() => {
@@ -2088,6 +2690,24 @@ export const FilterProvider = ({
         );
     }, [allQuestions, answerService, isInitialized]);
 
+    const practiceValidQuestionIdSet = useMemo(() => {
+        if (!hasActiveGaOverlay) {
+            return validQuestionIdSet;
+        }
+        if (!isInitialized || !practiceQuestions.length) {
+            return new Set();
+        }
+        return new Set(
+            practiceQuestions
+                .map((question) => getQuestionTrackingId(question, answerService))
+                .filter(Boolean)
+        );
+    }, [hasActiveGaOverlay, validQuestionIdSet, isInitialized, practiceQuestions, answerService]);
+
+    const practiceTotalQuestions = hasActiveGaOverlay
+        ? practiceQuestions.length
+        : totalQuestions;
+
     // Solved & bookmarked question ID sets (preserved permanently across branch loads)
 
     const solvedQuestionSet = useMemo(
@@ -2101,17 +2721,20 @@ export const FilterProvider = ({
 
     // ── Reverse map: subtopicSlug → parent subjectSlug (for scoped filtering) ──
     const subtopicToSubjectSlug = useMemo(
-        () => buildSubtopicToSubjectSlugMap(structuredTags.structuredSubtopics, questionService),
-        [questionService, structuredTags.structuredSubtopics]
+        () => buildSubtopicToSubjectSlugMap(practiceStructuredTags.structuredSubtopics, questionService),
+        [questionService, practiceStructuredTags.structuredSubtopics]
     );
     useEffect(() => {
         if (!isInitialized) {
             return;
         }
+        if (shouldFetchGaOverlay && gaOverlayTags === null && !gaOverlayError) {
+            return;
+        }
 
-        const availableSubjects = new Set((structuredTags.subjects || []).map((subject) => subject.slug));
+        const availableSubjects = new Set((practiceStructuredTags.subjects || []).map((subject) => subject.slug));
         const availableSubtopics = new Set();
-        Object.values(structuredTags.structuredSubtopics || {}).forEach((entries) => {
+        Object.values(practiceStructuredTags.structuredSubtopics || {}).forEach((entries) => {
             (entries || []).forEach((entry) => {
                 const slug = questionService.slugifyToken(entry?.slug || entry?.label || entry);
                 if (slug) {
@@ -2135,7 +2758,15 @@ export const FilterProvider = ({
                 selectedSubtopics,
             };
         });
-    }, [isInitialized, questionService, structuredTags.structuredSubtopics, structuredTags.subjects]);
+    }, [
+        isInitialized,
+        questionService,
+        practiceStructuredTags.structuredSubtopics,
+        practiceStructuredTags.subjects,
+        shouldFetchGaOverlay,
+        gaOverlayTags,
+        gaOverlayError,
+    ]);
     const deferredSearchQuery = useDeferredValue(filters.searchQuery);
     const normalizedDeferredSearchQuery = useMemo(
         () => normalizeSearchQuery(deferredSearchQuery),
@@ -2147,188 +2778,21 @@ export const FilterProvider = ({
     );
 
     // ── Layer 3: useMemo-based filtered questions ────────────────────────
-    const filteredQuestions = useMemo(() => {
-        if (!allQuestions.length) return [];
-
-        const {
-            selectedYearSets,
-            selectedSubjects,
-            selectedSubtopics,
-            selectedGaBranches = [],
-            yearRange,
-            hideSolved,
-            showOnlySolved,
-            showOnlyBookmarked
-        } = filters;
-
-        const selectedTypes = normalizeSelectedTypes(filters.selectedTypes, { allowedTypes: defaultSelectedTypes });
-        const selectedTypeSet = new Set(selectedTypes.map(type => type.toUpperCase()));
-        const selectedYearSet = new Set(selectedYearSets);
-        const selectedSubjectSet = new Set(selectedSubjects);
-        const selectedSubtopicSet = new Set(selectedSubtopics);
-        const selectedGaSubjectSlugs = new Set(
-            selectedGaBranches.map((branch) => branch === 'da' ? 'da:general-aptitude' : 'ga')
-        );
-        const isTypeConstrained = selectedTypes.length < defaultSelectedTypes.length;
-        const isRangeConstrained = yearRange
-            && yearRange.length === 2
-            && (yearRange[0] > structuredTags.minYear || yearRange[1] < structuredTags.maxYear);
-
-        // Group selected subtopics by their parent subject for scoped AND filtering.
-        // e.g. { "dbms": Set(["b-tree"]), "os": Set(["virtual-memory"]) }
-        const subtopicsByParentSubject = new Map<string, Set<string>>();
-        const multiMap: Map<string, Set<string>> | undefined = (subtopicToSubjectSlug as any)?.allParents;
-
-        selectedSubtopics.forEach(subtopicSlug => {
-            const parentSlugs = multiMap?.get(subtopicSlug);
-            if (parentSlugs && parentSlugs.size > 0) {
-                parentSlugs.forEach((parentSlug: string) => {
-                    if (!subtopicsByParentSubject.has(parentSlug)) {
-                        subtopicsByParentSubject.set(parentSlug, new Set());
-                    }
-                    subtopicsByParentSubject.get(parentSlug)!.add(subtopicSlug);
-                });
-            } else {
-                const parentSlug = subtopicToSubjectSlug.get(subtopicSlug);
-                if (!parentSlug) return;
-                if (!subtopicsByParentSubject.has(parentSlug)) {
-                    subtopicsByParentSubject.set(parentSlug, new Set());
-                }
-                subtopicsByParentSubject.get(parentSlug)!.add(subtopicSlug);
-            }
-        });
-
-        return allQuestions.filter(q => {
-            const meta = questionFilterMetaByUid.get(q.question_uid);
-            const questionId = meta?.questionId || getQuestionTrackingId(q, answerService);
-            const isSolved = questionId ? solvedQuestionSet.has(questionId) : false;
-            const isBookmarked = questionId ? bookmarkedQuestionSet.has(questionId) : false;
-            const resolvedTypeUpper = meta?.resolvedTypeUpper || questionService.normalizeTypeToken(q.type).toUpperCase();
-
-            if (hideSolved && isSolved) {
-                return false;
-            }
-
-            if (showOnlySolved && !isSolved) {
-                return false;
-            }
-
-            if (showOnlyBookmarked && !isBookmarked) {
-                return false;
-            }
-
-            if (selectedYearSets.length > 0) {
-                const qYearSetKey = meta?.yearSetIdentity || null;
-                if (!qYearSetKey || !selectedYearSet.has(qYearSetKey)) {
-                    return false;
-                }
-            }
-
-            if (isRangeConstrained) {
-                const qYearNum = meta?.year || 0;
-                if (qYearNum <= 0 || qYearNum < yearRange[0] || qYearNum > yearRange[1]) {
-                    return false;
-                }
-            }
-
-            // Subject and Branch-GA filtering with OR composition
-            const qTrack = meta?.track || getQuestionTrack(q);
-            const isGaMatch = selectedGaBranches.length > 0
-                && selectedGaBranches.includes(qTrack)
-                && isBranchGaQuestion(q);
-
-            if (isGaMatch) {
-                const gaPath = meta?.paths?.find((path) => selectedGaSubjectSlugs.has(path.subjectSlug));
-                const gaSubtopicFilters = gaPath
-                    ? subtopicsByParentSubject.get(gaPath.subjectSlug)
-                    : undefined;
-                if (gaSubtopicFilters?.size) {
-                    const matchesSelectedGaSubtopic = Boolean(
-                        gaPath?.subtopicSlug && gaSubtopicFilters.has(gaPath.subtopicSlug)
-                    );
-                    if (!matchesSelectedGaSubtopic) {
-                        return false;
-                    }
-                }
-            }
-
-            const hasSubjectOrSubtopicFilters = selectedSubjects.length > 0 || selectedSubtopics.length > 0;
-            const hasGaBranchFilters = selectedGaBranches.length > 0;
-
-            if (hasSubjectOrSubtopicFilters || hasGaBranchFilters) {
-                if (!isGaMatch) {
-                    if (!hasSubjectOrSubtopicFilters) {
-                        return false;
-                    }
-
-                    const paths = meta?.paths;
-                    if (paths && paths.length > 0) {
-                        const subtopicSlugs = meta?.subtopicSlugs || [];
-                        const hasMatchingPath = paths.some((path, pathIdx) => {
-                            if (selectedSubjects.length > 0 && !selectedSubjectSet.has(path.subjectSlug)) {
-                                return false;
-                            }
-                            if (selectedSubtopics.length > 0) {
-                                const isPrimary = pathIdx === 0;
-                                const matchesSubtopic = (path.subtopicSlug && selectedSubtopicSet.has(path.subtopicSlug))
-                                    || (isPrimary && subtopicSlugs.some(slug => selectedSubtopicSet.has(slug)));
-                                if (!matchesSubtopic) {
-                                    return false;
-                                }
-                            }
-                            return true;
-                        });
-                        if (!hasMatchingPath) {
-                            return false;
-                        }
-                    } else {
-                        const qSubjectSlug = meta?.subjectSlug || q.subjectSlug || 'unknown';
-                        if (selectedSubjects.length > 0 && !selectedSubjectSet.has(qSubjectSlug)) {
-                            return false;
-                        }
-                        if (selectedSubtopics.length > 0) {
-                            const qSubtopicSlugs = meta?.subtopicSlugs || [];
-                            const hasMatchingSubtopic = qSubtopicSlugs.some(slug => selectedSubtopicSet.has(slug));
-                            if (!hasMatchingSubtopic) {
-                                return false;
-                            }
-                        }
-                    }
-                }
-            }
-
-            if (isTypeConstrained) {
-                const matches = selectedTypeSet.has(resolvedTypeUpper) ||
-                    ((resolvedTypeUpper === 'MULTI_NAT' || resolvedTypeUpper === 'MULTI_BLANK_NAT') && selectedTypeSet.has('NAT'));
-                if (!matches) {
-                    return false;
-                }
-            }
-
-            if (searchTokens.length > 0) {
-                const searchText = meta?.searchText || '';
-                if (!searchText) {
-                    return false;
-                }
-                for (let i = 0; i < searchTokens.length; i++) {
-                    if (!searchText.includes(searchTokens[i])) {
-                        return false;
-                    }
-                }
-            }
-
-            return true;
-        });
-    }, [
-        filters.selectedTypes,
-        filters.selectedSubtopics,
-        filters.selectedSubjects,
-        filters.selectedGaBranches,
-        filters.selectedYearSets,
-        filters.yearRange,
-        filters.hideSolved,
-        filters.showOnlySolved,
-        filters.showOnlyBookmarked,
+    const filteredQuestions = useMemo(() => filterQuestionPool({
+        questions: allQuestions,
+        metaMap: questionFilterMetaByUid,
+        filters,
+        minYear: structuredTags.minYear,
+        maxYear: structuredTags.maxYear,
+        defaultSelectedTypes,
+        subtopicToSubjectSlug,
+        solvedQuestionSet,
+        bookmarkedQuestionSet,
+        answerService,
+        questionService,
+        searchTokens,
+    }), [
+        filters,
         isInitialized,
         solvedQuestionSet,
         bookmarkedQuestionSet,
@@ -2341,6 +2805,41 @@ export const FilterProvider = ({
         defaultSelectedTypes,
         questionService,
         searchTokens
+    ]);
+
+    const practiceFilteredQuestions = useMemo(() => {
+        if (!hasActiveGaOverlay) {
+            return filteredQuestions;
+        }
+        return filterQuestionPool({
+            questions: practiceQuestions,
+            metaMap: practiceQuestionFilterMetaByUid,
+            filters,
+            minYear: practiceStructuredTags.minYear,
+            maxYear: practiceStructuredTags.maxYear,
+            defaultSelectedTypes,
+            subtopicToSubjectSlug,
+            solvedQuestionSet,
+            bookmarkedQuestionSet,
+            answerService,
+            questionService,
+            searchTokens,
+        });
+    }, [
+        hasActiveGaOverlay,
+        filteredQuestions,
+        practiceQuestions,
+        practiceQuestionFilterMetaByUid,
+        filters,
+        practiceStructuredTags.minYear,
+        practiceStructuredTags.maxYear,
+        defaultSelectedTypes,
+        subtopicToSubjectSlug,
+        solvedQuestionSet,
+        bookmarkedQuestionSet,
+        answerService,
+        questionService,
+        searchTokens,
     ]);
 
     const updateFilters = useCallback((newFilters) => {
@@ -2362,6 +2861,7 @@ export const FilterProvider = ({
                 merged.selectedGaBranches = Array.isArray(newFilters.selectedGaBranches)
                     ? Array.from(new Set(newFilters.selectedGaBranches.map(b => String(b).toLowerCase().trim()).filter(Boolean)))
                     : [];
+                gaBranchesSourceRef.current = merged.selectedGaBranches.length > 0 ? 'ui' : 'none';
             }
             return reconcileSubjectAndSubtopicFilters(merged, newFilters, subtopicToSubjectSlug, questionService);
         });
@@ -2371,146 +2871,215 @@ export const FilterProvider = ({
         if (typeof target === 'object') return isDaQuestion(target);
         const stringId = String(target).trim();
         if (stringId.startsWith('da:') || stringId.startsWith('go_da:') || stringId.toLowerCase().startsWith('gateda-')) return true;
-        const candidate = questionByUidMap.get(stringId);
+        const candidate = practiceQuestionMap.get(stringId);
         if (candidate) return isDaQuestion(candidate);
         return false;
-    }, [questionByUidMap]);
+    }, [practiceQuestionMap]);
 
     const isIsroTarget = useCallback((target) => {
         if (!target) return false;
         if (typeof target === 'object') return isIsroQuestion(target);
         const stringId = String(target).trim();
         if (stringId.startsWith('isro:')) return true;
-        const candidate = questionByUidMap.get(stringId);
+        const candidate = practiceQuestionMap.get(stringId);
         if (candidate) return isIsroQuestion(candidate);
         return false;
-    }, [questionByUidMap]);
+    }, [practiceQuestionMap]);
+
+    const solvedQuestionSetRef = useRef(solvedQuestionSet);
+    solvedQuestionSetRef.current = solvedQuestionSet;
+    const bookmarkedQuestionSetRef = useRef(bookmarkedQuestionSet);
+    bookmarkedQuestionSetRef.current = bookmarkedQuestionSet;
+
+    const streamProgressActions = useMemo(() => ({
+        standard: {
+            setSolved: setSolvedQuestionIds,
+            setSolvedTimestamp: setSolvedTimestampMap,
+            setSolvedRemoval: setSolvedRemovalMap,
+            setBookmarked: setBookmarkedQuestionIds,
+            setBookmarkRemoval: setBookmarkRemovalIds,
+        },
+        da: {
+            setSolved: setDaSolvedQuestionIds,
+            setSolvedTimestamp: setDaSolvedTimestampMap,
+            setSolvedRemoval: setDaSolvedRemovalMap,
+            setBookmarked: setDaBookmarkedQuestionIds,
+            setBookmarkRemoval: setDaBookmarkRemovalIds,
+        },
+        isro: {
+            setSolved: setIsroSolvedQuestionIds,
+            setSolvedTimestamp: setIsroSolvedTimestampMap,
+            setSolvedRemoval: setIsroSolvedRemovalMap,
+            setBookmarked: setIsroBookmarkedQuestionIds,
+            setBookmarkRemoval: setIsroBookmarkRemovalIds,
+        },
+        aptitude: {
+            setSolved: setAptitudeSolvedQuestionIds,
+            setSolvedTimestamp: setAptitudeSolvedTimestampMap,
+            setSolvedRemoval: setAptitudeSolvedRemovalMap,
+            setBookmarked: setAptitudeBookmarkedQuestionIds,
+            setBookmarkRemoval: setAptitudeBookmarkRemovalIds,
+        },
+    }), []);
+
+    const lookupPracticeQuestion = useCallback((uid) => practiceQuestionMap.get(uid) || null, [practiceQuestionMap]);
+    const resolveTrackingId = useCallback((question) => getQuestionTrackingId(question, answerService), [answerService]);
 
     const toggleSolved = useCallback((questionOrId) => {
-        const questionId = typeof questionOrId === 'string'
-            ? String(questionOrId || '').trim()
-            : getQuestionTrackingId(questionOrId, answerService);
-
-        if (!questionId) {
-            return;
-        }
-
-        const isIsro = isIsroTarget(questionOrId);
-        const isDa = !isIsro && isDaTarget(questionOrId);
-        const isAptitude = !isIsro && !isDa && canMergeAptitude && isAptitudeQuestionId(questionId);
-
-        const setTargetSolvedQuestionIds = isIsro
-            ? setIsroSolvedQuestionIds
-            : isDa
-                ? setDaSolvedQuestionIds
-                : isAptitude
-                    ? setAptitudeSolvedQuestionIds
-                    : setSolvedQuestionIds;
-
-        const setTargetSolvedRemovalMap = isIsro
-            ? setIsroSolvedRemovalMap
-            : isDa
-                ? setDaSolvedRemovalMap
-                : isAptitude
-                    ? setAptitudeSolvedRemovalMap
-                    : setSolvedRemovalMap;
-
-        const setTargetSolvedTimestampMap = isIsro
-            ? setIsroSolvedTimestampMap
-            : isDa
-                ? setDaSolvedTimestampMap
-                : isAptitude
-                    ? setAptitudeSolvedTimestampMap
-                    : setSolvedTimestampMap;
-
-        setTargetSolvedQuestionIds((prev) => {
-            const isCurrentlySolved = prev.includes(questionId);
-            const now = Date.now();
-
-            if (isCurrentlySolved) {
-                // UNSOLVING: record removal tombstone with epoch timestamp, clear solve timestamp
-                setTargetSolvedRemovalMap((prevRemovals) => ({
-                    ...prevRemovals,
-                    [questionId]: now,
-                }));
-                setTargetSolvedTimestampMap((prevTimestamps) => {
-                    if (!prevTimestamps[questionId]) return prevTimestamps;
-                    const next = { ...prevTimestamps };
-                    delete next[questionId];
-                    return next;
-                });
-                return prev.filter(id => id !== questionId);
-            } else {
-                // SOLVING / RE-SOLVING: record solve timestamp with epoch timestamp, clear removal tombstone
-                setTargetSolvedTimestampMap((prevTimestamps) => ({
-                    ...prevTimestamps,
-                    [questionId]: now,
-                }));
-                setTargetSolvedRemovalMap((prevRemovals) => {
-                    if (!prevRemovals[questionId]) return prevRemovals;
-                    const next = { ...prevRemovals };
-                    delete next[questionId];
-                    return next;
-                });
-                return [...prev, questionId];
-            }
+        const group = resolveQuestionAliasGroup(questionOrId, {
+            lookupQuestion: lookupPracticeQuestion,
+            getTrackingId: resolveTrackingId,
+            isIsro: isIsroTarget,
+            isDa: isDaTarget,
+            isAptitudeId: isAptitudeQuestionId,
+            canMergeAptitude,
         });
 
-        enqueueChange('SOLVE', { questionUid: questionId });
-    }, [answerService, canMergeAptitude, isDaTarget, isIsroTarget]);
-
-    const toggleBookmark = useCallback((questionOrId) => {
-        const questionId = typeof questionOrId === 'string'
-            ? String(questionOrId || '').trim()
-            : getQuestionTrackingId(questionOrId, answerService);
-
-        if (!questionId) {
+        if (!group || !group.canonicalUid) {
             return;
         }
 
-        const isIsro = isIsroTarget(questionOrId);
-        const isDa = !isIsro && isDaTarget(questionOrId);
-        const isAptitude = !isIsro && !isDa && canMergeAptitude && isAptitudeQuestionId(questionId);
+        const { canonicalUid, canonicalStream, aliasUids, targets } = group;
+        const nextSolvedSet = new Set(solvedQuestionSetRef.current);
+        const isCurrentlySolved = aliasUids.some((id) => nextSolvedSet.has(id));
+        const now = Date.now();
 
-        const setTargetBookmarkedQuestionIds = isIsro
-            ? setIsroBookmarkedQuestionIds
-            : isDa
-                ? setDaBookmarkedQuestionIds
-                : isAptitude
-                    ? setAptitudeBookmarkedQuestionIds
-                    : setBookmarkedQuestionIds;
+        if (isCurrentlySolved) {
+            // UNSOLVING: remove every alias in its owning stream(s) and stamp LWW removal epoch on all aliases
+            aliasUids.forEach((id) => nextSolvedSet.delete(id));
+            solvedQuestionSetRef.current = nextSolvedSet;
 
-        const setTargetBookmarkRemovalIds = isIsro
-            ? setIsroBookmarkRemovalIds
-            : isDa
-                ? setDaBookmarkRemovalIds
-                : isAptitude
-                    ? setAptitudeBookmarkRemovalIds
-                    : setBookmarkRemovalIds;
-
-        setTargetBookmarkedQuestionIds((prev) => {
-            const isCurrentlyBookmarked = prev.includes(questionId);
-
-            // Record/clear the tombstone synchronously inside the same state update batch.
-            setTargetBookmarkRemovalIds((prevRemovals) => {
-                if (isCurrentlyBookmarked) {
-                    // Unbookmarking: add tombstone so cloud sync never restores this ID.
-                    return prevRemovals.includes(questionId)
-                        ? prevRemovals
-                        : [...prevRemovals, questionId];
-                } else {
-                    // Re-bookmarking: clear the tombstone so the ID is kept after sync.
-                    return prevRemovals.filter((id) => id !== questionId);
+            const byStream = { standard: [], da: [], isro: [], aptitude: [] };
+            targets.forEach(({ uid, stream }) => {
+                if (stream === 'both') {
+                    byStream.standard.push(uid);
+                    byStream.da.push(uid);
+                } else if (byStream[stream]) {
+                    byStream[stream].push(uid);
                 }
             });
 
-            return isCurrentlyBookmarked
-                ? prev.filter((id) => id !== questionId)
-                : [...prev, questionId];
+            Object.entries(byStream).forEach(([stream, uids]) => {
+                if (uids.length === 0) return;
+                const actions = streamProgressActions[stream];
+                const removeSet = new Set(uids);
+                actions.setSolved((prev) => {
+                    const next = prev.filter((id) => !removeSet.has(id));
+                    return next.length === prev.length ? prev : next;
+                });
+                actions.setSolvedRemoval((prevRemovals) => {
+                    const next = { ...prevRemovals };
+                    uids.forEach((uid) => {
+                        next[uid] = now;
+                    });
+                    return next;
+                });
+                actions.setSolvedTimestamp((prevTimestamps) => {
+                    let changed = false;
+                    const next = { ...prevTimestamps };
+                    uids.forEach((uid) => {
+                        if (Object.prototype.hasOwnProperty.call(next, uid)) {
+                            delete next[uid];
+                            changed = true;
+                        }
+                    });
+                    return changed ? next : prevTimestamps;
+                });
+            });
+
+            enqueueChange('SOLVE', { questionUid: canonicalUid, questionUids: aliasUids });
+        } else {
+            // SOLVING / RE-SOLVING: write canonical UID in its owning stream
+            nextSolvedSet.add(canonicalUid);
+            solvedQuestionSetRef.current = nextSolvedSet;
+
+            const actions = streamProgressActions[canonicalStream] || streamProgressActions.standard;
+            actions.setSolved((prev) => (prev.includes(canonicalUid) ? prev : [...prev, canonicalUid]));
+            actions.setSolvedTimestamp((prevTimestamps) => ({
+                ...prevTimestamps,
+                [canonicalUid]: now,
+            }));
+            actions.setSolvedRemoval((prevRemovals) => {
+                if (!prevRemovals[canonicalUid]) return prevRemovals;
+                const next = { ...prevRemovals };
+                delete next[canonicalUid];
+                return next;
+            });
+
+            enqueueChange('SOLVE', { questionUid: canonicalUid });
+        }
+    }, [canMergeAptitude, isDaTarget, isIsroTarget, lookupPracticeQuestion, resolveTrackingId, streamProgressActions]);
+
+    const toggleBookmark = useCallback((questionOrId) => {
+        const group = resolveQuestionAliasGroup(questionOrId, {
+            lookupQuestion: lookupPracticeQuestion,
+            getTrackingId: resolveTrackingId,
+            isIsro: isIsroTarget,
+            isDa: isDaTarget,
+            isAptitudeId: isAptitudeQuestionId,
+            canMergeAptitude,
         });
 
-        enqueueChange('BOOKMARK', { questionUid: questionId });
-    }, [answerService, canMergeAptitude, isDaTarget, isIsroTarget]);
+        if (!group || !group.canonicalUid) {
+            return;
+        }
+
+        const { canonicalUid, canonicalStream, aliasUids, targets } = group;
+        const nextBookmarkedSet = new Set(bookmarkedQuestionSetRef.current);
+        const isCurrentlyBookmarked = aliasUids.some((id) => nextBookmarkedSet.has(id));
+
+        if (isCurrentlyBookmarked) {
+            // UNBOOKMARKING: remove all aliases and tombstone every alias in its owning stream(s)
+            aliasUids.forEach((id) => nextBookmarkedSet.delete(id));
+            bookmarkedQuestionSetRef.current = nextBookmarkedSet;
+
+            const byStream = { standard: [], da: [], isro: [], aptitude: [] };
+            targets.forEach(({ uid, stream }) => {
+                if (stream === 'both') {
+                    byStream.standard.push(uid);
+                    byStream.da.push(uid);
+                } else if (byStream[stream]) {
+                    byStream[stream].push(uid);
+                }
+            });
+
+            Object.entries(byStream).forEach(([stream, uids]) => {
+                if (uids.length === 0) return;
+                const actions = streamProgressActions[stream];
+                const removeSet = new Set(uids);
+                actions.setBookmarked((prev) => {
+                    const next = prev.filter((id) => !removeSet.has(id));
+                    return next.length === prev.length ? prev : next;
+                });
+                actions.setBookmarkRemoval((prevRemovals) => {
+                    const nextSet = new Set(prevRemovals);
+                    let changed = false;
+                    uids.forEach((uid) => {
+                        if (!nextSet.has(uid)) {
+                            nextSet.add(uid);
+                            changed = true;
+                        }
+                    });
+                    return changed ? Array.from(nextSet) : prevRemovals;
+                });
+            });
+
+            enqueueChange('BOOKMARK', { questionUid: canonicalUid, questionUids: aliasUids });
+        } else {
+            // BOOKMARKING / RE-BOOKMARKING: write canonical UID to owning stream and clear tombstone
+            nextBookmarkedSet.add(canonicalUid);
+            bookmarkedQuestionSetRef.current = nextBookmarkedSet;
+
+            const actions = streamProgressActions[canonicalStream] || streamProgressActions.standard;
+            actions.setBookmarked((prev) => (prev.includes(canonicalUid) ? prev : [...prev, canonicalUid]));
+            actions.setBookmarkRemoval((prevRemovals) => {
+                if (!prevRemovals.includes(canonicalUid)) return prevRemovals;
+                return prevRemovals.filter((id) => id !== canonicalUid);
+            });
+
+            enqueueChange('BOOKMARK', { questionUid: canonicalUid });
+        }
+    }, [canMergeAptitude, isDaTarget, isIsroTarget, lookupPracticeQuestion, resolveTrackingId, streamProgressActions]);
 
     const markQuestionsSolved = useCallback((questionOrIds) => {
         const questionIds = normalizeProgressTargets(questionOrIds, answerService);
@@ -2714,18 +3283,14 @@ export const FilterProvider = ({
     }, [answerService]);
 
     const isQuestionSolved = useCallback((questionOrId) => {
-        const questionId = typeof questionOrId === 'string'
-            ? String(questionOrId || '').trim()
-            : getQuestionTrackingId(questionOrId, answerService);
-        return questionId ? solvedQuestionSet.has(questionId) : false;
-    }, [answerService, solvedQuestionSet]);
+        const aliasIds = collectQuestionAliasUids(questionOrId, lookupPracticeQuestion, resolveTrackingId);
+        return aliasIds.some((id) => solvedQuestionSet.has(id));
+    }, [lookupPracticeQuestion, resolveTrackingId, solvedQuestionSet]);
 
     const isQuestionBookmarked = useCallback((questionOrId) => {
-        const questionId = typeof questionOrId === 'string'
-            ? String(questionOrId || '').trim()
-            : getQuestionTrackingId(questionOrId, answerService);
-        return questionId ? bookmarkedQuestionSet.has(questionId) : false;
-    }, [answerService, bookmarkedQuestionSet]);
+        const aliasIds = collectQuestionAliasUids(questionOrId, lookupPracticeQuestion, resolveTrackingId);
+        return aliasIds.some((id) => bookmarkedQuestionSet.has(id));
+    }, [bookmarkedQuestionSet, lookupPracticeQuestion, resolveTrackingId]);
 
     const setHideSolved = useCallback((value) => {
         const isHiding = !!value;
@@ -2758,16 +3323,30 @@ export const FilterProvider = ({
         setIncludeCseState(isEnabled);
         if (!isEnabled) {
             setFilters((prev) => {
-                const nextSubjects = prev.selectedSubjects.filter((s) => String(s || '').startsWith('da:') || String(s || '').startsWith('isro:') || APTITUDE_SUBJECT_SLUGS.has(String(s || '')));
+                const preserveOverlayGa = shouldMergeGaOverlayRef.current;
+                const nextSubjects = prev.selectedSubjects.filter((s) => {
+                    const slug = String(s || '');
+                    return slug.startsWith('da:')
+                        || slug.startsWith('isro:')
+                        || APTITUDE_SUBJECT_SLUGS.has(slug)
+                        || (preserveOverlayGa && (slug === 'ga' || slug === 'da:general-aptitude'));
+                });
                 const nextSubtopics = prev.selectedSubtopics.filter((st) => {
                     const parentSlug = urlHydrationSubtopicToSubjectSlug.get(st) || subtopicToSubjectSlug.get(st);
-                    return parentSlug && (parentSlug.startsWith('da:') || parentSlug.startsWith('isro:') || APTITUDE_SUBJECT_SLUGS.has(parentSlug));
+                    return parentSlug && (
+                        parentSlug.startsWith('da:')
+                        || parentSlug.startsWith('isro:')
+                        || APTITUDE_SUBJECT_SLUGS.has(parentSlug)
+                        || (preserveOverlayGa && (parentSlug === 'ga' || parentSlug === 'da:general-aptitude'))
+                    );
                 });
                 const nextYearSets = prev.selectedYearSets.filter((ys) => {
                     const parsed = parseTrackYearSetKey(ys);
                     return parsed?.track === 'da' || parsed?.track === 'isro';
                 });
-                const nextGaBranches = (prev.selectedGaBranches || []).filter((b) => b !== 'cse');
+                const nextGaBranches = preserveOverlayGa
+                    ? (prev.selectedGaBranches || [])
+                    : (prev.selectedGaBranches || []).filter((b) => b !== 'cse');
                 if (
                     nextSubjects.length === prev.selectedSubjects.length
                     && nextSubtopics.length === prev.selectedSubtopics.length
@@ -2796,7 +3375,9 @@ export const FilterProvider = ({
                 const nextSubjects = prev.selectedSubjects.filter((s) => !String(s || '').startsWith('da:'));
                 const nextSubtopics = prev.selectedSubtopics.filter((st) => !String(st || '').startsWith('da:'));
                 const nextYearSets = prev.selectedYearSets.filter((ys) => !String(ys || '').toLowerCase().startsWith('da:'));
-                const nextGaBranches = (prev.selectedGaBranches || []).filter((b) => b !== 'da');
+                const nextGaBranches = shouldMergeGaOverlayRef.current
+                    ? (prev.selectedGaBranches || [])
+                    : (prev.selectedGaBranches || []).filter((b) => b !== 'da');
                 if (
                     nextSubjects.length === prev.selectedSubjects.length
                     && nextSubtopics.length === prev.selectedSubtopics.length
@@ -2855,12 +3436,41 @@ export const FilterProvider = ({
         return activeBookmarkedIds.filter(id => validQuestionIdSet.has(id)).length;
     }, [aptitudeBookmarkedQuestionIds, bookmarkedQuestionIds, daBookmarkedQuestionIds, isroBookmarkedQuestionIds, validQuestionIdSet]);
 
+    const allBranchGaStats = useMemo(() => {
+        const seenGroups = new Set();
+        let totalDistinct = 0;
+        let solvedDistinct = 0;
+        let bookmarkedDistinct = 0;
+        practiceQuestions.forEach((q) => {
+            if (!isBranchGaQuestion(q) || isAptitudeQuestion(q)) return;
+            const groupId = String(q?.group_key || q?.question_uid || resolveTrackingId(q) || '').trim();
+            if (!groupId || seenGroups.has(groupId)) return;
+            seenGroups.add(groupId);
+            totalDistinct += 1;
+            const aliasIds = collectQuestionAliasUids(q, lookupPracticeQuestion, resolveTrackingId);
+            if (aliasIds.some((id) => solvedQuestionSet.has(id))) {
+                solvedDistinct += 1;
+            }
+            if (aliasIds.some((id) => bookmarkedQuestionSet.has(id))) {
+                bookmarkedDistinct += 1;
+            }
+        });
+        return {
+            enabled: Boolean(hasActiveGaOverlay),
+            totalDistinct,
+            solvedDistinct,
+            bookmarkedDistinct,
+            coveragePercent: totalDistinct > 0 ? Math.round((solvedDistinct / totalDistinct) * 100) : 0,
+        };
+    }, [bookmarkedQuestionSet, hasActiveGaOverlay, lookupPracticeQuestion, practiceQuestions, resolveTrackingId, solvedQuestionSet]);
+
     const progressPercentage = totalQuestions > 0
         ? Math.round((solvedCount / totalQuestions) * 100)
         : 0;
 
     const clearFilters = useCallback(() => {
-        const { minYear, maxYear } = structuredTags;
+        gaBranchesSourceRef.current = 'none';
+        const { minYear, maxYear } = practiceStructuredTags;
         setFilters({
             selectedYearSets: [],
             yearRange: [minYear, maxYear],
@@ -2874,20 +3484,37 @@ export const FilterProvider = ({
             unlockDetailedSolutions: false,
             searchQuery: ''
         });
-    }, [defaultSelectedTypes, structuredTags]);
+    }, [defaultSelectedTypes, practiceStructuredTags]);
 
     const getQuestionById = useCallback((id) => {
         if (!id || typeof id !== 'string') return null;
         const trimmed = id.trim();
         if (!trimmed) return null;
-        return questionByUidMap.get(trimmed) || null;
-    }, [questionByUidMap]);
+        const direct = practiceQuestionMap.get(trimmed);
+        if (direct) return direct;
+        if (trimmed.toLowerCase().startsWith('pp:')) {
+            const norm = normalizeBranchQuestionUid(trimmed);
+            if (norm) return practiceQuestionMap.get(norm) || null;
+        }
+        return null;
+    }, [practiceQuestionMap]);
 
     // ── Layer 3: split state and actions into separate contexts ──────────
     const stateValue = useMemo(() => ({
         filters,
         filteredQuestions,
         allQuestions,
+        mockEligibleQuestions,
+        practiceQuestions,
+        practiceFilteredQuestions,
+        practiceStructuredTags,
+        practiceTotalQuestions,
+        practiceValidQuestionIdSet,
+        questionByUidMap: practiceQuestionMap,
+        gaOverlayEnabled: shouldMergeGaOverlay,
+        gaOverlayLoading,
+        gaOverlayError,
+        allBranchGaStats,
         structuredTags,
         totalQuestions,
         isInitialized,
@@ -2902,6 +3529,7 @@ export const FilterProvider = ({
         progressStorageKeys: storageKeys,
         aptitudeProgressStorageKeys: APTITUDE_USER_STATE_STORAGE_KEYS,
         aptitudeEnabled: shouldMergeAptitude,
+        allGateGaEnabled,
         includeCse,
         includeDa,
         daLoading,
@@ -2938,14 +3566,17 @@ export const FilterProvider = ({
         ceError,
         questionService
     }), [
-        filters, filteredQuestions, allQuestions, structuredTags,
-        totalQuestions, isInitialized, solvedQuestionIds,
+        filters, filteredQuestions, allQuestions, mockEligibleQuestions,
+        practiceQuestions, practiceFilteredQuestions, practiceStructuredTags,
+        practiceTotalQuestions, practiceValidQuestionIdSet, practiceQuestionMap,
+        shouldMergeGaOverlay, gaOverlayLoading, gaOverlayError,
+        structuredTags, totalQuestions, isInitialized, solvedQuestionIds,
         aptitudeSolvedQuestionIds, bookmarkedQuestionIds,
         aptitudeBookmarkedQuestionIds, daBookmarkedQuestionIds, daSolvedQuestionIds,
         isroBookmarkedQuestionIds, isroSolvedQuestionIds,
         solvedCount, bookmarkedCount,
         progressPercentage, isProgressStorageAvailable,
-        storageKeys, shouldMergeAptitude, aptitudeLoading, aptitudeError,
+        storageKeys, shouldMergeAptitude, allGateGaEnabled, aptitudeLoading, aptitudeError,
         progressScope, progressExportPrefix,
         includeExtendedProgress, questionService, includeCse, includeDa, daLoading, daError,
         includeIsro, isroLoading, isroError, branchPreferences, isCseEnrolled, isDaEnrolled,
@@ -2965,6 +3596,8 @@ export const FilterProvider = ({
         isQuestionBookmarked,
         getQuestionProgressId,
         refreshProgressState,
+        retryGaOverlay,
+        setAllGateGaEnabled,
         setHideSolved,
         setShowOnlySolved,
         setShowOnlyBookmarked,
@@ -2980,7 +3613,7 @@ export const FilterProvider = ({
         updateFilters, clearFilters, getQuestionById,
         toggleSolved, markQuestionsSolved, toggleBookmark, isQuestionSolved,
         isQuestionBookmarked, getQuestionProgressId,
-        refreshProgressState,
+        refreshProgressState, retryGaOverlay, setAllGateGaEnabled,
         setHideSolved, setShowOnlySolved, setShowOnlyBookmarked, setUnlockDetailedSolutions, setIncludeCse, setIncludeDa, setIncludeIsro,
         setIncludeEc, setIncludeEe, setIncludeMe, setIncludeCe
     ]);

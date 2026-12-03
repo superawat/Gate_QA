@@ -110,6 +110,7 @@ export default function ProgressManager() {
         solvedQuestionIds,
         bookmarkedQuestionIds,
         allQuestions,
+        practiceQuestions,
         progressStorageKeys = USER_STATE_STORAGE_KEYS,
         progressExportPrefix = "gateqa-progress",
         includeExtendedProgress = true,
@@ -187,7 +188,7 @@ export default function ProgressManager() {
 
         // Build lookup from loaded questions for metadata enrichment
         const questionMap = new Map(
-            (allQuestions || []).map((q) => [q.question_uid, q])
+            (practiceQuestions || allQuestions || []).map((q) => [q.question_uid, q])
         );
 
         const allUids = new Set([...solved, ...bookmarked]);

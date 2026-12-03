@@ -1925,5 +1925,144 @@ describe("cloudSyncManager - Prototype-Key Guards (LOW / INFO-2)", () => {
     }
     expect(({}).polluted).toBeUndefined();
   });
+
+  test("prevents cross-stream GA alias resurrection when removal epochs are stamped across standard and DA streams (CC-19/20/63)", () => {
+    const removalTs = 5000;
+    const olderSolveTs = 2000;
+
+    // Device B (unsolved canonical + stamped tombstones across both standard & da for all group aliases)
+    const localData = {
+      solved: [],
+      solvedRemovals: { "go:447020": removalTs, "ec:2024:s1:ga:q1": removalTs },
+      solvedTimestamps: {},
+      bookmarks: [],
+      bookmarkRemovals: ["go:447020", "ec:2024:s1:ga:q1"],
+      daSolved: [],
+      daSolvedRemovals: { "go:447020": removalTs, "da:2024:s1:ga:q1": removalTs },
+      daSolvedTimestamps: {},
+      daBookmarks: [],
+      daBookmarkRemovals: ["go:447020", "da:2024:s1:ga:q1"],
+    };
+
+    // Device A (stale remote holding an older DA solve + bookmark on the alias)
+    const staleCloudData = {
+      solved_questions: ["ec:2024:s1:ga:q1"],
+      solved_timestamps: { "ec:2024:s1:ga:q1": olderSolveTs },
+      bookmarks: ["ec:2024:s1:ga:q1"],
+      da_solved: ["da:2024:s1:ga:q1"],
+      da_solved_timestamps: { "da:2024:s1:ga:q1": olderSolveTs },
+      da_bookmarks: ["da:2024:s1:ga:q1"],
+      progress_records: {},
+    };
+
+    const merged = unionMergeData(localData, staleCloudData);
+
+    expect(merged.solved_questions).toEqual([]);
+    expect(merged.da_solved).toEqual([]);
+    expect(merged.bookmarks).toEqual([]);
+    expect(merged.da_bookmarks).toEqual([]);
+    expect(merged.solved_removals["ec:2024:s1:ga:q1"]).toBe(removalTs);
+    expect(merged.da_solved_removals["da:2024:s1:ga:q1"]).toBe(removalTs);
+  });
+
+  test("§5.5 DB verification: zero new Supabase migrations, 26-column user_progress ceiling, and standard+DA GA sync smoke test", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+
+    // 1. Confirm supabase/migrations has zero GA schema migrations beyond DEC-328 baseline
+    const migrationsDir = path.resolve(process.cwd(), "supabase/migrations");
+    const migrationFiles = fs.readdirSync(migrationsDir).sort();
+    expect(migrationFiles).toEqual([
+      "20260801000000_baseline_core_schema.sql",
+      "20260811000000_add_aptitude_progress_ids.sql",
+      "20260814000000_add_da_progress_ids.sql",
+      "20260814000100_fix_solved_questions_default.sql",
+      "20260901_user_tracker.sql",
+      "20260915000000_add_bookmark_removals.sql",
+      "20260917000000_add_solved_removals.sql",
+      "20261123091644_add_isro_progress_sync.sql",
+      "20261201000000_bound_jsonb_and_prune_sync_log.sql",
+      "20261201000200_harden_handle_new_auth_user.sql",
+    ]);
+
+    // 2. Smoke test: solve EC GA, ME GA, and DA GA -> sync -> verify exact 26-column user_progress contract
+    const ALLOWED_USER_PROGRESS_COLUMNS = new Set([
+      "user_id",
+      "bookmarks",
+      "notes",
+      "solved_questions",
+      "mock_history",
+      "data_version",
+      "last_synced_at",
+      "progress_records",
+      "aptitude_solved",
+      "aptitude_bookmarks",
+      "da_solved",
+      "da_bookmarks",
+      "bookmark_removals",
+      "aptitude_bookmark_removals",
+      "da_bookmark_removals",
+      "solved_removals",
+      "solved_timestamps",
+      "aptitude_solved_removals",
+      "aptitude_solved_timestamps",
+      "da_solved_removals",
+      "da_solved_timestamps",
+      "isro_solved",
+      "isro_solved_removals",
+      "isro_solved_timestamps",
+      "isro_bookmarks",
+      "isro_bookmark_removals",
+    ]);
+    expect(ALLOWED_USER_PROGRESS_COLUMNS.size).toBe(26);
+
+    localStorage.setItem("gate_qa_solved_questions", JSON.stringify(["ec:2024:s1:ga:q1", "me:2011:ga:q2"]));
+    localStorage.setItem("gate_qa_solved_timestamps", JSON.stringify({ "ec:2024:s1:ga:q1": 1100, "me:2011:ga:q2": 1200 }));
+    localStorage.setItem("gate_qa_da_solved_questions", JSON.stringify(["da:2024:s1:ga:q1"]));
+    localStorage.setItem("gate_qa_da_solved_timestamps", JSON.stringify({ "da:2024:s1:ga:q1": 1300 }));
+    localStorage.setItem("gateqa_all_gate_ga_enabled", "true");
+
+    const mockUpsert = vi.fn().mockResolvedValue({ error: null });
+    const mockSingle = vi.fn().mockResolvedValue({
+      data: {
+        user_id: "user-ga-phase7",
+        solved_questions: ["go:100"],
+        solved_timestamps: { "go:100": 900 },
+        da_solved: [],
+        progress_records: {},
+      },
+      error: null,
+    });
+    const mockEq = vi.fn().mockReturnValue({ single: mockSingle });
+    const mockSelect = vi.fn().mockReturnValue({ eq: mockEq });
+    const mockTrackerHandler = {
+      select: vi.fn().mockReturnValue({ eq: vi.fn().mockReturnValue({ single: vi.fn().mockResolvedValue({ data: null, error: null }) }) }),
+      upsert: vi.fn().mockResolvedValue({ error: null }),
+    };
+
+    vi.spyOn(supabaseService, "supabase", "get").mockReturnValue({
+      from: vi.fn((table) => {
+        if (table === "user_progress") return { select: mockSelect, upsert: mockUpsert };
+        if (table === "user_tracker") return mockTrackerHandler;
+        if (table === "sync_log") return { insert: vi.fn().mockResolvedValue({ error: null }) };
+        return {};
+      }),
+    });
+
+    const syncResult = await syncUserData("user-ga-phase7");
+    expect(syncResult.success).toBe(true);
+    expect(mockUpsert).toHaveBeenCalledTimes(1); // Zero Tier 2/3 fallback retries
+
+    const upsertedPayload = mockUpsert.mock.calls[0][0];
+    Object.keys(upsertedPayload).forEach((col) => {
+      expect(ALLOWED_USER_PROGRESS_COLUMNS.has(col)).toBe(true);
+    });
+    expect(upsertedPayload).not.toHaveProperty("ga_solved");
+    expect(upsertedPayload).not.toHaveProperty("ga_all_branches");
+    expect(upsertedPayload.solved_questions).toEqual(expect.arrayContaining(["go:100", "ec:2024:s1:ga:q1", "me:2011:ga:q2"]));
+    expect(upsertedPayload.da_solved).toEqual(["da:2024:s1:ga:q1"]);
+    expect(upsertedPayload.solved_timestamps["ec:2024:s1:ga:q1"]).toBe(1100);
+    expect(upsertedPayload.da_solved_timestamps["da:2024:s1:ga:q1"]).toBe(1300);
+  });
 });
 

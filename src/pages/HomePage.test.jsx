@@ -403,14 +403,16 @@ describe("HomePage", () => {
     expect(loadStudyActivityFastMock.mock.calls.length).toBe(callCountBefore + 5);
   });
 
-  test("does not render marquee ribbon on homepage", () => {
+  test("renders announcement marquee ribbon directly below header on homepage", () => {
     renderHomePage();
 
-    // Verify marquee region and label are not rendered
-    const marqueeRegion = screen.queryByRole("region", { name: "Platform Updates — Multi-branch support and Profile introduced" });
-    expect(marqueeRegion).toBeNull();
-    expect(screen.queryByText("WHAT'S NEW")).toBeNull();
-    expect(screen.queryByRole("button", { name: "Open Profile and Disciplines" })).toBeNull();
+    const marqueeRegion = screen.getByRole("region", {
+      name: "Platform updates and announcements",
+    });
+    expect(marqueeRegion).toBeTruthy();
+    expect(screen.getByText("WHAT'S NEW")).toBeTruthy();
+    expect(screen.getAllByText(/All Branches:/i).length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: "Open Profile and Disciplines" })).toBeTruthy();
   });
 
   test("renders search bar without moving light (border beam) on homepage", () => {

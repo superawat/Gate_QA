@@ -23,6 +23,7 @@ import {
 import { enqueueChange } from "../../utils/syncQueue";
 import { isDaQuestion as isDaQuestionByMetadata } from "../../utils/examTrack";
 import { MTA_EXPLANATION_TEXT, isMtaQuestion } from "../../utils/questionType";
+import { collectQuestionAliasUids } from "../../utils/gaProgressAlias";
 
 const isDaQuestion = (question = {}) => isDaQuestionByMetadata(question);
 
@@ -45,6 +46,7 @@ export default function AnswerPanel({
     isQuestionSolved,
     isQuestionBookmarked,
     getQuestionProgressId,
+    getQuestionById,
   } = useFilterActions();
 
   const { filters } = useFilterState();
@@ -148,30 +150,52 @@ export default function AnswerPanel({
 
   const hasDetailedSol = hasDetailedSolution !== undefined ? Boolean(hasDetailedSolution) : true;
 
+  const aliasLookupKeys = useMemo(() => {
+    const safeLookup = typeof getQuestionById === "function" ? getQuestionById : null;
+    const keys = collectQuestionAliasUids(
+      question,
+      safeLookup,
+      () => targetStorageKey
+    );
+    if (targetStorageKey && !keys.includes(targetStorageKey)) {
+      keys.unshift(targetStorageKey);
+    }
+    return keys;
+  }, [getQuestionById, question, targetStorageKey]);
+
   const hasAttempted = useMemo(() => {
     if (result !== null) return true;
     if (isSolved) return true;
-    if (!targetStorageKey) return false;
+    if (!targetStorageKey && aliasLookupKeys.length === 0) return false;
     try {
-      const progress = readPracticeProgress(
-        typeof window !== "undefined" ? window.localStorage : null,
-        progressStorageKey
-      );
-      const entry = progress?.[targetStorageKey];
-      if (entry) {
+      const storage = typeof window !== "undefined" ? window.localStorage : null;
+      const storeKeysToCheck = progressStorageKey === APTITUDE_PROGRESS_STORAGE_KEY
+        ? [APTITUDE_PROGRESS_STORAGE_KEY]
+        : Array.from(new Set([progressStorageKey, PRACTICE_PROGRESS_STORAGE_KEY, DA_PROGRESS_STORAGE_KEY]));
+
+      const isEntryAttempted = (entry) => {
+        if (!entry) return false;
         const attempts = Number(entry.attempts || entry.attemptsCount || 0);
-        if (
+        return (
           attempts > 0 ||
           entry.correct === true ||
           entry.isSolved ||
           (Array.isArray(entry.history) && entry.history.length > 0)
-        ) {
-          return true;
+        );
+      };
+
+      for (const storeKey of storeKeysToCheck) {
+        const progress = readPracticeProgress(storage, storeKey);
+        if (!progress || typeof progress !== "object") continue;
+        for (const uid of aliasLookupKeys) {
+          if (isEntryAttempted(progress[uid])) {
+            return true;
+          }
         }
       }
     } catch (_) {}
     return false;
-  }, [result, isSolved, targetStorageKey, progressStorageKey]);
+  }, [result, isSolved, targetStorageKey, aliasLookupKeys, progressStorageKey]);
 
   const isMta = useMemo(
     () => isMtaQuestion(question, answerRecord),

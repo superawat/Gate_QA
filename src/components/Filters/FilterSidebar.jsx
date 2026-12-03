@@ -7,6 +7,7 @@ import ProgressFilterToggles from './ProgressFilterToggles';
 import DaToggle from './DaToggle';
 import IsroToggle from './IsroToggle';
 import BranchTopicFilter from './BranchTopicFilter';
+import GaAllBranchesToggle from './GaAllBranchesToggle';
 import { useFilterState, useFilterActions } from '../../contexts/FilterContext';
 
 const TYPE_BUTTON_STYLES = {
@@ -28,9 +29,12 @@ const QUESTION_TYPES = ['MCQ', 'MSQ', 'NAT'];
 const FilterSidebar = ({ className = "", onClose, isDrawer = false }) => {
     const {
         filteredQuestions,
+        practiceFilteredQuestions,
         totalQuestions,
+        practiceTotalQuestions,
         filters,
         structuredTags,
+        practiceStructuredTags,
         isCseEnrolled = true,
         isDaEnrolled = false,
         isEcEnrolled = false,
@@ -38,6 +42,9 @@ const FilterSidebar = ({ className = "", onClose, isDrawer = false }) => {
         isMeEnrolled = false,
         isCeEnrolled = false,
     } = useFilterState();
+    const activeFilteredQuestions = practiceFilteredQuestions ?? filteredQuestions;
+    const activeTotalQuestions = practiceTotalQuestions ?? totalQuestions;
+    const activeStructuredTags = practiceStructuredTags ?? structuredTags;
 
     const {
         updateFilters,
@@ -47,17 +54,17 @@ const FilterSidebar = ({ className = "", onClose, isDrawer = false }) => {
         setShowOnlySolved,
         setUnlockDetailedSolutions
     } = useFilterActions();
-    const questionTypes = Array.isArray(structuredTags.questionTypes) && structuredTags.questionTypes.length > 0
-        ? structuredTags.questionTypes
+    const questionTypes = Array.isArray(activeStructuredTags.questionTypes) && activeStructuredTags.questionTypes.length > 0
+        ? activeStructuredTags.questionTypes
         : QUESTION_TYPES;
     const selectedTypes = Array.isArray(filters.selectedTypes) ? filters.selectedTypes : [...questionTypes];
-    const hideYearFilters = structuredTags.hideYearFilters || questionTypes.length === 1 && questionTypes[0] === 'MCQ' && structuredTags.yearSets?.length === 0;
+    const hideYearFilters = activeStructuredTags.hideYearFilters || questionTypes.length === 1 && questionTypes[0] === 'MCQ' && activeStructuredTags.yearSets?.length === 0;
     const hasSearchQuery = String(filters.searchQuery || '').trim() !== '';
     const isRangeActive = Array.isArray(filters.yearRange)
         && filters.yearRange.length === 2
         && (
-            Number(filters.yearRange[0]) !== Number(structuredTags.minYear)
-            || Number(filters.yearRange[1]) !== Number(structuredTags.maxYear)
+            Number(filters.yearRange[0]) !== Number(activeStructuredTags.minYear)
+            || Number(filters.yearRange[1]) !== Number(activeStructuredTags.maxYear)
         );
     const hasActiveFilters = filters.selectedYearSets.length > 0
         || filters.selectedSubjects.length > 0
@@ -76,7 +83,7 @@ const FilterSidebar = ({ className = "", onClose, isDrawer = false }) => {
             {/* Reset / Clean filters (if needed) */}
             <div className="z-10 flex flex-shrink-0 items-center justify-between border-b border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-4 py-2.5">
                 <span className="text-sm font-semibold tabular-nums text-[color:var(--color-text)]">
-                    {filteredQuestions.length} / {totalQuestions} results
+                    {activeFilteredQuestions.length} / {activeTotalQuestions} results
                 </span>
                 <div className="flex min-w-[3.75rem] items-center justify-end gap-2">
                     <button
@@ -152,6 +159,9 @@ const FilterSidebar = ({ className = "", onClose, isDrawer = false }) => {
             {/* Scrollable Filter Content */}
             <div className={`p-3 ${isDrawer || onClose ? 'pb-24' : 'pb-6'}`}>
                 <div className="flex flex-col gap-4">
+
+                    {/* ── All-Branch GATE General Aptitude Card (above discipline cards) ── */}
+                    <GaAllBranchesToggle variant="sidebar" />
 
                     {/* ── GATE CSE Section (distinct card with toggle + subjects) ── */}
                     {isCseEnrolled && (

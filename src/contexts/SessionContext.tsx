@@ -487,7 +487,7 @@ export const useSession = () => {
 };
 
 export const SessionProvider = ({ children }: { children: React.ReactNode }) => {
-    const { allQuestions = [], solvedQuestionIds = [], activeSolvedQuestionIds = [], filters, questionByUidMap: filterQuestionMap } = useFilterState() as SessionFilterStateShape;
+    const { allQuestions = [], practiceQuestions, solvedQuestionIds = [], activeSolvedQuestionIds = [], filters, questionByUidMap: filterQuestionMap } = useFilterState() as SessionFilterStateShape & { practiceQuestions?: QuestionRow[] };
     const solvedIds = activeSolvedQuestionIds || solvedQuestionIds;
     const solvedSet = useMemo(() => new Set<string>(solvedIds), [solvedIds]);
     const solvedSetRef = useRef(solvedSet);
@@ -502,14 +502,15 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
             return filterQuestionMap;
         }
         const map = new Map<string, QuestionRow>();
-        allQuestions.forEach((question: QuestionRow) => {
+        const pool = practiceQuestions && practiceQuestions.length > 0 ? practiceQuestions : allQuestions;
+        pool.forEach((question: QuestionRow) => {
             const uid = String(question?.question_uid || '').trim();
             if (uid) {
                 map.set(uid, question);
             }
         });
         return map;
-    }, [allQuestions, filterQuestionMap]);
+    }, [allQuestions, practiceQuestions, filterQuestionMap]);
 
     const initialStoredSession = readActiveSessionStorage();
     const [sessionMode, setSessionMode] = useState<SessionMode>(() => initialStoredSession?.mode ?? null);

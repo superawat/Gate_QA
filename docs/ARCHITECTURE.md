@@ -264,10 +264,12 @@ BUG-007 guardrail:
 
 Answer resolution order:
 
-1. by `question_uid`
-2. by `answer_uid` (`v<volume>:<id_str>`)
-3. by `exam_uid`
-4. unsupported registry sentinel (`type: "UNSUPPORTED"`)
+1. Special Aptitude (`APT-*` embedded answer), GATE DA (`DaQuestionService`), or ISRO CS (`IsroQuestionService`)
+2. by `question_uid` (`answersByQuestionUid`)
+3. by `answer_uid` (`v<volume>:<id_str>`)
+4. by `exam_uid`
+5. by lightweight GA overlay fallback (`overlayAnswersByQuestionUid` via `GaOverlayService.ensureAnswersLoaded()`, `DEC-333`) or shard `answer_meta`
+6. unsupported registry sentinel (`type: "UNSUPPORTED"`)
 
 ## `AptitudeQuestionService`
 
@@ -295,6 +297,22 @@ Responsibilities:
   - **Revised papers (2023 & 2025)**: `marks: 1`, `negativeMarks: 0.33`
 - Supports single question lookup by UID (`getQuestionByUid`) and direct answer resolution via `AnswerService.ts`.
 - Preserves absolute isolation from the GATE CSE (3,682 questions), GATE DA (195 questions), and Aptitude (36,836 questions) question banks during practice exploration. In Performance Insights (`/insights`), all valid ISRO CSE questions and user attempts seamlessly contribute to the **CS Insights** section and canonical CS subject/topic taxonomy (DEC-160).
+
+## `GaOverlayService` & Non-Enrolled Detail Loaders (DEC-333)
+
+`src/services/GaOverlayService.ts` (backed by pure `src/utils/gaOverlayHydrator.js`) provides lazy, deduplicated access to Unified All-Branch GATE GA (`public/data/ga/all-branches-search-index.json`, 993 distinct GA questions, 402.15 KB raw / 106.65 KB gzip; Special Aptitude `APT-*` excluded):
+- **Deferred Answers (`ensureAnswersLoaded`)**: Lazily fetches `public/data/ga/ga-answers-v1.json` (53.87 KB raw / 4.99 KB gzip, 1,266 UIDs), registers lightweight fallback answers in `AnswerService.registerOverlayAnswers()`, and seeds `DaQuestionService.seedAnswers()` so non-CSE/non-DA browsers never download the 6.14 MB `answers_by_question_uid_v1.json` or 68 KB DA registry just to grade GA.
+- **Three-Path Detail Resolution (`ensureQuestionDetail`)**: Dispatches across `branch-shard` (`BranchQuestionService.loadDetailShard` with `uid -> legacy_uid` fallback), `da-shard` (`DaQuestionService.ensureQuestionDetail` via `ensureAnswersLoaded()` + `loadDetailShard(year)` without invoking `DaQuestionService.init()` for `da:YYYY:*` or overlay rows), and `cse-shard` (`QuestionService.loadDetailShard` + `buildDetailedQuestion`), preserving `track`, `source_papers`, `alias_uids`, `alias_streams`, `group_key`, `subjectSlug: "ga"`, and `_isGaOverlay: true`.
+- **Standalone DA Deep-Links**: `DaQuestionService.ensureAnswersLoaded()` and `ensureQuestionDetail("da:YYYY:...")` load the year shard directly without downloading the full DA technical `manifest.json` or `search-index.json` when DA is not enrolled.
+
+## `FilterContext` Pool Split, Route Gating & Mock Isolation (DEC-334)
+
+- **Preference Hook (`src/utils/allGateGaPreference.ts`)**: Stores `gateqa_all_gate_ga_enabled` (`false` default) and never auto-persists from transient URLs or standalone Solve links.
+- **Route-Gated Lazy Overlay (`src/contexts/FilterContext.tsx`)**: Dynamically imports `GaOverlayService` only when `shouldMergeGaOverlay` is active on `/practice*`, `/tracker*`, `/insights*`, or explicit `?gaBranches=` URLs, guaranteeing **0** overlay network fetches on Landing (`/`), Editorial, Blog, Profile, and `/mock` (`<MockBranch>` passes `disableGaOverlay`).
+- **Dual-Pool Isolation (`practice*` vs paper-scoped)**:
+  - Practice views (`ExplorePage`, `SolvePage`, `SessionContext`, `ProgressManager`, `QuestionPickerList`) read `practiceQuestions`, `practiceFilteredQuestions`, `practiceStructuredTags`, `practiceTotalQuestions`, `practiceValidQuestionIdSet`, and `questionByUidMap` (with overlay dominance on colliding UIDs and `legacy_uid` / `alias_uids` lookup).
+  - Strictly paper-scoped consumers (`MockTestContext` / `MockTestShell`, Tracker denominators, paper progress counters) continue reading `mockEligibleQuestions ?? allQuestions`, `filteredQuestions`, `structuredTags`, and `totalQuestions`.
+- **Special Aptitude & Non-GA Preservation (`CC-72`)**: `?track=aptitude` disables overlay merging, `GATE_GA_SUBJECT_TOKENS` prevents `quantitative-aptitude` / `verbal-aptitude` from colliding with Special Aptitude `quant`, and toggling `includeCse` / `includeDa` / branch filters off preserves unified GA selections when `allGateGaEnabled` is ON.
 
 ## Filter and progress state model
 

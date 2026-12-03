@@ -3,6 +3,10 @@ import { QuestionService } from "../services/QuestionService";
 import { AptitudeQuestionService } from "../services/AptitudeQuestionService";
 import { DaQuestionService } from "../services/DaQuestionService";
 import { IsroQuestionService } from "../services/IsroQuestionService";
+import { GaOverlayService } from "../services/GaOverlayService";
+import { readAllGateGaEnabled } from "./allGateGaPreference";
+import { collectQuestionAliasUids } from "./gaProgressAlias";
+import { isAptitudeQuestion, isBranchGaQuestion } from "./examTrack";
 import {
   deriveDifficulty,
   resolveReviewStatus,
@@ -675,18 +679,218 @@ const buildStudyActivity = (attemptTimeline = [], now = new Date(), options = {}
   };
 };
 
+const resolveTrackFromBranchUid = (uid = "") => {
+  const lower = String(uid || "").trim().toLowerCase();
+  if (lower.startsWith("da:") || lower.startsWith("go_da:") || lower.startsWith("gateda-")) return "da";
+  if (lower.startsWith("ec:") || lower.startsWith("pp:ec:")) return "ec";
+  if (lower.startsWith("ee:") || lower.startsWith("pp:ee:")) return "ee";
+  if (lower.startsWith("me:") || lower.startsWith("pp:me:")) return "me";
+  if (lower.startsWith("ce:") || lower.startsWith("pp:ce:")) return "ce";
+  if (lower.startsWith("go:")) return "cse";
+  return "";
+};
+
+const normalizeGaMetaFromQuestion = (rawQ) => {
+  if (!rawQ || typeof rawQ !== "object") return null;
+  const subtopics = Array.isArray(rawQ.subtopics) && rawQ.subtopics.length > 0
+    ? rawQ.subtopics
+    : (Array.isArray(rawQ.canonical?.subtopics) ? rawQ.canonical.subtopics : []);
+  const year = rawQ.exam?.year || rawQ.year || null;
+  const title = String(rawQ.title || "").trim() || null;
+  const sourceTrack = String(rawQ.source_track || rawQ.track || resolveTrackFromBranchUid(rawQ.question_uid || rawQ.uid)).trim().toLowerCase();
+  return {
+    subjectSlug: "ga",
+    subjectLabel: "General Aptitude",
+    subtopics,
+    year,
+    title,
+    track: sourceTrack || "cse",
+    groupKey: String(rawQ.group_key || rawQ.question_uid || rawQ.uid || "").trim(),
+  };
+};
+
+const buildAllBranchGaSummary = ({
+  questions = [],
+  overlayQuestions = [],
+  records = {},
+  solvedSet = new Set(),
+  allGateGaEnabled = false,
+} = {}) => {
+  const groupMap = new Map();
+  const aliasToGroupKey = new Map();
+
+  const registerGaCandidate = (rawItem) => {
+    if (!rawItem || typeof rawItem !== "object") return;
+    const uid = String(rawItem?.question_uid || rawItem?.uid || "").trim();
+    if (!uid || uid.toUpperCase().startsWith("APT-") || isAptitudeQuestion(rawItem)) {
+      return;
+    }
+    if (!rawItem.is_ga_overlay && !isBranchGaQuestion(rawItem)) {
+      return;
+    }
+
+    const aliasUids = collectQuestionAliasUids(rawItem).filter(
+      (id) => id && !id.toUpperCase().startsWith("APT-")
+    );
+    let existingGroupKey = String(rawItem.group_key || "").trim();
+    if (!existingGroupKey || !groupMap.has(existingGroupKey)) {
+      for (const aliasId of aliasUids) {
+        const mapped = aliasToGroupKey.get(aliasId);
+        if (mapped && groupMap.has(mapped)) {
+          existingGroupKey = mapped;
+          break;
+        }
+      }
+    }
+    const groupKey = existingGroupKey || uid;
+
+    let entry = groupMap.get(groupKey);
+    if (!entry) {
+      entry = {
+        groupKey,
+        aliasUids: new Set(),
+        tracks: new Set(),
+        subtopics: new Map(),
+      };
+      groupMap.set(groupKey, entry);
+    }
+
+    aliasUids.forEach((aliasId) => {
+      entry.aliasUids.add(aliasId);
+      aliasToGroupKey.set(aliasId, groupKey);
+      const trackFromUid = resolveTrackFromBranchUid(aliasId);
+      if (trackFromUid) entry.tracks.add(trackFromUid);
+    });
+    if (Array.isArray(rawItem.source_tracks)) {
+      rawItem.source_tracks.forEach((t) => {
+        const clean = String(t || "").trim().toLowerCase();
+        if (clean) entry.tracks.add(clean === "cs" ? "cse" : clean);
+      });
+    }
+    const directTrack = String(rawItem.source_track || rawItem.track || "").trim().toLowerCase();
+    if (directTrack) {
+      entry.tracks.add(directTrack === "cs" ? "cse" : directTrack);
+    }
+
+    const itemSubtopics = Array.isArray(rawItem.subtopics) ? rawItem.subtopics : [];
+    itemSubtopics.forEach((st) => {
+      const slug = String(st?.slug || "").trim();
+      const label = String(st?.label || slug).trim();
+      if (slug && label && !entry.subtopics.has(slug)) {
+        entry.subtopics.set(slug, { slug, label });
+      }
+    });
+  };
+
+  (Array.isArray(overlayQuestions) ? overlayQuestions : []).forEach(registerGaCandidate);
+  (Array.isArray(questions) ? questions : []).forEach(registerGaCandidate);
+
+  let attemptedQuestions = 0;
+  let solvedQuestions = 0;
+  let attemptedCount = 0;
+  let correctAttempts = 0;
+  let incorrectAttempts = 0;
+  const branchesCoveredSet = new Set();
+  const subtopicAgg = new Map();
+
+  for (const group of groupMap.values()) {
+    const aliasList = Array.from(group.aliasUids);
+    const anySolved = aliasList.some((uid) => solvedSet.has(uid));
+    let groupAttempted = anySolved;
+    let groupAttempts = 0;
+    let groupCorrect = 0;
+    let groupIncorrect = 0;
+
+    for (const uid of aliasList) {
+      const rawEntry = records[uid];
+      const normalized = rawEntry ? normalizeProgressEntry(rawEntry, solvedSet.has(uid)) : null;
+      if (normalized && (normalized.isAttempted || solvedSet.has(uid))) {
+        groupAttempted = true;
+        groupAttempts += normalized.attempts;
+        groupCorrect += normalized.correctAttempts;
+        groupIncorrect += normalized.incorrectAttempts;
+      }
+    }
+
+    if (!groupAttempted) {
+      continue;
+    }
+
+    attemptedQuestions += 1;
+    if (anySolved || aliasList.some((uid) => Boolean(records[uid]?.isSolved || records[uid]?.correct === true))) {
+      solvedQuestions += 1;
+    }
+    if (groupAttempts === 0 && anySolved) {
+      groupAttempts = 1;
+      groupCorrect = 1;
+    }
+    attemptedCount += groupAttempts;
+    correctAttempts += groupCorrect;
+    incorrectAttempts += groupIncorrect;
+
+    group.tracks.forEach((track) => branchesCoveredSet.add(track));
+
+    for (const st of group.subtopics.values()) {
+      const prev = subtopicAgg.get(st.slug) || {
+        slug: st.slug,
+        label: st.label,
+        attemptedQuestions: 0,
+        attemptedCount: 0,
+        correctAttempts: 0,
+        incorrectAttempts: 0,
+      };
+      prev.attemptedQuestions += 1;
+      prev.attemptedCount += groupAttempts;
+      prev.correctAttempts += groupCorrect;
+      prev.incorrectAttempts += groupIncorrect;
+      subtopicAgg.set(st.slug, prev);
+    }
+  }
+
+  const totalSubmissions = correctAttempts + incorrectAttempts;
+  const totalDistinct = groupMap.size;
+  const subtopics = Array.from(subtopicAgg.values())
+    .map((item) => {
+      const subTotal = item.correctAttempts + item.incorrectAttempts;
+      return {
+        ...item,
+        accuracyRate: subTotal > 0 ? item.correctAttempts / subTotal : 0,
+      };
+    })
+    .sort((a, b) => b.attemptedQuestions - a.attemptedQuestions || a.label.localeCompare(b.label));
+
+  return {
+    enabled: Boolean(allGateGaEnabled),
+    totalDistinct,
+    attemptedQuestions,
+    solvedQuestions,
+    attemptedCount,
+    correctAttempts,
+    incorrectAttempts,
+    accuracyRate: totalSubmissions > 0
+      ? correctAttempts / totalSubmissions
+      : (attemptedQuestions > 0 ? solvedQuestions / attemptedQuestions : 0),
+    coverageRate: totalDistinct > 0 ? solvedQuestions / totalDistinct : 0,
+    branchesCovered: Array.from(branchesCoveredSet).sort(),
+    subtopics,
+  };
+};
+
 export const buildWeakTopicInsights = ({
   questions = [],
   progressRecords,
   progressEntries,
   solvedQuestionIds = [],
   globalDifficultyService = null,
+  gaOverlayQuestions = null,
+  allGateGaEnabled = false,
   now = new Date(),
 } = {}) => {
   const subjectBuckets = new Map();
   const yearBuckets = new Map();
   const subtopicBuckets = new Map();
   const questionMetaByStorageKey = new Map();
+  const gaOverlayByAliasKey = new Map();
   const attemptDayMap = new Map();
   const reviewQueue = [];
   const difficultyQuestions = [];
@@ -695,6 +899,21 @@ export const buildWeakTopicInsights = ({
       .map((value) => String(value || "").trim())
       .filter(Boolean)
   );
+
+  const effectiveOverlayQuestions = Array.isArray(gaOverlayQuestions)
+    ? gaOverlayQuestions
+    : (typeof GaOverlayService?.isLoaded === "function" && GaOverlayService.isLoaded() ? GaOverlayService.questions : []);
+
+  (Array.isArray(effectiveOverlayQuestions) ? effectiveOverlayQuestions : []).forEach((overlayQ) => {
+    const meta = normalizeGaMetaFromQuestion(overlayQ);
+    if (!meta) return;
+    const aliasIds = collectQuestionAliasUids(overlayQ);
+    aliasIds.forEach((aliasUid) => {
+      if (aliasUid && !aliasUid.toUpperCase().startsWith("APT-")) {
+        gaOverlayByAliasKey.set(aliasUid, meta);
+      }
+    });
+  });
 
   const records = Array.isArray(progressRecords)
     ? Object.fromEntries(progressRecords)
@@ -806,11 +1025,6 @@ export const buildWeakTopicInsights = ({
       }
     });
 
-    if (normalizedEntry.durationMs > 0) {
-      totalDurationMs += normalizedEntry.durationMs;
-      timedAttemptCount += 1;
-    }
-
     let meta = questionMetaByStorageKey.get(trimmedKey);
     if (!meta) {
       const cseQ = typeof QuestionService?.getQuestionByUid === "function"
@@ -827,7 +1041,7 @@ export const buildWeakTopicInsights = ({
       const daQ = !cseQ && !isroQ && !aptQ && typeof DaQuestionService?.questionsByUid?.get === "function"
         ? DaQuestionService.questionsByUid.get(trimmedKey)
         : null;
-      const fallbackQ = cseQ || isroQ || aptQ || daQ;
+        const fallbackQ = cseQ || isroQ || aptQ || daQ;
       if (fallbackQ) {
         const rawSubject = fallbackQ.subjectSlug || fallbackQ.subject || "";
         const subjectSlug = (typeof QuestionService?.normalizeSubjectSlug === "function"
@@ -842,6 +1056,15 @@ export const buildWeakTopicInsights = ({
         const fallbackTitle = String(fallbackQ.title || "").trim() || null;
         meta = { subjectSlug, subjectLabel, subtopics, year, title: fallbackTitle };
         questionMetaByStorageKey.set(trimmedKey, meta);
+      } else {
+        const gaOverlayMeta = gaOverlayByAliasKey.get(trimmedKey)
+          || (typeof GaOverlayService?.isLoaded === "function" && GaOverlayService.isLoaded()
+            ? normalizeGaMetaFromQuestion(GaOverlayService.getQuestionByUid(trimmedKey))
+            : null);
+        if (gaOverlayMeta) {
+          meta = gaOverlayMeta;
+          questionMetaByStorageKey.set(trimmedKey, meta);
+        }
       }
     }
 
@@ -1054,6 +1277,13 @@ export const buildWeakTopicInsights = ({
         .slice(0, 10),
     },
     attemptedQuestionCount: attemptedQuestionKeySet.size,
+    allBranchGaSummary: buildAllBranchGaSummary({
+      questions,
+      overlayQuestions: effectiveOverlayQuestions,
+      records,
+      solvedSet,
+      allGateGaEnabled,
+    }),
   };
 };
 
@@ -1267,13 +1497,25 @@ export const loadWeakTopicInsights = async ({
     return buildWeakTopicInsights({ now });
   }
 
+  const allGateGaEnabled = typeof options?.allGateGaEnabled === "boolean"
+    ? options.allGateGaEnabled
+    : readAllGateGaEnabled(storage);
+
+  const hasCrossBranchGaActivity = [
+    ...Object.keys(rawProgressRecords || {}),
+    ...(Array.isArray(rawSolvedQuestionIds) ? rawSolvedQuestionIds : []),
+  ].some((uid) => /^(ec|ee|me|ce|pp:(ec|ee|me|ce)):/i.test(String(uid || "").trim()));
+
   const todayKey = toDateKey(now);
   const rawMockHistory = storage?.getItem?.("gateqa_mock_history_v1") || "";
   const mockHistoryStamp = rawMockHistory.length;
   const inputQuestionsCount = Array.isArray(passedQuestions || providedQuestions)
     ? (passedQuestions || providedQuestions).length
     : 0;
-  const cacheKey = `${Object.keys(rawProgressRecords).length}_${rawSolvedQuestionIds.length}_${mockHistoryStamp}_${inputQuestionsCount}_${todayKey}`;
+  const loadedOverlayCount = typeof GaOverlayService?.isLoaded === "function" && GaOverlayService.isLoaded()
+    ? GaOverlayService.questions.length
+    : 0;
+  const cacheKey = `${Object.keys(rawProgressRecords).length}_${rawSolvedQuestionIds.length}_${mockHistoryStamp}_${inputQuestionsCount}_${allGateGaEnabled ? 1 : 0}_${loadedOverlayCount}_${todayKey}`;
 
   if (cachedInsights && cachedInsightsKey === cacheKey) {
     return cachedInsights;
@@ -1429,6 +1671,22 @@ export const loadWeakTopicInsights = async ({
     }
   }
 
+  let gaOverlayQuestions = Array.isArray(options?.gaOverlayQuestions) ? options.gaOverlayQuestions : null;
+  if (!gaOverlayQuestions && (allGateGaEnabled || hasCrossBranchGaActivity || Boolean(options?.includeGaOverlay))) {
+    if (typeof GaOverlayService?.isLoaded === "function" && GaOverlayService.isLoaded() && Array.isArray(GaOverlayService.questions)) {
+      gaOverlayQuestions = GaOverlayService.questions;
+    } else if (typeof GaOverlayService?.init === "function") {
+      try {
+        const loadedOverlay = await GaOverlayService.init();
+        if (Array.isArray(loadedOverlay) && loadedOverlay.length > 0) {
+          gaOverlayQuestions = loadedOverlay;
+        }
+      } catch (gaErr) {
+        console.warn("[WeakTopicAnalyzer] GaOverlayService init warning:", gaErr?.message);
+      }
+    }
+  }
+
   let gds = null;
   if (fetchImpl) {
     try {
@@ -1444,6 +1702,8 @@ export const loadWeakTopicInsights = async ({
     progressRecords,
     solvedQuestionIds,
     globalDifficultyService: gds,
+    gaOverlayQuestions,
+    allGateGaEnabled,
     now,
   });
   const streakActivityDates = Array.isArray(insights.streakActivityDates)

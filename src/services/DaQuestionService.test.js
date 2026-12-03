@@ -154,4 +154,67 @@ describe("DaQuestionService", () => {
     expect(question.link).toContain("gateoverflow.in/523225/");
     expect(DaQuestionService.getAnswerForQuestion(question).answer).toBe("B");
   });
+
+  test("ensureAnswersLoaded fetches DA answers once and bypasses network when seeded", async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({
+        records_by_question_uid: {
+          "da:2026:set1:main:q29": { type: "NAT", answer: 42 },
+        },
+      }),
+    }));
+    global.fetch = fetchMock;
+
+    DaQuestionService.seedAnswers({ "da:2026:set1:main:q1": { type: "MCQ", answer: "B" } });
+    await DaQuestionService.ensureAnswersLoaded("da:2026:set1:main:q1");
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await DaQuestionService.ensureAnswersLoaded("da:2026:set1:main:q29");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(DaQuestionService.answersLoaded).toBe(true);
+    expect(DaQuestionService.loaded).toBe(false);
+  });
+
+  test("resolves da:YYYY:* deep links without calling DaQuestionService.init() or loading DA technical index", async () => {
+    const requestedUrls = [];
+    global.fetch = vi.fn(async (url) => {
+      requestedUrls.push(String(url));
+      if (String(url).endsWith("data/da/answers-by-question-uid-v1.json")) {
+        return {
+          ok: true,
+          json: async () => ({
+            records_by_question_uid: {
+              "da:2026:set1:main:q29": { answer_uid: "da:2026:set1:main:q29", type: "NAT", answer: 7.5 },
+            },
+          }),
+        };
+      }
+      if (String(url).endsWith("data/da/shards/2026.json")) {
+        return {
+          ok: true,
+          json: async () => ({
+            recordsByQuestionUid: {
+              "da:2026:set1:main:q29": {
+                question_uid: "da:2026:set1:main:q29",
+                title: "GATE DA 2026 | Question: 29",
+                question: "Compute the matrix trace.",
+                tags: ["gateda-2026", "linear-algebra", "nat"],
+              },
+            },
+          }),
+        };
+      }
+      throw new Error(`Unexpected DA init fetch: ${url}`);
+    });
+
+    const detail = await DaQuestionService.ensureQuestionDetail("da:2026:set1:main:q29");
+    expect(detail?.question_uid).toBe("da:2026:set1:main:q29");
+    expect(detail?.answerMeta?.answer).toBe(7.5);
+    expect(detail?.question).toContain("matrix trace");
+    expect(DaQuestionService.loaded).toBe(false);
+    expect(DaQuestionService.questions).toHaveLength(0);
+    expect(requestedUrls.some((u) => u.includes("manifest.json"))).toBe(false);
+    expect(requestedUrls.some((u) => u.includes("search-index.json"))).toBe(false);
+  });
 });

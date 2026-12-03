@@ -33,6 +33,7 @@ import { readPracticeShuffleEnabled } from "../utils/practicePreference";
 import { getDisplayQuestionTypeLabel, MTA_EXPLANATION_TEXT } from "../utils/questionType";
 import { isDaQuestion as isDaQuestionByMetadata, isIsroQuestion as isIsroQuestionByMetadata, isItQuestion, getQuestionTrack } from "../utils/examTrack";
 import { normalizeBranchQuestionUid } from "../utils/branchQuestionIdentity";
+import { getDistinctOtherSourcePapers } from "../utils/gaOverlayHydrator";
 import { useTheme } from "../utils/theme";
 
 const isUnavailableQuestionDetailError = (error) => (
@@ -64,11 +65,13 @@ const SolvePage = ({
 
   const {
     filteredQuestions,
+    practiceFilteredQuestions,
     isInitialized,
     questionService = QuestionService,
     aptitudeEnabled = false,
     aptitudeLoading = false,
   } = useFilterState();
+  const activeFilteredQuestions = practiceFilteredQuestions ?? filteredQuestions;
   const { getQuestionById, isQuestionSolved, isQuestionBookmarked, toggleBookmark, getQuestionProgressId } = useFilterActions();
   const {
     sessionMode,
@@ -89,7 +92,10 @@ const SolvePage = ({
   const isAptitudeQuestion = questionUid.startsWith("APT-");
   const activeSearch = location.search;
   const hasExploreContext = Boolean(activeSearch);
-  const questionExistsInFilteredPool = filteredQuestions.some((question) => question.question_uid === questionUid);
+  const questionExistsInFilteredPool = activeFilteredQuestions.some((question) => (
+    question.question_uid === questionUid
+    || (Array.isArray(question.alias_uids) && question.alias_uids.includes(questionUid))
+  ));
   const navigationState = useMemo(() => getNavigationState(questionUid), [getNavigationState, questionUid]);
   const sessionContainsQuestion = sessionQueue.includes(questionUid);
 
@@ -118,7 +124,7 @@ const SolvePage = ({
       // If we have an explore context and this question exists in the filtered pool,
       // verify the session pool size matches the filtered pool before keeping it.
       if (hasExploreContext && questionExistsInFilteredPool) {
-        const poolMatchesSession = sourceQuestionUids.length === filteredQuestions.length;
+        const poolMatchesSession = sourceQuestionUids.length === activeFilteredQuestions.length;
         if (poolMatchesSession) {
           setCurrentQuestionUid(questionUid);
           return;
@@ -134,9 +140,9 @@ const SolvePage = ({
     // 2. Filtered context from Explore page (e.g. ?subjects=algorithms)
     if (hasExploreContext && questionExistsInFilteredPool) {
       if (isShuffle) {
-        startRandomSession(filteredQuestions, questionUid);
+        startRandomSession(activeFilteredQuestions, questionUid);
       } else {
-        startOrderedSession(filteredQuestions, questionUid);
+        startOrderedSession(activeFilteredQuestions, questionUid);
       }
       return;
     }
@@ -144,15 +150,17 @@ const SolvePage = ({
     // 3. Standalone direct question URL (no explore search parameters)
     const track = getQuestionTrack(indexedQuestion);
     const isBranchQuestion = ["ec", "ee", "me", "ce"].includes(track);
-    const activeService = isIsroQuestion(indexedQuestion)
-      ? IsroQuestionService
-      : isDaQuestion(indexedQuestion)
-        ? DaQuestionService
-        : isAptitudeQuestion
-          ? AptitudeQuestionService
-          : isBranchQuestion
-            ? BranchQuestionService
-            : questionService;
+    const activeService = indexedQuestion._isGaOverlay
+      ? null
+      : isIsroQuestion(indexedQuestion)
+        ? IsroQuestionService
+        : isDaQuestion(indexedQuestion)
+          ? DaQuestionService
+          : isAptitudeQuestion
+            ? AptitudeQuestionService
+            : isBranchQuestion
+              ? BranchQuestionService
+              : questionService;
 
     const paperQuestions = typeof activeService?.getQuestionsByYearSet === "function"
       && (indexedQuestion.yearSetKey || indexedQuestion.exam?.year)
@@ -161,8 +169,8 @@ const SolvePage = ({
 
     const seedQuestions = paperQuestions.length > 1
       ? paperQuestions
-      : filteredQuestions.length > 1
-        ? filteredQuestions
+      : activeFilteredQuestions.length > 1
+        ? activeFilteredQuestions
         : [indexedQuestion];
 
     if (isShuffle && typeof startRandomSession === "function") {
@@ -171,7 +179,7 @@ const SolvePage = ({
       startOrderedSession(seedQuestions, questionUid);
     }
   }, [
-    filteredQuestions,
+    activeFilteredQuestions,
     hasExploreContext,
     indexedQuestion,
     isAptitudeQuestion,
@@ -210,6 +218,30 @@ const SolvePage = ({
 
       const loadStandaloneQuestion = async () => {
         try {
+          const isGaCapableUid = /^(?:pp:)?(?:ec|ee|me|ce):\d+:ga:/i.test(questionUid)
+            || /^pp:(?:ec|ee|me|ce):\d+:q(?:5[6-9]|6[0-5])\b/i.test(questionUid)
+            || /^da:\d+:main:q(?:[1-9]|10)$/i.test(questionUid)
+            || /^go:/i.test(questionUid);
+
+          if (isGaCapableUid) {
+            try {
+              const { GaOverlayService } = await import("../services/GaOverlayService");
+              await GaOverlayService.init();
+              const gaEntry = GaOverlayService.getQuestionByUid(questionUid);
+              if (gaEntry) {
+                const gaDetail = await GaOverlayService.ensureQuestionDetail(questionUid);
+                if (gaDetail && active) {
+                  setResolvedQuestion(gaDetail);
+                  setQuestionDetailError("");
+                  setIsQuestionDetailLoading(false);
+                  return;
+                }
+              }
+            } catch {
+              // Fall through to enrolled branch / service shard resolution
+            }
+          }
+
           const branchMatch = questionUid.match(/^(?:pp:)?([a-z]+):(\d+):(?:(ga):)?q(\d+)(?:-s(\d+))?/i);
           if (branchMatch) {
             const [, branch, year, isGa, qNum, set = "1"] = branchMatch;
@@ -304,18 +336,19 @@ const SolvePage = ({
 
     const questionTrack = getQuestionTrack(indexedQuestion);
     const isBranchQuestion = ["ec", "ee", "me", "ce"].includes(questionTrack);
-    const detailService = isIsroQuestion(indexedQuestion)
-      ? IsroQuestionService
-      : isDaQuestion(indexedQuestion)
-        ? DaQuestionService
-        : isAptitudeQuestion
-          ? AptitudeQuestionService
-          : isBranchQuestion
-            ? BranchQuestionService
-            : questionService;
+    const detailPromise = indexedQuestion._isGaOverlay
+      ? import("../services/GaOverlayService").then(({ GaOverlayService }) => GaOverlayService.ensureQuestionDetail(indexedQuestion))
+      : (isIsroQuestion(indexedQuestion)
+        ? IsroQuestionService
+        : isDaQuestion(indexedQuestion)
+          ? DaQuestionService
+          : isAptitudeQuestion
+            ? AptitudeQuestionService
+            : isBranchQuestion
+              ? BranchQuestionService
+              : questionService).ensureQuestionDetail(indexedQuestion);
 
-    detailService
-      .ensureQuestionDetail(indexedQuestion)
+    detailPromise
       .then((questionDetail) => {
         if (!active) {
           return;
@@ -641,6 +674,26 @@ const SolvePage = ({
           className="inline-flex min-h-[24px] sm:min-h-[26px] items-center rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] px-2 py-0.5 text-[11px] sm:text-xs font-semibold text-[color:var(--color-text)]"
         >
           {yearSetText}
+        </span>
+      );
+    }
+
+    const otherSourcePapers = getDistinctOtherSourcePapers(targetQuestion);
+    if (otherSourcePapers.length > 0) {
+      const otherLabels = otherSourcePapers
+        .map((sp) => sp?.label || "")
+        .filter(Boolean);
+      const previewText = otherLabels.length > 0
+        ? `Also asked in: ${otherLabels.slice(0, 2).join(", ")}${otherLabels.length > 2 ? ` +${otherLabels.length - 2}` : ""}`
+        : `${otherSourcePapers.length} papers`;
+      chips.push(
+        <span
+          key="ga-provenance"
+          data-testid="ga-provenance-chip"
+          title={otherLabels.join(" • ")}
+          className="inline-flex min-h-[24px] sm:min-h-[26px] items-center rounded-md border border-indigo-300/60 dark:border-indigo-700/60 bg-indigo-50/70 dark:bg-indigo-950/40 px-2 py-0.5 text-[11px] sm:text-xs font-medium text-indigo-700 dark:text-indigo-300"
+        >
+          {previewText}
         </span>
       );
     }

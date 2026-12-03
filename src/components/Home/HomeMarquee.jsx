@@ -1,37 +1,36 @@
 import React, { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FiUser, FiZap } from "react-icons/fi";
-import { PROFILE_ROUTE } from "../../utils/routes";
+import { INSIGHTS_ROUTE, PRACTICE_ROUTE, PROFILE_ROUTE, TRACKER_ROUTE } from "../../utils/routes";
 
 /**
- * High-value platform announcements highlighting multi-branch availability,
- * authentic solution coverage, and the profile configuration hub.
+ * Simple, friendly platform announcements written in plain language.
+ * No counts, numbers, or technical jargon so the strip stays easy to read.
  */
 export const MARQUEE_UPDATES = [
   {
-    id: "multi-branch",
-    badge: "New Branches",
-    text: "GATE EC, EE, ME & CE now live alongside CS & DA",
-    route: PROFILE_ROUTE,
-  },
-
-  {
-    id: "profile-hub",
-    badge: "Profile Hub",
-    text: "Personalize your 1–2 preparation disciplines & backup progress",
-    route: PROFILE_ROUTE,
+    id: "all-branch-ga",
+    badge: "All Branches",
+    text: "Every branch now shares the same General Aptitude practice questions, so you never solve the same one twice.",
+    route: `${PRACTICE_ROUTE}?gaBranches=cse,da,ec,ee,me,ce`,
   },
   {
-    id: "discipline-switching",
-    badge: "Multi-Discipline",
-    text: "Switch primary & secondary disciplines anytime from Profile",
-    route: PROFILE_ROUTE,
+    id: "ga-pillars",
+    badge: "Clear Topics",
+    text: "General Aptitude is neatly grouped into simple topics, making it easy to revise one subject at a time.",
+    route: `${PRACTICE_ROUTE}?subjects=ga`,
   },
   {
-    id: "offline-sync",
-    badge: "Zero Friction",
-    text: "100% offline practice with automatic additive cloud sync",
-    route: PROFILE_ROUTE,
+    id: "unified-ga-progress",
+    badge: "Progress Together",
+    text: "Solve a General Aptitude question once and your progress follows you everywhere, without changing your chosen branches.",
+    route: TRACKER_ROUTE,
+  },
+  {
+    id: "offline-ga",
+    badge: "Works Offline",
+    text: "Practice General Aptitude smoothly even without internet, and keep it separate from Special Aptitude.",
+    route: INSIGHTS_ROUTE,
   },
 ];
 
@@ -70,7 +69,7 @@ export default function HomeMarquee() {
     <div
       className={`home-marquee-strip ${isPaused ? "home-marquee-strip--paused" : ""}`}
       role="region"
-      aria-label="Platform Updates — Multi-branch support and Profile introduced"
+      aria-label="Platform updates and announcements"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}

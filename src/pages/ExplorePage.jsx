@@ -47,20 +47,37 @@ const ExplorePage = ({
     navigate(HOME_ROUTE);
   }, [navigate]);
 
-  const { filteredQuestions, filters, isInitialized, structuredTags, totalQuestions, allQuestions } = useFilterState();
-  const { isQuestionSolved, isQuestionBookmarked, clearFilters } = useFilterActions();
+  const {
+    filteredQuestions,
+    practiceFilteredQuestions,
+    filters,
+    isInitialized,
+    structuredTags,
+    practiceStructuredTags,
+    totalQuestions,
+    practiceTotalQuestions,
+    allQuestions,
+    practiceQuestions,
+    gaOverlayEnabled,
+    gaOverlayError,
+  } = useFilterState();
+  const { isQuestionSolved, isQuestionBookmarked, clearFilters, retryGaOverlay } = useFilterActions();
+  const activeFilteredQuestions = practiceFilteredQuestions ?? filteredQuestions;
+  const activeAllQuestions = practiceQuestions ?? allQuestions;
+  const activeStructuredTags = practiceStructuredTags ?? structuredTags;
+  const activeTotalQuestions = practiceTotalQuestions ?? totalQuestions;
   const { startRandomSession, startOrderedSession } = useSession();
 
   const [shufflePractice, setShufflePractice] = usePracticeShuffleEnabled();
   const [applyFiltersToPractice, setApplyFiltersToPractice] = usePracticeApplyFiltersEnabled();
 
-  const totalPages = Math.max(1, Math.ceil(filteredQuestions.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(activeFilteredQuestions.length / PAGE_SIZE));
   const requestedPage = parsePageParam(location.search, 1);
   const currentPage = Math.min(requestedPage, totalPages);
   const startIndex = (currentPage - 1) * PAGE_SIZE;
   const pagedQuestions = useMemo(
-    () => filteredQuestions.slice(startIndex, startIndex + PAGE_SIZE),
-    [filteredQuestions, startIndex]
+    () => activeFilteredQuestions.slice(startIndex, startIndex + PAGE_SIZE),
+    [activeFilteredQuestions, startIndex]
   );
 
   useEffect(() => {
@@ -248,7 +265,7 @@ const ExplorePage = ({
   }, [handleOpenFilters]);
 
   const handleOpenQuestion = useCallback((question) => {
-    const pool = applyFiltersToPractice ? filteredQuestions : (allQuestions.length > 0 ? allQuestions : filteredQuestions);
+    const pool = applyFiltersToPractice ? activeFilteredQuestions : (activeAllQuestions.length > 0 ? activeAllQuestions : activeFilteredQuestions);
     const sessionMode = shufflePractice ? "random" : "ordered";
     if (sessionMode === "random") {
       startRandomSession(pool, question.question_uid);
@@ -269,9 +286,9 @@ const ExplorePage = ({
     });
   }, [
     applyFiltersToPractice,
-    allQuestions,
+    activeAllQuestions,
     currentPage,
-    filteredQuestions,
+    activeFilteredQuestions,
     location.search,
     navigate,
     shufflePractice,
@@ -283,26 +300,26 @@ const ExplorePage = ({
     if (!isInitialized) {
       return "Preparing question bank...";
     }
-    if (filteredQuestions.length === 0) {
+    if (activeFilteredQuestions.length === 0) {
       return "No questions match the current filters.";
     }
     const rangeStart = startIndex + 1;
-    const rangeEnd = Math.min(startIndex + PAGE_SIZE, filteredQuestions.length);
-    return `Showing ${rangeStart}-${rangeEnd} of ${filteredQuestions.length} · ${totalQuestions} total questions`;
-  }, [filteredQuestions.length, isInitialized, startIndex, totalQuestions]);
+    const rangeEnd = Math.min(startIndex + PAGE_SIZE, activeFilteredQuestions.length);
+    return `Showing ${rangeStart}-${rangeEnd} of ${activeFilteredQuestions.length} · ${activeTotalQuestions} total questions`;
+  }, [activeFilteredQuestions.length, activeTotalQuestions, isInitialized, startIndex]);
 
   const activeFilterCount = useMemo(() => {
     const selectedTypes = Array.isArray(filters.selectedTypes) ? filters.selectedTypes : [];
-    const availableTypes = Array.isArray(structuredTags?.questionTypes) && structuredTags.questionTypes.length > 0
-      ? structuredTags.questionTypes
+    const availableTypes = Array.isArray(activeStructuredTags?.questionTypes) && activeStructuredTags.questionTypes.length > 0
+      ? activeStructuredTags.questionTypes
       : ["MCQ", "MSQ", "NAT"];
-    const hideYearFilters = Boolean(structuredTags?.hideYearFilters);
+    const hideYearFilters = Boolean(activeStructuredTags?.hideYearFilters);
     const hasSearchQuery = String(filters.searchQuery || "").trim() !== "";
     const hasYearRange = Array.isArray(filters.yearRange)
       && filters.yearRange.length === 2
       && (
-        Number(filters.yearRange[0]) !== Number(structuredTags?.minYear)
-        || Number(filters.yearRange[1]) !== Number(structuredTags?.maxYear)
+        Number(filters.yearRange[0]) !== Number(activeStructuredTags?.minYear)
+        || Number(filters.yearRange[1]) !== Number(activeStructuredTags?.maxYear)
       );
     const hasProgressFilter = Boolean(
       filters.hideSolved
@@ -314,6 +331,7 @@ const ExplorePage = ({
       filters.selectedYearSets.length > 0,
       filters.selectedSubjects.length > 0,
       filters.selectedSubtopics.length > 0,
+      (filters.selectedGaBranches?.length || 0) > 0,
       selectedTypes.length > 0 && selectedTypes.length < availableTypes.length,
       !hideYearFilters && hasYearRange,
       hasProgressFilter,
@@ -322,6 +340,7 @@ const ExplorePage = ({
   }, [
     filters.hideSolved,
     filters.searchQuery,
+    filters.selectedGaBranches?.length,
     filters.selectedSubtopics.length,
     filters.selectedSubjects.length,
     filters.selectedTypes,
@@ -329,10 +348,10 @@ const ExplorePage = ({
     filters.showOnlyBookmarked,
     filters.showOnlySolved,
     filters.yearRange,
-    structuredTags?.hideYearFilters,
-    structuredTags?.maxYear,
-    structuredTags?.minYear,
-    structuredTags?.questionTypes,
+    activeStructuredTags?.hideYearFilters,
+    activeStructuredTags?.maxYear,
+    activeStructuredTags?.minYear,
+    activeStructuredTags?.questionTypes,
   ]);
 
   // Synchronize: if filters become active while applyFiltersToPractice is OFF,
@@ -376,8 +395,8 @@ const ExplorePage = ({
 
   const handleStartFilteredPractice = useCallback(() => {
     const pool = applyFiltersToPractice
-      ? filteredQuestions
-      : (allQuestions.length > 0 ? allQuestions : filteredQuestions);
+      ? activeFilteredQuestions
+      : (activeAllQuestions.length > 0 ? activeAllQuestions : activeFilteredQuestions);
 
     if (!pool.length) {
       return;
@@ -411,10 +430,10 @@ const ExplorePage = ({
     });
   }, [
     activeFilterCount,
-    allQuestions,
+    activeAllQuestions,
     applyFiltersToPractice,
     currentPage,
-    filteredQuestions,
+    activeFilteredQuestions,
     location.search,
     navigate,
     shufflePractice,
@@ -486,7 +505,7 @@ const ExplorePage = ({
                 <button
                   type="button"
                   onClick={handleStartFilteredPractice}
-                  disabled={!filteredQuestions.length}
+                  disabled={!activeFilteredQuestions.length}
                   aria-label={quickStartLabel}
                   className="inline-flex min-h-[36px] sm:min-h-[36px] flex-1 sm:flex-initial items-center justify-center gap-1.5 sm:gap-2 rounded-xl bg-[color:var(--color-primary)] px-3 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white shadow-[var(--shadow-soft)] transition hover:bg-[color:var(--color-primary-hover)] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:cursor-not-allowed disabled:opacity-50 min-w-0"
                 >
@@ -567,10 +586,10 @@ const ExplorePage = ({
                         ? "border-[color:var(--color-warning-border)] bg-[color:var(--color-warning-soft)] text-[color:var(--color-warning-text)]"
                         : "border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] text-[color:var(--color-text-muted)]"
                     }`}
-                    title={applyFiltersToPractice ? `Practicing ${filteredQuestions.length} filtered questions — click to practice all` : `Practicing all ${allQuestions.length} questions — click to restrict to filters`}
+                    title={applyFiltersToPractice ? `Practicing ${activeFilteredQuestions.length} filtered questions — click to practice all` : `Practicing all ${activeAllQuestions.length} questions — click to restrict to filters`}
                   >
                     <FaFilter className="text-[10px]" aria-hidden="true" />
-                    {applyFiltersToPractice ? `Filters applied (${filteredQuestions.length})` : `All questions (${allQuestions.length})`}
+                    {applyFiltersToPractice ? `Filters applied (${activeFilteredQuestions.length})` : `All questions (${activeAllQuestions.length})`}
                   </button>
                 )}
               </div>
@@ -596,6 +615,19 @@ const ExplorePage = ({
             </div>
           </header>
 
+          {gaOverlayEnabled && gaOverlayError ? (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-card)] border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900 shadow-[var(--shadow-soft)]">
+              <span className="font-medium">Could not load Unified GATE General Aptitude ({gaOverlayError}). Showing enrolled branch questions.</span>
+              <button
+                type="button"
+                onClick={retryGaOverlay}
+                className="inline-flex min-h-[32px] items-center rounded-lg border border-amber-300 bg-white px-3 py-1 font-semibold text-amber-900 transition hover:bg-amber-100"
+              >
+                Retry
+              </button>
+            </div>
+          ) : null}
+
           {error ? (
             <div className="rounded-[var(--radius-card)] border border-rose-200 bg-rose-50 p-6 text-center shadow-[var(--shadow-soft)]">
               <p className="text-sm font-medium text-rose-800">{error}</p>
@@ -615,7 +647,7 @@ const ExplorePage = ({
                 textClassName="text-sm font-medium text-[color:var(--color-text-muted)]"
               />
             </div>
-          ) : filteredQuestions.length === 0 ? (
+          ) : activeFilteredQuestions.length === 0 ? (
             <div className="rounded-[var(--radius-card)] border border-dashed border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 sm:p-10 text-center shadow-[var(--shadow-soft)] space-y-4">
               <div>
                 <h2 className="text-xl font-semibold text-[color:var(--color-text)]">No questions match these filters.</h2>

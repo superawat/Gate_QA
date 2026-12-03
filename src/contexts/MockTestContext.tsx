@@ -654,7 +654,8 @@ const updateQuestionStateForResponse = (prevStates, uid, response, questionMetaB
 };
 
 export const MockTestProvider = ({ children }) => {
-  const { allQuestions } = useFilterState();
+  const { allQuestions, mockEligibleQuestions } = useFilterState();
+  const baseMockQuestions = mockEligibleQuestions ?? allQuestions;
   const { markQuestionsSolved } = useFilterActions();
   const [catalog, setCatalog] = useState(() => MockCatalogService.catalog);
   const [catalogLoading, setCatalogLoading] = useState(() => !MockCatalogService.loaded);
@@ -739,8 +740,8 @@ export const MockTestProvider = ({ children }) => {
     [aptitudeQuestions]
   );
   const mockQuestionPool = useMemo(
-    () => normalizeQuestionList([...allQuestions, ...aptitudeQuestions, ...daQuestions, ...branchQuestions]),
-    [allQuestions, aptitudeQuestions, daQuestions, branchQuestions]
+    () => normalizeQuestionList([...baseMockQuestions, ...aptitudeQuestions, ...daQuestions, ...branchQuestions]),
+    [baseMockQuestions, aptitudeQuestions, daQuestions, branchQuestions]
   );
   const fallbackQuestionMetaByUid = useMemo(
     () => buildFallbackMockMetaByUid(mockQuestionPool),
@@ -1295,7 +1296,7 @@ export const MockTestProvider = ({ children }) => {
         : restoreFromLegacyPayload(rawAttempt, byUid);
 
       if (!restored.ok) {
-        const canRetryLoading = restored.retry && (isCatalogPending || allQuestions.length === 0);
+        const canRetryLoading = restored.retry && (isCatalogPending || baseMockQuestions.length === 0);
         if (canRetryLoading) {
           hasAttemptRestoreRun.current = false;
           return;
@@ -1341,7 +1342,7 @@ export const MockTestProvider = ({ children }) => {
       setAttemptError("Attempt could not be restored. Please restart the test.");
     }
   }, [
-    allQuestions.length,
+    baseMockQuestions.length,
     aptitudeMockLoading,
     catalogError,
     catalogLoading,

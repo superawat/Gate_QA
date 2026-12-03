@@ -119,10 +119,29 @@ export interface QuestionRow {
   normalizedOptions?: QuestionOption[];
   answerMeta?: AnswerRecord;
   exam?: QuestionExamMeta;
-  track?: 'cse' | 'da' | 'it' | 'isro' | null;
+  track?: 'cse' | 'da' | 'it' | 'isro' | 'ec' | 'ee' | 'me' | 'ce' | null;
   yearSetKey?: string | null;
   yearSetIdentity?: string | null;
   yearSetLabel?: string | null;
+  legacy_uid?: string | null;
+  group_key?: string;
+  alias_uids?: string[];
+  alias_streams?: Record<string, 'standard' | 'da' | 'both'>;
+  source_track?: string;
+  source_tracks?: string[];
+  source_papers?: Array<{
+    track: string;
+    year: number;
+    set: number | null;
+    yearSetIdentity: string;
+    uid: string;
+    number: number;
+    label: string;
+  }>;
+  sourceSubjectSlug?: string;
+  detailSource?: 'branch-shard' | 'da-shard' | 'cse-shard';
+  number?: number;
+  _isGaOverlay?: boolean;
   subtopics?: QuestionSubtopic[];
   taxonomy?: QuestionTaxonomy;
   tags?: string[];
@@ -252,6 +271,7 @@ export interface StructuredTags {
 
 export interface FilterStateShape {
   structuredTags?: StructuredTags;
+  practiceStructuredTags?: StructuredTags;
   filters?: Partial<FilterSelectionState>;
   includeCse?: boolean;
   includeDa?: boolean;
@@ -263,17 +283,26 @@ export interface FilterStateShape {
   aptitudeLoading?: boolean;
   aptitudeError?: string;
   aptitudeEnabled?: boolean;
+  allGateGaEnabled?: boolean;
+  gaOverlayEnabled?: boolean;
+  gaOverlayLoading?: boolean;
+  gaOverlayError?: string;
   filteredQuestions?: QuestionRow[];
+  practiceFilteredQuestions?: QuestionRow[];
   totalQuestions?: number;
+  practiceTotalQuestions?: number;
   solvedCount?: number;
   progressPercentage?: number;
   allQuestions?: QuestionRow[];
+  practiceQuestions?: QuestionRow[];
   [key: string]: unknown;
 }
 
 export interface FilterActionsShape {
   updateFilters: (nextFilters: FilterUpdate) => void;
   clearFilters?: () => void;
+  retryGaOverlay?: () => void;
+  setAllGateGaEnabled?: (value: boolean | ((prev: boolean) => boolean)) => void;
   setHideSolved?: (value: boolean) => void;
   setShowOnlySolved?: (value: boolean) => void;
   setShowOnlyBookmarked?: (value: boolean) => void;

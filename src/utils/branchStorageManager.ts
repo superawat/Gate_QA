@@ -35,10 +35,11 @@ export function isUrlForDeselectedBranch(
   if (!url || !deselectedBranch) return false;
   const lowerUrl = url.toLowerCase();
 
-  // General Aptitude and shared shell assets are universal - never purge
+  // General Aptitude, unified cross-branch GA overlay, and shared shell assets are universal - never purge
   if (
     lowerUrl.includes("aptitude") ||
     lowerUrl.includes("/apt-") ||
+    lowerUrl.includes("/data/ga/") ||
     lowerUrl.includes("manifest") ||
     lowerUrl.includes("index.html") ||
     lowerUrl.includes("logo")

@@ -18,10 +18,23 @@ export class AnswerService {
   static answersByQuestionUid: AnswerRecordMap = {};
   static answersByUid: Record<string, AnswerRecord> = {};
   static answersByExamUid: Record<string, AnswerRecord> = {};
+  static overlayAnswersByQuestionUid: AnswerRecordMap = {};
   static unsupportedQuestionUids: Set<string> = new Set();
   static loaded: boolean = false;
   static loadError: string = "";
   static listeners: Set<() => void> = new Set();
+
+  static registerOverlayAnswers(records: AnswerRecordMap = {}): void {
+    if (!records || typeof records !== "object") {
+      return;
+    }
+    Object.assign(this.overlayAnswersByQuestionUid, records);
+    this.notifyListeners();
+  }
+
+  static clearOverlayAnswers(): void {
+    this.overlayAnswersByQuestionUid = {};
+  }
 
   static subscribe(fn: () => void): () => void {
     this.listeners.add(fn);
@@ -248,6 +261,25 @@ export class AnswerService {
     const examUid = identity.examUid;
     if (examUid && this.answersByExamUid[examUid]) {
       return this.answersByExamUid[examUid];
+    }
+
+    const overlayCandidates = [questionUid, identity.rawQuestionUid].filter(
+      (val): val is string => Boolean(val),
+    );
+    for (const candidate of overlayCandidates) {
+      const overlayRecord = this.overlayAnswersByQuestionUid[candidate];
+      if (overlayRecord) {
+        return {
+          answer_uid: overlayRecord.answer_uid || `ga:${candidate}`,
+          type: String(overlayRecord.type || question.type || "MCQ").trim().toUpperCase(),
+          answer: overlayRecord.answer ?? null,
+          tolerance: overlayRecord.tolerance ?? null,
+          source: overlayRecord.source ?? { kind: "ga_overlay" },
+          ...(overlayRecord.is_defective ? { is_defective: true } : {}),
+          ...(overlayRecord.defective_reason ? { defective_reason: overlayRecord.defective_reason } : {}),
+          ...(overlayRecord.status ? { status: overlayRecord.status } : {}),
+        } as AnswerRecord;
+      }
     }
 
     if (embeddedAnswer && embeddedAnswer.answer != null) {

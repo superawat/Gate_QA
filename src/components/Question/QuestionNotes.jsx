@@ -30,6 +30,42 @@ const readAllNotes = () => {
   }
 };
 
+const parseTimestampMs = (value) => {
+  if (!value) return NaN;
+  const parsed = Date.parse(String(value));
+  return Number.isFinite(parsed) ? parsed : NaN;
+};
+
+const pickPreferredNote = (candidate, current) => {
+  const candidateText = candidate.text.trim();
+  if (!candidateText) return current;
+  if (!current || !current.text.trim()) return candidate;
+
+  const candidateMs = parseTimestampMs(candidate.updatedAt);
+  const currentMs = parseTimestampMs(current.updatedAt);
+  const candidateHasTime = Number.isFinite(candidateMs);
+  const currentHasTime = Number.isFinite(currentMs);
+
+  if (candidateHasTime && currentHasTime && candidateMs !== currentMs) {
+    return candidateMs > currentMs ? candidate : current;
+  }
+  if (candidateHasTime !== currentHasTime) {
+    return candidateHasTime ? candidate : current;
+  }
+  return candidateText.length > current.text.trim().length ? candidate : current;
+};
+
+const resolveBestNoteForKeys = (allNotes, keys) => {
+  let best = null;
+  for (const key of keys) {
+    const normalized = normalizeNote(allNotes[key]);
+    if (normalized.text.trim()) {
+      best = pickPreferredNote(normalized, best);
+    }
+  }
+  return best || { text: "", updatedAt: "" };
+};
+
 const writeAllNotes = (notes) => {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
@@ -40,6 +76,7 @@ const writeAllNotes = (notes) => {
 
 function QuestionNotes({
   storageKey,
+  aliasStorageKeys = [],
   isEditing: externalIsEditing,
   setIsEditing: setExternalIsEditing,
   onHasNoteChange,
@@ -57,6 +94,14 @@ function QuestionNotes({
     }
   };
 
+  const lookupKeysString = Array.from(
+    new Set(
+      [storageKey, ...(Array.isArray(aliasStorageKeys) ? aliasStorageKeys : [])]
+        .map((key) => String(key || "").trim())
+        .filter(Boolean)
+    )
+  ).join("\n");
+
   useEffect(() => {
     if (!storageKey) {
       setNote("");
@@ -66,13 +111,14 @@ function QuestionNotes({
       return;
     }
 
-    const existingNote = normalizeNote(readAllNotes()[storageKey]);
+    const keys = lookupKeysString ? lookupKeysString.split("\n") : [storageKey];
+    const existingNote = resolveBestNoteForKeys(readAllNotes(), keys);
     const noteExists = Boolean(existingNote.text);
     setNote(existingNote.text);
     setHasNote(noteExists);
     onHasNoteChange?.(noteExists);
     setIsEditing(false);
-  }, [storageKey]);
+  }, [storageKey, lookupKeysString]);
 
   const saveNote = () => {
     const notes = readAllNotes();

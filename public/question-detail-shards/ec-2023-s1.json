@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-04T10:23:27.295Z",
+  "generatedAt": "2026-12-02T09:23:28.668Z",
   "shardKey": "ec-2023-s1",
   "yearSetKey": "ec-2023-s1",
   "yearSetIdentity": "ec:2023:set-1",
@@ -2761,8 +2761,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "General Aptitude - Numerical Ability",
-        "markdown": "The given function is odd function.\n\n\nProperty of odd function.\n\n\n\n$F(-x)=-f(x)$\n\n\nTherefore, option (B) is an odd function.\n\nTherefore, the correct answer is **A**."
+        "concept": "Quantitative Aptitude - Even Symmetry of Functions & Graphical Behavior",
+        "markdown": "### 1. Symmetry Inspection from the Plot\nThe plotted graph is symmetric about the vertical $y$-axis ($f(-x) = f(x)$), vanishes at $x = 0$ ($f(0) = 0$), remains non-negative everywhere, and decays exponentially as $|x| \\to \\infty$. Thus, $f(x)$ must be an **even** non-negative function.\n\n---\n\n### 2. Testing Candidate Functions\n- **Option A ($f(x) = x^2 2^{-|x|}$):** Since $(-x)^2 = x^2$ and $|-x| = |x|$, $f(-x) = f(x)$ (**even**). Also $f(0) = 0$, $f(x) \\ge 0$, peaks near $|x| = 2/\\ln 2 \\approx 2.88$, and decays to $0$ as $|x| \\to \\infty$. **Matches the graph.**\n- **Option B ($f(x) = x 2^{-|x|}$):** Odd function ($f(-x) = -f(x)$), negative for $x < 0$. Fails.\n- **Option C ($f(x) = |x| 2^{-x}$):** Unbounded as $x \\to -\\infty$ ($|x|2^{-x} \\to +\\infty$). Fails.\n- **Option D ($f(x) = x 2^{-x}$):** Unbounded and negative for $x < 0$. Fails.\n\nTherefore, the correct answer is **Option A ($f(x)=x^{2} 2^{-|x|}$)**.",
+        "images": []
       }
     },
     "ec:2023:ga:q8": {

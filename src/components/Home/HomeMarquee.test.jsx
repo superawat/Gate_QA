@@ -10,35 +10,42 @@ vi.mock("react-router-dom", () => ({
   useNavigate: () => navigateMock,
 }));
 
-import HomeMarquee from "./HomeMarquee";
+import HomeMarquee, { MARQUEE_UPDATES } from "./HomeMarquee";
 
 describe("HomeMarquee", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  test("renders WHAT'S NEW label and platform announcement items", () => {
+  test("renders WHAT'S NEW label and plain-language announcement items", () => {
     render(<HomeMarquee />);
 
     expect(screen.getByText("WHAT'S NEW")).toBeTruthy();
-    expect(screen.getAllByText(/New Branches:/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Profile Hub:/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/All Branches:/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Clear Topics:/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Progress Together:/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Works Offline:/i).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: "Open Profile and Disciplines" })).toBeTruthy();
     expect(screen.getAllByText("Profile").length).toBeGreaterThan(0);
-
-    // Verify removed elements: 100% Solutions, ISRO CS, Explore all
-    expect(screen.queryByText(/100% Solutions/i)).toBeNull();
-    expect(screen.queryByText("ISRO CS")).toBeNull();
-    expect(screen.queryByRole("button", { name: /Explore all/i })).toBeNull();
   });
 
-  test("clicking an announcement chip navigates to profile route", () => {
+  test("keeps announcement copy free of numbers and stats", () => {
+    MARQUEE_UPDATES.forEach((item) => {
+      expect(item.text).not.toMatch(/\d/);
+      expect(item.badge).not.toMatch(/\d/);
+    });
+  });
+
+  test("clicking an announcement chip navigates to its helpful feature route", () => {
     render(<HomeMarquee />);
 
-    const branchChip = screen.getAllByRole("button", { name: /New Branches:/i })[0];
-    fireEvent.click(branchChip);
+    const gaChip = screen.getAllByRole("button", { name: /All Branches:/i })[0];
+    fireEvent.click(gaChip);
+    expect(navigateMock).toHaveBeenCalledWith("/practice?gaBranches=cse,da,ec,ee,me,ce");
 
-    expect(navigateMock).toHaveBeenCalledWith("/profile");
+    const trackerChip = screen.getAllByRole("button", { name: /Progress Together:/i })[0];
+    fireEvent.click(trackerChip);
+    expect(navigateMock).toHaveBeenCalledWith("/tracker");
   });
 
   test("clicking 'Profile' CTA navigates to /profile", () => {

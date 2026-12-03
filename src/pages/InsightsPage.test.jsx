@@ -1155,6 +1155,41 @@ describe("InsightsPage", () => {
     expect(wrongHeading).toBeTruthy();
     expect(wrongHeading.querySelector(".sr-only")?.textContent).toBe("go:359762");
   });
+
+  test("renders dedicated All-Branch GATE GA card outside Aptitude tab while hiding it inside Special Aptitude (CC-72)", async () => {
+    mocks.loadWeakTopicInsights.mockResolvedValueOnce({
+      attemptedQuestionCount: 14,
+      subjects: [
+        { key: "algorithms", label: "Algorithms", accuracyRate: 0.75, attemptedCount: 8, correctAttempts: 6, incorrectAttempts: 2, availableQuestions: 30 },
+        { key: "english", label: "English", accuracyRate: 0.9, attemptedCount: 6, correctAttempts: 5, incorrectAttempts: 1, availableQuestions: 50 },
+      ],
+      subtopics: [],
+      wrongQuestions: [],
+      reviewQueue: [],
+      allBranchGaSummary: {
+        enabled: true,
+        totalDistinct: 993,
+        attemptedQuestions: 12,
+        solvedQuestions: 10,
+        attemptedCount: 15,
+        correctAttempts: 12,
+        incorrectAttempts: 3,
+        accuracyRate: 0.8,
+        coverageRate: 10 / 993,
+        branchesCovered: ["cse", "da", "me"],
+      },
+    });
+
+    renderInsightsPage();
+    expect(await screen.findByText("All-Branch GATE GA")).toBeTruthy();
+    expect(screen.getByText(/10 \/ 993 distinct solved/i)).toBeTruthy();
+    expect(screen.getByText(/CSE, DA, ME/i)).toBeTruthy();
+
+    // Switch to APTITUDE (Special Aptitude) tab -> All-Branch GATE GA card must stay excluded
+    fireEvent.click(screen.getByRole("button", { name: /^aptitude$/i }));
+    expect(screen.queryByText("All-Branch GATE GA")).toBeNull();
+    expect(screen.getByText("English")).toBeTruthy();
+  });
 });
 
 

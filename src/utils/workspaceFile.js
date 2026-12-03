@@ -5,6 +5,10 @@ import {
   writeStorageJson,
 } from "./localStorageState";
 import { APTITUDE_ENABLED_CHANGE_EVENT, APTITUDE_ENABLED_STORAGE_KEY } from "./aptitudePreference";
+import {
+  ALL_GATE_GA_ENABLED_CHANGE_EVENT,
+  ALL_GATE_GA_ENABLED_STORAGE_KEY,
+} from "./allGateGaPreference";
 import { LAST_SESSION_STORAGE_KEY, sanitizeLastSession } from "./lastSession";
 import { MOCK_TEST_HISTORY_STORAGE_KEY } from "./mockTestHistory";
 import { isPlainRecord, safeObjectEntries, toSafeRecord } from "./safeObjectKeys";
@@ -132,6 +136,7 @@ export const buildWorkspaceSnapshot = (storage = getDefaultStorage()) => ({
     preferences: {
       theme: readRaw(storage, THEME_STORAGE_KEY, ""),
       aptitudeEnabled: readRaw(storage, APTITUDE_ENABLED_STORAGE_KEY, ""),
+      allGateGaEnabled: readRaw(storage, ALL_GATE_GA_ENABLED_STORAGE_KEY, ""),
       dailyGoal: parseMaybeJson(readRaw(storage, DAILY_GOAL_STORAGE_KEY, null), null),
       streakFreeze: readStorageJson(STREAK_FREEZE_STORAGE_KEY, {}, storage),
     },
@@ -243,6 +248,21 @@ export const importWorkspaceSnapshot = (payload, storage = getDefaultStorage()) 
     writes.push(writeRaw(storage, APTITUDE_ENABLED_STORAGE_KEY, String(enabled)));
     if (typeof window !== "undefined") {
       window.dispatchEvent(new CustomEvent(APTITUDE_ENABLED_CHANGE_EVENT, {
+        detail: { enabled },
+      }));
+    }
+  }
+  if (
+    preferences.allGateGaEnabled !== null
+    && preferences.allGateGaEnabled !== undefined
+    && preferences.allGateGaEnabled !== ""
+  ) {
+    const enabled = preferences.allGateGaEnabled === true
+      || preferences.allGateGaEnabled === "true"
+      || preferences.allGateGaEnabled === "1";
+    writes.push(writeRaw(storage, ALL_GATE_GA_ENABLED_STORAGE_KEY, String(enabled)));
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent(ALL_GATE_GA_ENABLED_CHANGE_EVENT, {
         detail: { enabled },
       }));
     }

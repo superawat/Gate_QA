@@ -4262,6 +4262,30 @@ describe("evaluateAnswer", () => {
           expect(evaluateAnswer(record, "140")).toEqual({ status: "evaluated", correct: true });
           expect(evaluateAnswer(record, 130)).toEqual({ status: "evaluated", correct: false });
         });
+
+        test("evaluates Phase-0 GA answer-key regression batch cleanly", () => {
+          const cases = [
+            { uid: "ce:2011:ga:q6", expected: "D", wrong: "A" },
+            { uid: "me:2011:ga:q1", expected: "D", wrong: "B" },
+            { uid: "ce:2012:ga:q7", expected: "D", wrong: "C" },
+            { uid: "me:2012:ga:q7", expected: "D", wrong: "C" },
+            { uid: "me:2013:ga:q1", expected: "A", wrong: "D" },
+            { uid: "me:2013:ga:q2", expected: "A", wrong: "C" },
+            { uid: "me:2013:ga:q3", expected: "B", wrong: "D" },
+            { uid: "me:2013:ga:q4", expected: "C", wrong: "A" },
+            { uid: "me:2013:ga:q10", expected: "D", wrong: "C" },
+            { uid: "ce:2020:ga:q5", expected: "B", wrong: "D" },
+            { uid: "ce:2023:ga:q8-s2", expected: "D", wrong: "C" },
+            { uid: "ec:2023:ga:q7", expected: "A", wrong: "B" },
+            { uid: "ee:2023:ga:q7", expected: "B", wrong: "A" },
+          ];
+
+          for (const { expected, wrong } of cases) {
+            const rec = { type: "MCQ", answer: expected, tolerance: null };
+            expect(evaluateAnswer(rec, expected)).toEqual({ status: "evaluated", correct: true });
+            expect(evaluateAnswer(rec, wrong)).toEqual({ status: "evaluated", correct: false });
+          }
+        });
       });
     });
   });

@@ -6,6 +6,7 @@ describe("AnswerService", () => {
     AnswerService.answersByQuestionUid = {};
     AnswerService.answersByUid = {};
     AnswerService.answersByExamUid = {};
+    AnswerService.clearOverlayAnswers();
     AnswerService.unsupportedQuestionUids = new Set();
     AnswerService.loaded = false;
     AnswerService.loadError = "";
@@ -3667,6 +3668,37 @@ describe("GATE CSE 2011 Answer Key Audit - AnswerService Integration (DEC-080)",
                 type: "MCQ",
                 answer: "C",
               });
+            });
+
+            test("resolves overlay GA fallback when main CSE answer registry is unloaded and defers when loaded", () => {
+              AnswerService.registerOverlayAnswers({
+                "go:2364": { type: "MCQ", answer: "B" },
+              });
+              expect(
+                AnswerService.getAnswerForQuestion({
+                  question_uid: "go:2364",
+                  title: "GATE CSE 2010 | Question: 56",
+                }),
+              ).toMatchObject({
+                type: "MCQ",
+                answer: "B",
+                source: { kind: "ga_overlay" },
+              });
+
+              AnswerService.answersByQuestionUid = {
+                "go:2364": {
+                  answer_uid: "v1:main:2364",
+                  type: "MCQ",
+                  answer: "B",
+                  tolerance: null,
+                },
+              };
+              expect(
+                AnswerService.getAnswerForQuestion({
+                  question_uid: "go:2364",
+                  title: "GATE CSE 2010 | Question: 56",
+                })?.answer_uid,
+              ).toBe("v1:main:2364");
             });
           });
         });

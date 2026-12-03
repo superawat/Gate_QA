@@ -839,4 +839,104 @@ describe("buildWeakTopicInsights", () => {
     expect(dedupOs.attemptedQuestions).toBe(1);
     expect(dedupOs.attemptedCount).toBe(1);
   });
+
+  test("enriches cross-branch GA metadata from overlay index, dedupes equivalence groups, and excludes APT-*", () => {
+    const insights = buildWeakTopicInsights({
+      questions: [
+        {
+          question_uid: "go:1",
+          title: "GATE CSE 2025 | Question: 1",
+          year: 2025,
+          tags: ["discrete-mathematics", "graph-coloring"],
+          type: "MCQ",
+        },
+        {
+          question_uid: "APT-ENG-0001",
+          title: "Special Aptitude English Question",
+          subjectSlug: "english",
+          subjectLabel: "English",
+          type: "MCQ",
+        },
+      ],
+      gaOverlayQuestions: [
+        {
+          question_uid: "ec:2024:ga:q1",
+          is_ga_overlay: true,
+          group_key: "2024|shared-ga-1",
+          source_track: "ec",
+          source_tracks: ["ec", "ee"],
+          subjectSlug: "ga",
+          subjectLabel: "General Aptitude",
+          subtopics: [{ slug: "verbal-aptitude", label: "Verbal Aptitude" }],
+          year: 2024,
+          title: "GATE EC 2024 | GA Q1",
+          alias_uids: ["ec:2024:ga:q1", "ee:2024:ga:q1"],
+        },
+        {
+          question_uid: "go:444720",
+          is_ga_overlay: true,
+          group_key: "2024|shared-ga-2",
+          source_track: "cse",
+          source_tracks: ["cse", "da"],
+          subjectSlug: "ga",
+          subjectLabel: "General Aptitude",
+          subtopics: [{ slug: "quantitative-aptitude", label: "Quantitative Aptitude" }],
+          year: 2024,
+          title: "GATE CSE 2024 | GA Q2",
+          alias_uids: ["go:444720", "da:2024:s1:ga:q2"],
+        },
+      ],
+      progressRecords: {
+        // Attempt via both aliases of group 1 + DA alias of group 2 + an APT question
+        "ec:2024:ga:q1": {
+          attempts: 1,
+          correctAttempts: 1,
+          incorrectAttempts: 0,
+          correct: true,
+          lastSubmittedAt: "2026-05-11T10:00:00.000Z",
+        },
+        "ee:2024:ga:q1": {
+          attempts: 1,
+          correctAttempts: 0,
+          incorrectAttempts: 1,
+          correct: false,
+          lastSubmittedAt: "2026-05-12T10:00:00.000Z",
+        },
+        "da:2024:s1:ga:q2": {
+          attempts: 1,
+          correctAttempts: 1,
+          incorrectAttempts: 0,
+          correct: true,
+          lastSubmittedAt: "2026-05-13T10:00:00.000Z",
+        },
+        "APT-ENG-0001": {
+          attempts: 1,
+          correctAttempts: 1,
+          incorrectAttempts: 0,
+          correct: true,
+          lastSubmittedAt: "2026-05-14T10:00:00.000Z",
+        },
+      },
+      solvedQuestionIds: ["ec:2024:ga:q1", "da:2024:s1:ga:q2", "APT-ENG-0001"],
+      allGateGaEnabled: true,
+    });
+
+    // Cross-branch GA resolves to General Aptitude (never Unknown/General)
+    const gaSubject = insights.subjects.find((s) => s.key === "ga");
+    expect(gaSubject).toBeDefined();
+    expect(gaSubject.label).toBe("General Aptitude");
+    expect(insights.subjects.find((s) => s.key === "unknown" || s.key === "general")).toBeUndefined();
+
+    // All-Branch GATE GA summary counts 2 distinct equivalence groups (NOT 3 attempts as 3 questions) and excludes APT-*
+    expect(insights.allBranchGaSummary).toMatchObject({
+      enabled: true,
+      totalDistinct: 2,
+      attemptedQuestions: 2,
+      solvedQuestions: 2,
+      attemptedCount: 3,
+      correctAttempts: 2,
+      incorrectAttempts: 1,
+    });
+    expect(insights.allBranchGaSummary.branchesCovered).toEqual(["cse", "da", "ec", "ee"]);
+  });
 });

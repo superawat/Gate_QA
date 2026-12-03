@@ -799,5 +799,89 @@ describe("trackerState", () => {
       expect(daSubtopic?.label).toBe("File I/O & Exception Handling");
     });
   });
+
+  describe("Read-only GA Alias Parity (Phase 5 / CC-71 / Q2)", () => {
+    const sharedGaGroups = [
+      {
+        question_uid: "ec:2024:s1:ga:q1",
+        is_ga_overlay: true,
+        alias_uids: ["ec:2024:s1:ga:q1", "da:2024:s1:ga:q1", "go:444720", "me:2024:s1:ga:q1"],
+      },
+    ];
+
+    it("keeps Tracker strictly paper-scoped when All-Branch GATE GA toggle is OFF", () => {
+      window.localStorage.setItem("gate_qa_solved_questions", JSON.stringify(["go:444720"]));
+      window.localStorage.setItem("gate_qa_da_solved_questions", JSON.stringify(["da:2024:s1:ga:q1"]));
+
+      const meRecords = loadCanonicalPracticeRecords("me", window.localStorage, {
+        allGateGaEnabled: false,
+        aliasGroups: sharedGaGroups,
+      });
+
+      expect(meRecords.solvedSet.has("me:2024:s1:ga:q1")).toBe(false);
+      expect(meRecords.solvedSet.has("da:2024:s1:ga:q1")).toBe(false);
+    });
+
+    it("propagates solved and attempted status across streams read-only when toggle is ON without mutating paper denominators or APT-*", () => {
+      window.localStorage.setItem("gateqa_all_gate_ga_enabled", "true");
+      window.localStorage.setItem("gate_qa_da_solved_questions", JSON.stringify(["da:2024:s1:ga:q1"]));
+      window.localStorage.setItem(
+        "gateqa_da_progress_v1",
+        JSON.stringify({
+          "da:2024:s1:ga:q1": {
+            attempts: 1,
+            correctAttempts: 1,
+            incorrectAttempts: 0,
+            correct: true,
+            isSolved: true,
+          },
+        })
+      );
+      window.localStorage.setItem("gateqa-apt-solved-questions", JSON.stringify(["APT-ENG-0001"]));
+
+      const meRecords = loadCanonicalPracticeRecords("me", window.localStorage, {
+        aliasGroups: [
+          ...sharedGaGroups,
+          {
+            question_uid: "APT-ENG-0001",
+            alias_uids: ["APT-ENG-0001", "me:2024:s1:ga:q99"],
+          },
+        ],
+      });
+
+      expect(meRecords.solvedSet.has("me:2024:s1:ga:q1")).toBe(true);
+      expect(meRecords.solvedSet.has("go:444720")).toBe(true);
+      expect(meRecords.progressMap["me:2024:s1:ga:q1"]?.correct).toBe(true);
+      // Special Aptitude (APT-*) must NEVER cross-contaminate GATE Tracker aliases
+      expect(meRecords.solvedSet.has("me:2024:s1:ga:q99")).toBe(false);
+
+      // Total available PYQs on a topic remains strictly bounded to that track's paper questions
+      const sampleTopic: TopicNode = {
+        id: "me-ga-verbal",
+        label: "General Aptitude",
+        subjectSlug: "ga",
+        primaryTopicTag: "verbal-aptitude",
+        secondaryTopicTags: ["general-aptitude"],
+        weightageTier: "tier-1-high",
+        estimatedHours: 4,
+        marksRange: "15 Marks",
+        keyConcepts: ["Grammar", "Comprehension"],
+      };
+      const paperQuestions = [
+        { question_uid: "me:2024:s1:ga:q1", track: "me", subjectSlug: "ga", subtopics: [{ slug: "verbal-aptitude", label: "Verbal" }] },
+        { question_uid: "me:2024:s1:ga:q2", track: "me", subjectSlug: "ga", subtopics: [{ slug: "verbal-aptitude", label: "Verbal" }] },
+      ] as any;
+      const metrics = deriveTopicMetrics(
+        sampleTopic,
+        createEmptyTrackerStore(),
+        paperQuestions,
+        meRecords.solvedSet,
+        meRecords.progressMap,
+        "me"
+      );
+      expect(metrics.totalAvailablePyqs).toBe(2);
+      expect(metrics.solvedPyqs).toBe(1);
+    });
+  });
 });
 

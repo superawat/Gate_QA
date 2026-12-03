@@ -9,6 +9,9 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 const mocks = vi.hoisted(() => ({
   ensureQuestionDetail: vi.fn(),
   ensureDaQuestionDetail: vi.fn(),
+  gaOverlayInit: vi.fn(async () => []),
+  gaOverlayGetByUid: vi.fn(() => null),
+  gaOverlayEnsureDetail: vi.fn(),
   writeLastSession: vi.fn(),
   startRandomSession: vi.fn(),
   startOrderedSession: vi.fn(),
@@ -106,6 +109,14 @@ vi.mock("../services/DaQuestionService", () => ({
       type: question?.type || "MCQ",
       answer: "A",
     })),
+  },
+}));
+
+vi.mock("../services/GaOverlayService", () => ({
+  GaOverlayService: {
+    init: mocks.gaOverlayInit,
+    getQuestionByUid: mocks.gaOverlayGetByUid,
+    ensureQuestionDetail: mocks.gaOverlayEnsureDetail,
   },
 }));
 
@@ -703,6 +714,78 @@ describe("SolvePage", () => {
     expect(await screen.findByRole("link", { name: "Engineering Mathematics" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Probability" })).toBeTruthy();
     expect(screen.getByRole("link", { name: /additional learning path: discrete mathematics: relations/i })).toBeTruthy();
+  });
+
+  test("resolves standalone GA deep link lazily via GaOverlayService with multi-paper provenance chip and zero global toggle persistence", async () => {
+    window.localStorage.clear();
+    mocks.gaOverlayInit.mockClear();
+    mocks.gaOverlayGetByUid.mockClear();
+    mocks.gaOverlayEnsureDetail.mockClear();
+    const standaloneGa = buildQuestion("ec:2024:ga:q1", {
+      title: "GATE EC 2024 | GA Question: 1",
+      subjectSlug: "ga",
+      subjectLabel: "General Aptitude",
+      yearSetLabel: "EC 2024 Set 1",
+      source_papers: [
+        { track: "ec", label: "EC 2024 Set 1 · GA Q1" },
+        { track: "ee", label: "EE 2024 Set 1 · GA Q1" },
+      ],
+    });
+    mocks.gaOverlayInit.mockResolvedValueOnce([standaloneGa]);
+    mocks.gaOverlayGetByUid.mockReturnValueOnce(standaloneGa);
+    mocks.gaOverlayEnsureDetail.mockResolvedValueOnce(standaloneGa);
+
+    renderSolvePage({
+      route: "/practice/question/ec%3A2024%3Aga%3Aq1",
+      indexedQuestion: null,
+      filteredQuestions: [],
+      sessionOverrides: { sessionMode: null, sessionQueue: [], sourceQuestionUids: [] },
+    });
+
+    expect(await screen.findByText("Question view: GATE EC 2024 | GA Question: 1")).toBeTruthy();
+    expect(mocks.gaOverlayInit).toHaveBeenCalledTimes(1);
+    expect(mocks.gaOverlayEnsureDetail).toHaveBeenCalledWith("ec:2024:ga:q1");
+    expect(mocks.ensureQuestionDetail).not.toHaveBeenCalled();
+    expect(screen.getByTestId("ga-provenance-chip").textContent).toContain("Also asked in: EE 2024 Set 1 · GA Q1");
+    expect(window.localStorage.getItem("gateqa_all_gate_ga_enabled")).toBeNull();
+  });
+
+  test("hides redundant Also asked in provenance chip when alias papers mirror the same branch exam", async () => {
+    const mirrorGa = buildQuestion("ec:2022:ga:q9", {
+      title: "GATE EC 2022 | Set 1 | GA | Question: 9",
+      track: "ec",
+      source_track: "ec",
+      year: 2022,
+      set: 1,
+      number: 9,
+      subjectSlug: "ga",
+      subjectLabel: "General Aptitude",
+      yearSetLabel: "2022 Set 1",
+      yearSetIdentity: "ec:2022:set-1",
+      subtopics: [{ slug: "analytical-aptitude", label: "Analytical Aptitude" }],
+      taxonomy: {
+        primary: {
+          subjectSlug: "ga",
+          subjectLabel: "General Aptitude",
+          subtopicSlug: "analytical-aptitude",
+          subtopicLabel: "Analytical Aptitude",
+        },
+        secondary: [],
+      },
+      source_papers: [
+        { track: "ec", year: 2022, set: 1, number: 9, yearSetIdentity: "ec:2022:set-1", uid: "ec:2022:ga:q9", label: "EC 2022 · GA Q9" },
+        { track: "cse", year: 2022, set: null, number: 9, yearSetIdentity: "cse:2022:additional", uid: "go:411686", label: "ECE 2022 · GA Q9" },
+      ],
+    });
+
+    renderSolvePage({
+      route: "/practice/question/ec%3A2022%3Aga%3Aq9",
+      indexedQuestion: mirrorGa,
+      filteredQuestions: [mirrorGa],
+    });
+
+    expect(await screen.findByText("Question view: GATE EC 2022 | Set 1 | GA | Question: 9")).toBeTruthy();
+    expect(screen.queryByTestId("ga-provenance-chip")).toBeNull();
   });
 });
 

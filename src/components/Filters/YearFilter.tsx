@@ -3,10 +3,34 @@ import { useFilterState, useFilterActions } from '../../contexts/FilterContext';
 import { parseTrackYearSetKey } from '../../utils/examTrack';
 import type { FilterActionsShape, FilterStateShape } from '../../types';
 
+const BRANCH_BADGE_STYLES: Record<string, { label: string; ariaLabel: string; className: string }> = {
+    ec: {
+        label: 'EC',
+        ariaLabel: 'GATE EC',
+        className: 'rounded-full border border-amber-300/70 bg-amber-50 dark:border-amber-700/60 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide text-amber-800 dark:text-amber-300',
+    },
+    ee: {
+        label: 'EE',
+        ariaLabel: 'GATE EE',
+        className: 'rounded-full border border-yellow-300/70 bg-yellow-50 dark:border-yellow-700/60 dark:bg-yellow-950/40 px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide text-yellow-800 dark:text-yellow-300',
+    },
+    me: {
+        label: 'ME',
+        ariaLabel: 'GATE ME',
+        className: 'rounded-full border border-blue-300/70 bg-blue-50 dark:border-blue-700/60 dark:bg-blue-950/40 px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide text-blue-800 dark:text-blue-300',
+    },
+    ce: {
+        label: 'CE',
+        ariaLabel: 'GATE CE',
+        className: 'rounded-full border border-emerald-300/70 bg-emerald-50 dark:border-emerald-700/60 dark:bg-emerald-950/40 px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide text-emerald-800 dark:text-emerald-300',
+    },
+};
+
 const YearFilter = () => {
-    const { structuredTags = {}, filters = {} } = useFilterState() as FilterStateShape;
+    const { structuredTags = {}, practiceStructuredTags, filters = {} } = useFilterState() as FilterStateShape;
     const { updateFilters } = useFilterActions() as FilterActionsShape;
-    const { yearSets = [] } = structuredTags;
+    const activeTags = practiceStructuredTags ?? structuredTags;
+    const { yearSets = [] } = activeTags;
     const { selectedYearSets = [] } = filters;
 
     const handleYearChange = (yearSetKey: string) => {
@@ -27,19 +51,20 @@ const YearFilter = () => {
                 const yearSetKey = yearSet.key;
                 const rawDisplay = String(yearSet.label || '').trim();
                 const parsedKey = parseTrackYearSetKey(yearSetKey);
-                const isDaYearSet = parsedKey?.track === 'da'
-                    || String(yearSet.track || yearSet.source || yearSet.paper || '').toLowerCase() === 'da'
+                const explicitTrack = String(yearSet.track || yearSet.source || yearSet.paper || '').toLowerCase();
+                const resolvedTrack = parsedKey?.track || explicitTrack;
+                const branchBadge = BRANCH_BADGE_STYLES[resolvedTrack] || null;
+
+                const isDaYearSet = resolvedTrack === 'da'
                     || /^gate\s+da\b/i.test(String(yearSet.label || ''));
-                const isItYearSet = parsedKey?.track === 'it'
+                const isItYearSet = resolvedTrack === 'it'
                     || yearSet.paperScope === 'official_it'
-                    || String(yearSet.track || yearSet.source || yearSet.paper || '').toLowerCase() === 'it'
                     || /^it-\d{4}/i.test(yearSetKey)
                     || /^it:/i.test(yearSetKey)
                     || /:it:/i.test(yearSetKey)
                     || /\bIT\b/i.test(rawDisplay);
 
-                const isIsroYearSet = parsedKey?.track === 'isro'
-                    || String(yearSet.track || yearSet.source || yearSet.paper || '').toLowerCase() === 'isro'
+                const isIsroYearSet = resolvedTrack === 'isro'
                     || /^isro:/i.test(yearSetKey)
                     || /^isro\b/i.test(rawDisplay);
 
@@ -54,11 +79,15 @@ const YearFilter = () => {
                         ? (rawDisplay.replace(/\s*IT\b/i, '').trim() || (yearSet.year ? String(yearSet.year) : rawDisplay))
                         : isIsroYearSet
                             ? (rawDisplay.replace(/\s*ISRO\s*/i, '').trim() || (yearSet.year ? String(yearSet.year) : rawDisplay))
-                            : rawDisplay;
+                            : isDaYearSet
+                                ? (rawDisplay.replace(/^gate\s+da\s+/i, '').trim() || (yearSet.year ? String(yearSet.year) : rawDisplay))
+                                : branchBadge
+                                    ? (rawDisplay.replace(/^(?:gate\s+)?(?:ec|ee|me|ce)\s+/i, '').trim() || (yearSet.year ? String(yearSet.year) : rawDisplay))
+                                    : rawDisplay;
                 const isSelected = selectedYearSets.includes(yearSetKey);
 
                 return (
-                    <label key={`${yearSetKey}-${isIsroYearSet ? 'isro' : isDaYearSet ? 'da' : isItYearSet ? 'it' : 'cse'}`} className="flex items-center cursor-pointer group">
+                    <label key={`${yearSetKey}-${branchBadge ? resolvedTrack : isIsroYearSet ? 'isro' : isDaYearSet ? 'da' : isItYearSet ? 'it' : 'cse'}`} className="flex items-center cursor-pointer group">
                         <input
                             data-testid={`year-filter-${yearSetKey}`}
                             type="checkbox"
@@ -67,7 +96,15 @@ const YearFilter = () => {
                             onChange={() => handleYearChange(yearSetKey)}
                         />
                         <span className={`ml-3 flex min-w-0 items-center gap-2 text-sm transition-colors ${isSelected ? 'font-medium text-[color:var(--color-primary-text)]' : 'text-[color:var(--color-text)] group-hover:text-[color:var(--color-primary-text)]'}`}>
-                            <span>{displayYear}</span>
+                            <span className="tabular-nums">{displayYear}</span>
+                            {branchBadge && (
+                                <span
+                                    aria-label={branchBadge.ariaLabel}
+                                    className={branchBadge.className}
+                                >
+                                    {branchBadge.label}
+                                </span>
+                            )}
                             {isIsroYearSet && (
                                 <span
                                     aria-label="ISRO CS"

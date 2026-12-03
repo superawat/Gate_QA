@@ -130,6 +130,21 @@ export default defineConfig(async ({ mode }) => {
     },
     server: {
       open: true,
+      watch: {
+        ignored: [
+          '**/audit/**',
+          '**/artifacts/**',
+          '**/data/**',
+          '**/dist/**',
+          '**/public/question-detail-shards/**',
+          '**/public/question-images/**',
+          '**/public/aptitude-images/**',
+          '**/public/data/**',
+        ],
+      },
+    },
+    optimizeDeps: {
+      entries: ['index.html'],
     },
     test: {
       globals: true,

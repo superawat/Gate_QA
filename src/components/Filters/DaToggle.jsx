@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { DaQuestionService } from "../../services/DaQuestionService";
 import { useFilterActions, useFilterState } from "../../contexts/FilterContext";
+import { useAllGateGaEnabled } from "../../utils/allGateGaPreference";
 
 export default function DaToggle() {
   const {
@@ -8,24 +9,36 @@ export default function DaToggle() {
     daLoading,
     daError,
     structuredTags = {},
+    practiceStructuredTags,
     filters = {},
+    gaOverlayEnabled,
+    allGateGaEnabled,
   } = useFilterState();
   const { setIncludeDa, updateFilters } = useFilterActions();
+  const [localAllGateGaEnabled] = useAllGateGaEnabled();
+  const isAllBranchGaActive = typeof gaOverlayEnabled === "boolean"
+    ? gaOverlayEnabled
+    : (typeof allGateGaEnabled === "boolean" ? allGateGaEnabled : localAllGateGaEnabled);
 
-  const { subjects = [], structuredSubtopics = {} } = structuredTags;
+  const activeTags = practiceStructuredTags ?? structuredTags;
+  const { subjects = [], structuredSubtopics = {} } = activeTags;
   const { selectedSubjects = [], selectedSubtopics = [] } = filters;
 
   const [expandedSubjectSlugs, setExpandedSubjectSlugs] = useState(() => new Set());
 
   const daSubjects = useMemo(() => {
+    const isVisibleDaSubject = (subject) => (
+      subject?.slug?.startsWith("da:")
+      && (!isAllBranchGaActive || subject.slug !== "da:general-aptitude")
+    );
     if (DaQuestionService.loaded) {
       const daTags = DaQuestionService.getStructuredTags();
       if (Array.isArray(daTags?.subjects) && daTags.subjects.length > 0) {
-        return daTags.subjects.filter((subject) => subject?.slug?.startsWith("da:"));
+        return daTags.subjects.filter(isVisibleDaSubject);
       }
     }
-    return subjects.filter((subject) => subject?.slug?.startsWith("da:"));
-  }, [subjects, daLoading]);
+    return subjects.filter(isVisibleDaSubject);
+  }, [subjects, daLoading, isAllBranchGaActive]);
 
   const selectedSubjectSet = useMemo(() => new Set(selectedSubjects), [selectedSubjects]);
   const selectedSubtopicSet = useMemo(() => new Set(selectedSubtopics), [selectedSubtopics]);

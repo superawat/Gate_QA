@@ -5,7 +5,8 @@ import { FaTimes } from 'react-icons/fa';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 
 const FilterModal = ({ isOpen, onClose }) => {
-    const { filteredQuestions } = useFilterState();
+    const { filteredQuestions, practiceFilteredQuestions } = useFilterState();
+    const activeFilteredQuestions = practiceFilteredQuestions ?? filteredQuestions;
     const dialogRef = useRef(null);
     const closeButtonRef = useRef(null);
 
@@ -65,7 +66,7 @@ const FilterModal = ({ isOpen, onClose }) => {
                         onClick={onClose}
                         className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[color:var(--color-primary)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[color:var(--color-primary-hover)] focus:outline-none focus:ring-2 focus:ring-sky-500"
                     >
-                        See <span className="tabular-nums font-bold mx-1">{filteredQuestions.length}</span> Matching Questions
+                        See <span className="tabular-nums font-bold mx-1">{activeFilteredQuestions.length}</span> Matching Questions
                     </button>
                 </div>
             </div>

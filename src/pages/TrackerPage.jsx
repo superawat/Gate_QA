@@ -20,6 +20,8 @@ import { useFilterState } from "../contexts/FilterContext";
 import { QuestionService } from "../services/QuestionService";
 import { DaQuestionService } from "../services/DaQuestionService";
 import { BranchQuestionService } from "../services/BranchQuestionService";
+import { GaOverlayService } from "../services/GaOverlayService";
+import { useAllGateGaEnabled } from "../utils/allGateGaPreference";
 import {
   TRACK_TAXONOMIES,
   getTopicsForTrack,
@@ -213,10 +215,13 @@ export default function TrackerPage() {
 
   const taxonomy = TRACK_TAXONOMIES[activeTrack] || TRACK_TAXONOMIES.cse;
   const allTopics = useMemo(() => getTopicsForTrack(activeTrack), [activeTrack]);
+  const [allGateGaEnabled] = useAllGateGaEnabled();
 
   const [asyncQuestionsRevision, setAsyncQuestionsRevision] = useState(0);
 
   // Ensure questions for the active track are loaded on mount and track switch.
+  // Also ensure GaOverlayService is initialized when All-Branch GATE GA is enabled so
+  // read-only alias parity applies across branches/streams without changing paper denominators.
   // NOTE: AptitudeQuestionService is intentionally not loaded here — tracker only
   // covers GATE syllabus PYQs, not the separate aptitude practice bank.
   useEffect(() => {
@@ -241,6 +246,10 @@ export default function TrackerPage() {
             await BranchQuestionService.init(activeTrack);
           }
         }
+        if (allGateGaEnabled && !GaOverlayService.isLoaded()) {
+          neededLoad = true;
+          await GaOverlayService.init();
+        }
         if (!cancelled && neededLoad) {
           setAsyncQuestionsRevision((v) => v + 1);
         }
@@ -252,7 +261,7 @@ export default function TrackerPage() {
     return () => {
       cancelled = true;
     };
-  }, [activeTrack]);
+  }, [activeTrack, allGateGaEnabled]);
 
   // Aggregate questions strictly matching the active track.
   // NOTE: Aptitude questions are intentionally excluded — the tracker only covers
@@ -282,12 +291,12 @@ export default function TrackerPage() {
     return baseList;
   }, [activeTrack, filterState.allQuestions, asyncQuestionsRevision]);
 
-  // Load canonical practice records. Deps use a narrow counter instead of full filterState
+  // Load canonical practice records. Deps use narrow counters instead of full filterState
   // to avoid re-parsing localStorage on every unrelated context update.
   const canonicalPractice = useMemo(() => {
-    return loadCanonicalPracticeRecords(activeTrack);
+    return loadCanonicalPracticeRecords(activeTrack, undefined, { allGateGaEnabled });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeTrack, practiceRevision]);
+  }, [activeTrack, allGateGaEnabled, practiceRevision, asyncQuestionsRevision]);
 
   // Pre-index questions by subject and topic once per question dataset change (50x speedup)
   const questionIndex = useMemo(() => {

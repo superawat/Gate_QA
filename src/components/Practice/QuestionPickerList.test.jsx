@@ -2,11 +2,12 @@
  * @vitest-environment jsdom
  */
 import React from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
 
 import QuestionPickerList from "./QuestionPickerList";
 import { QuestionService } from "../../services/QuestionService";
+import { GaOverlayService } from "../../services/GaOverlayService";
 
 describe("QuestionPickerList", () => {
   test("renders filtered questions as a direct picker list", () => {
@@ -158,6 +159,77 @@ describe("QuestionPickerList", () => {
     );
 
     expect(screen.getAllByText("Also: Relations").length).toBeGreaterThan(0);
+  });
+
+  test("renders multi-paper GA badge and prefetches _isGaOverlay items via GaOverlayService", async () => {
+    const gaSpy = vi.spyOn(GaOverlayService, "ensureQuestionDetail").mockResolvedValue({});
+    const cseSpy = vi.spyOn(QuestionService, "ensureQuestionDetail").mockResolvedValue({});
+
+    render(
+      <QuestionPickerList
+        questions={[
+          {
+            question_uid: "go:444720",
+            title: "GATE CSE 2024 | GA Q1",
+            yearSetLabel: "2024 Set 1",
+            subjectLabel: "General Aptitude",
+            type: "mcq",
+            _isGaOverlay: true,
+            source_papers: [
+              { label: "CSE 2024 Set 1 · GA Q1" },
+              { label: "GATE DA 2024 · GA Q1" },
+            ],
+          },
+        ]}
+        pageStartIndex={0}
+        onOpenQuestion={() => {}}
+      />
+    );
+
+    expect(screen.getByTestId("ga-papers-badge").textContent).toBe("+1 paper");
+    const row = screen.getByRole("button", { name: /gate cse 2024 \| ga q1/i });
+    fireEvent.pointerEnter(row);
+
+    await waitFor(() => {
+      expect(gaSpy).toHaveBeenCalledWith(expect.objectContaining({ question_uid: "go:444720", _isGaOverlay: true }));
+    });
+    expect(cseSpy).not.toHaveBeenCalled();
+
+    gaSpy.mockRestore();
+    cseSpy.mockRestore();
+  });
+
+  test("suppresses +1 paper badge when source_papers only mirror the same branch exam", () => {
+    render(
+      <QuestionPickerList
+        questions={[
+          {
+            question_uid: "ec:2022:ga:q9",
+            title: "GATE EC 2022 | Set 1 | GA | Question: 9",
+            track: "ec",
+            source_track: "ec",
+            year: 2022,
+            set: 1,
+            number: 9,
+            yearSetLabel: "2022 Set 1",
+            yearSetIdentity: "ec:2022:set-1",
+            subjectLabel: "General Aptitude",
+            subtopics: [{ slug: "analytical-aptitude", label: "Analytical Aptitude" }],
+            type: "mcq",
+            _isGaOverlay: true,
+            source_papers: [
+              { track: "ec", year: 2022, set: 1, number: 9, yearSetIdentity: "ec:2022:set-1", uid: "ec:2022:ga:q9", label: "EC 2022 · GA Q9" },
+              { track: "cse", year: 2022, set: null, number: 9, yearSetIdentity: "cse:2022:additional", uid: "go:411686", label: "ECE 2022 · GA Q9" },
+            ],
+          },
+        ]}
+        pageStartIndex={0}
+        onOpenQuestion={() => {}}
+      />
+    );
+
+    expect(screen.queryByTestId("ga-papers-badge")).toBeNull();
+    expect(screen.queryByTestId("ga-papers-badge-mobile")).toBeNull();
   });
 });
 

@@ -157,6 +157,8 @@ export class DaQuestionService {
   static questions: QuestionRow[] = [];
   static loaded = false;
   static loading: Promise<void> | null = null;
+  static answersLoaded = false;
+  static answersLoading: Promise<Record<string, any>> | null = null;
   static loadError = "";
   static manifest: any = null;
   static answersByQuestionUid: Record<string, any> = {};
@@ -205,6 +207,44 @@ export class DaQuestionService {
     return clean(question.detailShardKey || question.exam?.year || question.year) || "unknown";
   }
 
+  static seedAnswers(records: Record<string, any> = {}) {
+    if (!records || typeof records !== "object") return;
+    Object.assign(this.answersByQuestionUid, records);
+  }
+
+  static async ensureAnswersLoaded(targetUid = "") {
+    if (this.answersLoaded) {
+      return this.answersByQuestionUid;
+    }
+    const cleanUid = clean(targetUid);
+    if (cleanUid && this.answersByQuestionUid[cleanUid]) {
+      return this.answersByQuestionUid;
+    }
+    if (this.answersLoading) {
+      return this.answersLoading;
+    }
+
+    this.answersLoading = fetch(`${baseUrl()}data/da/answers-by-question-uid-v1.json`, { cache: "no-cache" })
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`Failed to load GATE DA answers (${response.status}).`);
+        }
+        const payload = await response.json();
+        const records = payload?.records_by_question_uid || {};
+        this.answersByQuestionUid = {
+          ...this.answersByQuestionUid,
+          ...records,
+        };
+        this.answersLoaded = true;
+        return this.answersByQuestionUid;
+      })
+      .finally(() => {
+        this.answersLoading = null;
+      });
+
+    return this.answersLoading;
+  }
+
   static async init() {
     if (this.loaded) return;
     if (this.loading) return this.loading;
@@ -238,7 +278,11 @@ export class DaQuestionService {
       }
 
       this.manifest = manifest;
-      this.answersByQuestionUid = answerPayload?.records_by_question_uid || {};
+      this.answersByQuestionUid = {
+        ...this.answersByQuestionUid,
+        ...(answerPayload?.records_by_question_uid || {}),
+      };
+      this.answersLoaded = true;
       this.questions = rows.map((row) => normalizeRow(row, this.answersByQuestionUid));
       this.questionsByUid = new Map(this.questions.map((question) => [question.question_uid, question]));
       this.structuredTagsCache = null;
@@ -260,6 +304,8 @@ export class DaQuestionService {
   static clearBranch() {
     this.loaded = false;
     this.loading = null;
+    this.answersLoaded = false;
+    this.answersLoading = null;
     this.questions = [];
     this.questionsByUid = new Map();
     this.answersByQuestionUid = {};
@@ -292,15 +338,36 @@ export class DaQuestionService {
     const uid = typeof questionOrUid === "string" ? clean(questionOrUid) : clean(questionOrUid?.question_uid);
     if (!uid) return null;
     if (this.detailCache.has(uid)) return this.detailCache.get(uid) || null;
-    if (!this.loaded) {
-      await this.init();
+
+    let indexed: any = this.questionsByUid.get(uid)
+      || (typeof questionOrUid === "object" && questionOrUid ? questionOrUid : null);
+    if (!indexed) {
+      const daUidMatch = uid.match(/^da:(\d{4}):/i);
+      if (daUidMatch) {
+        const shardYear = daUidMatch[1];
+        indexed = {
+          question_uid: uid,
+          track: "da",
+          year: Number(shardYear),
+          detailShardKey: shardYear,
+        };
+      } else {
+        if (!this.loaded) {
+          await this.init();
+        }
+        indexed = this.questionsByUid.get(uid) || null;
+      }
     }
-    const indexed = this.questionsByUid.get(uid) || (typeof questionOrUid === "object" ? questionOrUid : null);
     if (!indexed) return null;
+
+    await this.ensureAnswersLoaded(uid);
     const records = await this.loadDetailShard(this.getDetailShardKey(indexed));
-    const detailed = normalizeRow({ ...indexed, ...(records[uid] || {}) }, this.answersByQuestionUid);
+    const shardRec = records[uid] || {};
+    const detailed = normalizeRow({ ...indexed, ...shardRec }, this.answersByQuestionUid);
     this.detailCache.set(uid, detailed);
-    this.questionsByUid.set(uid, detailed);
+    if (this.loaded) {
+      this.questionsByUid.set(uid, detailed);
+    }
     return detailed;
   }
 
@@ -353,6 +420,8 @@ export class DaQuestionService {
     this.questions = [];
     this.loaded = false;
     this.loading = null;
+    this.answersLoaded = false;
+    this.answersLoading = null;
     this.loadError = "";
     this.manifest = null;
     this.answersByQuestionUid = {};

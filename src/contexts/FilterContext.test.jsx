@@ -16,6 +16,7 @@ import { AnswerService } from '../services/AnswerService';
 import { BranchQuestionService } from '../services/BranchQuestionService';
 import { describe, test, expect, vi, beforeEach } from 'vitest';
 import { writeBranchPreferences } from '../utils/branchPreference';
+import { writeAllGateGaEnabled, readAllGateGaEnabled } from '../utils/allGateGaPreference';
 
 vi.useFakeTimers();
 vi.setSystemTime(new Date('2026-04-04T12:00:00Z'));
@@ -298,6 +299,130 @@ vi.mock('../services/IsroQuestionService', () => ({
     },
 }));
 
+const gaOverlayMock = vi.hoisted(() => {
+    const questions = [
+        {
+            question_uid: 'go:444720',
+            uid: 'go:444720',
+            id: 'go:444720',
+            group_key: 'ga:shared:444720',
+            alias_uids: ['go:444720', 'da:2024:main:q1'],
+            alias_streams: { 'go:444720': 'standard', 'da:2024:main:q1': 'da' },
+            source_track: 'cse',
+            track: 'cse',
+            source_tracks: ['cse', 'da'],
+            source_papers: [
+                { track: 'cse', year: 2024, set: 1, yearSetIdentity: 'cse:2024:set-1', uid: 'go:444720', number: 1, label: 'CSE 2024 Set 1 · GA Q1' },
+                { track: 'da', year: 2024, set: 1, yearSetIdentity: 'da:2024:set-1', uid: 'da:2024:main:q1', number: 1, label: 'GATE DA 2024 · GA Q1' },
+            ],
+            subject: 'General Aptitude',
+            subjectSlug: 'ga',
+            subjectLabel: 'General Aptitude',
+            subtopics: [{ slug: 'quantitative-aptitude', label: 'Quantitative Aptitude' }],
+            taxonomy: { primary: { subjectSlug: 'ga', subjectLabel: 'General Aptitude', subtopicSlug: 'quantitative-aptitude', subtopicLabel: 'Quantitative Aptitude' }, secondary: [] },
+            type: 'MCQ',
+            year: 2024,
+            set: 1,
+            yearSetKey: '2024-s1',
+            yearSetIdentity: 'cse:2024:set-1',
+            yearSetLabel: '2024 Set 1',
+            title: 'GATE CSE 2024 | Set 1 | GA Q1',
+            searchText: 'shared cse da quantitative aptitude',
+            _isGaOverlay: true,
+        },
+        {
+            question_uid: 'ec:2024:ga:q1',
+            uid: 'ec:2024:ga:q1',
+            id: 'ec:2024:ga:q1',
+            legacy_uid: 'pp:ec:2024:q56',
+            group_key: 'ga:single:2024:ec:q1',
+            alias_uids: ['ec:2024:ga:q1', 'pp:ec:2024:q56'],
+            alias_streams: { 'ec:2024:ga:q1': 'standard', 'pp:ec:2024:q56': 'standard' },
+            source_track: 'ec',
+            track: 'ec',
+            source_tracks: ['ec'],
+            source_papers: [
+                { track: 'ec', year: 2024, set: 1, yearSetIdentity: 'ec:2024:set-1', uid: 'ec:2024:ga:q1', number: 1, label: 'EC 2024 Set 1 · GA Q1' },
+            ],
+            subject: 'General Aptitude',
+            subjectSlug: 'ga',
+            subjectLabel: 'General Aptitude',
+            subtopics: [{ slug: 'verbal-aptitude', label: 'Verbal Aptitude' }],
+            taxonomy: { primary: { subjectSlug: 'ga', subjectLabel: 'General Aptitude', subtopicSlug: 'verbal-aptitude', subtopicLabel: 'Verbal Aptitude' }, secondary: [] },
+            type: 'MCQ',
+            year: 2024,
+            set: 1,
+            yearSetKey: 'ec-2024-s1',
+            yearSetIdentity: 'ec:2024:set-1',
+            yearSetLabel: '2024 Set 1',
+            title: 'GATE EC 2024 | GA Question: 1',
+            searchText: 'ec verbal aptitude grammar',
+            _isGaOverlay: true,
+        },
+        {
+            question_uid: 'go:422971',
+            uid: 'go:422971',
+            id: 'go:422971',
+            group_key: 'ga:single:2021:me:422971',
+            alias_uids: ['go:422971'],
+            alias_streams: { 'go:422971': 'standard' },
+            source_track: 'me',
+            track: 'me',
+            source_tracks: ['me'],
+            source_papers: [
+                { track: 'me', year: 2021, set: 1, yearSetIdentity: 'me:2021:set-1', uid: 'go:422971', number: 1, label: 'ME 2021 Set 1 · GA Q1' },
+            ],
+            subject: 'General Aptitude',
+            subjectSlug: 'ga',
+            subjectLabel: 'General Aptitude',
+            subtopics: [{ slug: 'analytical-aptitude', label: 'Analytical Aptitude' }],
+            taxonomy: { primary: { subjectSlug: 'ga', subjectLabel: 'General Aptitude', subtopicSlug: 'analytical-aptitude', subtopicLabel: 'Analytical Aptitude' }, secondary: [] },
+            type: 'NAT',
+            year: 2021,
+            set: 1,
+            yearSetKey: 'me-2021-s1',
+            yearSetIdentity: 'me:2021:set-1',
+            yearSetLabel: '2021 Set 1',
+            title: 'GATE ME 2021 | GA Overlay Collision Override',
+            searchText: 'me analytical aptitude collision',
+            _isGaOverlay: true,
+        },
+    ];
+    return {
+        questions,
+        init: vi.fn(async () => questions),
+        getStructuredTags: vi.fn(() => ({
+            minYear: 2021,
+            maxYear: 2024,
+            subjects: [{ slug: 'ga', label: 'General Aptitude', count: questions.length }],
+            topics: ['ga'],
+            structuredSubtopics: {
+                ga: [
+                    { slug: 'analytical-aptitude', label: 'Analytical Aptitude' },
+                    { slug: 'quantitative-aptitude', label: 'Quantitative Aptitude' },
+                    { slug: 'verbal-aptitude', label: 'Verbal Aptitude' },
+                ],
+            },
+            structuredTopics: { 'General Aptitude': ['Analytical Aptitude', 'Quantitative Aptitude', 'Verbal Aptitude'] },
+            questionTypes: ['MCQ', 'MSQ', 'NAT'],
+            yearSets: [
+                { key: 'ec:2024:set-1', year: 2024, set: 1, track: 'ec', label: '2024 Set 1', count: 1 },
+                { key: 'da:2024:set-1', year: 2024, set: 1, track: 'da', label: 'GATE DA 2024', count: 1 },
+                { key: 'me:2021:set-1', year: 2021, set: 1, track: 'me', label: '2021 Set 1', count: 1 },
+            ],
+            years: ['ec:2024:set-1', 'da:2024:set-1', 'me:2021:set-1'],
+        })),
+    };
+});
+
+vi.mock('../services/GaOverlayService', () => ({
+    GaOverlayService: {
+        init: gaOverlayMock.init,
+        getStructuredTags: gaOverlayMock.getStructuredTags,
+        getQuestions: () => gaOverlayMock.questions,
+    },
+}));
+
 vi.mock('../services/AnswerService', () => ({
     AnswerService: {
         getStorageKeyForQuestion: vi.fn((q) => (typeof q === 'string' ? q : q.question_uid)),
@@ -482,6 +607,7 @@ describe('FilterContext', () => {
     });
 
     test('keeps DA subject filters distinct from CSE subject identities', async () => {
+        writeAllGateGaEnabled(false);
         const daSubjects = [
             ['Linear Algebra', 'da:linear-algebra', 'da:2024:q-linear'],
             ['Calculus & Optimization', 'da:calculus-and-optimization', 'da:2024:q-calculus'],
@@ -1484,6 +1610,7 @@ describe('FilterContext', () => {
         });
 
         test('ISRO subjects are isolated to ISRO toggle and never leak into TopicFilter (GATE CSE)', async () => {
+            writeAllGateGaEnabled(false);
             const { container, getByTestId } = renderWithRouter(
                 <FilterProvider initialIncludeIsro={true}>
                     <TestComponent />
@@ -2174,6 +2301,7 @@ describe('FilterContext', () => {
         });
 
         test('disabling EC branch removes ec from selectedGaBranches while preserving others', async () => {
+            writeAllGateGaEnabled(false);
             writeBranchPreferences(['ec', 'me'], 'ec');
 
             const { getByTestId } = renderWithRouter(
@@ -2198,6 +2326,334 @@ describe('FilterContext', () => {
             await waitFor(() => {
                 expect(getByTestId('selected-ga-branches').textContent).toBe('me');
             });
+        });
+    });
+
+    describe('Unified GATE General Aptitude Overlay (Phase 3)', () => {
+        const OverlayProbe = () => {
+            const {
+                allQuestions,
+                mockEligibleQuestions,
+                practiceQuestions,
+                practiceFilteredQuestions,
+                practiceStructuredTags,
+                structuredTags,
+                filters,
+                gaOverlayEnabled,
+                gaOverlayLoading,
+                allBranchGaStats,
+            } = useFilterState();
+            const {
+                updateFilters,
+                clearFilters,
+                setIncludeCse,
+                setAllGateGaEnabled,
+                getQuestionById,
+                isQuestionSolved,
+                isQuestionBookmarked,
+                toggleSolved,
+                toggleBookmark,
+            } = useFilterActions();
+
+            return (
+                <div>
+                    <div data-testid="overlay-enabled">{String(gaOverlayEnabled)}</div>
+                    <div data-testid="overlay-loading">{String(gaOverlayLoading)}</div>
+                    <div data-testid="all-ga-solved-distinct">{String(allBranchGaStats?.solvedDistinct ?? 0)}</div>
+                    <div data-testid="all-ga-total-distinct">{String(allBranchGaStats?.totalDistinct ?? 0)}</div>
+                    <div data-testid="alias-is-solved">{String(isQuestionSolved('go:444720'))}</div>
+                    <div data-testid="alias-is-bookmarked">{String(isQuestionBookmarked('go:444720'))}</div>
+                    <div data-testid="all-uids">{allQuestions.map((q) => q.question_uid).join(',')}</div>
+                    <div data-testid="mock-eligible-uids">{(mockEligibleQuestions || []).map((q) => q.question_uid).join(',')}</div>
+                    <div data-testid="practice-uids">{(practiceQuestions || []).map((q) => q.question_uid).join(',')}</div>
+                    <div data-testid="practice-filtered-uids">{(practiceFilteredQuestions || []).map((q) => q.question_uid).join(',')}</div>
+                    <div data-testid="practice-subjects">{(practiceStructuredTags?.subjects || []).map((s) => s.slug).join(',')}</div>
+                    <div data-testid="paper-subjects">{(structuredTags?.subjects || []).map((s) => s.slug).join(',')}</div>
+                    <div data-testid="selected-subjects">{filters.selectedSubjects.join(',')}</div>
+                    <div data-testid="selected-ga-branches">{(filters.selectedGaBranches || []).join(',')}</div>
+                    <div data-testid="pp-resolved">{getQuestionById('pp:ec:2024:q56')?.question_uid || ''}</div>
+                    <div data-testid="collision-title">{getQuestionById('go:422971')?.title || ''}</div>
+                    <button data-testid="enable-all-ga" onClick={() => setAllGateGaEnabled(true)}>Enable All GA</button>
+                    <button data-testid="disable-all-ga" onClick={() => setAllGateGaEnabled(false)}>Disable All GA</button>
+                    <button data-testid="filter-cse-ga" onClick={() => updateFilters({ selectedGaBranches: ['cse'] })}>CSE GA</button>
+                    <button data-testid="filter-ga-subject" onClick={() => updateFilters({ selectedSubjects: ['ga'] })}>GA Subject</button>
+                    <button data-testid="filter-da-ga" onClick={() => updateFilters({ selectedGaBranches: ['da'] })}>DA GA</button>
+                    <button data-testid="filter-da-ys" onClick={() => updateFilters({ selectedYearSets: ['da:2024:set-1'] })}>DA YS</button>
+                    <button data-testid="filter-ga-quant" onClick={() => updateFilters({ selectedSubjects: ['ga'], selectedGaBranches: ['ec'] })}>Select GA</button>
+                    <button data-testid="disable-cse" onClick={() => setIncludeCse(false)}>Disable CSE</button>
+                    <button data-testid="toggle-alias-solve" onClick={() => toggleSolved('go:444720')}>Toggle Alias Solve</button>
+                    <button data-testid="toggle-alias-bookmark" onClick={() => toggleBookmark('go:444720')}>Toggle Alias Bookmark</button>
+                    <button data-testid="clear-filters" onClick={clearFilters}>Clear</button>
+                </div>
+            );
+        };
+
+        test('does NOT fetch GA overlay on Landing / even when allGateGaEnabled is true (CC-74)', async () => {
+            writeAllGateGaEnabled(true);
+            window.history.replaceState({}, '', '/');
+
+            const { getByTestId } = renderWithRouter(
+                <FilterProvider>
+                    <OverlayProbe />
+                </FilterProvider>
+            );
+
+            await waitFor(() => {
+                expect(getByTestId('all-uids').textContent).toContain('go:1');
+            });
+            expect(gaOverlayMock.init).not.toHaveBeenCalled();
+            expect(getByTestId('practice-uids').textContent).not.toContain('ec:2024:ga:q1');
+        });
+
+        test('disableGaOverlay prevents overlay loading and keeps mockEligibleQuestions strictly paper-scoped (CC-45/46)', async () => {
+            writeAllGateGaEnabled(true);
+            window.history.replaceState({}, '', '/mock');
+
+            const { getByTestId } = renderWithRouter(
+                <FilterProvider disableGaOverlay>
+                    <OverlayProbe />
+                </FilterProvider>
+            );
+
+            await waitFor(() => {
+                expect(getByTestId('overlay-enabled').textContent).toBe('false');
+            });
+            expect(gaOverlayMock.init).not.toHaveBeenCalled();
+            expect(getByTestId('mock-eligible-uids').textContent).not.toContain('ec:2024:ga:q1');
+        });
+
+        test('splits practice pool cleanly while preserving allQuestions/mockEligibleQuestions, alias lookup, collision dominance, and multi-source filters', async () => {
+            writeAllGateGaEnabled(true);
+            window.history.replaceState({}, '', '/practice');
+
+            const { getByTestId } = renderWithRouter(
+                <FilterProvider>
+                    <OverlayProbe />
+                </FilterProvider>
+            );
+
+            await waitFor(() => {
+                expect(gaOverlayMock.init).toHaveBeenCalledTimes(1);
+                expect(getByTestId('practice-uids').textContent).toContain('ec:2024:ga:q1');
+            });
+
+            expect(getByTestId('practice-uids').textContent).toContain('go:444720');
+            expect(getByTestId('practice-subjects').textContent).toContain('ga');
+            expect(getByTestId('all-uids').textContent).not.toContain('ec:2024:ga:q1');
+            expect(getByTestId('mock-eligible-uids').textContent).not.toContain('ec:2024:ga:q1');
+            expect(getByTestId('paper-subjects').textContent).not.toContain('ec:2024:ga:q1');
+
+            // Legacy pp:ec alias lookup and colliding UID dominance (CC-62)
+            expect(getByTestId('pp-resolved').textContent).toBe('ec:2024:ga:q1');
+            expect(getByTestId('collision-title').textContent).toBe('GATE ME 2021 | GA Overlay Collision Override');
+
+            // Multi-source branch filter: selecting DA GA matches shared CSE/DA item go:444720 (CC-59)
+            act(() => {
+                fireEvent.click(getByTestId('filter-da-ga'));
+            });
+            await waitFor(() => {
+                const uids = getByTestId('practice-filtered-uids').textContent.split(',').filter(Boolean);
+                expect(uids).toContain('go:444720');
+                expect(uids).not.toContain('ec:2024:ga:q1');
+            });
+
+            // Multi-source year-set filter: selecting da:2024:set-1 also matches go:444720 (CC-64)
+            act(() => {
+                fireEvent.click(getByTestId('filter-da-ys'));
+            });
+            await waitFor(() => {
+                const uids = getByTestId('practice-filtered-uids').textContent.split(',').filter(Boolean);
+                expect(uids).toContain('go:444720');
+            });
+
+            // Toggling includeCse(false) keeps GA subject & selectedGaBranches while overlay is enabled
+            act(() => {
+                fireEvent.click(getByTestId('filter-ga-quant'));
+            });
+            act(() => {
+                fireEvent.click(getByTestId('disable-cse'));
+            });
+            await waitFor(() => {
+                expect(getByTestId('selected-subjects').textContent).toContain('ga');
+                expect(getByTestId('selected-ga-branches').textContent).toBe('ec');
+            });
+
+            // clearFilters resets selectedGaBranches without disabling persistent allGateGaEnabled toggle (CC-34)
+            act(() => {
+                fireEvent.click(getByTestId('clear-filters'));
+            });
+            expect(getByTestId('selected-ga-branches').textContent).toBe('');
+            expect(readAllGateGaEnabled()).toBe(true);
+        });
+
+        test('isolates GATE GA from Special Aptitude on ?track=aptitude and normalizes quantitative-aptitude to ga (CC-72)', async () => {
+            writeAllGateGaEnabled(true);
+            window.history.replaceState({}, '', '/practice?track=aptitude');
+
+            const { getByTestId, unmount } = renderWithRouter(
+                <FilterProvider>
+                    <OverlayProbe />
+                </FilterProvider>
+            );
+
+            await waitFor(() => {
+                expect(getByTestId('overlay-enabled').textContent).toBe('false');
+            });
+            expect(gaOverlayMock.init).not.toHaveBeenCalled();
+            expect(getByTestId('practice-uids').textContent).not.toContain('ec:2024:ga:q1');
+            unmount();
+
+            // Non-aptitude URL with GATE GA slug normalizes to 'ga' rather than collapsing into Special Aptitude 'quant'
+            window.history.replaceState({}, '', '/practice?subjects=quantitative-aptitude');
+            const second = renderWithRouter(
+                <FilterProvider>
+                    <OverlayProbe />
+                </FilterProvider>
+            );
+
+            await waitFor(() => {
+                expect(second.getByTestId('selected-subjects').textContent).toBe('ga');
+            });
+        });
+
+        test('D5 / Q1 toggle ON upgrades UI per-branch GA to all 6 tracks, preserves explicit ?gaBranches=me URL, and matches DA-canonical GA under ga subject (CC-37/67)', async () => {
+            writeAllGateGaEnabled(false);
+            window.history.replaceState({}, '', '/practice');
+
+            const { getByTestId, unmount } = renderWithRouter(
+                <FilterProvider>
+                    <OverlayProbe />
+                </FilterProvider>
+            );
+
+            await waitFor(() => {
+                expect(getByTestId('all-uids').textContent).toContain('go:1');
+            });
+
+            // 1. User checks per-branch CSE GA in UI (not an explicit ?gaBranches= URL)
+            act(() => {
+                fireEvent.click(getByTestId('filter-cse-ga'));
+            });
+            expect(getByTestId('selected-ga-branches').textContent).toBe('cse');
+
+            // Enabling All-Branch GATE GA upgrades UI per-branch GA to all 6 tracks
+            act(() => {
+                fireEvent.click(getByTestId('enable-all-ga'));
+            });
+            await waitFor(() => {
+                expect(getByTestId('selected-ga-branches').textContent).toBe('cse,da,ec,ee,me,ce');
+            });
+
+            // Disabling All-Branch GATE GA prunes non-enrolled GA branches back to enrolled CSE
+            act(() => {
+                fireEvent.click(getByTestId('disable-all-ga'));
+            });
+            await waitFor(() => {
+                expect(getByTestId('selected-ga-branches').textContent).toBe('cse');
+            });
+
+            // Clearing filters and enabling All-Branch GATE GA with NO GA filter leaves selectedGaBranches empty (Tech + All GA)
+            act(() => {
+                fireEvent.click(getByTestId('clear-filters'));
+            });
+            act(() => {
+                fireEvent.click(getByTestId('enable-all-ga'));
+            });
+            await waitFor(() => {
+                expect(getByTestId('overlay-enabled').textContent).toBe('true');
+                expect(getByTestId('practice-uids').textContent).toContain('ec:2024:ga:q1');
+            });
+            expect(getByTestId('selected-ga-branches').textContent).toBe('');
+
+            // Filtering by normalized 'ga' subject matches DA-canonical GA row go:444720 (CC-37)
+            act(() => {
+                fireEvent.click(getByTestId('filter-ga-subject'));
+            });
+            await waitFor(() => {
+                const uids = getByTestId('practice-filtered-uids').textContent.split(',').filter(Boolean);
+                expect(uids).toContain('ec:2024:ga:q1');
+                expect(uids).toContain('go:444720');
+                expect(uids).not.toContain('go:1');
+            });
+            unmount();
+
+            // 2. Explicit ?gaBranches=me URL deep link is preserved when toggling All-Branch GATE GA ON
+            writeAllGateGaEnabled(false);
+            window.history.replaceState({}, '', '/practice?gaBranches=me');
+            const second = renderWithRouter(
+                <FilterProvider>
+                    <OverlayProbe />
+                </FilterProvider>
+            );
+            await waitFor(() => {
+                expect(second.getByTestId('selected-ga-branches').textContent).toBe('me');
+            });
+            act(() => {
+                fireEvent.click(second.getByTestId('enable-all-ga'));
+            });
+            await waitFor(() => {
+                expect(second.getByTestId('overlay-enabled').textContent).toBe('true');
+            });
+            expect(second.getByTestId('selected-ga-branches').textContent).toBe('me');
+        });
+
+        test('reads solved/bookmark status across stream aliases, updates allBranchGaStats, and tombstones all aliases across standard + DA on unsolve/unbookmark (CC-18/19/20/22/63)', async () => {
+            writeAllGateGaEnabled(true);
+            window.localStorage.setItem('gate_qa_solved_questions', JSON.stringify(['pp:ec:2024:q56']));
+            window.localStorage.setItem('gate_qa_da_solved_questions', JSON.stringify(['da:2024:main:q1']));
+            window.localStorage.setItem('gate_qa_da_bookmarked_questions', JSON.stringify(['da:2024:main:q1']));
+            window.history.replaceState({}, '', '/practice');
+
+            const { getByTestId } = renderWithRouter(
+                <FilterProvider>
+                    <OverlayProbe />
+                </FilterProvider>
+            );
+
+            await waitFor(() => {
+                expect(getByTestId('overlay-enabled').textContent).toBe('true');
+                expect(getByTestId('practice-uids').textContent).toContain('go:444720');
+            });
+
+            // Group-aware read detects DA alias solve + bookmark on canonical go:444720 and counts distinct GA groups
+            expect(getByTestId('alias-is-solved').textContent).toBe('true');
+            expect(getByTestId('alias-is-bookmarked').textContent).toBe('true');
+            expect(getByTestId('all-ga-solved-distinct').textContent).toBe('2');
+            expect(getByTestId('all-ga-total-distinct').textContent).toBe('3');
+
+            // Unsolve canonical go:444720 -> must clear DA alias + write removal epochs to BOTH standard and DA
+            act(() => {
+                fireEvent.click(getByTestId('toggle-alias-solve'));
+            });
+            await waitFor(() => {
+                expect(getByTestId('alias-is-solved').textContent).toBe('false');
+            });
+
+            const stdSolved = JSON.parse(window.localStorage.getItem('gate_qa_solved_questions') || '[]');
+            const daSolved = JSON.parse(window.localStorage.getItem('gate_qa_da_solved_questions') || '[]');
+            const stdRemovals = JSON.parse(window.localStorage.getItem('gate_qa_solved_removals') || '{}');
+            const daRemovals = JSON.parse(window.localStorage.getItem('gate_qa_da_solved_removals') || '{}');
+
+            expect(stdSolved).not.toContain('go:444720');
+            expect(daSolved).not.toContain('da:2024:main:q1');
+            expect(typeof stdRemovals['go:444720']).toBe('number');
+            expect(typeof daRemovals['da:2024:main:q1']).toBe('number');
+
+            // Unbookmark canonical go:444720 -> must add tombstones across both standard & DA streams
+            act(() => {
+                fireEvent.click(getByTestId('toggle-alias-bookmark'));
+            });
+            await waitFor(() => {
+                expect(getByTestId('alias-is-bookmarked').textContent).toBe('false');
+            });
+
+            const daBookmarks = JSON.parse(window.localStorage.getItem('gate_qa_da_bookmarked_questions') || '[]');
+            const stdBookmarkRemovals = JSON.parse(window.localStorage.getItem('gate_qa_bookmark_removals') || '[]');
+            const daBookmarkRemovals = JSON.parse(window.localStorage.getItem('gate_qa_da_bookmark_removals') || '[]');
+
+            expect(daBookmarks).not.toContain('da:2024:main:q1');
+            expect(stdBookmarkRemovals).toContain('go:444720');
+            expect(daBookmarkRemovals).toContain('da:2024:main:q1');
         });
     });
 });

@@ -11,6 +11,7 @@ import {
   writeBranchPreferences,
   readBranchPreferences,
 } from "../../utils/branchPreference";
+import { readAllGateGaEnabled } from "../../utils/allGateGaPreference";
 
 describe("UserProfileHub", () => {
   beforeEach(() => {
@@ -81,5 +82,26 @@ describe("UserProfileHub", () => {
     expect(screen.getByText(/Cloud Sync & Offline Backup/i)).toBeDefined();
     expect(screen.getByRole("button", { name: /Sync Now/i })).toBeDefined();
     expect(screen.getByRole("button", { name: /Download Progress Backup/i })).toBeDefined();
+  });
+
+  test("renders All-Branch GATE GA preference toggle card and keeps discipline enrollment independent", () => {
+    writeBranchPreferences(["me"], "me");
+    render(
+      <BrowserRouter>
+        <UserProfileHub />
+      </BrowserRouter>
+    );
+
+    const gaSwitch = screen.getByRole("switch", { name: "Enable All-Branch GATE GA" });
+    expect(gaSwitch.getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(gaSwitch);
+
+    expect(readAllGateGaEnabled()).toBe(false);
+    expect(gaSwitch.getAttribute("aria-checked")).toBe("false");
+
+    fireEvent.click(gaSwitch);
+    expect(readAllGateGaEnabled()).toBe(true);
+    expect(gaSwitch.getAttribute("aria-checked")).toBe("true");
+    expect(readBranchPreferences().selectedBranches).toEqual(["me"]);
   });
 });

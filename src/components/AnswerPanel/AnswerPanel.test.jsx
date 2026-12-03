@@ -837,6 +837,46 @@ describe("AnswerPanel", () => {
       fireEvent.click(btn);
       expect(onToggle).toHaveBeenCalledTimes(1);
     });
+
+    test("unlocks Detailed Solution when an attempt exists under a cross-stream alias UID in DA progress (CC-18/63)", () => {
+      mockFilterState.filters = { unlockDetailedSolutions: false };
+      mockFilterActions.isQuestionSolved.mockReturnValue(false);
+      window.localStorage.setItem(
+        "gateqa_da_progress_v1",
+        JSON.stringify({
+          "da:2024:s1:ga:q1": {
+            attempts: 1,
+            correctAttempts: 0,
+            incorrectAttempts: 1,
+            lastSubmittedAt: "2026-05-01T10:00:00.000Z",
+          },
+        })
+      );
+
+      const overlayQ = {
+        question_uid: "go:444720",
+        title: "GATE CSE 2024 | GA Q1",
+        type: "MCQ",
+        options: ["A", "B", "C", "D"],
+        is_ga_overlay: true,
+        alias_uids: ["go:444720", "da:2024:s1:ga:q1"],
+      };
+
+      const onToggle = vi.fn();
+      render(
+        <AnswerPanel
+          question={overlayQ}
+          onToggleDetailedSolution={onToggle}
+        />
+      );
+
+      const btn = screen.getAllByRole("button", { name: /Detailed Solution/i })[0];
+      expect(btn.getAttribute("title")).toBe("View Detailed Solution");
+
+      fireEvent.click(btn);
+      expect(onToggle).toHaveBeenCalledTimes(1);
+      expect(screen.queryByText(/Please attempt the question at least once/i)).toBeNull();
+    });
   });
 
 

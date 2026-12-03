@@ -16,11 +16,15 @@ const aptitudeMock = vi.hoisted(() => ({
 }));
 
 let mockAllQuestions = [];
+let mockEligibleQuestionsOverride;
 const mockMarkQuestionsSolved = vi.fn();
 
 vi.mock("./FilterContext", () => ({
   useFilterState: () => ({
     allQuestions: mockAllQuestions,
+    ...(mockEligibleQuestionsOverride !== undefined
+      ? { mockEligibleQuestions: mockEligibleQuestionsOverride }
+      : {}),
   }),
   useFilterActions: () => ({
     markQuestionsSolved: mockMarkQuestionsSolved,
@@ -1804,5 +1808,46 @@ describe("MockTestContext", () => {
     // Dynamic getters still provide up-to-date values
     expect(latestMockTest.timeLeft).toBe(1797);
     expect(latestMockTest.questionTimeSpent["ga:iso-1"]).toBe(3);
+  });
+
+  test("prefers mockEligibleQuestions over leaking GA overlay questions regardless of allGateGaEnabled (CC-46)", async () => {
+    const mockPaperGa = buildQuestion("ga:paper-1", "General Aptitude", "2024-s1", 2024);
+    const mockPaperCs = buildQuestion("cs:paper-1", "Operating System", "2024-s1", 2024);
+    const leakedCrossBranchGa = buildQuestion("ec:2024:ga:q1", "General Aptitude", "ec-2024-s1", 2024);
+    mockEligibleQuestionsOverride = [mockPaperGa, mockPaperCs];
+    mockAllQuestions = [mockPaperGa, mockPaperCs, leakedCrossBranchGa];
+    window.localStorage.setItem("gateqa_all_gate_ga_enabled", "true");
+
+    MockCatalogService.catalog = MockCatalogService.normalizeCatalog({
+      papers: [],
+      byQuestionUid: {
+        "ga:paper-1": { questionUid: "ga:paper-1", section: "GA", type: "MCQ", marks: 1, negativeMarks: 0.3333333333, yearSetKey: "2024-s1", orderIndex: 1, scorable: true, paperReady: false },
+        "cs:paper-1": { questionUid: "cs:paper-1", section: "CS", type: "MCQ", marks: 1, negativeMarks: 0.3333333333, yearSetKey: "2024-s1", orderIndex: 1, scorable: true, paperReady: false },
+      },
+      scorableQuestionUids: ["ga:paper-1", "cs:paper-1"],
+    });
+    MockCatalogService.loaded = true;
+
+    let latest = null;
+    const Probe = () => {
+      latest = useMockTest();
+      return null;
+    };
+
+    render(
+      <MockTestProvider>
+        <Probe />
+      </MockTestProvider>
+    );
+
+    await waitFor(() => {
+      expect(latest.catalogLoading).toBe(false);
+    });
+
+    const poolUids = (latest.mockQuestionPool || []).map((q) => q.question_uid);
+    expect(poolUids).toContain("ga:paper-1");
+    expect(poolUids).toContain("cs:paper-1");
+    expect(poolUids).not.toContain("ec:2024:ga:q1");
+    mockEligibleQuestionsOverride = undefined;
   });
 });

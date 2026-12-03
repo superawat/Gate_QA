@@ -502,11 +502,13 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
     } = useMockTest();
     const {
         allQuestions,
+        mockEligibleQuestions,
         structuredTags,
         isInitialized,
         activeSolvedQuestionIds = [],
         activeBookmarkedQuestionIds = [],
     } = useFilterState();
+    const baseMockQuestions = mockEligibleQuestions ?? allQuestions;
 
     const [isDesktop, setIsDesktop] = useState(() => {
         if (typeof window === "undefined") return true;
@@ -721,7 +723,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
         () => {
             const pool = Array.isArray(mockQuestionPool) && mockQuestionPool.length > 0
                 ? mockQuestionPool
-                : allQuestions;
+                : baseMockQuestions;
             return pool.filter((question) => {
                 const questionUid = String(question?.question_uid || "").trim();
                 const questionMeta = questionMetaByUid[questionUid];
@@ -732,7 +734,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
                 }).valid;
             });
         },
-        [allQuestions, mockQuestionPool, questionMetaByUid]
+        [baseMockQuestions, mockQuestionPool, questionMetaByUid]
     );
     const generatedScorableQuestions = useMemo(
         () => {

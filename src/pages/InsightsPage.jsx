@@ -80,6 +80,7 @@ import {
   isItemEligibleForTrack,
 } from "../utils/branchPreference";
 import { resolveQuestionIdentity } from "../utils/branchQuestionIdentity";
+import { ALL_GATE_GA_ENABLED_CHANGE_EVENT } from "../utils/allGateGaPreference";
 
 /* ── Formatting helpers ─────────────────────────────────────────────────── */
 
@@ -1312,6 +1313,14 @@ const OverviewTab = ({ insights = {}, summary = {} }) => {
     subjectsList.reduce((sum, s) => sum + (Number(s?.incorrectAttempts) || 0), 0)
   , [subjectsList]);
 
+  const allBranchGaSummary = insights?.allBranchGaSummary || null;
+  const shouldShowAllBranchGaCard = Boolean(
+    allBranchGaSummary &&
+      (allBranchGaSummary.attemptedQuestions > 0 ||
+        allBranchGaSummary.solvedQuestions > 0 ||
+        (allBranchGaSummary.enabled && allBranchGaSummary.totalDistinct > 0))
+  );
+
   return (
     <div className="space-y-6">
       {/* Stat cards row */}
@@ -1374,6 +1383,83 @@ const OverviewTab = ({ insights = {}, summary = {} }) => {
           </div>
         ) : null}
       </div>
+
+      {/* Dedicated All-Branch GATE GA Summary Card (strictly separated from Special Aptitude) */}
+      {shouldShowAllBranchGaCard && (
+        <section
+          aria-label="All-Branch GATE GA"
+          className="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-4 sm:p-5 shadow-xs space-y-3"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
+              <h2 className="text-base sm:text-lg font-semibold text-[color:var(--color-text)]">
+                All-Branch GATE GA
+              </h2>
+              <span className="inline-flex items-center rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] px-2 py-0.5 text-[11px] font-medium text-[color:var(--color-text-muted)]">
+                GATE PYQs · Excludes Special Aptitude
+              </span>
+            </div>
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] px-2.5 py-1 text-xs font-semibold tabular-nums text-[color:var(--color-text)]">
+              {allBranchGaSummary.totalDistinct > 0 ? (
+                <span>
+                  {formatNumber(allBranchGaSummary.solvedQuestions)} / {formatNumber(allBranchGaSummary.totalDistinct)} distinct solved
+                </span>
+              ) : (
+                <span>
+                  {formatNumber(allBranchGaSummary.solvedQuestions)} distinct solved
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            <div className="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)]/60 p-3">
+              <div className="text-[11px] font-medium text-[color:var(--color-text-muted)]">Distinct Solved</div>
+              <div className="mt-1 text-lg font-bold tabular-nums text-[color:var(--color-text)]">
+                {formatNumber(allBranchGaSummary.solvedQuestions)}
+              </div>
+              <div className="mt-0.5 text-[11px] tabular-nums text-[color:var(--color-text-muted)]">
+                {allBranchGaSummary.totalDistinct > 0
+                  ? `${formatPercent((allBranchGaSummary.coverageRate || 0) * 100)} of ${formatNumber(allBranchGaSummary.totalDistinct)} groups`
+                  : "Verified GA groups"}
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)]/60 p-3">
+              <div className="text-[11px] font-medium text-[color:var(--color-text-muted)]">Distinct Attempted</div>
+              <div className="mt-1 text-lg font-bold tabular-nums text-[color:var(--color-text)]">
+                {formatNumber(allBranchGaSummary.attemptedQuestions)}
+              </div>
+              <div className="mt-0.5 text-[11px] tabular-nums text-[color:var(--color-text-muted)]">
+                {formatNumber(allBranchGaSummary.attemptedCount)} total submissions
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)]/60 p-3">
+              <div className="text-[11px] font-medium text-[color:var(--color-text-muted)]">GA Accuracy</div>
+              <div className="mt-1 text-lg font-bold tabular-nums text-[color:var(--color-text)]">
+                {formatPercent((allBranchGaSummary.accuracyRate || 0) * 100)}
+              </div>
+              <div className="mt-0.5 text-[11px] tabular-nums text-[color:var(--color-text-muted)]">
+                {formatNumber(allBranchGaSummary.correctAttempts)} correct of{" "}
+                {formatNumber((allBranchGaSummary.correctAttempts || 0) + (allBranchGaSummary.incorrectAttempts || 0))}
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)]/60 p-3">
+              <div className="text-[11px] font-medium text-[color:var(--color-text-muted)]">Branches Covered</div>
+              <div className="mt-1 text-sm sm:text-base font-bold uppercase text-[color:var(--color-text)] truncate">
+                {Array.isArray(allBranchGaSummary.branchesCovered) && allBranchGaSummary.branchesCovered.length > 0
+                  ? allBranchGaSummary.branchesCovered.join(", ").toUpperCase()
+                  : "All 6 Branches"}
+              </div>
+              <div className="mt-0.5 text-[11px] text-[color:var(--color-text-muted)]">
+                CSE · DA · EC · EE · ME · CE
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Subject Progress — collapsible, open by default */}
       {subjectsList.length > 0 && (
@@ -2666,11 +2752,13 @@ const InsightsPage = ({
     window.addEventListener("gateqa:progress-updated", handleDataUpdate);
     window.addEventListener("gateqa:sync-complete", handleDataUpdate);
     window.addEventListener("gateqa:workspace-imported", handleDataUpdate);
+    window.addEventListener(ALL_GATE_GA_ENABLED_CHANGE_EVENT, handleDataUpdate);
 
     return () => {
       window.removeEventListener("gateqa:progress-updated", handleDataUpdate);
       window.removeEventListener("gateqa:sync-complete", handleDataUpdate);
       window.removeEventListener("gateqa:workspace-imported", handleDataUpdate);
+      window.removeEventListener(ALL_GATE_GA_ENABLED_CHANGE_EVENT, handleDataUpdate);
     };
   }, []);
 
@@ -2705,6 +2793,7 @@ const InsightsPage = ({
       subtopics: filteredSubtopics,
       wrongQuestions: filteredWrong,
       reviewQueue: filteredReview,
+      allBranchGaSummary: selectedTrack === "aptitude" ? null : (safeInsights.allBranchGaSummary || null),
       attemptedQuestionCount,
     };
   }, [insights, selectedTrack, selectedBranches]);

@@ -5,9 +5,10 @@ import { useFilterState, useFilterActions } from '../../contexts/FilterContext';
 import type { FilterActionsShape, FilterStateShape } from '../../types';
 
 const YearRangeFilter = () => {
-    const { structuredTags = {}, filters = {} } = useFilterState() as FilterStateShape;
+    const { structuredTags = {}, practiceStructuredTags, filters = {} } = useFilterState() as FilterStateShape;
     const { updateFilters } = useFilterActions() as FilterActionsShape;
-    const { minYear = 0, maxYear = 0 } = structuredTags;
+    const activeTags = practiceStructuredTags ?? structuredTags;
+    const { minYear = 0, maxYear = 0 } = activeTags;
     const { yearRange } = filters;
     const handleLabels = ['Minimum year', 'Maximum year'];
 

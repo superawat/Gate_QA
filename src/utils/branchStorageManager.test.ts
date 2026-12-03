@@ -21,6 +21,10 @@ describe("branchStorageManager", () => {
       expect(isUrlForDeselectedBranch("/data/aptitude-search-index.json", "ec")).toBe(false);
       expect(isUrlForDeselectedBranch("/question-detail-shards/apt-1.json", "cse")).toBe(false);
       expect(isUrlForDeselectedBranch("/data/aptitude/something.json", "da")).toBe(false);
+      expect(isUrlForDeselectedBranch("/data/ga/all-branches-search-index.json", "cse")).toBe(false);
+      expect(isUrlForDeselectedBranch("/data/ga/all-branches-search-index.json", "da")).toBe(false);
+      expect(isUrlForDeselectedBranch("/data/ga/ga-answers-v1.json", "ec")).toBe(false);
+      expect(isUrlForDeselectedBranch("/data/ga/ga-answers-v1.json", "me")).toBe(false);
     });
 
     it("preserves shell and shared assets", () => {

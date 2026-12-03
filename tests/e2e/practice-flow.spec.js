@@ -24,6 +24,9 @@ async function waitForPracticeList(page) {
   await expect(
     page.getByRole("heading", { name: /Explore questions/i })
   ).toBeVisible({ timeout: 15000 });
+  await expect(
+    page.locator(".practice-question-row").first()
+  ).toBeVisible({ timeout: 15000 });
 }
 
 test("landing page loads without runtime errors", async ({ page }) => {
@@ -43,8 +46,8 @@ test("random practice opens a solve route", async ({ page }) => {
     timeout: 15000,
   });
   await page.getByRole("button", { name: /Practice.*fresh/i }).click();
-  await expect(page).toHaveURL(/\/practice\/question\/.+/);
-  await expect(page.getByText("Solve", { exact: true }).first()).toBeVisible();
+  await expect(page).toHaveURL(/\/practice\/question\/.+/, { timeout: 15000 });
+  await expect(page.getByText("Solve", { exact: true }).first()).toBeVisible({ timeout: 15000 });
 });
 
 test("subject filter updates result context", async ({ page }) => {

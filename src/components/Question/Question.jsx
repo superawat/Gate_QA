@@ -11,6 +11,7 @@ import { formatCodeSnippets, formatInlineCode } from "../../utils/codeSnippet";
 import DetailedSolutionView from "../QuestionDetail/DetailedSolutionView";
 import { extractEmbeddedOptions } from "../../utils/stripEmbeddedOptions";
 import { sanitizeQuestionHtml } from "../../utils/htmlSanitizer";
+import { collectQuestionAliasUids } from "../../utils/gaProgressAlias";
 
 function Question({
   question = {},
@@ -20,7 +21,7 @@ function Question({
   canGoPrevious,
   canGoNext,
 }) {
-  const { isQuestionSolved, isQuestionBookmarked, getQuestionProgressId } = useFilterActions();
+  const { isQuestionSolved, isQuestionBookmarked, getQuestionProgressId, getQuestionById } = useFilterActions();
   const [isEditingNote, setIsEditingNote] = useState(false);
   const [hasNote, setHasNote] = useState(false);
   const [isDetailedSolutionOpen, setIsDetailedSolutionOpen] = useState(false);
@@ -82,6 +83,12 @@ function Question({
   const solutionLink = getQuestionSolutionLink(question);
   const nextHandler = onNextQuestion || changeQuestion;
   const showStatusChips = isSolved || isBookmarked;
+
+  const aliasStorageKeys = useMemo(() => {
+    const safeLookup = typeof getQuestionById === "function" ? getQuestionById : null;
+    const keys = collectQuestionAliasUids(question, safeLookup, getQuestionProgressId);
+    return keys.filter((key) => key && key !== questionProgressId);
+  }, [question, getQuestionById, getQuestionProgressId, questionProgressId]);
 
   return (
     <div>
@@ -167,6 +174,7 @@ function Question({
 
         <QuestionNotes
           storageKey={questionProgressId}
+          aliasStorageKeys={aliasStorageKeys}
           isEditing={isEditingNote}
           setIsEditing={setIsEditingNote}
           onHasNoteChange={setHasNote}

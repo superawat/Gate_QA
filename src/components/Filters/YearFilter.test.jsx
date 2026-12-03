@@ -107,4 +107,34 @@ describe('YearFilter', () => {
         fireEvent.click(it2008);
         expect(updateFilters).toHaveBeenLastCalledWith({ selectedYearSets: ['it:2008:set-0'] });
     });
+
+    test('renders EC, EE, ME, CE branch badges and prefers practiceStructuredTags when present', () => {
+        filterState = {
+            structuredTags: {
+                yearSets: [
+                    { key: 'cse:2024:set-1', label: '2024 Set 1', year: 2024, track: 'cse' },
+                ],
+            },
+            practiceStructuredTags: {
+                yearSets: [
+                    { key: 'ec:2024:set-1', label: '2024 Set 1', year: 2024, set: 1, track: 'ec' },
+                    { key: 'ee:2023:set-1', label: '2023 Set 1', year: 2023, set: 1, track: 'ee' },
+                    { key: 'me:2011:set-1', label: '2011 Set 1', year: 2011, set: 1, track: 'me' },
+                    { key: 'ce:2015:set-2', label: '2015 Set 2', year: 2015, set: 2, track: 'ce' },
+                    { key: 'da:2024:set-1', label: 'GATE DA 2024', year: 2024, set: 1, track: 'da' },
+                ],
+            },
+            filters: { selectedYearSets: [] },
+        };
+
+        render(<YearFilter />);
+
+        expect(screen.getByLabelText('GATE EC').textContent).toBe('EC');
+        expect(screen.getByLabelText('GATE EE').textContent).toBe('EE');
+        expect(screen.getByLabelText('GATE ME').textContent).toBe('ME');
+        expect(screen.getByLabelText('GATE CE').textContent).toBe('CE');
+        expect(screen.getByLabelText('GATE DA').textContent).toBe('DA');
+        expect(screen.getByText('2024')).toBeTruthy();
+        expect(screen.queryByText('GATE DA 2024')).toBeNull();
+    });
 });

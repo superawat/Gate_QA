@@ -139,6 +139,7 @@ const MockBranch = React.memo(({ loadQuestions, questionBankManifest, questionDa
         initialManifest={questionBankManifest}
         questionDataRevision={questionDataRevision}
         initialIncludeDa
+        disableGaOverlay
       >
         <ErrorBoundary>
           <Suspense fallback={<MockCatalogLoaderCard />}>
@@ -157,7 +158,7 @@ const MockBranch = React.memo(({ loadQuestions, questionBankManifest, questionDa
 const LegacyNavigationHandler = ({ loadQuestions, resumeRoute = "" }) => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { allQuestions } = useFilterState();
+  const { allQuestions, practiceQuestions } = useFilterState();
   const { clearFilters } = useFilterActions();
   const { startRandomSession } = useSession();
   const lastHandledKeyRef = useRef("");
@@ -191,9 +192,10 @@ const LegacyNavigationHandler = ({ loadQuestions, resumeRoute = "" }) => {
         }
 
         clearFilters();
-        const firstQuestion = startRandomSession(
-          allQuestions.length > 0 ? allQuestions : QuestionService.questions
-        );
+        const activePool = practiceQuestions && practiceQuestions.length > 0
+          ? practiceQuestions
+          : (allQuestions.length > 0 ? allQuestions : QuestionService.questions);
+        const firstQuestion = startRandomSession(activePool);
         if (firstQuestion?.question_uid) {
           navigate(
             {
@@ -228,7 +230,7 @@ const LegacyNavigationHandler = ({ loadQuestions, resumeRoute = "" }) => {
     );
 
     return undefined;
-  }, [allQuestions, clearFilters, loadQuestions, location.pathname, location.search, navigate, resumeRoute, startRandomSession]);
+  }, [allQuestions, clearFilters, loadQuestions, location.pathname, location.search, navigate, practiceQuestions, resumeRoute, startRandomSession]);
 
   return null;
 };
@@ -245,7 +247,7 @@ const PracticeRoutes = ({
 }) => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { allQuestions } = useFilterState();
+  const { allQuestions, practiceQuestions, gaOverlayEnabled } = useFilterState();
   const { clearFilters } = useFilterActions();
   const { startRandomSession } = useSession();
   const lastSession = readLastSession();
@@ -285,10 +287,24 @@ const PracticeRoutes = ({
 
     try {
       const loadedQuestions = await loadQuestions();
+      let overlayQuestions = [];
+      if (gaOverlayEnabled) {
+        try {
+          const { GaOverlayService } = await import("./services/GaOverlayService");
+          overlayQuestions = await GaOverlayService.init();
+        } catch {
+          overlayQuestions = [];
+        }
+      }
       clearFilters();
-      const questionPool = (Array.isArray(loadedQuestions) && loadedQuestions.length > 0)
+      const basePool = (Array.isArray(loadedQuestions) && loadedQuestions.length > 0)
         ? loadedQuestions
         : (allQuestions.length > 0 ? allQuestions : QuestionService.questions);
+      const questionPool = overlayQuestions.length > 0 && practiceQuestions && practiceQuestions.length > 0
+        ? practiceQuestions
+        : overlayQuestions.length > 0
+          ? [...basePool.filter((q) => q?.subjectSlug !== "ga"), ...overlayQuestions]
+          : (practiceQuestions && practiceQuestions.length > 0 ? practiceQuestions : basePool);
       const firstQuestion = startRandomSession(questionPool);
 
       if (firstQuestion?.question_uid) {
@@ -306,7 +322,7 @@ const PracticeRoutes = ({
       setPracticeLoading(false);
       isNavigatingRef.current = false;
     }
-  }, [allQuestions, clearFilters, loadQuestions, navigate, startRandomSession]);
+  }, [allQuestions, clearFilters, gaOverlayEnabled, loadQuestions, navigate, practiceQuestions, startRandomSession]);
 
   const handleExplorePractice = useCallback(() => {
     trackEvent("home_cta", { target: "explore", source: "home" });

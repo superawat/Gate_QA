@@ -17,6 +17,7 @@ import {
   DEFAULT_BRANCH,
 } from "../../utils/branchPreference";
 import { EXAM_TRACKS, TRACK_LABELS } from "../../utils/examTrack";
+import GaAllBranchesToggle from "../Filters/GaAllBranchesToggle";
 
 export const DISCIPLINES = [
   {
@@ -187,6 +188,9 @@ export default function BranchSelectionWall({ isOpen: forceOpen = false, onClose
             </button>
           )}
         </div>
+
+        {/* All-Branch GATE GA Add-on (above discipline cards, never counts toward 2-paper cap) */}
+        <GaAllBranchesToggle variant="onboarding" className="mb-3 sm:mb-4" />
 
         {/* Branch Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 mb-4 sm:mb-8">

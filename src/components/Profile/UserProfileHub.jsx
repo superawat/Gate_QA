@@ -30,6 +30,7 @@ import {
   MAX_ALLOWED_BRANCHES,
 } from "../../utils/branchPreference";
 import { DISCIPLINES } from "../Branch/BranchSelectionWall";
+import GaAllBranchesToggle from "../Filters/GaAllBranchesToggle";
 import { useAuth } from "../../contexts/AuthContext";
 import { manualSyncWithCloud } from "../../utils/cloudSyncManager";
 
@@ -381,6 +382,8 @@ export default function UserProfileHub() {
             {selectedBranches.length} / {MAX_ALLOWED_BRANCHES} Enrolled
           </span>
         </div>
+
+        <GaAllBranchesToggle variant="profile" />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {DISCIPLINES.map((d) => {

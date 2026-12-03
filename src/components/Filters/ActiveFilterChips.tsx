@@ -3,15 +3,24 @@ import { useFilterState, useFilterActions } from '../../contexts/FilterContext';
 import { FaTimes } from 'react-icons/fa';
 import { QuestionService } from '../../services/QuestionService';
 import { formatTrackYearSetLabel, parseTrackYearSetKey } from '../../utils/examTrack';
+import { ALL_GATE_GA_BRANCHES } from '../../utils/allGateGaPreference';
 import type {
     FilterActionsShape,
     FilterStateShape,
     StructuredSubtopics,
 } from '../../types';
 
+const BRANCH_CHIP_STYLES: Record<string, string> = {
+    ec: 'border-amber-300/70 bg-amber-50 text-amber-800 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-300',
+    ee: 'border-yellow-300/70 bg-yellow-50 text-yellow-800 dark:border-yellow-700/60 dark:bg-yellow-950/40 dark:text-yellow-300',
+    me: 'border-blue-300/70 bg-blue-50 text-blue-800 dark:border-blue-700/60 dark:bg-blue-950/40 dark:text-blue-300',
+    ce: 'border-emerald-300/70 bg-emerald-50 text-emerald-800 dark:border-emerald-700/60 dark:bg-emerald-950/40 dark:text-emerald-300',
+};
+
 const ActiveFilterChips = () => {
-    const { filters = {}, structuredTags = {} } = useFilterState() as FilterStateShape;
+    const { filters = {}, structuredTags = {}, practiceStructuredTags } = useFilterState() as FilterStateShape;
     const { updateFilters, clearFilters } = useFilterActions() as FilterActionsShape;
+    const activeTags = practiceStructuredTags ?? structuredTags;
     const {
         selectedYearSets = [],
         selectedSubjects = [],
@@ -31,7 +40,7 @@ const ActiveFilterChips = () => {
         yearSets = [],
         structuredSubtopics = {},
         questionTypes = ['MCQ', 'MSQ', 'NAT'],
-    } = structuredTags;
+    } = activeTags;
 
     const subjectLabelBySlug = useMemo(
         () => new Map(subjects.map((subject) => [subject.slug, subject.label])),
@@ -137,9 +146,11 @@ const ActiveFilterChips = () => {
             {selectedYearSets.map((yearSetKey) => {
                 const yearMeta = yearSetByKey.get(yearSetKey);
                 const parsedKey = parseTrackYearSetKey(yearSetKey);
-                const isDa = yearMeta?.track === 'da' || parsedKey?.track === 'da';
-                const isIt = yearMeta?.track === 'it' || parsedKey?.track === 'it';
-                const isIsro = yearMeta?.track === 'isro' || parsedKey?.track === 'isro';
+                const trackToken = String(yearMeta?.track || parsedKey?.track || '').toLowerCase();
+                const isDa = trackToken === 'da';
+                const isIt = trackToken === 'it';
+                const isIsro = trackToken === 'isro';
+                const isEngineeringBranch = ['ec', 'ee', 'me', 'ce'].includes(trackToken);
                 const isAdditional = Boolean(
                     yearMeta?.paperScope === 'additional_ga' ||
                     parsedKey?.isAdditional ||
@@ -148,11 +159,18 @@ const ActiveFilterChips = () => {
                 const rawLabel = String(formatTrackYearSetLabel(yearSetKey) || QuestionService.formatYearSetLabel(yearSetKey) || '').trim();
                 const label = isAdditional
                     ? (rawLabel.replace(/\s*additional(?:\s+questions?)?/i, '').trim() || (parsedKey?.year ? String(parsedKey.year) : rawLabel))
-                    : rawLabel;
+                    : isEngineeringBranch
+                        ? (rawLabel.replace(/^(?:gate\s+)?(?:ec|ee|me|ce)\s+/i, '').trim() || rawLabel)
+                        : rawLabel;
 
                 return (
                     <span key={yearSetKey} className="inline-flex min-h-[30px] sm:min-h-[32px] items-center gap-1.5 rounded-full border border-[color:var(--color-primary-border)] bg-[color:var(--color-primary-soft)] px-2.5 py-0.5 text-xs font-medium text-[color:var(--color-primary-text)] shadow-sm">
                         {label}
+                        {isEngineeringBranch && (
+                            <span className={`rounded-full border px-1.5 py-0.2 text-[9px] font-semibold leading-none tracking-wide ${BRANCH_CHIP_STYLES[trackToken] || ''}`}>
+                                {trackToken.toUpperCase()}
+                            </span>
+                        )}
                         {isIsro && (
                             <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-1.5 py-0.2 text-[9px] font-semibold leading-none tracking-wide text-amber-700 dark:text-amber-300">
                                 ISRO
@@ -222,17 +240,29 @@ const ActiveFilterChips = () => {
                 </span>
             ))}
 
-            {selectedGaBranches.map((branch) => {
+            {ALL_GATE_GA_BRANCHES.every((branch) => selectedGaBranches.includes(branch)) ? (
+                <span
+                    key="ga-all-papers"
+                    className="inline-flex min-h-[30px] sm:min-h-[32px] items-center gap-1.5 rounded-full border border-sky-300/70 bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-800 shadow-sm dark:border-sky-700/60 dark:bg-sky-950/40 dark:text-sky-200"
+                >
+                    GA: All papers
+                    <button
+                        type="button"
+                        aria-label="Remove all-branch General Aptitude filter"
+                        onClick={() => updateFilters({ selectedGaBranches: [] })}
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-full text-sky-700 transition hover:bg-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-500 text-[10px] dark:text-sky-300 dark:hover:bg-sky-900/50"
+                    >
+                        <FaTimes />
+                    </button>
+                </span>
+            ) : selectedGaBranches.map((branch) => {
                 const branchUpper = branch.toUpperCase();
                 return (
                     <span
                         key={`ga-${branch}`}
                         className="inline-flex min-h-[30px] sm:min-h-[32px] items-center gap-1.5 rounded-full border border-[color:var(--color-success-border)] bg-[color:var(--color-success-soft)] px-2.5 py-0.5 text-xs font-medium text-[color:var(--color-success-text)] shadow-sm"
                     >
-                        General Aptitude
-                        <span className="rounded-full border border-sky-400/40 bg-sky-400/10 px-1.5 py-0.2 text-[9px] font-semibold leading-none tracking-wide text-sky-700 dark:text-sky-300">
-                            {branchUpper}
-                        </span>
+                        GA · {branchUpper}
                         <button
                             type="button"
                             aria-label={`Remove ${branchUpper} General Aptitude filter`}

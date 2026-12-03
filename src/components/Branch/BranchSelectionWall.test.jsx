@@ -11,6 +11,7 @@ import {
   BRANCH_PREFERENCE_STORAGE_KEY,
   BRANCH_ONBOARDING_KEY,
 } from "../../utils/branchPreference";
+import { readAllGateGaEnabled } from "../../utils/allGateGaPreference";
 
 describe("BranchSelectionWall", () => {
   beforeEach(() => {
@@ -115,5 +116,28 @@ describe("BranchSelectionWall", () => {
 
     const saved = readBranchPreferences();
     expect(saved.activeBranch).toBe("da");
+  });
+
+  test("toggles All-Branch GATE GA add-on without affecting the 2-paper discipline cap", () => {
+    render(<BranchSelectionWall isOpen={true} />);
+
+    const daCard = screen.getByText("Data Science & AI").closest("[role='button']");
+    fireEvent.click(daCard);
+
+    const gaSwitch = screen.getByRole("switch", { name: "Enable All-Branch GATE GA" });
+    expect(gaSwitch.getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(gaSwitch);
+
+    expect(readAllGateGaEnabled()).toBe(false);
+    expect(gaSwitch.getAttribute("aria-checked")).toBe("false");
+
+    fireEvent.click(gaSwitch);
+    expect(readAllGateGaEnabled()).toBe(true);
+    expect(gaSwitch.getAttribute("aria-checked")).toBe("true");
+    expect(screen.getByText(/of 2 max disciplines/i)).toBeDefined();
+
+    fireEvent.click(screen.getByRole("button", { name: /Confirm & Start Preparing/i }));
+    const saved = readBranchPreferences();
+    expect(saved.selectedBranches).toEqual(["cse", "da"]);
   });
 });

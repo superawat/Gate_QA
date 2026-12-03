@@ -20,6 +20,9 @@ import {
   TRACK_TAXONOMIES,
   getTopicsForTrack,
 } from "../data/trackerTaxonomy";
+import { GaOverlayService } from "../services/GaOverlayService";
+import { collectQuestionAliasUids } from "./gaProgressAlias";
+import { readAllGateGaEnabled } from "./allGateGaPreference";
 
 export const TRACKER_STORAGE_KEY_PREFIX = "gate_qa_tracker_";
 export const TRACKER_STORAGE_KEY_CSE = `${TRACKER_STORAGE_KEY_PREFIX}cse_v1`;
@@ -755,9 +758,88 @@ const parseJsonSafe = <T>(rawValue: string | null, fallback: T): T => {
  * Loads canonical practice history & solved sets with 100% parity to Insights.
  * Merges practice attempts, Aptitude, DA, and mock test sessions without modifying raw store.
  */
+export interface LoadCanonicalPracticeOptions {
+  allGateGaEnabled?: boolean;
+  aliasGroups?: any[];
+}
+
+const applyMockHistoryToRecords = (
+  mockHistory: any[],
+  targetProgress: Record<string, RawPracticeRecord>,
+  targetSolved: Set<string>,
+  solvedRemovals: Record<string, number>
+): void => {
+  if (!Array.isArray(mockHistory) || mockHistory.length === 0) return;
+
+  mockHistory.forEach((session) => {
+    const submittedAt = session?.submittedAt;
+    const submitTime = submittedAt ? new Date(submittedAt).getTime() : 0;
+    const correctList = Array.isArray(session?.correctQuestions) ? session.correctQuestions : [];
+    const incorrectList = Array.isArray(session?.incorrectQuestions) ? session.incorrectQuestions : [];
+    const bonusList = Array.isArray(session?.bonusQuestions) ? session.bonusQuestions : [];
+
+    const registerAttempt = (questionUid: string, isCorrect: boolean) => {
+      const uid = String(questionUid || "").trim();
+      if (!uid) return;
+
+      const removalTime = Number(solvedRemovals[uid] || 0);
+      const isExplicitlyUnsolvedAfterMock = removalTime > 0 && removalTime >= submitTime;
+
+      if (isCorrect && !isExplicitlyUnsolvedAfterMock) targetSolved.add(uid);
+
+      if (!targetProgress[uid]) {
+        targetProgress[uid] = {
+          attempts: 1,
+          correctAttempts: isCorrect ? 1 : 0,
+          incorrectAttempts: isCorrect ? 0 : 1,
+          lastSubmittedAt: submittedAt,
+          isSolved: isCorrect && !isExplicitlyUnsolvedAfterMock,
+          correct: isCorrect,
+        };
+      } else {
+        const entry = { ...targetProgress[uid] };
+        const currAttempts = Number(entry.attemptsCount || entry.attempts || 0);
+        const currCorrect = Number(entry.correctAttempts ?? entry.correctCount ?? (entry.correct ? 1 : 0));
+        const currIncorrect = Number(entry.incorrectAttempts ?? entry.incorrectCount ?? 0);
+
+        entry.attempts = currAttempts + 1;
+        if (isCorrect) {
+          entry.correctAttempts = currCorrect + 1;
+          if (!isExplicitlyUnsolvedAfterMock) {
+            entry.isSolved = true;
+          }
+          entry.correct = true;
+        } else {
+          entry.incorrectAttempts = currIncorrect + 1;
+        }
+        if (submittedAt && (!entry.lastSubmittedAt || String(submittedAt).localeCompare(String(entry.lastSubmittedAt)) >= 0)) {
+          entry.lastSubmittedAt = submittedAt;
+        }
+        targetProgress[uid] = entry;
+      }
+    };
+
+    correctList.forEach((q: any) => registerAttempt(q?.questionUid, true));
+    incorrectList.forEach((q: any) => registerAttempt(q?.questionUid, false));
+    bonusList.forEach((q: any) => registerAttempt(q?.questionUid, true));
+  });
+};
+
+const isAttemptedRecord = (entry?: RawPracticeRecord | null): boolean => {
+  if (!entry) return false;
+  const attempts = Number(entry.attemptsCount || entry.attempts || 0);
+  return (
+    attempts > 0 ||
+    entry.isSolved === true ||
+    entry.correct === true ||
+    (Array.isArray((entry as any).history) && (entry as any).history.length > 0)
+  );
+};
+
 export const loadCanonicalPracticeRecords = (
   track: string = "cse",
-  storage: Storage | null = typeof window !== "undefined" ? window.localStorage : null
+  storage: Storage | null = typeof window !== "undefined" ? window.localStorage : null,
+  options: LoadCanonicalPracticeOptions = {}
 ): {
   solvedSet: Set<string>;
   progressMap: Record<string, RawPracticeRecord>;
@@ -798,58 +880,60 @@ export const loadCanonicalPracticeRecords = (
   const mergedProgress: Record<string, RawPracticeRecord> = { ...rawProgressRecords };
   const mergedSolved = new Set(rawSolvedIds.map((uid) => String(uid).trim()).filter(Boolean));
 
-  if (Array.isArray(mockHistory) && mockHistory.length > 0) {
-    mockHistory.forEach((session) => {
-      const submittedAt = session?.submittedAt;
-      const submitTime = submittedAt ? new Date(submittedAt).getTime() : 0;
-      const correctList = Array.isArray(session?.correctQuestions) ? session.correctQuestions : [];
-      const incorrectList = Array.isArray(session?.incorrectQuestions) ? session.incorrectQuestions : [];
-      const bonusList = Array.isArray(session?.bonusQuestions) ? session.bonusQuestions : [];
+  applyMockHistoryToRecords(mockHistory, mergedProgress, mergedSolved, solvedRemovals);
 
-      const registerAttempt = (questionUid: string, isCorrect: boolean) => {
-        const uid = String(questionUid || "").trim();
-        if (!uid) return;
+  const allGateGaEnabled = typeof options.allGateGaEnabled === "boolean"
+    ? options.allGateGaEnabled
+    : readAllGateGaEnabled(storage);
 
-        const removalTime = Number(solvedRemovals[uid] || 0);
-        const isExplicitlyUnsolvedAfterMock = removalTime > 0 && removalTime >= submitTime;
+  const aliasGroups = allGateGaEnabled
+    ? (Array.isArray(options.aliasGroups)
+        ? options.aliasGroups
+        : (GaOverlayService.isLoaded() ? GaOverlayService.questions : []))
+    : [];
 
-        if (isCorrect && !isExplicitlyUnsolvedAfterMock) mergedSolved.add(uid);
+  if (allGateGaEnabled && aliasGroups.length > 0) {
+    // Read-only cross-stream alias parity across GATE standard + DA streams (APT-* strictly excluded)
+    const crossStreamProgress: Record<string, RawPracticeRecord> = { ...gateProgress, ...daProgress };
+    const crossStreamSolved = new Set(
+      [...gateSolved, ...daSolved]
+        .map((uid) => String(uid).trim())
+        .filter((uid) => Boolean(uid) && !uid.toUpperCase().startsWith("APT-"))
+    );
+    applyMockHistoryToRecords(
+      mockHistory,
+      crossStreamProgress,
+      crossStreamSolved,
+      { ...gateSolvedRemovals, ...daSolvedRemovals }
+    );
 
-        if (!mergedProgress[uid]) {
-          mergedProgress[uid] = {
-            attempts: 1,
-            correctAttempts: isCorrect ? 1 : 0,
-            incorrectAttempts: isCorrect ? 0 : 1,
-            lastSubmittedAt: submittedAt,
-            isSolved: isCorrect && !isExplicitlyUnsolvedAfterMock,
-            correct: isCorrect,
-          };
-        } else {
-          const entry = mergedProgress[uid];
-          const currAttempts = Number(entry.attemptsCount || entry.attempts || 0);
-          const currCorrect = Number(entry.correctAttempts ?? entry.correctCount ?? (entry.correct ? 1 : 0));
-          const currIncorrect = Number(entry.incorrectAttempts ?? entry.incorrectCount ?? 0);
+    for (const group of aliasGroups) {
+      const groupUids = collectQuestionAliasUids(group).filter(
+        (uid) => uid && !uid.toUpperCase().startsWith("APT-")
+      );
+      if (groupUids.length <= 1) continue;
 
-          entry.attempts = currAttempts + 1;
-          if (isCorrect) {
-            entry.correctAttempts = currCorrect + 1;
-            if (!isExplicitlyUnsolvedAfterMock) {
-              entry.isSolved = true;
-            }
-            entry.correct = true;
-          } else {
-            entry.incorrectAttempts = currIncorrect + 1;
-          }
-          if (submittedAt && (!entry.lastSubmittedAt || String(submittedAt).localeCompare(String(entry.lastSubmittedAt)) >= 0)) {
-            entry.lastSubmittedAt = submittedAt;
-          }
+      const anySolved = groupUids.some((uid) => crossStreamSolved.has(uid));
+      let fallbackProgress: RawPracticeRecord | null = null;
+      for (const uid of groupUids) {
+        const candidate = crossStreamProgress[uid];
+        if (isAttemptedRecord(candidate)) {
+          fallbackProgress = candidate;
+          break;
         }
-      };
+      }
 
-      correctList.forEach((q: any) => registerAttempt(q?.questionUid, true));
-      incorrectList.forEach((q: any) => registerAttempt(q?.questionUid, false));
-      bonusList.forEach((q: any) => registerAttempt(q?.questionUid, true));
-    });
+      if (!anySolved && !fallbackProgress) continue;
+
+      for (const uid of groupUids) {
+        if (anySolved) {
+          mergedSolved.add(uid);
+        }
+        if (fallbackProgress && !isAttemptedRecord(mergedProgress[uid])) {
+          mergedProgress[uid] = { ...fallbackProgress };
+        }
+      }
+    }
   }
 
   return {

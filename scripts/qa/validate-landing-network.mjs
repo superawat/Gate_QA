@@ -10,6 +10,9 @@ const DISALLOWED_HTML_PATTERNS = [
   "questions-with-answers.json",
   "question-search-index.json",
   "question-detail-shards",
+  "/data/ga/",
+  "all-branches-search-index.json",
+  "ga-answers-v1.json",
 ];
 
 function assert(condition, message) {

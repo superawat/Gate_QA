@@ -419,9 +419,12 @@ Outputs:
 - `public/question-bank-manifest.json`
 - `public/question-search-index.json`
 - `public/question-detail-shards/*.json`
+- `public/data/ga/all-branches-search-index.json` (via `scripts/pipeline/build-ga-overlay-index.mjs` / `npm run qa:build-ga-overlay`)
+- `public/data/ga/ga-answers-v1.json`
 - `docs/generated/data-status.json`
 - `docs/generated/DATA_STATUS.md`
 - `artifacts/review/remote-image-report.json`
+- `audit/ga-overlay-report.json`
 
 Purpose:
 
@@ -469,6 +472,8 @@ From `public/`:
 - `data/answers/answers_by_question_uid_v1.json`
 - `data/answers/answers_by_exam_uid_v1.json`
 - `data/answers/unsupported_question_uids_v1.json`
+- `data/ga/all-branches-search-index.json` (deduplicated GATE GA index across 6 tracks; Special Aptitude `APT-*` excluded)
+- `data/ga/ga-answers-v1.json` (compact GATE GA answer sidecar)
 
 ## CI touchpoints
 

@@ -4,6 +4,10 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import { APTITUDE_ENABLED_STORAGE_KEY } from "./aptitudePreference";
+import {
+  ALL_GATE_GA_ENABLED_CHANGE_EVENT,
+  ALL_GATE_GA_ENABLED_STORAGE_KEY,
+} from "./allGateGaPreference";
 import { APTITUDE_USER_STATE_STORAGE_KEYS, USER_STATE_STORAGE_KEYS } from "./localStorageState";
 import { LAST_SESSION_STORAGE_KEY } from "./lastSession";
 import { MOCK_TEST_HISTORY_STORAGE_KEY } from "./mockTestHistory";
@@ -264,5 +268,37 @@ describe("workspaceFile", () => {
     expect(importedHistory).toEqual([{ attemptId: "m1" }]);
     expect(importedAttempt).toEqual({ attemptId: "a1" });
     expect(({}).polluted).toBeUndefined();
+  });
+
+  test("exports and imports allGateGaEnabled preference cleanly while keeping Special Aptitude independent", () => {
+    const storage = createMemoryStorage();
+    storage.setItem(ALL_GATE_GA_ENABLED_STORAGE_KEY, "true");
+    storage.setItem(APTITUDE_ENABLED_STORAGE_KEY, "false");
+
+    const snapshot = buildWorkspaceSnapshot(storage);
+    expect(snapshot.data.preferences.allGateGaEnabled).toBe("true");
+    expect(snapshot.data.preferences.aptitudeEnabled).toBe("false");
+
+    const targetStorage = createMemoryStorage();
+    const events = [];
+    const listener = (event) => events.push(event.detail);
+    window.addEventListener(ALL_GATE_GA_ENABLED_CHANGE_EVENT, listener);
+
+    const imported = importWorkspaceSnapshot({
+      version: WORKSPACE_SCHEMA_VERSION,
+      data: {
+        preferences: {
+          allGateGaEnabled: true,
+          aptitudeEnabled: false,
+        },
+      },
+    }, targetStorage);
+
+    window.removeEventListener(ALL_GATE_GA_ENABLED_CHANGE_EVENT, listener);
+
+    expect(imported.ok).toBe(true);
+    expect(targetStorage.getItem(ALL_GATE_GA_ENABLED_STORAGE_KEY)).toBe("true");
+    expect(targetStorage.getItem(APTITUDE_ENABLED_STORAGE_KEY)).toBe("false");
+    expect(events).toEqual([{ enabled: true }]);
   });
 });
