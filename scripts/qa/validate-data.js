@@ -246,9 +246,9 @@ function main() {
           type: record.type ?? null,
         };
         orphanAnswerRecords.push(orphan);
-        if (isLikelyIdStrMissing(record.id_str)) {
-          idStrMissingOrphans.push(orphan);
-        }
+        // Records with an explicit question_uid are already mapped (e.g. branch
+        // GA answers outside the CSE question set). id_str is only required to
+        // recover otherwise-unmapped rows, so do not flag these as idstrmissing.
       }
       continue;
     }
