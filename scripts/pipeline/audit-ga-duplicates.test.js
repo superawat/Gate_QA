@@ -45,7 +45,8 @@ describe("audit-ga-duplicates (Phase 0 GATE GA audit)", () => {
     expect(auditReport.summary.totalGaRows).toBe(1274);
     expect(auditReport.summary.excludedAptitudeRows).toBe(0);
     expect(auditReport.summary.answersPresentCount).toBe(1274);
-    expect(auditReport.summary.detailedSolutionPresentCount).toBe(1179);
+    // 1179 baseline minus 11 purged misassigned DBMS/linked-list stubs in 2023-additional (DEC-341)
+    expect(auditReport.summary.detailedSolutionPresentCount).toBe(1168);
     expect(auditReport.summary.uidCollisionCount).toBe(8);
     expect(conflictsReport.summary.shortStemConflictCount).toBe(0);
 

@@ -228,6 +228,68 @@ The given statements are:
 
 Therefore, the correct answer is **Option C**.`;
 
+const GO411885_SOLUTION = String.raw`### 1. Given Premises
+Let $H$ denote the set of **human beings** and $C$ denote the set of **cruel creatures** in this imagined world.
+- *"Human beings are one among many creatures that inhabit an imagined world"*: Human beings exist in this world ($H \neq \emptyset$).
+- *"Some creatures are cruel"*: $C \neq \emptyset$.
+- The statement *"Some human beings are not cruel creatures"* is **$\text{FALSE}$**.
+
+---
+
+### 2. Negating the False Statement
+In predicate logic, *"Some human beings are not cruel creatures"* is the existential proposition:
+$$\exists x \in H,\; x \notin C$$
+Since this statement is **$\text{FALSE}$**, its logical negation must be **$\text{TRUE}$**:
+$$\neg(\exists x \in H,\; x \notin C) \equiv \forall x \in H,\; x \in C$$
+That is, **every human being is a cruel creature** ($H \subseteq C$).
+
+---
+
+### 3. Evaluating Statements (i)–(iv)
+- **(i) All human beings are cruel creatures:** **$\text{TRUE}$** — Directly equivalent to the negation $\forall x \in H,\; x \in C$ ($H \subseteq C$).
+- **(ii) Some human beings are cruel creatures:** **$\text{TRUE}$** — Because human beings inhabit this world ($H \neq \emptyset$) and all human beings are cruel creatures ($H \subseteq C$), at least one human being is a cruel creature ($\exists x,\, x \in H \land x \in C$).
+- **(iii) Some creatures that are cruel are human beings:** **$\text{TRUE}$** — By simple conversion of **(ii)**: $\exists x,\, (x \in H \land x \in C) \iff \exists x,\, (x \in C \land x \in H)$.
+- **(iv) No human beings are cruel creatures:** **$\text{FALSE}$** — Directly contradicts **(i)** and **(ii)** since $H \neq \emptyset$ and $H \subseteq C$.
+
+---
+
+### 4. Conclusion
+Statements **(i), (ii), and (iii)** can be logically inferred with certainty.
+
+Therefore, the correct answer is **Option D ((i), (ii) and (iii))**.`;
+
+const GO422816_SOLUTION = String.raw`### 1. Chunk Count & Single-Link Transmission Delay
+- **File size:** $10^6\text{ bytes}$
+- **Chunk (packet) size:** $10^3\text{ bytes} = 10^3 \times 8\text{ bits} = 8000\text{ bits}$ (with negligible header overhead and chunk size $< \text{MTU}$, so no further fragmentation occurs)
+- **Number of chunks:**
+  $$N = \frac{10^6\text{ bytes}}{10^3\text{ bytes}} = 1000\text{ chunks}$$
+- **Link bandwidth:** $B = 10^6\text{ bits/sec}$ on both $\mathrm{P}\text{–}\mathrm{Q}$ and $\mathrm{Q}\text{–}\mathrm{R}$
+- **Transmission delay per chunk on one link:**
+  $$T_t = \frac{8000\text{ bits}}{10^6\text{ bits/sec}} = 0.008\text{ seconds} = 8\text{ ms}$$
+
+Propagation, processing, and queueing delays are all negligible ($\approx 0$).
+
+---
+
+### 2. Pipelined Store-and-Forward Timeline
+Router $\mathrm{Q}$ immediately transmits every complete packet it receives onto link $\mathrm{Q}\text{–}\mathrm{R}$ while simultaneously receiving the next packet on link $\mathrm{P}\text{–}\mathrm{Q}$ (full-duplex operation):
+- **Chunk $1$:** Transmitted by $\mathrm{P}$ during $[0,\; 0.008]\text{ s}$, completely received by $\mathrm{Q}$ at $t = 0.008\text{ s}$, and forwarded by $\mathrm{Q}$ during $[0.008,\; 0.016]\text{ s}$, arriving at $\mathrm{R}$ at $t = 2T_t = 0.016\text{ s}$.
+- **Chunk $2$:** Transmitted by $\mathrm{P}$ during $[0.008,\; 0.016]\text{ s}$ (pipelined simultaneously while $\mathrm{Q}$ transmits Chunk $1$ to $\mathrm{R}$), arriving at $\mathrm{R}$ at $t = 3T_t = 0.024\text{ s}$.
+- **Chunk $k$ ($1 \le k \le 1000$):** Finishes arriving at $\mathrm{Q}$ at $k T_t$, and finishes arriving at $\mathrm{R}$ at $(k + 1) T_t$.
+
+For all $N = 1000$ chunks to be received by $\mathrm{R}$:
+$$T_{\text{total}} = (N + 1) T_t = (1000 + 1) \times 0.008\text{ s} = 8.000\text{ s} + 0.008\text{ s} = 8.008\text{ seconds}$$
+
+---
+
+### 3. Option Evaluation
+- **Option A ($8.000$):** Incorrect — This is when $\mathrm{P}$ finishes sending (and $\mathrm{Q}$ finishes receiving) the $1000$-th chunk, omitting the final $0.008\text{ s}$ transmission of that chunk across link $\mathrm{Q}\text{–}\mathrm{R}$.
+- **Option B ($8.008$):** **Correct** — Total pipelined store-and-forward delivery time across $2$ equal-bandwidth links is $8.008\text{ s}$.
+- **Option C ($15.992$):** Incorrect — Corresponds to $(2N - 1)T_t$, which does not match full-duplex pipelined forwarding.
+- **Option D ($16.000$):** Incorrect — Corresponds to non-pipelined/unchunked transmission ($8\text{ s} + 8\text{ s} = 16\text{ s}$), ignoring simultaneous reception and transmission at router $\mathrm{Q}$.
+
+Therefore, the correct answer is **Option B ($8.008$)**.`;
+
 export const AUTHENTIC_PATCHES = {
   "go:1019": {
     concept: "computer-networks: asynchronous-serial-transmission-baud-rate",
@@ -247,6 +309,16 @@ export const AUTHENTIC_PATCHES = {
   "go:411706": {
     concept: "verbal-aptitude: syllogisms-deductive-logic",
     markdown: GO411706_SOLUTION,
+    images: [],
+  },
+  "go:411885": {
+    concept: "general-aptitude: analytical-aptitude (syllogism & logical negation)",
+    markdown: GO411885_SOLUTION,
+    images: [],
+  },
+  "go:422816": {
+    concept: "computer-networks: pipelined-packet-transmission",
+    markdown: GO422816_SOLUTION,
     images: [],
   },
 

@@ -2004,8 +2004,8 @@
   "go:422816": {
     "question_uid": "go:422816",
     "verified_answer": "B",
-    "concept_summary": "gatecse-2024-set1: computer-networks",
-    "solution_markdown": "Number of chunks $=10^6/10^3=1000$. Each chunk $=8000$ bits, so transmission time on a link $=\\frac{8000}{10^6}=8$ ms.\n\nP sends the chunks back to back: the last chunk is fully sent by P at $1000\\times8\\text{ ms}=8$ s.\n\nQ forwards each chunk while receiving the next, so only the last chunk adds one more transmission of 8 ms on Q-R.\n\nTotal $=8+0.008=8.008$ s.\n\n<b>Answer: 8.008</b>\n\nTherefore, the correct answer is **B**."
+    "concept_summary": "computer-networks: pipelined-packet-transmission",
+    "solution_markdown": "### 1. Chunk Count & Single-Link Transmission Delay\n- **File size:** $10^6\\text{ bytes}$\n- **Chunk (packet) size:** $10^3\\text{ bytes} = 10^3 \\times 8\\text{ bits} = 8000\\text{ bits}$ (with negligible header overhead and chunk size $< \\text{MTU}$, so no further fragmentation occurs)\n- **Number of chunks:**\n  $$N = \\frac{10^6\\text{ bytes}}{10^3\\text{ bytes}} = 1000\\text{ chunks}$$\n- **Link bandwidth:** $B = 10^6\\text{ bits/sec}$ on both $\\mathrm{P}\\text{–}\\mathrm{Q}$ and $\\mathrm{Q}\\text{–}\\mathrm{R}$\n- **Transmission delay per chunk on one link:**\n  $$T_t = \\frac{8000\\text{ bits}}{10^6\\text{ bits/sec}} = 0.008\\text{ seconds} = 8\\text{ ms}$$\n\nPropagation, processing, and queueing delays are all negligible ($\\approx 0$).\n\n---\n\n### 2. Pipelined Store-and-Forward Timeline\nRouter $\\mathrm{Q}$ immediately transmits every complete packet it receives onto link $\\mathrm{Q}\\text{–}\\mathrm{R}$ while simultaneously receiving the next packet on link $\\mathrm{P}\\text{–}\\mathrm{Q}$ (full-duplex operation):\n- **Chunk $1$:** Transmitted by $\\mathrm{P}$ during $[0,\\; 0.008]\\text{ s}$, completely received by $\\mathrm{Q}$ at $t = 0.008\\text{ s}$, and forwarded by $\\mathrm{Q}$ during $[0.008,\\; 0.016]\\text{ s}$, arriving at $\\mathrm{R}$ at $t = 2T_t = 0.016\\text{ s}$.\n- **Chunk $2$:** Transmitted by $\\mathrm{P}$ during $[0.008,\\; 0.016]\\text{ s}$ (pipelined simultaneously while $\\mathrm{Q}$ transmits Chunk $1$ to $\\mathrm{R}$), arriving at $\\mathrm{R}$ at $t = 3T_t = 0.024\\text{ s}$.\n- **Chunk $k$ ($1 \\le k \\le 1000$):** Finishes arriving at $\\mathrm{Q}$ at $k T_t$, and finishes arriving at $\\mathrm{R}$ at $(k + 1) T_t$.\n\nFor all $N = 1000$ chunks to be received by $\\mathrm{R}$:\n$$T_{\\text{total}} = (N + 1) T_t = (1000 + 1) \\times 0.008\\text{ s} = 8.000\\text{ s} + 0.008\\text{ s} = 8.008\\text{ seconds}$$\n\n---\n\n### 3. Option Evaluation\n- **Option A ($8.000$):** Incorrect — This is when $\\mathrm{P}$ finishes sending (and $\\mathrm{Q}$ finishes receiving) the $1000$-th chunk, omitting the final $0.008\\text{ s}$ transmission of that chunk across link $\\mathrm{Q}\\text{–}\\mathrm{R}$.\n- **Option B ($8.008$):** **Correct** — Total pipelined store-and-forward delivery time across $2$ equal-bandwidth links is $8.008\\text{ s}$.\n- **Option C ($15.992$):** Incorrect — Corresponds to $(2N - 1)T_t$, which does not match full-duplex pipelined forwarding.\n- **Option D ($16.000$):** Incorrect — Corresponds to non-pipelined/unchunked transmission ($8\\text{ s} + 8\\text{ s} = 16\\text{ s}$), ignoring simultaneous reception and transmission at router $\\mathrm{Q}$.\n\nTherefore, the correct answer is **Option B ($8.008$)**."
   },
   "go:422815": {
     "question_uid": "go:422815",
@@ -3837,8 +3837,8 @@
   "go:411885": {
     "question_uid": "go:411885",
     "verified_answer": "D",
-    "concept_summary": "general-aptitude: gatech-2023",
-    "solution_markdown": "<b>Degree (arity)</b> = number of attributes (columns) in the relation schema.\n\nThe number of tuples (rows) is called the <b>cardinality</b>.\n\n<b>Answer: Number of attributes of its relation schema</b>\n\nTherefore, the correct answer is **Option D**."
+    "concept_summary": "general-aptitude: analytical-aptitude (syllogism & logical negation)",
+    "solution_markdown": "### 1. Given Premises\nLet $H$ denote the set of **human beings** and $C$ denote the set of **cruel creatures** in this imagined world.\n- *\"Human beings are one among many creatures that inhabit an imagined world\"*: Human beings exist in this world ($H \\neq \\emptyset$).\n- *\"Some creatures are cruel\"*: $C \\neq \\emptyset$.\n- The statement *\"Some human beings are not cruel creatures\"* is **$\\text{FALSE}$**.\n\n---\n\n### 2. Negating the False Statement\nIn predicate logic, *\"Some human beings are not cruel creatures\"* is the existential proposition:\n$$\\exists x \\in H,\\; x \\notin C$$\nSince this statement is **$\\text{FALSE}$**, its logical negation must be **$\\text{TRUE}$**:\n$$\\neg(\\exists x \\in H,\\; x \\notin C) \\equiv \\forall x \\in H,\\; x \\in C$$\nThat is, **every human being is a cruel creature** ($H \\subseteq C$).\n\n---\n\n### 3. Evaluating Statements (i)–(iv)\n- **(i) All human beings are cruel creatures:** **$\\text{TRUE}$** — Directly equivalent to the negation $\\forall x \\in H,\\; x \\in C$ ($H \\subseteq C$).\n- **(ii) Some human beings are cruel creatures:** **$\\text{TRUE}$** — Because human beings inhabit this world ($H \\neq \\emptyset$) and all human beings are cruel creatures ($H \\subseteq C$), at least one human being is a cruel creature ($\\exists x,\\, x \\in H \\land x \\in C$).\n- **(iii) Some creatures that are cruel are human beings:** **$\\text{TRUE}$** — By simple conversion of **(ii)**: $\\exists x,\\, (x \\in H \\land x \\in C) \\iff \\exists x,\\, (x \\in C \\land x \\in H)$.\n- **(iv) No human beings are cruel creatures:** **$\\text{FALSE}$** — Directly contradicts **(i)** and **(ii)** since $H \\neq \\emptyset$ and $H \\subseteq C$.\n\n---\n\n### 4. Conclusion\nStatements **(i), (ii), and (iii)** can be logically inferred with certainty.\n\nTherefore, the correct answer is **Option D ((i), (ii) and (iii))**."
   },
   "go:411880": {
     "question_uid": "go:411880",
@@ -3852,18 +3852,6 @@
     "concept_summary": "General Aptitude - Verbal Aptitude (Modal Auxiliaries)",
     "solution_markdown": "- **Problem Statement:**\n  *\"I have not yet decided what I will do this evening; I ______ visit a friend.\"*\n\n- **Grammatical Principle & Modal Auxiliaries:**\n  - Modal auxiliary verbs express degrees of possibility, intention, certainty, or obligation.\n  - The preceding independent clause, *\"I have not yet decided what I will do this evening\"*, explicitly establishes an uncertain, tentative future possibility rather than a firm, pre-planned decision or habitual action.\n\n- **Option & Distractor Analysis:**\n  - **Option A (\"mite\"):** A noun denoting a minute arachnid or a tiny amount; a phonetic homophone and grammatically invalid.\n  - **Option B (\"would\"):** Expresses definite conditional intent or past habit, conflicting with the undecided premise.\n  - **Option C (\"might\"):** Correct modal auxiliary indicating a tentative possibility or likelihood (*it is possible that I will visit a friend*), perfectly aligning with *\"not yet decided\"*.\n  - **Option D (\"didn't\"):** Simple past tense negative auxiliary (*did not*), which creates a tense clash with the future time marker *\"this evening\"*.\n\nTherefore, the correct answer is **Option C (might)**."
   },
-  "go:411904": {
-    "question_uid": "go:411904",
-    "verified_answer": "A",
-    "concept_summary": "general-aptitude: gatecivil-2023-set1",
-    "solution_markdown": "To delete a node we must update its <b>predecessor's</b> next pointer.\n\n- Singly linked list: the predecessor is found only by walking from the head $\\rightarrow$ $O(n)$.\n\n- Doubly linked list: the node's prev pointer gives the predecessor directly $\\rightarrow$ $O(1)$.\n\n<b>Answer: SLLdel is O(n) and DLLdel is O(1)</b>\n\nTherefore, the correct answer is **Option A**."
-  },
-  "go:411899": {
-    "question_uid": "go:411899",
-    "verified_answer": "D",
-    "concept_summary": "general-aptitude: gatecivil-2023-set1",
-    "solution_markdown": "<b>Degree (arity)</b> = number of attributes (columns) in the relation schema.\n\nThe number of tuples (rows) is called the <b>cardinality</b>.\n\n<b>Answer: Number of attributes of its relation schema</b>\n\nTherefore, the correct answer is **Option D**."
-  },
   "go:411924": {
     "question_uid": "go:411924",
     "verified_answer": "A",
@@ -3876,35 +3864,11 @@
     "concept_summary": "General Aptitude - Verbal Aptitude: Antonym Analogy",
     "solution_markdown": "### 1. Problem Formulation & Analogy Structure\nThe given verbal analogy is:\n$\\text{Kind} : \\text{_________} :: \\text{Often} : \\text{Seldom} \\quad \\text{(By word meaning)}$\n\n### 2. Relationship Analysis\n- **Reference Pair (Often : Seldom):**\n  - *Often* means happening frequently or at short intervals.\n  - *Seldom* means rarely, infrequently, or almost never.\n  - The relationship between *Often* and *Seldom* is strictly that of **antonyms** (words with directly opposite meanings).\n- **Target Pair (Kind : ?):**\n  - To maintain the exact relationship of the analogy, the missing word must be the direct **antonym** of the adjective *Kind*.\n  - *Kind* denotes having or showing a friendly, generous, and considerate nature.\n  - The standard antonym of *Kind* is **Cruel** (willfully causing pain or suffering to others; unfeeling).\n\n### 3. Distractor Analysis\n- **Option A (Cruel):** Exact antonym of *Kind*, matching the *Often : Seldom* relationship.\n- **Option B (Variety):** Refers to diversity or a collection of different things; unrelated to antonymy.\n- **Option C (Type):** Refers to a category or classification (a synonym for the noun sense of \"kind\", not an antonym).\n- **Option D (Kindred):** Refers to family relation or similar nature/character; not an opposite.\n\n**Therefore, the correct answer is Option A (Cruel).**"
   },
-  "go:411920": {
-    "question_uid": "go:411920",
-    "verified_answer": "D",
-    "concept_summary": "general-aptitude: gatecivil-2023-set2",
-    "solution_markdown": "To delete a node we must update its <b>predecessor's</b> next pointer.\n\n- Singly linked list: the predecessor is found only by walking from the head $\\rightarrow$ $O(n)$.\n\n- Doubly linked list: the node's prev pointer gives the predecessor directly $\\rightarrow$ $O(1)$.\n\n<b>Answer: SLLdel is O(n) and DLLdel is O(1)</b>\n\nTherefore, the correct answer is **Option D**."
-  },
-  "go:411915": {
-    "question_uid": "go:411915",
-    "verified_answer": "D",
-    "concept_summary": "general-aptitude: gatecivil-2023-set2",
-    "solution_markdown": "<b>Degree (arity)</b> = number of attributes (columns) in the relation schema.\n\nThe number of tuples (rows) is called the <b>cardinality</b>.\n\n<b>Answer: Number of attributes of its relation schema</b>\n\nTherefore, the correct answer is **Option D**."
-  },
   "go:411863": {
     "question_uid": "go:411863",
     "verified_answer": "C",
     "concept_summary": "General Aptitude - Verbal Aptitude (Vocabulary & Word Choice)",
     "solution_markdown": "- **Problem Statement:**\n  *“I cannot support this proposal. My _________ will not permit it.”*\n\n- **Semantic & Vocabulary Analysis:**\n  - The context involves a moral or ethical objection preventing someone from giving support to a proposal.\n  - The noun **\"conscience\"** refers to the inner sense of what is morally right or wrong in one's conduct or motives, impelling one toward right action.\n\n- **Distractor Analysis:**\n  - **Option A (\"conscious\"):** An adjective meaning awake, aware, or alert; cannot function as the subject noun governed by the possessive *\"my\"*.\n  - **Option B (\"consensus\"):** General collective agreement among a group of people; an individual speaker cannot possess a *\"consensus\"*.\n  - **Option C (\"conscience\"):** The moral faculty that forbids unprincipled actions; fits the sentence context perfectly.\n  - **Option D (\"consent\"):** Permission or approval; while a noun, the standard ethical idiom stating an inner moral veto is *\"my conscience will not permit it\"*.\n\nTherefore, the correct answer is **Option C (conscience)**."
-  },
-  "go:411859": {
-    "question_uid": "go:411859",
-    "verified_answer": "C",
-    "concept_summary": "general-aptitude: gateece-2023",
-    "solution_markdown": "To delete a node we must update its <b>predecessor's</b> next pointer.\n\n- Singly linked list: the predecessor is found only by walking from the head $\\rightarrow$ $O(n)$.\n\n- Doubly linked list: the node's prev pointer gives the predecessor directly $\\rightarrow$ $O(1)$.\n\n<b>Answer: SLLdel is O(n) and DLLdel is O(1)</b>\n\nTherefore, the correct answer is **Option C**."
-  },
-  "go:411852": {
-    "question_uid": "go:411852",
-    "verified_answer": "D",
-    "concept_summary": "general-aptitude: gateece-2023",
-    "solution_markdown": "<b>Degree (arity)</b> = number of attributes (columns) in the relation schema.\n\nThe number of tuples (rows) is called the <b>cardinality</b>.\n\n<b>Answer: Number of attributes of its relation schema</b>\n\nTherefore, the correct answer is **Option D**."
   },
   "go:411843": {
     "question_uid": "go:411843",
@@ -3912,47 +3876,17 @@
     "concept_summary": "General Aptitude - Verbal Aptitude (Direct to Indirect Speech)",
     "solution_markdown": "- **Direct Statement:**\n  *Rafi told Mary, \"I am thinking of watching a film this weekend.\"*\n\n- **Rules of Indirect (Reported) Speech:**\n  1. **Reporting Verb:** Since the reporting verb *\"told\"* is in the past tense, the verb tense in the reported clause must backshift accordingly.\n  2. **Tense Backshift:** Present continuous (*\"am thinking\"*) changes to past continuous (*\"was thinking\"*).\n  3. **Pronoun Shift:** First-person pronoun *\"I\"* refers to Rafi, changing to third-person singular masculine pronoun *\"he\"*.\n  4. **Time Expression Shift:** Proximal demonstrative *\"this weekend\"* shifts to distal demonstrative *\"that weekend\"*.\n\n- **Transformed Sentence:**\n  *\"Rafi told Mary that he was thinking of watching a film that weekend.\"*\n\nTherefore, the correct answer is **Option D (was thinking)**."
   },
-  "go:411839": {
-    "question_uid": "go:411839",
-    "verified_answer": "A",
-    "concept_summary": "general-aptitude: gate2023-ee",
-    "solution_markdown": "To delete a node we must update its <b>predecessor's</b> next pointer.\n\n- Singly linked list: the predecessor is found only by walking from the head $\\rightarrow$ $O(n)$.\n\n- Doubly linked list: the node's prev pointer gives the predecessor directly $\\rightarrow$ $O(1)$.\n\n<b>Answer: SLLdel is O(n) and DLLdel is O(1)</b>\n\nTherefore, the correct answer is **Option A**."
-  },
-  "go:411833": {
-    "question_uid": "go:411833",
-    "verified_answer": "D",
-    "concept_summary": "general-aptitude: gate2023-ee",
-    "solution_markdown": "<b>Degree (arity)</b> = number of attributes (columns) in the relation schema.\n\nThe number of tuples (rows) is called the <b>cardinality</b>.\n\n<b>Answer: Number of attributes of its relation schema</b>\n\nTherefore, the correct answer is **Option D**."
-  },
   "go:411878": {
     "question_uid": "go:411878",
     "verified_answer": "D",
     "concept_summary": "General Aptitude - Verbal Aptitude (Prepositions)",
     "solution_markdown": "- **Problem Statement:**\n  *\"The village was nestled in a green spot, __________ the ocean and the hills.\"*\n\n- **Grammatical Principle:**\n  - When indicating a location situated in the intermediate space connecting or separating **two** distinct entities (*\"the ocean\"* and *\"the hills\"*), the appropriate preposition is **\"between\"**.\n\n- **Distractor Analysis:**\n  - **Option A (\"through\"):** Indicates movement in at one end and out at the other; incorrect for physical static location between two geographic landmarks.\n  - **Option B (\"in\"):** Indicates containment inside a single enclosure; cannot coordinate two distinct boundary features.\n  - **Option C (\"at\"):** Specifies a single exact point, not intermediate positioning.\n  - **Option D (\"between\"):** Correctly identifies the spatial interval bounded by the ocean on one side and the hills on the other.\n\nTherefore, the correct answer is **Option D (between)**."
   },
-  "go:411874": {
-    "question_uid": "go:411874",
-    "verified_answer": "D",
-    "concept_summary": "general-aptitude: gatein-2023",
-    "solution_markdown": "To delete a node we must update its <b>predecessor's</b> next pointer.\n\n- Singly linked list: the predecessor is found only by walking from the head $\\rightarrow$ $O(n)$.\n\n- Doubly linked list: the node's prev pointer gives the predecessor directly $\\rightarrow$ $O(1)$.\n\n<b>Answer: SLLdel is O(n) and DLLdel is O(1)</b>\n\nTherefore, the correct answer is **Option D**."
-  },
   "go:411825": {
     "question_uid": "go:411825",
     "verified_answer": "A",
     "concept_summary": "General Aptitude - Verbal Aptitude (Causative Verb Structures)",
     "solution_markdown": "- **Problem Statement:**\n  *\"He did not manage to fix the car himself, so he ________ in the garage.\"*\n\n- **Causative Grammar Structure:**\n  - The sentence states that the subject was unable to perform the repair personalty and arranged for someone else (the garage mechanic) to do it.\n  - In English grammar, this arrangement is expressed using the **causative structure**:\n    $$\\text{Subject} + \\text{get/have} + \\text{Object} + \\text{Past Participle (V3)}$$\n  - Since the context is in the past tense (*\"did not manage\"*), the past tense form is **\"got it fixed\"** (*got* + pronoun object *it* + past participle *fixed*).\n\n- **Distractor Analysis:**\n  - **Option A (\"got it fixed\"):** Correct past-tense causative construction.\n  - **Option B (\"getting it fixed\"):** Present participle without finite auxiliary verb; grammatically incomplete as a main predicate.\n  - **Option C (\"gets fixed\"):** Present tense passive; clashes with past tense context and omits the object *it*.\n  - **Option D (\"got fixed\"):** Intransitive/passive construction without the target object *it*, implying the subject himself was repaired.\n\nTherefore, the correct answer is **Option A (got it fixed)**."
-  },
-  "go:411821": {
-    "question_uid": "go:411821",
-    "verified_answer": "A",
-    "concept_summary": "general-aptitude: gateme-2023",
-    "solution_markdown": "To delete a node we must update its <b>predecessor's</b> next pointer.\n\n- Singly linked list: the predecessor is found only by walking from the head $\\rightarrow$ $O(n)$.\n\n- Doubly linked list: the node's prev pointer gives the predecessor directly $\\rightarrow$ $O(1)$.\n\n<b>Answer: SLLdel is O(n) and DLLdel is O(1)</b>\n\nTherefore, the correct answer is **Option A**."
-  },
-  "go:411814": {
-    "question_uid": "go:411814",
-    "verified_answer": "D",
-    "concept_summary": "general-aptitude: gateme-2023",
-    "solution_markdown": "<b>Degree (arity)</b> = number of attributes (columns) in the relation schema.\n\nThe number of tuples (rows) is called the <b>cardinality</b>.\n\n<b>Answer: Number of attributes of its relation schema</b>\n\nTherefore, the correct answer is **Option D**."
   },
   "go:411706": {
     "question_uid": "go:411706",

@@ -4286,6 +4286,32 @@ describe("evaluateAnswer", () => {
             expect(evaluateAnswer(rec, wrong)).toEqual({ status: "evaluated", correct: false });
           }
         });
+
+        test("evaluates go:411885 (GATE CH 2023 GA Q6) as MCQ Option D ((i), (ii) and (iii))", () => {
+          const record = {
+            type: "MCQ",
+            answer: "D",
+            tolerance: null,
+          };
+          expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "d")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
+        });
+
+        test("evaluates go:422816 (GATE CSE 2024 Set 1 Q26) as MCQ Option B (8.008 s)", () => {
+          const record = {
+            type: "MCQ",
+            answer: "B",
+            tolerance: null,
+          };
+          expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "b")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: false });
+        });
       });
     });
   });

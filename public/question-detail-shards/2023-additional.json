@@ -301,8 +301,9 @@
         "conceptTags": []
       },
       "detailed_solution": {
-        "concept": "general-aptitude: gatech-2023",
-        "markdown": "<b>Degree (arity)</b> = number of attributes (columns) in the relation schema.\n\nThe number of tuples (rows) is called the <b>cardinality</b>.\n\n<b>Answer: Number of attributes of its relation schema</b>\n\nTherefore, the correct answer is **Option D**."
+        "concept": "general-aptitude: analytical-aptitude (syllogism & logical negation)",
+        "markdown": "### 1. Given Premises\nLet $H$ denote the set of **human beings** and $C$ denote the set of **cruel creatures** in this imagined world.\n- *\"Human beings are one among many creatures that inhabit an imagined world\"*: Human beings exist in this world ($H \\neq \\emptyset$).\n- *\"Some creatures are cruel\"*: $C \\neq \\emptyset$.\n- The statement *\"Some human beings are not cruel creatures\"* is **$\\text{FALSE}$**.\n\n---\n\n### 2. Negating the False Statement\nIn predicate logic, *\"Some human beings are not cruel creatures\"* is the existential proposition:\n$$\\exists x \\in H,\\; x \\notin C$$\nSince this statement is **$\\text{FALSE}$**, its logical negation must be **$\\text{TRUE}$**:\n$$\\neg(\\exists x \\in H,\\; x \\notin C) \\equiv \\forall x \\in H,\\; x \\in C$$\nThat is, **every human being is a cruel creature** ($H \\subseteq C$).\n\n---\n\n### 3. Evaluating Statements (i)–(iv)\n- **(i) All human beings are cruel creatures:** **$\\text{TRUE}$** — Directly equivalent to the negation $\\forall x \\in H,\\; x \\in C$ ($H \\subseteq C$).\n- **(ii) Some human beings are cruel creatures:** **$\\text{TRUE}$** — Because human beings inhabit this world ($H \\neq \\emptyset$) and all human beings are cruel creatures ($H \\subseteq C$), at least one human being is a cruel creature ($\\exists x,\\, x \\in H \\land x \\in C$).\n- **(iii) Some creatures that are cruel are human beings:** **$\\text{TRUE}$** — By simple conversion of **(ii)**: $\\exists x,\\, (x \\in H \\land x \\in C) \\iff \\exists x,\\, (x \\in C \\land x \\in H)$.\n- **(iv) No human beings are cruel creatures:** **$\\text{FALSE}$** — Directly contradicts **(i)** and **(ii)** since $H \\neq \\emptyset$ and $H \\subseteq C$.\n\n---\n\n### 4. Conclusion\nStatements **(i), (ii), and (iii)** can be logically inferred with certainty.\n\nTherefore, the correct answer is **Option D ((i), (ii) and (iii))**.",
+        "images": []
       }
     },
     "go:411884": {
@@ -646,10 +647,7 @@
         "secondary": [],
         "conceptTags": []
       },
-      "detailed_solution": {
-        "concept": "general-aptitude: gatecivil-2023-set1",
-        "markdown": "To delete a node we must update its <b>predecessor's</b> next pointer.\n\n- Singly linked list: the predecessor is found only by walking from the head $\\rightarrow$ $O(n)$.\n\n- Doubly linked list: the node's prev pointer gives the predecessor directly $\\rightarrow$ $O(1)$.\n\n<b>Answer: SLLdel is O(n) and DLLdel is O(1)</b>\n\nTherefore, the correct answer is **Option A**."
-      }
+      "detailed_solution": null
     },
     "go:411902": {
       "title": "GATE Civil 2023 Set 1 | General Aptitude Question: 4",
@@ -742,10 +740,7 @@
         "secondary": [],
         "conceptTags": []
       },
-      "detailed_solution": {
-        "concept": "general-aptitude: gatecivil-2023-set1",
-        "markdown": "<b>Degree (arity)</b> = number of attributes (columns) in the relation schema.\n\nThe number of tuples (rows) is called the <b>cardinality</b>.\n\n<b>Answer: Number of attributes of its relation schema</b>\n\nTherefore, the correct answer is **Option D**."
-      }
+      "detailed_solution": null
     },
     "go:411898": {
       "title": "GATE Civil 2023 Set 1 | General Aptitude Question: 7",
@@ -1083,10 +1078,7 @@
         "secondary": [],
         "conceptTags": []
       },
-      "detailed_solution": {
-        "concept": "general-aptitude: gatecivil-2023-set2",
-        "markdown": "To delete a node we must update its <b>predecessor's</b> next pointer.\n\n- Singly linked list: the predecessor is found only by walking from the head $\\rightarrow$ $O(n)$.\n\n- Doubly linked list: the node's prev pointer gives the predecessor directly $\\rightarrow$ $O(1)$.\n\n<b>Answer: SLLdel is O(n) and DLLdel is O(1)</b>\n\nTherefore, the correct answer is **Option D**."
-      }
+      "detailed_solution": null
     },
     "go:411918": {
       "title": "GATE Civil 2023 Set 2 | General Aptitude Question: 4",
@@ -1181,10 +1173,7 @@
         "secondary": [],
         "conceptTags": []
       },
-      "detailed_solution": {
-        "concept": "general-aptitude: gatecivil-2023-set2",
-        "markdown": "<b>Degree (arity)</b> = number of attributes (columns) in the relation schema.\n\nThe number of tuples (rows) is called the <b>cardinality</b>.\n\n<b>Answer: Number of attributes of its relation schema</b>\n\nTherefore, the correct answer is **Option D**."
-      }
+      "detailed_solution": null
     },
     "go:411913": {
       "title": "GATE Civil 2023 Set 2 | General Aptitude Question: 7",
@@ -1471,10 +1460,7 @@
         "secondary": [],
         "conceptTags": []
       },
-      "detailed_solution": {
-        "concept": "general-aptitude: gateece-2023",
-        "markdown": "To delete a node we must update its <b>predecessor's</b> next pointer.\n\n- Singly linked list: the predecessor is found only by walking from the head $\\rightarrow$ $O(n)$.\n\n- Doubly linked list: the node's prev pointer gives the predecessor directly $\\rightarrow$ $O(1)$.\n\n<b>Answer: SLLdel is O(n) and DLLdel is O(1)</b>\n\nTherefore, the correct answer is **Option C**."
-      }
+      "detailed_solution": null
     },
     "go:411857": {
       "title": "GATE ECE 2023 | General Aptitude Question: 4",
@@ -1616,10 +1602,7 @@
         "secondary": [],
         "conceptTags": []
       },
-      "detailed_solution": {
-        "concept": "general-aptitude: gateece-2023",
-        "markdown": "<b>Degree (arity)</b> = number of attributes (columns) in the relation schema.\n\nThe number of tuples (rows) is called the <b>cardinality</b>.\n\n<b>Answer: Number of attributes of its relation schema</b>\n\nTherefore, the correct answer is **Option D**."
-      }
+      "detailed_solution": null
     },
     "go:411851": {
       "title": "GATE ECE 2023 | General Aptitude Question: 7",
@@ -1961,10 +1944,7 @@
         "secondary": [],
         "conceptTags": []
       },
-      "detailed_solution": {
-        "concept": "general-aptitude: gate2023-ee",
-        "markdown": "To delete a node we must update its <b>predecessor's</b> next pointer.\n\n- Singly linked list: the predecessor is found only by walking from the head $\\rightarrow$ $O(n)$.\n\n- Doubly linked list: the node's prev pointer gives the predecessor directly $\\rightarrow$ $O(1)$.\n\n<b>Answer: SLLdel is O(n) and DLLdel is O(1)</b>\n\nTherefore, the correct answer is **Option A**."
-      }
+      "detailed_solution": null
     },
     "go:411837": {
       "title": "GATE Electrical 2023 | General Aptitude Question: 4",
@@ -2107,10 +2087,7 @@
         "secondary": [],
         "conceptTags": []
       },
-      "detailed_solution": {
-        "concept": "general-aptitude: gate2023-ee",
-        "markdown": "<b>Degree (arity)</b> = number of attributes (columns) in the relation schema.\n\nThe number of tuples (rows) is called the <b>cardinality</b>.\n\n<b>Answer: Number of attributes of its relation schema</b>\n\nTherefore, the correct answer is **Option D**."
-      }
+      "detailed_solution": null
     },
     "go:411832": {
       "title": "GATE Electrical 2023 | General Aptitude Question: 7",
@@ -2401,10 +2378,7 @@
         "secondary": [],
         "conceptTags": []
       },
-      "detailed_solution": {
-        "concept": "general-aptitude: gatein-2023",
-        "markdown": "To delete a node we must update its <b>predecessor's</b> next pointer.\n\n- Singly linked list: the predecessor is found only by walking from the head $\\rightarrow$ $O(n)$.\n\n- Doubly linked list: the node's prev pointer gives the predecessor directly $\\rightarrow$ $O(1)$.\n\n<b>Answer: SLLdel is O(n) and DLLdel is O(1)</b>\n\nTherefore, the correct answer is **Option D**."
-      }
+      "detailed_solution": null
     },
     "go:411872": {
       "title": "GATE IN 2023 | General Aptitude Question: 4",
@@ -2829,10 +2803,7 @@
         "secondary": [],
         "conceptTags": []
       },
-      "detailed_solution": {
-        "concept": "general-aptitude: gateme-2023",
-        "markdown": "To delete a node we must update its <b>predecessor's</b> next pointer.\n\n- Singly linked list: the predecessor is found only by walking from the head $\\rightarrow$ $O(n)$.\n\n- Doubly linked list: the node's prev pointer gives the predecessor directly $\\rightarrow$ $O(1)$.\n\n<b>Answer: SLLdel is O(n) and DLLdel is O(1)</b>\n\nTherefore, the correct answer is **Option A**."
-      }
+      "detailed_solution": null
     },
     "go:411819": {
       "title": "GATE Mechanical 2023 | General Aptitude Question: 4",
@@ -2977,10 +2948,7 @@
         "secondary": [],
         "conceptTags": []
       },
-      "detailed_solution": {
-        "concept": "general-aptitude: gateme-2023",
-        "markdown": "<b>Degree (arity)</b> = number of attributes (columns) in the relation schema.\n\nThe number of tuples (rows) is called the <b>cardinality</b>.\n\n<b>Answer: Number of attributes of its relation schema</b>\n\nTherefore, the correct answer is **Option D**."
-      }
+      "detailed_solution": null
     },
     "go:411813": {
       "title": "GATE Mechanical 2023 | General Aptitude Question: 7",

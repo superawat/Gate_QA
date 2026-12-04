@@ -3700,6 +3700,45 @@ describe("GATE CSE 2011 Answer Key Audit - AnswerService Integration (DEC-080)",
                 })?.answer_uid,
               ).toBe("v1:main:2364");
             });
+
+            test("resolves go:411885 (GATE CH 2023 GA Q6) as MCQ Option D", () => {
+              AnswerService.answersByQuestionUid = {
+                "go:411885": {
+                  answer_uid: "manual:go:411885",
+                  type: "MCQ",
+                  answer: "D",
+                  tolerance: null,
+                },
+              };
+              const answer = AnswerService.getAnswerForQuestion({
+                question_uid: "go:411885",
+                title: "GATE CH 2023 | General Aptitude Question: 6",
+              });
+              expect(answer).toMatchObject({
+                type: "MCQ",
+                answer: "D",
+              });
+            });
+
+            test("resolves go:422816 (GATE CSE 2024 Set 1 Q26) as MCQ Option B", () => {
+              AnswerService.answersByQuestionUid = {
+                "go:422816": {
+                  answer_uid: "v2:4.24.8",
+                  type: "MCQ",
+                  answer: "B",
+                  tolerance: null,
+                },
+              };
+              const answer = AnswerService.getAnswerForQuestion({
+                question_uid: "go:422816",
+                exam_uid: "cse:2024:set1:main:q26",
+                title: "GATE CSE 2024 | Set 1 | Question: 26",
+              });
+              expect(answer).toMatchObject({
+                type: "MCQ",
+                answer: "B",
+              });
+            });
           });
         });
       });
