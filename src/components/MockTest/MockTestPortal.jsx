@@ -10,6 +10,7 @@ import {
     FiClock,
     FiFileText,
     FiHome,
+    FiTrendingUp,
 } from "react-icons/fi";
 
 const ICON_BY_OPTION_ID = {
@@ -44,6 +45,8 @@ const MockTestPortal = ({
     onSelectKind,
     onContinue,
     onBack,
+    onOpenHistory,
+    historyCount = 0,
     backLabel = "Back Home",
     showBackButton = true,
 }) => {
@@ -62,7 +65,7 @@ const MockTestPortal = ({
                                 onClick={onBack}
                                 aria-label={backLabel}
                                 title="Back to Home"
-                                className="mocktest-secondary-btn inline-flex min-h-[36px] min-w-[36px] w-[36px] h-[36px] sm:min-h-[38px] sm:min-w-[38px] sm:w-[38px] sm:h-[38px] items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 shadow-xs focus:outline-none focus:ring-2 focus:ring-sky-500 shrink-0 mt-0.5"
+                                className="mocktest-secondary-btn inline-flex min-h-[36px] min-w-[36px] w-[36px] h-[36px] sm:min-h-[38px] sm:min-w-[38px] sm:w-[38px] sm:h-[38px] items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 shrink-0 mt-0.5"
                             >
                                 <FiHome className="text-base sm:text-lg shrink-0" />
                             </button>
@@ -85,15 +88,34 @@ const MockTestPortal = ({
                         </div>
                     </div>
 
-                    <div className="mocktest-portal-selection flex items-center gap-3 rounded-xl border border-slate-200/90 bg-slate-50/80 px-3.5 py-2 shadow-xs">
-                        <div className="text-right">
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Selected Mode</p>
-                            <p className="text-xs sm:text-sm font-bold text-slate-900">
-                                {selectedOption ? selectedOption.title : "None"}
-                            </p>
-                        </div>
-                        <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-slate-900 text-white shadow-sm shrink-0">
-                            <SelectedIcon className="text-xs sm:text-sm" />
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                        {typeof onOpenHistory === "function" ? (
+                            <button
+                                type="button"
+                                data-testid="mock-portal-history-btn"
+                                onClick={onOpenHistory}
+                                className="inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                            >
+                                <FiTrendingUp className="text-sm text-[#125B9A] shrink-0" aria-hidden="true" />
+                                <span>Recent Test Analysis</span>
+                                {historyCount > 0 ? (
+                                    <span className="inline-flex items-center justify-center rounded-full bg-sky-50 border border-sky-200 px-1.5 py-0.5 text-[10px] font-bold text-sky-800 tabular-nums">
+                                        {historyCount}
+                                    </span>
+                                ) : null}
+                            </button>
+                        ) : null}
+
+                        <div className="mocktest-portal-selection flex items-center gap-3 rounded-xl border border-slate-200/90 bg-slate-50/80 px-3.5 py-2 shadow-sm">
+                            <div className="text-right">
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Selected Mode</p>
+                                <p className="text-xs sm:text-sm font-bold text-slate-900">
+                                    {selectedOption ? selectedOption.title : "None"}
+                                </p>
+                            </div>
+                            <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-slate-900 text-white shadow-sm shrink-0">
+                                <SelectedIcon className="text-xs sm:text-sm" />
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -167,11 +189,11 @@ const MockTestPortal = ({
 
                                         {/* Fact Chips */}
                                         <div className="mt-3.5 flex flex-wrap gap-2 text-xs font-semibold text-slate-700">
-                                            <span className="mocktest-portal-fact inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 bg-slate-50 px-2.5 py-1 text-slate-700 shadow-2xs tabular-nums">
+                                            <span className="mocktest-portal-fact inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 bg-slate-50 px-2.5 py-1 text-slate-700 shadow-sm tabular-nums">
                                                 <FiFileText className="text-slate-400 text-xs shrink-0" />
                                                 {option.facts.count}
                                             </span>
-                                            <span className="mocktest-portal-fact inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 bg-slate-50 px-2.5 py-1 text-slate-700 shadow-2xs tabular-nums">
+                                            <span className="mocktest-portal-fact inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 bg-slate-50 px-2.5 py-1 text-slate-700 shadow-sm tabular-nums">
                                                 <FiClock className="text-slate-400 text-xs shrink-0" />
                                                 {option.facts.duration}
                                             </span>

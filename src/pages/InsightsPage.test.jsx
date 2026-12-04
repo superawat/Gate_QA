@@ -4,7 +4,7 @@
 import React from "react";
 import { render, screen, waitFor, fireEvent, act, within } from "@testing-library/react";
 import { beforeEach, describe, expect, test, vi } from "vitest";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 
 const mocks = vi.hoisted(() => ({
   loadWeakTopicInsights: vi.fn(),
@@ -355,6 +355,122 @@ describe("InsightsPage", () => {
 
     expect(screen.getByText("Logic Question")).toBeTruthy();
     expect(screen.getByText(/id q1/i)).toBeTruthy();
+  });
+
+  test("auto-expands requested ?attemptId mock analysis and wires Review in Exam View + Practice Missed", async () => {
+    window.sessionStorage.clear();
+    mocks.loadWeakTopicInsights.mockResolvedValueOnce({
+      attemptedQuestionCount: 5,
+      subjects: [],
+      subtopics: [],
+      wrongQuestions: [],
+    });
+    mocks.readMockTestHistory.mockReturnValue([
+      {
+        id: "custom-attempt-9",
+        kindId: "custom",
+        kindTitle: "Custom Builder",
+        selectedPaperLabel: "OS + CN",
+        submittedAt: "2026-12-03T11:00:00.000Z",
+        track: "cse",
+        score: 2,
+        maxScore: 4,
+        questionCount: 3,
+        durationMinutes: 20,
+        attempted: 2,
+        correct: 1,
+        incorrect: 1,
+        unanswered: 1,
+        gaUids: ["ga:1"],
+        csUids: ["cs:2", "cs:3"],
+        sectionSummary: {
+          GA: { total: 1, attempted: 1, correct: 1, incorrect: 0, unanswered: 0, bonus: 0, score: 2, maxScore: 2 },
+          CS: { total: 2, attempted: 1, correct: 0, incorrect: 1, unanswered: 1, bonus: 0, score: 0, maxScore: 2 },
+        },
+        correctQuestions: [{ questionUid: "ga:1", label: "GA-1", section: "GA", type: "MCQ", scoreDelta: 2, userResponse: "A" }],
+        incorrectQuestions: [{ questionUid: "cs:2", label: "CS-1", section: "CS", type: "MCQ", scoreDelta: -0.33, userResponse: "B", subjectLabel: "Operating Systems", subtopicLabel: "Deadlocks" }],
+        unansweredQuestions: [{ questionUid: "cs:3", label: "CS-2", section: "CS", type: "NAT", scoreDelta: 0 }],
+      },
+    ]);
+
+    const LocationProbe = () => {
+      const loc = useLocation();
+      return <div data-testid="insights-nav-probe">{`${loc.pathname}${loc.search}`}</div>;
+    };
+
+    render(
+      <MemoryRouter initialEntries={["/insights?tab=mock-history&attemptId=custom-attempt-9"]}>
+        <LocationProbe />
+        <Routes>
+          <Route path="/insights" element={<InsightsPage hasResumeRoute={false} onResumePractice={vi.fn()} />} />
+          <Route path="/practice/question/:questionUid" element={<div>Solve View</div>} />
+          <Route path="/mock" element={<div>Mock Exam Review View</div>} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText("Structured Performance Diagnostic")).toBeTruthy();
+    expect(screen.getByTestId("mock-outcome-breakdown")).toBeTruthy();
+    expect(screen.getAllByText(/Operating Systems - Deadlocks/).length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByTestId("history-review-exam-custom-attempt-9"));
+    expect(screen.getByTestId("insights-nav-probe").textContent).toBe(
+      "/mock?stage=review&historyId=custom-attempt-9"
+    );
+  });
+
+  test("MockHistoryPanel Practice Missed button queues missed UIDs and navigates to solve", async () => {
+    window.sessionStorage.clear();
+    mocks.loadWeakTopicInsights.mockResolvedValueOnce({
+      attemptedQuestionCount: 2,
+      subjects: [],
+      subtopics: [],
+      wrongQuestions: [],
+    });
+    mocks.readMockTestHistory.mockReturnValue([
+      {
+        id: "attempt-missed-2",
+        kindId: "custom",
+        kindTitle: "Custom Builder",
+        submittedAt: "2026-12-03T11:30:00.000Z",
+        score: 0,
+        maxScore: 2,
+        questionCount: 2,
+        durationMinutes: 10,
+        attempted: 1,
+        correct: 0,
+        incorrect: 1,
+        unanswered: 1,
+        correctQuestions: [],
+        incorrectQuestions: [{ questionUid: "cs:wrong", label: "CS-1", section: "CS", type: "MCQ", scoreDelta: -0.33 }],
+        unansweredQuestions: [{ questionUid: "cs:skip", label: "CS-2", section: "CS", type: "NAT", scoreDelta: 0 }],
+      },
+    ]);
+
+    const LocationProbe = () => {
+      const loc = useLocation();
+      return <div data-testid="insights-nav-probe">{loc.pathname}</div>;
+    };
+
+    render(
+      <MemoryRouter initialEntries={["/insights?tab=mock-history&attemptId=attempt-missed-2"]}>
+        <LocationProbe />
+        <Routes>
+          <Route path="/insights" element={<InsightsPage hasResumeRoute={false} onResumePractice={vi.fn()} />} />
+          <Route path="/practice/question/:questionUid" element={<div>Solve View</div>} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    const practiceMissedBtn = await screen.findByTestId("history-practice-missed-attempt-missed-2");
+    expect(practiceMissedBtn.textContent).toContain("Practice Missed (2)");
+    fireEvent.click(practiceMissedBtn);
+
+    expect(screen.getByTestId("insights-nav-probe").textContent).toBe("/practice/question/cs%3Awrong");
+    expect(JSON.parse(window.sessionStorage.getItem("gateqa_mock_missed_review_v1")).uids).toEqual([
+      "cs:wrong",
+      "cs:skip",
+    ]);
   });
 
   test("renders Mock History tab even when attemptedQuestionCount is 0 (user only completed mock tests)", async () => {

@@ -13,12 +13,13 @@ import { MathRuntimeProvider } from "../components/Math/MathRuntime";
  *  - stage: "setup" | "exam" — which phase the mock is in (Issue 008)
  *  - onStageChange: callback(stage) to sync URL when transitioning setup→exam or exam→setup
  */
-const MockShell = ({ onExit, stage = "setup", onStageChange }) => (
+const MockShell = ({ onExit, stage = "setup", historyId = "", onStageChange }) => (
     <MathRuntimeProvider>
         <MockTestProvider>
             <MockTestShell
                 onExit={onExit}
                 initialStage={stage}
+                historyId={historyId}
                 onStageChange={onStageChange}
             />
         </MockTestProvider>

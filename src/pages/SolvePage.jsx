@@ -29,6 +29,7 @@ import {
   PRACTICE_ROUTE,
 } from "../utils/routes";
 import { writeLastSession } from "../utils/lastSession";
+import { consumeMockMissedReviewQueue, hasPendingMockMissedReview } from "../utils/mockMissedReview";
 import { readPracticeShuffleEnabled } from "../utils/practicePreference";
 import { getDisplayQuestionTypeLabel, MTA_EXPLANATION_TEXT } from "../utils/questionType";
 import { isDaQuestion as isDaQuestionByMetadata, isIsroQuestion as isIsroQuestionByMetadata, isItQuestion, getQuestionTrack } from "../utils/examTrack";
@@ -81,6 +82,7 @@ const SolvePage = ({
     dismissExhaustionBanner,
     startRandomSession,
     startOrderedSession,
+    startReviewSession,
     setCurrentQuestionUid,
     getNavigationState,
     goToNextQuestion,
@@ -98,12 +100,16 @@ const SolvePage = ({
   ));
   const navigationState = useMemo(() => getNavigationState(questionUid), [getNavigationState, questionUid]);
   const sessionContainsQuestion = sessionQueue.includes(questionUid);
+  const missedReviewUidsRef = useRef(null);
 
   useEffect(() => {
-    if (isAptitudeQuestion && isInitialized && !aptitudeEnabled) {
+    const isMockMissedReview = (sessionMode === "review" && sessionQueue.includes(questionUid))
+      || hasPendingMockMissedReview(questionUid)
+      || (Array.isArray(missedReviewUidsRef.current) && missedReviewUidsRef.current.includes(questionUid));
+    if (isAptitudeQuestion && isInitialized && !aptitudeEnabled && !isMockMissedReview) {
       navigate(PRACTICE_ROUTE, { replace: true });
     }
-  }, [aptitudeEnabled, isAptitudeQuestion, isInitialized, navigate]);
+  }, [aptitudeEnabled, isAptitudeQuestion, isInitialized, navigate, questionUid, sessionMode, sessionQueue]);
 
   useEffect(() => {
     if (questionUid && questionUid.toLowerCase().startsWith("pp:")) {
@@ -115,6 +121,24 @@ const SolvePage = ({
   }, [location.search, navigate, questionUid]);
 
   useEffect(() => {
+    const pendingMissedUids = questionUid ? consumeMockMissedReviewQueue(questionUid) : null;
+    if (Array.isArray(pendingMissedUids) && pendingMissedUids.length > 0 && typeof startReviewSession === "function") {
+      missedReviewUidsRef.current = pendingMissedUids;
+      const seedQuestions = pendingMissedUids.map((uid) => (
+        (typeof getQuestionById === "function" ? getQuestionById(uid) : null) || { question_uid: uid }
+      ));
+      startReviewSession(seedQuestions, questionUid);
+      return;
+    }
+
+    if (Array.isArray(missedReviewUidsRef.current) && missedReviewUidsRef.current.includes(questionUid)) {
+      if (sessionContainsQuestion) {
+        setCurrentQuestionUid(questionUid);
+      }
+      return;
+    }
+    missedReviewUidsRef.current = null;
+
     if (!isInitialized || !indexedQuestion) {
       return;
     }
@@ -180,6 +204,7 @@ const SolvePage = ({
     }
   }, [
     activeFilteredQuestions,
+    getQuestionById,
     hasExploreContext,
     indexedQuestion,
     isAptitudeQuestion,
@@ -194,10 +219,12 @@ const SolvePage = ({
     sourceQuestionUids.length,
     startOrderedSession,
     startRandomSession,
+    startReviewSession,
   ]);
 
   useEffect(() => {
-    if (!indexedQuestion && resolvedQuestion && !sessionContainsQuestion && typeof startOrderedSession === "function") {
+    const isPendingMissed = Array.isArray(missedReviewUidsRef.current) && missedReviewUidsRef.current.includes(questionUid);
+    if (!indexedQuestion && resolvedQuestion && !sessionContainsQuestion && !isPendingMissed && typeof startOrderedSession === "function") {
       startOrderedSession([resolvedQuestion], questionUid);
     }
   }, [indexedQuestion, resolvedQuestion, sessionContainsQuestion, startOrderedSession, questionUid]);
@@ -297,6 +324,19 @@ const SolvePage = ({
             const isroDetail = await IsroQuestionService.ensureQuestionDetail({ question_uid: questionUid });
             if (isroDetail && active) {
               setResolvedQuestion(isroDetail);
+              setQuestionDetailError("");
+              setIsQuestionDetailLoading(false);
+              return;
+            }
+          }
+
+          if (isAptitudeQuestion || questionUid.startsWith("APT-")) {
+            if (!AptitudeQuestionService.loaded && typeof AptitudeQuestionService.init === "function") {
+              await AptitudeQuestionService.init();
+            }
+            const aptDetail = await AptitudeQuestionService.ensureQuestionDetail({ question_uid: questionUid });
+            if (aptDetail && active) {
+              setResolvedQuestion(aptDetail);
               setQuestionDetailError("");
               setIsQuestionDetailLoading(false);
               return;

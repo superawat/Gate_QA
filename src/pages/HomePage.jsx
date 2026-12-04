@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useInRouterContext, useNavigate } from "react-router-dom";
 import SEOHead, { buildFAQPageSchema } from "../components/SEO/SEOHead";
 
 const HOMEPAGE_FAQS = [
@@ -38,8 +39,11 @@ import StreakBanner from "../components/Home/StreakBanner";
 import ActivityHeatmap from "../components/Home/ActivityHeatmap";
 import { HomeSearchBar } from "../components/HomeSearch";
 import { loadStudyActivityFast } from "../utils/weakTopicAnalyzer";
+import { readMockTestHistory } from "../utils/mockTestHistory";
+import { writeMockMissedReviewQueue } from "../utils/mockMissedReview";
+import { buildSolvePath } from "../utils/routes";
 import { getQuoteForToday, parseQuote } from "../utils/motivationalQuotes";
-import { FaQuoteLeft, FaSpinner } from "react-icons/fa";
+import { FaArrowRight, FaHistory, FaQuoteLeft, FaSpinner } from "react-icons/fa";
 import {
   preloadExploreRoute,
   preloadInsightsRoute,
@@ -51,6 +55,140 @@ import {
 const HOMEPAGE_ICON_BASE = "/homepage_icon/optimized";
 const SEARCH_BANNER_SRC = `${(import.meta.env.BASE_URL || "/").replace(/\/$/, "")}/images/searchbar.webp`;
 
+const formatMockAttemptDate = (value) => {
+  if (!value) return "";
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return "";
+  return new Intl.DateTimeFormat("en-IN", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(parsed);
+};
+
+const RouterPracticeMissedButton = ({ firstUid, onBeforeNavigate, count }) => {
+  const navigate = useNavigate();
+  return (
+    <button
+      type="button"
+      data-testid="home-latest-mock-practice-missed"
+      onClick={() => {
+        onBeforeNavigate();
+        navigate(buildSolvePath(firstUid));
+      }}
+      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 transition hover:bg-amber-100 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-300 dark:hover:bg-amber-950/50 tabular-nums"
+    >
+      <span>Practice Missed ({count})</span>
+    </button>
+  );
+};
+
+const LatestMockAnalysisBanner = ({ attempt, onOpenMockHistory }) => {
+  const inRouter = useInRouterContext();
+  if (!attempt) return null;
+
+  const missedUids = [];
+  const seenMissed = new Set();
+  [
+    ...(Array.isArray(attempt.incorrectQuestions) ? attempt.incorrectQuestions : []),
+    ...(Array.isArray(attempt.unansweredQuestions) ? attempt.unansweredQuestions : []),
+  ].forEach((rec) => {
+    const uid = String(rec?.questionUid || "").trim();
+    if (!uid || seenMissed.has(uid)) return;
+    seenMissed.add(uid);
+    missedUids.push(uid);
+  });
+
+  const title = attempt.selectedPaperLabel
+    ? `${attempt.kindTitle || "Mock Test"} — ${attempt.selectedPaperLabel}`
+    : (attempt.kindTitle || "Recent Mock Test");
+  const dateLabel = formatMockAttemptDate(attempt.submittedAt);
+  const hasCounts = Number.isFinite(Number(attempt.correct))
+    || Number.isFinite(Number(attempt.incorrect))
+    || Number.isFinite(Number(attempt.unanswered));
+
+  const seedMissedQueue = () => {
+    writeMockMissedReviewQueue(missedUids);
+  };
+
+  return (
+    <section
+      aria-label="Latest mock test analysis"
+      data-testid="home-latest-mock-card"
+      className="mb-4 rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-4 py-3 shadow-[var(--shadow-soft)]"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-sky-800 dark:border-sky-900/50 dark:bg-sky-950/40 dark:text-sky-300">
+              <FaHistory className="text-[10px]" aria-hidden="true" />
+              Latest Test Analysis
+            </span>
+            {dateLabel ? (
+              <span className="text-xs font-medium text-[color:var(--color-text-muted)]">
+                {dateLabel}
+              </span>
+            ) : null}
+          </div>
+
+          <div className="mt-1.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <h2 className="text-sm sm:text-base font-bold text-[color:var(--color-text)] text-balance">
+              {title}
+            </h2>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold tabular-nums text-[color:var(--color-text-muted)]">
+              <span className="text-[color:var(--color-text)]">
+                Score {attempt.score ?? 0} / {attempt.maxScore ?? 0}
+              </span>
+              {hasCounts ? (
+                <>
+                  <span className="text-emerald-700 dark:text-emerald-400">
+                    {Number(attempt.correct || 0)} Correct
+                  </span>
+                  <span className="text-rose-700 dark:text-rose-400">
+                    {Number(attempt.incorrect || 0)} Incorrect
+                  </span>
+                  <span className="text-amber-700 dark:text-amber-400">
+                    {Number(attempt.unanswered || 0)} Unanswered
+                  </span>
+                </>
+              ) : null}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {missedUids.length > 0 && (
+            inRouter ? (
+              <RouterPracticeMissedButton
+                firstUid={missedUids[0]}
+                onBeforeNavigate={seedMissedQueue}
+                count={missedUids.length}
+              />
+            ) : (
+              <a
+                href={buildSolvePath(missedUids[0])}
+                data-testid="home-latest-mock-practice-missed"
+                onClick={seedMissedQueue}
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 transition hover:bg-amber-100 tabular-nums"
+              >
+                <span>Practice Missed ({missedUids.length})</span>
+              </a>
+            )
+          )}
+          <button
+            type="button"
+            data-testid="home-latest-mock-analysis"
+            onClick={() => onOpenMockHistory(attempt.id)}
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#125B9A] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#0e497d]"
+          >
+            <span>View Analysis</span>
+            <FaArrowRight className="text-[10px]" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const HomePage = ({
   hasResumeRoute,
   mockModeEnabled,
@@ -60,6 +198,7 @@ const HomePage = ({
   onExplorePractice,
   onOpenInsights = () => {},
   onOpenTracker = () => {},
+  onOpenMockHistory = () => {},
   onStartMockTest,
   onResumePractice,
 }) => {
@@ -68,6 +207,10 @@ const HomePage = ({
   const actionsRailRef = useRef(null);
   const cardRectCache = useRef(null);
   const [activity, setActivity] = useState(() => loadStudyActivityFast());
+  const [latestMockAttempt, setLatestMockAttempt] = useState(() => {
+    const history = readMockTestHistory();
+    return Array.isArray(history) && history.length > 0 ? history[0] : null;
+  });
 
   const [parsedQuote, setParsedQuote] = useState(() => {
     return parseQuote(getQuoteForToday());
@@ -81,10 +224,18 @@ const HomePage = ({
 
     const refreshActivity = () => {
       setActivity(loadStudyActivityFast());
+      const history = readMockTestHistory();
+      setLatestMockAttempt(Array.isArray(history) && history.length > 0 ? history[0] : null);
+    };
+
+    const refreshMockHistory = () => {
+      const history = readMockTestHistory();
+      setLatestMockAttempt(Array.isArray(history) && history.length > 0 ? history[0] : null);
     };
 
     // Auth sync, local question attempts, and backup imports write progress after
     // the home page is mounted. Refresh the derived streak/heatmap state immediately.
+    window.addEventListener("gateqa:mock-history-updated", refreshMockHistory);
     window.addEventListener("gateqa:progress-updated", refreshActivity);
     window.addEventListener("gateqa:sync-complete", refreshActivity);
     window.addEventListener("gateqa:workspace-imported", refreshActivity);
@@ -112,6 +263,7 @@ const HomePage = ({
     scheduleMidnightRefresh();
 
     return () => {
+      window.removeEventListener("gateqa:mock-history-updated", refreshMockHistory);
       window.removeEventListener("gateqa:progress-updated", refreshActivity);
       window.removeEventListener("gateqa:sync-complete", refreshActivity);
       window.removeEventListener("gateqa:workspace-imported", refreshActivity);
@@ -386,6 +538,13 @@ const HomePage = ({
               ))}
             </div>
           </div>
+
+          {mockModeEnabled !== false && latestMockAttempt ? (
+            <LatestMockAnalysisBanner
+              attempt={latestMockAttempt}
+              onOpenMockHistory={onOpenMockHistory}
+            />
+          ) : null}
 
           {parsedQuote?.text ? (
             <aside

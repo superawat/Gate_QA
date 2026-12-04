@@ -7,6 +7,7 @@ import { BranchQuestionService } from "../services/BranchQuestionService";
 import { DaQuestionService } from "../services/DaQuestionService";
 import { MockCatalogService } from "../services/MockCatalogService";
 import { QuestionService } from "../services/QuestionService";
+import { IsroQuestionService } from "../services/IsroQuestionService";
 import {
   MOCK_AUTO_AWARD_TYPES,
   MOCK_OBJECTIVE_TYPES,
@@ -19,10 +20,11 @@ import {
   normalizeMockType,
   validateMockQuestionForPool,
 } from "../utils/mockTest";
-import { isDaQuestion } from "../utils/examTrack";
+import { getQuestionTrack, isDaQuestion, isIsroQuestion } from "../utils/examTrack";
 import { resolveQuestionType } from "../utils/questionTypeResolution.js";
 import { countStructuredEmbeddedOptions } from "../utils/stripEmbeddedOptions";
 import { appendMockTestHistoryEntry, buildMockAttemptHistoryEntry } from "../utils/mockTestHistory";
+import { reconstructMockAttemptReviewData } from "../utils/mockHistoryReview";
 import { APTITUDE_PROGRESS_STORAGE_KEY, DA_PROGRESS_STORAGE_KEY, PRACTICE_PROGRESS_STORAGE_KEY, recordPracticeAttempt } from "../utils/practiceProgress";
 import { enqueueChange } from "../utils/syncQueue";
 import { readBranchPreferences, BRANCH_PREFERENCE_EVENT } from "../utils/branchPreference";
@@ -598,15 +600,41 @@ const hasValidMockQuestionForPool = (question = null, questionMetaByUid = {}) =>
   }).valid;
 };
 
+const serializeEmbeddedAttemptQuestion = (q = {}) => ({
+  question_uid: q.question_uid,
+  title: q.title,
+  subject: q.subject,
+  subjectLabel: q.subjectLabel,
+  subjectSlug: q.subjectSlug,
+  track: q.track,
+  detailShardKey: q.detailShardKey,
+  subtopics: Array.isArray(q.subtopics) ? q.subtopics.slice(0, 2) : undefined,
+  question: q.question,
+  normalizedOptions: q.normalizedOptions,
+  options: q.options,
+  type: q.type,
+  exam: q.exam,
+  marks: q.marks,
+  negativeMarks: q.negativeMarks,
+  ...(q.answerMeta ? { answerMeta: q.answerMeta } : (q.answer_meta ? { answerMeta: q.answer_meta } : {})),
+});
+
 const restoreEmbeddedQuestionWithCatalogType = (question, catalogQuestionMetaByUid = {}) => {
   if (!question || typeof question !== "object") return question;
   const catalogMeta = catalogQuestionMetaByUid[normalizeUid(question.question_uid)];
   if (!catalogMeta?.scorable || !catalogMeta?.type) return question;
+  const embeddedAnswer = question.answerMeta || question.answer_meta || null;
+  const catalogType = String(catalogMeta.type || "").trim().toUpperCase();
+  const questionType = String(question.type || "").trim().toUpperCase();
+  const answerType = String(embeddedAnswer?.type || "").trim().toUpperCase();
+  const hasTypeConflict = Boolean(
+    (questionType && questionType !== catalogType)
+    || (answerType && answerType !== catalogType)
+  );
   return {
     ...question,
     type: catalogMeta.type,
-    answer_meta: undefined,
-    answerMeta: undefined,
+    ...(hasTypeConflict ? { answer_meta: undefined, answerMeta: undefined } : {}),
     typeResolutionIssues: [],
   };
 };
@@ -708,6 +736,7 @@ export const MockTestProvider = ({ children }) => {
   const lastTickRef = useRef(Date.now());
   const activeTimingUidRef = useRef(null);
   const hasAttemptRestoreRun = useRef(false);
+  const finalizedRef = useRef(false);
   const liveAttemptRef = useRef({
     questions: [],
     responses: {},
@@ -869,48 +898,63 @@ export const MockTestProvider = ({ children }) => {
     };
   }, []);
 
-  // Restore the loading effect for Aptitude questions only when needed
+  const aptitudeLoadPromiseRef = useRef(null);
+
+  const loadAptitudeQuestions = useCallback(async ({ force = false } = {}) => {
+    if (AptitudeQuestionService.loaded && !force) {
+      const normalized = normalizeQuestionList(AptitudeQuestionService.questions);
+      setAptitudeQuestions(normalized);
+      setAptitudeMockError("");
+      setAptitudeMockLoading(false);
+      return normalized;
+    }
+
+    if (aptitudeLoadPromiseRef.current) {
+      return aptitudeLoadPromiseRef.current;
+    }
+
+    setAptitudeMockLoading(true);
+    setAptitudeMockError("");
+    const promise = (async () => {
+      try {
+        await AptitudeQuestionService.init();
+        const normalized = normalizeQuestionList(AptitudeQuestionService.questions);
+        setAptitudeQuestions(normalized);
+        setAptitudeMockError("");
+        return normalized;
+      } catch (error) {
+        setAptitudeMockError(error?.message || "Unable to load aptitude questions.");
+        return [];
+      } finally {
+        setAptitudeMockLoading(false);
+        aptitudeLoadPromiseRef.current = null;
+      }
+    })();
+
+    aptitudeLoadPromiseRef.current = promise;
+    return promise;
+  }, []);
+
+  // Load Aptitude questions when pre-enabled or already loaded; otherwise Special Aptitude triggers loadAptitudeQuestions() on demand.
   useEffect(() => {
     let cancelled = false;
 
-    const loadAptitude = async () => {
+    const loadAptitudeIfEnabled = async () => {
       if (!AptitudeQuestionService.loaded && !readAptitudeEnabled()) {
         setAptitudeMockLoading(false);
         return;
       }
-
-      if (AptitudeQuestionService.loaded) {
-        setAptitudeQuestions(normalizeQuestionList(AptitudeQuestionService.questions));
-        setAptitudeMockError("");
-        setAptitudeMockLoading(false);
-        return;
-      }
-
-      setAptitudeMockLoading(true);
-      setAptitudeMockError("");
-      try {
-        await AptitudeQuestionService.init();
-        if (cancelled) {
-          return;
-        }
-        setAptitudeQuestions(normalizeQuestionList(AptitudeQuestionService.questions));
-        setAptitudeMockError("");
-      } catch (error) {
-        if (cancelled) {
-          return;
-        }
-        setAptitudeMockError(error.message || "Unable to load aptitude questions.");
-      } finally {
-        if (!cancelled) {
-          setAptitudeMockLoading(false);
-        }
+      const list = await loadAptitudeQuestions();
+      if (cancelled) return;
+      if (Array.isArray(list) && list.length > 0) {
+        setAptitudeQuestions(list);
       }
     };
 
-    void loadAptitude();
+    void loadAptitudeIfEnabled();
 
     const handleAptitudeChange = () => {
-      void loadAptitude();
+      void loadAptitudeIfEnabled();
     };
     window.addEventListener(APTITUDE_ENABLED_CHANGE_EVENT, handleAptitudeChange);
 
@@ -918,7 +962,7 @@ export const MockTestProvider = ({ children }) => {
       cancelled = true;
       window.removeEventListener(APTITUDE_ENABLED_CHANGE_EVENT, handleAptitudeChange);
     };
-  }, []);
+  }, [loadAptitudeQuestions]);
 
   useEffect(() => {
     let cancelled = false;
@@ -1034,6 +1078,7 @@ export const MockTestProvider = ({ children }) => {
   }, []);
 
   const resetAttemptState = useCallback(() => {
+    finalizedRef.current = false;
     setTestActive(false);
     setTestSubmitted(false);
     setQuestions([]);
@@ -1119,7 +1164,25 @@ export const MockTestProvider = ({ children }) => {
       seen.add(uid);
       const currentQuestion = byUid.get(uid);
       const embeddedQuestion = embeddedMap.get(uid);
-      const question = currentQuestion || restoreEmbeddedQuestionWithCatalogType(embeddedQuestion, catalogQuestionMetaByUid);
+      let question = null;
+      if (currentQuestion && embeddedQuestion) {
+        const merged = {
+          ...embeddedQuestion,
+          ...currentQuestion,
+          question: currentQuestion.question || embeddedQuestion.question,
+          options: (Array.isArray(currentQuestion.options) && currentQuestion.options.length > 0)
+            ? currentQuestion.options
+            : embeddedQuestion.options,
+          normalizedOptions: (Array.isArray(currentQuestion.normalizedOptions) && currentQuestion.normalizedOptions.length > 0)
+            ? currentQuestion.normalizedOptions
+            : embeddedQuestion.normalizedOptions,
+          answerMeta: currentQuestion.answerMeta || currentQuestion.answer_meta || embeddedQuestion.answerMeta || embeddedQuestion.answer_meta,
+          detailed_solution: currentQuestion.detailed_solution || embeddedQuestion.detailed_solution,
+        };
+        question = restoreEmbeddedQuestionWithCatalogType(merged, catalogQuestionMetaByUid);
+      } else {
+        question = currentQuestion || restoreEmbeddedQuestionWithCatalogType(embeddedQuestion, catalogQuestionMetaByUid);
+      }
       if (!question) {
         return { ok: false, reason: "invalid_uid", retry: true };
       }
@@ -1307,6 +1370,7 @@ export const MockTestProvider = ({ children }) => {
       }
 
       hasAttemptRestoreRun.current = true;
+      finalizedRef.current = false;
       setQuestions(restored.questions);
       setSectionQuestionUids(restored.sectionQuestionUids);
       setSectionIndexes(restored.sectionIndexes);
@@ -1334,6 +1398,52 @@ export const MockTestProvider = ({ children }) => {
       ]);
       lastStorageWriteRef.current = Date.now();
       setAttemptError("");
+
+      // Background-rehydrate any restored Aptitude / DA / branch questions missing stem or embedded answerMeta
+      const needsRestoreHydration = restored.questions.some((q) => {
+        const qUid = String(q?.question_uid || "").trim();
+        if (!qUid) return false;
+        const missingStem = !String(q?.question || "").trim();
+        const missingAnswer = !AnswerService.getAnswerForQuestion(q);
+        return (qUid.startsWith(APTITUDE_UID_PREFIX) || isDaQuestion(q) || qUid.startsWith("da:") || qUid.startsWith("pp:") || ["ec", "ee", "me", "ce"].includes(String(q?.track || "").toLowerCase()))
+          && (missingStem || missingAnswer);
+      });
+      if (needsRestoreHydration) {
+        void (async () => {
+          const updatedQuestions = await Promise.all(restored.questions.map(async (q) => {
+            const qUid = String(q?.question_uid || "").trim();
+            if (!qUid) return q;
+            const missingStem = !String(q?.question || "").trim();
+            const missingAnswer = !AnswerService.getAnswerForQuestion(q);
+            if (!missingStem && !missingAnswer) return q;
+            try {
+              if (qUid.startsWith(APTITUDE_UID_PREFIX) && typeof AptitudeQuestionService.ensureQuestionDetail === "function") {
+                if (!AptitudeQuestionService.loaded) await loadAptitudeQuestions();
+                const idx = AptitudeQuestionService.getQuestionByUid?.(qUid) || q;
+                return await AptitudeQuestionService.ensureQuestionDetail(idx) || q;
+              }
+              if ((isDaQuestion(q) || qUid.startsWith("da:")) && typeof DaQuestionService.ensureQuestionDetail === "function") {
+                if (!DaQuestionService.loaded && typeof DaQuestionService.init === "function") await DaQuestionService.init();
+                return await DaQuestionService.ensureQuestionDetail(q) || q;
+              }
+              const explicitTrack = String(q?.track || "").toLowerCase();
+              const uidMatch = qUid.match(/^(?:pp:)?(ec|ee|me|ce):/i);
+              const branchTrack = ["ec", "ee", "me", "ce"].includes(explicitTrack) ? explicitTrack : (uidMatch ? uidMatch[1].toLowerCase() : "");
+              if (branchTrack && typeof BranchQuestionService.ensureQuestionDetail === "function") {
+                if (!BranchQuestionService.isLoaded?.(branchTrack) && typeof BranchQuestionService.init === "function") {
+                  await BranchQuestionService.init(branchTrack);
+                }
+                const idx = BranchQuestionService.getQuestionByUid?.(qUid) || q;
+                return await BranchQuestionService.ensureQuestionDetail(idx) || q;
+              }
+            } catch {
+              // Non-fatal fallback
+            }
+            return q;
+          }));
+          setQuestions(updatedQuestions);
+        })();
+      }
     } catch (error) {
       const errorCode = error?.code || error?.status || "";
       const errorMessage = error?.message || String(error) || "Unknown error";
@@ -1423,6 +1533,7 @@ export const MockTestProvider = ({ children }) => {
     setQuestionTimeSpent({});
     setTimeLeft(safeTime);
     setTestSubmitted(false);
+    finalizedRef.current = false;
     setAttemptMeta(config?.meta || null);
     setAttemptError("");
     setResultSummary(null);
@@ -1450,19 +1561,7 @@ export const MockTestProvider = ({ children }) => {
       v: 5,
       gaUids: sectionUids.GA,
       csUids: sectionUids.CS,
-      questions: orderedQuestions.map((q) => ({
-        question_uid: q.question_uid,
-        title: q.title,
-        subject: q.subject,
-        subjectSlug: q.subjectSlug,
-        question: q.question,
-        normalizedOptions: q.normalizedOptions,
-        options: q.options,
-        type: q.type,
-        exam: q.exam,
-        marks: q.marks,
-        negativeMarks: q.negativeMarks,
-      })),
+      questions: orderedQuestions.map(serializeEmbeddedAttemptQuestion),
       activeSection: startSection,
       gaIndex: 0,
       csIndex: 0,
@@ -1523,19 +1622,7 @@ export const MockTestProvider = ({ children }) => {
       status: "active",
       gaUids: sectionQuestionUids.GA,
       csUids: sectionQuestionUids.CS,
-      questions: questions.map((q) => ({
-        question_uid: q.question_uid,
-        title: q.title,
-        subject: q.subject,
-        subjectSlug: q.subjectSlug,
-        question: q.question,
-        normalizedOptions: q.normalizedOptions,
-        options: q.options,
-        type: q.type,
-        exam: q.exam,
-        marks: q.marks,
-        negativeMarks: q.negativeMarks,
-      })),
+      questions: questions.map(serializeEmbeddedAttemptQuestion),
       activeSection: currentSection,
       gaIndex: sectionIndexes.GA,
       csIndex: sectionIndexes.CS,
@@ -1651,6 +1738,11 @@ export const MockTestProvider = ({ children }) => {
   }, []);
 
   const finalizeSubmission = useCallback(() => {
+    if (finalizedRef.current) {
+      return;
+    }
+    finalizedRef.current = true;
+
     if (timerRef.current) {
       clearInterval(timerRef.current);
       timerRef.current = null;
@@ -1671,11 +1763,14 @@ export const MockTestProvider = ({ children }) => {
       questionTimeSpentByUid: liveQuestionTimeSpent,
       getAnswerRecord: (question) => AnswerService.getAnswerForQuestion(question),
     });
+    const submittedAtIso = new Date().toISOString();
     const historyEntry = buildMockAttemptHistoryEntry({
       attemptMeta: liveAttemptMeta,
       resultSummary: nextSummary,
       questionMetaByUid: liveMeta,
       questions: activeQuestions,
+      responses: liveResponses,
+      submittedAt: submittedAtIso,
     });
     try {
       const solvedQuestions = activeQuestions.filter((question) => {
@@ -1724,8 +1819,10 @@ export const MockTestProvider = ({ children }) => {
       }
     });
 
+    let historySaved = false;
     try {
       appendMockTestHistoryEntry(historyEntry);
+      historySaved = true;
       enqueueChange("MOCK", historyEntry);
       if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
         window.dispatchEvent(new CustomEvent("gateqa:mock-history-updated", { detail: historyEntry }));
@@ -1738,11 +1835,196 @@ export const MockTestProvider = ({ children }) => {
       setQuestionTimeSpent({ ...liveAttemptRef.current.questionTimeSpent });
     }
 
+    if (historyEntry?.id) {
+      setAttemptMeta((prev) => (prev ? { ...prev, historyId: historyEntry.id, submittedAt: historyEntry.submittedAt } : { historyId: historyEntry.id, submittedAt: historyEntry.submittedAt }));
+    }
     setResultSummary(nextSummary);
     setTestSubmitted(true);
     setTestActive(false);
-    clearAttemptStorage();
+    if (historySaved || !historyEntry) {
+      clearAttemptStorage();
+    } else {
+      setAttemptError("Could not persist mock history locally; draft preserved.");
+    }
   }, [clearAttemptStorage, markQuestionsSolved]);
+
+  const openHistoryReview = useCallback(async (historyEntry) => {
+    if (!historyEntry || typeof historyEntry !== "object") {
+      return false;
+    }
+
+    const poolMap = new Map(mockQuestionPool.map((q) => [q.question_uid, q]));
+    const resolveSyncQuestion = (uid) => (
+      poolMap.get(uid)
+      || (uid.startsWith("APT-") ? AptitudeQuestionService.getQuestionByUid?.(uid) : null)
+      || (uid.startsWith("da:") ? DaQuestionService.questionsByUid?.get(uid) : null)
+      || (uid.startsWith("isro:") ? IsroQuestionService.questionsByUid?.get(uid) : null)
+      || BranchQuestionService.getQuestionByUid?.(uid)
+      || QuestionService.getQuestionByUid?.(uid)
+      || null
+    );
+
+    const initialReview = reconstructMockAttemptReviewData(historyEntry, {
+      resolveQuestionByUid: resolveSyncQuestion,
+    });
+    if (!initialReview.questions.length) {
+      return false;
+    }
+
+    const allResolvedSynced = initialReview.questions.every((q) => {
+      const resolved = resolveSyncQuestion(q?.question_uid);
+      return Boolean(resolved && (resolved.question || resolved.preview) && AnswerService.getAnswerForQuestion(resolved));
+    });
+
+    if (!allResolvedSynced && !AnswerService.loaded && typeof AnswerService.init === "function") {
+      try {
+        await AnswerService.init();
+      } catch {
+        // Non-fatal; embedded/service answer records may still resolve.
+      }
+    }
+
+    const branchTracksToInit = new Set();
+    let needsAptitude = false;
+    let needsDa = false;
+    let needsIsro = false;
+    let needsCse = false;
+
+    initialReview.questions.forEach((question) => {
+      const uid = String(question?.question_uid || "").trim();
+      if (!uid) return;
+      const synced = resolveSyncQuestion(uid);
+      if (synced && (synced.question || synced.preview) && synced.detailed_solution) {
+        return;
+      }
+      if (uid.startsWith("APT-")) {
+        needsAptitude = true;
+        return;
+      }
+      if (isDaQuestion(question) || uid.startsWith("da:")) {
+        needsDa = true;
+        return;
+      }
+      if (isIsroQuestion(question) || uid.startsWith("isro:")) {
+        needsIsro = true;
+        return;
+      }
+      const explicitTrack = getQuestionTrack(question);
+      const uidBranchMatch = uid.match(/^(?:pp:)?(ec|ee|me|ce):/i);
+      const resolvedTrack = ["ec", "ee", "me", "ce"].includes(explicitTrack)
+        ? explicitTrack
+        : (uidBranchMatch ? uidBranchMatch[1].toLowerCase() : "");
+      if (resolvedTrack) {
+        branchTracksToInit.add(resolvedTrack);
+      } else if (!synced) {
+        needsCse = true;
+      }
+    });
+
+    await Promise.allSettled([
+      needsAptitude && !AptitudeQuestionService.loaded && typeof AptitudeQuestionService.init === "function"
+        ? AptitudeQuestionService.init()
+        : Promise.resolve(),
+      needsDa && !DaQuestionService.loaded && typeof DaQuestionService.init === "function"
+        ? DaQuestionService.init()
+        : Promise.resolve(),
+      needsIsro && !IsroQuestionService.loaded && typeof IsroQuestionService.init === "function"
+        ? IsroQuestionService.init()
+        : Promise.resolve(),
+      ...(Array.from(branchTracksToInit).map((track) => (
+        !BranchQuestionService.isLoaded?.(track) && typeof BranchQuestionService.init === "function"
+          ? BranchQuestionService.init(track)
+          : Promise.resolve()
+      ))),
+      needsCse && (!QuestionService.loaded || QuestionService.loadMode !== "full") && typeof QuestionService.init === "function"
+        ? QuestionService.init({ fullBank: true })
+        : Promise.resolve(),
+    ]);
+
+    const hydratedByUid = new Map();
+    await Promise.allSettled(
+      initialReview.questions.map(async (q) => {
+        const uid = String(q?.question_uid || "").trim();
+        if (!uid) return;
+        const indexed = resolveSyncQuestion(uid) || q;
+        if (indexed?.question && indexed?.detailed_solution) {
+          hydratedByUid.set(uid, indexed);
+          return;
+        }
+        let hydrated = indexed;
+        if (uid.startsWith("APT-") && typeof AptitudeQuestionService.ensureQuestionDetail === "function") {
+          hydrated = await AptitudeQuestionService.ensureQuestionDetail(indexed) || indexed;
+        } else if ((isDaQuestion(indexed) || uid.startsWith("da:")) && typeof DaQuestionService.ensureQuestionDetail === "function") {
+          hydrated = await DaQuestionService.ensureQuestionDetail(indexed) || indexed;
+        } else if ((isIsroQuestion(indexed) || uid.startsWith("isro:")) && typeof IsroQuestionService.ensureQuestionDetail === "function") {
+          hydrated = await IsroQuestionService.ensureQuestionDetail(indexed) || indexed;
+        } else {
+          const explicitTrack = getQuestionTrack(indexed);
+          const uidBranchMatch = uid.match(/^(?:pp:)?(ec|ee|me|ce):/i);
+          if ((["ec", "ee", "me", "ce"].includes(explicitTrack) || uidBranchMatch) && typeof BranchQuestionService.ensureQuestionDetail === "function") {
+            hydrated = await BranchQuestionService.ensureQuestionDetail(indexed) || indexed;
+          } else if (typeof QuestionService.ensureQuestionDetail === "function") {
+            hydrated = await QuestionService.ensureQuestionDetail(indexed) || indexed;
+          }
+        }
+        if (hydrated) {
+          hydratedByUid.set(uid, hydrated);
+        }
+      })
+    );
+
+    const reviewBundle = reconstructMockAttemptReviewData(historyEntry, {
+      resolveQuestionByUid: (uid) => hydratedByUid.get(uid) || resolveSyncQuestion(uid),
+      resolveAnswerForQuestion: (question) => AnswerService.getAnswerForQuestion(question),
+    });
+
+    if (!reviewBundle.questions.length) {
+      return false;
+    }
+
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+    activeTimingUidRef.current = null;
+    hasAttemptRestoreRun.current = true;
+    finalizedRef.current = true;
+
+    const sectionUids = { GA: reviewBundle.gaUids, CS: reviewBundle.csUids };
+    const startSection = reviewBundle.gaUids.length > 0 ? "GA" : "CS";
+    const reviewStates = {};
+    reviewBundle.questions.forEach((question) => {
+      const uid = String(question?.question_uid || "").trim();
+      if (!uid) return;
+      const qResult = reviewBundle.resultSummary.perQuestionResult[uid];
+      reviewStates[uid] = qResult?.answered ? STATUS.ANSWERED : STATUS.NOT_ANSWERED;
+    });
+
+    liveAttemptRef.current = {
+      questions: reviewBundle.questions,
+      responses: reviewBundle.responses,
+      questionTimeSpent: reviewBundle.questionTimeSpent,
+      questionMetaByUid: {
+        ...questionMetaByUid,
+        ...reviewBundle.questionMetaByUid,
+      },
+      attemptMeta: reviewBundle.attemptMeta,
+    };
+
+    setQuestions(reviewBundle.questions);
+    setSectionQuestionUids(sectionUids);
+    setSectionIndexes({ GA: 0, CS: 0 });
+    setCurrentSectionState(startSection);
+    setResponses(reviewBundle.responses);
+    setQuestionStates(reviewStates);
+    setQuestionTimeSpent(reviewBundle.questionTimeSpent);
+    setAttemptMeta(reviewBundle.attemptMeta);
+    setResultSummary(reviewBundle.resultSummary);
+    setAttemptError("");
+    setTestActive(false);
+    setTestSubmitted(true);
+    return true;
+  }, [mockQuestionPool, questionMetaByUid]);
 
   const syncTimer = useCallback(() => {
     const now = Date.now();
@@ -1752,14 +2034,12 @@ export const MockTestProvider = ({ children }) => {
     if (elapsedSeconds >= 1) {
       lastTickRef.current = lastTickRef.current + (elapsedSeconds * 1000);
 
-      setTimeLeft((previous) => {
-        const next = Math.max(0, previous - elapsedSeconds);
-        if (next === 0) {
-          finalizeSubmission();
-          return 0;
-        }
-        return next;
-      });
+      const nextTimeLeft = Math.max(0, timeLeftRef.current - elapsedSeconds);
+      timeLeftRef.current = nextTimeLeft;
+      setTimeLeft(nextTimeLeft);
+      if (nextTimeLeft === 0) {
+        finalizeSubmission();
+      }
 
       const activeUid = activeTimingUidRef.current;
       if (activeUid) {
@@ -1951,9 +2231,11 @@ export const MockTestProvider = ({ children }) => {
       clearInterval(timerRef.current);
       timerRef.current = null;
     }
-    clearAttemptStorage();
+    if (!attemptMeta?.isHistoryReview) {
+      clearAttemptStorage();
+    }
     resetAttemptState();
-  }, [clearAttemptStorage, resetAttemptState]);
+  }, [attemptMeta?.isHistoryReview, clearAttemptStorage, resetAttemptState]);
 
   const clearAttemptError = useCallback(() => {
     setAttemptError("");
@@ -1992,6 +2274,8 @@ export const MockTestProvider = ({ children }) => {
       currentSection,
       currentSectionIndex,
       endMockTest,
+      openHistoryReview,
+      loadAptitudeQuestions,
       getQuestionMeta,
       mockQuestionPool,
       paperCatalog,
@@ -2033,7 +2317,7 @@ export const MockTestProvider = ({ children }) => {
     aptitudeMockError, aptitudeMockLoading, daMockError, daMockLoading, branchMockError, branchMockLoading, clearAttemptError,
     currentQuestion, currentQuestionIndex, currentQuestionMeta,
     currentQuestionResult, currentQuestionUid, currentSection, currentSectionIndex,
-    endMockTest, getQuestionMeta, mockQuestionPool, paperCatalog,
+    endMockTest, openHistoryReview, loadAptitudeQuestions, getQuestionMeta, mockQuestionPool, paperCatalog,
     goToNext, goToPrevious, goToQuestion, questionMetaByUid, questionStates,
     questions, readyPapers, responses, resultSummary,
     saveAndNext, saveResponse, sectionIndexes, sectionQuestionUids, sectionQuestions,

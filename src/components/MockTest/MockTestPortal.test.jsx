@@ -152,4 +152,27 @@ describe("MockTestPortal Component", () => {
         fireEvent.click(continueBtn);
         expect(onContinue).toHaveBeenCalledTimes(1);
     });
+
+    it("renders Recent Test Analysis button when onOpenHistory is provided", () => {
+        const onOpenHistory = vi.fn();
+        render(
+            <MockTestPortal
+                options={MOCK_OPTIONS}
+                selectedKindId="custom"
+                onSelectKind={vi.fn()}
+                onContinue={vi.fn()}
+                onBack={vi.fn()}
+                onOpenHistory={onOpenHistory}
+                historyCount={3}
+            />
+        );
+
+        const historyBtn = screen.getByTestId("mock-portal-history-btn");
+        expect(historyBtn).toBeTruthy();
+        expect(historyBtn.textContent).toContain("Recent Test Analysis");
+        expect(historyBtn.textContent).toContain("3");
+
+        fireEvent.click(historyBtn);
+        expect(onOpenHistory).toHaveBeenCalledTimes(1);
+    });
 });

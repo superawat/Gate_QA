@@ -2,21 +2,32 @@ import React from "react";
 import {
   FaCheckCircle,
   FaChevronDown,
+  FaExternalLinkAlt,
+  FaPlay,
   FaQuestionCircle,
   FaRegClock,
-  FaStar,
   FaTimesCircle,
-  FaHistory
 } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { useInRouterContext, useNavigate } from "react-router-dom";
 
 import {
   LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ReferenceLine
 } from "recharts";
 
-import { formatMockTimeSpent } from "../../utils/mockTest";
+import { AnswerService } from "../../services/AnswerService";
+import { AptitudeQuestionService } from "../../services/AptitudeQuestionService";
+import { BranchQuestionService } from "../../services/BranchQuestionService";
+import { DaQuestionService } from "../../services/DaQuestionService";
+import { IsroQuestionService } from "../../services/IsroQuestionService";
+import { QuestionService } from "../../services/QuestionService";
+import { isDaQuestion, isIsroQuestion } from "../../utils/examTrack";
+import { writeMockMissedReviewQueue } from "../../utils/mockMissedReview";
+import { reconstructMockAttemptReviewData } from "../../utils/mockHistoryReview";
+import { formatMockTimeSpent, getBranchSectionInfo, resolveCoreSectionTrack } from "../../utils/mockTest";
 import { readMockTestHistory } from "../../utils/mockTestHistory";
-import { buildSolvePath } from "../../utils/routes";
+import { buildSolvePath, MOCK_ROUTE } from "../../utils/routes";
+import MockOutcomeBreakdown from "../MockTest/MockOutcomeBreakdown";
+import { SectionSummaryCard, StructuredReviewSection } from "../MockTest/MockTestResults";
 
 const formatNumber = (value) => {
   const numeric = Number(value);
@@ -39,95 +50,160 @@ const formatScoreDelta = (value) => {
   return numeric > 0 ? `+${numeric}` : String(numeric);
 };
 
-const ATTEMPT_GROUP_STYLES = {
-  correct: {
-    panel: "border-emerald-200 bg-emerald-50/80 dark:border-emerald-900/40 dark:bg-emerald-950/20",
-    label: "text-emerald-700 dark:text-emerald-400 font-bold",
-    value: "text-emerald-900 dark:text-emerald-100 font-bold",
-    pill: "border-emerald-200 bg-white text-emerald-900 shadow-sm transition-shadow hover:shadow-md dark:border-emerald-900/40 dark:bg-slate-900 dark:text-emerald-300",
-    meta: "text-emerald-700/80 dark:text-emerald-400/80",
-  },
-  incorrect: {
-    panel: "border-rose-200 bg-rose-50/80 dark:border-rose-900/40 dark:bg-rose-950/20",
-    label: "text-rose-700 dark:text-rose-400 font-bold",
-    value: "text-rose-900 dark:text-rose-100 font-bold",
-    pill: "border-rose-200 bg-white text-rose-900 shadow-sm transition-shadow hover:shadow-md dark:border-rose-900/40 dark:bg-slate-900 dark:text-rose-300",
-    meta: "text-rose-700/80 dark:text-rose-400/80",
-  },
-  unanswered: {
-    panel: "border-amber-200 bg-amber-50/80 dark:border-amber-900/40 dark:bg-amber-950/20",
-    label: "text-amber-700 dark:text-amber-400 font-bold",
-    value: "text-amber-900 dark:text-amber-100 font-bold",
-    pill: "border-amber-200 bg-white text-amber-900 shadow-sm transition-shadow hover:shadow-md dark:border-amber-900/40 dark:bg-slate-900 dark:text-amber-300",
-    meta: "text-amber-700/80 dark:text-amber-400/80",
-  },
-  bonus: {
-    panel: "border-sky-200 bg-sky-50/80 dark:border-sky-900/40 dark:bg-sky-950/20",
-    label: "text-sky-700 dark:text-sky-400 font-bold",
-    value: "text-sky-900 dark:text-sky-100 font-bold",
-    pill: "border-sky-200 bg-white text-sky-900 shadow-sm transition-shadow hover:shadow-md dark:border-sky-900/40 dark:bg-slate-900 dark:text-sky-300",
-    meta: "text-sky-700/80 dark:text-sky-400/80",
-  },
+const resolveHistoryQuestionSync = (uid = "") => {
+  const cleanUid = String(uid || "").trim();
+  if (!cleanUid) return null;
+  if (cleanUid.startsWith("APT-") && typeof AptitudeQuestionService?.getQuestionByUid === "function") {
+    return AptitudeQuestionService.getQuestionByUid(cleanUid);
+  }
+  if (isDaQuestion({ question_uid: cleanUid }) && typeof DaQuestionService?.questionsByUid?.get === "function") {
+    return DaQuestionService.questionsByUid.get(cleanUid) || null;
+  }
+  if (isIsroQuestion({ question_uid: cleanUid }) && typeof IsroQuestionService?.questionsByUid?.get === "function") {
+    return IsroQuestionService.questionsByUid.get(cleanUid) || null;
+  }
+  if (typeof BranchQuestionService?.getQuestionByUid === "function") {
+    const branchMatch = BranchQuestionService.getQuestionByUid(cleanUid);
+    if (branchMatch) return branchMatch;
+  }
+  if (typeof QuestionService?.getQuestionByUid === "function") {
+    return QuestionService.getQuestionByUid(cleanUid);
+  }
+  return null;
 };
 
-const QuestionRecordGroup = ({ title, tone, questions = [], emptyLabel }) => {
-  const styles = ATTEMPT_GROUP_STYLES[tone] || ATTEMPT_GROUP_STYLES.unanswered;
+const RouterHistoryActionButtons = ({
+  attemptId,
+  missedUids = [],
+}) => {
+  const navigate = useNavigate();
+  const examReviewPath = `${MOCK_ROUTE}?stage=review&historyId=${encodeURIComponent(attemptId)}`;
 
   return (
-    <section className={`rounded-lg border px-2 py-1.5 ${styles.panel}`}>
-      <div className="flex items-center justify-between gap-2">
-        <p className={`text-[10px] font-bold uppercase tracking-[0.18em] ${styles.label}`}>{title}</p>
-        <p className={`text-sm font-bold tabular-nums ${styles.value}`}>{formatNumber(questions.length)}</p>
-      </div>
+    <div className="flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        data-testid={`history-review-exam-${attemptId}`}
+        onClick={() => navigate(examReviewPath)}
+        className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#0f4f87] bg-[#125B9A] px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#0e497d]"
+      >
+        <FaExternalLinkAlt className="text-[10px]" aria-hidden="true" />
+        <span>Review in Exam View</span>
+      </button>
 
-      {questions.length ? (
-        <div className="mt-1.5 max-h-32 overflow-y-auto pr-1">
-          <div className="grid gap-1.5">
-            {questions.map((question) => {
-              const timeExceeded = Boolean(question.timeExceededThreshold);
-              const hasRecordedTime = timeExceeded || Number(question.timeSpentSeconds || 0) > 0;
-              const timeClass = timeExceeded ? "font-bold text-amber-700 dark:text-amber-400" : "font-semibold";
-              const pillClass = `${styles.pill} ${timeExceeded ? "ring-1 ring-amber-300 dark:ring-amber-700" : ""}`;
+      {missedUids.length > 0 ? (
+        <button
+          type="button"
+          data-testid={`history-practice-missed-${attemptId}`}
+          onClick={() => {
+            const firstUid = writeMockMissedReviewQueue(missedUids);
+            if (!firstUid) return;
+            navigate(buildSolvePath(firstUid));
+          }}
+          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 shadow-sm transition hover:bg-amber-100 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-300 dark:hover:bg-amber-950/50 tabular-nums"
+        >
+          <FaPlay className="text-[9px]" aria-hidden="true" />
+          <span>Practice Missed ({missedUids.length})</span>
+        </button>
+      ) : null}
+    </div>
+  );
+};
 
-              return question.questionUid ? (
-                <Link
-                  key={`${title}-${question.questionUid}`}
-                  to={buildSolvePath(question.questionUid)}
-                  className={`rounded-lg border px-2 py-1.5 ${pillClass}`}
-                >
-                  <p className="text-xs font-semibold truncate">{question.label}</p>
-                  <div className={`mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] ${styles.meta}`}>
-                    <span className="font-mono">ID {question.questionUid}</span>
-                    <span className="font-semibold uppercase tracking-[0.08em]">{question.type || "Question"}</span>
-                    <span className="font-semibold">Score {formatScoreDelta(question.scoreDelta)}</span>
-                    {hasRecordedTime ? (
-                      <span className={timeClass}>Time {formatMockTimeSpent(question.timeSpentSeconds)}</span>
-                    ) : null}
-                  </div>
-                </Link>
-              ) : (
-                <article
-                  key={`${title}-${question.label}-${question.type || "question"}`}
-                  className={`rounded-lg border px-2 py-1.5 ${pillClass}`}
-                >
-                  <p className="text-xs font-semibold truncate">{question.label}</p>
-                  <div className={`mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] ${styles.meta}`}>
-                    <span className="font-mono">ID unavailable</span>
-                    <span className="font-semibold uppercase tracking-[0.08em]">{question.type || "Question"}</span>
-                    <span className="font-semibold">Score {formatScoreDelta(question.scoreDelta)}</span>
-                    {hasRecordedTime ? (
-                      <span className={timeClass}>Time {formatMockTimeSpent(question.timeSpentSeconds)}</span>
-                    ) : null}
-                  </div>
-                </article>
-              );
-            })}
+const ExpandedAttemptAnalysis = ({ attempt }) => {
+  const inRouter = useInRouterContext();
+  const reviewData = React.useMemo(
+    () => reconstructMockAttemptReviewData(attempt, {
+      resolveQuestionByUid: resolveHistoryQuestionSync,
+      resolveAnswerForQuestion: (q) => AnswerService.getAnswerForQuestion(q),
+    }),
+    [attempt]
+  );
+
+  const resolvedTrack = resolveCoreSectionTrack({
+    questions: reviewData.questions,
+    attemptMeta: reviewData.attemptMeta,
+  });
+  const activeBranchInfo = getBranchSectionInfo(resolvedTrack);
+  const coreSectionTitle = activeBranchInfo.paletteTitle || activeBranchInfo.full || "Core Subject";
+  const gaSection = reviewData.resultSummary.sectionSummary?.GA;
+  const csSection = reviewData.resultSummary.sectionSummary?.CS;
+  const examReviewPath = `${MOCK_ROUTE}?stage=review&historyId=${encodeURIComponent(attempt.id)}`;
+
+  return (
+    <div className="mt-2.5 space-y-3 border-t border-slate-100 dark:border-slate-800 pt-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-2">
+          <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2 py-1 dark:border-slate-800 dark:bg-slate-900/50">
+            <span className="text-[10px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-400">Attempted</span>
+            <span className="text-sm font-bold tabular-nums text-slate-950 dark:text-slate-100">{attempt.attempted}</span>
+          </div>
+          <div className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400 bg-emerald-100/90 px-2 py-1 dark:border-emerald-900/40 dark:bg-emerald-950/20">
+            <FaCheckCircle className="text-[8px] text-emerald-800 dark:text-emerald-400" />
+            <span className="text-[10px] font-bold uppercase tracking-wide text-emerald-800 dark:text-emerald-400">Correct</span>
+            <span className="text-sm font-bold tabular-nums text-emerald-950 dark:text-emerald-100">{attempt.correct}</span>
+          </div>
+          <div className="inline-flex items-center gap-1.5 rounded-lg border border-rose-400 bg-rose-100/90 px-2 py-1 dark:border-rose-900/40 dark:bg-rose-950/20">
+            <FaTimesCircle className="text-[8px] text-rose-800 dark:text-rose-400" />
+            <span className="text-[10px] font-bold uppercase tracking-wide text-rose-800 dark:text-rose-400">Incorrect</span>
+            <span className="text-sm font-bold tabular-nums text-rose-950 dark:text-rose-100">{attempt.incorrect}</span>
+          </div>
+          <div className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400 bg-amber-100/90 px-2 py-1 dark:border-amber-900/40 dark:bg-amber-950/20">
+            <FaQuestionCircle className="text-[8px] text-amber-800 dark:text-amber-400" />
+            <span className="text-[10px] font-bold uppercase tracking-wide text-amber-800 dark:text-amber-400">Unanswered</span>
+            <span className="text-sm font-bold tabular-nums text-amber-950 dark:text-amber-100">{attempt.unanswered}</span>
           </div>
         </div>
-      ) : (
-        <p className="mt-1 text-xs italic text-slate-500 dark:text-slate-400">{emptyLabel}</p>
-      )}
-    </section>
+
+        {inRouter ? (
+          <RouterHistoryActionButtons
+            attemptId={attempt.id}
+            missedUids={reviewData.missedUids}
+          />
+        ) : (
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={examReviewPath}
+              data-testid={`history-review-exam-${attempt.id}`}
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#0f4f87] bg-[#125B9A] px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#0e497d]"
+            >
+              <span>Review in Exam View</span>
+            </a>
+            {reviewData.missedUids.length > 0 ? (
+              <a
+                href={buildSolvePath(reviewData.missedUids[0])}
+                data-testid={`history-practice-missed-${attempt.id}`}
+                onClick={() => writeMockMissedReviewQueue(reviewData.missedUids)}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 shadow-sm transition hover:bg-amber-100 tabular-nums"
+              >
+                <span>Practice Missed ({reviewData.missedUids.length})</span>
+              </a>
+            ) : null}
+          </div>
+        )}
+      </div>
+
+      {((gaSection?.total || 0) > 0 || (csSection?.total || 0) > 0) ? (
+        <div className="grid gap-3 md:grid-cols-2">
+          <SectionSummaryCard title="General Aptitude" summary={gaSection} />
+          <SectionSummaryCard title={coreSectionTitle} summary={csSection} />
+        </div>
+      ) : null}
+
+      <TimeDistributionPanel attempt={attempt} />
+
+      <MockOutcomeBreakdown
+        items={reviewData.outcomeItems}
+        showQuestionUid={true}
+        title="Question-by-Question Review"
+      />
+
+      <StructuredReviewSection
+        questions={reviewData.questions}
+        summary={reviewData.resultSummary}
+        attemptMeta={reviewData.attemptMeta}
+      />
+    </div>
   );
 };
 
@@ -214,6 +290,13 @@ const TimeDistributionPanel = ({ attempt }) => {
 };
 
 const MockAnalyticsCharts = ({ history = [] }) => {
+  if (history.length === 1) {
+    return (
+      <div className="mb-4 rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-4 py-3 text-xs text-[color:var(--color-text-muted)] shadow-[var(--shadow-soft)]">
+        1 submitted mock saved below. Complete one more mock test to unlock multi-attempt score and section trend charts.
+      </div>
+    );
+  }
   if (history.length < 2) return null;
 
   const chartData = [...history].reverse().map((attempt, index) => {
@@ -298,9 +381,21 @@ const MockAnalyticsCharts = ({ history = [] }) => {
   );
 };
 
-const MockHistoryPanel = ({ onStartMockTest }) => {
+const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
   const [mockAttemptHistory, setMockAttemptHistory] = React.useState(() => readMockTestHistory());
-  const [openAttemptId, setOpenAttemptId] = React.useState(null);
+  const [openAttemptId, setOpenAttemptId] = React.useState(() => {
+    const cleanId = String(initialOpenAttemptId || "").trim();
+    if (!cleanId) return null;
+    const initial = readMockTestHistory();
+    return initial.some((entry) => entry.id === cleanId) ? cleanId : null;
+  });
+
+  React.useEffect(() => {
+    const cleanId = String(initialOpenAttemptId || "").trim();
+    if (cleanId && mockAttemptHistory.some((entry) => entry.id === cleanId)) {
+      setOpenAttemptId(cleanId);
+    }
+  }, [initialOpenAttemptId, mockAttemptHistory]);
 
   React.useEffect(() => {
     const handleReload = () => {
@@ -334,7 +429,7 @@ const MockHistoryPanel = ({ onStartMockTest }) => {
         </div>
         <h2 className="text-xl font-semibold text-[color:var(--color-text)]">No submitted mock tests yet</h2>
         <p className="mt-2 text-sm leading-6 text-[color:var(--color-text-muted)] max-w-sm mx-auto">
-          Finish a mock exam once and the full question-wise record will appear here automatically for your review.
+          Submit a mock exam once and the full question-wise record, diagnostics, and review mode will be saved here automatically.
         </p>
         <button
           type="button"
@@ -420,54 +515,7 @@ const MockHistoryPanel = ({ onStartMockTest }) => {
                 </div>
               </summary>
 
-              {isOpen && (
-                <div className="mt-2.5 space-y-2.5 border-t border-slate-100 dark:border-slate-800 pt-2.5">
-                  <div className="flex flex-wrap gap-2">
-                    <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2 py-1 dark:border-slate-800 dark:bg-slate-900/50">
-                      <span className="text-[10px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-400">Attempted</span>
-                      <span className="text-sm font-bold tabular-nums text-slate-950 dark:text-slate-100">{attempt.attempted}</span>
-                    </div>
-                    <div className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400 bg-emerald-100/90 px-2 py-1 dark:border-emerald-900/40 dark:bg-emerald-950/20">
-                      <FaCheckCircle className="text-[8px] text-emerald-800 dark:text-emerald-400" />
-                      <span className="text-[10px] font-bold uppercase tracking-wide text-emerald-800 dark:text-emerald-400">Correct</span>
-                      <span className="text-sm font-bold tabular-nums text-emerald-950 dark:text-emerald-100">{attempt.correct}</span>
-                    </div>
-                    <div className="inline-flex items-center gap-1.5 rounded-lg border border-rose-400 bg-rose-100/90 px-2 py-1 dark:border-rose-900/40 dark:bg-rose-950/20">
-                      <FaTimesCircle className="text-[8px] text-rose-800 dark:text-rose-400" />
-                      <span className="text-[10px] font-bold uppercase tracking-wide text-rose-800 dark:text-rose-400">Incorrect</span>
-                      <span className="text-sm font-bold tabular-nums text-rose-950 dark:text-rose-100">{attempt.incorrect}</span>
-                    </div>
-                    <div className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400 bg-amber-100/90 px-2 py-1 dark:border-amber-900/40 dark:bg-amber-950/20">
-                      <FaQuestionCircle className="text-[8px] text-amber-800 dark:text-amber-400" />
-                      <span className="text-[10px] font-bold uppercase tracking-wide text-amber-800 dark:text-amber-400">Unanswered</span>
-                      <span className="text-sm font-bold tabular-nums text-amber-950 dark:text-amber-100">{attempt.unanswered}</span>
-                    </div>
-                  </div>
- 
-                  <TimeDistributionPanel attempt={attempt} />
- 
-                  <div className="grid gap-2 lg:grid-cols-3">
-                    <QuestionRecordGroup
-                      title="Correct"
-                      tone="correct"
-                      questions={attempt.correctQuestions}
-                      emptyLabel="None correct."
-                    />
-                    <QuestionRecordGroup
-                      title="Incorrect"
-                      tone="incorrect"
-                      questions={attempt.incorrectQuestions}
-                      emptyLabel="None incorrect."
-                    />
-                    <QuestionRecordGroup
-                      title="Unanswered"
-                      tone="unanswered"
-                      questions={attempt.unansweredQuestions}
-                      emptyLabel="None skipped."
-                    />
-                  </div>
-                </div>
-              )}
+              {isOpen && <ExpandedAttemptAnalysis attempt={attempt} />}
             </details>
           );
         })}

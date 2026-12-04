@@ -3,7 +3,7 @@
  */
 import React from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 const readMockTestHistoryMock = vi.fn(() => []);
@@ -459,5 +459,71 @@ describe("HomePage", () => {
     const streakTitle = container.querySelector(".home-streak-title");
     expect(streakTitle).toBeTruthy();
     expect(streakTitle.textContent).toMatch(/Day Streak/i);
+  });
+
+  test("renders Latest Test Analysis card when mock history exists and wires View Analysis + Practice Missed", () => {
+    window.sessionStorage.clear();
+    const onOpenMockHistory = vi.fn();
+    readMockTestHistoryMock.mockReturnValue([
+      {
+        id: "attempt-123",
+        submittedAt: "2026-12-03T10:30:00.000Z",
+        kindTitle: "Custom Builder",
+        selectedPaperLabel: "Algorithms Mix",
+        score: 12,
+        maxScore: 20,
+        correct: 6,
+        incorrect: 1,
+        unanswered: 1,
+        incorrectQuestions: [{ questionUid: "go:wrong-1" }],
+        unansweredQuestions: [{ questionUid: "go:skip-2" }],
+      },
+    ]);
+
+    const LocationProbe = () => {
+      const loc = useLocation();
+      return <div data-testid="home-route-probe">{loc.pathname}</div>;
+    };
+
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <LocationProbe />
+        <Routes>
+          <Route
+            path="/"
+            element={(
+              <HomePage
+                hasResumeRoute={false}
+                lastSession={null}
+                mockModeEnabled={true}
+                onStartRandomPractice={vi.fn()}
+                onExplorePractice={vi.fn()}
+                onOpenInsights={vi.fn()}
+                onOpenTracker={vi.fn()}
+                onOpenMockHistory={onOpenMockHistory}
+                onStartMockTest={vi.fn()}
+                onResumePractice={vi.fn()}
+              />
+            )}
+          />
+          <Route path="/practice/question/:questionUid" element={<div>Solve route</div>} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    const card = screen.getByTestId("home-latest-mock-card");
+    expect(card).toBeTruthy();
+    expect(within(card).getByText("Custom Builder — Algorithms Mix")).toBeTruthy();
+    expect(within(card).getByText(/Score 12 \/ 20/)).toBeTruthy();
+
+    fireEvent.click(screen.getByTestId("home-latest-mock-analysis"));
+    expect(onOpenMockHistory).toHaveBeenCalledWith("attempt-123");
+
+    fireEvent.click(screen.getByTestId("home-latest-mock-practice-missed"));
+    expect(screen.getByTestId("home-route-probe").textContent).toBe("/practice/question/go%3Awrong-1");
+    expect(JSON.parse(window.sessionStorage.getItem("gateqa_mock_missed_review_v1")).uids).toEqual([
+      "go:wrong-1",
+      "go:skip-2",
+    ]);
   });
 });

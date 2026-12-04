@@ -1,10 +1,16 @@
 import {
   MOCK_SLOW_QUESTION_THRESHOLD_SECONDS,
   normalizeMockTimeSpentSeconds,
+  resolveCoreSectionTrack,
 } from "./mockTest";
+import { reconstructMockAttemptReviewData } from "./mockHistoryReview";
+
+export { reconstructMockAttemptReviewData };
 
 export const MOCK_TEST_HISTORY_STORAGE_KEY = "gateqa_mock_history_v1";
 const MAX_MOCK_TEST_HISTORY_ENTRIES = 50;
+export const MAX_MOCK_HISTORY_BYTES = 480 * 1024;
+const ALLOWED_TRACKS = new Set(["cse", "da", "ec", "ee", "me", "ce"]);
 
 const getDefaultStorage = () => {
   if (typeof window === "undefined") {
@@ -13,11 +19,109 @@ const getDefaultStorage = () => {
   return window.localStorage;
 };
 
+const measureJsonBytes = (value) => {
+  try {
+    const serialized = JSON.stringify(value ?? null);
+    if (typeof TextEncoder !== "undefined") {
+      return new TextEncoder().encode(serialized).length;
+    }
+    return serialized.length;
+  } catch {
+    return Number.POSITIVE_INFINITY;
+  }
+};
+
+const normalizeShortText = (value, maxLength = 80) => {
+  if (value == null) return "";
+  const trimmed = String(value).trim();
+  if (!trimmed) return "";
+  return trimmed.length > maxLength ? trimmed.slice(0, maxLength) : trimmed;
+};
+
+const normalizeCompactUserResponse = (response) => {
+  if (response === undefined || response === null || response === "") {
+    return undefined;
+  }
+  if (Array.isArray(response)) {
+    const cleaned = response
+      .map((item) => normalizeShortText(item, 64))
+      .filter(Boolean);
+    return cleaned.length > 0 ? cleaned : undefined;
+  }
+  if (typeof response === "boolean") {
+    return response ? "1" : "0";
+  }
+  if (typeof response === "number") {
+    return Number.isFinite(response) ? String(response) : undefined;
+  }
+  const text = normalizeShortText(response, 200);
+  return text || undefined;
+};
+
+const normalizeTrackValue = (value = "") => {
+  const token = String(value || "").trim().toLowerCase();
+  if (ALLOWED_TRACKS.has(token)) {
+    return token;
+  }
+  return "";
+};
+
+const normalizeUidArray = (uids = []) => {
+  if (!Array.isArray(uids)) return [];
+  const seen = new Set();
+  const ordered = [];
+  uids.forEach((uid) => {
+    const clean = String(uid || "").trim();
+    if (!clean || seen.has(clean)) return;
+    seen.add(clean);
+    ordered.push(clean);
+  });
+  return ordered;
+};
+
+const normalizeSectionStats = (section = null) => {
+  if (!section || typeof section !== "object") {
+    return null;
+  }
+  const toCount = (value) => (Number.isFinite(Number(value)) ? Math.max(0, Math.round(Number(value))) : 0);
+  const toScore = (value) => (Number.isFinite(Number(value)) ? Number(Number(value).toFixed(4)) : 0);
+  return {
+    total: toCount(section.total),
+    attempted: toCount(section.attempted),
+    correct: toCount(section.correct),
+    incorrect: toCount(section.incorrect),
+    unanswered: toCount(section.unanswered),
+    bonus: toCount(section.bonus),
+    excluded: toCount(section.excluded),
+    score: toScore(section.score),
+    maxScore: toScore(section.maxScore),
+  };
+};
+
+const normalizeSectionSummary = (summary = null) => {
+  if (!summary || typeof summary !== "object") {
+    return null;
+  }
+  const ga = normalizeSectionStats(summary.GA);
+  const cs = normalizeSectionStats(summary.CS);
+  if (!ga && !cs) {
+    return null;
+  }
+  return {
+    GA: ga || normalizeSectionStats({}),
+    CS: cs || normalizeSectionStats({}),
+  };
+};
+
 const normalizeQuestionLabel = (question = {}) => {
   const section = String(question.section || "").trim().toUpperCase();
   const orderIndex = Number.parseInt(String(question.orderIndex ?? ""), 10);
   if ((section === "GA" || section === "CS") && Number.isFinite(orderIndex) && orderIndex > 0) {
     return `${section}-${orderIndex}`;
+  }
+  const fallbackOrder = Number.parseInt(String(question.fallbackOrder ?? ""), 10);
+  if ((section === "GA" || section === "CS") && Number.isFinite(fallbackOrder) && fallbackOrder > 0) {
+    return `${section}-${fallbackOrder}`;
   }
   return String(question.questionUid || "").trim();
 };
@@ -31,8 +135,13 @@ const normalizeQuestionRecord = (question = {}) => {
   const section = String(question.section || "").trim().toUpperCase();
   const orderIndex = Number.parseInt(String(question.orderIndex ?? ""), 10);
   const timeSpentSeconds = normalizeMockTimeSpentSeconds(question.timeSpentSeconds);
+  const userResponse = normalizeCompactUserResponse(question.userResponse ?? question.response);
+  const subjectLabel = normalizeShortText(question.subjectLabel, 80);
+  const subtopicLabel = normalizeShortText(question.subtopicLabel, 80);
+  const numericMarks = Number(question.marks);
+  const numericNegMarks = Number(question.negativeMarks);
 
-  return {
+  const normalized = {
     questionUid,
     label: String(question.label || normalizeQuestionLabel(question)).trim() || questionUid,
     section: section === "GA" || section === "CS" ? section : null,
@@ -42,6 +151,24 @@ const normalizeQuestionRecord = (question = {}) => {
     timeSpentSeconds,
     timeExceededThreshold: timeSpentSeconds > MOCK_SLOW_QUESTION_THRESHOLD_SECONDS,
   };
+
+  if (userResponse !== undefined) {
+    normalized.userResponse = userResponse;
+  }
+  if (Number.isFinite(numericMarks) && numericMarks > 0) {
+    normalized.marks = numericMarks;
+  }
+  if (Number.isFinite(numericNegMarks) && numericNegMarks >= 0) {
+    normalized.negativeMarks = numericNegMarks;
+  }
+  if (subjectLabel) {
+    normalized.subjectLabel = subjectLabel;
+  }
+  if (subtopicLabel) {
+    normalized.subtopicLabel = subtopicLabel;
+  }
+
+  return normalized;
 };
 
 const normalizeQuestionRecordList = (questions = []) => (
@@ -85,14 +212,20 @@ const normalizeAttemptEntry = (entry = {}) => {
   const incorrectQuestions = normalizeQuestionRecordList(entry.incorrectQuestions);
   const unansweredQuestions = normalizeQuestionRecordList(entry.unansweredQuestions);
   const bonusQuestions = normalizeQuestionRecordList(entry.bonusQuestions);
+  const excludedQuestions = normalizeQuestionRecordList(entry.excludedQuestions);
   const questionRecords = [
     ...correctQuestions,
     ...incorrectQuestions,
     ...unansweredQuestions,
     ...bonusQuestions,
+    ...excludedQuestions,
   ];
+  const track = normalizeTrackValue(entry.track);
+  const sectionSummary = normalizeSectionSummary(entry.sectionSummary);
+  const gaUids = normalizeUidArray(entry.gaUids);
+  const csUids = normalizeUidArray(entry.csUids);
 
-  return {
+  const normalized = {
     id,
     submittedAt,
     kindId: String(entry.kindId || "").trim(),
@@ -113,6 +246,29 @@ const normalizeAttemptEntry = (entry = {}) => {
     unansweredQuestions,
     bonusQuestions,
   };
+
+  if (track) {
+    normalized.track = track;
+  }
+  if (sectionSummary) {
+    normalized.sectionSummary = sectionSummary;
+  }
+  if (gaUids.length > 0) {
+    normalized.gaUids = gaUids;
+  }
+  if (csUids.length > 0) {
+    normalized.csUids = csUids;
+  }
+  if (excludedQuestions.length > 0 || Number(entry.excluded || 0) > 0) {
+    normalized.excluded = Number.isFinite(Number(entry.excluded))
+      ? Math.max(excludedQuestions.length, Math.round(Number(entry.excluded)))
+      : excludedQuestions.length;
+    if (excludedQuestions.length > 0) {
+      normalized.excludedQuestions = excludedQuestions;
+    }
+  }
+
+  return normalized;
 };
 
 export const recoverMockHistoryFromBackups = (storage = getDefaultStorage()) => {
@@ -210,11 +366,31 @@ export const readMockTestHistory = (storage = getDefaultStorage()) => {
   }
 };
 
+export const trimMockHistoryToByteBudget = (entries = [], maxBytes = MAX_MOCK_HISTORY_BYTES) => {
+  const next = Array.isArray(entries) ? [...entries] : [];
+  while (next.length > 1 && measureJsonBytes(next) > maxBytes) {
+    next.pop();
+  }
+  return next;
+};
+
 const writeMockTestHistory = (entries, storage = getDefaultStorage()) => {
   if (!storage) {
-    return;
+    return entries;
   }
-  storage.setItem(MOCK_TEST_HISTORY_STORAGE_KEY, JSON.stringify(entries));
+  let candidate = trimMockHistoryToByteBudget(entries, MAX_MOCK_HISTORY_BYTES);
+  while (candidate.length > 0) {
+    try {
+      storage.setItem(MOCK_TEST_HISTORY_STORAGE_KEY, JSON.stringify(candidate));
+      return candidate;
+    } catch (err) {
+      if (candidate.length <= 1) {
+        throw err;
+      }
+      candidate = candidate.slice(0, candidate.length - 1);
+    }
+  }
+  return [];
 };
 
 export const appendMockTestHistoryEntry = (entry, storage = getDefaultStorage()) => {
@@ -224,13 +400,15 @@ export const appendMockTestHistoryEntry = (entry, storage = getDefaultStorage())
   }
 
   const current = readMockTestHistory(storage);
-  const next = [
-    normalizedEntry,
-    ...current.filter((existingEntry) => existingEntry.id !== normalizedEntry.id),
-  ].slice(0, MAX_MOCK_TEST_HISTORY_ENTRIES);
+  const next = trimMockHistoryToByteBudget(
+    [
+      normalizedEntry,
+      ...current.filter((existingEntry) => existingEntry.id !== normalizedEntry.id),
+    ].slice(0, MAX_MOCK_TEST_HISTORY_ENTRIES),
+    MAX_MOCK_HISTORY_BYTES
+  );
 
-  writeMockTestHistory(next, storage);
-  return next;
+  return writeMockTestHistory(next, storage);
 };
 
 export const clearMockTestHistory = (storage = getDefaultStorage()) => {
@@ -245,6 +423,7 @@ export const buildMockAttemptHistoryEntry = ({
   resultSummary = null,
   questionMetaByUid = {},
   questions = [],
+  responses = {},
   submittedAt = new Date().toISOString(),
 } = {}) => {
   if (!resultSummary || !resultSummary.perQuestionResult) {
@@ -255,6 +434,10 @@ export const buildMockAttemptHistoryEntry = ({
   const incorrectQuestions = [];
   const unansweredQuestions = [];
   const bonusQuestions = [];
+  const excludedQuestions = [];
+  const gaUids = [];
+  const csUids = [];
+  const sectionCounters = { GA: 0, CS: 0 };
 
   (Array.isArray(questions) ? questions : []).forEach((question) => {
     const questionUid = String(question?.question_uid || "").trim();
@@ -268,18 +451,41 @@ export const buildMockAttemptHistoryEntry = ({
     }
 
     const meta = questionMetaByUid[questionUid] || {};
+    const rawSection = String(meta.section || result.section || "").trim().toUpperCase();
+    const fallbackSection = rawSection === "GA" || rawSection === "CS"
+      ? rawSection
+      : (questionUid.startsWith("APT-") || question?.subjectSlug === "ga" ? "GA" : "CS");
+    sectionCounters[fallbackSection] += 1;
+
+    if (fallbackSection === "GA") {
+      gaUids.push(questionUid);
+    } else {
+      csUids.push(questionUid);
+    }
+
+    const subjectLabel = question?.subjectLabel || question?.subject || (fallbackSection === "GA" ? "General Aptitude" : "");
+    const subtopicLabel = question?.subtopics?.[0]?.label || "";
+    const resolvedOrderIndex = meta.orderIndex || result.orderIndex;
+    const rawResponse = result.response !== undefined ? result.response : responses?.[questionUid];
+
     const record = normalizeQuestionRecord({
       questionUid,
       label: normalizeQuestionLabel({
         questionUid,
-        section: meta.section || result.section,
-        orderIndex: meta.orderIndex || result.orderIndex,
+        section: fallbackSection,
+        orderIndex: resolvedOrderIndex,
+        fallbackOrder: sectionCounters[fallbackSection],
       }),
-      section: meta.section || result.section,
-      orderIndex: meta.orderIndex || result.orderIndex,
+      section: rawSection === "GA" || rawSection === "CS" ? rawSection : fallbackSection,
+      orderIndex: resolvedOrderIndex,
       type: meta.type || result.type,
       scoreDelta: result.scoreDelta,
       timeSpentSeconds: result.timeSpentSeconds,
+      userResponse: result.answered ? rawResponse : undefined,
+      marks: meta.marks ?? result.marks,
+      negativeMarks: meta.negativeMarks ?? result.negativeMarks,
+      subjectLabel,
+      subtopicLabel,
     });
 
     if (!record) {
@@ -287,6 +493,7 @@ export const buildMockAttemptHistoryEntry = ({
     }
 
     if (result.status === "excluded" || result.excluded) {
+      excludedQuestions.push(record);
       return;
     }
 
@@ -308,6 +515,10 @@ export const buildMockAttemptHistoryEntry = ({
     incorrectQuestions.push(record);
   });
 
+  const resolvedTrack = normalizeTrackValue(
+    attemptMeta?.track || resolveCoreSectionTrack({ questions, attemptMeta })
+  );
+
   return normalizeAttemptEntry({
     id: `${submittedAt}:${String(attemptMeta?.kindId || "mock").trim()}:${questions.length}`,
     submittedAt,
@@ -316,6 +527,10 @@ export const buildMockAttemptHistoryEntry = ({
     selectedPaperLabel: String(attemptMeta?.selectedPaperLabel || "").trim(),
     questionCount: Number(attemptMeta?.questionCount || questions.length || 0),
     durationMinutes: Number(attemptMeta?.durationMinutes || 0),
+    track: resolvedTrack,
+    sectionSummary: resultSummary.sectionSummary,
+    gaUids,
+    csUids,
     score: resultSummary.score,
     maxScore: resultSummary.maxScore,
     attempted: resultSummary.attempted,
@@ -323,10 +538,12 @@ export const buildMockAttemptHistoryEntry = ({
     incorrect: resultSummary.incorrect,
     unanswered: resultSummary.unanswered,
     bonus: resultSummary.bonus || 0,
+    excluded: resultSummary.excluded || excludedQuestions.length,
     timeAnalysis: resultSummary.timeAnalysis,
     correctQuestions,
     incorrectQuestions,
     unansweredQuestions,
     bonusQuestions,
+    excludedQuestions,
   });
 };

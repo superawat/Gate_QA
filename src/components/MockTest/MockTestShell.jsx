@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useMockTest, hasActiveAttemptInStorage } from "../../contexts/MockTestContext";
 import { useFilterState } from "../../contexts/FilterContext";
 import { AnswerService } from "../../services/AnswerService";
@@ -24,10 +24,18 @@ import {
     readBranchPreferences,
     BRANCH_PREFERENCE_EVENT,
     filterPapersBySelectedBranches,
+    getTrackForSubjectSlug,
     isQuestionEligibleForBranches,
     isBranchEligible,
 } from "../../utils/branchPreference";
 import { getSubjectAllSubtopicSlugs } from "../../utils/mockTaxonomyHierarchy";
+import {
+    readPracticeProgress,
+    PRACTICE_PROGRESS_STORAGE_KEY,
+    DA_PROGRESS_STORAGE_KEY,
+    ISRO_PROGRESS_STORAGE_KEY,
+    APTITUDE_PROGRESS_STORAGE_KEY,
+} from "../../utils/practiceProgress";
 import { sampleSubjectStratifiedQuestions } from "../../utils/mockSampling";
 import MockCatalogLoaderCard from "../Loaders/MockCatalogLoaderCard";
 import CalculatorWidget from "../Calculator/CalculatorWidget";
@@ -40,6 +48,9 @@ import MockTestPortal from "./MockTestPortal";
 import MockTestSetup from "./MockTestSetup";
 import ErrorBoundary from "../ErrorBoundary/ErrorBoundary";
 import { applyDocumentTheme, resolveInitialTheme } from "../../utils/theme";
+import { buildSolvePath, INSIGHTS_ROUTE } from "../../utils/routes";
+import { writeMockMissedReviewQueue } from "../../utils/mockMissedReview";
+import { readMockTestHistory } from "../../utils/mockTestHistory";
 import "./MockTest.css";
 
 const PALETTE_COLLAPSE_STORAGE_KEY = "gateqa_mock_palette_collapsed";
@@ -277,7 +288,108 @@ const formatSectionRequirement = (gaCount, csCount, questionCount = null) => {
 };
 
 const APTITUDE_SUBJECT_SLUGS = new Set(["english", "quant", "mathematics", "reasoning", "general-aptitude", "ga"]);
+const SPECIAL_APTITUDE_SLUGS = new Set(["english", "quant", "reasoning"]);
 const LEGACY_SUBJECT_SLUG = "legacy-other";
+
+const resolveMockQuestionYear = (question = {}, questionMeta = null) => {
+    const candidates = [question?.exam?.year, question?.year, questionMeta?.year];
+    for (const candidate of candidates) {
+        const parsed = Number.parseInt(String(candidate ?? ""), 10);
+        if (Number.isFinite(parsed) && parsed > 0) {
+            return parsed;
+        }
+    }
+    return 0;
+};
+
+const readIncorrectQuestionKeySet = () => {
+    const keys = new Set();
+    if (typeof window === "undefined") {
+        return keys;
+    }
+
+    [
+        PRACTICE_PROGRESS_STORAGE_KEY,
+        DA_PROGRESS_STORAGE_KEY,
+        ISRO_PROGRESS_STORAGE_KEY,
+        APTITUDE_PROGRESS_STORAGE_KEY,
+    ].forEach((storageKey) => {
+        const progress = readPracticeProgress(window.localStorage, storageKey);
+        Object.entries(progress || {}).forEach(([key, entry]) => {
+            if (!entry || typeof entry !== "object") return;
+            const cleanKey = String(key || "").trim();
+            if (!cleanKey) return;
+            if (Number(entry.attempts || 0) > 0 && (entry.correct === false || Number(entry.incorrectAttempts || 0) > 0)) {
+                keys.add(cleanKey);
+            }
+        });
+    });
+
+    try {
+        const history = readMockTestHistory(window.localStorage);
+        (Array.isArray(history) ? history : []).forEach((attempt) => {
+            (Array.isArray(attempt?.incorrectQuestions) ? attempt.incorrectQuestions : []).forEach((rec) => {
+                const uid = String(rec?.questionUid || "").trim();
+                if (uid) keys.add(uid);
+            });
+        });
+    } catch {
+        // Non-fatal
+    }
+
+    return keys;
+};
+
+const pruneOrphanedSubtopics = (selectedSubjects = [], selectedSubtopics = [], structuredSubtopics = {}) => {
+    if (!Array.isArray(selectedSubtopics) || selectedSubtopics.length === 0) {
+        return [];
+    }
+    const activeSubjectSet = new Set((Array.isArray(selectedSubjects) ? selectedSubjects : []).map(normalizeMockSubjectKey));
+    const validBareSubtopics = new Set();
+
+    activeSubjectSet.forEach((subjectSlug) => {
+        const directSubtopics = structuredSubtopics?.[subjectSlug] || [];
+        directSubtopics.forEach((st) => {
+            if (st?.slug) validBareSubtopics.add(st.slug);
+        });
+        const taxSubtopics = getSubjectAllSubtopicSlugs({ slug: subjectSlug }, structuredSubtopics);
+        taxSubtopics.forEach((slug) => validBareSubtopics.add(slug));
+    });
+
+    return selectedSubtopics.filter((entry) => {
+        const token = String(entry || "").trim();
+        if (!token) return false;
+        const sepIdx = token.indexOf("::");
+        if (sepIdx !== -1) {
+            const parentSlug = normalizeMockSubjectKey(token.slice(0, sepIdx));
+            const subSlug = token.slice(sepIdx + 2);
+            if (!activeSubjectSet.has(parentSlug) || !subSlug) return false;
+            const parentDirect = new Set((structuredSubtopics?.[parentSlug] || []).map((st) => st?.slug).filter(Boolean));
+            const parentTax = getSubjectAllSubtopicSlugs({ slug: parentSlug }, structuredSubtopics);
+            return parentDirect.size === 0 && parentTax.size === 0 ? true : (parentDirect.has(subSlug) || parentTax.has(subSlug));
+        }
+        return validBareSubtopics.has(token);
+    });
+};
+
+const isIncorrectQuestion = (question = {}, incorrectKeySet = new Set(), solvedQuestionSet = new Set()) => {
+    if (isSolvedQuestion(question, solvedQuestionSet)) {
+        return false;
+    }
+    const storageKey = AnswerService.getStorageKeyForQuestion(question);
+    if (storageKey && incorrectKeySet.has(String(storageKey).trim())) {
+        return true;
+    }
+    const uid = String(question?.question_uid || "").trim();
+    return uid ? incorrectKeySet.has(uid) : false;
+};
+
+const hasHydratedQuestionPayload = (question = {}) => {
+    const stem = String(question?.question || question?.preview || "").trim();
+    const hasOptions = Array.isArray(question?.options) && question.options.length > 0;
+    const hasNormalizedOptions = Array.isArray(question?.normalizedOptions) && question.normalizedOptions.length > 0;
+    return stem.length > 0 || hasOptions || hasNormalizedOptions;
+};
 
 const buildDefaultSetupState = (minYear, maxYear, kindId = "", selectedPaperYearSetKey = "", defaultTracks = ["cse"]) => ({
     minYear,
@@ -287,6 +399,7 @@ const buildDefaultSetupState = (minYear, maxYear, kindId = "", selectedPaperYear
     yearRangeEnd: maxYear,
     enabledTracks: Array.isArray(defaultTracks) && defaultTracks.length > 0 ? [...defaultTracks] : ["cse"],
     includeGeneralAptitude: true,
+    includeSpecialAptitude: false,
     selectedSubjects: ["ga"],
     selectedSubtopics: [],
     expandedSubjectSlug: null,
@@ -479,7 +592,7 @@ export const isBookmarkedQuestion = (question = {}, bookmarkedQuestionSet = new 
     return uid ? bookmarkedQuestionSet.has(uid) : false;
 };
 
-const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
+const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStageChange }) => {
     const {
         attemptError,
         attemptMeta,
@@ -488,6 +601,8 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
         catalogLoading,
         clearAttemptError,
         endMockTest,
+        openHistoryReview,
+        loadAptitudeQuestions,
         goToNext,
         goToPrevious,
         mockQuestionPool = null,
@@ -509,12 +624,26 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
         activeBookmarkedQuestionIds = [],
     } = useFilterState();
     const baseMockQuestions = mockEligibleQuestions ?? allQuestions;
+    const location = useLocation();
+    const resolvedHistoryId = String(
+        historyId || new URLSearchParams(location?.search || "").get("historyId") || ""
+    ).trim();
 
     const [isDesktop, setIsDesktop] = useState(() => {
         if (typeof window === "undefined") return true;
         return window.innerWidth >= 1024;
     });
-    const [step, setStep] = useState(() => (hasActiveAttemptInStorage() || (initialStage === "exam" && testActive) ? "exam" : "portal"));
+    const [step, setStep] = useState(() => {
+        if (resolvedHistoryId && initialStage === "review") return "review";
+        if (testSubmitted) return "result";
+        return hasActiveAttemptInStorage() || (initialStage === "exam" && testActive) ? "exam" : "portal";
+    });
+    const [historyReviewLoading, setHistoryReviewLoading] = useState(() => Boolean(resolvedHistoryId && initialStage === "review"));
+    const [historyReviewError, setHistoryReviewError] = useState("");
+    const [startError, setStartError] = useState("");
+    const [progressRevision, setProgressRevision] = useState(0);
+    const [historyCount, setHistoryCount] = useState(() => readMockTestHistory().length);
+    const loadedHistoryReviewIdRef = useRef("");
     const [selectedKindId, setSelectedKindId] = useState(DEFAULT_MOCK_KIND_ID);
     const [branchPreferences, setBranchPreferences] = useState(() => readBranchPreferences());
 
@@ -637,21 +766,6 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
     }, [testActive]);
 
     useEffect(() => {
-        if (!isInitialized) {
-            return;
-        }
-        const minYear = structuredTags?.minYear || 2000;
-        const maxYear = structuredTags?.maxYear || 2025;
-        setSetupState((prev) => ({
-            ...prev,
-            minYear,
-            maxYear,
-            yearRangeStart: minYear,
-            yearRangeEnd: maxYear,
-        }));
-    }, [isInitialized, structuredTags?.maxYear, structuredTags?.minYear]);
-
-    useEffect(() => {
         if (!testActive) {
             return;
         }
@@ -662,13 +776,91 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
     }, [attemptMeta?.kindId, clearAttemptError, testActive]);
 
     useEffect(() => {
-        if (testSubmitted && step === "exam") {
-            setStep("result");
-        }
-    }, [step, testSubmitted]);
+        if (typeof window === "undefined") return undefined;
+        const refreshHistoryCount = () => {
+            setHistoryCount(readMockTestHistory().length);
+            setProgressRevision((v) => v + 1);
+        };
+        const refreshProgress = () => {
+            setProgressRevision((v) => v + 1);
+        };
+        window.addEventListener("gateqa:mock-history-updated", refreshHistoryCount);
+        window.addEventListener("gateqa:progress-updated", refreshProgress);
+        window.addEventListener("gateqa:sync-complete", refreshProgress);
+        window.addEventListener("storage", refreshHistoryCount);
+        return () => {
+            window.removeEventListener("gateqa:mock-history-updated", refreshHistoryCount);
+            window.removeEventListener("gateqa:progress-updated", refreshProgress);
+            window.removeEventListener("gateqa:sync-complete", refreshProgress);
+            window.removeEventListener("storage", refreshHistoryCount);
+        };
+    }, []);
 
     useEffect(() => {
-        if (exitInProgressRef.current) {
+        if (!resolvedHistoryId) {
+            loadedHistoryReviewIdRef.current = "";
+            setHistoryReviewLoading(false);
+            setHistoryReviewError("");
+            return undefined;
+        }
+        if (loadedHistoryReviewIdRef.current === resolvedHistoryId) {
+            return undefined;
+        }
+
+        let cancelled = false;
+        loadedHistoryReviewIdRef.current = resolvedHistoryId;
+        setHistoryReviewError("");
+        setHistoryReviewLoading(true);
+
+        (async () => {
+            try {
+                const targetEntry = readMockTestHistory().find((entry) => entry.id === resolvedHistoryId);
+                if (!targetEntry) {
+                    if (!cancelled) {
+                        setHistoryReviewError("Saved mock attempt was not found in Mock History.");
+                        setStep("portal");
+                    }
+                    return;
+                }
+                const ok = typeof openHistoryReview === "function"
+                    ? await openHistoryReview(targetEntry)
+                    : false;
+                if (!cancelled) {
+                    if (ok) {
+                        setStep("review");
+                    } else {
+                        setHistoryReviewError("Unable to load saved mock questions for exam review.");
+                        setStep("portal");
+                    }
+                }
+            } catch (err) {
+                if (!cancelled) {
+                    setHistoryReviewError(err?.message || "Unable to load saved mock review.");
+                    setStep("portal");
+                }
+            } finally {
+                if (!cancelled) {
+                    setHistoryReviewLoading(false);
+                }
+            }
+        })();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [openHistoryReview, resolvedHistoryId]);
+
+    useEffect(() => {
+        if (exitInProgressRef.current || historyReviewLoading) {
+            return;
+        }
+        if (testSubmitted && step !== "review" && step !== "result") {
+            setStep("result");
+        }
+    }, [historyReviewLoading, step, testSubmitted]);
+
+    useEffect(() => {
+        if (exitInProgressRef.current || historyReviewLoading || resolvedHistoryId) {
             return;
         }
         if (
@@ -681,7 +873,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
                 setStep("portal");
             }
         }
-    }, [questions.length, step, testActive, testSubmitted]);
+    }, [historyReviewLoading, questions.length, resolvedHistoryId, step, testActive, testSubmitted]);
 
     useEffect(() => {
         if (!onStageChange) {
@@ -690,20 +882,24 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
         if (exitInProgressRef.current) {
             return;
         }
+        if (resolvedHistoryId && (historyReviewLoading || step === "review" || step === "result")) {
+            onStageChange("review", resolvedHistoryId);
+            return;
+        }
         if (step === "portal" && hasActiveAttemptInStorage()) {
             return;
         }
         onStageChange(step === "exam" || step === "review" ? "exam" : "setup");
-    }, [onStageChange, step]);
+    }, [historyReviewLoading, onStageChange, resolvedHistoryId, step]);
 
     useEffect(() => {
-        if (exitInProgressRef.current) {
+        if (exitInProgressRef.current || historyReviewLoading || resolvedHistoryId) {
             return;
         }
         if (initialStage === "setup" && !testActive && !testSubmitted && !hasActiveAttemptInStorage()) {
             setStep((prev) => (prev === "exam" || prev === "review" ? "portal" : prev));
         }
-    }, [initialStage, testActive, testSubmitted]);
+    }, [historyReviewLoading, initialStage, resolvedHistoryId, testActive, testSubmitted]);
 
     const selectedKind = useMemo(
         () => MOCK_KIND_OPTIONS.find((kind) => kind.id === selectedKindId) || null,
@@ -716,6 +912,10 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
     const bookmarkedQuestionSet = useMemo(
         () => new Set((Array.isArray(activeBookmarkedQuestionIds) ? activeBookmarkedQuestionIds : []).map((uid) => String(uid || "").trim()).filter(Boolean)),
         [activeBookmarkedQuestionIds]
+    );
+    const incorrectQuestionKeySet = useMemo(
+        () => readIncorrectQuestionKeySet(),
+        [progressRevision]
     );
     const solvedFilter = setupState.solvedFilter || "unsolved";
 
@@ -744,13 +944,18 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
             if (solvedFilter === "solved_only") {
                 return scorableQuestions.filter((question) => isSolvedQuestion(question, solvedQuestionSet));
             }
+            if (solvedFilter === "incorrect_only") {
+                return scorableQuestions.filter((question) => (
+                    isIncorrectQuestion(question, incorrectQuestionKeySet, solvedQuestionSet)
+                ));
+            }
             if (solvedFilter === "bookmarked_only") {
                 return scorableQuestions.filter((question) => isBookmarkedQuestion(question, bookmarkedQuestionSet));
             }
             // default: "unsolved"
             return scorableQuestions.filter((question) => !isSolvedQuestion(question, solvedQuestionSet));
         },
-        [solvedFilter, scorableQuestions, solvedQuestionSet, bookmarkedQuestionSet]
+        [solvedFilter, scorableQuestions, solvedQuestionSet, incorrectQuestionKeySet, bookmarkedQuestionSet]
     );
 
     const combinedStructuredTags = useMemo(() => {
@@ -773,8 +978,27 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
             ? (structuredTags || {})
             : { subjects: [], structuredSubtopics: {}, structuredTopics: {} };
 
+        const candidateMinYears = [];
+        const candidateMaxYears = [];
+        const collectYearBounds = (tagsObj) => {
+            if (Number.isFinite(Number(tagsObj?.minYear)) && Number(tagsObj?.minYear) > 1900) {
+                candidateMinYears.push(Number(tagsObj.minYear));
+            }
+            if (Number.isFinite(Number(tagsObj?.maxYear)) && Number(tagsObj?.maxYear) > 1900) {
+                candidateMaxYears.push(Number(tagsObj.maxYear));
+            }
+        };
+        if (selectedBranches.includes("cse")) collectYearBounds(structuredTags);
+        if (selectedBranches.includes("da")) collectYearBounds(daTags);
+        branchTagsList.forEach(collectYearBounds);
+
+        const derivedMinYear = candidateMinYears.length > 0 ? Math.min(...candidateMinYears) : (structuredTags?.minYear || 2000);
+        const derivedMaxYear = candidateMaxYears.length > 0 ? Math.max(...candidateMaxYears) : (structuredTags?.maxYear || 2025);
+
         return {
             ...structuredTags,
+            minYear: derivedMinYear,
+            maxYear: derivedMaxYear,
             subjects: [
                 ...(cseStructuredTags?.subjects || []),
                 ...(aptTags?.subjects || []),
@@ -795,6 +1019,42 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
             },
         };
     }, [structuredTags, mockQuestionPool, selectedBranches]);
+
+    useEffect(() => {
+        if (!isInitialized) {
+            return;
+        }
+        const nextMinYear = Number(combinedStructuredTags?.minYear || 2000);
+        const nextMaxYear = Math.max(nextMinYear, Number(combinedStructuredTags?.maxYear || 2025));
+        setSetupState((prev) => {
+            const wasAtDefaultStart = prev.yearRangeStart === "" || Number(prev.yearRangeStart) === Number(prev.minYear);
+            const wasAtDefaultEnd = prev.yearRangeEnd === "" || Number(prev.yearRangeEnd) === Number(prev.maxYear);
+            const currentStart = clampYear(prev.yearRangeStart, nextMinYear);
+            const currentEnd = clampYear(prev.yearRangeEnd, nextMaxYear);
+            const nextStart = wasAtDefaultStart
+                ? nextMinYear
+                : Math.max(nextMinYear, Math.min(nextMaxYear, currentStart));
+            const nextEnd = wasAtDefaultEnd
+                ? nextMaxYear
+                : Math.max(nextStart, Math.min(nextMaxYear, currentEnd));
+
+            if (
+                prev.minYear === nextMinYear
+                && prev.maxYear === nextMaxYear
+                && prev.yearRangeStart === nextStart
+                && prev.yearRangeEnd === nextEnd
+            ) {
+                return prev;
+            }
+            return {
+                ...prev,
+                minYear: nextMinYear,
+                maxYear: nextMaxYear,
+                yearRangeStart: nextStart,
+                yearRangeEnd: nextEnd,
+            };
+        });
+    }, [combinedStructuredTags?.maxYear, combinedStructuredTags?.minYear, isInitialized]);
 
     const mockSubjects = useMemo(
         () => buildSubjectOptions(scorableQuestions, combinedStructuredTags),
@@ -872,14 +1132,18 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
                 return false;
             }
 
-            const examYear = Number(question?.exam?.year || 0);
-            if (yearFilterMode === "recent") {
-                if (!(examYear > 0 && examYear >= recentYearStart && examYear <= maxYear)) {
-                    return false;
-                }
-            } else if (yearFilterMode === "custom") {
-                if (!(examYear > 0 && examYear >= customRangeStart && examYear <= customRangeEnd)) {
-                    return false;
+            const isAptitudeUid = questionUid.startsWith(APTITUDE_UID_PREFIX);
+            const examYear = resolveMockQuestionYear(question, questionMeta);
+            const exemptFromYearFilter = isAptitudeUid && examYear <= 0;
+            if (!exemptFromYearFilter) {
+                if (yearFilterMode === "recent") {
+                    if (!(examYear > 0 && examYear >= recentYearStart && examYear <= maxYear)) {
+                        return false;
+                    }
+                } else if (yearFilterMode === "custom") {
+                    if (!(examYear > 0 && examYear >= customRangeStart && examYear <= customRangeEnd)) {
+                        return false;
+                    }
                 }
             }
 
@@ -910,13 +1174,24 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
                 }
 
                 // 2. Subject-level narrowing within enabled tracks
-                const selectedSubjects = Array.isArray(setupState.selectedSubjects) ? setupState.selectedSubjects : [];
+                const rawSelectedSubjects = Array.isArray(setupState.selectedSubjects) ? setupState.selectedSubjects : [];
+                const normalizedSelectedSubjects = rawSelectedSubjects.map(normalizeMockSubjectKey);
                 const questionSubjectKey = getQuestionSubjectKey(question);
 
+                // Exclude legacy out-of-syllabus topics unless explicitly checked by the user
+                if (questionSubjectKey === LEGACY_SUBJECT_SLUG && !normalizedSelectedSubjects.includes(LEGACY_SUBJECT_SLUG)) {
+                    return false;
+                }
+
                 if (isGa) {
-                    const gaSelected = selectedSubjects.filter(
+                    const gaSelected = rawSelectedSubjects.filter(
                         (s) => s === "general-aptitude" || s === "ga" || s === "da:general-aptitude" || APTITUDE_SUBJECT_SLUGS.has(s)
                     ).map(normalizeMockSubjectKey);
+
+                    const isSpecialAptitude = SPECIAL_APTITUDE_SLUGS.has(questionSubjectKey) || isAptitudeUid;
+                    if (isSpecialAptitude && !setupState.includeSpecialAptitude && !gaSelected.some((s) => SPECIAL_APTITUDE_SLUGS.has(s))) {
+                        return false;
+                    }
 
                     // English, Quant, Reasoning are auxiliary special aptitude categories and
                     // must NEVER be included in the test pool unless explicitly selected by the user.
@@ -929,16 +1204,14 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
                         // When no aptitude categories are selected, exclude all GA questions
                         return false;
                     }
-                } else if (selectedSubjects.length > 0) {
+                } else if (rawSelectedSubjects.length > 0) {
                     const qTrack = getQuestionTrack(question);
-                    const trackSelected = selectedSubjects.filter((s) => {
-                        if (qTrack === "da") return s.startsWith("da:");
-                        if (qTrack === "ec") return s.startsWith("ec-") || s.startsWith("ec:");
-                        if (qTrack === "ee") return s.startsWith("ee-") || s.startsWith("ee:");
-                        if (qTrack === "me") return s.startsWith("me-") || s.startsWith("me:");
-                        if (qTrack === "ce") return s.startsWith("ce-") || s.startsWith("ce:");
-                        if (qTrack === "cse") return !s.startsWith("da:") && !s.startsWith("isro:") && !s.startsWith("ec-") && !s.startsWith("ee-") && !s.startsWith("me-") && !s.startsWith("ce-") && !APTITUDE_SUBJECT_SLUGS.has(s) && s !== LEGACY_SUBJECT_SLUG;
-                        return false;
+                    const trackSelected = rawSelectedSubjects.filter((s) => {
+                        const slugTrack = getTrackForSubjectSlug(s);
+                        if (qTrack === "cse") {
+                            return (slugTrack === "cse" || slugTrack === "cs") && s !== LEGACY_SUBJECT_SLUG;
+                        }
+                        return slugTrack === qTrack;
                     }).map(normalizeMockSubjectKey);
 
                     if (trackSelected.length > 0 && !trackSelected.includes(questionSubjectKey)) {
@@ -946,19 +1219,31 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
                     }
                 }
 
-                // 3. Subtopic-level narrowing (if any subtopics are selected for this subject)
+                // 3. Subtopic-level narrowing (scoped key `subject::subtopic` with legacy bare fallback)
                 const selectedSubtopics = Array.isArray(setupState.selectedSubtopics) ? setupState.selectedSubtopics : [];
                 if (selectedSubtopics.length > 0) {
                     const subjectSubtopics = (combinedStructuredTags?.structuredSubtopics?.[questionSubjectKey] || []).map((st) => st?.slug).filter(Boolean);
                     const taxSubtopics = Array.from(getSubjectAllSubtopicSlugs({ slug: questionSubjectKey }, combinedStructuredTags?.structuredSubtopics));
                     const allSubjectSubtopicSlugs = new Set([...subjectSubtopics, ...taxSubtopics]);
-                    const hasSelectedSubtopicsForThisSubject = selectedSubtopics.some((s) => allSubjectSubtopicSlugs.has(s));
-                    if (hasSelectedSubtopicsForThisSubject) {
+                    const scopedPrefix = `${questionSubjectKey}::`;
+                    const matchingSubtopics = [];
+
+                    selectedSubtopics.forEach((entry) => {
+                        const token = String(entry || "").trim();
+                        if (!token) return;
+                        if (token.startsWith(scopedPrefix)) {
+                            matchingSubtopics.push(token.slice(scopedPrefix.length));
+                        } else if (!token.includes("::") && allSubjectSubtopicSlugs.has(token)) {
+                            matchingSubtopics.push(token);
+                        }
+                    });
+
+                    if (matchingSubtopics.length > 0) {
                         const questionSubtopics = Array.isArray(question?.subtopics) ? question.subtopics.map((st) => st?.slug).filter(Boolean) : [];
                         if (question?.subtopic) questionSubtopics.push(question.subtopic);
                         const tagSlugs = Array.isArray(question?.tags) ? question.tags.map((t) => slugifyToken(t)) : [];
                         const allCandidateSubtopicSlugs = new Set([...questionSubtopics, ...tagSlugs]);
-                        const matchesAny = selectedSubtopics.some((qs) => allCandidateSubtopicSlugs.has(qs));
+                        const matchesAny = matchingSubtopics.some((qs) => allCandidateSubtopicSlugs.has(qs));
                         if (!matchesAny) {
                             return false;
                         }
@@ -976,6 +1261,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
         selectedSetupTypes,
         setupState.enabledTracks,
         setupState.includeGeneralAptitude,
+        setupState.includeSpecialAptitude,
         setupState.maxYear,
         setupState.minYear,
         setupState.selectedSubjects,
@@ -1122,13 +1408,14 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
             : (selectedKind.fixedCount || 0);
 
         if (selectedKind.id === "custom" && setupState.customDurationMode === "manual") {
-            const manualDuration = Number(setupState.customDurationMinutes);
-            if (!Number.isFinite(manualDuration) || manualDuration < 1) {
+            const rawDuration = setupState.customDurationMinutes;
+            const manualDuration = Number(rawDuration);
+            if (rawDuration === "" || rawDuration === null || rawDuration === undefined || !Number.isFinite(manualDuration) || manualDuration < 1 || manualDuration > 180) {
                 return {
                     canStart: false,
                     requiredSummary: String(requiredCount),
                     availableSummary: String(filteredPool.length),
-                    message: "Please set custom duration to at least 1 minute (up to 180 minutes).",
+                    message: "Please set custom duration between 1 and 180 minutes.",
                 };
             }
         }
@@ -1192,50 +1479,80 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
     }, [filteredPool, generatedScorableQuestions, paperQuestions, questionMetaByUid, selectedKind?.id]);
 
     const patchSetupState = useCallback((patch) => {
+        const { __commit, ...cleanPatch } = patch || {};
         setSetupState((prev) => {
-            const next = { ...prev, ...patch };
+            const next = { ...prev, ...cleanPatch };
             const minYear = Number(next.minYear || prev.minYear || 2000);
             const maxYear = Number(next.maxYear || prev.maxYear || 2025);
 
-            next.yearRangeStart = clampYear(next.yearRangeStart, minYear);
-            next.yearRangeEnd = clampYear(next.yearRangeEnd, maxYear);
-            if (next.yearRangeStart > next.yearRangeEnd) {
+            const isCommit = Boolean(__commit);
+            if (Object.prototype.hasOwnProperty.call(cleanPatch, "yearRangeStart") || isCommit) {
+                if (!isCommit && (cleanPatch.yearRangeStart === "" || typeof cleanPatch.yearRangeStart === "string")) {
+                    next.yearRangeStart = cleanPatch.yearRangeStart;
+                } else {
+                    const parsedStart = clampYear(next.yearRangeStart, minYear);
+                    next.yearRangeStart = Math.max(minYear, Math.min(maxYear, parsedStart));
+                }
+            }
+            if (Object.prototype.hasOwnProperty.call(cleanPatch, "yearRangeEnd") || isCommit) {
+                if (!isCommit && (cleanPatch.yearRangeEnd === "" || typeof cleanPatch.yearRangeEnd === "string")) {
+                    next.yearRangeEnd = cleanPatch.yearRangeEnd;
+                } else {
+                    const startBound = Number.isFinite(Number(next.yearRangeStart)) && next.yearRangeStart !== ""
+                        ? Math.max(minYear, Math.min(maxYear, Number(next.yearRangeStart)))
+                        : minYear;
+                    const parsedEnd = clampYear(next.yearRangeEnd, maxYear);
+                    next.yearRangeEnd = Math.max(startBound, Math.min(maxYear, parsedEnd));
+                }
+            }
+            if (isCommit && Number(next.yearRangeStart) > Number(next.yearRangeEnd)) {
                 next.yearRangeEnd = next.yearRangeStart;
             }
 
             next.yearFilterMode = ["all", "recent", "custom"].includes(String(next.yearFilterMode || "").trim().toLowerCase())
                 ? String(next.yearFilterMode).trim().toLowerCase()
                 : "all";
-            next.customCount = clampQuestionCount(next.customCount);
+
+            if (Object.prototype.hasOwnProperty.call(cleanPatch, "customCount")) {
+                if (!isCommit && (cleanPatch.customCount === "" || typeof cleanPatch.customCount === "string")) {
+                    next.customCount = cleanPatch.customCount;
+                } else {
+                    next.customCount = clampQuestionCount(next.customCount);
+                }
+            } else if (isCommit) {
+                next.customCount = clampQuestionCount(next.customCount);
+            }
+
             next.selectedTypes = normalizeSetupTypes(next.selectedTypes);
-            next.solvedFilter = ["unsolved", "all", "solved_only", "bookmarked_only"].includes(next.solvedFilter)
+            next.solvedFilter = ["unsolved", "all", "solved_only", "incorrect_only", "bookmarked_only"].includes(next.solvedFilter)
                 ? next.solvedFilter
                 : "unsolved";
             next.customDurationMode = ["adaptive", "manual"].includes(next.customDurationMode)
                 ? next.customDurationMode
                 : "adaptive";
-            if (next.customDurationMinutes !== "" && next.customDurationMinutes !== null && next.customDurationMinutes !== undefined) {
-                const parsedDuration = Number(next.customDurationMinutes);
-                if (Number.isFinite(parsedDuration)) {
-                    next.customDurationMinutes = Math.min(180, Math.max(0, parsedDuration));
+            if (Object.prototype.hasOwnProperty.call(cleanPatch, "customDurationMinutes") || isCommit) {
+                if (!isCommit && cleanPatch.customDurationMinutes === "") {
+                    next.customDurationMinutes = "";
+                } else if (next.customDurationMinutes !== "" && next.customDurationMinutes !== null && next.customDurationMinutes !== undefined) {
+                    const parsedDuration = Number(next.customDurationMinutes);
+                    if (Number.isFinite(parsedDuration)) {
+                        next.customDurationMinutes = isCommit
+                            ? Math.min(180, Math.max(1, Math.round(parsedDuration)))
+                            : parsedDuration;
+                    }
+                } else if (isCommit) {
+                    next.customDurationMinutes = 180;
                 }
             }
 
             // When selectedSubjects changes, purge orphaned subtopics whose parent was deselected
-            if (Object.prototype.hasOwnProperty.call(patch, "selectedSubjects")) {
+            if (Object.prototype.hasOwnProperty.call(cleanPatch, "selectedSubjects")) {
+                next.selectedSubtopics = pruneOrphanedSubtopics(
+                    next.selectedSubjects,
+                    next.selectedSubtopics,
+                    combinedStructuredTags?.structuredSubtopics || {}
+                );
                 const activeSubjectSet = new Set((next.selectedSubjects || []).map(normalizeMockSubjectKey));
-                const allSubtopicsBySubject = combinedStructuredTags?.structuredSubtopics || {};
-                if (Array.isArray(next.selectedSubtopics) && next.selectedSubtopics.length > 0) {
-                    const validSubtopicSet = new Set();
-                    activeSubjectSet.forEach((subjectSlug) => {
-                        const subtopics = allSubtopicsBySubject[subjectSlug] || [];
-                        subtopics.forEach((st) => {
-                            if (st?.slug) validSubtopicSet.add(st.slug);
-                        });
-                    });
-                    next.selectedSubtopics = next.selectedSubtopics.filter((slug) => validSubtopicSet.has(slug));
-                }
-                // Collapse expanded subject if it was deselected
                 if (next.expandedSubjectSlug && !activeSubjectSet.has(normalizeMockSubjectKey(next.expandedSubjectSlug))) {
                     next.expandedSubjectSlug = next.selectedSubjects[0] || null;
                 }
@@ -1246,9 +1563,13 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
     }, [combinedStructuredTags?.structuredSubtopics]);
 
     const toggleSelection = useCallback((field, value) => {
+        let shouldLoadSpecialApt = false;
         setSetupState((prev) => {
             const current = Array.isArray(prev[field]) ? prev[field] : [];
             let nextValues;
+            let nextIncludeSpecial = prev.includeSpecialAptitude;
+            let nextSubtopics = prev.selectedSubtopics;
+            let nextExpanded = prev.expandedSubjectSlug;
 
             if (field === "selectedSubjects") {
                 const normValue = normalizeMockSubjectKey(value);
@@ -1256,6 +1577,21 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
                 nextValues = exists
                     ? current.filter((entry) => normalizeMockSubjectKey(entry) !== normValue)
                     : [...current, normValue];
+
+                if (!exists && SPECIAL_APTITUDE_SLUGS.has(normValue)) {
+                    nextIncludeSpecial = true;
+                    shouldLoadSpecialApt = true;
+                }
+
+                nextSubtopics = pruneOrphanedSubtopics(
+                    nextValues,
+                    prev.selectedSubtopics,
+                    combinedStructuredTags?.structuredSubtopics || {}
+                );
+                const activeSet = new Set(nextValues.map(normalizeMockSubjectKey));
+                if (nextExpanded && !activeSet.has(normalizeMockSubjectKey(nextExpanded))) {
+                    nextExpanded = null;
+                }
             } else {
                 const exists = current.includes(value);
                 nextValues = exists
@@ -1266,6 +1602,9 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
             const next = {
                 ...prev,
                 [field]: nextValues,
+                includeSpecialAptitude: nextIncludeSpecial,
+                selectedSubtopics: nextSubtopics,
+                expandedSubjectSlug: nextExpanded,
             };
 
             if (field === "selectedTypes") {
@@ -1274,20 +1613,26 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
 
             return next;
         });
-    }, []);
 
-    // Toggle a single subtopic; auto-adds parent subject if not already selected
+        if (shouldLoadSpecialApt && typeof loadAptitudeQuestions === "function" && !AptitudeQuestionService.loaded) {
+            void loadAptitudeQuestions();
+        }
+    }, [combinedStructuredTags?.structuredSubtopics, loadAptitudeQuestions]);
+
+    // Toggle a single subtopic; stores scoped key `subject::subtopic` & auto-adds normalized parent subject
     const toggleSubtopic = useCallback((subtopicSlug, parentSubjectSlug) => {
         setSetupState((prev) => {
             const currentSubtopics = Array.isArray(prev.selectedSubtopics) ? prev.selectedSubtopics : [];
-            const exists = currentSubtopics.includes(subtopicSlug);
+            const normParent = parentSubjectSlug ? normalizeMockSubjectKey(parentSubjectSlug) : "";
+            const scopedKey = normParent ? `${normParent}::${subtopicSlug}` : subtopicSlug;
+            const exists = currentSubtopics.includes(scopedKey) || currentSubtopics.includes(subtopicSlug);
             const nextSubtopics = exists
-                ? currentSubtopics.filter((s) => s !== subtopicSlug)
-                : [...currentSubtopics, subtopicSlug];
+                ? currentSubtopics.filter((s) => s !== scopedKey && s !== subtopicSlug)
+                : [...currentSubtopics, scopedKey];
 
             const currentSubjects = Array.isArray(prev.selectedSubjects) ? prev.selectedSubjects : [];
-            const nextSubjects = (!exists && parentSubjectSlug && !currentSubjects.includes(parentSubjectSlug))
-                ? [...currentSubjects, parentSubjectSlug]
+            const nextSubjects = (!exists && normParent && !currentSubjects.some((s) => normalizeMockSubjectKey(s) === normParent))
+                ? [...currentSubjects, normParent]
                 : currentSubjects;
 
             return { ...prev, selectedSubtopics: nextSubtopics, selectedSubjects: nextSubjects };
@@ -1302,18 +1647,22 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
     // Select All / Clear All subtopics for a given subject
     const bulkToggleSubtopics = useCallback((subjectSlug, subtopicSlugs) => {
         setSetupState((prev) => {
+            const normParent = subjectSlug ? normalizeMockSubjectKey(subjectSlug) : "";
+            const scopedKeys = subtopicSlugs.map((s) => (normParent ? `${normParent}::${s}` : s));
             const currentSubtopics = Array.isArray(prev.selectedSubtopics) ? prev.selectedSubtopics : [];
             const currentSet = new Set(currentSubtopics);
-            const allSelected = subtopicSlugs.every((s) => currentSet.has(s));
+            const allSelected = subtopicSlugs.length > 0 && subtopicSlugs.every((s, idx) => (
+                currentSet.has(scopedKeys[idx]) || currentSet.has(s)
+            ));
             if (allSelected) {
-                const removeSet = new Set(subtopicSlugs);
+                const removeSet = new Set([...subtopicSlugs, ...scopedKeys]);
                 return { ...prev, selectedSubtopics: currentSubtopics.filter((s) => !removeSet.has(s)) };
             }
             const next = new Set(currentSubtopics);
-            subtopicSlugs.forEach((s) => next.add(s));
+            scopedKeys.forEach((k) => next.add(k));
             const currentSubjects = Array.isArray(prev.selectedSubjects) ? prev.selectedSubjects : [];
-            const nextSubjects = (subjectSlug && !currentSubjects.includes(subjectSlug))
-                ? [...currentSubjects, subjectSlug]
+            const nextSubjects = (normParent && !currentSubjects.some((s) => normalizeMockSubjectKey(s) === normParent))
+                ? [...currentSubjects, normParent]
                 : currentSubjects;
             return { ...prev, selectedSubtopics: Array.from(next), selectedSubjects: nextSubjects };
         });
@@ -1330,18 +1679,40 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
             } else {
                 nextTracks = exists ? current : [...current, track];
             }
-            // If turning off a track, also purge any selected subjects belonging to it
+            // If turning off a track, purge ONLY subjects belonging strictly to that track
             let nextSubjects = Array.isArray(prev.selectedSubjects) ? prev.selectedSubjects : [];
+            let nextSubtopics = Array.isArray(prev.selectedSubtopics) ? prev.selectedSubtopics : [];
+            let nextExpanded = prev.expandedSubjectSlug;
             if (!shouldEnable) {
-                if (track === "da") {
-                    nextSubjects = nextSubjects.filter((s) => !s.startsWith("da:"));
-                } else if (track === "cse") {
-                    nextSubjects = nextSubjects.filter((s) => s.startsWith("da:") || s === "general-aptitude" || s === "ga" || APTITUDE_SUBJECT_SLUGS.has(s));
+                const normalizedTargetTrack = track === "cs" ? "cse" : String(track || "").toLowerCase();
+                nextSubjects = nextSubjects.filter((s) => {
+                    const normSlug = normalizeMockSubjectKey(s);
+                    if (APTITUDE_SUBJECT_SLUGS.has(normSlug) || normSlug === LEGACY_SUBJECT_SLUG) {
+                        return true;
+                    }
+                    const subjTrack = getTrackForSubjectSlug(s);
+                    const normalizedSubjTrack = subjTrack === "cs" ? "cse" : subjTrack;
+                    return normalizedSubjTrack !== normalizedTargetTrack;
+                });
+                nextSubtopics = pruneOrphanedSubtopics(
+                    nextSubjects,
+                    nextSubtopics,
+                    combinedStructuredTags?.structuredSubtopics || {}
+                );
+                const activeSet = new Set(nextSubjects.map(normalizeMockSubjectKey));
+                if (nextExpanded && !activeSet.has(normalizeMockSubjectKey(nextExpanded))) {
+                    nextExpanded = null;
                 }
             }
-            return { ...prev, enabledTracks: nextTracks, selectedSubjects: nextSubjects };
+            return {
+                ...prev,
+                enabledTracks: nextTracks,
+                selectedSubjects: nextSubjects,
+                selectedSubtopics: nextSubtopics,
+                expandedSubjectSlug: nextExpanded,
+            };
         });
-    }, []);
+    }, [combinedStructuredTags?.structuredSubtopics]);
 
     const toggleGeneralAptitude = useCallback((forceVal) => {
         setSetupState((prev) => {
@@ -1363,26 +1734,75 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
         });
     }, []);
 
+    const toggleSpecialAptitude = useCallback((forceVal) => {
+        let shouldLoad = false;
+        setSetupState((prev) => {
+            const nextIncludeSpecial = typeof forceVal === "boolean"
+                ? forceVal
+                : !prev.includeSpecialAptitude;
+            let nextSubjects = Array.isArray(prev.selectedSubjects) ? [...prev.selectedSubjects] : [];
+            if (nextIncludeSpecial) {
+                shouldLoad = true;
+                const hasAnySpecialSelected = nextSubjects.some((s) =>
+                    SPECIAL_APTITUDE_SLUGS.has(normalizeMockSubjectKey(s))
+                );
+                if (!hasAnySpecialSelected) {
+                    ["english", "quant", "reasoning"].forEach((slug) => {
+                        if (!nextSubjects.includes(slug)) {
+                            nextSubjects.push(slug);
+                        }
+                    });
+                }
+                return {
+                    ...prev,
+                    includeGeneralAptitude: true,
+                    includeSpecialAptitude: true,
+                    selectedSubjects: nextSubjects,
+                };
+            }
+            nextSubjects = nextSubjects.filter((s) => !SPECIAL_APTITUDE_SLUGS.has(normalizeMockSubjectKey(s)));
+            return {
+                ...prev,
+                includeSpecialAptitude: false,
+                selectedSubjects: nextSubjects,
+            };
+        });
+        if (shouldLoad && typeof loadAptitudeQuestions === "function" && !AptitudeQuestionService.loaded) {
+            void loadAptitudeQuestions();
+        }
+    }, [loadAptitudeQuestions]);
+
     const bulkToggleTrackSubjects = useCallback((track, subjectSlugs, selectAll) => {
         setSetupState((prev) => {
-            const current = new Set(Array.isArray(prev.selectedSubjects) ? prev.selectedSubjects : []);
+            const current = new Set(Array.isArray(prev.selectedSubjects) ? prev.selectedSubjects.map(normalizeMockSubjectKey) : []);
             if (selectAll) {
-                subjectSlugs.forEach((s) => current.add(s));
+                subjectSlugs.forEach((s) => current.add(normalizeMockSubjectKey(s)));
             } else {
-                subjectSlugs.forEach((s) => current.delete(s));
+                subjectSlugs.forEach((s) => current.delete(normalizeMockSubjectKey(s)));
             }
-            return { ...prev, selectedSubjects: Array.from(current) };
+            const nextSubjects = Array.from(current);
+            const nextSubtopics = pruneOrphanedSubtopics(
+                nextSubjects,
+                prev.selectedSubtopics,
+                combinedStructuredTags?.structuredSubtopics || {}
+            );
+            return {
+                ...prev,
+                selectedSubjects: nextSubjects,
+                selectedSubtopics: nextSubtopics,
+            };
         });
-    }, []);
+    }, [combinedStructuredTags?.structuredSubtopics]);
 
     const resetSetupState = useCallback((kindId = selectedKindId) => {
-        const minYear = structuredTags?.minYear || 2000;
-        const maxYear = structuredTags?.maxYear || 2025;
+        const minYear = combinedStructuredTags?.minYear || 2000;
+        const maxYear = combinedStructuredTags?.maxYear || 2025;
         const defaultPaperKey = kindId === "paper_mode"
             ? (getMockPaperYearSetIdentity(eligibleReadyPapers[0] || eligiblePapers[0]) || "")
             : "";
+        setStartError("");
         setSetupState(buildDefaultSetupState(minYear, maxYear, kindId, defaultPaperKey, selectedBranches));
-    }, [eligiblePapers, eligibleReadyPapers, selectedBranches, selectedKindId, structuredTags?.maxYear, structuredTags?.minYear]);
+    }, [combinedStructuredTags?.maxYear, combinedStructuredTags?.minYear, eligiblePapers, eligibleReadyPapers, selectedBranches, selectedKindId]);
 
     const handleContinueFromPortal = useCallback(() => {
         if (!selectedKindId) {
@@ -1390,6 +1810,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
         }
 
         clearAttemptError();
+        setStartError("");
         resetSetupState(selectedKindId);
         setStep("setup");
     }, [clearAttemptError, resetSetupState, selectedKindId]);
@@ -1411,7 +1832,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
 
             if (uid.startsWith(APTITUDE_UID_PREFIX)) {
                 try {
-                    return await AptitudeQuestionService.ensureQuestionDetail(question);
+                    return (await AptitudeQuestionService.ensureQuestionDetail?.(question)) || question;
                 } catch {
                     return question;
                 }
@@ -1419,7 +1840,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
 
             if (isDaQuestion(question) || uid.startsWith("da:") || question?.track === "da") {
                 try {
-                    return await DaQuestionService.ensureQuestionDetail(question) || question;
+                    return (await DaQuestionService.ensureQuestionDetail?.(question)) || question;
                 } catch {
                     return question;
                 }
@@ -1428,7 +1849,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
             const track = String(question?.track || "").toLowerCase();
             if (["ec", "ee", "me", "ce"].includes(track) || uid.startsWith("pp:")) {
                 try {
-                    return await BranchQuestionService.ensureQuestionDetail(question) || question;
+                    return (await BranchQuestionService.ensureQuestionDetail?.(question)) || question;
                 } catch {
                     return question;
                 }
@@ -1436,7 +1857,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
 
             if (typeof QuestionService.ensureQuestionDetail === "function") {
                 try {
-                    return await QuestionService.ensureQuestionDetail(question) || question;
+                    return (await QuestionService.ensureQuestionDetail(question)) || question;
                 } catch {
                     return question;
                 }
@@ -1451,6 +1872,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
             return;
         }
 
+        setStartError("");
         setIsStartingExam(true);
         try {
             let gaQuestions = [];
@@ -1500,12 +1922,26 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
                 csQuestions = selection.csQuestions;
             }
 
-            const hydratedGaQuestions = await hydrateQuestions(gaQuestions);
-            const hydratedCsQuestions = await hydrateQuestions(csQuestions);
-            const totalQuestions = gaQuestions.length + csQuestions.length;
+            const rawHydratedGa = await hydrateQuestions(gaQuestions);
+            const rawHydratedCs = await hydrateQuestions(csQuestions);
+
+            const hydratedGaQuestions = rawHydratedGa.filter((q) => hasHydratedQuestionPayload(q));
+            const hydratedCsQuestions = rawHydratedCs.filter((q) => hasHydratedQuestionPayload(q));
+
+            if (selectedKind.id === "paper_mode" && (hydratedGaQuestions.length !== gaQuestions.length || hydratedCsQuestions.length !== csQuestions.length)) {
+                setStartError("Unable to load full question details for one or more questions in this paper. Please retry.");
+                return;
+            }
+
+            const totalQuestions = hydratedGaQuestions.length + hydratedCsQuestions.length;
+            if (totalQuestions === 0) {
+                setStartError("Selected questions could not be loaded. Please check your connection or adjust filters.");
+                return;
+            }
+
             const startSection = hydratedGaQuestions.length > 0 ? "GA" : "CS";
             const detectedTrack = resolveCoreSectionTrack({
-                questions: csQuestions,
+                questions: hydratedCsQuestions,
                 attemptMeta: {
                     track: selectedPaper?.track,
                     selectedPaperYearSetKey,
@@ -1532,6 +1968,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
                     selectedPaperLabel,
                     setup: {
                         ...setupState,
+                        customCount,
                         selectedPaperYearSetKey,
                         requiredSummary: availability.requiredSummary,
                     },
@@ -1540,8 +1977,13 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
 
             if (started) {
                 clearAttemptError();
+                setStartError("");
                 setStep("exam");
+            } else {
+                setStartError("Unable to initialize the mock test session. Please adjust filters and retry.");
             }
+        } catch (err) {
+            setStartError(err?.message || "Failed to load selected questions for mock exam.");
         } finally {
             setIsStartingExam(false);
         }
@@ -1566,8 +2008,9 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
     ]);
 
     const handlePracticeMistakes = useCallback((missedUids = []) => {
-        if (!Array.isArray(missedUids) || missedUids.length === 0) return;
-        navigate(`/solve?q=${encodeURIComponent(missedUids[0])}`);
+        const firstUid = writeMockMissedReviewQueue(missedUids);
+        if (!firstUid) return;
+        navigate(buildSolvePath(firstUid));
     }, [navigate]);
 
     const handleFastExitToLanding = useCallback(() => {
@@ -1597,9 +2040,25 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
         onExit?.();
     }, [clearAttemptError, endMockTest, onExit, questions.length, testActive, testSubmitted]);
 
-    const setupBanner = attemptError ? (
+    const handleOpenHistory = useCallback((attemptId = "") => {
+        exitInProgressRef.current = true;
+        clearAttemptError();
+        setIsCalculatorOpen(false);
+        if (testSubmitted) {
+            endMockTest();
+        }
+        const cleanId = typeof attemptId === "string" ? attemptId.trim() : "";
+        navigate(
+            cleanId
+                ? `${INSIGHTS_ROUTE}?tab=mock-history&attemptId=${encodeURIComponent(cleanId)}`
+                : `${INSIGHTS_ROUTE}?tab=mock-history`
+        );
+    }, [clearAttemptError, endMockTest, navigate, testSubmitted]);
+
+    const bannerError = attemptError || historyReviewError || startError;
+    const setupBanner = bannerError ? (
         <div className="mx-auto mt-4 w-full max-w-6xl rounded border border-[#e3b7b7] bg-[#fff2f2] px-4 py-3 text-sm text-[#9b2a2a]">
-            {attemptError}
+            {bannerError}
         </div>
     ) : null;
 
@@ -1755,6 +2214,15 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
         );
     }
 
+    if (historyReviewLoading) {
+        return renderPreExamShell(
+            <div className="mx-auto my-auto flex max-w-md flex-col items-center rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm">
+                <p className="text-sm font-bold text-slate-900">Loading saved mock review...</p>
+                <p className="mt-1 text-xs text-slate-500">Restoring your responses and questions.</p>
+            </div>
+        );
+    }
+
     if (step === "portal" || step === "setup") {
         return renderPreExamShell(
             step === "portal" || !selectedKind ? (
@@ -1764,6 +2232,8 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
                         onSelectKind={setSelectedKindId}
                         onContinue={handleContinueFromPortal}
                         onBack={handleFastExitToLanding}
+                        onOpenHistory={() => handleOpenHistory()}
+                        historyCount={historyCount}
                         backLabel="Back Home"
                         showBackButton={true}
                     />
@@ -1781,11 +2251,14 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
                         customDurationMinutes={customDurationMinutes}
                         recentYearRangeLabel={`${recentYearStart} - ${setupState.maxYear}`}
                         bookmarkedCount={bookmarkedQuestionSet.size}
+                        incorrectCount={incorrectQuestionKeySet.size}
+                        aptitudeMockLoading={aptitudeMockLoading}
                         onSelectPaper={(yearSetKey) => patchSetupState({ selectedPaperYearSetKey: yearSetKey })}
                         onPatchState={patchSetupState}
                         onToggleSelection={toggleSelection}
                         onToggleTrack={toggleTrack}
                         onToggleGeneralAptitude={toggleGeneralAptitude}
+                        onToggleSpecialAptitude={toggleSpecialAptitude}
                         onBulkToggleTrackSubjects={bulkToggleTrackSubjects}
                         onToggleSubtopic={toggleSubtopic}
                         onSetExpandedSubject={setExpandedSubjectSlug}
@@ -1807,6 +2280,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
                 onExit={handleExitToLanding}
                 onReview={() => setStep("review")}
                 onPracticeMistakes={handlePracticeMistakes}
+                onOpenHistory={() => handleOpenHistory(attemptMeta?.historyId || readMockTestHistory()[0]?.id || "")}
             />
         );
     }
@@ -1827,6 +2301,8 @@ const MockTestShell = ({ onExit, initialStage = "setup", onStageChange }) => {
                 onSelectKind={setSelectedKindId}
                 onContinue={handleContinueFromPortal}
                 onBack={handleFastExitToLanding}
+                onOpenHistory={() => handleOpenHistory()}
+                historyCount={historyCount}
                 backLabel="Back Home"
                 showBackButton={true}
             />

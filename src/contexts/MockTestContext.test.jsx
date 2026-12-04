@@ -11,6 +11,7 @@ import { readMockTestHistory } from "../utils/mockTestHistory";
 import { APTITUDE_PROGRESS_STORAGE_KEY } from "../utils/practiceProgress";
 
 const aptitudeMock = vi.hoisted(() => ({
+  loaded: true,
   questions: [],
   init: vi.fn(async () => {}),
 }));
@@ -34,7 +35,7 @@ vi.mock("./FilterContext", () => ({
 vi.mock("../services/AptitudeQuestionService", () => ({
   AptitudeQuestionService: {
     get loaded() {
-      return true;
+      return aptitudeMock.loaded;
     },
     get questions() {
       return aptitudeMock.questions;
@@ -112,6 +113,7 @@ describe("MockTestContext", () => {
     window.sessionStorage.clear();
     window.localStorage.clear();
     mockAllQuestions = [];
+    aptitudeMock.loaded = true;
     aptitudeMock.questions = [];
     mockMarkQuestionsSolved.mockReset();
     aptitudeMock.init.mockClear();
@@ -1849,5 +1851,289 @@ describe("MockTestContext", () => {
     expect(poolUids).toContain("cs:paper-1");
     expect(poolUids).not.toContain("ec:2024:ga:q1");
     mockEligibleQuestionsOverride = undefined;
+  });
+
+  test("submitTest is idempotent against rapid duplicate calls and preserves attemptId", async () => {
+    const q = buildQuestion("ga:dup-1", "General Aptitude", "2024-s1", 2024);
+    mockAllQuestions = [q];
+    MockCatalogService.catalog = MockCatalogService.normalizeCatalog({
+      papers: [],
+      byQuestionUid: {
+        "ga:dup-1": { questionUid: "ga:dup-1", section: "GA", type: "MCQ", marks: 1, negativeMarks: 0.3333333333, yearSetKey: "2024-s1", orderIndex: 1, scorable: true, paperReady: false },
+      },
+      scorableQuestionUids: ["ga:dup-1"],
+    });
+    MockCatalogService.loaded = true;
+
+    let latest = null;
+    const Probe = () => {
+      latest = useMockTest();
+      return null;
+    };
+
+    render(
+      <MockTestProvider>
+        <Probe />
+      </MockTestProvider>
+    );
+
+    await waitFor(() => {
+      expect(latest.catalogLoading).toBe(false);
+    });
+
+    act(() => {
+      latest.startTest({
+        gaQuestions: [q],
+        meta: { kindId: "custom" },
+      });
+    });
+
+    await waitFor(() => {
+      expect(latest.testActive).toBe(true);
+    });
+
+    act(() => {
+      latest.saveResponse("ga:dup-1", "A");
+    });
+
+    act(() => {
+      latest.submitTest();
+      latest.submitTest();
+    });
+
+    await waitFor(() => {
+      expect(latest.testSubmitted).toBe(true);
+    });
+
+    expect(readMockTestHistory()).toHaveLength(1);
+    expect(latest.attemptMeta?.historyId).toBeTruthy();
+  });
+
+  test("openHistoryReview restores saved attempt for Exam View without overwriting active drafts", async () => {
+    const q1 = { ...buildQuestion("ga:hist-1", "General Aptitude", "2024-s1", 2024), detailed_solution: { markdown: "GA sol" } };
+    const q2 = { ...buildQuestion("cs:hist-2", "Operating Systems", "2024-s1", 2024), detailed_solution: { markdown: "CS sol" } };
+    mockAllQuestions = [q1, q2];
+    MockCatalogService.catalog = MockCatalogService.normalizeCatalog({
+      papers: [],
+      byQuestionUid: {
+        "ga:hist-1": { questionUid: "ga:hist-1", section: "GA", type: "MCQ", marks: 1, negativeMarks: 0.33, yearSetKey: "2024-s1", orderIndex: 1, scorable: true, paperReady: false },
+        "cs:hist-2": { questionUid: "cs:hist-2", section: "CS", type: "MCQ", marks: 2, negativeMarks: 0.67, yearSetKey: "2024-s1", orderIndex: 1, scorable: true, paperReady: false },
+      },
+      scorableQuestionUids: ["ga:hist-1", "cs:hist-2"],
+    });
+    MockCatalogService.loaded = true;
+
+    window.localStorage.setItem("gateqa_mock_attempt_v1", JSON.stringify({
+      v: 5,
+      gaUids: ["ga:hist-1"],
+      csUids: [],
+      responses: {},
+      questionStates: {},
+      timeLeft: 1200,
+      savedAt: Date.now(),
+    }));
+
+    let latest = null;
+    const Probe = () => {
+      latest = useMockTest();
+      return null;
+    };
+
+    render(
+      <MockTestProvider>
+        <Probe />
+      </MockTestProvider>
+    );
+
+    await waitFor(() => {
+      expect(latest.catalogLoading).toBe(false);
+    });
+
+    let loaded = false;
+    await act(async () => {
+      loaded = await latest.openHistoryReview({
+        id: "hist-review-1",
+        submittedAt: "2026-12-03T11:00:00.000Z",
+        kindId: "custom",
+        kindTitle: "Custom Builder",
+        track: "cse",
+        questionCount: 2,
+        durationMinutes: 15,
+        score: 0.33,
+        maxScore: 3,
+        attempted: 2,
+        correct: 1,
+        incorrect: 1,
+        unanswered: 0,
+        gaUids: ["ga:hist-1"],
+        csUids: ["cs:hist-2"],
+        correctQuestions: [{ questionUid: "ga:hist-1", label: "GA-1", section: "GA", type: "MCQ", scoreDelta: 1, userResponse: "A" }],
+        incorrectQuestions: [{ questionUid: "cs:hist-2", label: "CS-1", section: "CS", type: "MCQ", scoreDelta: -0.67, userResponse: "B" }],
+        unansweredQuestions: [],
+      });
+    });
+
+    expect(loaded).toBe(true);
+    expect(latest.testSubmitted).toBe(true);
+    expect(latest.testActive).toBe(false);
+    expect(latest.attemptMeta?.isHistoryReview).toBe(true);
+    expect(latest.questions.map((q) => q.question_uid)).toEqual(["ga:hist-1", "cs:hist-2"]);
+    expect(latest.responses).toEqual({ "ga:hist-1": "A", "cs:hist-2": "B" });
+
+    act(() => {
+      latest.endMockTest();
+    });
+
+    expect(latest.testSubmitted).toBe(false);
+    expect(window.localStorage.getItem("gateqa_mock_attempt_v1")).toContain("ga:hist-1");
+  });
+
+  test("loadAptitudeQuestions loads Special Aptitude on demand and adds questions to mockQuestionPool", async () => {
+    aptitudeMock.loaded = false;
+    aptitudeMock.questions = [];
+    const onDemandQ = buildAptitudeQuestion("APT-ON-DEMAND-1", "Quant", "Percentages");
+    aptitudeMock.init.mockImplementationOnce(async () => {
+      aptitudeMock.questions = [onDemandQ];
+      aptitudeMock.loaded = true;
+    });
+
+    MockCatalogService.catalog = MockCatalogService.normalizeCatalog({
+      papers: [],
+      byQuestionUid: {},
+      scorableQuestionUids: [],
+    });
+    MockCatalogService.loaded = true;
+
+    let latest = null;
+    const Probe = () => {
+      latest = useMockTest();
+      return null;
+    };
+
+    render(
+      <MockTestProvider>
+        <Probe />
+      </MockTestProvider>
+    );
+
+    await waitFor(() => {
+      expect(latest.catalogLoading).toBe(false);
+    });
+
+    expect(aptitudeMock.init).not.toHaveBeenCalled();
+    expect(latest.mockQuestionPool.some((q) => q.question_uid === "APT-ON-DEMAND-1")).toBe(false);
+
+    await act(async () => {
+      const list = await latest.loadAptitudeQuestions();
+      expect(list.map((q) => q.question_uid)).toContain("APT-ON-DEMAND-1");
+    });
+
+    expect(aptitudeMock.init).toHaveBeenCalledTimes(1);
+    expect(latest.mockQuestionPool.some((q) => q.question_uid === "APT-ON-DEMAND-1")).toBe(true);
+  });
+
+  test("persists answerMeta in active draft and evaluates reloaded aptitude question without missing_answer", async () => {
+    const uid = "APT-RELOAD-1";
+    const embeddedQ = {
+      ...buildAptitudeQuestion(uid, "Quant", "Ratio"),
+      answerMeta: { type: "MCQ", answer: "B", source: "aptitude_embedded" },
+    };
+    aptitudeMock.questions = [embeddedQ];
+
+    MockCatalogService.catalog = MockCatalogService.normalizeCatalog({
+      papers: [],
+      byQuestionUid: {
+        [uid]: {
+          questionUid: uid,
+          section: "GA",
+          type: "MCQ",
+          marks: 1,
+          negativeMarks: 0.3333333333,
+          scorable: true,
+          paperReady: false,
+        },
+      },
+      scorableQuestionUids: [uid],
+    });
+    MockCatalogService.loaded = true;
+
+    let latest = null;
+    const Probe = () => {
+      latest = useMockTest();
+      return null;
+    };
+
+    const firstRender = render(
+      <MockTestProvider>
+        <Probe />
+      </MockTestProvider>
+    );
+
+    await waitFor(() => {
+      expect(latest.catalogLoading).toBe(false);
+    });
+
+    act(() => {
+      latest.startTest({
+        gaQuestions: [embeddedQ],
+        csQuestions: [],
+        timeSeconds: 1800,
+        meta: { kindId: "custom", durationMinutes: 30 },
+      });
+    });
+
+    await waitFor(() => {
+      expect(latest.testActive).toBe(true);
+    });
+
+    const persistedDraft = JSON.parse(window.localStorage.getItem("gateqa_mock_attempt_v1"));
+    expect(persistedDraft.questions[0].answerMeta).toEqual({
+      type: "MCQ",
+      answer: "B",
+      source: "aptitude_embedded",
+    });
+
+    firstRender.unmount();
+
+    // Simulate reload when live pool does not yet include the question and catalog matches embedded type
+    aptitudeMock.questions = [];
+    let restoredLatest = null;
+    const RestoredProbe = () => {
+      restoredLatest = useMockTest();
+      return null;
+    };
+
+    render(
+      <MockTestProvider>
+        <RestoredProbe />
+      </MockTestProvider>
+    );
+
+    await waitFor(() => {
+      expect(restoredLatest.testActive).toBe(true);
+      expect(restoredLatest.currentQuestion?.question_uid).toBe(uid);
+    });
+
+    expect(restoredLatest.currentQuestion?.answerMeta).toEqual({
+      type: "MCQ",
+      answer: "B",
+      source: "aptitude_embedded",
+    });
+
+    act(() => {
+      restoredLatest.saveResponse(uid, "B");
+      restoredLatest.submitTest();
+    });
+
+    await waitFor(() => {
+      expect(restoredLatest.testSubmitted).toBe(true);
+    });
+
+    expect(restoredLatest.resultSummary.score).toBe(1);
+    expect(restoredLatest.resultSummary.perQuestionResult[uid]).toMatchObject({
+      status: "correct",
+      correct: true,
+      scoreDelta: 1,
+    });
   });
 });

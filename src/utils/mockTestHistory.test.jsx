@@ -1,4 +1,5 @@
-/**
+
+/**
  * @vitest-environment jsdom
  */
 import { beforeEach, describe, expect, test } from "vitest";
@@ -7,9 +8,12 @@ import {
   appendMockTestHistoryEntry,
   buildMockAttemptHistoryEntry,
   clearMockTestHistory,
+  MAX_MOCK_HISTORY_BYTES,
   MOCK_TEST_HISTORY_STORAGE_KEY,
   readMockTestHistory,
+  reconstructMockAttemptReviewData,
   recoverMockHistoryFromBackups,
+  trimMockHistoryToByteBudget,
 } from "./mockTestHistory";
 
 describe("mockTestHistory", () => {
@@ -191,5 +195,100 @@ describe("mockTestHistory", () => {
     expect(history).toHaveLength(1);
     expect(history[0].id).toBe("legacy-1");
     expect(history[0].submittedAt).toBe("2026-09-15T08:00:00Z");
+  });
+
+  test("persists custom builder deterministic section labels, userResponse, sectionSummary, track, and reconstructs review data", () => {
+    const entry = buildMockAttemptHistoryEntry({
+      attemptMeta: {
+        kindId: "custom",
+        kindTitle: "Custom Builder",
+        track: "me",
+        questionCount: 3,
+        durationMinutes: 15,
+      },
+      questionMetaByUid: {
+        "go:100": { section: "GA", orderIndex: null, type: "MCQ", marks: 1, negativeMarks: 0.33 },
+        "pp:me:2024:q1": { section: "CS", orderIndex: null, type: "MSQ", marks: 2, negativeMarks: 0 },
+        "pp:me:2024:q2": { section: "CS", orderIndex: null, type: "NAT", marks: 2, negativeMarks: 0 },
+      },
+      questions: [
+        { question_uid: "go:100", subjectLabel: "General Aptitude", subtopics: [{ label: "Verbal Ability" }] },
+        { question_uid: "pp:me:2024:q1", subjectLabel: "Thermodynamics", subtopics: [{ label: "First Law" }], track: "me" },
+        { question_uid: "pp:me:2024:q2", subjectLabel: "Fluid Mechanics", subtopics: [{ label: "Bernoulli" }], track: "me" },
+      ],
+      resultSummary: {
+        score: 1,
+        maxScore: 5,
+        attempted: 2,
+        correct: 1,
+        incorrect: 1,
+        unanswered: 1,
+        bonus: 0,
+        sectionSummary: {
+          GA: { total: 1, attempted: 1, correct: 1, incorrect: 0, unanswered: 0, bonus: 0, score: 1, maxScore: 1 },
+          CS: { total: 2, attempted: 1, correct: 0, incorrect: 1, unanswered: 1, bonus: 0, score: 0, maxScore: 4 },
+        },
+        timeAnalysis: { totalSeconds: 95, averageSeconds: 32, slowQuestionCount: 0, slowThresholdSeconds: 180 },
+        perQuestionResult: {
+          "go:100": { section: "GA", orderIndex: null, type: "MCQ", correct: true, answered: true, response: "B", scoreDelta: 1, timeSpentSeconds: 30 },
+          "pp:me:2024:q1": { section: "CS", orderIndex: null, type: "MSQ", correct: false, answered: true, response: ["A", "C"], scoreDelta: 0, timeSpentSeconds: 45 },
+          "pp:me:2024:q2": { section: "CS", orderIndex: null, type: "NAT", correct: false, answered: false, response: "", scoreDelta: 0, timeSpentSeconds: 20 },
+        },
+      },
+      submittedAt: "2026-12-03T10:00:00.000Z",
+    });
+
+    expect(entry.track).toBe("me");
+    expect(entry.gaUids).toEqual(["go:100"]);
+    expect(entry.csUids).toEqual(["pp:me:2024:q1", "pp:me:2024:q2"]);
+    expect(entry.correctQuestions[0]).toMatchObject({
+      questionUid: "go:100",
+      label: "GA-1",
+      userResponse: "B",
+      marks: 1,
+      subjectLabel: "General Aptitude",
+      subtopicLabel: "Verbal Ability",
+    });
+    expect(entry.incorrectQuestions[0]).toMatchObject({
+      questionUid: "pp:me:2024:q1",
+      label: "CS-1",
+      userResponse: ["A", "C"],
+      subjectLabel: "Thermodynamics",
+    });
+    expect(entry.unansweredQuestions[0]).toMatchObject({
+      questionUid: "pp:me:2024:q2",
+      label: "CS-2",
+    });
+    expect(entry.unansweredQuestions[0].userResponse).toBeUndefined();
+
+    const reconstructed = reconstructMockAttemptReviewData(entry, {
+      resolveAnswerForQuestion: (q) => (
+        q.question_uid === "go:100" ? { type: "MCQ", answer: "B" } : { type: "MSQ", answer: ["A", "B"] }
+      ),
+    });
+    expect(reconstructed.gaUids).toEqual(["go:100"]);
+    expect(reconstructed.csUids).toEqual(["pp:me:2024:q1", "pp:me:2024:q2"]);
+    expect(reconstructed.responses).toEqual({
+      "go:100": "B",
+      "pp:me:2024:q1": ["A", "C"],
+    });
+    expect(reconstructed.missedUids).toEqual(["pp:me:2024:q1", "pp:me:2024:q2"]);
+    expect(reconstructed.resultSummary.sectionSummary.CS.total).toBe(2);
+    expect(reconstructed.outcomeItems).toHaveLength(3);
+  });
+
+  test("trimMockHistoryToByteBudget prunes oldest entries before exceeding MAX_MOCK_HISTORY_BYTES", () => {
+    const padding = "x".repeat(4000);
+    const largeEntries = Array.from({ length: 10 }, (_, idx) => ({
+      id: `entry-${idx}`,
+      submittedAt: `2026-12-03T10:0${idx}:00.000Z`,
+      payload: padding,
+    }));
+
+    const trimmed = trimMockHistoryToByteBudget(largeEntries, 10000);
+    expect(trimmed.length).toBeGreaterThanOrEqual(1);
+    expect(trimmed.length).toBeLessThan(10);
+    expect(trimmed[0].id).toBe("entry-0");
+    expect(MAX_MOCK_HISTORY_BYTES).toBeLessThan(524288);
   });
 });

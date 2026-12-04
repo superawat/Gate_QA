@@ -10,6 +10,7 @@ import {
     FaFileAlt,
     FaSlidersH,
 } from "react-icons/fa";
+import { FiArrowLeft } from "react-icons/fi";
 
 const slugifyToken = (value = "") => (
     String(value || "")
@@ -320,7 +321,13 @@ const SubjectHierarchyCard = ({
     tone = "sky",
 }) => {
     const subjectSlug = subject.slug;
+    const canonicalSlug = normalizeMockSubjectKey(subjectSlug);
     const isSubjectSelected = selectedSubjectSet.has(subjectSlug);
+    const isSubtopicSelected = (subSlug) => (
+        selectedSubtopicSet.has(`${canonicalSlug}::${subSlug}`)
+        || selectedSubtopicSet.has(`${subjectSlug}::${subSlug}`)
+        || selectedSubtopicSet.has(subSlug)
+    );
     const topics = React.useMemo(
         () => getSubjectHierarchy(subject, structuredSubtopics),
         [subject, structuredSubtopics]
@@ -333,13 +340,13 @@ const SubjectHierarchyCard = ({
         () => topics.flatMap((tp) => tp.subtopics.map((st) => st.slug)).filter(Boolean),
         [topics]
     );
-    const selectedSubtopicsCount = allSubjectSubtopicSlugs.filter((s) => selectedSubtopicSet.has(s)).length;
-    const allSubtopicsSelected = showTopics && allSubjectSubtopicSlugs.length > 0 && allSubjectSubtopicSlugs.every((s) => selectedSubtopicSet.has(s));
+    const selectedSubtopicsCount = allSubjectSubtopicSlugs.filter((s) => isSubtopicSelected(s)).length;
+    const allSubtopicsSelected = showTopics && allSubjectSubtopicSlugs.length > 0 && allSubjectSubtopicSlugs.every((s) => isSubtopicSelected(s));
 
-    const styles = {
+    const toneStylesMap = {
         sky: {
             cardBorder: isSubjectSelected ? "border-sky-300 ring-1 ring-sky-100" : "border-slate-200/70",
-            cardBg: isSubjectSelected ? "bg-white shadow-xs" : "bg-white/70",
+            cardBg: isSubjectSelected ? "bg-white shadow-sm" : "bg-white/70",
             checkbox: "text-sky-600 focus:ring-sky-500",
             topicBox: "border-sky-100/80 bg-sky-50/40",
             topicLine: "border-sky-300",
@@ -348,7 +355,7 @@ const SubjectHierarchyCard = ({
         },
         indigo: {
             cardBorder: isSubjectSelected ? "border-indigo-300 ring-1 ring-indigo-100" : "border-slate-200/70",
-            cardBg: isSubjectSelected ? "bg-white shadow-xs" : "bg-white/70",
+            cardBg: isSubjectSelected ? "bg-white shadow-sm" : "bg-white/70",
             checkbox: "text-indigo-600 focus:ring-indigo-500",
             topicBox: "border-indigo-100/80 bg-indigo-50/40",
             topicLine: "border-indigo-300",
@@ -357,7 +364,7 @@ const SubjectHierarchyCard = ({
         },
         purple: {
             cardBorder: isSubjectSelected ? "border-purple-300 ring-1 ring-purple-100" : "border-slate-200/70",
-            cardBg: isSubjectSelected ? "bg-white shadow-xs" : "bg-white/70",
+            cardBg: isSubjectSelected ? "bg-white shadow-sm" : "bg-white/70",
             checkbox: "text-purple-600 focus:ring-purple-500",
             topicBox: "border-purple-100/80 bg-purple-50/40",
             topicLine: "border-purple-300",
@@ -366,7 +373,7 @@ const SubjectHierarchyCard = ({
         },
         amber: {
             cardBorder: isSubjectSelected ? "border-amber-300 ring-1 ring-amber-100" : "border-slate-200/70",
-            cardBg: isSubjectSelected ? "bg-white shadow-xs" : "bg-white/70",
+            cardBg: isSubjectSelected ? "bg-white shadow-sm" : "bg-white/70",
             checkbox: "text-amber-600 focus:ring-amber-500",
             topicBox: "border-amber-100/80 bg-amber-50/40",
             topicLine: "border-amber-300",
@@ -375,7 +382,7 @@ const SubjectHierarchyCard = ({
         },
         rose: {
             cardBorder: isSubjectSelected ? "border-rose-300 ring-1 ring-rose-100" : "border-slate-200/70",
-            cardBg: isSubjectSelected ? "bg-white shadow-xs" : "bg-white/70",
+            cardBg: isSubjectSelected ? "bg-white shadow-sm" : "bg-white/70",
             checkbox: "text-rose-600 focus:ring-rose-500",
             topicBox: "border-rose-100/80 bg-rose-50/40",
             topicLine: "border-rose-300",
@@ -384,17 +391,22 @@ const SubjectHierarchyCard = ({
         },
         emerald: {
             cardBorder: isSubjectSelected ? "border-emerald-300 ring-1 ring-emerald-100" : "border-slate-200/70",
-            cardBg: isSubjectSelected ? "bg-white shadow-xs" : "bg-white/70",
+            cardBg: isSubjectSelected ? "bg-white shadow-sm" : "bg-white/70",
             checkbox: "text-emerald-600 focus:ring-emerald-500",
             topicBox: "border-emerald-100/80 bg-emerald-50/40",
             topicLine: "border-emerald-300",
             btnActive: "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100",
             badge: "bg-emerald-100 text-emerald-800",
         },
-    }[tone] || styles.sky;
+    };
+    const styles = toneStylesMap[tone] || toneStylesMap.sky;
 
     return (
-        <div className={`flex min-w-0 flex-col rounded-lg border ${styles.cardBorder} ${styles.cardBg} p-2.5 transition-colors`}>
+        <div
+            className={`flex min-w-0 flex-col rounded-lg border ${styles.cardBorder} ${styles.cardBg} p-2.5 transition-colors ${
+                showTopics ? "sm:col-span-2" : ""
+            }`}
+        >
             {/* Level 1: Subject Header */}
             <div className="flex items-center justify-between gap-2">
                 <label className="flex min-w-0 cursor-pointer items-center gap-2.5 select-none">
@@ -470,7 +482,7 @@ const SubjectHierarchyCard = ({
                         const topicSubtopicSlugs = topic.subtopics.map((st) => st.slug).filter(Boolean);
                         const hasSubtopics = topicSubtopicSlugs.length > 0;
                         const isTopicExpanded = expandedTopicIds.has(topic.id);
-                        const selectedInTopic = topicSubtopicSlugs.filter((s) => selectedSubtopicSet.has(s)).length;
+                        const selectedInTopic = topicSubtopicSlugs.filter((s) => isSubtopicSelected(s)).length;
                         const isTopicAllSelected = hasSubtopics && selectedInTopic === topicSubtopicSlugs.length;
                         const isTopicPartial = selectedInTopic > 0 && !isTopicAllSelected;
 
@@ -516,7 +528,7 @@ const SubjectHierarchyCard = ({
                                 {isTopicExpanded && hasSubtopics && (
                                     <div className={`ml-5 mt-2 max-h-40 space-y-1 overflow-y-auto border-l-2 ${styles.topicLine} pl-2.5 pr-1`}>
                                         {topic.subtopics.map((subtopic) => {
-                                            const isSubSelected = selectedSubtopicSet.has(subtopic.slug);
+                                            const isSubSelected = isSubtopicSelected(subtopic.slug);
                                             return (
                                                 <label key={subtopic.slug} className="group/sub flex min-w-0 cursor-pointer items-center py-0.5 select-none">
                                                     <input
@@ -555,6 +567,8 @@ const MockTestSetup = ({
     customDurationMinutes = 180,
     recentYearRangeLabel = "",
     bookmarkedCount = 0,
+    incorrectCount = 0,
+    aptitudeMockLoading = false,
     onSelectPaper,
     onBack,
     onReset,
@@ -563,6 +577,7 @@ const MockTestSetup = ({
     onToggleSelection,
     onToggleTrack,
     onToggleGeneralAptitude,
+    onToggleSpecialAptitude,
     onBulkToggleTrackSubjects,
     onToggleSubtopic,
     onSetExpandedSubject,
@@ -592,8 +607,17 @@ const MockTestSetup = ({
     const showSolvedQuestionToggle = !isPaperMode;
     const selectedPaper = paperOptions.find((paper) => getMockPaperYearSetIdentity(paper) === selectedPaperYearSetKey) || null;
     const selectedSubjectSet = new Set(setupState.selectedSubjects || []);
+    const normalizedSelectedSubjectSet = new Set((setupState.selectedSubjects || []).map((s) => normalizeMockSubjectKey(s)));
     const selectedSubtopicSet = new Set(setupState.selectedSubtopics || []);
     const selectedTypeSet = new Set(setupState.selectedTypes || []);
+    const isSubSelectedInSubject = (subjectSlug, subSlug) => {
+        const canonical = normalizeMockSubjectKey(subjectSlug);
+        return (
+            selectedSubtopicSet.has(`${canonical}::${subSlug}`)
+            || selectedSubtopicSet.has(`${subjectSlug}::${subSlug}`)
+            || selectedSubtopicSet.has(subSlug)
+        );
+    };
     const [expandedSubjectSlugs, setExpandedSubjectSlugs] = React.useState(() => {
         const initial = new Set();
         if (setupState.expandedSubjectSlug) {
@@ -619,7 +643,7 @@ const MockTestSetup = ({
     const handleTopicToggle = (subjectSlug, topic) => {
         const topicSubtopicSlugs = (topic?.subtopics || []).map((st) => st.slug).filter(Boolean);
         if (topicSubtopicSlugs.length === 0) return;
-        const allSelected = topicSubtopicSlugs.every((s) => selectedSubtopicSet.has(s));
+        const allSelected = topicSubtopicSlugs.every((s) => isSubSelectedInSubject(subjectSlug, s));
         if (!allSelected && !selectedSubjectSet.has(subjectSlug)) {
             onToggleSelection("selectedSubjects", subjectSlug);
         }
@@ -642,7 +666,7 @@ const MockTestSetup = ({
             (setupState.selectedSubjects || []).forEach((subjectSlug) => {
                 const hierarchy = getSubjectHierarchy({ slug: subjectSlug, label: "" }, structuredSubtopics);
                 const subtopics = hierarchy.flatMap((tp) => tp.subtopics);
-                const hasActiveSubtopic = subtopics.some((st) => selectedSubtopicSet.has(st.slug));
+                const hasActiveSubtopic = subtopics.some((st) => isSubSelectedInSubject(subjectSlug, st.slug));
                 if (hasActiveSubtopic && !next.has(subjectSlug)) {
                     next.add(subjectSlug);
                     changed = true;
@@ -723,28 +747,44 @@ const MockTestSetup = ({
     const aptitudeSubjects = subjects.filter((s) => APTITUDE_SUBJECT_SLUGS.has(s.slug));
     const legacySubjects = subjects.filter((s) => s.slug === LEGACY_SUBJECT_SLUG);
 
-    const selectedSpecialAptCount = ["english", "quant", "reasoning"].filter((slug) => selectedSubjectSet.has(slug)).length;
+    const includeSpecialAptitude = Boolean(setupState.includeSpecialAptitude);
+    const selectedSpecialAptCount = ["english", "quant", "reasoning"].filter((slug) => normalizedSelectedSubjectSet.has(slug)).length;
+    const selectedAptitudeCount = aptitudeSubjects.filter((s) => (
+        normalizedSelectedSubjectSet.has(normalizeMockSubjectKey(s.slug)) || selectedSubjectSet.has(s.slug)
+    )).length;
     const selectedEngineeringCount = (subjects || [])
         .filter((s) => !APTITUDE_SUBJECT_SLUGS.has(s.slug) && s.slug !== LEGACY_SUBJECT_SLUG)
-        .filter((s) => selectedSubjectSet.has(s.slug)).length;
-    const isBroadMix = selectedEngineeringCount === 0 && selectedSpecialAptCount === 0 && (selectedSubjectSet.has("ga") || selectedSubjectSet.has("general-aptitude") || selectedSubjectSet.size === 0);
+        .filter((s) => selectedSubjectSet.has(s.slug) || normalizedSelectedSubjectSet.has(normalizeMockSubjectKey(s.slug))).length;
+    const allTracksEnabled = effectiveBranches.every((branchId) => enabledTracks.includes(branchId));
+    const isBroadMix = allTracksEnabled
+        && includeGeneralAptitude
+        && !includeSpecialAptitude
+        && selectedEngineeringCount === 0
+        && selectedSpecialAptCount === 0
+        && !normalizedSelectedSubjectSet.has(LEGACY_SUBJECT_SLUG)
+        && (normalizedSelectedSubjectSet.has("ga") || (setupState.selectedSubjects || []).length === 0);
 
     const selectedPaperDuration = Number.parseInt(String(selectedPaper?.durationMinutes ?? ""), 10);
     const selectedPaperRequiredCount = Number.parseInt(String(selectedPaper?.requiredQuestionCount ?? ""), 10);
     const selectedPaperRequiredGa = Number.parseInt(String(selectedPaper?.requiredGaCount ?? selectedPaper?.gaCount ?? 0), 10);
     const selectedPaperRequiredCs = Number.parseInt(String(selectedPaper?.requiredCsCount ?? selectedPaper?.csCount ?? 0), 10);
     const isManualDuration = isCustom && setupState.customDurationMode === "manual";
-    const customMinutesValue = Number(setupState.customDurationMinutes);
-    const hasValidManualDuration = Number.isFinite(customMinutesValue) && customMinutesValue >= 1;
+    const rawCustomMinutes = setupState.customDurationMinutes;
+    const customMinutesValue = Number(rawCustomMinutes);
+    const hasValidManualDuration = rawCustomMinutes !== "" && rawCustomMinutes !== null && rawCustomMinutes !== undefined
+        && Number.isFinite(customMinutesValue) && customMinutesValue >= 1 && customMinutesValue <= 180;
     const durationLabel = isCustom
         ? (isManualDuration
-            ? (hasValidManualDuration ? `${customMinutesValue} min` : "Invalid (< 1 min)")
+            ? (hasValidManualDuration
+                ? `${customMinutesValue} min`
+                : (Number.isFinite(customMinutesValue) && customMinutesValue > 180 ? "Invalid (> 180 min)" : "Invalid (< 1 min)"))
             : `${customDurationMinutes} min`)
         : (isPaperMode && Number.isFinite(selectedPaperDuration) && selectedPaperDuration > 0
             ? `${selectedPaperDuration} min`
             : (kind.durationLabel || "180 min"));
+    const displayCustomCount = Math.max(1, Math.min(65, Number.parseInt(String(setupState.customCount || "1"), 10) || 1));
     const requestedCount = isCustom
-        ? `${setupState.customCount} Questions`
+        ? `${displayCustomCount} Questions`
         : (isPaperMode
             ? `${Number.isFinite(selectedPaperRequiredCount) && selectedPaperRequiredCount > 0 ? selectedPaperRequiredCount : 65} Questions`
             : "65 Questions");
@@ -825,14 +865,14 @@ const MockTestSetup = ({
                                     className={joinClasses(
                                         "rounded-full px-2.5 py-1 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-slate-400",
                                         paperTrackFilter === "all"
-                                            ? "bg-slate-900 text-white shadow-xs"
+                                            ? "bg-slate-900 text-white shadow-sm"
                                             : "border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
                                     )}
                                 >
                                     All Papers <span className="tabular-nums">({paperOptions.length})</span>
                                 </button>
                                 {effectiveBranches.map((branchId) => {
-                                    const conf = BRANCH_CONFIG[branchId] || { shortLabel: `GATE ${branchId.toUpperCase()}`, activePillClass: "bg-slate-900 text-white shadow-xs" };
+                                    const conf = BRANCH_CONFIG[branchId] || { shortLabel: `GATE ${branchId.toUpperCase()}`, activePillClass: "bg-slate-900 text-white shadow-sm" };
                                     const branchPaperCount = paperOptions.filter((p) => {
                                         const raw = p.track || "cse";
                                         return normalizeBranchId(raw) === branchId;
@@ -1003,21 +1043,26 @@ const MockTestSetup = ({
                                     }
                                     const parsed = Number(rawVal);
                                     if (Number.isFinite(parsed)) {
-                                        onPatchState({ customDurationMinutes: parsed > 180 ? 180 : parsed });
+                                        onPatchState({ customDurationMinutes: parsed });
                                     }
                                 }}
+                                onBlur={() => onPatchState({ __commit: true })}
                                 className={`mocktest-input w-full border bg-white px-2.5 py-1 text-sm sm:text-base font-semibold text-slate-950 tabular-nums shadow-[var(--shadow-soft)] focus:outline-none ${
-                                    (!Number.isFinite(Number(setupState.customDurationMinutes)) || Number(setupState.customDurationMinutes) < 1 || setupState.customDurationMinutes === "")
+                                    !hasValidManualDuration
                                         ? "border-rose-400 focus:border-rose-500 ring-2 ring-rose-100"
                                         : "border-slate-300 focus:border-purple-400 focus:ring-2 focus:ring-purple-100"
                                 }`}
                             />
                         </div>
                     </div>
-                    {(!Number.isFinite(Number(setupState.customDurationMinutes)) || Number(setupState.customDurationMinutes) < 1 || setupState.customDurationMinutes === "") && (
+                    {!hasValidManualDuration && (
                         <div className="flex items-center gap-1.5 rounded border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-900" data-testid="custom-duration-warning">
                             <span>⚠️</span>
-                            <span>Please set duration to at least 1 minute (up to 180 minutes).</span>
+                            <span>
+                                {Number.isFinite(customMinutesValue) && customMinutesValue > 180
+                                    ? "Please set duration to at most 180 minutes (1–180 min)."
+                                    : "Please set duration to at least 1 minute (up to 180 minutes)."}
+                            </span>
                         </div>
                     )}
                 </div>
@@ -1035,8 +1080,19 @@ const MockTestSetup = ({
                             type="number"
                             min={1}
                             max={65}
-                            value={setupState.customCount}
-                            onChange={(event) => onPatchState({ customCount: Number(event.target.value) })}
+                            value={setupState.customCount === "" || setupState.customCount === null || setupState.customCount === undefined ? "" : setupState.customCount}
+                            onChange={(event) => {
+                                const rawVal = event.target.value;
+                                if (rawVal === "") {
+                                    onPatchState({ customCount: "" });
+                                    return;
+                                }
+                                const parsed = Number.parseInt(rawVal, 10);
+                                if (Number.isFinite(parsed)) {
+                                    onPatchState({ customCount: parsed });
+                                }
+                            }}
+                            onBlur={() => onPatchState({ __commit: true })}
                             className="mocktest-input w-full border border-slate-300 bg-white px-2.5 py-1 text-sm sm:text-base font-semibold text-slate-950 tabular-nums shadow-[var(--shadow-soft)] focus:border-purple-400 focus:ring-2 focus:ring-purple-100 focus:outline-none"
                         />
                     </div>
@@ -1087,8 +1143,19 @@ const MockTestSetup = ({
                             type="number"
                             min={setupState.minYear}
                             max={setupState.maxYear}
-                            value={setupState.yearRangeStart}
-                            onChange={(event) => onPatchState({ yearRangeStart: Number(event.target.value) })}
+                            value={setupState.yearRangeStart === "" || setupState.yearRangeStart === null || setupState.yearRangeStart === undefined ? "" : setupState.yearRangeStart}
+                            onChange={(event) => {
+                                const rawVal = event.target.value;
+                                if (rawVal === "") {
+                                    onPatchState({ yearRangeStart: "" });
+                                    return;
+                                }
+                                const parsed = Number(rawVal);
+                                if (Number.isFinite(parsed)) {
+                                    onPatchState({ yearRangeStart: parsed });
+                                }
+                            }}
+                            onBlur={() => onPatchState({ __commit: true })}
                             className="mocktest-input mt-1 w-full border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-950 tabular-nums shadow-[var(--shadow-soft)] focus:border-purple-400 focus:ring-2 focus:ring-purple-100 focus:outline-none"
                         />
                     </label>
@@ -1098,8 +1165,19 @@ const MockTestSetup = ({
                             type="number"
                             min={setupState.minYear}
                             max={setupState.maxYear}
-                            value={setupState.yearRangeEnd}
-                            onChange={(event) => onPatchState({ yearRangeEnd: Number(event.target.value) })}
+                            value={setupState.yearRangeEnd === "" || setupState.yearRangeEnd === null || setupState.yearRangeEnd === undefined ? "" : setupState.yearRangeEnd}
+                            onChange={(event) => {
+                                const rawVal = event.target.value;
+                                if (rawVal === "") {
+                                    onPatchState({ yearRangeEnd: "" });
+                                    return;
+                                }
+                                const parsed = Number(rawVal);
+                                if (Number.isFinite(parsed)) {
+                                    onPatchState({ yearRangeEnd: parsed });
+                                }
+                            }}
+                            onBlur={() => onPatchState({ __commit: true })}
                             className="mocktest-input mt-1 w-full border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-950 tabular-nums shadow-[var(--shadow-soft)] focus:border-purple-400 focus:ring-2 focus:ring-purple-100 focus:outline-none"
                         />
                     </label>
@@ -1171,6 +1249,14 @@ const MockTestSetup = ({
                         Solved Only
                     </FilterChip>
                     <FilterChip
+                        active={setupState.solvedFilter === "incorrect_only"}
+                        tone="purple"
+                        data-testid="solved-filter-incorrect-only"
+                        onClick={() => onPatchState({ solvedFilter: "incorrect_only" })}
+                    >
+                        Incorrect Only
+                    </FilterChip>
+                    <FilterChip
                         active={setupState.solvedFilter === "bookmarked_only"}
                         tone="emerald"
                         data-testid="solved-filter-bookmarked-only"
@@ -1180,8 +1266,18 @@ const MockTestSetup = ({
                     </FilterChip>
                 </div>
             </div>
+            <p className="mt-2 text-xs text-slate-500">
+                Includes solved status saved from both Practice and Past Mock Tests.
+            </p>
+            {setupState.solvedFilter === "incorrect_only" && (
+                <p className="mt-1.5 text-xs text-purple-700 tabular-nums">
+                    {incorrectCount > 0
+                        ? `Pool focused on your ${incorrectCount} previously missed question${incorrectCount === 1 ? "" : "s"} — other filters still apply.`
+                        : "No recorded incorrect questions yet. Missed questions from Practice or Mock Tests appear here."}
+                </p>
+            )}
             {setupState.solvedFilter === "bookmarked_only" && (
-                <p className="mt-2 text-xs text-emerald-700 tabular-nums">
+                <p className="mt-1.5 text-xs text-emerald-700 tabular-nums">
                     {bookmarkedCount > 0
                         ? `Pool restricted to your ${bookmarkedCount} bookmarked question${bookmarkedCount === 1 ? "" : "s"} — other filters still apply.`
                         : "You have no bookmarked questions yet. Bookmark questions during practice to use this mode."}
@@ -1214,7 +1310,14 @@ const MockTestSetup = ({
                     <FilterChip
                         active={isBroadMix}
                         tone="purple"
-                        onClick={() => onPatchState({ selectedSubjects: ["ga"], selectedSubtopics: [], expandedSubjectSlug: null })}
+                        onClick={() => onPatchState({
+                            enabledTracks: effectiveBranches,
+                            includeGeneralAptitude: true,
+                            includeSpecialAptitude: false,
+                            selectedSubjects: ["ga"],
+                            selectedSubtopics: [],
+                            expandedSubjectSlug: null,
+                        })}
                     >
                         All Subjects (Broad Mix)
                     </FilterChip>
@@ -1241,7 +1344,7 @@ const MockTestSetup = ({
                                 key={branchId}
                                 className={`rounded-xl border transition-all duration-200 ${
                                     isTrackEnabled
-                                        ? `${conf.borderClass || "border-sky-200"} bg-white shadow-xs`
+                                        ? `${conf.borderClass || "border-sky-200"} bg-white shadow-sm`
                                         : "border-slate-200 bg-slate-50/70"
                                 }`}
                             >
@@ -1283,7 +1386,7 @@ const MockTestSetup = ({
                                                     onClick={() => onBulkToggleTrackSubjects(branchId, branchSubjectSlugs, false)}
                                                     className="rounded border border-slate-200 bg-white px-2 py-0.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
                                                 >
-                                                    Clear All
+                                                    Reset to All
                                                 </button>
                                             </div>
                                         )}
@@ -1329,7 +1432,7 @@ const MockTestSetup = ({
                     {/* Aptitude track */}
                     <div className={`rounded-xl border transition-all duration-200 ${
                         includeGeneralAptitude
-                            ? "border-emerald-200 bg-white shadow-xs"
+                            ? "border-emerald-200 bg-white shadow-sm"
                             : "border-slate-200 bg-slate-50/70"
                     }`}>
                         <div className={`flex flex-wrap items-center justify-between gap-2.5 p-3 sm:p-3.5 ${includeGeneralAptitude && aptitudeSubjects.length > 0 ? "border-b border-slate-100" : ""}`}>
@@ -1340,10 +1443,21 @@ const MockTestSetup = ({
                                 <span className="text-sm font-bold text-slate-900">
                                     Aptitude
                                 </span>
-                                <span className={`rounded-full px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold ${
-                                    includeGeneralAptitude ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"
-                                }`}>
-                                    {includeGeneralAptitude ? "Section 1 Active" : "Disabled"}
+                                <span
+                                    data-testid="aptitude-track-status-badge"
+                                    className={`rounded-full px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold ${
+                                        !includeGeneralAptitude
+                                            ? "bg-slate-200 text-slate-600"
+                                            : selectedAptitudeCount === 0
+                                                ? "bg-amber-100 text-amber-800"
+                                                : "bg-emerald-100 text-emerald-800"
+                                    }`}
+                                >
+                                    {!includeGeneralAptitude
+                                        ? "Disabled"
+                                        : selectedAptitudeCount === 0
+                                            ? "Select a category"
+                                            : "Section 1 Active"}
                                 </span>
                             </div>
 
@@ -1360,6 +1474,29 @@ const MockTestSetup = ({
 
                         {includeGeneralAptitude && aptitudeSubjects.length > 0 && (
                             <div className="bg-slate-50/50 px-3 py-2.5 sm:px-3.5 sm:py-2.5">
+                                {onToggleSpecialAptitude && (
+                                    <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200/80 bg-white px-2.5 py-2">
+                                        <div className="min-w-0 flex-1">
+                                            <p className="text-xs font-semibold text-slate-900">
+                                                Special Aptitude Bank
+                                            </p>
+                                            <p className="text-[11px] text-slate-500">
+                                                {aptitudeMockLoading
+                                                    ? "Loading English, Quant & Reasoning questions..."
+                                                    : includeSpecialAptitude || selectedSpecialAptCount > 0
+                                                        ? "Included in Section 1 (Aptitude) pool on demand."
+                                                        : "Disabled by default — enable to mix non-GATE English, Quant & Reasoning."}
+                                            </p>
+                                        </div>
+                                        <ToggleSwitch
+                                            id="mock-toggle-special-aptitude"
+                                            checked={includeSpecialAptitude || selectedSpecialAptCount > 0}
+                                            onChange={() => onToggleSpecialAptitude()}
+                                            label="Toggle Special Aptitude Bank"
+                                            activeColor="peer-checked:bg-emerald-600 peer-focus-visible:ring-emerald-500"
+                                        />
+                                    </div>
+                                )}
                                 <p className="mb-1.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                                     Aptitude Categories (Optional Narrowing)
                                 </p>
@@ -1367,9 +1504,10 @@ const MockTestSetup = ({
                                     {aptitudeSubjects.map((subject) => {
                                         const subjectSlug = subject.slug;
                                         const normSlug = normalizeMockSubjectKey(subjectSlug);
-                                        const isSelected = selectedSubjectSet.has(subjectSlug) || selectedSubjectSet.has(normSlug);
+                                        const isSelected = normalizedSelectedSubjectSet.has(normSlug) || selectedSubjectSet.has(subjectSlug);
+                                        const isSpecialSlug = normSlug === "english" || normSlug === "quant" || normSlug === "reasoning";
                                         return (
-                                            <label key={subjectSlug} className="flex min-w-0 cursor-pointer items-center gap-2 py-0.5">
+                                            <label key={normSlug || subjectSlug} className="flex min-w-0 cursor-pointer items-center gap-2 py-0.5">
                                                 <input
                                                     type="checkbox"
                                                     aria-label={subject.label}
@@ -1381,7 +1519,9 @@ const MockTestSetup = ({
                                                     {subject.label}
                                                     {typeof subject.count === "number" && (
                                                         <span className="ml-1 text-[11px] font-normal text-slate-400 tabular-nums">
-                                                            ({subject.count.toLocaleString()})
+                                                            {subject.count > 0
+                                                                ? `(${subject.count.toLocaleString()})`
+                                                                : (isSpecialSlug ? "(On demand)" : "(0)")}
                                                         </span>
                                                     )}
                                                 </span>
@@ -1422,6 +1562,19 @@ const MockTestSetup = ({
                 <div className="border-b border-slate-200/80 bg-white px-4 py-3 sm:px-6 sm:py-3.5 lg:px-8">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+                            {showBackButton ? (
+                                <button
+                                    type="button"
+                                    onClick={onBack}
+                                    aria-label="Return to modes"
+                                    title={backLabel}
+                                    data-testid="mock-setup-top-back"
+                                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                                >
+                                    <FiArrowLeft className="text-xs shrink-0" aria-hidden="true" />
+                                    <span>Modes</span>
+                                </button>
+                            ) : null}
                             <h2 className="font-display text-2xl sm:text-3xl font-normal text-slate-950">Mock Test Setup</h2>
                             <span className={joinClasses("mocktest-pill inline-flex items-center px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider", accent.badge)}>
                                 {kindMeta.title}
@@ -1430,18 +1583,15 @@ const MockTestSetup = ({
                     </div>
                 </div>
 
-                <div className={`grid items-stretch gap-4 p-3.5 sm:p-4 lg:gap-6 lg:p-6 ${isCustom ? "lg:grid-cols-[minmax(0,1.15fr)_380px]" : "lg:grid-cols-[minmax(0,1.2fr)_360px]"}`} style={{minHeight: 0}}>
+                <div className={`grid items-start gap-4 p-3.5 sm:p-4 lg:gap-6 lg:p-6 ${isCustom ? "lg:grid-cols-[minmax(0,1.15fr)_380px]" : "lg:grid-cols-[minmax(0,1.2fr)_360px]"}`} style={{minHeight: 0}}>
                     <section className="min-w-0 min-h-0">
-                        <div className={joinClasses(
-                            "h-full pr-1",
-                            isCustom ? "lg:max-h-[calc(100vh-210px)] lg:overflow-y-auto" : ""
-                        )}>
+                        <div className="pr-0.5">
                             {isPaperMode ? renderPaperModeContent() : null}
                             {isCustom ? renderCustomContent() : null}
                         </div>
                     </section>
 
-                    <aside className="lg:sticky lg:top-4 space-y-3 self-start lg:overflow-y-auto lg:max-h-[calc(100vh-210px)]">
+                    <aside className="order-first lg:order-none lg:sticky lg:top-4 space-y-3 self-start">
                         {isPaperMode ? (
                             <>
                                 <div className="rounded-[var(--radius-card)] border border-slate-200 p-3.5 sm:p-4 shadow-[var(--shadow-soft)] bg-[linear-gradient(180deg,#ffffff_0%,#f8fbff_100%)]">
@@ -1490,18 +1640,34 @@ const MockTestSetup = ({
 
                                 {/* 4. Right Column: Available Pool - at the bottom */}
                                 <PreviewCard livePreview={livePreview} />
+
+                                {summaryNote ? (
+                                    <div className="mocktest-summary-note rounded-[var(--radius-card)] border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600 leading-relaxed tabular-nums">
+                                        <p>{summaryNote}</p>
+                                    </div>
+                                ) : null}
                             </>
                         ) : null}
 
                         {!canStart && validationMessage ? (
-                            <div className="rounded-[var(--radius-card)] border border-rose-200 bg-rose-50 p-3 text-xs sm:text-sm text-rose-700">
-                                {validationMessage}
+                            <div className="rounded-[var(--radius-card)] border border-rose-200 bg-rose-50 p-3 text-xs sm:text-sm text-rose-700 space-y-2">
+                                <p>{validationMessage}</p>
+                                {isCustom && livePreview?.total > 0 && livePreview.total < displayCustomCount ? (
+                                    <button
+                                        type="button"
+                                        data-testid="mock-setup-use-all-available"
+                                        onClick={() => onPatchState({ customCount: livePreview.total })}
+                                        className="inline-flex items-center rounded-md border border-rose-300 bg-white px-2.5 py-1 text-xs font-semibold text-rose-800 shadow-sm transition hover:bg-rose-100 tabular-nums"
+                                    >
+                                        Use all {livePreview.total}
+                                    </button>
+                                ) : null}
                             </div>
                         ) : null}
                     </aside>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-200/80 bg-white px-4 py-2.5 sm:px-6 sm:py-3 lg:px-8">
+                <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-200/80 bg-white/95 backdrop-blur-sm px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] sm:px-6 sm:py-3 lg:px-8">
                     {showBackButton ? (
                         <button
                             type="button"

@@ -2568,6 +2568,7 @@ const InsightsPage = ({
   const navigate = useNavigate();
   const queryParams = new URLSearchParams(location.search);
   const initialTab = queryParams.get("tab") || "overview";
+  const requestedAttemptId = String(queryParams.get("attemptId") || "").trim();
   const [activeTab, setActiveTab] = useState(initialTab);
 
   const [selectedBranches, setSelectedBranches] = useState(() => {
@@ -3079,7 +3080,10 @@ const InsightsPage = ({
                 <WrongAnswersTab wrongQuestions={scopedInsights.wrongQuestions || []} onSwitchTab={handleTabChange} />
               )}
               {activeTab === "mock-history" && (
-                <MockHistoryPanel onStartMockTest={onStartMockTest} />
+                <MockHistoryPanel
+                  onStartMockTest={onStartMockTest}
+                  initialOpenAttemptId={requestedAttemptId}
+                />
               )}
             </div>
           </>

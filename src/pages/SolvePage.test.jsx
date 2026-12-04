@@ -15,6 +15,7 @@ const mocks = vi.hoisted(() => ({
   writeLastSession: vi.fn(),
   startRandomSession: vi.fn(),
   startOrderedSession: vi.fn(),
+  startReviewSession: vi.fn(),
   setCurrentQuestionUid: vi.fn(),
   dismissExhaustionBanner: vi.fn(),
   goToNextQuestion: vi.fn(),
@@ -178,7 +179,7 @@ const renderSolvePage = ({
     dismissExhaustionBanner: mocks.dismissExhaustionBanner,
     startRandomSession: mocks.startRandomSession,
     startOrderedSession: mocks.startOrderedSession,
-    startReviewSession: vi.fn(),
+    startReviewSession: mocks.startReviewSession,
     setCurrentQuestionUid: mocks.setCurrentQuestionUid,
     getNavigationState: mocks.getNavigationState,
     goToNextQuestion: mocks.goToNextQuestion,
@@ -226,6 +227,7 @@ describe("SolvePage", () => {
     mocks.writeLastSession.mockReset();
     mocks.startRandomSession.mockReset();
     mocks.startOrderedSession.mockReset();
+    mocks.startReviewSession.mockReset();
     mocks.setCurrentQuestionUid.mockReset();
     mocks.dismissExhaustionBanner.mockReset();
     mocks.goToNextQuestion.mockReset();
@@ -786,6 +788,56 @@ describe("SolvePage", () => {
 
     expect(await screen.findByText("Question view: GATE EC 2022 | Set 1 | GA | Question: 9")).toBeTruthy();
     expect(screen.queryByTestId("ga-provenance-chip")).toBeNull();
+  });
+
+  test("consumes pending mock missed review queue and starts review session without falling back to random/ordered", async () => {
+    window.sessionStorage.setItem(
+      "gateqa_mock_missed_review_v1",
+      JSON.stringify({
+        uids: ["go:1", "go:2"],
+        initialUid: "go:1",
+        createdAt: Date.now(),
+      })
+    );
+
+    renderSolvePage({
+      route: "/practice/question/go%3A1",
+      indexedQuestion: buildQuestion("go:1"),
+      filteredQuestions: [buildQuestion("go:1"), buildQuestion("go:2")],
+      sessionOverrides: { sessionMode: null, sessionQueue: [], sourceQuestionUids: [] },
+    });
+
+    await waitFor(() => {
+      expect(mocks.startReviewSession).toHaveBeenCalledTimes(1);
+    });
+    expect(mocks.startReviewSession.mock.calls[0][1]).toBe("go:1");
+    expect(mocks.startReviewSession.mock.calls[0][0].map((q) => q.question_uid)).toEqual(["go:1", "go:2"]);
+    expect(mocks.startOrderedSession).not.toHaveBeenCalled();
+    expect(mocks.startRandomSession).not.toHaveBeenCalled();
+    expect(window.sessionStorage.getItem("gateqa_mock_missed_review_v1")).toBeNull();
+  });
+
+  test("keeps APT missed review question on SolvePage even when global aptitude toggle is off", async () => {
+    const aptQ = buildQuestion("APT-ENG-0001", { title: "English Missed Q" });
+    window.sessionStorage.setItem(
+      "gateqa_mock_missed_review_v1",
+      JSON.stringify({
+        uids: ["APT-ENG-0001"],
+        initialUid: "APT-ENG-0001",
+        createdAt: Date.now(),
+      })
+    );
+    mocks.ensureQuestionDetail.mockResolvedValueOnce(aptQ);
+
+    renderSolvePage({
+      route: "/practice/question/APT-ENG-0001",
+      indexedQuestion: null,
+      filteredQuestions: [],
+      sessionOverrides: { sessionMode: null, sessionQueue: [], sourceQuestionUids: [] },
+    });
+
+    expect(await screen.findByText("Question view: English Missed Q")).toBeTruthy();
+    expect(screen.getByTestId("location-probe").textContent).toBe("/practice/question/APT-ENG-0001");
   });
 });
 

@@ -1,5 +1,6 @@
 import { getQuestionTrack, getQuestionYearSetIdentity } from "../utils/examTrack";
 import { readBranchPreferences } from "../utils/branchPreference";
+import { getNegativeMarksForQuestion } from "../utils/mockTest";
 
 export const getMockPaperYearSetIdentity = (paper = {}) => (
   String(paper?.yearSetIdentity || getQuestionYearSetIdentity(paper, paper?.track) || paper?.yearSetKey || "").trim()
@@ -118,6 +119,8 @@ export class MockCatalogService {
                     const isGa = q.subjectSlug === "ga" || q.subject === "General Aptitude";
                     const qNumMatch = uid.match(/[:\-q](\d+)$/i) || String(q.title || "").match(/question:\s*(\d+)/i);
                     const qNum = qNumMatch ? parseInt(qNumMatch[1], 10) : (questionsByYearSet.get(ysKey)?.length || 1);
+                    const qType = q.type || "MCQ";
+                    const qMarks = q.marks || 1;
                     branchByQuestionUid[uid] = {
                       questionUid: uid,
                       track,
@@ -125,8 +128,9 @@ export class MockCatalogService {
                       yearSetIdentity: q.yearSetIdentity || ysKey,
                       orderIndex: q.orderIndex || qNum,
                       section: isGa ? "GA" : "CS",
-                      type: q.type || "MCQ",
-                      marks: q.marks || 1,
+                      type: qType,
+                      marks: qMarks,
+                      negativeMarks: getNegativeMarksForQuestion(qType, qMarks),
                       scorable: true,
                       paperReady: true,
                     };

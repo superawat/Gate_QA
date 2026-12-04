@@ -4,7 +4,7 @@
 import React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, test, vi } from "vitest";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import MockTestShell, { isSolvedQuestion, isBookmarkedQuestion, buildCustomMockSelection } from "./MockTestShell";
 
 let mockMockTestContext = null;
@@ -90,6 +90,7 @@ describe("MockTestShell", () => {
       clearAttemptError: vi.fn(),
       currentSection: "GA",
       endMockTest: vi.fn(),
+      loadAptitudeQuestions: vi.fn(async () => []),
       mockQuestionPool: [question],
       questionMetaByUid: {
         "go:111": {
@@ -827,6 +828,405 @@ describe("MockTestShell", () => {
       expect(osCount).toBe(3);
       expect(algoCount).toBe(3);
     });
+  });
+
+  test("Practice Missed seeds sessionStorage review queue and navigates to /practice/question/:uid instead of /solve", async () => {
+    window.sessionStorage.clear();
+    const q1 = { question_uid: "go:111", subject: "General Aptitude", subjectSlug: "ga" };
+    const q2 = { question_uid: "go:222", subject: "Algorithms", subjectSlug: "algorithms" };
+    mockMockTestContext = {
+      ...mockMockTestContext,
+      testActive: false,
+      testSubmitted: true,
+      questions: [q1, q2],
+      resultSummary: {
+        attempted: 1,
+        correct: 0,
+        incorrect: 1,
+        unanswered: 1,
+        bonus: 0,
+        score: -0.33,
+        maxScore: 2,
+        timeAnalysis: { totalSeconds: 40, averageSeconds: 20, slowQuestionCount: 0, slowThresholdSeconds: 180 },
+        sectionSummary: {
+          GA: { total: 1, attempted: 1, correct: 0, incorrect: 1, unanswered: 0, bonus: 0, score: -0.33, maxScore: 1 },
+          CS: { total: 1, attempted: 0, correct: 0, incorrect: 0, unanswered: 1, bonus: 0, score: 0, maxScore: 1 },
+        },
+        perQuestionResult: {
+          "go:111": { status: "incorrect", correct: false, answered: true, scoreDelta: -0.33, timeSpentSeconds: 25 },
+          "go:222": { status: "unanswered", correct: false, answered: false, scoreDelta: 0, timeSpentSeconds: 15 },
+        },
+      },
+    };
+
+    const LocationProbe = () => {
+      const loc = useLocation();
+      return <div data-testid="mock-nav-location">{`${loc.pathname}${loc.search}`}</div>;
+    };
+
+    render(
+      <MemoryRouter initialEntries={["/mock?stage=setup"]}>
+        <LocationProbe />
+        <Routes>
+          <Route path="/mock" element={<MockTestShell onExit={vi.fn()} />} />
+          <Route path="/practice/question/:questionUid" element={<div>Practice Solve Placeholder</div>} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /Practice Missed \(2\)/i }));
+
+    await waitFor(() => {
+      expect(screen.getByTestId("mock-nav-location").textContent).toBe("/practice/question/go%3A111");
+    });
+
+    const pending = JSON.parse(window.sessionStorage.getItem("gateqa_mock_missed_review_v1"));
+    expect(pending.uids).toEqual(["go:111", "go:222"]);
+    const activeSession = JSON.parse(window.sessionStorage.getItem("gateqa_active_session_v1"));
+    expect(activeSession).toEqual({
+      mode: "review",
+      queue: ["go:111", "go:222"],
+      sourceUids: ["go:111", "go:222"],
+      currentIndex: 0,
+    });
+  });
+
+  test("Portal Recent Test Analysis button and Results View in Mock History navigate to /insights?tab=mock-history", async () => {
+    window.localStorage.setItem("gateqa_mock_history_v1", JSON.stringify([
+      {
+        id: "hist-nav-1",
+        submittedAt: "2026-12-03T12:00:00.000Z",
+        kindId: "custom",
+        kindTitle: "Custom Builder",
+        score: 4,
+        maxScore: 10,
+      },
+    ]));
+
+    const LocationProbe = () => {
+      const loc = useLocation();
+      return <div data-testid="mock-portal-nav-loc">{`${loc.pathname}${loc.search}`}</div>;
+    };
+
+    render(
+      <MemoryRouter initialEntries={["/mock?stage=setup"]}>
+        <LocationProbe />
+        <Routes>
+          <Route path="/mock" element={<MockTestShell onExit={vi.fn()} />} />
+          <Route path="/insights" element={<div>Insights Mock History Placeholder</div>} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    const portalHistoryBtn = screen.getByTestId("mock-portal-history-btn");
+    expect(portalHistoryBtn.textContent).toContain("1");
+    fireEvent.click(portalHistoryBtn);
+
+    await waitFor(() => {
+      expect(screen.getByTestId("mock-portal-nav-loc").textContent).toBe("/insights?tab=mock-history");
+    });
+  });
+
+  test("opening /mock?stage=review&historyId=... invokes openHistoryReview and preserves review stage", async () => {
+    window.localStorage.setItem("gateqa_mock_history_v1", JSON.stringify([
+      {
+        id: "hist-exam-review-1",
+        submittedAt: "2026-12-03T12:00:00.000Z",
+        kindId: "custom",
+        kindTitle: "Custom Builder",
+        score: 2,
+        maxScore: 2,
+      },
+    ]));
+
+    const openHistoryReview = vi.fn(async () => true);
+    mockMockTestContext = {
+      ...mockMockTestContext,
+      openHistoryReview,
+      testActive: false,
+      testSubmitted: true,
+      questions: [{ question_uid: "go:111", subject: "General Aptitude", subjectSlug: "ga" }],
+      resultSummary: {
+        attempted: 1,
+        correct: 1,
+        incorrect: 0,
+        unanswered: 0,
+        bonus: 0,
+        score: 2,
+        maxScore: 2,
+        timeAnalysis: { totalSeconds: 10, averageSeconds: 10, slowQuestionCount: 0, slowThresholdSeconds: 180 },
+        sectionSummary: {
+          GA: { total: 1, attempted: 1, correct: 1, incorrect: 0, unanswered: 0, bonus: 0, score: 2, maxScore: 2 },
+          CS: { total: 0, attempted: 0, correct: 0, incorrect: 0, unanswered: 0, bonus: 0, score: 0, maxScore: 0 },
+        },
+        perQuestionResult: {
+          "go:111": { status: "correct", correct: true, answered: true, scoreDelta: 2, timeSpentSeconds: 10 },
+        },
+      },
+    };
+
+    const onStageChange = vi.fn();
+    renderInMockRoute(
+      <MockTestShell onExit={vi.fn()} initialStage="review" historyId="hist-exam-review-1" onStageChange={onStageChange} />,
+      "/mock?stage=review&historyId=hist-exam-review-1"
+    );
+
+    await waitFor(() => {
+      expect(openHistoryReview).toHaveBeenCalledWith(
+        expect.objectContaining({ id: "hist-exam-review-1" })
+      );
+      expect(screen.getByTestId("mock-question-content")).toBeTruthy();
+    });
+    expect(onStageChange).toHaveBeenCalledWith("review", "hist-exam-review-1");
+  });
+
+  test("multi-branch toggleTrack and Reset to All preserve enabled track selections and clear only target track", () => {
+    window.localStorage.setItem("gateqa_selected_branches", JSON.stringify(["cse", "me"]));
+    window.localStorage.setItem("gateqa_active_branch", "cse");
+    window.localStorage.setItem("gateqa_branch_onboarding_completed", "true");
+
+    const sampleOptions = [{ label: "A", html: "A" }, { label: "B", html: "B" }];
+    const osQ = { question_uid: "cs:os1", subject: "Operating System", subjectSlug: "os", question: "<p>OS</p>", options: sampleOptions, exam: { year: 2024 } };
+    const meQ = { question_uid: "pp:me:2024:q1", subject: "Thermodynamics", subjectSlug: "me-thermodynamics", question: "<p>ME</p>", options: sampleOptions, exam: { year: 2024 } };
+    const gaQ = { question_uid: "ga:1", subject: "General Aptitude", subjectSlug: "ga", question: "<p>GA</p>", options: sampleOptions, exam: { year: 2024 } };
+
+    mockMockTestContext.mockQuestionPool = [osQ, meQ, gaQ];
+    mockMockTestContext.questionMetaByUid = {
+      "cs:os1": { questionUid: "cs:os1", section: "CS", type: "MCQ", marks: 1, scorable: true },
+      "pp:me:2024:q1": { questionUid: "pp:me:2024:q1", section: "CS", type: "MCQ", marks: 1, scorable: true },
+      "ga:1": { questionUid: "ga:1", section: "GA", type: "MCQ", marks: 1, scorable: true },
+    };
+    mockFilterContext = {
+      allQuestions: [osQ, meQ, gaQ],
+      structuredTags: {
+        minYear: 2010,
+        maxYear: 2024,
+        subjects: [
+          { slug: "os", label: "Operating System" },
+          { slug: "me-thermodynamics", label: "Thermodynamics" },
+          { slug: "ga", label: "General Aptitude" },
+        ],
+        structuredSubtopics: {},
+      },
+    };
+
+    renderInMockRoute(<MockTestShell onExit={vi.fn()} />);
+    fireEvent.click(screen.getByTestId("mock-portal-option-custom"));
+    fireEvent.click(screen.getByTestId("mock-portal-continue"));
+
+    const osCheckbox = screen.getByRole("checkbox", { name: /^operating system$/i });
+    const thermoCheckbox = screen.getByRole("checkbox", { name: /^thermodynamics$/i });
+    fireEvent.click(osCheckbox);
+    fireEvent.click(thermoCheckbox);
+    expect(osCheckbox.checked).toBe(true);
+    expect(thermoCheckbox.checked).toBe(true);
+
+    // "Reset to All" button inside GATE CSE track resets only CSE selections, keeping ME subject selected
+    const resetButtons = screen.getAllByRole("button", { name: /reset to all/i });
+    expect(resetButtons.length).toBeGreaterThanOrEqual(2);
+    fireEvent.click(resetButtons[0]);
+    expect(screen.getByRole("checkbox", { name: /^operating system$/i }).checked).toBe(false);
+    expect(screen.getByRole("checkbox", { name: /^thermodynamics$/i }).checked).toBe(true);
+
+    // Re-select OS and disable ME track toggle -> purges only ME's Thermodynamics
+    fireEvent.click(screen.getByRole("checkbox", { name: /^operating system$/i }));
+    fireEvent.click(screen.getByTestId("mock-toggle-me"));
+    expect(screen.getByRole("checkbox", { name: /^operating system$/i }).checked).toBe(true);
+
+    // Re-enable ME track -> Thermodynamics was cleanly purged
+    fireEvent.click(screen.getByTestId("mock-toggle-me"));
+    expect(screen.getByRole("checkbox", { name: /^thermodynamics$/i }).checked).toBe(false);
+  });
+
+  test("scoped subject::subtopic isolation prevents cross-subject leakage and prunes on subject uncheck", () => {
+    const sampleOptions = [{ label: "A", html: "A" }, { label: "B", html: "B" }];
+    const q1 = {
+      question_uid: "cs:os1",
+      subject: "Operating System",
+      subjectSlug: "os",
+      question: "<p>OS Shared</p>",
+      options: sampleOptions,
+      tags: ["Custom Shared"],
+      exam: { year: 2024 },
+    };
+    const q2 = {
+      question_uid: "cs:cn1",
+      subject: "Computer Networks",
+      subjectSlug: "cn",
+      question: "<p>CN Shared</p>",
+      options: sampleOptions,
+      tags: ["Custom Shared"],
+      exam: { year: 2024 },
+    };
+    mockMockTestContext.mockQuestionPool = [q1, q2];
+    mockMockTestContext.questionMetaByUid = {
+      "cs:os1": { questionUid: "cs:os1", section: "CS", type: "MCQ", marks: 1, scorable: true },
+      "cs:cn1": { questionUid: "cs:cn1", section: "CS", type: "MCQ", marks: 1, scorable: true },
+    };
+    mockFilterContext = {
+      allQuestions: [q1, q2],
+      structuredTags: {
+        minYear: 2020,
+        maxYear: 2024,
+        subjects: [
+          { slug: "os", label: "Operating System" },
+          { slug: "cn", label: "Computer Networks" },
+        ],
+        structuredSubtopics: {
+          os: [{ slug: "custom-shared", label: "Custom Shared" }],
+          cn: [{ slug: "custom-shared", label: "Custom Shared" }],
+        },
+      },
+    };
+
+    renderInMockRoute(<MockTestShell onExit={vi.fn()} />);
+    fireEvent.click(screen.getByTestId("mock-portal-option-custom"));
+    fireEvent.click(screen.getByTestId("mock-portal-continue"));
+
+    // Expand Operating System topics -> expand all topic groups -> select Custom Shared under OS only
+    fireEvent.click(screen.getByRole("button", { name: /show operating system topics/i }));
+    fireEvent.click(screen.getAllByRole("button", { name: /expand all/i })[0]);
+    const osSubCheckbox = screen.getByRole("checkbox", { name: /^custom shared$/i });
+    fireEvent.click(osSubCheckbox);
+
+    // Only 1 question matches (OS Custom Shared, NOT CN Custom Shared)
+    expect(screen.getByTestId("preview-total").textContent).toBe("1");
+
+    // Expanding CN shows its own Custom Shared subtopic UNCHECKED
+    fireEvent.click(screen.getByRole("button", { name: /show computer networks topics/i }));
+    const expandAllBtns = screen.getAllByRole("button", { name: /expand all/i });
+    fireEvent.click(expandAllBtns[expandAllBtns.length - 1]);
+    const sharedCheckboxes = screen.getAllByRole("checkbox", { name: /^custom shared$/i });
+    expect(sharedCheckboxes).toHaveLength(2);
+    // Alphabetical subject order puts Computer Networks first (unchecked) and Operating System second (checked)
+    expect(sharedCheckboxes[0].checked).toBe(false);
+    expect(sharedCheckboxes[1].checked).toBe(true);
+
+    // Unchecking Operating System prunes os::custom-shared (accessible name includes "1 selected" badge before uncheck)
+    fireEvent.click(screen.getByRole("checkbox", { name: /^operating system/i }));
+    expect(screen.getByRole("checkbox", { name: /^operating system$/i }).checked).toBe(false);
+    expect(screen.queryByText("1 selected")).toBeNull();
+  });
+
+  test("excludes legacy-other by default, exempts un-yeared APT questions from year filters, and triggers on-demand Aptitude load", async () => {
+    const sampleOptions = [{ label: "A", html: "A" }, { label: "B", html: "B" }];
+    const qGa = { question_uid: "ga:2024", subject: "General Aptitude", subjectSlug: "ga", question: "<p>GA</p>", options: sampleOptions, exam: { year: 2024 } };
+    const qOld = { question_uid: "cs:2005", subject: "Algorithms", subjectSlug: "algorithms", question: "<p>Old</p>", options: sampleOptions, exam: { year: 2005 } };
+    const qLegacy = { question_uid: "cs:leg", subject: "Legacy / Other", subjectSlug: "legacy-other", question: "<p>Legacy</p>", options: sampleOptions, exam: { year: 2024 } };
+    const qAptNoYear = { question_uid: "APT-99", subject: "English", subjectSlug: "english", question: "<p>Vocab</p>", options: sampleOptions, exam: { year: null } };
+
+    mockMockTestContext.mockQuestionPool = [qGa, qOld, qLegacy, qAptNoYear];
+    mockMockTestContext.questionMetaByUid = {
+      "ga:2024": { questionUid: "ga:2024", section: "GA", type: "MCQ", marks: 1, scorable: true },
+      "cs:2005": { questionUid: "cs:2005", section: "CS", type: "MCQ", marks: 1, scorable: true },
+      "cs:leg": { questionUid: "cs:leg", section: "CS", type: "MCQ", marks: 1, scorable: true },
+      "APT-99": { questionUid: "APT-99", section: "GA", type: "MCQ", marks: 1, scorable: true },
+    };
+    mockFilterContext = {
+      allQuestions: [qGa, qOld, qLegacy, qAptNoYear],
+      structuredTags: {
+        minYear: 2005,
+        maxYear: 2024,
+        subjects: [
+          { slug: "ga", label: "General Aptitude", count: 1 },
+          { slug: "english", label: "English", count: 0 },
+          { slug: "algorithms", label: "Algorithms", count: 1 },
+          { slug: "legacy-other", label: "Legacy / Other", count: 1 },
+        ],
+        structuredSubtopics: {},
+      },
+    };
+
+    renderInMockRoute(<MockTestShell onExit={vi.fn()} />);
+    fireEvent.click(screen.getByTestId("mock-portal-option-custom"));
+    fireEvent.click(screen.getByTestId("mock-portal-continue"));
+
+    // Switch to Recent years (2015-2024): cs:2005 is excluded, legacy-other excluded by default, Special Aptitude disabled by default -> only ga:2024 (1)
+    fireEvent.click(screen.getByTestId("mock-setup-year-scope-recent"));
+    expect(screen.getByTestId("preview-total").textContent).toBe("1");
+
+    // Opting in Special Aptitude toggle calls loadAptitudeQuestions and includes un-yeared APT-99 despite Recent years
+    fireEvent.click(screen.getByTestId("mock-toggle-special-aptitude"));
+    expect(mockMockTestContext.loadAptitudeQuestions).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId("preview-total").textContent).toBe("2");
+
+    // Explicitly checking Other / Optional (legacy-other) includes cs:leg
+    const legacyCheckboxes = screen.getAllByRole("checkbox", { name: /^other \/ optional$/i });
+    fireEvent.click(legacyCheckboxes[legacyCheckboxes.length - 1]);
+    expect(screen.getByTestId("preview-total").textContent).toBe("3");
+  });
+
+  test("Incorrect Only solved filter restricts Custom Builder pool strictly to wrong attempts", () => {
+    const sampleOptions = [{ label: "A", html: "A" }, { label: "B", html: "B" }];
+    const qCorrect = { question_uid: "cs:ok", subject: "Algorithms", subjectSlug: "algorithms", question: "<p>OK</p>", options: sampleOptions, exam: { year: 2024 } };
+    const qWrong = { question_uid: "cs:bad", subject: "Algorithms", subjectSlug: "algorithms", question: "<p>Wrong</p>", options: sampleOptions, exam: { year: 2024 } };
+    const qNew = { question_uid: "cs:new", subject: "Algorithms", subjectSlug: "algorithms", question: "<p>New</p>", options: sampleOptions, exam: { year: 2024 } };
+    window.localStorage.setItem("gateqa_progress_v1", JSON.stringify({
+      "cs:ok": { attempts: 1, correct: true },
+      "cs:bad": { attempts: 1, correct: false },
+    }));
+
+    mockMockTestContext.mockQuestionPool = [qCorrect, qWrong, qNew];
+    mockMockTestContext.questionMetaByUid = {
+      "cs:ok": { questionUid: "cs:ok", section: "CS", type: "MCQ", marks: 1, scorable: true },
+      "cs:bad": { questionUid: "cs:bad", section: "CS", type: "MCQ", marks: 1, scorable: true },
+      "cs:new": { questionUid: "cs:new", section: "CS", type: "MCQ", marks: 1, scorable: true },
+    };
+    mockFilterContext = {
+      allQuestions: [qCorrect, qWrong, qNew],
+      activeSolvedQuestionIds: ["cs:ok"],
+      structuredTags: {
+        minYear: 2020,
+        maxYear: 2024,
+        subjects: [{ slug: "algorithms", label: "Algorithms" }],
+        structuredSubtopics: {},
+      },
+    };
+
+    renderInMockRoute(<MockTestShell onExit={vi.fn()} />);
+    fireEvent.click(screen.getByTestId("mock-portal-option-custom"));
+    fireEvent.click(screen.getByTestId("mock-portal-continue"));
+
+    // Unsolved Only -> 2 (cs:bad + cs:new); Include Solved -> 3
+    expect(screen.getByTestId("preview-total").textContent).toBe("2");
+    fireEvent.click(screen.getByTestId("solved-filter-all"));
+    expect(screen.getByTestId("preview-total").textContent).toBe("3");
+
+    // Incorrect Only -> strictly 1 (cs:bad only, excluding both cs:ok and unattempted cs:new)
+    fireEvent.click(screen.getByTestId("solved-filter-incorrect-only"));
+    expect(screen.getByTestId("preview-total").textContent).toBe("1");
+  });
+
+  test("validates manual duration bounds (1-180 min) and clamps empty numeric fields on blur", () => {
+    const validGa = {
+      question_uid: "go:111",
+      subject: "General Aptitude",
+      subjectSlug: "ga",
+      question: "<p>Valid GA</p>",
+      options: [{ label: "A", html: "A" }, { label: "B", html: "B" }],
+      exam: { year: 2024 },
+    };
+    mockMockTestContext.mockQuestionPool = [validGa];
+    mockFilterContext.allQuestions = [validGa];
+
+    renderInMockRoute(<MockTestShell onExit={vi.fn()} />);
+    fireEvent.click(screen.getByTestId("mock-portal-option-custom"));
+    fireEvent.click(screen.getByTestId("mock-portal-continue"));
+
+    const countInput = screen.getByDisplayValue("25");
+    fireEvent.change(countInput, { target: { value: "1" } });
+
+    fireEvent.click(screen.getByTestId("duration-mode-manual"));
+
+    const durationInput = screen.getByTestId("mock-setup-custom-duration");
+    fireEvent.change(durationInput, { target: { value: "200" } });
+    expect(screen.getByTestId("custom-duration-warning")).toBeTruthy();
+    expect(screen.getByText(/Please set duration to at most 180 minutes/i)).toBeTruthy();
+    expect(screen.getByRole("button", { name: /start mock/i }).disabled).toBe(true);
+
+    fireEvent.blur(durationInput);
+    expect(durationInput.value).toBe("180");
+    expect(screen.getByRole("button", { name: /start mock/i }).disabled).toBe(false);
   });
 });
 

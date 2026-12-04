@@ -105,7 +105,10 @@ const ScrollToTop = () => {
 const MockBranch = React.memo(({ loadQuestions, questionBankManifest, questionDataRevision }) => {
   const location = useLocation();
   const navigate = useNavigate();
-  const stage = new URLSearchParams(location.search).get("stage") === "exam" ? "exam" : "setup";
+  const searchParams = new URLSearchParams(location.search);
+  const rawStage = String(searchParams.get("stage") || "").trim().toLowerCase();
+  const historyId = String(searchParams.get("historyId") || "").trim();
+  const stage = rawStage === "exam" ? "exam" : (rawStage === "review" ? "review" : "setup");
 
   // Load questions (full bank) when entering the mock route
   useEffect(() => {
@@ -120,7 +123,18 @@ const MockBranch = React.memo(({ loadQuestions, questionBankManifest, questionDa
     navigate(HOME_ROUTE);
   }, [navigate]);
 
-  const handleStageChange = useCallback((nextStage) => {
+  const handleStageChange = useCallback((nextStage, nextHistoryId = "") => {
+    const cleanHistoryId = String(nextHistoryId || "").trim();
+    if (nextStage === "review" && cleanHistoryId) {
+      navigate(
+        {
+          pathname: MOCK_ROUTE,
+          search: `?stage=review&historyId=${encodeURIComponent(cleanHistoryId)}`,
+        },
+        { replace: true }
+      );
+      return;
+    }
     navigate(
       {
         pathname: MOCK_ROUTE,
@@ -146,6 +160,7 @@ const MockBranch = React.memo(({ loadQuestions, questionBankManifest, questionDa
             <MockShell
               onExit={handleExit}
               stage={stage}
+              historyId={historyId}
               onStageChange={handleStageChange}
             />
           </Suspense>
@@ -341,9 +356,13 @@ const PracticeRoutes = ({
     });
   }, [navigate]);
 
-  const handleOpenMockHistory = useCallback(() => {
+  const handleOpenMockHistory = useCallback((attemptId = "") => {
     trackEvent("home_cta", { target: "mock_history", source: "home" });
-    navigate(`${INSIGHTS_ROUTE}?tab=mock-history`);
+    const cleanAttemptId = typeof attemptId === "string" ? attemptId.trim() : "";
+    const targetUrl = cleanAttemptId
+      ? `${INSIGHTS_ROUTE}?tab=mock-history&attemptId=${encodeURIComponent(cleanAttemptId)}`
+      : `${INSIGHTS_ROUTE}?tab=mock-history`;
+    navigate(targetUrl);
   }, [navigate]);
 
   const handleOpenInsights = useCallback(() => {

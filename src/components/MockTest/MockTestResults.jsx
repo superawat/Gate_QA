@@ -1,8 +1,9 @@
 import React from "react";
 import { useMockTest } from "../../contexts/MockTestContext";
+import { AnswerService } from "../../services/AnswerService";
 import { formatMockTimeSpent, resolveCoreSectionTrack, getBranchSectionInfo } from "../../utils/mockTest";
-import { isDaQuestion } from "../../utils/examTrack";
 import { FaExclamationTriangle, FaCheckCircle, FaBook } from "react-icons/fa";
+import MockOutcomeBreakdown from "./MockOutcomeBreakdown";
 
 const ResultCard = ({ label, value, accentClass }) => (
     <div className={`rounded-lg border px-3 py-2.5 text-center ${accentClass}`}>
@@ -354,7 +355,7 @@ const StructuredReviewSection = ({ questions = [], summary = {}, attemptMeta = n
     );
 };
 
-const MockTestResults = ({ onExit, onReview, onPracticeMistakes }) => {
+const MockTestResults = ({ onExit, onReview, onPracticeMistakes, onOpenHistory }) => {
     const { questions, resultSummary, attemptMeta } = useMockTest();
 
     const resolvedTrack = resolveCoreSectionTrack({ questions, attemptMeta });
@@ -394,12 +395,37 @@ const MockTestResults = ({ onExit, onReview, onPracticeMistakes }) => {
         return list;
     }, [questions, summary?.perQuestionResult]);
 
+    const outcomeItems = React.useMemo(() => (
+        (questions || []).map((question, index) => {
+            const uid = String(question?.question_uid || "").trim();
+            const result = summary?.perQuestionResult?.[uid] || {};
+            const answerRecord = result.answerRecord
+                || (question ? AnswerService.getAnswerForQuestion(question) : null);
+            const status = result.status
+                || (result.excluded ? "excluded" : result.correct ? "correct" : result.answered ? "incorrect" : "unanswered");
+            return {
+                questionUid: uid,
+                label: formatQuestionLabel(result, index),
+                type: result.type || answerRecord?.type || question?.type || "MCQ",
+                status,
+                scoreDelta: result.scoreDelta ?? 0,
+                timeSpentSeconds: result.timeSpentSeconds ?? 0,
+                userResponse: result.response,
+                answerRecord,
+                question,
+                title: question?.title || "",
+                subjectLabel: question?.subjectLabel || question?.subject || "",
+                subtopicLabel: question?.subtopics?.[0]?.label || "",
+            };
+        })
+    ), [questions, summary?.perQuestionResult]);
+
     return (
         <div className="mocktest-root flex min-h-[100dvh] w-full flex-col items-center bg-gray-50 px-4 py-6 text-gray-800">
             <div className="w-full max-w-5xl rounded-xl border border-gray-200 bg-white p-5 shadow-lg">
                 <h2 className="mb-1 text-center text-2xl font-bold text-[#125B9A]">Exam Submitted Successfully</h2>
                 <p className="mb-5 border-b pb-4 text-center text-sm text-gray-500">
-                    Your responses have been evaluated. Review mode is available below.
+                    Your responses have been evaluated. Review your answers and solutions directly below or switch to exam review mode.
                 </p>
 
                 <div className="mb-5 grid grid-cols-3 gap-2 md:grid-cols-6">
@@ -442,9 +468,18 @@ const MockTestResults = ({ onExit, onReview, onPracticeMistakes }) => {
 
                 <TimeDistributionSummary questions={questions} summary={summary} />
 
+                <MockOutcomeBreakdown items={outcomeItems} />
+
                 <StructuredReviewSection questions={questions} summary={summary} attemptMeta={attemptMeta} />
 
-                <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <p
+                    data-testid="mock-solved-reassurance"
+                    className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-center text-xs text-slate-600 text-pretty"
+                >
+                    Saved to <span className="font-semibold text-[#125B9A]">Mock History</span> — revisit full question-by-question analysis anytime from Home or Insights. Only <span className="font-semibold text-emerald-700">Correct</span> answers count toward your Solved count; incorrect and unanswered items remain <span className="font-semibold text-slate-800">Unsolved</span>.
+                </p>
+
+                <div className="mt-4 flex flex-wrap justify-center gap-3">
                     <button
                         type="button"
                         onClick={onReview}
@@ -461,6 +496,16 @@ const MockTestResults = ({ onExit, onReview, onPracticeMistakes }) => {
                             Practice Missed ({missedQuestions.length})
                         </button>
                     )}
+                    {typeof onOpenHistory === "function" && (
+                        <button
+                            type="button"
+                            data-testid="mock-results-history-btn"
+                            onClick={onOpenHistory}
+                            className="rounded-lg border border-sky-200 bg-sky-50 px-6 py-3 font-bold text-[#125B9A] shadow-sm transition-all hover:bg-sky-100"
+                        >
+                            View in Mock History
+                        </button>
+                    )}
                     <button
                         type="button"
                         onClick={onExit}
@@ -474,5 +519,11 @@ const MockTestResults = ({ onExit, onReview, onPracticeMistakes }) => {
     );
 };
 
-export { generatePerformanceAnalysis, StructuredReviewSection };
+export {
+    formatQuestionLabel,
+    generatePerformanceAnalysis,
+    SectionSummaryCard,
+    StructuredReviewSection,
+    TimeDistributionSummary,
+};
 export default MockTestResults;

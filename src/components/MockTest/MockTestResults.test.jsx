@@ -3,7 +3,7 @@
  */
 import React from "react";
 import { describe, test, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import MockTestResults, {
   generatePerformanceAnalysis,
   StructuredReviewSection,
@@ -249,5 +249,126 @@ describe("MockTestResults component", () => {
 
     expect(screen.getByText("Exam Submitted Successfully")).toBeTruthy();
     expect(screen.getByText("Structured Performance Diagnostic")).toBeTruthy();
+  });
+
+  test("renders inline Question-by-Question Review tabs, answers, expandable solution, and solved reassurance", () => {
+    const onPracticeMistakes = vi.fn();
+    renderResults(
+      {
+        questions: [
+          {
+            question_uid: "ga:1",
+            subject: "General Aptitude",
+            subjectSlug: "ga",
+            subjectLabel: "General Aptitude",
+            question: "<p>GA Stem Question 1</p>",
+            options: [{ label: "A", html: "Choice A" }, { label: "B", html: "Choice B" }],
+            detailed_solution: { markdown: "Step 1: GA explanation." },
+            subtopics: [{ label: "Numerical Ability" }],
+          },
+          {
+            question_uid: "pp:me:2024:q1",
+            subject: "Thermodynamics",
+            subjectSlug: "me-thermo",
+            subjectLabel: "Thermodynamics",
+            track: "me",
+            question: "<p>First Law Stem</p>",
+            options: [{ label: "A", html: "Opt A" }, { label: "B", html: "Opt B" }],
+            detailed_solution: { markdown: "Apply dQ = dU + dW." },
+            subtopics: [{ label: "First Law" }],
+          },
+          {
+            question_uid: "pp:me:2024:q2",
+            subject: "Thermodynamics",
+            subjectSlug: "me-thermo",
+            subjectLabel: "Thermodynamics",
+            track: "me",
+            question: "<p>Skipped Second Law Stem</p>",
+            subtopics: [{ label: "Entropy" }],
+          },
+        ],
+        resultSummary: {
+          attempted: 2,
+          correct: 1,
+          incorrect: 1,
+          unanswered: 1,
+          bonus: 0,
+          score: 0.67,
+          maxScore: 5,
+          timeAnalysis: { totalSeconds: 180, averageSeconds: 60, slowQuestionCount: 0, slowThresholdSeconds: 180 },
+          sectionSummary: {
+            GA: { total: 1, attempted: 1, correct: 1, incorrect: 0, unanswered: 0, bonus: 0, score: 1, maxScore: 1 },
+            CS: { total: 2, attempted: 1, correct: 0, incorrect: 1, unanswered: 1, bonus: 0, score: -0.33, maxScore: 4 },
+          },
+          perQuestionResult: {
+            "ga:1": {
+              correct: true,
+              answered: true,
+              status: "correct",
+              type: "MCQ",
+              response: "A",
+              answerRecord: { type: "MCQ", answer: "A" },
+              scoreDelta: 1,
+              timeSpentSeconds: 60,
+            },
+            "pp:me:2024:q1": {
+              correct: false,
+              answered: true,
+              status: "incorrect",
+              type: "MCQ",
+              response: "B",
+              answerRecord: { type: "MCQ", answer: "A" },
+              scoreDelta: -0.33,
+              timeSpentSeconds: 90,
+            },
+            "pp:me:2024:q2": {
+              correct: false,
+              answered: false,
+              status: "unanswered",
+              type: "NAT",
+              response: "",
+              answerRecord: { type: "NAT", answer: "42" },
+              scoreDelta: 0,
+              timeSpentSeconds: 30,
+            },
+          },
+        },
+      },
+      { onPracticeMistakes }
+    );
+
+    expect(screen.getByTestId("mock-outcome-breakdown")).toBeTruthy();
+    expect(screen.getByTestId("mock-solved-reassurance").textContent).toContain("Unsolved");
+
+    // Defaults to Incorrect tab when incorrect > 0
+    expect(screen.getByTestId("outcome-row-pp:me:2024:q1")).toBeTruthy();
+    expect(screen.queryByTestId("outcome-row-ga:1")).toBeNull();
+    expect(screen.getByText(/First Law Stem/)).toBeTruthy();
+
+    // Expand wrong question to inspect solution inline without re-entering test
+    fireEvent.click(screen.getByRole("button", { name: /View Question & Solution/i }));
+    expect(screen.getByText(/Apply dQ = dU \+ dW\./)).toBeTruthy();
+
+    // Switch to Unanswered and Correct tabs
+    fireEvent.click(screen.getByTestId("outcome-tab-unanswered"));
+    expect(screen.getByTestId("outcome-row-pp:me:2024:q2")).toBeTruthy();
+    expect(screen.getByText(/42/)).toBeTruthy();
+
+    fireEvent.click(screen.getByTestId("outcome-tab-correct"));
+    expect(screen.getByTestId("outcome-row-ga:1")).toBeTruthy();
+
+    // Practice Missed passes both incorrect and unanswered UIDs
+    fireEvent.click(screen.getByRole("button", { name: /Practice Missed \(2\)/i }));
+    expect(onPracticeMistakes).toHaveBeenCalledWith(["pp:me:2024:q1", "pp:me:2024:q2"]);
+  });
+
+  test("renders View in Mock History button when onOpenHistory is provided", () => {
+    const onOpenHistory = vi.fn();
+    renderResults({}, { onOpenHistory });
+
+    const historyBtn = screen.getByTestId("mock-results-history-btn");
+    expect(historyBtn.textContent).toContain("View in Mock History");
+    fireEvent.click(historyBtn);
+    expect(onOpenHistory).toHaveBeenCalledTimes(1);
   });
 });

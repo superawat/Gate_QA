@@ -387,5 +387,114 @@ describe("Mock Test Two-Section Invariant & Custom Builder", () => {
             expect.arrayContaining(["cpu-scheduling", "deadlock", "virtual-memory"])
         );
     });
+
+    it("renders Reset to All and Incorrect Only controls and dispatches their handlers", async () => {
+        const MockTestSetup = (await import("./MockTestSetup")).default;
+        const onBulkToggleTrackSubjects = vi.fn();
+        const onPatchState = vi.fn();
+        render(
+            <MockTestSetup
+                kind={{ id: "custom", title: "Custom Exam" }}
+                setupState={{
+                    enabledTracks: ["cse"],
+                    includeGeneralAptitude: true,
+                    solvedFilter: "unsolved",
+                    selectedSubjects: ["os"],
+                    selectedSubtopics: [],
+                    selectedTypes: ["MCQ", "MSQ", "NAT"],
+                    customCount: 25,
+                    minYear: 2000,
+                    maxYear: 2025,
+                }}
+                subjects={[
+                    { slug: "os", label: "Operating System", count: 10 },
+                    { slug: "ga", label: "General Aptitude", count: 5 },
+                ]}
+                structuredSubtopics={{}}
+                availability={{ canStart: true, availableSummary: "15" }}
+                livePreview={{ total: 15, gaCount: 5, csCount: 10 }}
+                incorrectCount={3}
+                onToggleTrack={vi.fn()}
+                onToggleGeneralAptitude={vi.fn()}
+                onBulkToggleTrackSubjects={onBulkToggleTrackSubjects}
+                onPatchState={onPatchState}
+                onToggleSelection={vi.fn()}
+                onToggleSubtopic={vi.fn()}
+                onSetExpandedSubject={vi.fn()}
+                onBulkToggleSubtopics={vi.fn()}
+                onStart={vi.fn()}
+            />
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: /^Reset to All$/i }));
+        expect(onBulkToggleTrackSubjects).toHaveBeenCalledWith("cse", ["os"], false);
+
+        fireEvent.click(screen.getByTestId("solved-filter-incorrect-only"));
+        expect(onPatchState).toHaveBeenCalledWith({ solvedFilter: "incorrect_only" });
+        expect(screen.getByText(/Includes solved status saved from both Practice and Past Mock Tests/i)).toBeTruthy();
+    });
+
+    it("spans expanded SubjectHierarchyCard across 2 columns, shows Select a category amber Aptitude badge, and offers 1-click Use all available button", async () => {
+        const MockTestSetup = (await import("./MockTestSetup")).default;
+        const onPatchState = vi.fn();
+        const onBack = vi.fn();
+        render(
+            <MockTestSetup
+                kind={{ id: "custom", title: "Custom Exam" }}
+                setupState={{
+                    enabledTracks: ["cse"],
+                    includeGeneralAptitude: true,
+                    selectedSubjects: [],
+                    selectedSubtopics: [],
+                    selectedTypes: ["MCQ", "MSQ", "NAT"],
+                    customCount: 25,
+                    minYear: 2000,
+                    maxYear: 2025,
+                }}
+                subjects={[
+                    { slug: "os", label: "Operating System", count: 10 },
+                    { slug: "ga", label: "General Aptitude", count: 5 },
+                ]}
+                structuredSubtopics={{
+                    os: [{ slug: "deadlock", label: "Deadlock" }],
+                }}
+                availability={{
+                    canStart: false,
+                    availableSummary: "12",
+                    message: "Only 12 matching questions available.",
+                }}
+                livePreview={{ total: 12, gaCount: 2, csCount: 10 }}
+                onBack={onBack}
+                onToggleTrack={vi.fn()}
+                onToggleGeneralAptitude={vi.fn()}
+                onBulkToggleTrackSubjects={vi.fn()}
+                onPatchState={onPatchState}
+                onToggleSelection={vi.fn()}
+                onToggleSubtopic={vi.fn()}
+                onSetExpandedSubject={vi.fn()}
+                onBulkToggleSubtopics={vi.fn()}
+                onStart={vi.fn()}
+            />
+        );
+
+        // Amber Aptitude badge when active with 0 categories selected
+        const aptBadge = screen.getByTestId("aptitude-track-status-badge");
+        expect(aptBadge.textContent).toBe("Select a category");
+
+        // Expanding a subject gives its card sm:col-span-2
+        fireEvent.click(screen.getByRole("button", { name: /show operating system topics/i }));
+        const osCard = screen.getByRole("button", { name: /hide operating system topics/i }).closest("div.rounded-lg");
+        expect(osCard.className).toContain("sm:col-span-2");
+
+        // Top-header compact Modes button triggers onBack
+        fireEvent.click(screen.getByTestId("mock-setup-top-back"));
+        expect(onBack).toHaveBeenCalledTimes(1);
+
+        // 1-click "Use all 12" adjusts customCount to livePreview.total
+        const useAllBtn = screen.getByTestId("mock-setup-use-all-available");
+        expect(useAllBtn.textContent).toContain("Use all 12");
+        fireEvent.click(useAllBtn);
+        expect(onPatchState).toHaveBeenCalledWith({ customCount: 12 });
+    });
 });
 

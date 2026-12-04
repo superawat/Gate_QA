@@ -5,6 +5,7 @@ import {
     formatExpectedAnswer,
     formatMockResponse,
     formatMockTimeSpent,
+    getNegativeMarksForQuestion,
     isMockAutoAwardType,
 } from "../../utils/mockTest";
 import { normalizeHtmlAssetUrls } from "../../utils/htmlAssets";
@@ -195,8 +196,11 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
         [currentQuestion, effectiveType, reviewResult?.answerRecord]
     );
     const typeLabel = formatQuestionTypeLabel(effectiveType);
-    const marks = Number(currentQuestionMeta?.marks || 0);
-    const negativeMarks = formatNegativeMarks(currentQuestionMeta?.negativeMarks);
+    const marks = Number(currentQuestionMeta?.marks || currentQuestion?.marks || 0);
+    const resolvedNegativeMarks = currentQuestionMeta?.negativeMarks != null
+        ? currentQuestionMeta.negativeMarks
+        : getNegativeMarksForQuestion(effectiveType, marks);
+    const negativeMarks = formatNegativeMarks(resolvedNegativeMarks);
     const isNAT = effectiveType === "NAT";
     const isMultiNAT = effectiveType === "MULTI_NAT" || effectiveType === "MULTI_BLANK_NAT";
     const blankCount = useMemo(() => {

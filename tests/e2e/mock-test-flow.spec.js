@@ -95,3 +95,57 @@ test("insights page loads from the landing CTA", async ({ page }) => {
     timeout: 15000,
   });
 });
+
+test("custom builder flow: submit shows outcome breakdown, home persists latest mock card, and supports exam review and practice missed", async ({ page }) => {
+  await openMockPortal(page);
+  await page.getByTestId("mock-portal-option-custom").click();
+  await page.getByTestId("mock-portal-continue").click();
+
+  await expect(page.getByRole("heading", { name: /mock test setup/i })).toBeVisible({ timeout: 15000 });
+
+  // Verify Special Aptitude is disabled by default while General Aptitude is checked
+  await expect(page.getByTestId("mock-toggle-special-aptitude")).not.toBeChecked();
+  await expect(page.getByRole("checkbox", { name: "General Aptitude" })).toBeChecked();
+
+  const countInput = page.locator('input[type="number"][max="65"]');
+  await countInput.fill("3");
+  await countInput.blur();
+
+  const startButton = page.getByRole("button", { name: /start mock/i });
+  await expect(startButton).toBeEnabled({ timeout: 15000 });
+  await startButton.click();
+
+  await expect(page).toHaveURL(/\/mock\?stage=exam/, { timeout: 30000 });
+  await expect(page.getByTestId("mock-submit-button")).toBeVisible({ timeout: 15000 });
+
+  await page.getByTestId("mock-submit-button").click();
+  await page.locator(".mocktest-submit-modal").getByRole("button", { name: /^Submit$/ }).click();
+
+  // Inline outcome breakdown & Solved reassurance render immediately on Results
+  await expect(page.getByTestId("mock-outcome-breakdown")).toBeVisible({ timeout: 15000 });
+  await expect(page.getByTestId("mock-solved-reassurance")).toBeVisible();
+  await expect(page.getByTestId("outcome-tab-unanswered")).toBeVisible();
+
+  await page.getByRole("button", { name: /return to dashboard/i }).click();
+  await expect(page).toHaveURL(/\/$/, { timeout: 15000 });
+
+  // Home page displays Latest Mock Test Analysis card with History + Practice Missed
+  await expect(page.getByTestId("home-latest-mock-card")).toBeVisible({ timeout: 15000 });
+  await expect(page.getByTestId("home-latest-mock-practice-missed")).toBeVisible();
+
+  // Full Analysis navigates to Insights -> Mock History with Review in Exam View
+  await page.getByTestId("home-latest-mock-analysis").click();
+  await expect(page).toHaveURL(/\/insights\?tab=mock-history/, { timeout: 15000 });
+
+  const reviewExamBtn = page.locator('[data-testid^="history-review-exam-"]').first();
+  await expect(reviewExamBtn).toBeVisible({ timeout: 15000 });
+  await reviewExamBtn.click();
+  await expect(page).toHaveURL(/\/mock\?stage=review/, { timeout: 15000 });
+  await expect(page.getByTestId("mock-timer-value")).toBeVisible({ timeout: 15000 });
+
+  // Return Home and verify Practice Missed launches /practice/question/:uid
+  await page.goto(appPath("/"));
+  await expect(page.getByTestId("home-latest-mock-practice-missed")).toBeVisible({ timeout: 15000 });
+  await page.getByTestId("home-latest-mock-practice-missed").click();
+  await expect(page).toHaveURL(/\/practice\/question\//, { timeout: 15000 });
+});

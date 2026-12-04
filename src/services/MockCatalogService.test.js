@@ -3,7 +3,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { MockCatalogService } from "./MockCatalogService";
 
 describe("MockCatalogService", () => {
@@ -163,6 +163,49 @@ describe("MockCatalogService", () => {
       const answerRecord = { type: detail.answer_meta?.type || q.type, answer: detail.answer_meta?.answer };
       const hydratedResult = validateMockQuestionForPool({ question: hydrated, questionMeta: qMeta, answerRecord });
       expect(hydratedResult.valid).toBe(true);
+    }
+  });
+
+  test("populates negativeMarks on EC/EE/ME/CE branch catalog metadata", async () => {
+    const originalFetch = global.fetch;
+    const originalWindow = globalThis.window;
+    globalThis.window = {
+      localStorage: {
+        getItem: (key) => (key === "gateqa_selected_branches" ? JSON.stringify(["me"]) : null),
+      },
+    };
+    global.fetch = vi.fn(async (url) => {
+      const urlStr = String(url);
+      if (urlStr.includes("data/me/search-index.json")) {
+        return {
+          ok: true,
+          json: async () => ({
+            yearSets: [{ key: "me-2024-s1", identity: "me:2024:set-1", track: "me", year: 2024, set: 1 }],
+            questions: [
+              { question_uid: "pp:me:2024:q1", subjectSlug: "ga", yearSetKey: "me-2024-s1", type: "MCQ", marks: 1 },
+              { question_uid: "pp:me:2024:q12", subjectSlug: "me-thermodynamics", yearSetKey: "me-2024-s1", type: "MCQ", marks: 2 },
+              { question_uid: "pp:me:2024:q15", subjectSlug: "me-thermodynamics", yearSetKey: "me-2024-s1", type: "MSQ", marks: 2 },
+              { question_uid: "pp:me:2024:q20", subjectSlug: "me-thermodynamics", yearSetKey: "me-2024-s1", type: "NAT", marks: 2 },
+            ],
+          }),
+        };
+      }
+      return { ok: false, status: 404, json: async () => ({}) };
+    });
+
+    try {
+      const catalog = await MockCatalogService.init({ force: true });
+      expect(catalog.byQuestionUid["pp:me:2024:q1"].negativeMarks).toBeCloseTo(1 / 3, 5);
+      expect(catalog.byQuestionUid["pp:me:2024:q12"].negativeMarks).toBeCloseTo(2 / 3, 5);
+      expect(catalog.byQuestionUid["pp:me:2024:q15"].negativeMarks).toBe(0);
+      expect(catalog.byQuestionUid["pp:me:2024:q20"].negativeMarks).toBe(0);
+    } finally {
+      global.fetch = originalFetch;
+      if (originalWindow === undefined) {
+        delete globalThis.window;
+      } else {
+        globalThis.window = originalWindow;
+      }
     }
   });
 });
