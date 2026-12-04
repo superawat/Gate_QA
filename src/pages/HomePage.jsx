@@ -114,7 +114,7 @@ const LatestMockAnalysisBanner = ({ attempt, onOpenMockHistory }) => {
     <section
       aria-label="Latest mock test analysis"
       data-testid="home-latest-mock-card"
-      className="mb-4 rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-4 py-3 shadow-[var(--shadow-soft)]"
+      className="home-latest-mock-card"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 flex-1">
@@ -539,13 +539,6 @@ const HomePage = ({
             </div>
           </div>
 
-          {mockModeEnabled !== false && latestMockAttempt ? (
-            <LatestMockAnalysisBanner
-              attempt={latestMockAttempt}
-              onOpenMockHistory={onOpenMockHistory}
-            />
-          ) : null}
-
           {parsedQuote?.text ? (
             <aside
               className="home-quote-banner md:hidden"
@@ -569,6 +562,13 @@ const HomePage = ({
               streakFreezeDates={activity?.streakFreeze?.consumedDates || []}
             />
           </section>
+
+          {mockModeEnabled !== false && latestMockAttempt ? (
+            <LatestMockAnalysisBanner
+              attempt={latestMockAttempt}
+              onOpenMockHistory={onOpenMockHistory}
+            />
+          ) : null}
         </div>
       </PageShell>
     </>

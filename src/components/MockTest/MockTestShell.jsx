@@ -38,6 +38,7 @@ import {
 } from "../../utils/practiceProgress";
 import { sampleSubjectStratifiedQuestions } from "../../utils/mockSampling";
 import MockCatalogLoaderCard from "../Loaders/MockCatalogLoaderCard";
+import LoadingState from "../Loaders/LoadingState";
 import CalculatorWidget from "../Calculator/CalculatorWidget";
 import MockTestHeader from "./MockTestHeader";
 import MockTestQuestion from "./MockTestQuestion";
@@ -2216,9 +2217,15 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
 
     if (historyReviewLoading) {
         return renderPreExamShell(
-            <div className="mx-auto my-auto flex max-w-md flex-col items-center rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm">
-                <p className="text-sm font-bold text-slate-900">Loading saved mock review...</p>
-                <p className="mt-1 text-xs text-slate-500">Restoring your responses and questions.</p>
+            <div className="flex min-h-[60vh] w-full flex-1 items-center justify-center p-6">
+                <LoadingState
+                    label="Loading saved mock review..."
+                    sublabel="Restoring your responses and questions."
+                    ariaLabel="Loading saved mock review"
+                    size="lg"
+                    theme="light"
+                    textClassName="text-sm font-semibold text-[#4f6276] dark:text-slate-400"
+                />
             </div>
         );
     }

@@ -485,7 +485,7 @@ describe("HomePage", () => {
       return <div data-testid="home-route-probe">{loc.pathname}</div>;
     };
 
-    render(
+    const { container } = render(
       <MemoryRouter initialEntries={["/"]}>
         <LocationProbe />
         <Routes>
@@ -515,6 +515,13 @@ describe("HomePage", () => {
     expect(card).toBeTruthy();
     expect(within(card).getByText("Custom Builder — Algorithms Mix")).toBeTruthy();
     expect(within(card).getByText(/Score 12 \/ 20/)).toBeTruthy();
+
+    // Card must sit below the Practice Map (activity heatmap) on the dashboard.
+    const heatmap = screen.getByLabelText("Practice map heatmap");
+    expect(
+      heatmap.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(container.querySelector(".home-latest-mock-card")).toBe(card);
 
     fireEvent.click(screen.getByTestId("home-latest-mock-analysis"));
     expect(onOpenMockHistory).toHaveBeenCalledWith("attempt-123");
