@@ -396,8 +396,8 @@ export default function TrackerPage() {
     setStore(nextStore);
   }, [activeTrack]);
 
-  const handleConfirmReset = useCallback((nodeId) => {
-    const nextStore = resetTopicManualProgress(activeTrack, nodeId);
+  const handleConfirmReset = useCallback((nodeId, childNodeIds) => {
+    const nextStore = resetTopicManualProgress(activeTrack, nodeId, childNodeIds);
     setStore(nextStore);
   }, [activeTrack]);
 

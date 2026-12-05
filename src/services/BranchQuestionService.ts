@@ -1,4 +1,4 @@
-import { EXAM_TRACKS } from "../utils/examTrack";
+import { buildTrackYearSetKey, EXAM_TRACKS } from "../utils/examTrack";
 import type { QuestionRow, StructuredTags } from "../types";
 
 const baseUrl = () => (
@@ -192,14 +192,23 @@ export class BranchQuestionService {
       minYear: data.minYear || 2001,
       maxYear: data.maxYear || 2026,
       years: (data.years || []).map((y: any) => String(y)),
-      yearSets: (data.yearSets || []).map((ys) => ({
-        key: ys.key,
-        identity: ys.identity,
-        label: ys.label,
-        year: ys.year,
-        set: ys.set,
-        track,
-      })),
+      yearSets: (data.yearSets || []).map((ys) => {
+        const canonicalKey =
+          ys.yearSetIdentity ||
+          ys.identity ||
+          buildTrackYearSetKey(track, ys.year, ys.set, Boolean(ys.isAdditional)) ||
+          ys.key;
+        return {
+          key: canonicalKey,
+          legacyKey: ys.key,
+          identity: canonicalKey,
+          yearSetIdentity: canonicalKey,
+          label: ys.label,
+          year: ys.year,
+          set: ys.set,
+          track,
+        };
+      }),
       subjects: (data.subjects || []).map((s) => ({
         slug: s.slug,
         label: s.label,

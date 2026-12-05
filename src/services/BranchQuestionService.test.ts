@@ -92,4 +92,43 @@ describe("BranchQuestionService", () => {
     expect(hydrated?.options?.length).toBe(2);
     expect(hydrated?.detailed_solution).toContain("Diode equation");
   });
+
+  test("getStructuredTags emits canonical yearSet keys while preserving legacyKey", async () => {
+    BranchQuestionService.resetAll();
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        version: "ec-v1",
+        track: "ec",
+        questionCount: 1,
+        minYear: 2026,
+        maxYear: 2026,
+        years: [2026],
+        yearSets: [
+          { key: "ec-2026-s1", identity: "ec:2026:set-1", label: "2026 Set 1", year: 2026, set: 1, track: "ec" },
+        ],
+        subjects: [{ slug: "ec-networks", label: "Network Theory" }],
+        structuredSubtopics: {},
+        questions: [
+          {
+            question_uid: "ec:2026:set-1:q1",
+            year: 2026,
+            set: 1,
+            subjectSlug: "ec-networks",
+            subjectLabel: "Network Theory",
+            type: "MCQ",
+          },
+        ],
+      }),
+    });
+
+    await BranchQuestionService.init("ec");
+    const tags = BranchQuestionService.getStructuredTags("ec");
+    expect(tags.yearSets?.[0]).toMatchObject({
+      key: "ec:2026:set-1",
+      legacyKey: "ec-2026-s1",
+      yearSetIdentity: "ec:2026:set-1",
+      track: "ec",
+    });
+  });
 });

@@ -1436,7 +1436,22 @@ export async function syncUserData(userId, options = {}) {
 }
 
 /**
- * Merges theory status records with union completion rule.
+ * Returns the last-mutation timestamp of a theory record in epoch milliseconds.
+ * Records written before `updatedAt` existed fall back to `completedAt` (and then to 0).
+ */
+export function getTheoryRecordTimestamp(record) {
+  const raw = record?.updatedAt || record?.completedAt;
+  const time = raw ? new Date(raw).getTime() : 0;
+  return Number.isFinite(time) ? time : 0;
+}
+
+/**
+ * Merges theory status records with per-node Last-Write-Wins.
+ *
+ * Theory completion is reversible, so the merge must never re-apply a remote `true` over a newer
+ * local `false` (that is what made unchecks/resets snap back to 100% after a refresh).
+ * Ties are resolved in favour of the local record; missing local timestamps therefore keep the
+ * user's on-device state instead of discarding it.
  */
 export function mergeTrackerTheory(localTheory = {}, cloudTheory = {}) {
   const local = localTheory && typeof localTheory === "object" ? localTheory : {};
@@ -1451,17 +1466,18 @@ export function mergeTrackerTheory(localTheory = {}, cloudTheory = {}) {
     const l = local[topicId];
     const c = cloud[topicId];
 
-    if (l?.isCompleted && c?.isCompleted) {
-      const lTime = new Date(l.completedAt || 0).getTime();
-      const cTime = new Date(c.completedAt || 0).getTime();
-      merged[topicId] = lTime >= cTime ? l : c;
-    } else if (l?.isCompleted) {
-      merged[topicId] = l;
-    } else if (c?.isCompleted) {
+    if (!l) {
       merged[topicId] = c;
-    } else {
-      merged[topicId] = l || c;
+      continue;
     }
+    if (!c) {
+      merged[topicId] = l;
+      continue;
+    }
+
+    const localTime = getTheoryRecordTimestamp(l);
+    const cloudTime = getTheoryRecordTimestamp(c);
+    merged[topicId] = localTime >= cloudTime ? l : c;
   }
 
   return merged;

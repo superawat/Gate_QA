@@ -24,6 +24,7 @@ import {
     isDaQuestion as isDaQuestionByMetadata,
     isIsroQuestion as isIsroQuestionByMetadata,
     parseTrackYearSetKey,
+    resolveCanonicalYearSetKey,
     toLegacyYearSetKey,
     EXAM_TRACKS,
 } from '../utils/examTrack';
@@ -196,12 +197,13 @@ const mergeStructuredTags = (gateTags = {}, aptitudeTags = {}) => {
         ...(Array.isArray(aptitudeTags.questionTypes) ? aptitudeTags.questionTypes : []),
     ].map((type) => String(type || '').trim().toUpperCase()).filter(Boolean)));
 
-    const yearSets = [
+    const yearSetsByKey = new Map<string, any>();
+    [
         ...(Array.isArray(gateTags.yearSets) ? gateTags.yearSets : []),
         ...(Array.isArray(aptitudeTags.yearSets) ? aptitudeTags.yearSets : []),
-    ].map((entry) => {
+    ].forEach((entry) => {
         const rawKey = String(entry?.key || '').trim();
-        const parsedKey = parseTrackYearSetKey(rawKey) || parseTrackYearSetKey(entry?.yearSetIdentity);
+        const parsedKey = parseTrackYearSetKey(rawKey) || parseTrackYearSetKey(entry?.yearSetIdentity) || parseTrackYearSetKey(entry?.legacyKey);
         const entryTrack = String(entry?.track || parsedKey?.track || '').toLowerCase();
         const isIt = entryTrack === 'it'
             || entry?.paperScope === 'official_it'
@@ -217,16 +219,33 @@ const mergeStructuredTags = (gateTags = {}, aptitudeTags = {}) => {
         const isMe = entryTrack === 'me' || parsedKey?.track === 'me' || rawKey.startsWith('me-') || rawKey.startsWith('me:');
         const isCe = entryTrack === 'ce' || parsedKey?.track === 'ce' || rawKey.startsWith('ce-') || rawKey.startsWith('ce:');
         const track = isEc ? 'ec' : (isEe ? 'ee' : (isMe ? 'me' : (isCe ? 'ce' : (isIsro ? 'isro' : (isDa ? 'da' : (isIt ? 'it' : 'cse'))))));
-        const isAdditional = Boolean(entry?.isAdditional || entry?.paperScope === 'additional_ga' || rawKey.includes('additional'));
-        const identity = buildTrackYearSetKey(track, entry?.year, entry?.set, isAdditional) || rawKey;
-        return {
+        const isAdditional = Boolean(entry?.isAdditional || entry?.paperScope === 'additional_ga' || parsedKey?.isAdditional || rawKey.includes('additional'));
+        const identity = buildTrackYearSetKey(
+            track,
+            entry?.year ?? parsedKey?.year,
+            entry?.set ?? parsedKey?.set,
+            isAdditional
+        ) || parsedKey?.key || rawKey;
+        if (!identity) return;
+
+        const normalizedEntry = {
             ...entry,
             key: identity,
             yearSetIdentity: identity,
             isAdditional,
             track,
         };
-    }).filter((entry) => entry.key).sort((left, right) => {
+        const existing = yearSetsByKey.get(identity);
+        if (existing) {
+            // Same paper produced by multiple services: merge counts instead of rendering duplicate rows.
+            existing.count = Number(existing.count || 0) + Number(entry?.count || 0);
+            if (!existing.legacyKey && entry?.legacyKey) existing.legacyKey = entry.legacyKey;
+            return;
+        }
+        yearSetsByKey.set(identity, normalizedEntry);
+    });
+
+    const yearSets = Array.from(yearSetsByKey.values()).sort((left, right) => {
         const parsedLeft = parseTrackYearSetKey(left.key);
         const parsedRight = parseTrackYearSetKey(right.key);
         const yearDifference = Number(parsedRight?.year || 0) - Number(parsedLeft?.year || 0);
@@ -773,18 +792,23 @@ const mergeGaOverlayStructuredTags = (baseTags, gaOverlayTags, gaCount) => {
 
     const seenYearSets = new Set();
     const nextYearSets = [];
-    for (const ys of (base.yearSets || [])) {
-        const key = ys?.key || ys?.yearSetIdentity || ys?.identity;
-        if (!key || seenYearSets.has(key)) continue;
-        seenYearSets.add(key);
-        nextYearSets.push(ys);
-    }
-    for (const ys of (gaOverlayTags.yearSets || [])) {
-        const key = ys?.key || ys?.yearSetIdentity || ys?.identity;
-        if (!key || seenYearSets.has(key)) continue;
-        seenYearSets.add(key);
-        nextYearSets.push(ys);
-    }
+    const addYearSet = (ys) => {
+        const rawKey = String(ys?.key || ys?.yearSetIdentity || ys?.identity || '').trim();
+        // Compare on the canonical identity so a legacy `2026-s2` and a canonical
+        // `cse:2026:set-2` for the same paper collapse into a single row.
+        const canonicalKey = resolveCanonicalYearSetKey(ys);
+        if (!canonicalKey || seenYearSets.has(canonicalKey)) return;
+        seenYearSets.add(canonicalKey);
+        const legacyKey = ys?.legacyKey || (rawKey && rawKey !== canonicalKey ? rawKey : undefined);
+        nextYearSets.push({
+            ...ys,
+            key: canonicalKey,
+            yearSetIdentity: canonicalKey,
+            ...(legacyKey ? { legacyKey } : {}),
+        });
+    };
+    for (const ys of (base.yearSets || [])) addYearSet(ys);
+    for (const ys of (gaOverlayTags.yearSets || [])) addYearSet(ys);
 
     const hasBaseSpan = baseSubjects.length > 0 && Number.isFinite(Number(base.minYear)) && Number.isFinite(Number(base.maxYear));
     const minYear = hasBaseSpan

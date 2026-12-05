@@ -72,12 +72,20 @@ export interface UserTrackerPreferences {
   updatedAt: string;
 }
 
+export interface TheoryRecord {
+  isCompleted: boolean;
+  completedAt: string | null;
+  /**
+   * ISO timestamp of the last theory mutation for this node (check, uncheck or reset).
+   * Used by the cloud merge for last-write-wins conflict resolution. Optional because
+   * records written by older app versions do not carry it.
+   */
+  updatedAt?: string | null;
+}
+
 export interface UserTrackerStore {
   // Node ID -> Theory Status
-  theory: Record<string, {
-    isCompleted: boolean;
-    completedAt: string | null;
-  }>;
+  theory: Record<string, TheoryRecord>;
   
   // Node ID -> Append-only revision events (Local full history)
   revisions: Record<string, RevisionEvent[]>;
@@ -280,11 +288,12 @@ export const toggleTheoryStatus = (
   const nextCompleted = explicitValue !== undefined ? explicitValue : !current;
   const now = new Date().toISOString();
 
-  const nextTheory = {
+  const nextTheory: Record<string, TheoryRecord> = {
     ...store.theory,
     [nodeId]: {
       isCompleted: nextCompleted,
       completedAt: nextCompleted ? (store.theory[nodeId]?.completedAt || now) : null,
+      updatedAt: now,
     },
   };
 
@@ -294,6 +303,7 @@ export const toggleTheoryStatus = (
       nextTheory[childId] = {
         isCompleted: nextCompleted,
         completedAt: nextCompleted ? (nextTheory[childId]?.completedAt || now) : null,
+        updatedAt: now,
       };
     }
   }
@@ -309,6 +319,7 @@ export const toggleTheoryStatus = (
     nextTheory[parentTopicInfo.topicId] = {
       isCompleted: allSiblingsDone,
       completedAt: allSiblingsDone ? (nextTheory[parentTopicInfo.topicId]?.completedAt || now) : null,
+      updatedAt: now,
     };
   }
 
@@ -331,13 +342,14 @@ export const setSubjectTheoryStatus = (
 ): UserTrackerStore => {
   const store = loadTrackerStore(track);
   const now = new Date().toISOString();
-  const nextTheory = { ...store.theory };
+  const nextTheory: Record<string, TheoryRecord> = { ...store.theory };
 
   const allIds = [...topicIds, ...(allSubtopicIds || [])];
   for (const id of allIds) {
     nextTheory[id] = {
       isCompleted,
       completedAt: isCompleted ? (nextTheory[id]?.completedAt || now) : null,
+      updatedAt: now,
     };
   }
 
@@ -675,16 +687,31 @@ export const setCustomField = (
   return nextStore;
 };
 
-/** Reset topic or node manual progress (Theory, Notes, Revisions, Custom Fields) without touching practice data */
+/**
+ * Reset topic or node manual progress (Theory, Notes, Revisions, Custom Fields) without touching practice data.
+ *
+ * Theory keys are never deleted: a reset writes an explicit `isCompleted: false` tombstone with a
+ * fresh `updatedAt`, so the reset also wins the cloud last-write-wins merge instead of being
+ * resurrected by a stale `true` record.
+ */
 export const resetTopicManualProgress = (
   track: string,
-  nodeId: string
+  nodeId: string,
+  childNodeIds: string[] = []
 ): UserTrackerStore => {
   const store = loadTrackerStore(track);
   const now = new Date().toISOString();
 
-  const nextTheory = { ...store.theory };
-  delete nextTheory[nodeId];
+  const nextTheory: Record<string, TheoryRecord> = { ...store.theory };
+  const resetIds = [nodeId, ...(Array.isArray(childNodeIds) ? childNodeIds : [])];
+  for (const id of resetIds) {
+    if (!id) continue;
+    nextTheory[id] = {
+      isCompleted: false,
+      completedAt: null,
+      updatedAt: now,
+    };
+  }
 
   const nextNotes = { ...store.notes };
   if (nextNotes[nodeId]) {

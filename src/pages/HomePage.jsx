@@ -116,9 +116,9 @@ const LatestMockAnalysisBanner = ({ attempt, onOpenMockHistory }) => {
       data-testid="home-latest-mock-card"
       className="home-latest-mock-card"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
+      <div className="home-latest-mock-card__layout flex flex-wrap items-center justify-between gap-3">
+        <div className="home-latest-mock-card__content min-w-0 flex-1">
+          <div className="home-latest-mock-card__meta flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-sky-800 dark:border-sky-900/50 dark:bg-sky-950/40 dark:text-sky-300">
               <FaHistory className="text-[10px]" aria-hidden="true" />
               Latest Test Analysis
@@ -130,11 +130,11 @@ const LatestMockAnalysisBanner = ({ attempt, onOpenMockHistory }) => {
             ) : null}
           </div>
 
-          <div className="mt-1.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <h2 className="text-sm sm:text-base font-bold text-[color:var(--color-text)] text-balance">
+          <div className="home-latest-mock-card__summary mt-1.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <h2 className="home-latest-mock-card__title min-w-0 break-words text-sm sm:text-base font-bold text-[color:var(--color-text)] text-balance">
               {title}
             </h2>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold tabular-nums text-[color:var(--color-text-muted)]">
+            <div className="home-latest-mock-card__stats flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold tabular-nums text-[color:var(--color-text-muted)]">
               <span className="text-[color:var(--color-text)]">
                 Score {attempt.score ?? 0} / {attempt.maxScore ?? 0}
               </span>
@@ -155,7 +155,7 @@ const LatestMockAnalysisBanner = ({ attempt, onOpenMockHistory }) => {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="home-latest-mock-card__actions flex flex-wrap items-center gap-2">
           {missedUids.length > 0 && (
             inRouter ? (
               <RouterPracticeMissedButton

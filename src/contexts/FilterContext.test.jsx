@@ -2655,6 +2655,111 @@ describe('FilterContext', () => {
             expect(stdBookmarkRemovals).toContain('go:444720');
             expect(daBookmarkRemovals).toContain('da:2024:main:q1');
         });
+
+        test('deduplicates legacy QuestionService yearSets with canonical GA overlay yearSets and keeps YearFilter checkbox ticked on select', async () => {
+            writeAllGateGaEnabled(true);
+            window.history.replaceState({}, '', '/practice');
+
+            const originalGetStructuredTags = QuestionService.getStructuredTags.getMockImplementation();
+            const originalOverlayTags = gaOverlayMock.getStructuredTags.getMockImplementation();
+
+            QuestionService.getStructuredTags.mockReturnValue({
+                minYear: 2000,
+                maxYear: 2025,
+                subjects: [
+                    { slug: 'databases', label: 'Databases' },
+                    { slug: 'os', label: 'Operating System' },
+                ],
+                structuredSubtopics: {
+                    databases: [{ slug: 'schema-normalization', label: 'Schema Normalization' }],
+                    os: [{ slug: 'deadlock', label: 'Deadlock' }],
+                },
+                // Simulate a legacy-keyed yearSet producer alongside a canonical yearSetIdentity.
+                yearSets: [
+                    { key: '2024-s1', yearSetIdentity: 'cse:2024:set-1', year: 2024, set: 1, label: '2024 Set 1', track: 'cse', count: 65 },
+                ],
+                years: ['2024-s1'],
+            });
+            gaOverlayMock.getStructuredTags.mockReturnValue({
+                minYear: 2021,
+                maxYear: 2024,
+                subjects: [{ slug: 'ga', label: 'General Aptitude', count: gaOverlayMock.questions.length }],
+                topics: ['ga'],
+                structuredSubtopics: {
+                    ga: [
+                        { slug: 'analytical-aptitude', label: 'Analytical Aptitude' },
+                        { slug: 'quantitative-aptitude', label: 'Quantitative Aptitude' },
+                        { slug: 'verbal-aptitude', label: 'Verbal Aptitude' },
+                    ],
+                },
+                structuredTopics: { 'General Aptitude': ['Analytical Aptitude', 'Quantitative Aptitude', 'Verbal Aptitude'] },
+                questionTypes: ['MCQ', 'MSQ', 'NAT'],
+                yearSets: [
+                    { key: 'cse:2024:set-1', yearSetIdentity: 'cse:2024:set-1', year: 2024, set: 1, track: 'cse', label: '2024 Set 1', count: 10 },
+                    { key: 'ec:2024:set-1', year: 2024, set: 1, track: 'ec', label: '2024 Set 1', count: 1 },
+                ],
+                years: ['cse:2024:set-1', 'ec:2024:set-1'],
+            });
+
+            const YearFilterProbe = () => {
+                const { practiceStructuredTags, filters, practiceFilteredQuestions } = useFilterState();
+                return (
+                    <div>
+                        <div data-testid="rendered-year-keys">{(practiceStructuredTags?.yearSets || []).map((ys) => ys.key).join(',')}</div>
+                        <div data-testid="selected-year-sets">{filters.selectedYearSets.join(',')}</div>
+                        <div data-testid="practice-filtered-uids">{(practiceFilteredQuestions || []).map((q) => q.question_uid).join(',')}</div>
+                        <YearFilter />
+                    </div>
+                );
+            };
+
+            try {
+                const { getByTestId, queryByTestId } = renderWithRouter(
+                    <FilterProvider>
+                        <YearFilterProbe />
+                    </FilterProvider>
+                );
+
+                await waitFor(() => {
+                    expect(getByTestId('rendered-year-keys').textContent).toBe('cse:2024:set-1,ec:2024:set-1');
+                });
+
+                // Legacy duplicate `2024-s1` row is collapsed; only the canonical checkbox exists.
+                expect(queryByTestId('year-filter-2024-s1')).toBeNull();
+                const checkbox = getByTestId('year-filter-cse:2024:set-1');
+                expect(checkbox.checked).toBe(false);
+
+                // Selecting the checkbox filters questions, stores the canonical token, and ticks the same checkbox.
+                act(() => {
+                    fireEvent.click(checkbox);
+                });
+
+                await waitFor(() => {
+                    expect(getByTestId('selected-year-sets').textContent).toBe('cse:2024:set-1');
+                    expect(getByTestId('year-filter-cse:2024:set-1').checked).toBe(true);
+                    expect(getByTestId('practice-filtered-uids').textContent).toContain('go:444720');
+                    expect(getByTestId('practice-filtered-uids').textContent).not.toContain('go:2');
+                    expect(getByTestId('practice-filtered-uids').textContent).not.toContain('ec:2024:ga:q1');
+                });
+
+                // Clicking the ticked checkbox a second time deselects it cleanly.
+                act(() => {
+                    fireEvent.click(getByTestId('year-filter-cse:2024:set-1'));
+                });
+
+                await waitFor(() => {
+                    expect(getByTestId('selected-year-sets').textContent).toBe('');
+                    expect(getByTestId('year-filter-cse:2024:set-1').checked).toBe(false);
+                });
+            } finally {
+                if (originalGetStructuredTags) {
+                    QuestionService.getStructuredTags.mockImplementation(originalGetStructuredTags);
+                }
+                if (originalOverlayTags) {
+                    gaOverlayMock.getStructuredTags.mockImplementation(originalOverlayTags);
+                }
+            }
+        });
     });
 });
 

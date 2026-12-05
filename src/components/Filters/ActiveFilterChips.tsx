@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { useFilterState, useFilterActions } from '../../contexts/FilterContext';
 import { FaTimes } from 'react-icons/fa';
 import { QuestionService } from '../../services/QuestionService';
-import { formatTrackYearSetLabel, parseTrackYearSetKey } from '../../utils/examTrack';
+import { formatTrackYearSetLabel, parseTrackYearSetKey, resolveCanonicalYearSetKey } from '../../utils/examTrack';
 import { ALL_GATE_GA_BRANCHES } from '../../utils/allGateGaPreference';
 import type {
     FilterActionsShape,
@@ -47,10 +47,19 @@ const ActiveFilterChips = () => {
         [subjects]
     );
 
-    const yearSetByKey = useMemo(
-        () => new Map(yearSets.map((yearSet) => [yearSet.key, yearSet])),
-        [yearSets]
-    );
+    const yearSetByKey = useMemo(() => {
+        const map = new Map<string, any>();
+        yearSets.forEach((yearSet) => {
+            if (yearSet?.key) {
+                map.set(yearSet.key, yearSet);
+            }
+            const canonical = resolveCanonicalYearSetKey(yearSet);
+            if (canonical && !map.has(canonical)) {
+                map.set(canonical, yearSet);
+            }
+        });
+        return map;
+    }, [yearSets]);
 
     const subtopicLabelBySlug = useMemo(() => {
         const map = new Map<string, string>();
@@ -73,7 +82,10 @@ const ActiveFilterChips = () => {
         && selectedTypes.length < availableTypes.length;
 
     const removeYear = (yearSetKey: string) => {
-        updateFilters({ selectedYearSets: selectedYearSets.filter((y) => y !== yearSetKey) });
+        const targetCanonical = resolveCanonicalYearSetKey(yearSetKey);
+        updateFilters({
+            selectedYearSets: selectedYearSets.filter((y) => y !== yearSetKey && resolveCanonicalYearSetKey(y) !== targetCanonical),
+        });
     };
 
     const removeSubject = (subjectSlug: string) => {
@@ -144,7 +156,7 @@ const ActiveFilterChips = () => {
             )}
 
             {selectedYearSets.map((yearSetKey) => {
-                const yearMeta = yearSetByKey.get(yearSetKey);
+                const yearMeta = yearSetByKey.get(yearSetKey) || yearSetByKey.get(resolveCanonicalYearSetKey(yearSetKey));
                 const parsedKey = parseTrackYearSetKey(yearSetKey);
                 const trackToken = String(yearMeta?.track || parsedKey?.track || '').toLowerCase();
                 const isDa = trackToken === 'da';

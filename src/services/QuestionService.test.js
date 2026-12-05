@@ -1151,6 +1151,67 @@ D. $\\dfrac{80}{81}\\left ( 10^{n}-1 \\right )-\\dfrac{8}{9}n$</div>`,
           expect(question.tags).not.toContain("operating-system");
         });
       });
+
+      test("getStructuredTags emits canonical yearSet keys with legacyKey preserved and additional sets ordered last", () => {
+        QuestionService.questions = [
+          QuestionService.hydrateIndexedQuestion({
+            question_uid: "go:add-2024",
+            title: "GATE Civil 2024 | GA Question: 1",
+            subjectSlug: "ga",
+            subjectLabel: "General Aptitude",
+            year: 2024,
+            set: null,
+            yearSetKey: "2024-additional",
+            yearSetIdentity: "cse:2024:additional",
+            yearSetLabel: "2024 Additional Questions",
+            tags: ["gate2024-additional", "verbal-aptitude"],
+          }),
+          QuestionService.hydrateIndexedQuestion({
+            question_uid: "go:cse-2024-s1",
+            title: "GATE CSE 2024 | Set 1 | Question: 1",
+            subjectSlug: "algorithms",
+            subjectLabel: "Algorithms",
+            year: 2024,
+            set: 1,
+            yearSetKey: "2024-s1",
+            yearSetIdentity: "cse:2024:set-1",
+            yearSetLabel: "2024 Set 1",
+            tags: ["gatecse-2024-set1", "algorithms"],
+          }),
+          QuestionService.hydrateIndexedQuestion({
+            question_uid: "go:cse-2026-s2",
+            title: "GATE CSE 2026 | Set 2 | Question: 1",
+            subjectSlug: "algorithms",
+            subjectLabel: "Algorithms",
+            year: 2026,
+            set: 2,
+            yearSetKey: "2026-s2",
+            yearSetIdentity: "cse:2026:set-2",
+            yearSetLabel: "2026 Set 2",
+            tags: ["gatecse-2026-set2", "algorithms"],
+          }),
+        ];
+
+        const structured = QuestionService.getStructuredTags();
+        expect(structured.yearSets.map((ys) => ys.key)).toEqual([
+          "cse:2026:set-2",
+          "cse:2024:set-1",
+          "cse:2024:additional",
+        ]);
+        expect(structured.yearSets[0]).toMatchObject({
+          key: "cse:2026:set-2",
+          legacyKey: "2026-s2",
+          yearSetIdentity: "cse:2026:set-2",
+          track: "cse",
+        });
+        expect(structured.yearSets[2]).toMatchObject({
+          key: "cse:2024:additional",
+          legacyKey: "2024-additional",
+          yearSetIdentity: "cse:2024:additional",
+          isAdditional: true,
+          paperScope: "additional_ga",
+        });
+      });
     });
   });
 });

@@ -13,6 +13,7 @@ import {
   isItQuestion,
   normalizeExamTrack,
   parseTrackYearSetKey,
+  resolveCanonicalYearSetKey,
   toLegacyYearSetKey,
 } from "./examTrack";
 
@@ -283,5 +284,15 @@ describe("exam track identity", () => {
     expect(isBranchGaQuestion(cseTechQuestion)).toBe(false);
     expect(isBranchGaQuestion(null)).toBe(false);
     expect(isBranchGaQuestion({})).toBe(false);
+  });
+
+  test("resolves canonical year-set keys from strings and YearSetOption objects without cross-track drift", () => {
+    expect(resolveCanonicalYearSetKey("2026-s2")).toBe("cse:2026:set-2");
+    expect(resolveCanonicalYearSetKey("2024-additional")).toBe("cse:2024:additional");
+    expect(resolveCanonicalYearSetKey("it-2008-s0")).toBe("it:2008:set-0");
+    expect(resolveCanonicalYearSetKey("ec-2024-s1")).toBe("ec:2024:set-1");
+    expect(resolveCanonicalYearSetKey({ key: "2026-s2", legacyKey: "2026-s2", track: "cse" })).toBe("cse:2026:set-2");
+    expect(resolveCanonicalYearSetKey({ key: "2024-s1", track: "da" })).toBe("da:2024:set-1");
+    expect(resolveCanonicalYearSetKey({ key: "2024-s1", yearSetIdentity: "da:2024:set-1", track: "cse" })).toBe("da:2024:set-1");
   });
 });

@@ -59,7 +59,10 @@ export default function TrackerResetModal({
           <button
             type="button"
             onClick={() => {
-              onConfirmReset(topic.id);
+              const childNodeIds = Array.isArray(topic.subtopics)
+                ? topic.subtopics.map((subtopic) => subtopic.id).filter(Boolean)
+                : [];
+              onConfirmReset(topic.id, childNodeIds);
               onClose();
             }}
             className="px-4 py-2.5 min-h-[38px] rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-sm transition-colors"

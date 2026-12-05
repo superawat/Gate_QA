@@ -51,10 +51,14 @@ describe("trackerState", () => {
       const s1 = toggleTheoryStatus("cse", topicId);
       expect(s1.theory[topicId]?.isCompleted).toBe(true);
       expect(s1.theory[topicId]?.completedAt).toBeTruthy();
+      expect(s1.theory[topicId]?.updatedAt).toBeTruthy();
 
       const s2 = toggleTheoryStatus("cse", topicId);
       expect(s2.theory[topicId]?.isCompleted).toBe(false);
       expect(s2.theory[topicId]?.completedAt).toBeNull();
+      expect(s2.theory[topicId]?.updatedAt).toBeTruthy();
+      expect(new Date(s2.theory[topicId]!.updatedAt!).getTime())
+        .toBeGreaterThanOrEqual(new Date(s1.theory[topicId]!.updatedAt!).getTime());
     });
 
     it("bulk marks subject topics as theory complete", () => {
@@ -154,13 +158,21 @@ describe("trackerState", () => {
 
     it("resets manual topic progress without corrupting other state", () => {
       const topicId = "cse-coa-pipelining";
-      toggleTheoryStatus("cse", topicId, true);
+      const subtopicIds = ["cse-coa-pipelining-sub-1", "cse-coa-pipelining-sub-2"];
+      toggleTheoryStatus("cse", topicId, true)
+      setSubjectTheoryStatus("cse", [], true, subtopicIds);
       saveTopicNote("cse", topicId, "Hazard formulas");
       recordRevisionEvent("cse", topicId, { source: "manual" });
       setCustomField("cse", topicId, "priority", "High");
 
-      const resetStore = resetTopicManualProgress("cse", topicId);
-      expect(resetStore.theory[topicId]).toBeUndefined();
+      const resetStore = resetTopicManualProgress("cse", topicId, subtopicIds);
+      // Theory is tombstoned (never deleted) so the reset survives the cloud LWW merge.
+      expect(resetStore.theory[topicId]).toMatchObject({ isCompleted: false, completedAt: null });
+      expect(resetStore.theory[topicId]?.updatedAt).toBeTruthy();
+      subtopicIds.forEach((id) => {
+        expect(resetStore.theory[id]).toMatchObject({ isCompleted: false, completedAt: null });
+        expect(resetStore.theory[id]?.updatedAt).toBeTruthy();
+      });
       expect(resetStore.revisions[topicId]).toBeUndefined();
       expect(resetStore.customFields[topicId]).toBeUndefined();
       expect(resetStore.notes[topicId]?.isDeleted).toBe(true);

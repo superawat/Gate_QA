@@ -148,11 +148,11 @@ One row per user containing preparation tracker state (theory checkboxes, bounde
 | `countdown_display_mode` | `text` | **No** | `'hero'` | Display mode (`'hero'`, `'compact'`, `'hidden'`) |
 | `show_countdown_widget` | `boolean` | **No** | `true` | Whether the countdown widget is enabled |
 | `visible_columns` | `jsonb` | **No** | `'[]'::jsonb` | Enabled custom columns in hierarchical table |
-| `cse_theory` | `jsonb` | **No** | `'{}'::jsonb` | CSE Theory completion map `{ [nodeId]: { isCompleted, completedAt } }` |
+| `cse_theory` | `jsonb` | **No** | `'{}'::jsonb` | CSE Theory completion map `{ [nodeId]: { isCompleted, completedAt, updatedAt } }` (LWW per node, DEC-346) |
 | `cse_revisions` | `jsonb` | **No** | `'{}'::jsonb` | Bounded CSE revision summary map `{ [nodeId]: { lastRevisedAt, lastSessionAccuracy, totalRevisionCount } }` |
 | `cse_custom_fields` | `jsonb` | **No** | `'{}'::jsonb` | Custom column values per node `{ [nodeId]: { mock, mockCount, priority, marks, target, remarks } }` |
 | `cse_notes` | `jsonb` | **No** | `'{}'::jsonb` | Topic notes with LWW timestamp & `isDeleted` tombstone |
-| `da_theory` | `jsonb` | **No** | `'{}'::jsonb` | DA Theory completion map `{ [nodeId]: { isCompleted, completedAt } }` |
+| `da_theory` | `jsonb` | **No** | `'{}'::jsonb` | DA Theory completion map `{ [nodeId]: { isCompleted, completedAt, updatedAt } }` (LWW per node, DEC-346) |
 | `da_revisions` | `jsonb` | **No** | `'{}'::jsonb` | Bounded DA revision summary map `{ [nodeId]: { lastRevisedAt, lastSessionAccuracy, totalRevisionCount } }` |
 | `da_custom_fields` | `jsonb` | **No** | `'{}'::jsonb` | Custom column values per node `{ [nodeId]: { mock, mockCount, priority, marks, target, remarks } }` |
 | `da_notes` | `jsonb` | **No** | `'{}'::jsonb` | Topic notes with LWW timestamp & `isDeleted` tombstone |
@@ -279,7 +279,8 @@ The sync is single-flight: a user must not generate overlapping sync requests wh
 | Data | Rule |
 | --- | --- |
 | Bookmarks | Additive union of local and cloud bookmarks **minus** the union of tombstone removals: `(local ∪ cloud) \ (localRemovals ∪ cloudRemovals)` (DEC-111) |
-| Notes | Keep the longer note; equal-length notes use the newer timestamp |
+| Notes | Last-write-wins on `updatedAt`; deletion is a tombstone (`isDeleted: true`) |
+| Theory completion | Per-node last-write-wins on `updatedAt` (fallback `completedAt`), ties favour local. Unchecks and manual resets are timestamped tombstones, never resurrected by an older cloud `true` (DEC-346) |
 | Solved questions | Additive union of canonical string IDs; legacy object rows are recovered during sync |
 | Aptitude solved/bookmarked IDs | Additive union of solved IDs; bookmarks merged minus `aptitude_bookmark_removals` tombstones (DEC-111) |
 | GATE DA solved/bookmarked IDs | Additive union of solved IDs; bookmarks merged minus `da_bookmark_removals` tombstones (DEC-111) |

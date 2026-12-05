@@ -1086,21 +1086,57 @@ describe("cloudSyncManager - Snapshot & Full Sync Integration", () => {
     expect(desktopActivity.badges).toContain("25 attempts");
   });
 
-  describe("Preparation Tracker Union Merge & Sync Engine", () => {
-    test("merges theory completions with union rule", () => {
+  describe("Preparation Tracker Theory Last-Write-Wins Merge & Sync Engine", () => {
+    test("keeps a newer local uncheck instead of resurrecting the cloud completion", () => {
       const localTheory = {
-        "cse-os-deadlocks": { isCompleted: true, completedAt: "2026-08-01T10:00:00Z" },
-        "cse-os-scheduling": { isCompleted: false, completedAt: null },
+        "cse-os-scheduling": { isCompleted: false, completedAt: null, updatedAt: "2026-08-05T10:00:00Z" },
       };
       const cloudTheory = {
-        "cse-os-scheduling": { isCompleted: true, completedAt: "2026-08-02T10:00:00Z" },
-        "cse-os-memory": { isCompleted: true, completedAt: "2026-08-03T10:00:00Z" },
+        "cse-os-scheduling": { isCompleted: true, completedAt: "2026-08-02T10:00:00Z", updatedAt: "2026-08-02T10:00:00Z" },
+      };
+
+      const merged = mergeTrackerTheory(localTheory, cloudTheory);
+      expect(merged["cse-os-scheduling"].isCompleted).toBe(false);
+    });
+
+    test("accepts a newer cloud uncheck while still merging independent nodes", () => {
+      const localTheory = {
+        "cse-os-deadlocks": { isCompleted: true, completedAt: "2026-08-01T10:00:00Z", updatedAt: "2026-08-01T10:00:00Z" },
+        "cse-os-scheduling": { isCompleted: true, completedAt: "2026-08-02T10:00:00Z", updatedAt: "2026-08-02T10:00:00Z" },
+      };
+      const cloudTheory = {
+        "cse-os-scheduling": { isCompleted: false, completedAt: null, updatedAt: "2026-08-06T10:00:00Z" },
+        "cse-os-memory": { isCompleted: true, completedAt: "2026-08-03T10:00:00Z", updatedAt: "2026-08-03T10:00:00Z" },
       };
 
       const merged = mergeTrackerTheory(localTheory, cloudTheory);
       expect(merged["cse-os-deadlocks"].isCompleted).toBe(true);
-      expect(merged["cse-os-scheduling"].isCompleted).toBe(true);
+      expect(merged["cse-os-scheduling"].isCompleted).toBe(false);
       expect(merged["cse-os-memory"].isCompleted).toBe(true);
+    });
+
+    test("prefers the local record when both nodes carry the same timestamp", () => {
+      const timestamp = "2026-08-07T10:00:00Z";
+      const localTheory = { "cse-os-memory": { isCompleted: false, completedAt: null, updatedAt: timestamp } };
+      const cloudTheory = { "cse-os-memory": { isCompleted: true, completedAt: timestamp, updatedAt: timestamp } };
+
+      const merged = mergeTrackerTheory(localTheory, cloudTheory);
+      expect(merged["cse-os-memory"].isCompleted).toBe(false);
+    });
+
+    test("falls back to completedAt for legacy records that predate updatedAt", () => {
+      const localTheory = {
+        "cse-os-deadlocks": { isCompleted: true, completedAt: "2026-08-01T10:00:00Z" },
+        "cse-os-threads": { isCompleted: true, completedAt: "2026-08-09T10:00:00Z" },
+      };
+      const cloudTheory = {
+        "cse-os-deadlocks": { isCompleted: false, completedAt: "2026-08-04T10:00:00Z" },
+        "cse-os-threads": { isCompleted: false, completedAt: null },
+      };
+
+      const merged = mergeTrackerTheory(localTheory, cloudTheory);
+      expect(merged["cse-os-deadlocks"].isCompleted).toBe(false); // newer legacy uncheck wins
+      expect(merged["cse-os-threads"].isCompleted).toBe(true); // local legacy completion is not lost
     });
 
     test("merges topic notes using Last-Write-Wins (LWW) and respects deletion tombstones", () => {

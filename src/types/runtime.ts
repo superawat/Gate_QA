@@ -224,6 +224,7 @@ export interface YearSetOption {
   track?: 'cse' | 'da' | 'it' | 'isro' | 'ec' | 'ee' | 'me' | 'ce' | string;
   legacyKey?: string;
   yearSetIdentity?: string;
+  isAdditional?: boolean;
   hasItPaper?: boolean;
   paperScope?: string;
   [key: string]: unknown;

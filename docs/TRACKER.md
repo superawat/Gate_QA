@@ -432,6 +432,7 @@ export interface UserTrackerStore {
   theory: Record<string, {
     isCompleted: boolean;
     completedAt: string | null;
+    updatedAt?: string | null;  // last mutation (check/uncheck/reset) for LWW sync
   }>;
   
   // Node ID -> Append-only revision events (LOCAL ONLY: Full History)
@@ -481,13 +482,13 @@ export interface UserTrackerRow {
   visible_columns: string[];
   
   // CSE Syllabus State
-  cse_theory: Record<string, { isCompleted: boolean; completedAt: string | null }>;
+  cse_theory: Record<string, { isCompleted: boolean; completedAt: string | null; updatedAt?: string | null }>;
   cse_revisions: Record<string, SyncedRevisionSummary>;
   cse_custom_fields: Record<string, Record<string, string>>;
   cse_notes: Record<string, TopicNoteRecord>;
   
   // DA Syllabus State
-  da_theory: Record<string, { isCompleted: boolean; completedAt: string | null }>;
+  da_theory: Record<string, { isCompleted: boolean; completedAt: string | null; updatedAt?: string | null }>;
   da_revisions: Record<string, SyncedRevisionSummary>;
   da_custom_fields: Record<string, Record<string, string>>;
   da_notes: Record<string, TopicNoteRecord>;
@@ -506,8 +507,12 @@ export interface UserTrackerRow {
 ```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │ 1. THEORY STATUS                                                            │
-│    → Boolean OR (true wins). If marked complete on Device A, Device B sync  │
-│      will never revert it to unstudied.                                     │
+│    → Per-node Last-Write-Wins using theory[nodeId].updatedAt.               │
+│    → Every check, uncheck and reset stamps updatedAt, so an uncheck or      │
+│      manual reset is a first-class value that can beat an older cloud       │
+│      completion. (Never use a completion-wins union: theory is reversible.) │
+│    → Records written before updatedAt existed fall back to completedAt.     │
+│      Ties resolve in favour of the local record.                            │
 │                                                                             │
 │ 2. TOPIC NOTES                                                              │
 │    → Last-Write-Wins (LWW) using note.updatedAt.                            │
@@ -613,10 +618,10 @@ export interface UserTrackerRow {
 - [x] Revision counter increment/decrement and revised status toggling.
 - [x] Independent Mock checkbox and Mock Count steppers per node.
 - [x] Custom column values (`customFields`) set and persist properly.
-- [x] Conflict resolution: Boolean OR for theory, LWW + tombstone for notes.
+- [x] Conflict resolution: LWW + `updatedAt` for theory, LWW + tombstone for notes.
 - [x] `summarizeRevisionEvents()` produces deterministic `SyncedRevisionSummary`.
-- [x] 8/8 UI unit tests passing in `src/pages/TrackerPage.test.jsx`.
-- [x] 29/29 logic unit tests passing in `src/utils/trackerState.test.ts`.
+- [x] 16/16 UI unit tests passing in `src/pages/TrackerPage.test.jsx`.
+- [x] 35/35 logic unit tests passing in `src/utils/trackerState.test.ts` (includes the DEC-346 `updatedAt` and reset-tombstone regressions).
 
 ### 10.2 Revision History Stress Tests (Scale Validation) (Completed ✅)
 - [x] Local storage retains all 5,200 revision events without data loss.

@@ -247,7 +247,7 @@ describe("Historical CSE/IT Separation Regression Suite (2004-2008)", () => {
     }
   });
 
-  test("QuestionService.getStructuredTags produces separate CSE and IT yearSets with distinct keys", () => {
+  test("QuestionService.getStructuredTags produces separate CSE and IT yearSets with canonical keys", () => {
     const rawQuestions = [
       { question_uid: "test:cse2008", year: 2008, branch: "CSE", type: "MCQ", tags: ["gatecse-2008", "algorithms"] },
       { question_uid: "test:it2008", year: 2008, branch: "IT", paper_scope: "official_it", type: "MCQ", tags: ["gateit-2008", "algorithms"] },
@@ -259,7 +259,10 @@ describe("Historical CSE/IT Separation Regression Suite (2004-2008)", () => {
     expect(cse2008).toBeDefined();
     expect(it2008).toBeDefined();
     expect(cse2008.key).not.toBe(it2008.key);
-    expect(cse2008.key).toBe("2008-s0");
-    expect(it2008.key).toBe("it-2008-s0");
+    // Public keys are the canonical track-scoped identities; legacy paper keys are preserved.
+    expect(cse2008.key).toBe("cse:2008:set-0");
+    expect(it2008.key).toBe("it:2008:set-0");
+    expect(cse2008.legacyKey).toBe("2008-s0");
+    expect(it2008.legacyKey).toBe("it-2008-s0");
   });
 });

@@ -108,6 +108,34 @@ describe('YearFilter', () => {
         expect(updateFilters).toHaveBeenLastCalledWith({ selectedYearSets: ['it:2008:set-0'] });
     });
 
+    test('shows a tick for a legacy paper key when the canonical identity is selected and emits canonical tokens', () => {
+        filterState = {
+            structuredTags: {
+                yearSets: [
+                    { key: '2026-s2', legacyKey: '2026-s2', label: '2026 Set 2', year: 2026, set: 2, track: 'cse' },
+                    { key: '2024-s1', yearSetIdentity: 'da:2024:set-1', label: 'GATE DA 2024', year: 2024, set: 1, track: 'da' },
+                ],
+            },
+            filters: { selectedYearSets: ['cse:2026:set-2'] },
+        };
+
+        render(<YearFilter />);
+
+        // The legacy CSE row matches the canonically-stored selection and renders checked.
+        const cseCheckbox = screen.getByTestId('year-filter-2026-s2');
+        expect(cseCheckbox.checked).toBe(true);
+
+        // Clicking an unchecked legacy DA row emits its track-scoped canonical key.
+        const daCheckbox = screen.getByTestId('year-filter-2024-s1');
+        expect(daCheckbox.checked).toBe(false);
+        fireEvent.click(daCheckbox);
+        expect(updateFilters).toHaveBeenLastCalledWith({ selectedYearSets: ['cse:2026:set-2', 'da:2024:set-1'] });
+
+        // Clicking the checked legacy CSE row deselects the canonically-stored paper instead of re-adding it.
+        fireEvent.click(cseCheckbox);
+        expect(updateFilters).toHaveBeenLastCalledWith({ selectedYearSets: [] });
+    });
+
     test('renders EC, EE, ME, CE branch badges and prefers practiceStructuredTags when present', () => {
         filterState = {
             structuredTags: {

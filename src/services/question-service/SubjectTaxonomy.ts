@@ -1042,25 +1042,44 @@ export function getStructuredTags(this: IQuestionService): StructuredTags {
 
   this.questions.forEach((question) => {
     const exam = question.exam || this.extractExamMeta(question);
-    if (exam && exam.yearSetKey) {
-      const existing = yearSetMap.get(exam.yearSetKey);
+    if (exam && (exam.yearSetKey || exam.yearSetIdentity)) {
+      const rawYearSetKey = String(exam.yearSetKey || "");
+      const isIt = Boolean(
+        exam.paper === "IT" ||
+        exam.track === "it" ||
+        exam.paperScope === "official_it" ||
+        rawYearSetKey.startsWith("it-") ||
+        String(exam.yearSetIdentity || "").startsWith("it:")
+      );
+      const isAdditional = Boolean(
+        exam.isAdditional ||
+        exam.paperScope === "additional_ga" ||
+        rawYearSetKey.includes("additional") ||
+        String(exam.yearSetIdentity || "").includes("additional")
+      );
+      const track = isIt ? "it" : (exam.track || "cse");
+      const identity =
+        exam.yearSetIdentity ||
+        buildTrackYearSetKey(track, exam.year, exam.set, isAdditional) ||
+        rawYearSetKey;
+      const legacyKey =
+        rawYearSetKey ||
+        (isAdditional
+          ? `${exam.year}-additional`
+          : `${isIt ? "it-" : ""}${exam.year}-s${exam.set || 0}`);
+      const existing = yearSetMap.get(identity);
       if (!existing) {
-        const isIt = Boolean(
-          exam.paper === "IT" ||
-          exam.track === "it" ||
-          exam.paperScope === "official_it" ||
-          String(exam.yearSetKey).startsWith("it-")
-        );
-        const track = isIt ? "it" : (exam.track || "cse");
-        const identity = exam.yearSetIdentity || buildTrackYearSetKey(track, exam.year, exam.set);
-        yearSetMap.set(exam.yearSetKey, {
-          key: exam.yearSetKey,
+        yearSetMap.set(identity, {
+          // Canonical identity is the public key; the paper-style key is kept for display/back-compat.
+          key: identity,
+          legacyKey,
           track,
           yearSetIdentity: identity,
-          paperScope: isIt ? "official_it" : (exam.paperScope || "official_cse"),
+          isAdditional,
+          paperScope: isIt ? "official_it" : (exam.paperScope || (isAdditional ? "additional_ga" : "official_cse")),
           year: exam.year!,
-          set: exam.set || null,
-          label: exam.label || this.formatYearSetLabel(exam.yearSetKey),
+          set: isAdditional ? null : (exam.set || null),
+          label: exam.label || this.formatYearSetLabel(legacyKey),
           count: 1,
         });
       } else {
@@ -1127,6 +1146,9 @@ export function getStructuredTags(this: IQuestionService): StructuredTags {
   const yearSets = Array.from(yearSetMap.values()).sort((a, b) => {
     if (a.year !== b.year) {
       return b.year - a.year;
+    }
+    if (Boolean(a.isAdditional) !== Boolean(b.isAdditional)) {
+      return a.isAdditional ? 1 : -1;
     }
     const trackOrder: Record<string, number> = { cse: 0, it: 1, da: 2 };
     const trackA = trackOrder[a.track || ""] ?? 3;

@@ -62,6 +62,27 @@ test("subject filter updates result context", async ({ page }) => {
   await expect(subjectCheckbox).toBeChecked({ timeout: 8000 });
 });
 
+test("year filter deduplicates CSE rows, ticks selected checkbox, and preserves tick after reload", async ({ page }) => {
+  await page.goto(appPath("/practice"));
+  await waitForPracticeList(page);
+
+  const cseYearCheckbox = page.getByTestId("year-filter-cse:2026:set-2");
+  await expect(cseYearCheckbox).toBeVisible({ timeout: 15000 });
+  await expect(page.getByTestId("year-filter-2026-s2")).toHaveCount(0);
+  await expect(cseYearCheckbox).not.toBeChecked();
+
+  await cseYearCheckbox.click();
+  await expect(cseYearCheckbox).toBeChecked({ timeout: 8000 });
+  await expect(page).toHaveURL(/years=2026-s2/);
+
+  await page.reload();
+  await waitForPracticeList(page);
+  await expect(page.getByTestId("year-filter-cse:2026:set-2")).toBeChecked({ timeout: 15000 });
+
+  await page.getByTestId("year-filter-cse:2026:set-2").click();
+  await expect(page.getByTestId("year-filter-cse:2026:set-2")).not.toBeChecked({ timeout: 8000 });
+});
+
 test("search input filters and can be cleared", async ({ page }) => {
   await page.goto(appPath("/practice"));
   await waitForPracticeList(page);

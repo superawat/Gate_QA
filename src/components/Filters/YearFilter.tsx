@@ -1,6 +1,6 @@
 import React from 'react';
 import { useFilterState, useFilterActions } from '../../contexts/FilterContext';
-import { parseTrackYearSetKey } from '../../utils/examTrack';
+import { parseTrackYearSetKey, resolveCanonicalYearSetKey } from '../../utils/examTrack';
 import type { FilterActionsShape, FilterStateShape } from '../../types';
 
 const BRANCH_BADGE_STYLES: Record<string, { label: string; ariaLabel: string; className: string }> = {
@@ -33,13 +33,15 @@ const YearFilter = () => {
     const { yearSets = [] } = activeTags;
     const { selectedYearSets = [] } = filters;
 
-    const handleYearChange = (yearSetKey: string) => {
-        let nextYearSets: string[];
-        if (selectedYearSets.includes(yearSetKey)) {
-            nextYearSets = selectedYearSets.filter(y => y !== yearSetKey);
-        } else {
-            nextYearSets = [...selectedYearSets, yearSetKey];
-        }
+    // Selection tokens are canonical (`cse:2026:set-2`) while older taxonomy producers emit
+    // paper-style keys (`2026-s2`). Compare and toggle on the canonical identity so a selected
+    // paper always renders its tick and toggles cleanly regardless of the producer format.
+    const handleYearChange = (targetKey: string) => {
+        const canonicalTarget = resolveCanonicalYearSetKey(targetKey);
+        const isAlreadySelected = selectedYearSets.some((selected) => resolveCanonicalYearSetKey(selected) === canonicalTarget);
+        const nextYearSets = isAlreadySelected
+            ? selectedYearSets.filter((selected) => resolveCanonicalYearSetKey(selected) !== canonicalTarget)
+            : [...selectedYearSets, canonicalTarget];
         updateFilters({ selectedYearSets: nextYearSets });
     };
 
@@ -49,8 +51,9 @@ const YearFilter = () => {
         <div className="space-y-2">
             {yearSets.map((yearSet) => {
                 const yearSetKey = yearSet.key;
+                const rowCanonicalKey = resolveCanonicalYearSetKey(yearSet);
                 const rawDisplay = String(yearSet.label || '').trim();
-                const parsedKey = parseTrackYearSetKey(yearSetKey);
+                const parsedKey = parseTrackYearSetKey(rowCanonicalKey);
                 const explicitTrack = String(yearSet.track || yearSet.source || yearSet.paper || '').toLowerCase();
                 const resolvedTrack = parsedKey?.track || explicitTrack;
                 const branchBadge = BRANCH_BADGE_STYLES[resolvedTrack] || null;
@@ -84,7 +87,7 @@ const YearFilter = () => {
                                 : branchBadge
                                     ? (rawDisplay.replace(/^(?:gate\s+)?(?:ec|ee|me|ce)\s+/i, '').trim() || (yearSet.year ? String(yearSet.year) : rawDisplay))
                                     : rawDisplay;
-                const isSelected = selectedYearSets.includes(yearSetKey);
+                const isSelected = selectedYearSets.some((selected) => resolveCanonicalYearSetKey(selected) === rowCanonicalKey);
 
                 return (
                     <label key={`${yearSetKey}-${branchBadge ? resolvedTrack : isIsroYearSet ? 'isro' : isDaYearSet ? 'da' : isItYearSet ? 'it' : 'cse'}`} className="flex items-center cursor-pointer group">
@@ -93,7 +96,7 @@ const YearFilter = () => {
                             type="checkbox"
                             className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                             checked={isSelected}
-                            onChange={() => handleYearChange(yearSetKey)}
+                            onChange={() => handleYearChange(rowCanonicalKey)}
                         />
                         <span className={`ml-3 flex min-w-0 items-center gap-2 text-sm transition-colors ${isSelected ? 'font-medium text-[color:var(--color-primary-text)]' : 'text-[color:var(--color-text)] group-hover:text-[color:var(--color-primary-text)]'}`}>
                             <span className="tabular-nums">{displayYear}</span>

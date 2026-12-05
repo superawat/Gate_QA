@@ -106,4 +106,26 @@ describe("ActiveFilterChips", () => {
     expect(screen.getByText("Quantitative Aptitude")).toBeTruthy();
     expect(screen.getByText("2011 - 2026")).toBeTruthy();
   });
+
+  test("resolves metadata and removes canonical year-set chips even when structured yearSets use legacy keys", () => {
+    const { updateFilters } = renderWithContext({
+      filters: {
+        selectedYearSets: ["cse:2024:additional"],
+      },
+      structuredTags: {
+        minYear: 2010,
+        maxYear: 2026,
+        subjects: [{ slug: "ga", label: "General Aptitude" }],
+        yearSets: [{ key: "2024-additional", year: 2024, isAdditional: true, paperScope: "additional_ga", label: "2024 Additional Questions", track: "cse" }],
+        structuredSubtopics: {},
+        questionTypes: ["MCQ", "MSQ", "NAT"],
+      },
+    });
+
+    expect(screen.getByText("2024")).toBeTruthy();
+    expect(screen.getByText("Additional")).toBeTruthy();
+    const removeButtons = screen.getAllByRole("button");
+    fireEvent.click(removeButtons[0]);
+    expect(updateFilters).toHaveBeenCalledWith({ selectedYearSets: [] });
+  });
 });

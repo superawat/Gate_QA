@@ -445,3 +445,53 @@ export function getQuestionYearSetIdentity(question = {}, fallbackTrack) {
 export function getTrackFromYearSetKey(rawValue) {
   return parseTrackYearSetKey(rawValue)?.track || null;
 }
+
+/**
+ * Resolve the canonical `track:year:set-n` / `track:year:additional` key from either a raw
+ * year-set key string or a YearSetOption-shaped object, preserving explicit identities and
+ * track prefixes before falling back to `fallbackTrack` or CSE.
+ */
+export function resolveCanonicalYearSetKey(yearSetOrKey, fallbackTrack = undefined) {
+  if (yearSetOrKey && typeof yearSetOrKey === "object") {
+    const explicitIdentity =
+      parseTrackYearSetKey(yearSetOrKey.yearSetIdentity)?.key
+      || parseTrackYearSetKey(yearSetOrKey.identity)?.key;
+    if (explicitIdentity) {
+      return String(explicitIdentity);
+    }
+    const explicitTrack = String(
+      yearSetOrKey.track || yearSetOrKey.source || yearSetOrKey.paper || fallbackTrack || ""
+    ).trim().toLowerCase();
+    const rawKey = String(yearSetOrKey.key || yearSetOrKey.legacyKey || "").trim();
+    const parsedRaw = parseTrackYearSetKey(rawKey);
+    if (!parsedRaw) {
+      return rawKey;
+    }
+    const hasExplicitTrack = /^(?:it|ec|ee|me|ce|da|isro)(?:[-:])|^cse:/i.test(rawKey);
+    if (hasExplicitTrack || !explicitTrack) {
+      return String(parsedRaw.key || rawKey);
+    }
+    return String(
+      buildTrackYearSetKey(
+        explicitTrack,
+        yearSetOrKey.year ?? parsedRaw.year,
+        yearSetOrKey.set ?? parsedRaw.set,
+        Boolean(yearSetOrKey.isAdditional || yearSetOrKey.paperScope === "additional_ga" || parsedRaw.isAdditional),
+      ) || parsedRaw.key || rawKey
+    );
+  }
+
+  const raw = String(yearSetOrKey ?? "").trim();
+  if (!raw) {
+    return "";
+  }
+  const parsed = parseTrackYearSetKey(raw);
+  if (!parsed) {
+    return raw;
+  }
+  const hasExplicitTrack = /^(?:it|ec|ee|me|ce|da|isro)(?:[-:])|^cse:/i.test(raw);
+  if (hasExplicitTrack || !fallbackTrack) {
+    return String(parsed.key || raw);
+  }
+  return String(buildTrackYearSetKey(fallbackTrack, parsed.year, parsed.set, parsed.isAdditional) || parsed.key || raw);
+}
