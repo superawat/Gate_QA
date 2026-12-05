@@ -155,6 +155,7 @@ const renderSolvePage = ({
   error = "",
   filteredQuestions = [buildQuestion("go:1"), buildQuestion("go:2")],
   indexedQuestion = buildQuestion("go:1"),
+  getQuestionById: customGetQuestionById,
   sessionOverrides = {},
   loadQuestions = vi.fn(),
 } = {}) => {
@@ -164,7 +165,7 @@ const renderSolvePage = ({
   };
 
   filterActions = {
-    getQuestionById: vi.fn((uid) => {
+    getQuestionById: customGetQuestionById || vi.fn((uid) => {
       if (!indexedQuestion) return null;
       return uid === indexedQuestion.question_uid ? indexedQuestion : null;
     }),
@@ -838,6 +839,104 @@ describe("SolvePage", () => {
 
     expect(await screen.findByText("Question view: English Missed Q")).toBeTruthy();
     expect(screen.getByTestId("location-probe").textContent).toBe("/practice/question/APT-ENG-0001");
+  });
+
+  test("resolves alias GA overlay UIDs to canonical question_uid when starting and syncing sessions", async () => {
+    window.localStorage.setItem("gateqa_practice_shuffle_v1", "true");
+    const canonicalGa = buildQuestion("me:2021:ga:q8-s2", {
+      title: "GATE ME 2021 | Set 2 | GA | Question: 8",
+      subjectSlug: "ga",
+      subjectLabel: "General Aptitude",
+      alias_uids: ["go:359494", "me:2021:ga:q8-s2"],
+      _isGaOverlay: true,
+    });
+    const otherGa = buildQuestion("go:61", { subjectSlug: "ga", _isGaOverlay: true });
+
+    const { rerender } = renderSolvePage({
+      route: "/practice/question/go%3A359494",
+      indexedQuestion: canonicalGa,
+      filteredQuestions: [canonicalGa, otherGa],
+      getQuestionById: vi.fn((uid) => (uid === "go:359494" || uid === "me:2021:ga:q8-s2" ? canonicalGa : null)),
+      sessionOverrides: {
+        sessionMode: null,
+        sessionQueue: [],
+        sourceQuestionUids: [],
+      },
+    });
+
+    await waitFor(() => {
+      expect(mocks.startRandomSession).toHaveBeenCalledTimes(1);
+    });
+    expect(mocks.startRandomSession).toHaveBeenCalledWith(
+      [canonicalGa, otherGa],
+      "me:2021:ga:q8-s2"
+    );
+
+    // Once the session queue contains canonical UID "me:2021:ga:q8-s2",
+    // SolvePage must recognize it as already in session instead of restarting.
+    mocks.startRandomSession.mockClear();
+    sessionState = {
+      ...sessionState,
+      sessionMode: "random",
+      sessionQueue: ["me:2021:ga:q8-s2", "go:61"],
+      sourceQuestionUids: ["me:2021:ga:q8-s2", "go:61"],
+    };
+    rerender(
+      <MemoryRouter initialEntries={["/practice/question/go%3A359494"]}>
+        <LocationProbe />
+        <Routes>
+          <Route
+            path="/practice/question/:questionUid"
+            element={(
+              <SolvePage
+                loading={false}
+                error=""
+                loadQuestions={vi.fn()}
+                hasResumeRoute={false}
+                onResumePractice={vi.fn()}
+              />
+            )}
+          />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(mocks.setCurrentQuestionUid).toHaveBeenCalledWith("me:2021:ga:q8-s2");
+    });
+    expect(mocks.startRandomSession).not.toHaveBeenCalled();
+  });
+
+  test("falls back to [indexedQuestion] when standalone GA question is excluded from active filtered pool", async () => {
+    window.localStorage.setItem("gateqa_practice_shuffle_v1", "true");
+    const standaloneGa = buildQuestion("me:2021:ga:q8-s2", {
+      title: "GATE ME 2021 | Set 2 | GA | Question: 8",
+      subjectSlug: "ga",
+      _isGaOverlay: true,
+    });
+    const unrelatedPool = [
+      buildQuestion("go:100", { subjectSlug: "operating-systems" }),
+      buildQuestion("go:101", { subjectSlug: "operating-systems" }),
+    ];
+
+    renderSolvePage({
+      route: "/practice/question/me%3A2021%3Aga%3Aq8-s2",
+      indexedQuestion: standaloneGa,
+      filteredQuestions: unrelatedPool,
+      sessionOverrides: {
+        sessionMode: null,
+        sessionQueue: [],
+        sourceQuestionUids: [],
+      },
+    });
+
+    await waitFor(() => {
+      expect(mocks.startRandomSession).toHaveBeenCalledTimes(1);
+    });
+    expect(mocks.startRandomSession).toHaveBeenCalledWith(
+      [standaloneGa],
+      "me:2021:ga:q8-s2"
+    );
   });
 });
 

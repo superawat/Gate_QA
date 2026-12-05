@@ -240,7 +240,7 @@ function QuestionNotes({
             </div>
           </div>
         ) : (
-          <MathContent as="div" dynamic className="prose prose-sm max-w-none dark:prose-invert text-[color:var(--color-text)]">
+          <MathContent key={note} as="div" dynamic={false} className="prose prose-sm max-w-none dark:prose-invert text-[color:var(--color-text)]">
             <p className="whitespace-pre-wrap">{note}</p>
           </MathContent>
         )}

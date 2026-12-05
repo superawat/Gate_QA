@@ -133,9 +133,9 @@ function Question({
             </div>
           ) : (
             <MathContent
-              key={question.question_uid || sanitizedQuestionHtml}
+              key={`${question.question_uid || ""}:${sanitizedQuestionHtml}`}
               as="div"
-              dynamic
+              dynamic={false}
               className="question-stem-content mt-1 overflow-auto whitespace-normal text-lg sm:text-xl leading-relaxed text-[color:var(--color-text)]"
             >
               <div

@@ -52,6 +52,9 @@ describe("MathRuntime self-hosting & CSP hygiene", () => {
         chtml: expect.objectContaining({
           fontURL: "/mathjax/output/chtml/fonts/woff-v2",
         }),
+        options: expect.objectContaining({
+          skipHtmlTags: expect.arrayContaining(["mjx-container", "mjx-assistive-mml"]),
+        }),
       }),
     });
   });

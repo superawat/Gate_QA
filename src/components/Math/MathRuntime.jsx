@@ -16,6 +16,22 @@ const MATHJAX_CONFIG = {
     ],
     processEscapes: true,
   },
+  options: {
+    // Prevent MathJax 3 from re-typesetting <math> inside <mjx-assistive-mml>
+    // when typesetClear() + typesetPromise() runs across React re-renders.
+    skipHtmlTags: [
+      "script",
+      "noscript",
+      "style",
+      "textarea",
+      "pre",
+      "code",
+      "annotation",
+      "annotation-xml",
+      "mjx-container",
+      "mjx-assistive-mml",
+    ],
+  },
   chtml: {
     fontURL: MATHJAX_FONT_URL,
   },
@@ -39,6 +55,10 @@ function ensureMathJaxConfig() {
     tex: {
       ...(window.MathJax?.tex || {}),
       ...MATHJAX_CONFIG.tex,
+    },
+    options: {
+      ...(window.MathJax?.options || {}),
+      ...MATHJAX_CONFIG.options,
     },
     svg: {
       ...(window.MathJax?.svg || {}),

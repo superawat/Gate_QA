@@ -144,7 +144,7 @@ export default function DetailedSolutionView({
 
       {/* Solution Body - Font, text color, and leading matching question */}
       <div className="text-base text-[color:var(--color-text)] leading-relaxed space-y-4">
-        <MathContent dynamic>
+        <MathContent key={sanitizedSolutionHtml} dynamic={false}>
           <div
             className="solution-body whitespace-pre-line text-base leading-relaxed text-[color:var(--color-text)] [&_h4]:font-bold [&_h4]:text-base [&_h4]:text-[color:var(--color-text)] [&_h4]:mt-4 [&_h4]:mb-2 [&_li]:ml-4 [&_li]:list-disc [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-lg [&_img]:my-3 [&_img]:bg-transparent [&_img]:border [&_img]:border-[color:var(--color-border)] [&_pre]:whitespace-pre"
             dangerouslySetInnerHTML={{

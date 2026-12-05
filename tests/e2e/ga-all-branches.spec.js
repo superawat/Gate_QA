@@ -110,5 +110,30 @@ test.describe("All-Branch GATE GA Deduplication E2E (Phase 7)", () => {
     const aptitudeState = await page.evaluate(() => window.localStorage.getItem("gateqa-aptitude-enabled"));
     expect(aptitudeState).not.toBe("true");
   });
+
+  test("alias GA UID /practice/question/go:359494 renders stably without session loop or MathJax duplication", async ({ page }) => {
+    let detailShardRequests = 0;
+    let crashed = false;
+    page.on("crash", () => {
+      crashed = true;
+    });
+    page.on("request", (req) => {
+      if (req.url().includes("/question-detail-shards/")) {
+        detailShardRequests += 1;
+      }
+    });
+
+    await seedGuestBranchState(page, { branches: ["cse"], activeBranch: "cse", allGateGaEnabled: true });
+    await page.goto(appPath("/practice/question/go:359494"), { waitUntil: "domcontentloaded" });
+
+    await expect(page.locator("header h1")).toHaveText(/GATE ME 2021 \| Set 2 \| GA \| Question: 8/i, { timeout: 20000 });
+    await page.waitForTimeout(2500);
+
+    expect(crashed).toBe(false);
+    // Target shard + at most a few lookahead prefetches (must not flood dozens of shards in a loop)
+    expect(detailShardRequests).toBeLessThan(15);
+    const mjxCount = await page.locator(".question-stem-content mjx-container").count();
+    expect(mjxCount).toBe(4);
+  });
 });
 

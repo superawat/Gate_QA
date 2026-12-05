@@ -97,10 +97,31 @@ const SolvePage = ({
   const questionExistsInFilteredPool = activeFilteredQuestions.some((question) => (
     question.question_uid === questionUid
     || (Array.isArray(question.alias_uids) && question.alias_uids.includes(questionUid))
+    || (indexedQuestion?.question_uid && question.question_uid === indexedQuestion.question_uid)
   ));
-  const navigationState = useMemo(() => getNavigationState(questionUid), [getNavigationState, questionUid]);
-  const sessionContainsQuestion = sessionQueue.includes(questionUid);
+  const activeSessionCandidate = indexedQuestion || resolvedQuestion;
+  const sessionQuestionUid = useMemo(() => {
+    if (!questionUid) {
+      return "";
+    }
+    if (sessionQueue.includes(questionUid)) {
+      return questionUid;
+    }
+    if (activeSessionCandidate?.question_uid && sessionQueue.includes(activeSessionCandidate.question_uid)) {
+      return activeSessionCandidate.question_uid;
+    }
+    if (Array.isArray(activeSessionCandidate?.alias_uids)) {
+      const matchedAlias = activeSessionCandidate.alias_uids.find((alias) => sessionQueue.includes(alias));
+      if (matchedAlias) {
+        return matchedAlias;
+      }
+    }
+    return activeSessionCandidate?.question_uid || questionUid;
+  }, [activeSessionCandidate, questionUid, sessionQueue]);
+  const navigationState = useMemo(() => getNavigationState(sessionQuestionUid), [getNavigationState, sessionQuestionUid]);
+  const sessionContainsQuestion = sessionQueue.includes(sessionQuestionUid);
   const missedReviewUidsRef = useRef(null);
+  const lastSessionAttemptRef = useRef("");
 
   useEffect(() => {
     const isMockMissedReview = (sessionMode === "review" && sessionQueue.includes(questionUid))
@@ -145,28 +166,35 @@ const SolvePage = ({
 
     // 1. If we already have an active session in memory containing this question
     if (sessionContainsQuestion) {
+      lastSessionAttemptRef.current = "";
       // If we have an explore context and this question exists in the filtered pool,
       // verify the session pool size matches the filtered pool before keeping it.
       if (hasExploreContext && questionExistsInFilteredPool) {
         const poolMatchesSession = sourceQuestionUids.length === activeFilteredQuestions.length;
         if (poolMatchesSession) {
-          setCurrentQuestionUid(questionUid);
+          setCurrentQuestionUid(sessionQuestionUid);
           return;
         }
       } else {
-        setCurrentQuestionUid(questionUid);
+        setCurrentQuestionUid(sessionQuestionUid);
         return;
       }
     }
 
     const isShuffle = readPracticeShuffleEnabled();
+    const targetUidForSession = indexedQuestion.question_uid || sessionQuestionUid;
 
     // 2. Filtered context from Explore page (e.g. ?subjects=algorithms)
     if (hasExploreContext && questionExistsInFilteredPool) {
+      const attemptKey = `explore|${targetUidForSession}|${activeFilteredQuestions.length}|${isShuffle ? "random" : "ordered"}`;
+      if (lastSessionAttemptRef.current === attemptKey) {
+        return;
+      }
+      lastSessionAttemptRef.current = attemptKey;
       if (isShuffle) {
-        startRandomSession(activeFilteredQuestions, questionUid);
+        startRandomSession(activeFilteredQuestions, targetUidForSession);
       } else {
-        startOrderedSession(activeFilteredQuestions, questionUid);
+        startOrderedSession(activeFilteredQuestions, targetUidForSession);
       }
       return;
     }
@@ -191,16 +219,28 @@ const SolvePage = ({
       ? activeService.getQuestionsByYearSet(indexedQuestion.yearSetKey || indexedQuestion.exam?.year)
       : [];
 
-    const seedQuestions = paperQuestions.length > 1
+    const containsTargetQuestion = (pool) => Array.isArray(pool) && pool.some((q) => (
+      q?.question_uid === targetUidForSession
+      || q?.question_uid === questionUid
+      || (Array.isArray(q?.alias_uids) && q.alias_uids.includes(questionUid))
+    ));
+
+    const seedQuestions = paperQuestions.length > 1 && containsTargetQuestion(paperQuestions)
       ? paperQuestions
-      : activeFilteredQuestions.length > 1
+      : !hasExploreContext && activeFilteredQuestions.length > 1 && containsTargetQuestion(activeFilteredQuestions)
         ? activeFilteredQuestions
         : [indexedQuestion];
 
+    const attemptKey = `standalone|${targetUidForSession}|${seedQuestions.length}|${isShuffle ? "random" : "ordered"}`;
+    if (lastSessionAttemptRef.current === attemptKey) {
+      return;
+    }
+    lastSessionAttemptRef.current = attemptKey;
+
     if (isShuffle && typeof startRandomSession === "function") {
-      startRandomSession(seedQuestions, questionUid);
+      startRandomSession(seedQuestions, targetUidForSession);
     } else {
-      startOrderedSession(seedQuestions, questionUid);
+      startOrderedSession(seedQuestions, targetUidForSession);
     }
   }, [
     activeFilteredQuestions,
@@ -214,6 +254,7 @@ const SolvePage = ({
     questionUid,
     sessionContainsQuestion,
     sessionMode,
+    sessionQuestionUid,
     sessionQueue,
     setCurrentQuestionUid,
     sourceQuestionUids.length,
@@ -225,9 +266,15 @@ const SolvePage = ({
   useEffect(() => {
     const isPendingMissed = Array.isArray(missedReviewUidsRef.current) && missedReviewUidsRef.current.includes(questionUid);
     if (!indexedQuestion && resolvedQuestion && !sessionContainsQuestion && !isPendingMissed && typeof startOrderedSession === "function") {
-      startOrderedSession([resolvedQuestion], questionUid);
+      const resolvedUid = resolvedQuestion.question_uid || sessionQuestionUid || questionUid;
+      const attemptKey = `resolved|${resolvedUid}`;
+      if (lastSessionAttemptRef.current === attemptKey) {
+        return;
+      }
+      lastSessionAttemptRef.current = attemptKey;
+      startOrderedSession([resolvedQuestion], resolvedUid);
     }
-  }, [indexedQuestion, resolvedQuestion, sessionContainsQuestion, startOrderedSession, questionUid]);
+  }, [indexedQuestion, resolvedQuestion, sessionContainsQuestion, startOrderedSession, questionUid, sessionQuestionUid]);
 
   useEffect(() => {
     if (!questionUid) {
@@ -437,20 +484,20 @@ const SolvePage = ({
   }, [activeSearch, location.state, navigate]);
 
   const handleGoPrevious = useCallback(() => {
-    const previous = goToPreviousQuestion(questionUid);
+    const previous = goToPreviousQuestion(sessionQuestionUid);
     const targetUid = typeof previous === "string" ? previous : previous?.question_uid;
     if (targetUid) {
       navigateToQuestion(targetUid);
     }
-  }, [goToPreviousQuestion, navigateToQuestion, questionUid]);
+  }, [goToPreviousQuestion, navigateToQuestion, sessionQuestionUid]);
 
   const handleGoNext = useCallback(() => {
-    const next = goToNextQuestion(questionUid);
+    const next = goToNextQuestion(sessionQuestionUid);
     const targetUid = typeof next === "string" ? next : next?.question_uid;
     if (targetUid) {
       navigateToQuestion(targetUid);
     }
-  }, [goToNextQuestion, navigateToQuestion, questionUid]);
+  }, [goToNextQuestion, navigateToQuestion, sessionQuestionUid]);
 
   const handleBackToResults = useCallback(() => {
     // `returnTo` arrives through router state, which is attacker-influenceable

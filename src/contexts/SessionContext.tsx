@@ -446,6 +446,15 @@ function prefetchQuestionDetails(questions: QuestionRow[] = []): void {
             return;
         }
 
+        if ((question as any)._isGaOverlay) {
+            import('../services/GaOverlayService')
+                .then(({ GaOverlayService }) => GaOverlayService.ensureQuestionDetail(question))
+                .catch(() => {
+                    // Prefetch is opportunistic; the Solve page still owns user-visible retry state.
+                });
+            return;
+        }
+
         const detailService = getDetailServiceForQuestion(question);
         if (typeof detailService?.ensureQuestionDetail !== 'function') {
             return;
