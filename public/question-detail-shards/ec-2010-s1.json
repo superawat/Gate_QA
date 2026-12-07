@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:26.920Z",
+  "generatedAt": "2026-12-07T10:28:06.625Z",
   "shardKey": "ec-2010-s1",
   "yearSetKey": "ec-2010-s1",
   "yearSetIdentity": "ec:2010:set-1",
@@ -275,8 +275,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Carrier Mobility in MOSFET Inversion Layer",
+        "markdown": "**Concept / Governing Principle:**\nIn a silicon n-channel MOSFET, electrons in the inversion layer are confined close to the $\\text{Si}-\\text{SiO}_2$ interface. Due to strong surface scattering (interface roughness, Coulomb scattering from interface charges, and surface phonons) caused by the vertical gate electric field, the inversion-layer electron mobility is significantly lower than the bulk silicon electron mobility.\n\n**Given Data:**\n- Device: Silicon n-channel MOSFET\n- Temperature: Room temperature ($300\\text{ K}$)\n\n**Step-by-Step Analysis:**\n1. In lightly doped **bulk** silicon at $300\\text{ K}$, the electron mobility is approximately $\\mu_{n,\\text{bulk}} \\approx 1350\\text{ to }1500\\text{ cm}^2/\\text{V}\\cdot\\text{s}$.\n2. In the **inversion layer** of a MOSFET, carriers travel within a thin sheet near the oxide interface, where additional surface scattering mechanisms degrade mobility to roughly $10\\%\\text{ to }40\\%$ of the bulk value (typically $150 - 600\\text{ cm}^2/\\text{V}\\cdot\\text{s}$ depending on doping and vertical field).\n\n**Option Evaluation:**\n- **Option A ($150\\text{ cm}^2/\\text{V-s}$):** Consistent with surface-scattering-degraded electron mobility in a silicon MOSFET inversion layer.\n- **Option B ($1350\\text{ cm}^2/\\text{V-s}$):** Represents bulk silicon electron mobility, not inversion-layer mobility.\n- **Option C ($1800\\text{ cm}^2/\\text{V-s}$):** Exceeds bulk silicon electron mobility.\n- **Option D ($3600\\text{ cm}^2/\\text{V-s}$):** Typical of materials like Germanium or GaAs, not silicon.\n\nTherefore, the correct answer is **Option A ($150\\text{ cm}^{2}/\\text{V-s}$)**.",
+        "images": []
       }
     },
     "ec:2010:q7": {
@@ -2234,7 +2235,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "D",
+        "answer": "B",
         "tolerance": null,
         "source": "official_key"
       },
@@ -2255,8 +2256,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Signal Flow Graph to State-Space Representation",
+        "markdown": "### Concept / Governing Principle\nAssigning state variables to the two integrator outputs in the signal flow graph yields a second-order state-space model $(A, B, C)$ whose transfer function $T(s) = C(sI - A)^{-1}B$ must match Mason's gain formula.\n\n### Transfer Function Verification via Mason's Gain Formula\n1. Forward paths from $U(s)$ to $Y(s)$: $P_1 = \\frac{1}{s^2}$ and $P_2 = \\frac{1}{s}$.\n2. Feedback loops: $L_1 = -\\frac{1}{s}$ and $L_2 = -\\frac{1}{s^2}$ (both touching both forward paths).\n3. Overall transfer function:\n   $$T(s) = \\frac{\\frac{1}{s^2} + \\frac{1}{s}}{1 + \\frac{1}{s} + \\frac{1}{s^2}} = \\frac{s + 1}{s^2 + s + 1}$$\n4. Evaluating $C(sI - A)^{-1}B$ across the choices shows **Option B** is the only state-space realization yielding $T(s) = \\frac{s + 1}{s^2 + s + 1}$ (whereas Option D yields $\\frac{s + 2}{s^2 + s + 1}$).\n\nTherefore, the correct answer is **Option B**.",
+        "images": []
       }
     },
     "ec:2010:q51": {

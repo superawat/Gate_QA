@@ -386,8 +386,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Partial Material Safety Factors in Limit State Design (IS 456:2000)",
+        "markdown": "**Concept / Governing Principle:**\nIn the Limit State Method of reinforced concrete design as per **IS 456:2000 (Clause 36.4.2.1)**, uncertainties in material strengths—arising from variations in manufacturing, workmanship, and testing—are accounted for by dividing the characteristic strength ($f_k$) by a partial safety factor for material ($\\gamma_m$) to obtain the design strength ($f_d = f_k / \\gamma_m$).\n\n**Given Data:**\n- Design method: Limit State of Collapse\n- Material: Reinforcing steel\n- Standard code: IS 456:2000\n\n**Method & Step-by-Step Analysis:**\n1. According to IS 456:2000, Clause 36.4.2.1, for the limit state of collapse, the partial safety factors for materials are:\n   - **Concrete:** $\\gamma_m = 1.5$\n   - **Steel:** $\\gamma_m = 1.15$\n2. Concrete is assigned a higher partial safety factor ($1.5$) because it is generally mixed and placed at site with greater variability in quality control, whereas steel is factory-manufactured under strict quality control, warranting a lower factor ($1.15$).\n3. Consequently, the design yield strength of steel is:\n   $$f_d = \\frac{f_y}{\\gamma_m} = \\frac{f_y}{1.15} \\approx 0.87 f_y$$\n\n**Option Evaluation:**\n- **Option A ($1.5$):** Partial safety factor for concrete, not steel.\n- **Option B ($1.15$):** Correct partial safety factor for steel as per IS 456:2000.\n- **Option C ($1$):** Used for serviceability limit states (deflection/cracking), not for material strength in limit state of collapse.\n- **Option D ($0.87$):** Represents the reciprocal ($1/1.15 \\approx 0.87$), not $\\gamma_m$ itself.\n\nTherefore, the correct answer is **Option B (1.15)**.",
+        "images": []
       }
     },
     "ce:2004:q9": {
@@ -431,8 +432,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Load Combinations for Limit State of Collapse (IS 456:2000)",
+        "markdown": "**Concept / Governing Principle:**\nAccording to **IS 456:2000 (Clause 36.4.1 and Table 18)**, structures must be checked for the most critical combinations of Dead Load ($DL$), Imposed/Live Load ($IL$), Wind Load ($WL$), and Earthquake Load ($EL$). A fundamental principle in structural design codes is that peak wind load and peak earthquake load are **not** assumed to act simultaneously.\n\n**Given Data:**\n- Load types: $DL$, $IL$, $WL$, $EL$\n- Limit state: Limit state of collapse\n\n**Method & Step-by-Step Evaluation:**\nAs per **Table 18 of IS 456:2000**, the standard load combinations for the limit state of collapse are:\n1. **$DL + IL$:** $1.5 DL + 1.5 IL$\n2. **$DL + WL$ (or $DL + EL$):**\n   - $1.5 DL + 1.5 WL$ (or $1.5 EL$)\n   - $0.9 DL + 1.5 WL$ (or $1.5 EL$) — used when dead load contributes to stability against overturning or stress reversal.\n3. **$DL + IL + WL$ (or $DL + IL + EL$):**\n   - $1.2 DL + 1.2 IL + 1.2 WL$ (or $1.2 EL$)\n\nBecause the probability of maximum wind and maximum earthquake occurring at the exact same instant is negligible, $WL$ and $EL$ are never combined together in a single load case.\n\n**Option Evaluation:**\n- **Option A ($0.9DL + 1.5WL$):** Valid combination for checking stability/overturning.\n- **Option B ($1.5DL + 1.5WL$):** Valid combination for dead load + wind load.\n- **Option C ($1.5DL + 1.5WL + 1.5EL$):** Invalid combination because wind load ($WL$) and earthquake load ($EL$) are not considered simultaneously.\n- **Option D ($1.2DL + 1.2IL + 1.2WL$):** Valid combination when dead, imposed, and wind loads act together.\n\nTherefore, the correct answer is **Option C (1.5DL + 1.5WL + 1.5EL)**.",
+        "images": []
       }
     },
     "ce:2004:q10": {
@@ -476,8 +478,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Strength of Riveted Connections (Rivet Value)",
+        "markdown": "**Concept / Governing Principle:**\nIn structural steel design, a rivet connecting plates can fail either by **shearing** across its shank or by **crushing/bearing** against the connected plate. The safe load-carrying capacity of a single rivet, known as the **rivet value ($R_v$)**, is governed by the weaker of these two failure modes.\n\n**Given Data:**\n- Connection element: Single rivet connecting steel plates\n\n**Method & Equations:**\n1. **Shearing strength of a rivet ($P_s$):**\n   $$P_s = n \\cdot \\frac{\\pi}{4} d^2 \\cdot \\tau_{vf}$$\n   where $n$ is the number of shear planes, $d$ is the gross diameter of the rivet, and $\\tau_{vf}$ is the permissible shear stress in the rivet.\n2. **Bearing strength of a rivet ($P_b$):**\n   $$P_b = d \\cdot t \\cdot \\sigma_{pf}$$\n   where $t$ is the thickness of the thinner connected plate (or sum of thicknesses in one direction) and $\\sigma_{pf}$ is the permissible bearing stress.\n3. **Rivet Value ($R_v$):**\n   $$R_v = \\min(P_s, P_b)$$\n\n**Option Evaluation:**\n- **Option A:** Correctly defines rivet value as the lesser of the bearing strength and shearing strength of the rivet.\n- **Option B & D:** Incorrect because tearing strength is a failure mode of the connected plate along a net cross-section, not the strength of an individual rivet.\n- **Option C:** Incorrect because taking the greater value would result in unsafe design (failure would already occur at the lower strength).\n\nTherefore, the correct answer is **Option A (lesser of the bearing strength of rivet and the shearing strength of the rivet)**.",
+        "images": []
       }
     },
     "ce:2004:q11": {
@@ -521,8 +524,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Flange-to-Web Fillet Weld Design in Plate Girders",
+        "markdown": "**Concept / Governing Principle:**\nIn a built-up plate girder subjected to transverse loads, bending moments and vertical shear forces vary along the span. According to elementary beam theory, a vertical shear force $V$ induces a complementary **horizontal (longitudinal) shear flow $q$** at the junction between the web plate and the flange plates.\n\n**Method & Equations:**\nThe horizontal shear force per unit length (shear flow) $q$ that must be transferred across the flange-web interface is given by:\n$$q = \\frac{V \\cdot A_f \\cdot \\bar{y}}{I}$$\nwhere:\n- $V$ = vertical shear force at the section\n- $A_f$ = cross-sectional area of one flange plate\n- $\\bar{y}$ = distance of the centroid of the flange plate from the neutral axis of the girder\n- $I$ = moment of inertia of the entire girder cross-section about the neutral axis\n\n**Step-by-Step Analysis:**\n1. Without a connection between the flange and the web, the flange and web would slide relative to each other longitudinally under bending.\n2. The fillet welds provided on both sides of the web at the flange-web junction prevent this relative slip by resisting the horizontal shear flow $q$.\n3. Thus, the weld size $s$ is designed so that the shear capacity of the two fillet welds per unit length ($2 \\times 0.7 s \\times f_{wd}$) is at least equal to $q$.\n\n**Option Evaluation:**\n- **Option A:** Bending stresses are resisted primarily by the flange plates themselves.\n- **Option B:** Vertical shear force is resisted primarily by the web plate.\n- **Option C:** Correctly identifies the horizontal shear force between the flanges and the web plate.\n- **Option D:** Web buckling is prevented by providing web stiffeners or increasing web thickness, not by flange-web welds.\n\nTherefore, the correct answer is **Option C (the horizontal shear force between the flanges and the web plate)**.",
+        "images": []
       }
     },
     "ce:2004:q12": {
@@ -1238,8 +1242,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Determination of Water Hardness by EDTA Titration",
+        "markdown": "**Concept / Governing Principle:**\nTotal hardness of water is caused primarily by multivalent metallic cations, predominantly calcium ($\\text{Ca}^{2+}$) and magnesium ($\\text{Mg}^{2+}$). It is measured in the laboratory by **complexometric titration** using **Ethylenediaminetetraacetic acid (EDTA)** as the titrant.\n\n**Method & Chemical Mechanism:**\n1. The water sample is buffered to a $\\text{pH}$ of approximately $10.0$ using an ammonia-ammonium chloride buffer.\n2. **Eriochrome Black T (EBT)** indicator is added to the sample. At $\\text{pH} \\approx 10$, EBT forms a weak **wine-red** complex with $\\text{Mg}^{2+}$ ions:\n   $$\\text{M}^{2+} + \\text{EBT} \\rightarrow [\\text{M–EBT}] \\text{ (wine-red)}$$\n3. When titrated with standard EDTA solution, EDTA (being a stronger chelating agent) first complexes all free $\\text{Ca}^{2+}$ and $\\text{Mg}^{2+}$ ions, and finally displaces EBT from the $[\\text{Mg–EBT}]$ complex at the endpoint:\n   $$[\\text{M–EBT}] + \\text{EDTA} \\rightarrow [\\text{M–EDTA}] + \\text{EBT (sky-blue)}$$\n4. The sharp color change from **wine-red to sky-blue** marks the endpoint.\n\n**Option Evaluation:**\n- **Option A (eriochrome black T indicator):** Standard indicator used for total hardness EDTA titration.\n- **Option B (ferroin indicator):** Used in Chemical Oxygen Demand (COD) titration.\n- **Option C (methyl orange indicator):** Used for total alkalinity titration ($\\text{pH} \\approx 4.5$).\n- **Option D (phenolphthalein indicator):** Used for phenolphthalein alkalinity titration ($\\text{pH} \\approx 8.3$).\n\nTherefore, the correct answer is **Option A (eriochrome black T indicator)**.",
+        "images": []
       }
     },
     "ce:2004:q27": {
@@ -1283,8 +1288,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Indicator Organisms for Water Quality Testing",
+        "markdown": "**Concept / Governing Principle:**\nTesting water directly for every possible waterborne pathogen is impractical, expensive, and time-consuming because pathogens are present in small numbers and require specialized media. Instead, water quality is assessed using an **indicator organism** whose presence signals fecal contamination and the potential presence of enteric pathogens.\n\n**Criteria for an Ideal Pathogenic Indicator:**\n1. Present in the intestinal tract of humans and warm-blooded animals in large numbers.\n2. Survives in water slightly longer than most common waterborne pathogens.\n3. Easy, rapid, and inexpensive to detect and enumerate using standard tests (e.g., MPN test, membrane filter technique).\n4. Non-pathogenic (safe to handle in routine laboratories) and does not multiply excessively in clean water.\n\n**Option Evaluation:**\n- **Option A (*Entamoeba histolytica*):** A protozoan pathogen that causes amoebic dysentery (amoebiasis), not an indicator.\n- **Option B (*Escherichia coli*):** A fecal coliform bacterium that closely satisfies all the requirements of an ideal indicator organism for fecal pollution.\n- **Option C (*Salmonella typhi*):** A bacterial pathogen that causes typhoid fever.\n- **Option D (*Vibrio comma* / *Vibrio cholerae*):** A bacterial pathogen that causes cholera.\n\nTherefore, the correct answer is **Option B (Escherichia coli)**.",
+        "images": []
       }
     },
     "ce:2004:q28": {
@@ -1328,8 +1334,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "20-Year Road Development Plans in India",
+        "markdown": "**Concept / Governing Principle:**\nIndia's highway network planning has been guided by three major 20-year road development plans, each adopting a characteristic geometric road network pattern and road density target.\n\n**Comparison of 20-Year Road Plans:**\n1. **First 20-Year Road Plan — Nagpur Road Plan (1943–1963):**\n   - Adopted the **Star and Grid pattern** of road network.\n   - Classified roads into five categories: National Highways (NH), State Highways (SH), Major District Roads (MDR), Other District Roads (ODR), and Village Roads (VR).\n   - Target road density: $16\\text{ km}$ per $100\\text{ km}^2$ area.\n2. **Second 20-Year Road Plan — Bombay Road Plan (1961–1981):**\n   - Target road density: $32\\text{ km}$ per $100\\text{ km}^2$ area.\n3. **Third 20-Year Road Plan — Lucknow Road Plan (1981–2001):**\n   - Adopted a **Square and Block grid pattern**.\n   - Target road density: $82\\text{ km}$ per $100\\text{ km}^2$ area.\n\n**Option Evaluation:**\n- **Option A (Nagpur Road Plan):** Correctly matches the plan that adopted the Star and Grid pattern.\n- **Option B (Lucknow Road Plan):** Adopted the square and block grid pattern.\n- **Option C (Bombay Road Plan):** Second 20-year plan; did not introduce the star and grid pattern.\n- **Option D (Delhi Road Plan):** Not one of the three national 20-year road development plans.\n\nTherefore, the correct answer is **Option A (Nagpur Road Plan)**.",
+        "images": []
       }
     },
     "ce:2004:q29": {
@@ -1421,8 +1428,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Rigidity Factor in Flexible Pavement Design",
+        "markdown": "**Concept / Governing Principle:**\nIn flexible pavement design, wheel loads are transmitted to the pavement surface over a finite contact area. The **Rigidity Factor ($RF$)** accounts for the stiffness of the pneumatic tyre wall and is defined as:\n$$\\text{Rigidity Factor (RF)} = \\frac{\\text{Contact Pressure } (p_c)}{\\text{Tyre Pressure } (p_t)}$$\n\n**Step-by-Step Analysis:**\n1. For standard design conditions, a reference tyre pressure of $0.7\\text{ N/mm}^2$ ($7\\text{ kg/cm}^2$) is used, at which the tyre wall carries negligible load, making contact pressure equal to tyre pressure:\n   $$p_t = 0.7\\text{ N/mm}^2 \\implies p_c = p_t \\implies \\text{RF} = 1.0$$\n2. **When tyre pressure $< 0.7\\text{ N/mm}^2$:** The tyre wall is under compression and resists part of the load, concentrating stress and making $p_c > p_t$, so $\\text{RF} > 1.0$.\n3. **When tyre pressure $> 0.7\\text{ N/mm}^2$:** The tyre wall is in tension and helps distribute the load, making $p_c < p_t$, so $\\text{RF} < 1.0$.\n\n**Option Evaluation:**\n- **Option A ($< 0.56\\text{ N/mm}^2$):** Here $\\text{RF} > 1.0$.\n- **Option B ($= 0.56\\text{ N/mm}^2$):** Here $\\text{RF} > 1.0$.\n- **Option C ($= 0.7\\text{ N/mm}^2$):** Here $\\text{RF} = 1.0$.\n- **Option D ($> 0.7\\text{ N/mm}^2$):** Here $\\text{RF} < 1.0$.\n\nTherefore, the correct answer is **Option D (more than 0.7 N/$mm^{2}$)**.",
+        "images": []
       }
     },
     "ce:2004:q31": {
@@ -2378,8 +2386,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Contact Pressure Distribution Beneath Footings",
+        "markdown": "**Concept / Governing Principle:**\nThe contact pressure distribution beneath a shallow foundation depends on both the **rigidity of the footing** (rigid vs. flexible) and the **type of soil** (cohesive clay vs. cohesionless sand).\n\n**Diagram Observation & Step-by-Step Analysis:**\n1. From the given figure, the footing undergoes **uniform settlement** (no dishing or convexity of the base), indicating a **rigid footing**.\n2. The upward contact pressure $p$ is **minimum at the center** and **maximum at the edges**.\n3. Comparing standard cases:\n   - **Rigid footing on saturated clay (cohesive soil):** Settlement is uniform. By elastic theory (Boussinesq), to produce uniform settlement under a rigid plate on an elastic half-space, the contact pressure must be minimum at the center and very high (theoretically infinite, limited by local plastic yielding) at the edges.\n   - **Rigid footing on sand (cohesionless soil):** Settlement is uniform, but unconfined sand at the edges cannot sustain high stress; thus, contact pressure is **zero at the edges** and **maximum at the center**.\n   - **Flexible footing (on either clay or sand):** Transmits a **uniform contact pressure** across the entire base width, resulting in non-uniform settlement (dish-shaped on clay, convex/edge-settlement on sand).\n\n**Option Evaluation:**\n- **Option A (rigid footing on saturated clay):** Matches the shown pressure distribution (minimum at center, maximum at edges).\n- **Option B (rigid footing on sand):** Would show maximum pressure at center and zero at edges.\n- **Option C & D (flexible footing):** Would show uniform contact pressure distribution.\n\nTherefore, the correct answer is **Option A (rigid footing on saturated clay)**.",
+        "images": []
       }
     },
     "ce:2004:q51": {

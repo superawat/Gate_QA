@@ -242,8 +242,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Minimum Concrete Grades for Prestressed Concrete (IS 1343:1980)",
+        "markdown": "### Concept / Governing Principle\nHigh-strength concrete is required in prestressed concrete works to withstand high bearing stresses at anchorages, transfer bond stresses in pretensioned members, and minimize creep and shrinkage losses.\n\n### Code Provisions (IS 1343:1980)\nAs per **IS 1343:1980** (Code of Practice for Prestressed Concrete), the minimum grade (characteristic compressive strength $f_{ck}$ at 28 days) of concrete is specified as:\n- **Post-tensioned work:** Minimum **M 30** ($30\\text{ MPa}$)\n- **Pre-tensioned work:** Minimum **M 40** ($40\\text{ MPa}$)\n\nPre-tensioned work requires a higher minimum grade because prestress is transferred to the concrete directly through bond rather than mechanical end anchorages.\n\n### Option Evaluation\n- **Option A (25 MPa, 30 MPa):** Incorrect.\n- **Option B (25 MPa, 35 MPa):** Incorrect.\n- **Option C (30 MPa, 35 MPa):** Incorrect.\n- **Option D (30 MPa, 40 MPa respectively):** Correct; matches IS 1343:1980.\n\nTherefore, the correct answer is **Option D (30 MPa, 40 MPa respectively)**.",
+        "images": []
       }
     },
     "ce:2005:q6": {
@@ -287,8 +288,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Permissible Axial Tensile Stress in Steel (IS 800:1984)",
+        "markdown": "### Concept / Governing Principle\nIn the Working Stress Method (WSM) of steel design as per **IS 800:1984**, permissible stresses are obtained by dividing the yield stress $f_y$ by an appropriate factor of safety to ensure structural safety under service loads.\n\n### Code Provision\nAs per **IS 800:1984 (Clause 4.1.1)**, the permissible stress in axial tension ($\\sigma_{st}$ or $\\sigma_{at}$) on the net effective cross-sectional area of a steel member shall not exceed:\n$$\\sigma_{st} = 0.60 \\, f_y$$\nwhere $f_y$ is the minimum yield stress of the steel.\n\n### Option Evaluation\n- **Option A ($0.80\\,f_y$):** Incorrect.\n- **Option B ($0.75\\,f_y$):** Incorrect.\n- **Option C ($0.60\\,f_y$):** Correct; matches IS 800:1984.\n- **Option D ($0.50\\,f_y$):** Incorrect.\n\nTherefore, the correct answer is **Option C (0.60 $f_{y}$)**.",
+        "images": []
       }
     },
     "ce:2005:q7": {
@@ -332,8 +334,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Limit State Method — Partial Safety Factors for Materials (IS 456:2000)",
+        "markdown": "### Concept / Governing Principle\nIn the Limit State Method of reinforced concrete design as specified in **IS 456:2000 (Clause 36.4.2.1)**, partial safety factors ($\\gamma_m$) are applied to characteristic material strengths to account for uncertainties in material quality, workmanship, and site conditions.\n\n### Given Data\n- Design code: IS 456:2000\n- Material: Concrete\n\n### Method / Equations\nThe design strength of a material is given by:\n$$f_d = \\frac{f_k}{\\gamma_m}$$\nwhere $f_k$ is the characteristic strength and $\\gamma_m$ is the partial factor of safety for the material.\n\nAs per IS 456:2000:\n- Partial factor of safety for **concrete**: $\\gamma_m = 1.5$\n- Partial factor of safety for **steel**: $\\gamma_m = 1.15$\n\n### Option Evaluation\n- **Option A ($1.5$):** Correct partial safety factor for concrete.\n- **Option B ($1.15$):** Partial safety factor for reinforcing steel, not concrete.\n- **Option C ($0.87$):** Ratio $1/1.15 \\approx 0.87$, used in the design yield stress of steel ($0.87 f_y$).\n- **Option D ($0.446$):** Ratio $0.67/1.5 \\approx 0.446$, representing the maximum design compressive stress in concrete in flexure ($0.446 f_{ck}$).\n\nTherefore, the correct answer is **Option A (1.5)**.",
+        "images": []
       }
     },
     "ce:2005:q8": {
@@ -569,8 +572,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Soil Compaction Specifications and Relative Compaction",
+        "markdown": "### Concept / Governing Principle\nField compaction quality is evaluated using **relative compaction** (ratio of field dry density to laboratory maximum dry density) and the deviation of **field water content** from the **Optimum Moisture Content (OMC)**. Typical earthwork specifications require a minimum relative compaction of $95\\%$ and a water content within $\\text{OMC} \\pm 2\\%$.\n\n### Given Data\n- Laboratory Maximum Dry Density ($\\gamma_{d,\\max}$) $= 16\\text{ kN/m}^3$\n- Optimum Moisture Content ($\\text{OMC}$) $= 12\\%$\n- Field dry density achieved ($\\gamma_{d,\\text{field}}$) $= 15.2\\text{ kN/m}^3$\n- Field water content achieved ($w_{\\text{field}}$) $= 11\\%$\n\n### Step-by-Step Evaluation\n1. **Relative Compaction:**\n   $$\\text{Relative Compaction} = \\frac{\\gamma_{d,\\text{field}}}{\\gamma_{d,\\max}} \\times 100\\% = \\frac{15.2}{16.0} \\times 100\\% = 95\\%$$\n   A relative compaction of $95\\%$ satisfies standard field compaction criteria.\n2. **Water Content Deviation:**\n   $$\\Delta w = w_{\\text{field}} - \\text{OMC} = 11\\% - 12\\% = -1\\%$$\n   This lies well within the typical acceptable tolerance band of $\\text{OMC} \\pm 2\\%$ (i.e., $10\\%$ to $14\\%$). \n\n### Option Evaluation\n- **Option A & C:** Merely being on the dry side of optimum does not justify acceptability (in fact, dam cores often prefer near or slightly wet of optimum).\n- **Option B:** Contradicts the premise that the construction is acceptable; $95\\%$ relative compaction is not \"very low.\"\n- **Option D:** Accurately states that both dry density ($95\\%$ of MDD) and water content ($11\\%$ vs. $12\\%$ OMC) lie within desirable specification limits.\n\nTherefore, the correct answer is **Option D (Both the dry density and water content of the compacted soil are within the desirable limits)**.",
+        "images": []
       }
     },
     "ce:2005:q13": {
@@ -614,8 +618,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "One-Dimensional Consolidation — Taylor's Square Root of Time Method",
+        "markdown": "### Concept / Governing Principle\nIn a laboratory oedometer (one-dimensional consolidation) test, graphical curve-fitting methods are used to determine the **coefficient of consolidation ($c_v$)** from time–settlement data. **Taylor's Square Root of Time ($\\sqrt{t}$) Fitting Method** is one of the two standard graphical methods (the other being Casagrande's $\\log t$ method).\n\n### Method / Equations\nIn Taylor's root time method:\n1. Dial gauge readings (compression) are plotted against $\\sqrt{t}$.\n2. A straight line is fitted to the initial linear portion of the curve and extended to $\\sqrt{t} = 0$ to find the corrected zero reading $d_0$.\n3. A second line is drawn from $d_0$ with abscissae equal to $1.15$ times the abscissae of the first line; its intersection with the experimental curve gives $\\sqrt{t_{90}}$ (time for $90\\%$ consolidation).\n4. Using the theoretical time factor for $90\\%$ consolidation, $T_{90} = 0.848$, the coefficient of consolidation is calculated as:\n   $$c_v = \\frac{T_{90} \\, d^2}{t_{90}} = \\frac{0.848 \\, d^2}{t_{90}}$$\n   where $d$ is the length of the drainage path.\n\n### Option Evaluation\n- **Option A:** $T$ (time factor) is a dimensionless theoretical parameter from Terzaghi's 1D consolidation theory, not determined by the root time method.\n- **Option B:** $c_v$ (coefficient of consolidation) is directly determined using $t_{90}$ from the root time method.\n- **Options C & D:** $a_v$ and $m_v$ are determined from the void ratio vs. effective stress ($e$–$\\log \\sigma'$) curve, not from time–settlement curves.\n\nTherefore, the correct answer is **Option B ($c_v$, coefficient of consolidation)**.",
+        "images": []
       }
     },
     "ce:2005:q14": {
@@ -995,8 +1000,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Kennedy's Silt Theory for Design of Stable Alluvial Channels",
+        "markdown": "### Concept / Governing Principle\n**R.G. Kennedy** (1895), an Executive Engineer in the Punjab Irrigation Department, studied non-silting and non-scouring (regime) alluvial channels to formulate his empirical silt theory.\n\n### Historical & Technical Basis\n- Kennedy conducted extensive field observations over several years on **22 channels (30 sites)** of the **Upper Bari Doab Canal (UBDC)** system in Punjab.\n- Based on these observations, he proposed that the critical velocity $V_0$ (the mean velocity that will just keep the channel free from silting or scouring) depends on the depth of flow $y$:\n  $$V_0 = 0.55 \\, m \\, y^{0.64} \\quad (\\text{in SI units})$$\n  where $m$ is the critical velocity ratio (CVR), taken as $1.0$ for the standard silt of the Upper Bari Doab Canal.\n\n### Option Evaluation\n- **Option A, B, C:** Kennedy did not base his original observations on Krishna Western Delta, Lower Bari Doab, or Lower Chenab canals.\n- **Option D:** Upper Bari Doab canals is the exact canal system studied by R.G. Kennedy.\n\nTherefore, the correct answer is **Option D (Upper Bari Doab canals)**.",
+        "images": []
       }
     },
     "ce:2005:q22": {
@@ -1232,8 +1238,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Activated Sludge Process — F/M Ratio and Sludge Bulking",
+        "markdown": "### Concept / Governing Principle\nIn an **Activated Sludge Process (ASP)**, the **Food-to-Microorganism ($F/M$) ratio** (expressed in $\\text{day}^{-1}$) governs the growth kinetics and settling characteristics of the biological floc:\n$$\\frac{F}{M} = \\frac{Q \\cdot S_0}{V \\cdot X}$$\nwhere $Q$ is sewage inflow, $S_0$ is influent $\\text{BOD}_5$, $V$ is aeration tank volume, and $X$ is MLSS concentration.\n\n### Process Behavior Across $F/M$ Regimes\n- **Low $F/M$ ($< 0.3\\text{ day}^{-1}$):** Under substrate-limited conditions (extended aeration / starvation), **filamentous microorganisms** outcompete floc-forming bacteria because of their higher surface-area-to-volume ratio. This produces **bulking sludge**, characterized by poor settleability and a high Sludge Volume Index ($\\text{SVI} > 150\\text{ mL/g}$).\n- **Conventional $F/M$ ($0.3\\text{ to }0.6\\text{ day}^{-1}$):** Promotes well-settling biological flocs with good BOD removal.\n- **High $F/M$ ($> 0.6\\text{ day}^{-1}$):** Leads to dispersed growth and poor flocculation due to excess food.\n\n### Option Evaluation\n- **Option A ($F/M < 0.3/\\text{d}$):** Correctly corresponds to filamentous sludge bulking.\n- **Options B, C, D:** Represent normal operation ($0.3$–$0.6/\\text{d}$), zero food, or high-rate dispersed growth ($>0.6/\\text{d}$).\n\nTherefore, the correct answer is **Option A ($F/M < 0.3/d$)**.",
+        "images": []
       }
     },
     "ce:2005:q27": {
@@ -1277,8 +1284,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Highway Planning in India — Pradhan Mantri Gram Sadak Yojana (PMGSY)",
+        "markdown": "### Concept / Governing Principle\nThe **Pradhan Mantri Gram Sadak Yojana (PMGSY)** was launched by the Government of India on **25 December 2000** as a centrally sponsored scheme to provide all-weather road connectivity to unconnected rural habitations.\n\n### Program Targets\nUnder the original PMGSY implementation plan:\n1. Unconnected habitations in **plain areas** with a population of **more than 1000 persons** were targeted to be connected within 3 years (by **2003**).\n2. Unconnected habitations in **plain areas** with a population of **more than 500 persons** (and **more than 250 persons** in hilly, desert, and tribal areas) were proposed to be connected by the end of the 10th Five-Year Plan, i.e., by the year **2007**.\n\n### Option Evaluation\n- **Option B (2007):** Matches the official PMGSY target year for habitations with population $> 500$ in plain areas.\n\nTherefore, the correct answer is **Option B (2007)**.",
+        "images": []
       }
     },
     "ce:2005:q28": {
@@ -1322,8 +1330,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Bitumen Characterization — Standard Laboratory Tests",
+        "markdown": "### Concept / Governing Principle\nBitumen is characterized by standardized laboratory tests, each measuring a specific physical, rheological, or safety property.\n\n### Matching Group-I (Properties) with Group-II (Tests)\n1. **P. Resistance to flow $\\rightarrow$ 2. Penetration test:**\n   The penetration test measures the consistency/hardness of bitumen (depth in tenths of a millimeter to which a standard needle penetrates under a $100\\text{ g}$ load for $5\\text{ s}$ at $25^\\circ\\text{C}$), directly reflecting its resistance to flow.\n2. **Q. Ability to deform under load $\\rightarrow$ 1. Ductility test:**\n   The ductility test measures the distance (in cm) to which a standard briquette of bitumen stretches before breaking at $27^\\circ\\text{C}$, indicating its ability to deform plastically without cracking under traffic loads and temperature changes.\n3. **R. Safety $\\rightarrow$ 3. Flash and Fire point test:**\n   The flash and fire point test determines the temperatures at which bitumen vapors momentarily ignite (flash) and sustain combustion (fire), establishing safe heating and mixing temperature limits.\n\n### Option Evaluation\nThe correct matching is **P-2, Q-1, R-3**, which corresponds to **Option A**.\n\nTherefore, the correct answer is **Option A (P-2 Q-1 R-3)**.",
+        "images": []
       }
     },
     "ce:2005:q29": {
@@ -1415,8 +1424,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Bituminous Mixes — Composition of Bituminous Concrete (BC)",
+        "markdown": "### Concept / Governing Principle\n**Bituminous Concrete (BC)** is a high-grade, dense-graded hot-mix asphalt commonly used as a surface/wearing course in flexible pavements designed for heavy traffic.\n\n### Composition of Bituminous Concrete\nTo achieve a dense, impermeable, and stable matrix with low air voids ($3\\%$–$5\\%$):\n- **Coarse aggregate:** Provides the primary structural skeleton and load-bearing strength.\n- **Fine aggregate:** Fills the voids between coarse aggregate particles.\n- **Mineral filler** (e.g., stone dust, hydrated lime, or cement passing $75\\,\\mu\\text{m}$ sieve): Fills the remaining micro-voids and stiffens the binder.\n- **Bitumen:** Acts as the viscoelastic binding and waterproofing agent.\n\n### Option Evaluation\n- **Options A, B, D:** Each omits either coarse aggregate or fine aggregate, which would not yield a dense-graded bituminous concrete mix.\n- **Option C:** Includes all four essential constituents: coarse aggregate, fine aggregate, filler, and bitumen.\n\nTherefore, the correct answer is **Option C (coarse aggregate, fine aggregate, filler and bitumen)**.",
+        "images": []
       }
     },
     "ce:2005:q31": {
@@ -1796,8 +1806,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Permissible Stresses in Structural Steel — Working Stress Method (IS 800:1984)",
+        "markdown": "### Concept / Governing Principle\nUnder **IS 800:1984** (Code of Practice for General Construction in Steel — Working Stress Method), permissible stresses in steel members are specified as fractions of the yield stress $f_y$.\n\n### Verification of Each Statement\n1. **Option A (Clause 6.2.1 — Bending Stress):**\n   The maximum permissible bending stress in tension ($\\sigma_{bt}$) or compression ($\\sigma_{bc}$) on the extreme fibre of a laterally supported beam is **$0.66 f_y$**. $\\rightarrow$ **Correct statement.**\n2. **Option B (Clause 6.3 — Bearing Stress):**\n   The permissible bearing stress ($\\sigma_p$) on the net area in any part of a beam is **$0.75 f_y$**. $\\rightarrow$ **Correct statement.**\n3. **Option C (Clause 5.1.1 — Axial Compression):**\n   The permissible direct compressive stress ($\\sigma_{ac}$) on the gross cross-sectional area of an axially loaded compression member is given by the Merchant–Rankine formula and shall never exceed **$0.6 f_y$** (even at zero slenderness ratio). $\\rightarrow$ **Correct statement.**\n\n### Option Evaluation\nSince statements A, B, and C are all **correct** as per IS 800:1984, none of them is incorrect.\n\nTherefore, the correct answer is **Option D (None of the above)**.",
+        "images": []
       }
     },
     "ce:2005:q39": {
@@ -2321,8 +2332,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Classification of Structural Analysis Methods — Force vs. Displacement Methods",
+        "markdown": "### Concept / Governing Principle\nMethods of indeterminate structural analysis are broadly divided into:\n- **Force (Flexibility) Methods:** Static indeterminacy ($D_s$) is used; redundant forces/moments are the primary unknowns, and compatibility equations are solved.\n- **Displacement (Stiffness) Methods:** Kinematic indeterminacy ($D_k$) is used; joint displacements/rotations are the primary unknowns, and equilibrium equations are solved.\n\n### Matching Group-I with Group-2\n- **P. Slope deflection method $\\rightarrow$ 2. Displacement method:** Joint rotations and translations are treated as the primary unknowns.\n- **Q. Moment distribution method $\\rightarrow$ 2. Displacement method:** An iterative relaxation procedure for solving joint equilibrium in terms of rotational stiffnesses (displacement-based).\n- **R. Method of three moments (Clapeyron's theorem) $\\rightarrow$ 1. Force method:** Redundant support bending moments are treated as the unknowns using slope compatibility at interior supports.\n- **S. Castigliano's second theorem (Theorem of Least Work) $\\rightarrow$ 1. Force method:** Redundant forces/moments are determined by minimizing total strain energy ($\\frac{\\partial U}{\\partial X_i} = 0$), which expresses compatibility.\n\n### Option Evaluation\nThe correct matching is **P-2, Q-2, R-1, S-1**, which corresponds to **Option C**.\n\nTherefore, the correct answer is **Option C (P-2 Q-2 R-1 S-1)**.",
+        "images": []
       }
     },
     "ce:2005:q50": {
@@ -2414,8 +2426,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Soil Classification and Coefficient of Uniformity ($C_u$)",
+        "markdown": "### Concept / Governing Principle\nSoil classification (IS 1498 / USCS) depends on the relative proportions of gravel ($> 4.75\\text{ mm}$), sand ($4.75\\text{ mm}$ to $0.075\\text{ mm}$), and fines ($< 0.075\\text{ mm}$). The **coefficient of uniformity ($C_u$)** is defined as:\n$$C_u = \\frac{D_{60}}{D_{10}}$$\nwhere $D_{60}$ and $D_{10}$ are the particle sizes corresponding to $60\\%$ and $10\\%$ finer by weight, respectively.\n\n### Given Data\n- Gravel ($> 4.75\\text{ mm}$) $= 40\\%$\n- Sand ($0.075\\text{ mm}$ to $4.75\\text{ mm}$) $= 50\\%$\n- Silt ($< 0.075\\text{ mm}$) $= 10\\%$\n\n### Step-by-Step Derivation\n1. **Soil Name:**\n   - Coarse fraction $= 40\\% + 50\\% = 90\\% > 50\\%$, so it is a coarse-grained soil.\n   - Between gravel ($40\\%$) and sand ($50\\%$), **sand** is the predominant fraction, making the primary soil type **sand**.\n   - With significant gravel ($40\\%$) and $10\\%$ silt, the soil is described as **gravelly silty sand**.\n2. **Determining $C_u$:**\n   - Since $10\\%$ of the soil is silt (finer than $0.075\\text{ mm}$), the $10\\%$ finer size is:\n     $$D_{10} = 0.075\\text{ mm}$$\n   - Since $40\\%$ of the soil is gravel (retained on $4.75\\text{ mm}$ sieve), $100\\% - 40\\% = 60\\%$ of the soil is finer than $4.75\\text{ mm}$. Hence:\n     $$D_{60} = 4.75\\text{ mm}$$\n   - Therefore:\n     $$C_u = \\frac{D_{60}}{D_{10}} = \\frac{4.75}{0.075} = 63.33 > 60$$\n\n### Option Evaluation\n- **Option C** correctly identifies the soil as **gravelly silty sand** with $C_u > 60$.\n\nTherefore, the correct answer is **Option C (gravelly silty sand having coefficient of uniformly greater than 60.)**.",
+        "images": []
       }
     },
     "ce:2005:q52": {
@@ -3467,8 +3480,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Wastewater Sludge Treatment Unit Operations",
+        "markdown": "### Concept / Governing Principle\nSludge generated from wastewater treatment undergoes sequential processing steps—thickening, stabilization, conditioning, and volume/mass reduction—before final disposal.\n\n### Matching Group 1 with Group 2\n1. **P. Thickening of sludge $\\rightarrow$ 4. Separation of water of flotation or gravity:**\n   Thickening increases the solids content of sludge (typically from $1\\%$–$2\\%$ to $4\\%$–$6\\%$) by removing free water using **gravity thickeners** or **dissolved air flotation (DAF)**.\n2. **Q. Stabilization of sludge $\\rightarrow$ 3. Digestion of sludge:**\n   Stabilization reduces pathogens, eliminates offensive odors, and inhibits putrefaction primarily through **anaerobic or aerobic digestion** of organic matter.\n3. **R. Conditioning of sludge $\\rightarrow$ 2. Separation of water by heat or chemical treatment:**\n   Conditioning improves the dewaterability of sludge prior to vacuum filtration or centrifugation by **chemical coagulation** (e.g., ferric chloride, lime, polymers) or **heat treatment**.\n4. **S. Reduction of sludge $\\rightarrow$ 1. Decrease in volume of sludge by chemical oxidation:**\n   Ultimate sludge reduction decreases the volume and volatile solids mass through **chemical oxidation** (such as wet air oxidation) or thermal incineration.\n\n### Option Evaluation\nThe correct matching is **P-4, Q-3, R-2, S-1**, which corresponds to **Option C**.\n\nTherefore, the correct answer is **Option C (P-4 Q-3 R-2 S-1)**.",
+        "images": []
       }
     },
     "ce:2005:q74": {

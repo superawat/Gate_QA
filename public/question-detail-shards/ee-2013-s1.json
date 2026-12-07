@@ -230,8 +230,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "Signals and Systems - Laplace Transform",
-        "markdown": "All poles must lie within |Z|=1\n\nTherefore, the correct answer is **C**."
+        "concept": "Causality and BIBO Stability of Continuous-Time LTI Systems in the s-Plane",
+        "markdown": "### Concept / Governing Principle\nFor a continuous-time LTI system with rational transfer function $H(s) = \\frac{N(s)}{D(s)}$ to be both **causal** and **BIBO stable**:\n1. **Causality** requires the Region of Convergence (ROC) of $H(s)$ to be a right-half plane to the right of the rightmost pole: $\\operatorname{Re}(s) > \\sigma_{\\max}$.\n2. **BIBO Stability** requires the ROC to include the imaginary ($j\\omega$) axis, i.e., $\\operatorname{Re}(s) = 0$.\n\nCombining both conditions requires $\\sigma_{\\max} < 0$, meaning all poles of $H(s)$ must lie strictly in the open left-half of the $s$-plane.\n\n### Option Evaluation\n- **Option A:** *All the poles of the system must lie on the left side of the $j\\omega$ axis* — **True**, as established by $\\operatorname{Re}(p_k) < 0$ for all poles $p_k$.\n- **Option B:** *Zeros of the system can lie anywhere in the $s$-plane* — **True**, because stability and causality depend only on the poles (roots of $D(s)=0$) and the ROC; right-half-plane zeros simply make the system non-minimum phase without affecting stability.\n- **Option C:** *All the poles must lie within $|s| = 1$* — **Not True**. The unit-circle condition $|z| < 1$ applies to **discrete-time** causal and stable LTI systems in the $z$-plane, not to continuous-time systems in the $s$-plane (where poles can have any magnitude as long as $\\operatorname{Re}(s) < 0$).\n- **Option D:** *All the roots of the characteristic equation must be located on the left side of the $j\\omega$ axis* — **True**, since the poles of $H(s)$ are the roots of the characteristic equation $D(s) = 0$.\n\nTherefore, the correct answer is **Option C (All the poles must lie within |s| = 1)**.",
+        "images": []
       }
     },
     "ee:2013:q6": {
@@ -770,8 +771,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Fundamental Frequency of a Sum of Periodic Sinusoids",
+        "markdown": "### Concept / Governing Principle\nWhen a periodic signal $v(t)$ is a linear combination of sinusoids with angular frequencies $\\omega_1, \\omega_2, \\dots, \\omega_n$, the fundamental angular frequency $\\omega_0$ is the greatest common divisor (GCD) of the individual angular frequencies:\n$$\\omega_0 = \\gcd(\\omega_1, \\omega_2, \\dots, \\omega_n)$$\nEquivalently, the fundamental period $T_0$ is the least common multiple (LCM) of the individual periods $T_k = \\frac{2\\pi}{\\omega_k}$, and $\\omega_0 = \\frac{2\\pi}{T_0}$.\n\n### Given Data\n$$v(t) = 30\\sin(100t) + 10\\cos(300t) + 6\\sin\\left(500t + \\frac{\\pi}{4}\\right)$$\nThe angular frequencies of the three components are:\n- $\\omega_1 = 100\\text{ rad/s}$\n- $\\omega_2 = 300\\text{ rad/s}$\n- $\\omega_3 = 500\\text{ rad/s}$\n\n### Step-by-Step Derivation\nFinding the GCD of the angular frequencies:\n$$\\omega_0 = \\gcd(100, 300, 500) = 100\\text{ rad/s}$$\nChecking the harmonic orders:\n- $\\omega_1 = 1 \\cdot \\omega_0$ (fundamental)\n- $\\omega_2 = 3 \\cdot \\omega_0$ (3rd harmonic)\n- $\\omega_3 = 5 \\cdot \\omega_0$ (5th harmonic)\n\nSince all components are integer multiples of $100\\text{ rad/s}$ and $\\gcd(1, 3, 5) = 1$, the fundamental frequency is $100\\text{ rad/s}$.\n\nTherefore, the correct answer is **Option A (100)**.",
+        "images": []
       }
     },
     "ee:2013:q18": {
@@ -905,8 +907,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Rotor Angle (Power Angle) in the Swing Equation of a Synchronous Generator",
+        "markdown": "### Concept / Governing Principle\nIn transient stability analysis of a synchronous machine, the rotor dynamics are governed by the swing equation:\n$$M \\frac{d^2\\delta}{dt^2} = P_m - P_e$$\nwhere $M$ is the angular momentum (inertia constant), $P_m$ is the mechanical input power, and $P_e$ is the electrical output power.\n\n### Step-by-Step Derivation\nLet $\\theta_e(t)$ be the electrical angular position of an axis fixed to the rotor (such as the field/$q$-axis) measured with respect to a stationary reference axis on the stator. Under steady-state synchronous operation at synchronous electrical angular speed $\\omega_s$, a synchronously rotating reference axis is at angle $\\omega_s t$.\n\nThe rotor angle (torque/power angle) $\\delta$ is defined as:\n$$\\delta(t) = \\theta_e(t) - \\omega_s t$$\nThus, $\\delta$ represents the **angular displacement of an axis fixed to the rotor with respect to a synchronously rotating reference axis**.\n\n### Option Evaluation\n- **Option A:** Angle between stator voltage and current is the power factor angle $\\phi$, not $\\delta$.\n- **Option B:** Angular displacement of the rotor with respect to the stationary stator is $\\theta_e(t)$, not $\\delta$.\n- **Option C:** $\\delta$ tracks the rotor axis, not the stator MMF.\n- **Option D:** Correctly defines $\\delta$ as the angular displacement of an axis fixed to the rotor with respect to a synchronously rotating axis.\n\nTherefore, the correct answer is **Option D (angular displacement of an axis fixed to the rotor with respect to a synchronously rotating axis)**.",
+        "images": []
       }
     },
     "ee:2013:q21": {
@@ -950,8 +953,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Mutual Flux vs. Leakage Flux in an Induction Motor",
+        "markdown": "### Concept / Governing Principle\nIn electromagnetic machines (such as transformers and induction motors), the total magnetic flux produced by a winding is divided into two components:\n1. **Mutual (Air-Gap) Flux ($\\phi_m$):** Flux that crosses the air gap and links **both** the stator and rotor windings, enabling electromechanical energy conversion.\n2. **Leakage Flux ($\\phi_{l1}, \\phi_{l2}$):** Flux that links **only** the winding that produces it (stator leakage flux links only the stator winding via stator slots/end-turns, and rotor leakage flux links only the rotor winding) without linking the other winding.\n\n### Option Evaluation\n- **Option A:** Vague and physically imprecise.\n- **Option B:** Describes the mutual (air-gap) flux, not the leakage flux.\n- **Option C:** Leakage flux must link the winding that produces it; otherwise it would not contribute to self-inductance.\n- **Option D:** Accurately defines leakage flux as flux that links the stator winding or the rotor winding, but not both.\n\nTherefore, the correct answer is **Option D (flux that links the stator winding or the rotor winding but not both)**.",
+        "images": []
       }
     },
     "ee:2013:q22": {
@@ -2480,8 +2484,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Switching Transitions in a Square-Wave Voltage Source Inverter (VSI) with Inductive Load",
+        "markdown": "### Concept / Governing Principle\nIn a single-phase full-bridge Voltage Source Inverter (VSI) feeding an $R$-$L$ load with a square-wave output voltage $v_o$, the load current $i_o$ lags the fundamental of $v_o$. Because the inductive load current cannot change instantaneously, antiparallel diodes conduct immediately after a switch pair turns off, enabling soft turn-on of the incoming IGBT pair.\n\n### Given Data\n- Output frequency: $f = 50\\text{ Hz} \\implies \\omega = 2\\pi f = 100\\pi\\text{ rad/s}$\n- Load resistance: $R = 3\\,\\Omega$\n- Load inductance: $L = 55.9\\text{ mH} = 55.9 \\times 10^{-3}\\text{ H}$\n\n### Step-by-Step Derivation\n1. **Load Impedance & Power Factor:**\n   $$X_L = \\omega L = 100\\pi \\times 55.9 \\times 10^{-3} \\approx 17.56\\,\\Omega$$\n   Since $X_L > R$, the load is predominantly inductive and $i_o(t)$ lags $v_o(t)$ by $\\phi \\approx \\tan^{-1}(17.56/3) \\approx 80.3^\\circ$.\n\n2. **Switching Transition at $t = 0$ (Turn-On of $Q_1, Q_2$):**\n   - For $t < 0$, $v_o = -V_{dc}$ and $Q_3, Q_4$ carry a negative load current $i_o(0^-) < 0$.\n   - At $t = 0$, $Q_3$ and $Q_4$ are turned off while carrying peak negative current (hard turn-off). Because $i_o$ cannot reverse instantaneously through $L$, the negative current commutates to antiparallel diodes $D_1$ and $D_2$, clamping $v_o = +V_{dc}$.\n   - While $D_1, D_2$ conduct, $Q_1$ and $Q_2$ carry zero current even if gated on.\n   - When $i_o(t)$ decays to zero and reverses polarity ($i_o > 0$), $D_1$ and $D_2$ naturally turn off and $Q_1, Q_2$ begin conducting smoothly from **zero current** ($i_{Q1} = i_{Q2} = 0$ at the instant of conduction).\n\n3. **Turn-Off Transition ($t = T/2$):**\n   - When $Q_1, Q_2$ are turned off at $t = T/2$, they are carrying the peak positive load current $i_o > 0$, so turn-off is hard-switched (neither ZVS nor ZCS).\n\nTherefore, the IGBTs experience **ZCS during turn-on**.\n\nTherefore, the correct answer is **Option D (ZCS during turn-on)**.",
+        "images": []
       }
     }
   }

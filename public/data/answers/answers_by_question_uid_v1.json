@@ -1,6 +1,6 @@
 {
   "version": "v1",
-  "generated_at": "2026-12-02T09:23:29.169Z",
+  "generated_at": "2026-12-07T10:33:15.443Z",
   "stats": {
     "total_records": 22779
   },
@@ -29784,14 +29784,12 @@
     "go:648": {
       "answer_uid": "manual:go:648",
       "type": "MCQ",
-      "answer": "C",
+      "answer": "D",
       "tolerance": null,
       "source": {
-        "pdf": "manual_patch",
-        "page": 0,
-        "line_index": []
-      },
-      "note": "auto_backfill:gateoverflow_widget:https://gateoverflow.in/648/gate-cse-2000-question-2-1"
+        "kind": "manual_patch",
+        "note": "Phase 7C: Overlap k can only be 0 or 1, not any value between 0 and 1 (Option D None of the above)"
+      }
     },
     "go:627": {
       "answer_uid": "manual:go:627",
@@ -49138,12 +49136,14 @@
       "note": "gate_cse_batch_audit:Ingested missing question from GATE CSE 1995"
     },
     "go:2630": {
-      "type": "MCQ",
-      "answer": "C",
+      "answer_uid": "manual:go:2630",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
-      "exam_uid": "cse:1995:set1:main:q2-18",
-      "source": "manual_answers_patch_v1",
-      "note": "gate_cse_batch_audit:Ingested missing question from GATE CSE 1995"
+      "source": {
+        "kind": "manual_patch",
+        "note": "Phase 7C: Options C and D are mathematically identical general solutions"
+      }
     },
     "go:2437": {
       "type": "MCQ",
@@ -49294,12 +49294,13 @@
       "type": "MSQ",
       "answer": [
         "A",
-        "C"
+        "C",
+        "D"
       ],
       "tolerance": null,
       "source": {
-        "kind": "manual_verified",
-        "note": "dec_101:batch_1992_1989_audit:1989"
+        "kind": "manual_patch",
+        "note": "Phase 7C: Statements A, C, and D are all FALSE (sum of 3 iid Exp is Erlang-3, not Exp)"
       }
     },
     "go:82656": {
@@ -54010,7 +54011,7 @@
     "pp:ec:2001:q19": {
       "answer_uid": "ec:2001:q19",
       "type": "MCQ",
-      "answer": "C",
+      "answer": "D",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -55000,7 +55001,7 @@
     "pp:ec:2003:q15": {
       "answer_uid": "ec:2003:q15",
       "type": "MCQ",
-      "answer": "B",
+      "answer": "A",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -55211,8 +55212,8 @@
     },
     "pp:ec:2003:q32": {
       "answer_uid": "ec:2003:q32",
-      "type": "MCQ",
-      "answer": "A",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -55418,7 +55419,7 @@
     "pp:ec:2003:q49": {
       "answer_uid": "ec:2003:q49",
       "type": "MCQ",
-      "answer": "B",
+      "answer": "D",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -56291,8 +56292,8 @@
     },
     "pp:ec:2004:q54": {
       "answer_uid": "ec:2004:q54",
-      "type": "MCQ",
-      "answer": "D",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -56598,7 +56599,7 @@
     "pp:ec:2005:q13": {
       "answer_uid": "ec:2005:q13",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -56765,7 +56766,7 @@
     "pp:ec:2005:q27": {
       "answer_uid": "ec:2005:q27",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "D",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -56788,7 +56789,7 @@
     "pp:ec:2005:q29": {
       "answer_uid": "ec:2005:q29",
       "type": "MCQ",
-      "answer": "C",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -57689,8 +57690,8 @@
     },
     "pp:ec:2006:q35": {
       "answer_uid": "ec:2006:q35",
-      "type": "MCQ",
-      "answer": "D",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -57739,7 +57740,7 @@
     "pp:ec:2006:q39": {
       "answer_uid": "ec:2006:q39",
       "type": "MCQ",
-      "answer": "B",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -58629,7 +58630,7 @@
     "pp:ec:2007:q45": {
       "answer_uid": "ec:2007:q45",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -58821,7 +58822,7 @@
     "pp:ec:2007:q60": {
       "answer_uid": "ec:2007:q60",
       "type": "MCQ",
-      "answer": "B",
+      "answer": "A",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -59026,7 +59027,7 @@
     "pp:ec:2008:q11": {
       "answer_uid": "ec:2008:q11",
       "type": "MCQ",
-      "answer": "C",
+      "answer": "D",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -59326,7 +59327,7 @@
     "pp:ec:2008:q35": {
       "answer_uid": "ec:2008:q35",
       "type": "MCQ",
-      "answer": "B",
+      "answer": "A",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -59566,8 +59567,8 @@
     },
     "pp:ec:2008:q54": {
       "answer_uid": "ec:2008:q54",
-      "type": "MCQ",
-      "answer": "D",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -59639,7 +59640,7 @@
     "pp:ec:2008:q60": {
       "answer_uid": "ec:2008:q60",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -59688,7 +59689,7 @@
     "pp:ec:2008:q64": {
       "answer_uid": "ec:2008:q64",
       "type": "MCQ",
-      "answer": "C",
+      "answer": "D",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -60801,7 +60802,7 @@
     "pp:ec:2010:q50": {
       "answer_uid": "ec:2010:q50",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -75569,7 +75570,7 @@
     "pp:ee:2001:q11": {
       "answer_uid": "ee:2001:q11",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -78129,8 +78130,8 @@
     },
     "pp:ee:2004:q64": {
       "answer_uid": "ee:2004:q64",
-      "type": "MCQ",
-      "answer": "A",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -81224,8 +81225,8 @@
     },
     "pp:ee:2008:q46": {
       "answer_uid": "ee:2008:q46",
-      "type": "MCQ",
-      "answer": "A",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -82423,7 +82424,7 @@
     "pp:ee:2010:q36": {
       "answer_uid": "ee:2010:q36",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "A",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -95321,7 +95322,7 @@
     "pp:me:2001:q5": {
       "answer_uid": "me:2001:q5",
       "type": "MCQ",
-      "answer": "C",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -95511,7 +95512,7 @@
     "pp:me:2001:q24": {
       "answer_uid": "me:2001:q24",
       "type": "MCQ",
-      "answer": "B",
+      "answer": "D",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -95601,7 +95602,7 @@
     "pp:me:2001:q33": {
       "answer_uid": "me:2001:q33",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "A",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -95801,7 +95802,7 @@
     "pp:me:2002:q3": {
       "answer_uid": "me:2002:q3",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -95820,8 +95821,8 @@
     },
     "pp:me:2002:q5": {
       "answer_uid": "me:2002:q5",
-      "type": "MCQ",
-      "answer": "C",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -95871,7 +95872,7 @@
     "pp:me:2002:q10": {
       "answer_uid": "me:2002:q10",
       "type": "MCQ",
-      "answer": "B",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -96261,7 +96262,7 @@
     "pp:me:2002:q49": {
       "answer_uid": "me:2002:q49",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -122718,8 +122719,8 @@
     },
     "pp:ce:2001:q9": {
       "answer_uid": "ce:2001:q9",
-      "type": "MCQ",
-      "answer": "A",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -123309,7 +123310,7 @@
     "pp:ce:2002:q18": {
       "answer_uid": "ce:2002:q18",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -126124,7 +126125,7 @@
     "pp:ce:2006:q5": {
       "answer_uid": "ce:2006:q5",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -127254,7 +127255,7 @@
     "pp:ce:2007:q29": {
       "answer_uid": "ce:2007:q29",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -149569,7 +149570,7 @@
     "pp:ec:2004:q86": {
       "answer_uid": "ec:2004:q86",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "A",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -150980,7 +150981,7 @@
     "pp:ee:2003:q85": {
       "answer_uid": "ee:2003:q85",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -151106,8 +151107,8 @@
     },
     "pp:ee:2004:q70": {
       "answer_uid": "ee:2004:q70",
-      "type": "MCQ",
-      "answer": "D",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -151829,7 +151830,7 @@
     "pp:ee:2006:q76": {
       "answer_uid": "ee:2006:q76",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "A",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -151839,7 +151840,7 @@
     "pp:ee:2006:q77": {
       "answer_uid": "ee:2006:q77",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -151986,7 +151987,7 @@
     "pp:ee:2007:q69": {
       "answer_uid": "ee:2007:q69",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -156121,7 +156122,7 @@
     "ec:2001:q19": {
       "answer_uid": "ec:2001:q19",
       "type": "MCQ",
-      "answer": "C",
+      "answer": "D",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -157111,7 +157112,7 @@
     "ec:2003:q15": {
       "answer_uid": "ec:2003:q15",
       "type": "MCQ",
-      "answer": "B",
+      "answer": "A",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -157322,8 +157323,8 @@
     },
     "ec:2003:q32": {
       "answer_uid": "ec:2003:q32",
-      "type": "MCQ",
-      "answer": "A",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -157529,7 +157530,7 @@
     "ec:2003:q49": {
       "answer_uid": "ec:2003:q49",
       "type": "MCQ",
-      "answer": "B",
+      "answer": "D",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -158724,8 +158725,8 @@
     },
     "ec:2004:q54": {
       "answer_uid": "ec:2004:q54",
-      "type": "MCQ",
-      "answer": "D",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -159132,7 +159133,7 @@
     "ec:2004:q86": {
       "answer_uid": "ec:2004:q86",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "A",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -159347,7 +159348,7 @@
     "ec:2005:q13": {
       "answer_uid": "ec:2005:q13",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -159514,7 +159515,7 @@
     "ec:2005:q27": {
       "answer_uid": "ec:2005:q27",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "D",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -159537,7 +159538,7 @@
     "ec:2005:q29": {
       "answer_uid": "ec:2005:q29",
       "type": "MCQ",
-      "answer": "C",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -160763,8 +160764,8 @@
     },
     "ec:2006:q35": {
       "answer_uid": "ec:2006:q35",
-      "type": "MCQ",
-      "answer": "D",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -160813,7 +160814,7 @@
     "ec:2006:q39": {
       "answer_uid": "ec:2006:q39",
       "type": "MCQ",
-      "answer": "B",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -161963,7 +161964,7 @@
     "ec:2007:q45": {
       "answer_uid": "ec:2007:q45",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -162155,7 +162156,7 @@
     "ec:2007:q60": {
       "answer_uid": "ec:2007:q60",
       "type": "MCQ",
-      "answer": "B",
+      "answer": "A",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -162617,7 +162618,7 @@
     "ec:2008:q11": {
       "answer_uid": "ec:2008:q11",
       "type": "MCQ",
-      "answer": "C",
+      "answer": "D",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -162917,7 +162918,7 @@
     "ec:2008:q35": {
       "answer_uid": "ec:2008:q35",
       "type": "MCQ",
-      "answer": "B",
+      "answer": "A",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -163157,8 +163158,8 @@
     },
     "ec:2008:q54": {
       "answer_uid": "ec:2008:q54",
-      "type": "MCQ",
-      "answer": "D",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -163230,7 +163231,7 @@
     "ec:2008:q60": {
       "answer_uid": "ec:2008:q60",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -163279,7 +163280,7 @@
     "ec:2008:q64": {
       "answer_uid": "ec:2008:q64",
       "type": "MCQ",
-      "answer": "C",
+      "answer": "D",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -164652,7 +164653,7 @@
     "ec:2010:q50": {
       "answer_uid": "ec:2010:q50",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -180124,7 +180125,7 @@
     "ee:2001:q11": {
       "answer_uid": "ee:2001:q11",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -182113,7 +182114,7 @@
     "ee:2003:q85": {
       "answer_uid": "ee:2003:q85",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -183006,8 +183007,8 @@
     },
     "ee:2004:q64": {
       "answer_uid": "ee:2004:q64",
-      "type": "MCQ",
-      "answer": "A",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -183081,8 +183082,8 @@
     },
     "ee:2004:q70": {
       "answer_uid": "ee:2004:q70",
-      "type": "MCQ",
-      "answer": "D",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -185467,7 +185468,7 @@
     "ee:2006:q76": {
       "answer_uid": "ee:2006:q76",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "A",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -185477,7 +185478,7 @@
     "ee:2006:q77": {
       "answer_uid": "ee:2006:q77",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -186457,7 +186458,7 @@
     "ee:2007:q69": {
       "answer_uid": "ee:2007:q69",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -187241,8 +187242,8 @@
     },
     "ee:2008:q46": {
       "answer_uid": "ee:2008:q46",
-      "type": "MCQ",
-      "answer": "A",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -188700,7 +188701,7 @@
     "ee:2010:q36": {
       "answer_uid": "ee:2010:q36",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "A",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -202317,7 +202318,7 @@
     "me:2001:q5": {
       "answer_uid": "me:2001:q5",
       "type": "MCQ",
-      "answer": "C",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -202507,7 +202508,7 @@
     "me:2001:q24": {
       "answer_uid": "me:2001:q24",
       "type": "MCQ",
-      "answer": "B",
+      "answer": "D",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -202597,7 +202598,7 @@
     "me:2001:q33": {
       "answer_uid": "me:2001:q33",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "A",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -202797,7 +202798,7 @@
     "me:2002:q3": {
       "answer_uid": "me:2002:q3",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -202816,8 +202817,8 @@
     },
     "me:2002:q5": {
       "answer_uid": "me:2002:q5",
-      "type": "MCQ",
-      "answer": "C",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -202867,7 +202868,7 @@
     "me:2002:q10": {
       "answer_uid": "me:2002:q10",
       "type": "MCQ",
-      "answer": "B",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -203257,7 +203258,7 @@
     "me:2002:q49": {
       "answer_uid": "me:2002:q49",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -232182,8 +232183,8 @@
     },
     "ce:2001:q9": {
       "answer_uid": "ce:2001:q9",
-      "type": "MCQ",
-      "answer": "A",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -232773,7 +232774,7 @@
     "ce:2002:q18": {
       "answer_uid": "ce:2002:q18",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "B",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -236551,7 +236552,7 @@
     "ce:2006:q5": {
       "answer_uid": "ce:2006:q5",
       "type": "MCQ",
-      "answer": "D",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",
@@ -237938,7 +237939,7 @@
     "ce:2007:q29": {
       "answer_uid": "ce:2007:q29",
       "type": "MCQ",
-      "answer": "A",
+      "answer": "C",
       "tolerance": null,
       "source": {
         "kind": "official_answer_key",

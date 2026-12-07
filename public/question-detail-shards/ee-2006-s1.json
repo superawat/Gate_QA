@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:27.077Z",
+  "generatedAt": "2026-12-07T10:23:00.990Z",
   "shardKey": "ee-2006-s1",
   "yearSetKey": "ee-2006-s1",
   "yearSetIdentity": "ee:2006:set-1",
@@ -50,8 +50,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Classification of Signals: Time-Bounded, Finite-Duration, and Finite-Energy Signals",
+        "markdown": "**Concept / Governing Principle**\n- A **time-bounded signal** (finite-duration signal) is a signal $x(t)$ that is identically zero outside a finite time interval $[-t_0, t_0]$ for some $t_0 < \\infty$.\n- A **bounded signal** (amplitude-bounded) satisfies $|x(t)| \\le M < \\infty$ for all $t \\in (-\\infty, \\infty)$.\n- A **finite-energy signal** satisfies $E = \\int_{-\\infty}^{\\infty} |x(t)|^2 \\, dt < \\infty$.\n\n**Option Evaluation**\n- **Option (A):** *\"A finite signal is always time bounded\"* — False. A signal with finite amplitude (e.g., $x(t) = \\sin(t)$ or $x(t) = 1$) exists for all $t \\in (-\\infty, \\infty)$ and is not time-bounded.\n- **Option (B):** *\"A time bounded signal always possesses finite energy\"* — False. Consider $x(t) = \\frac{1}{t}[u(t) - u(t-1)]$, which is zero outside $[0, 1]$ (time-bounded), yet its energy is $E = \\int_0^1 \\frac{1}{t^2}\\,dt = \\infty$.\n- **Option (C):** *\"A bounded signal is always zero outside the interval $[-t_0, t_0]$ for some $t_0$\"* — False. Amplitude-bounded signals such as $x(t) = \\cos(t)$ ($|x(t)| \\le 1$) are non-zero for arbitrarily large $|t|$.\n- **Option (D):** *\"A time bounded signal is always finite\"* — True. By definition, a time-bounded signal has support restricted to a finite interval $[-t_0, t_0]$, meaning its duration in time is always finite.\n\nTherefore, the correct answer is **Option D (A time bounded signal is always finite)**.",
+        "images": []
       }
     },
     "ee:2006:q2": {
@@ -191,8 +192,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Magnetic Circuits, Zero-Sequence Flux, and Inductance of Parallel Windings on a 3-Limb Core",
+        "markdown": "**Concept / Governing Principle**\nInductance of a coil is inversely proportional to the reluctance $\\mathcal{R}$ of the magnetic path seen by its flux:\n$$L = \\frac{N^2}{\\mathcal{R}}$$\nWhen multiple windings on a magnetic core are excited simultaneously, the effective inductance depends on whether the resulting fluxes can close through the low-reluctance iron core or are forced through high-reluctance air.\n\n**Given Data**\n- Three-limbed non-ideal iron core.\n- Three identical windings ($R, Y, B$), each having self-inductance $L$ when measured individually.\n- All three windings are connected in **parallel** with the same polarity across a single-phase AC source.\n\n**Step-by-Step Derivation**\n1. **Single-winding measurement:** When one winding (say $R$) is excited individually, its flux $\\Phi_R$ returns through the other two iron limbs ($Y$ and $B$). Because the entire path is through high-permeability iron, the reluctance is low and the measured inductance is $L$.\n2. **Parallel connection across a single-phase source:** All three windings see the same applied voltage $V$ with the same polarity. Therefore, equal fluxes $\\Phi_R = \\Phi_Y = \\Phi_B = \\Phi$ are established **in the same direction** (e.g., all upward) in all three limbs.\n3. **Flux return path:** By Gauss's law for magnetism ($\\nabla \\cdot \\mathbf{B} = 0$), the net upward flux $\\Phi_{\\text{total}} = 3\\Phi$ leaving the top yoke has no fourth iron limb to return through. Consequently, it is forced to return through the **surrounding air** (zero-sequence flux path).\n4. **Effect on inductance:** Since the reluctance of air is vastly greater than that of the iron core ($\\mathcal{R}_{\\text{air}} \\gg \\mathcal{R}_{\\text{core}}$), the equivalent inductance of the parallel combination drops drastically and becomes **very low** (dominated by air/leakage reluctance, not $L/3$).\n\nTherefore, the correct answer is **Option A (very low)**.",
+        "images": []
       }
     },
     "ee:2006:q5": {
@@ -1148,8 +1150,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Scalar Line Integral of a Linear Function over a Circle",
+        "markdown": "**Concept / Governing Principle**\nThe line integral of a scalar function $S(x,y)$ along a closed curve $C$ with respect to arc length $ds$ is:\n$$I = \\oint_C S(x,y) \\, ds$$\nFor a circle $C$ centered at $(x_0, y_0)$ with radius $R$, the integral of a linear function $S(x,y) = ax + by + c$ equals the circumference $2\\pi R$ multiplied by the value of $S$ at the center $(x_0, y_0)$.\n\n**Given Data**\n- $S(x,y) = 2x + 5y - 3$\n- Path $C$: $(x + 1)^2 + (y - 1)^2 = \\sqrt{2}$, which is a circle centered at $(x_0, y_0) = (-1, 1)$ with radius $R = 2^{1/4}$.\n\n**Step-by-Step Derivation**\nParametrize the circle $C$ as:\n$$x(\\theta) = -1 + R\\cos\\theta, \\quad y(\\theta) = 1 + R\\sin\\theta, \\quad \\theta \\in [0, 2\\pi]$$\nwith differential arc length $ds = R\\,d\\theta$.\n\nSubstitute $x(\\theta)$ and $y(\\theta)$ into $S(x,y)$:\n$$S(x(\\theta), y(\\theta)) = 2(-1 + R\\cos\\theta) + 5(1 + R\\sin\\theta) - 3$$\n$$S(x(\\theta), y(\\theta)) = (-2 + 5 - 3) + R(2\\cos\\theta + 5\\sin\\theta) = R(2\\cos\\theta + 5\\sin\\theta)$$\nNotice that the constant term vanishes because $S(-1, 1) = 0$.\n\nIntegrating over $\\theta \\in [0, 2\\pi]$:\n$$I = \\int_0^{2\\pi} R(2\\cos\\theta + 5\\sin\\theta) \\cdot R\\,d\\theta = R^2 \\Big[ 2\\sin\\theta - 5\\cos\\theta \\Big]_0^{2\\pi} = R^2 (0 - 0) = 0$$\n\nTherefore, the correct answer is **Option D (0)**.",
+        "images": []
       }
     },
     "ee:2006:q25": {
@@ -1193,8 +1196,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Bounded-Input Bounded-Output (BIBO) Stability and Boundedness of Output",
+        "markdown": "**Concept / Governing Principle**\nA signal $y(t)$ is **bounded** if there exists a finite constant $M < \\infty$ such that $|y(t)| \\le M$ for all $t \\in (-\\infty, \\infty)$.\n\n**Given Data**\n- Continuous-time system: $y(t) = e^{-|x(t)|}$.\n\n**Step-by-Step Derivation**\nFor any real-valued input signal $x(t)$ (whether $x(t)$ is bounded or unbounded):\n$$|x(t)| \\ge 0 \\implies -|x(t)| \\le 0$$\nSince the exponential function $f(u) = e^u$ is strictly positive and monotonically increasing for all $u \\in \\mathbb{R}$:\n$$0 < e^{-|x(t)|} \\le e^0 = 1$$\nThus:\n$$|y(t)| \\le 1 \\quad \\text{for all } t \\in (-\\infty, \\infty)$$\nEven if $x(t)$ grows without bound (e.g., $x(t) = t$ as $t \\to \\infty$), $y(t) = e^{-|t|} \\to 0$, remaining strictly bounded between $0$ and $1$.\n\n**Option Evaluation**\n- **Options (A), (B), (C):** Incorrect because $y(t)$ does not require $x(t)$ to be bounded or non-negative for $y(t)$ to remain bounded.\n- **Option (D):** Correct, as $|y(t)| \\le 1$ holds for every real input $x(t)$, even when $x(t)$ is unbounded.\n\nTherefore, the correct answer is **Option D (even when x(t) is not bounded)**.",
+        "images": []
       }
     },
     "ee:2006:q26": {
@@ -1238,8 +1242,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Bilateral Laplace Transform and Stability of the Running Integrator",
+        "markdown": "**Concept / Governing Principle**\nThe running integrator is an LTI system defined by:\n$$y(t) = \\int_{-\\infty}^{t} x(\\tau)\\,d\\tau$$\nIts impulse response is $h(t) = u(t)$, and its bilateral (double-sided) Laplace transform transfer function is:\n$$H(s) = \\frac{Y(s)}{X(s)} = \\frac{1}{s}, \\quad \\operatorname{Re}(s) > 0$$\n\n**Step-by-Step Analysis & Option Evaluation**\n1. **Option (A):** *\"has no finite singularities in its double sided Laplace Transform $Y(s)$\"* — False. $H(s) = \\frac{1}{s}$ has a finite pole (singularity) at $s = 0$.\n2. **Option (B):** *\"produces a bounded output for every causal bounded input\"* — False. Taking the causal bounded input $x(t) = u(t)$ ($|x(t)| \\le 1$) produces $y(t) = t\\,u(t)$, which is unbounded as $t \\to \\infty$.\n3. **Option (C):** *\"produces a bounded output for every anticausal bounded input\"* — False. Taking the anticausal bounded input $x(t) = u(-t)$ yields $y(t) = \\int_{-\\infty}^t 1\\,d\\tau = \\infty$ for $t < 0$, which is unbounded.\n4. **Option (D):** *\"has no finite zeroes in its double sided Laplace Transform $Y(s)$\"* — True for the integrator's transfer characteristic $H(s) = \\frac{1}{s}$ (the response to $x(t) = \\delta(t)$ gives $Y(s) = \\frac{1}{s}$), which has a pole at $s = 0$, a zero only at $s = \\infty$, and **no finite zeros**.\n\nTherefore, the correct answer is **Option D (has no finite zeroes in its double sided Laplace Transform Y(s))**.",
+        "images": []
       }
     },
     "ee:2006:q27": {
@@ -1445,7 +1450,7 @@
       "year": "gateee-2006-set1",
       "type": "MCQ",
       "marks": 1,
-      "question": "Consider the following statements with reference to the equation $\\frac{\\delta p}{\\delta t}$<br><br>\r\n(1) This is a point form of the continuity equation.<br>\r\n(2) Divergence of current density is equal to the decrease of charge per unit\r\nvolume per unit at every point.<br>\r\n(3) This is Max well's divergence equation<br>\r\n(4) This represents the conservation of charge<br><br>\r\nSelect the correct answer.",
+      "question": "Consider the following statements with reference to the equation $\\nabla \\cdot \\mathbf{J} = -\\frac{\\partial \\rho}{\\partial t}$<br><br>\r\n(1) This is a point form of the continuity equation.<br>\r\n(2) Divergence of current density is equal to the decrease of charge per unit\r\nvolume per unit at every point.<br>\r\n(3) This is Max well's divergence equation<br>\r\n(4) This represents the conservation of charge<br><br>\r\nSelect the correct answer.",
       "options": [
         "Only 2 and 4 are true",
         "1, 2 and 3 are true",
@@ -1475,8 +1480,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Point Form of the Continuity Equation (Conservation of Charge)",
+        "markdown": "### Concept / Governing Principle\nThe point (differential) form of the continuity equation in electromagnetism is:\n$$\\nabla \\cdot \\mathbf{J} = -\\frac{\\partial \\rho}{\\partial t}$$\n\n### Statement-by-Statement Evaluation\n- **(1) True:** $\\nabla \\cdot \\mathbf{J} = -\\partial \\rho / \\partial t$ is the point form of the continuity equation.\n- **(2) True:** Divergence of current density $\\nabla \\cdot \\mathbf{J}$ equals the rate of decrease of charge density per unit volume.\n- **(3) False:** Maxwell's divergence equations are $\\nabla \\cdot \\mathbf{D} = \\rho$ and $\\nabla \\cdot \\mathbf{B} = 0$.\n- **(4) True:** Integrating over any closed volume yields $\\oint_S \\mathbf{J} \\cdot d\\mathbf{S} = -\\frac{dQ}{dt}$ (conservation of charge).\n\nTherefore, the correct answer is **Option D (1, 2 and 4 are true)**.",
+        "images": []
       }
     },
     "ee:2006:q32": {
@@ -2432,8 +2438,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Routh-Hurwitz Stability Criterion and Auxiliary Polynomial",
+        "markdown": "**Concept / Governing Principle**\nThe Routh-Hurwitz criterion determines the distribution of roots of a polynomial $F(s) = 0$ in the complex $s$-plane:\n- An all-zero row indicates roots symmetric about the origin, found by solving the **auxiliary polynomial** $A(s) = 0$ formed from the preceding row.\n- The number of sign changes in the first column of the completed Routh array equals the number of roots in the open right half-plane (RHP, positive real parts).\n\n**Given Data**\n$$F(s) = s^5 - 3s^4 + 5s^3 - 7s^2 + 4s + 20 = 0$$\n\n**Step-by-Step Derivation**\nConstruct the Routh array:\n$$\\begin{array}{c|ccc} s^5 & 1 & 5 & 4 \\\\ s^4 & -3 & -7 & 20 \\\\ s^3 & \\frac{(-3)(5) - (1)(-7)}{-3} = \\frac{8}{3} & \\frac{(-3)(4) - (1)(20)}{-3} = \\frac{32}{3} & 0 \\\\ s^2 & \\frac{(8/3)(-7) - (-3)(32/3)}{8/3} = 5 & 20 & 0 \\\\ s^1 & \\frac{5(32/3) - (8/3)(20)}{5} = 0 & 0 & 0 \\end{array}$$\n\n1. **All-zero row at $s^1$:** Form the auxiliary polynomial from the $s^2$ row:\n   $$A(s) = 5s^2 + 20 = 0 \\implies s^2 = -4 \\implies s = \\pm j2$$\n   Hence, $F(s) = 0$ has **two purely imaginary roots**.\n\n2. **Complete the Routh array:** Replace the $s^1$ row with the coefficients of $\\frac{dA(s)}{ds} = 10s$:\n   - $s^1$ row: $10$\n   - $s^0$ row: $20$\n\n3. **Count sign changes in the first column:**\n   $$1 \\longrightarrow -3 \\longrightarrow \\frac{8}{3} \\longrightarrow 5 \\longrightarrow 10 \\longrightarrow 20$$\n   There are **2 sign changes** ($+1 \\to -3$ and $-3 \\to +\\frac{8}{3}$), so there are **2 roots with positive real parts**.\n\n4. **Remaining root:** Since the polynomial has degree $5$, the remaining $5 - 2 - 2 = 1$ root must lie in the left half-plane. Because complex roots occur in conjugate pairs, a single LHP root must be a **negative real root**. (Factoring confirms $F(s) = (s^2 + 4)(s + 1)(s^2 - 4s + 5)$, with roots $\\pm j2$, $-1$, and $2 \\pm j$.)\n\nTherefore, the correct answer is **Option C (one negative real root, two imaginary roots, and two roots with positive real parts)**.",
+        "images": []
       }
     },
     "ee:2006:q52": {
@@ -2477,8 +2484,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Nyquist Stability Criterion",
+        "markdown": "### Concept / Governing Principle\nThe **Nyquist Stability Criterion** relates the number of closed-loop right-half-plane (RHP) poles $Z$ to the number of open-loop RHP poles $P$ and the net number of clockwise encirclements $N$ of the critical point $(-1 + j0)$ by the Nyquist plot of $G(s)H(s)$:\n$$Z = P + N$$\nFor a closed-loop system to be stable, there must be no closed-loop poles in the RHP, i.e., $Z = 0$, which requires:\n$$N = -P$$\nSince the number of open-loop RHP poles satisfies $P \\ge 0$, we must have $N \\le 0$. Thus, any plot with **clockwise** encirclements ($N > 0$) cannot represent a stable closed-loop system.\n\n### Step-by-Step Plot Evaluation\nEach figure shows the polar plot for $\\omega = 0$ to $\\omega = \\infty$; the complete Nyquist contour is obtained by adding its mirror image about the real axis for $\\omega = -\\infty$ to $0$.\n1. **Plot (1):** The locus crosses the negative real axis to the right of $-1$ (between $-1$ and $0$) and terminates at the origin. The point $(-1 + j0)$ is not encircled ($N = 0$). With $P = 0$ open-loop RHP poles, $Z = 0 + 0 = 0$, so the closed-loop system is **stable**.\n2. **Plot (2):** As $\\omega$ increases from $0$ to $\\infty$, the locus passes to the left of $-1$ going downward into the third quadrant and returns toward the origin between $-1$ and $0$, encircling $(-1 + j0)$ **counter-clockwise**. With its mirror image for $\\omega < 0$, $N = -2$. If the open-loop system has $P = 2$ RHP poles, then $Z = P + N = 2 - 2 = 0$, so the closed-loop system is **stable**.\n3. **Plot (3):** The locus goes from below $-1$ to the left of $-1$ and approaches the origin from above, encircling $(-1 + j0)$ **clockwise** ($N > 0$). Since $P \\ge 0$, $Z = P + N \\ge 1 \\ne 0$, so it is **unstable**.\n4. **Plot (4):** The locus crosses to the left of $-1$ going upward and loops back between $-1$ and $0$ going downward, encircling $(-1 + j0)$ **clockwise** ($N > 0$). Thus $Z = P + N \\ge 1 \\ne 0$, so it is **unstable**.\n\nTherefore, the correct answer is **Option D ((1) and (2) only)**.",
+        "images": []
       }
     },
     "ee:2006:q53": {
@@ -3404,7 +3412,7 @@
       "year": "gateee-2006-set1",
       "type": "MCQ",
       "marks": 1,
-      "question": "A 4 pole, 50 Hz, synchronous generator has 48 slots in which a double layer winding is housed. Each coil has 10 turns and is short pitched by an angle to 36$^\\circ$ electrical. The fundamental flux per pole is 0.025 Wb.<br><br>The line-to-line induced emf(in volts), for a three phase connection is approximately",
+      "question": "A 4 pole, 50 Hz, synchronous generator has 48 slots in which a double layer winding is housed. Each coil has 10 turns and is short pitched by an angle to 36$^\\circ$ electrical. The fundamental flux per pole is 0.025 Wb.<br><br>The line-to-line induced emf(in volts), for a two phase connection is approximately",
       "options": [
         "1143",
         "1332",
@@ -3434,8 +3442,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Line-to-Line Induced EMF of a Two-Phase Synchronous Generator",
+        "markdown": "### Concept / Governing Principle\nFor a two-phase synchronous generator ($m = 2$, phases displaced by $90^\\circ$ electrical), the line-to-line voltage between the two phase terminals is $E_{L\\text{-}L} = \\sqrt{2}\\,E_{\\text{ph}}$.\n\n### Given Data\n- $P = 4$, $f = 50\\text{ Hz}$, $\\Phi_1 = 0.025\\text{ Wb}$, $S = 48$ slots (double layer, $10$ turns/coil), $\\alpha = 36^\\circ$ electrical\n\n### Step-by-Step Derivation\n1. Coils per phase $= \\frac{48}{2} = 24 \\implies T_{\\text{ph}} = 24 \\times 10 = 240\\text{ turns}$, $q = \\frac{48}{4 \\times 2} = 6$, $\\gamma = \\frac{180^\\circ \\times 4}{48} = 15^\\circ$.\n2. $k_d = \\frac{\\sin(45^\\circ)}{6\\sin(7.5^\\circ)} \\approx 0.9029$, $k_p = \\cos(18^\\circ) \\approx 0.9511$.\n3. $E_{\\text{ph}} = 4.4429 \\times 50 \\times 0.025 \\times 240 \\times 0.9029 \\times 0.9511 \\approx 1144\\text{ V}$.\n4. $E_{L\\text{-}L} = \\sqrt{2}\\,E_{\\text{ph}} \\approx 1617\\text{ V}$.\n\nTherefore, the correct answer is **Option C (1617)**.",
+        "images": []
       }
     },
     "ee:2006:q73": {
@@ -3593,7 +3602,7 @@
       "year": "gateee-2006-set1",
       "type": "MCQ",
       "marks": 1,
-      "question": "$$p=\\begin{bmatrix} -10\\; \\; 1\\; \\; 3 \\end{bmatrix}^{T},$$<br> $$q=\\begin{bmatrix} -2\\; \\; -5\\; \\; 9 \\end{bmatrix}^{T},$$<br> $$r=\\begin{bmatrix} 2\\; \\; -7\\; \\; 12 \\end{bmatrix}^{T}$$ <br>are three Vectors. <br><br> An orthogonal set of vectors having a span that contains p, q, r is",
+      "question": "$$p=\\begin{bmatrix} -10\\; \\; -1\\; \\; 3 \\end{bmatrix}^{T},$$<br> $$q=\\begin{bmatrix} -2\\; \\; -5\\; \\; 9 \\end{bmatrix}^{T},$$<br> $$r=\\begin{bmatrix} 2\\; \\; -7\\; \\; 12 \\end{bmatrix}^{T}$$ <br>are three Vectors. <br><br> An orthogonal set of vectors having a span that contains p, q, r is",
       "options": [
         "$[-6 \\; \\; -3 \\; \\; 6]^T,[4 \\; \\; -2 \\; \\; 3]^T$",
         "$[-4 \\; \\; 2 \\; \\; 4]^T,[5 \\; \\; 7 \\; \\; -11]^T,[8 \\; \\; 2 \\; \\; -3]^T$",
@@ -3602,7 +3611,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "D",
+        "answer": "A",
         "tolerance": null,
         "source": "official_key"
       },
@@ -3623,8 +3632,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Orthogonal Basis and Subspace Span in R^3",
+        "markdown": "### Concept / Governing Principle\nAn orthogonal set $\\{u_1, u_2\\}$ spanning a 2D subspace of $\\mathbb{R}^3$ must satisfy $u_1 \\cdot u_2 = 0$, and every vector in $\\{p, q, r\\}$ must be orthogonal to $n = u_1 \\times u_2$.\n\n*(Note: In the original GATE EE 2006 paper, $p$ was printed with a sign typo as $[-10\\ 1\\ 3]^T$ instead of $[-10\\ -1\\ 3]^T$.)*\n\n### Step-by-Step Verification\nTest **Option A** ($u_1 = [-6\\ -3\\ 6]^T$, $u_2 = [4\\ -2\\ 3]^T$):\n1. $u_1 \\cdot u_2 = -24 + 6 + 18 = 0$ (orthogonal; Options B, C, D are not orthogonal sets).\n2. $u_1 \\times u_2 = [3\\ 42\\ 24]^T = 3[1\\ 14\\ 8]^T$, and $n' = [1\\ 14\\ 8]^T$ satisfies $n' \\cdot p = n' \\cdot q = n' \\cdot r = 0$.\n\nTherefore, the correct answer is **Option A ($[-6 \\; \\; -3 \\; \\; 6]^T,[4 \\; \\; -2 \\; \\; 3]^T$)**.",
+        "images": []
       }
     },
     "ee:2006:q77": {
@@ -3638,7 +3648,7 @@
       "year": "gateee-2006-set1",
       "type": "MCQ",
       "marks": 1,
-      "question": "$$p=\\begin{bmatrix} -10\\; \\; 1\\; \\; 3 \\end{bmatrix}^{T},$$<br> $$q=\\begin{bmatrix} -2\\; \\; -5\\; \\; 9 \\end{bmatrix}^{T},$$<br> $$r=\\begin{bmatrix} 2\\; \\; -7\\; \\; 12 \\end{bmatrix}^{T}$$ <br>are three Vectors. <br><br> The following vector is linearly dependent upon the orthogonal set of vectors having a span that contains p, q, r is",
+      "question": "$$p=\\begin{bmatrix} -10\\; \\; -1\\; \\; 3 \\end{bmatrix}^{T},$$<br> $$q=\\begin{bmatrix} -2\\; \\; -5\\; \\; 9 \\end{bmatrix}^{T},$$<br> $$r=\\begin{bmatrix} 2\\; \\; -7\\; \\; 12 \\end{bmatrix}^{T}$$ <br>are three Vectors. <br><br> The following vector is linearly dependent upon the orthogonal set of vectors having a span that contains p, q, r is",
       "options": [
         "$[8 \\; \\; 9 \\; \\; 3]^T$",
         "$[-2 \\; \\; -17 \\; \\; 30]^T$",
@@ -3647,7 +3657,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "D",
+        "answer": "B",
         "tolerance": null,
         "source": "official_key"
       },
@@ -3668,8 +3678,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Linear Dependence on a 2D Subspace in R^3",
+        "markdown": "### Concept / Governing Principle\nA vector $v \\in \\mathbb{R}^3$ is linearly dependent on $\\{u_1, u_2\\}$ from Q.76 if and only if $v \\in \\operatorname{span}(u_1, u_2)$, i.e., $n' \\cdot v = v_1 + 14v_2 + 8v_3 = 0$ where $n' = [1\\ 14\\ 8]^T$.\n\n### Step-by-Step Evaluation of Options\n- **Option A ($[8\\ 9\\ 3]^T$):** $8 + 126 + 24 = 158 \\neq 0$\n- **Option B ($[-2\\ -17\\ 30]^T$):** $-2 + 14(-17) + 8(30) = -2 - 238 + 240 = 0$ (indeed, $3u_1 + 4u_2 = [-2\\ -17\\ 30]^T$)\n- **Option C ($[4\\ 4\\ 5]^T$):** $4 + 56 + 40 = 100 \\neq 0$\n- **Option D ($[13\\ 2\\ -3]^T$):** $13 + 28 - 24 = 17 \\neq 0$\n\nTherefore, the correct answer is **Option B ($[-2 \\; \\; -17 \\; \\; 30]^T$)**.",
+        "images": []
       }
     },
     "ee:2006:q78": {
@@ -3713,8 +3724,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "First-Order RC Low-Pass Filter Transfer Function and Roll-Off",
+        "markdown": "### Concept / Governing Principle\nA first-order $RC$ low-pass anti-aliasing filter uses a series resistor $R$ and a shunt capacitor $C$ to attenuate high-frequency components before sampling by the ADC.\n\n### Given Data\n- Series resistance: $R = 1\\ \\Omega$\n- Shunt capacitance: $C = 1\\text{ F}$\n\n### Method / Equations\nUsing voltage division in the Laplace ($s$) domain with capacitor impedance $Z_C(s) = \\frac{1}{sC}$:\n$$H(s) = \\frac{V_{\\text{out}}(s)}{V_{\\text{in}}(s)} = \\frac{Z_C(s)}{R + Z_C(s)}$$\n\n### Step-by-Step Derivation\n1. **Transfer Function:**\n   $$H(s) = \\frac{\\frac{1}{sC}}{R + \\frac{1}{sC}} = \\frac{1}{1 + RCs}$$\n2. **Frequency Response and Roll-Off:**\n   Setting $s = j\\omega$, the magnitude response is:\n   $$|H(j\\omega)| = \\frac{1}{\\sqrt{1 + (\\omega RC)^2}}$$\n   For high frequencies $\\omega \\gg \\frac{1}{RC}$, $|H(j\\omega)| \\approx \\frac{1}{\\omega RC}$, so the magnitude in decibels is:\n   $$20\\log_{10}|H(j\\omega)| \\approx -20\\log_{10}(\\omega RC)$$\n   Every tenfold increase in frequency (one decade) decreases the gain by $20\\text{ dB}$, giving an asymptotic roll-off of $-20\\text{ dB/decade}$.\n\n### Option Evaluation\n- **Option A** correctly gives $\\frac{1}{1 + RCs}$ and $-20\\text{ dB/decade}$.\n- **Options B, C, D** give either an incorrect transfer function or an incorrect roll-off rate.\n\nTherefore, the correct answer is **Option A (1/(1 + RCs), - 20 dB/decade)**.",
+        "images": []
       }
     },
     "ee:2006:q79": {
@@ -3758,8 +3770,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "ADC Quantization SNR and Anti-Aliasing Filter Attenuation",
+        "markdown": "### Concept / Governing Principle\nFor an ideal $n$-bit Analog-to-Digital Converter (ADC) driven by a full-scale sinusoidal signal, the theoretical maximum Signal-to-Quantization-Noise Ratio (SNR) is given by:\n$$\\text{SNR}_{\\text{dB}} = 6.02n + 1.76\\text{ dB}$$\nA first-order $RC$ low-pass filter attenuates frequencies above its corner frequency $\\omega_c = \\frac{1}{RC}$ at a rate of $20\\text{ dB/decade}$.\n\n### Given Data\n- Resolution of ADC: $n = 8\\text{ bits}$\n- Filter parameters: $R = 1\\ \\Omega$, $C = 1\\text{ F}$ ($\\omega_c = 1\\text{ rad/s}$, roll-off $= -20\\text{ dB/decade}$)\n\n### Step-by-Step Derivation\n1. **SNR of the 8-bit ADC:**\n   $$\\text{SNR}_{\\text{dB}} = 6.02(8) + 1.76 = 48.16 + 1.76 = 49.92\\text{ dB} \\approx 50\\text{ dB}$$\n2. **Frequency (in decades above $\\omega_c$) for Attenuation to Match/Exceed SNR:**\n   Let $D$ be the number of decades above the corner frequency $\\omega_c$. With a roll-off of $20\\text{ dB/decade}$, the attenuation is:\n   $$\\text{Attenuation} = 20 \\cdot D\\text{ dB}$$\n   Setting the attenuation equal to the $50\\text{ dB}$ SNR:\n   $$20 \\cdot D = 50 \\implies D = \\frac{50}{20} = 2.5\\text{ decades}$$\n\n### Option Evaluation\n- **Option B** matches both $50\\text{ dB}$ and $2.5\\text{ decade}$.\n- **Options A, C, D** have either an incorrect SNR ($60\\text{ dB}$) or an incorrect decade count ($2\\text{ decade}$).\n\nTherefore, the correct answer is **Option B (50 dB, 2.5 decade)**.",
+        "images": []
       }
     },
     "ee:2006:q80": {

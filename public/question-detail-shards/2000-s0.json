@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-29T14:32:09.879Z",
+  "generatedAt": "2026-12-07T10:34:54.841Z",
   "shardKey": "2000-s0",
   "yearSetKey": "2000-s0",
   "yearSetIdentity": "cse:2000:set-0",
@@ -931,9 +931,9 @@
       "answer_uid": "manual:go:648",
       "answer_meta": {
         "type": "MCQ",
-        "answer": "C",
+        "answer": "D",
         "tolerance": null,
-        "source": "question_uid"
+        "source": "manual_patch"
       },
       "paper_scope": "official_cse",
       "source_branch": "CSE",
@@ -951,6 +951,11 @@
         },
         "secondary": [],
         "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Real-Line Interval Overlap Geometry",
+        "markdown": "### Concept & Governing Principle\nTwo closed unit-length intervals $[a, a+1]$ and $[b, b+1]$ on $\\mathbb{R}$ overlap by $\\frac{1}{2}$ unit if and only if the distance between their centers is $|b - a| = \\frac{1}{2}$.\n\n### Step-by-Step Derivation\nWithout loss of generality, fix $Y = [0, 1]$.\n1. Since $X$ has unit length and $|X \\cap Y| = \\frac{1}{2}$, $X$ must be shifted by $\\pm \\frac{1}{2}$ relative to $Y$:\n   $$X \\in \\left\\{\\left[-\\tfrac{1}{2}, \\tfrac{1}{2}\\right],\\; \\left[\\tfrac{1}{2}, \\tfrac{3}{2}\\right]\\right\\}$$\n2. Similarly, since $Z$ has unit length and $|Y \\cap Z| = \\frac{1}{2}$:\n   $$Z \\in \\left\\{\\left[-\\tfrac{1}{2}, \\tfrac{1}{2}\\right],\\; \\left[\\tfrac{1}{2}, \\tfrac{3}{2}\\right]\\right\\}$$\n3. Now evaluate the overlap length $k = |X \\cap Z|$:\n   - **Case 1 ($X = Z$):** Both intervals lie on the same side of $Y$, so $X \\cap Z = X$ has length **$k = 1$**.\n   - **Case 2 ($X \\neq Z$):** One is $[-\\frac{1}{2}, \\frac{1}{2}]$ and the other is $[\\frac{1}{2}, \\frac{3}{2}]$, so $X \\cap Z = \\{\\frac{1}{2}\\}$ (a single point), which has length **$k = 0$**.\n\nThus, $k$ can take **only** the discrete values $0$ or $1$ ($k \\in \\{0, 1\\}$).\n\n### Option Evaluation\n- **Option A ($k$ must be 1):** False ($k$ can be $0$).\n- **Option B ($k$ must be 0):** False ($k$ can be $1$).\n- **Option C ($k$ can take any value between 0 and 1):** False ($k$ cannot take intermediate values like $0.5$).\n- **Option D (None of the above):** **True.**\n\nTherefore, the correct answer is **Option D (None of the above)**.",
+        "images": []
       }
     },
     "go:649": {
@@ -1171,6 +1176,11 @@
         },
         "secondary": [],
         "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Set Theory — Power Set Nesting ($P(S) \\cap P(P(S))$)",
+        "markdown": "### Concept & Governing Principle\nThe power set $P(S)$ is the set of all subsets of $S$. For any set $A$, the empty set $\\emptyset$ is always a subset of $A$ ($\\emptyset \\in P(A)$), and $A$ itself is always a subset of $A$ ($A \\in P(A)$).\n\n### Evaluation of Each Option\nConsider a standard set of atomic elements (urelements) such as $S = \\{1, 2\\}$:\n- $P(S) = \\{\\emptyset, \\{1\\}, \\{2\\}, \\{1, 2\\}\\}$ (elements are sets of atoms from $S$).\n- $P(P(S))$ consists of all subsets of $P(S)$, i.e., $\\{\\emptyset, \\{\\emptyset\\}, \\{\\{1\\}\\}, \\dots\\}$ (non-empty elements are sets of subsets of $S$).\n\n1. **Option A ($P(P(S)) = P(S)$):** False, because $|P(S)| = 2^{|S|} < 2^{2^{|S|}} = |P(P(S))|$ for every finite set $S$.\n2. **Option B ($P(S) \\cap P(P(S)) = \\{\\emptyset\\}$):** **True** under standard discrete-mathematics sets of atoms (urelements): $\\emptyset$ belongs to both $P(S)$ and $P(P(S))$, while no non-empty subset of $S$ can simultaneously be a non-empty subset of $P(S)$ when elements of $S$ are atoms. *(Note: In pure set theory without urelements, e.g. $S = \\{\\emptyset\\}$, $\\{\\emptyset\\}$ can appear in both.)*\n3. **Option C ($P(S) \\cap S = P(S)$):** False, as this would require $P(S) \\subseteq S$, violating Cantor's theorem ($|P(S)| > |S|$).\n4. **Option D ($S \\notin P(S)$):** False, because every set is a subset of itself, so $S \\in P(S)$ always holds.\n\nTherefore, the correct answer is **Option B ($P(S) \\cap P(P(S)) = \\{\\emptyset\\}$)**.",
+        "images": []
       }
     },
     "go:654": {

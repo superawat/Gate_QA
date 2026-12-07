@@ -365,8 +365,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Euler Buckling Effective Length of a Fixed-Free Column",
+        "markdown": "**Concept / Governing Principle:**\nThe effective length ($L_{\\text{eff}}$) of a compression member is the distance between two consecutive points of zero bending moment (inflection points) on its buckled elastic curve, which governs its Euler critical buckling load $P_{\\text{cr}} = \\frac{\\pi^2 E I}{L_{\\text{eff}}^2}$.\n\n**Given Data:**\n- Actual length of the column = $L$\n- Boundary conditions: One end fixed against both rotation and translation; the other end completely free.\n\n**Method / Equations:**\nFor a cantilever (fixed-free) column of length $L$, the buckled shape forms one-half of a symmetric half-sine wave. Reflecting the elastic curve across the fixed base produces a full half-sine wave (equivalent to a pinned-pinned column) of total length $2L$.\n\n**Step-by-Step Derivation:**\nSolving the Euler differential equation $EI\\frac{d^2y}{dx^2} + P(\\delta - y) = 0$ with $y(0) = 0$, $y'(0) = 0$, and $y(L) = \\delta$ gives the lowest critical load:\n$$P_{\\text{cr}} = \\frac{\\pi^2 E I}{4 L^2} = \\frac{\\pi^2 E I}{(2L)^2}$$\nComparing this with the standard Euler formula $P_{\\text{cr}} = \\frac{\\pi^2 E I}{L_{\\text{eff}}^2}$ yields:\n$$L_{\\text{eff}} = 2L$$\n\n**Option Evaluation:**\n- **Option A ($0.5L$):** Corresponds to both ends fixed.\n- **Option B ($0.7L$):** Corresponds to one end fixed and the other hinged ($L/\\sqrt{2} \\approx 0.707L$).\n- **Option C ($1.414L$):** Incorrect factor ($\\sqrt{2}L$).\n- **Option D ($2L$):** Correctly represents a fixed-free column.\n\nTherefore, the correct answer is **Option D (2L)**.",
+        "images": []
       }
     },
     "ce:2010:q9": {
@@ -410,8 +411,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Minimum Concrete Grades for Prestressed Concrete per IS:1343-1980",
+        "markdown": "**Concept / Governing Principle:**\nPrestressed concrete requires high-strength concrete to resist high bearing stresses at anchorages, transfer bond stresses effectively, and minimize time-dependent losses (creep and shrinkage). IS:1343-1980 specifies minimum characteristic compressive strengths ($f_{ck}$) based on the prestressing method.\n\n**Given Data:**\n- Code reference: IS:1343-1980 (Indian Standard Code of Practice for Prestressed Concrete)\n- Structural element types: Post-tensioned and Pre-tensioned (in that order)\n\n**Method / Equations:**\nPer IS:1343-1980 (Section 5.2, Concrete Grades):\n- Minimum grade of concrete for **post-tensioned** members = **M30** ($f_{ck} = 30\\text{ MPa}$)\n- Minimum grade of concrete for **pre-tensioned** members = **M40** ($f_{ck} = 40\\text{ MPa}$)\n\nPre-tensioned elements require a higher minimum grade (M40) because the prestressing force is transferred directly to the concrete solely by bond over the transmission length, whereas post-tensioned elements use mechanical end anchorages.\n\n**Option Evaluation:**\n- **Option A (M20 for both):** M20 is the minimum grade for ordinary reinforced concrete (IS 456:2000), not prestressed concrete.\n- **Option B (M40 and M30):** Reverses the required order.\n- **Option C (M15 and M20):** Too low for prestressed concrete.\n- **Option D (M30 and M40):** Correctly lists M30 for post-tensioned and M40 for pre-tensioned elements.\n\nTherefore, the correct answer is **Option D (M30 and M40)**.",
+        "images": []
       }
     },
     "ce:2010:q10": {
@@ -590,8 +592,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Quick Sand Condition and Critical Hydraulic Gradient",
+        "markdown": "**Concept / Governing Principle:**\nThe quick sand condition (soil boiling) occurs in cohesionless soils subjected to upward seepage when the effective vertical stress ($\\sigma'$) reduces to zero, causing the soil grains to lose intergranular contact and shear strength.\n\n**Given Data:**\n- Soil element at depth $z$ under upward water flow with hydraulic gradient $i$.\n\n**Method / Equations:**\n- Total vertical stress: $\\sigma = \\gamma_{\\text{sat}} z$\n- Pore water pressure under upward seepage: $u = \\gamma_w z + i \\gamma_w z$\n- Submerged (buoyant) unit weight: $\\gamma_{\\text{sub}} = \\gamma_{\\text{sat}} - \\gamma_w$\n- Effective vertical stress: $\\sigma' = \\sigma - u$\n\n**Step-by-Step Derivation:**\nSubstitute $\\sigma$ and $u$ into the effective stress equation:\n$$\\sigma' = \\gamma_{\\text{sat}} z - (\\gamma_w z + i \\gamma_w z) = (\\gamma_{\\text{sat}} - \\gamma_w) z - i \\gamma_w z = (\\gamma_{\\text{sub}} - i \\gamma_w) z$$\nFor the quick sand condition, set $\\sigma' = 0$:\n$$(\\gamma_{\\text{sub}} - i \\gamma_w) z = 0 \\implies i \\gamma_w = \\gamma_{\\text{sub}}$$\nHere, $p_s = i \\gamma_w$ represents the upward seepage pressure (seepage force per unit volume of soil). Thus, boiling occurs when the upward seepage pressure equals the submerged unit weight of the soil.\n\n**Option Evaluation:**\n- **Option A:** Void ratio equal to $1.0$ does not define quick sand.\n- **Option B:** Zero upward seepage pressure corresponds to hydrostatic or downward flow, not quick sand.\n- **Option C:** Equates seepage pressure to $\\gamma_{\\text{sat}}$ instead of $\\gamma_{\\text{sub}}$.\n- **Option D:** Correctly states that upward seepage pressure equals the submerged unit weight of the soil.\n\nTherefore, the correct answer is **Option D (the upward seepage pressure in soil becomes equal to the submerged unit weight of the soil)**.",
+        "images": []
       }
     },
     "ce:2010:q14": {
@@ -635,8 +638,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Consolidation Curve (e-log p) for Overconsolidated Clay",
+        "markdown": "**Concept / Governing Principle:**\nIn one-dimensional consolidation testing, plotting the void ratio ($e$) against the logarithm of effective vertical pressure ($\\log p$) distinguishes the stress history of a clay deposit.\n\n**Given Data:**\n- The provided figure shows an $e$-$\\log p$ curve that is initially flat with a gentle slope at lower pressures, curves downward around a transition pressure (preconsolidation pressure $p_c$), and then becomes steeper at higher pressures.\n\n**Method / Equations:**\n- Recompression index ($C_r$): Flat initial slope for $p < p_c$, where the soil has already experienced higher stresses in its geological past.\n- Compression index ($C_c$): Steeper virgin compression slope for $p > p_c$ ($C_c > C_r$).\n\n**Step-by-Step Derivation:**\n1. For a **normally consolidated clay**, the current overburden pressure is the maximum pressure the soil has ever experienced, so the $e$-$\\log p$ relationship is a single straight line with steep slope $-C_c$.\n2. For an **overconsolidated clay** ($\\text{OCR} > 1$), loading from $p_0$ up to $p_c$ follows the flatter recompression branch (slope $-C_r$), and loading beyond $p_c$ transitions onto the steeper virgin compression line (slope $-C_c$), producing the characteristic concave-downward curve shown in the diagram.\n\n**Option Evaluation:**\n- **Option A:** Would be a straight line on an $e$-$\\log p$ plot.\n- **Option B:** Over consolidated clay — Matches the two-slope concave-downward $e$-$\\log p$ curve shown.\n- **Options C, D:** Do not exhibit this standard preconsolidation break.\n\nTherefore, the correct answer is **Option B (Over consolidated clay)**.",
+        "images": []
       }
     },
     "ce:2010:q15": {
@@ -770,8 +774,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Specific Energy in Subcritical Open Channel Flow Through a Width Contraction",
+        "markdown": "**Concept / Governing Principle:**\nIn steady, frictionless open channel flow through a horizontal channel contraction, the specific energy $E$ remains constant between the upstream section (1) and the contracted downstream section (2) as long as choking does not occur ($E_1 = E_2 \\ge E_{c2}$).\n\n**Given Data:**\n- Channel shape: Rectangular\n- Upstream flow regime: Subcritical ($Fr_1 < 1$, so $y_1 > y_c$)\n- Width is reduced at a downstream section ($B_2 < B_1$) under a no-choke condition.\n\n**Method / Equations:**\nSpecific energy for a rectangular channel with discharge per unit width $q = Q/B$:\n$$E = y + \\frac{q^2}{2gy^2}$$\nDifferentiating $E = \\text{constant}$ with respect to $q$:\n$$\\frac{dE}{dq} = \\frac{dy}{dq} + \\frac{q}{gy^2} - \\frac{q^2}{gy^3}\\frac{dy}{dq} = 0 \\implies \\frac{dy}{dq}\\left(1 - Fr^2\\right) = -\\frac{q}{gy^2}$$\n\n**Step-by-Step Derivation:**\n1. Because the width decreases ($B_2 < B_1$), the unit discharge increases ($q_2 > q_1$, so $\\Delta q > 0$).\n2. For subcritical flow, $Fr < 1$, which means $1 - Fr^2 > 0$.\n3. From the differential relation:\n$$\\frac{dy}{dq} = -\\frac{q/(gy^2)}{1 - Fr^2} < 0$$\n4. Since $\\Delta q > 0$ and $\\frac{dy}{dq} < 0$, the flow depth decreases ($\\Delta y < 0$) at the contracted downstream section. Under no-choke conditions, the upstream depth remains unaffected.\n\n**Option Evaluation:**\n- **Option A:** Drop at a downstream section — Matches $\\Delta y < 0$ at the contracted section.\n- **Option B:** Applies to supercritical flow ($Fr > 1$), not subcritical flow.\n- **Option C:** Upstream rise occurs only when the flow chokes ($q_2 > q_{\\max}$).\n- **Option D:** Incorrect, as $q$ changes.\n\nTherefore, the correct answer is **Option A (drop at a downstream section)**.",
+        "images": []
       }
     },
     "ce:2010:q18": {
@@ -815,8 +820,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Hydrological Estimation and Flood Routing Methods",
+        "markdown": "**Concept / Governing Principle:**\nEach hydrological process—evapotranspiration, infiltration, unit hydrograph synthesis, and channel flood routing—has a standard empirical or physically based method associated with it.\n\n**Given Data (from diagram):**\n- **Group I:** P. Evapotranspiration, Q. Infiltration, R. Synthetic unit hydrograph, S. Channel Routing\n- **Group II:** 1. Penman method, 2. Snyder's method, 3. Muskingum method, 4. Horton's method\n\n**Step-by-Step Matching:**\n1. **P. Evapotranspiration $\\leftrightarrow$ 1. Penman method:** The Penman combination equation estimates potential evapotranspiration using energy balance (net radiation) and aerodynamic (wind, vapor pressure deficit) terms.\n2. **Q. Infiltration $\\leftrightarrow$ 4. Horton's method:** Horton's exponential decay equation $f(t) = f_c + (f_0 - f_c)e^{-kt}$ models infiltration capacity over time.\n3. **R. Synthetic unit hydrograph $\\leftrightarrow$ 2. Snyder's method:** Snyder's method derives synthetic unit hydrograph parameters (lag time, peak discharge, base time) from measurable catchment geometry when rainfall-runoff records are unavailable.\n4. **S. Channel Routing $\\leftrightarrow$ 3. Muskingum method:** The Muskingum hydrologic routing method uses the storage-discharge relation $S = K[xI + (1 - x)O]$ to route a flood hydrograph through a river reach.\n\n**Option Evaluation:**\n- **Option B:** P-1, Q-4, R-2, S-3 — Matches all four pairs accurately.\n- **Options A, C, D:** Contain mismatched hydrological methods.\n\nTherefore, the correct answer is **Option B (P-1, Q-4, R-2, S-3)**.",
+        "images": []
       }
     },
     "ce:2010:q19": {
@@ -860,8 +866,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Fluid Flow and Pressure Measuring Instruments",
+        "markdown": "**Concept / Governing Principle:**\nDifferent fluid mechanics instruments operate on hydrostatic pressure balance, Bernoulli's principle, or aerodynamic drag/heat transfer to measure pressure, local velocity, or bulk discharge.\n\n**Given Data (from diagram):**\n- **Group I (Devices):** P. Pitot tube, Q. Manometer, R. Venturimeter, S. Anemometer\n- **Group II (Uses):** 1. Measuring pressure in a pipe, 2. Measuring velocity of flow in a pipe, 3. Measuring air and gas velocity, 4. Measuring discharge in a pipe\n\n**Step-by-Step Matching:**\n1. **P. Pitot tube $\\leftrightarrow$ 2. Measuring velocity of flow in a pipe:** A Pitot-static tube measures the difference between stagnation pressure and static pressure ($\\Delta p = \\frac{1}{2}\\rho v^2$) to determine local flow velocity $v = \\sqrt{2gh}$.\n2. **Q. Manometer $\\leftrightarrow$ 1. Measuring pressure in a pipe:** A manometer balances fluid pressure against a liquid column of height $h$ ($\\Delta p = \\rho g h$).\n3. **R. Venturimeter $\\leftrightarrow$ 4. Measuring discharge in a pipe:** A Venturimeter uses a converging-diverging constriction and Bernoulli's equation to measure volumetric flow rate (discharge $Q$) in a closed conduit.\n4. **S. Anemometer $\\leftrightarrow$ 3. Measuring air and gas velocity:** Cup, vane, or hot-wire anemometers are specifically used to measure wind, air, or gas velocities.\n\n**Option Evaluation:**\n- **Option C:** P-2, Q-1, R-4, S-3 — Correctly matches every device to its primary function.\n- **Options A, B, D:** Contain incorrect pairings.\n\nTherefore, the correct answer is **Option C (P-2, Q-1, R-4, S-3)**.",
+        "images": []
       }
     },
     "ce:2010:q20": {
@@ -1040,8 +1047,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Aggregate Impact Value (AIV) and Mechanical Properties of Road Aggregates",
+        "markdown": "**Concept / Governing Principle:**\nRoad aggregates in pavement layers must resist various mechanical actions from traffic loading. Standard laboratory tests isolate specific mechanical properties such as toughness, hardness, crushing strength, and durability.\n\n**Given Data:**\n- Test parameter: Aggregate Impact Value (AIV) per IS:2386 (Part IV).\n\n**Method / Equations:**\nIn the Aggregate Impact Test, a standard sample of crushed aggregate ($10\\text{ mm}$ to $12.5\\text{ mm}$) is subjected to $15$ blows of a $13.5\\text{–}14\\text{ kg}$ hammer falling freely from a height of $38\\text{ cm}$. The percentage of fines passing a $2.36\\text{ mm}$ sieve gives the Aggregate Impact Value.\n\n**Step-by-Step Derivation / Analysis:**\n- **Toughness** is the property of a material to resist fracture under **sudden impact or shock loading**. Because the AIV test applies sudden impact blows, it directly measures aggregate **toughness**.\n- **Hardness** (resistance to surface wear/abrasion) is measured by the Los Angeles Abrasion Test or Dorry's Abrasion Test.\n- **Strength** (resistance to gradual compressive load) is measured by the Aggregate Crushing Test.\n- **Durability** (resistance to weathering) is measured by the Soundness Test.\n\n**Option Evaluation:**\n- **Option B (Toughness):** Directly corresponds to resistance against impact.\n- **Options A, C, D:** Measured by Soundness, Abrasion, and Crushing tests respectively.\n\nTherefore, the correct answer is **Option B (Toughness)**.",
+        "images": []
       }
     },
     "ce:2010:q24": {
@@ -1085,8 +1093,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Classification and Geometry of Traffic Signs per IRC:67:2001",
+        "markdown": "**Concept / Governing Principle:**\nUnder IRC:67:2001 (Code of Practice for Road Signs), traffic signs are categorized into three main classes based on shape and color coding for rapid driver recognition:\n1. **Mandatory / Regulatory Signs:** Circular shape with a white background, red border, and black symbols (with specific exceptions for octagonal STOP and inverted-triangle GIVE WAY signs).\n2. **Cautionary / Warning Signs:** Equilateral triangle (apex upward) with a white background and red border.\n3. **Informatory / Guide Signs:** Rectangular shape.\n\n**Given Data:**\n- Sign type: Speed Limit sign\n- Standard: IRC:67:2001\n\n**Step-by-Step Analysis:**\nA Speed Limit sign imposes a legal restriction on the maximum permissible speed of vehicles on a road section, making it a **Mandatory / Regulatory** sign. Following IRC:67:2001 specifications for mandatory signs, it must have a **circular shape with a white background and a red border** (with the speed limit numeral printed in black).\n\n**Option Evaluation:**\n- **Option A:** Circular Shape with white Background and Red Border — Correct standard for a mandatory speed limit sign.\n- **Option B:** Triangular shape with white background and red border denotes cautionary/warning signs.\n- **Options C, D:** Incorrect color combinations under IRC:67:2001.\n\nTherefore, the correct answer is **Option A (Circular Shape with white Background and Red Border)**.",
+        "images": []
       }
     },
     "ce:2010:q25": {

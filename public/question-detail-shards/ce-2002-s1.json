@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:27.502Z",
+  "generatedAt": "2026-12-07T10:33:14.707Z",
   "shardKey": "ce-2002-s1",
   "yearSetKey": "ce-2002-s1",
   "yearSetIdentity": "ce:2002:set-1",
@@ -50,8 +50,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Linear Algebra — Eigenvalues of a $2 \\times 2$ Matrix",
+        "markdown": "### Concept & Governing Principle\nThe eigenvalues $\\lambda$ of a square matrix $A$ are the roots of its characteristic equation:\n$$|A - \\lambda I| = 0$$\n\n### Given Data\n$$A = \\begin{bmatrix} -1 & 4 \\\\ 4 & -1 \\end{bmatrix}$$\n\n### Step-by-Step Derivation\nSet up the characteristic determinant:\n$$\\begin{vmatrix} -1 - \\lambda & 4 \\\\ 4 & -1 - \\lambda \\end{vmatrix} = 0$$\n\nExpanding the determinant:\n$$(-1 - \\lambda)^2 - (4)(4) = 0$$\n$$(\\lambda + 1)^2 = 16$$\n$$\\lambda + 1 = \\pm 4$$\n\nSolving for $\\lambda$:\n- $\\lambda_1 = 4 - 1 = 3$\n- $\\lambda_2 = -4 - 1 = -5$\n\n**Verification:**\n- Sum of eigenvalues $= 3 + (-5) = -2 = \\text{tr}(A) = -1 + (-1)$.\n- Product of eigenvalues $= 3 \\times (-5) = -15 = \\det(A) = (-1)(-1) - 16$.\n\n### Option Evaluation\nThe eigenvalues are **3 and -5**, which matches **Option A**.\n\nTherefore, the correct answer is **Option A (3 and -5)**.",
+        "images": []
       }
     },
     "ce:2002:q2": {
@@ -230,8 +231,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Limit State Design of RCC — Maximum Concrete Strains (IS 456:2000)",
+        "markdown": "### Concept & Governing Principle\nIS 456:2000 specifies limiting compressive strains in concrete under the Limit State of Collapse for different loading conditions.\n\n### Step-by-Step Evaluation\n1. **Statement I:** *Maximum strain in concrete at the outermost compression fibre is taken to be $0.0035$ in bending.*\n   - Per **IS 456:2000, Clause 38.1(b)** (Limit State of Collapse: Flexure), the maximum strain in concrete at the outermost compression fibre is taken as **$0.0035$** in bending.\n   - Therefore, **Statement I is true**.\n\n2. **Statement II:** *The maximum compressive strain in concrete in axial compression is taken as $0.002$.*\n   - Per **IS 456:2000, Clause 39.1(a)** (Limit State of Collapse: Compression), the maximum compressive strain in concrete in axial compression is taken as **$0.002$**.\n   - Therefore, **Statement II is true**.\n\n*(Note: When a section is subjected to combined axial compression and bending with no tension on the section, Clause 39.1(b) specifies a maximum strain at the highly compressed extreme fibre of $0.0035 - 0.75\\varepsilon_{\\min}$, where $\\varepsilon_{\\min}$ is the strain at the least compressed fibre.)*\n\n### Option Evaluation\nSince both Statement I and Statement II are true as per IS 456:2000, **Option C** is correct.\n\nTherefore, the correct answer is **Option C (Both statement I and II are true)**.",
+        "images": []
       }
     },
     "ce:2002:q6": {
@@ -320,8 +322,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Elastic Constants Relation for Isotropic Materials",
+        "markdown": "### Concept / Governing Principle\nFor a homogeneous, isotropic, linearly elastic material, the three elastic constants—modulus of elasticity ($E$), shear modulus ($G$), and Poisson's ratio ($\\nu$)—are interrelated through Hooke's law and strain transformation.\n\n### Step-by-Step Derivation\nConsider a square element subjected to pure shear stress $\\tau$. Pure shear is statically equivalent to equal and opposite principal normal stresses on planes oriented at $45^\\circ$:\n$$\\sigma_1 = +\\tau, \\qquad \\sigma_2 = -\\tau$$\n\nBy generalized Hooke's law, the principal normal strain along direction $1$ is:\n$$\\varepsilon_1 = \\frac{\\sigma_1}{E} - \\nu \\frac{\\sigma_2}{E} = \\frac{\\tau}{E} - \\nu\\left(\\frac{-\\tau}{E}\\right) = \\frac{\\tau}{E}(1 + \\nu)$$\n\nFrom small-strain geometry of pure shear, the shear strain $\\gamma$ is twice the principal normal strain:\n$$\\gamma = 2\\varepsilon_1 = \\frac{2\\tau(1 + \\nu)}{E}$$\n\nBy Hooke's law in shear, $\\gamma = \\frac{\\tau}{G}$. Equating the two expressions for $\\gamma$:\n$$\\frac{\\tau}{G} = \\frac{2\\tau(1 + \\nu)}{E} \\implies E = 2G(1 + \\nu) \\implies G = \\frac{E}{2(1 + \\nu)}$$\n\n### Option Evaluation\n- **Option A**: $G = \\frac{E}{2(1+\\nu)}$ — Correct.\n- **Options B, C, D**: Incorrect algebraic forms or signs.\n\nTherefore, the correct answer is **Option A ($G=\\frac{E}{2(1+v)}$)**.",
+        "images": []
       }
     },
     "ce:2002:q8": {
@@ -365,8 +368,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Local Web Buckling in Rolled Steel Sections",
+        "markdown": "### Concept / Governing Principle\nLocal buckling of a plate element (such as the web of an I-section) under bending compression or shear is governed primarily by its slenderness—specifically, the clear depth-to-thickness ratio ($d/t_w$) of the web.\n\n### Step-by-Step Analysis\n1. **Governing Parameter**: According to steel design codes (IS 800), local buckling of an unstiffened web is avoided when $d/t_w$ remains below the codal limiting ratio (e.g., $d/t_w \\le 67\\varepsilon$ for shear buckling).\n2. **Rolled Sections vs. Built-up Plate Girders**: Standard hot-rolled steel I-sections (such as ISMB, ISLB, ISWB) are proportioned with relatively stocky webs whose $d/t_w$ ratios are already kept sufficiently low so that local web buckling is not critical under normal design loads. In contrast, built-up plate girders use deep, thin webs where $d/t_w$ is large and web stiffeners/buckling checks are essential.\n\n### Option Evaluation\n- **Option A**: Quality control affects material uniformity and tolerances, not geometric plate buckling resistance.\n- **Option B**: Rolled sections can have substantial web depths (e.g., ISMB 600); it is the *ratio* $d/t_w$, not absolute depth alone, that governs buckling.\n- **Option C**: Standard rolled sections do not have built-in web stiffeners.\n- **Option D**: Depth-to-thickness ratios ($d/t_w$) of rolled sections are appropriately proportioned so local web buckling is not critical — Correct.\n\nTherefore, the correct answer is **Option D (Depth to thickness ratios (of the web) are appropriately adjusted)**.",
+        "images": []
       }
     },
     "ce:2002:q9": {
@@ -410,8 +414,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Lateral-Torsional Buckling and Lateral Restraint of Steel Beams",
+        "markdown": "### Concept / Governing Principle\nLateral-torsional buckling (LTB) of an unrestrained flexural member occurs when the flange subjected to compressive bending stresses buckles laterally out of the plane of bending, accompanied by twisting of the cross-section.\n\n### Step-by-Step Analysis\n1. **Role of the Compression Flange**: Under bending, one flange is in tension and the other is in compression. The tension flange is inherently stabilized by tensile stresses, whereas the compression flange behaves like an axially loaded column that tends to buckle sideways.\n2. **Codal Criterion (IS 800)**: A beam (such as ISMB 500) is considered *laterally restrained* (laterally supported) if its **compression flange** is prevented from moving laterally (for instance, by being embedded in or connected to a concrete floor slab, or braced at sufficiently close intervals).\n\n### Option Evaluation\n- **Option A**: Restraining only the tension flange does not prevent the compression flange from buckling laterally.\n- **Option B**: Restraining the compression flange prevents lateral-torsional buckling — Correct.\n- **Option C**: Web stiffeners prevent local web buckling/crippling, not global lateral-torsional buckling.\n- **Option D**: Incorrect since (A) and (C) do not restrain the compression flange.\n\nTherefore, the correct answer is **Option B (the compression flange is 'laterally restrained')**.",
+        "images": []
       }
     },
     "ce:2002:q10": {
@@ -794,7 +799,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "D",
+        "answer": "B",
         "tolerance": null,
         "source": "official_key"
       },
@@ -815,8 +820,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Hydrogeology — Barometric Efficiency of Confined Aquifers",
+        "markdown": "### Concept & Governing Principle\nThe water level in an open observation well penetrating a **confined aquifer** responds inversely to changes in atmospheric pressure, governed by the aquifer's **barometric efficiency ($B_e$)** (Jacob, 1940):\n$$B_e = -\\gamma_w \\frac{\\Delta h}{\\Delta P_a} \\in (0, 1)$$\nwhere $\\Delta P_a$ is the change in atmospheric pressure, $\\Delta h$ is the change in well water level, and $\\gamma_w$ is the unit weight of water.\n\n### Step-by-Step Physical Explanation\n1. When atmospheric pressure increases by $\\Delta P_a$, the full increase $\\Delta P_a$ acts directly downward on the free water surface inside the open well casing.\n2. Over the confined aquifer, the total overburden stress increases by $\\Delta P_a$, which is shared between the **granular skeleton** (effective stress $\\Delta \\sigma'$) and the **pore water** (pore pressure $\\Delta u < \\Delta P_a$), because the aquifer skeleton has finite compressibility.\n3. Because the pressure increase inside the open well ($\\Delta P_a$) exceeds the pore-water pressure rise in the confined aquifer ($\\Delta u$), water is pushed out of the well into the aquifer until equilibrium is restored.\n4. Consequently, the water level in the well **decreases** when atmospheric pressure increases.\n\nTherefore, the correct answer is **Option B (decreases)**.",
+        "images": []
       }
     },
     "ce:2002:q19": {
@@ -860,8 +866,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Chemical Oxygen Demand (COD) vs. Biochemical Oxygen Demand (BOD)",
+        "markdown": "### Concept / Governing Principle\nBoth COD and BOD quantify the oxygen demand of organic matter in wastewater, but they differ in the fraction of organic matter oxidized.\n\n### Step-by-Step Analysis\n1. **COD (Chemical Oxygen Demand)**: Uses a strong chemical oxidizing agent (potassium dichromate, $\\text{K}_2\\text{Cr}_2\\text{O}_7$, in acidic medium) to oxidize virtually **all** organic matter—both biodegradable and non-biodegradable.\n2. **BOD (Biochemical Oxygen Demand)**: Measures only the oxygen consumed by aerobic microorganisms to decompose **biodegradable** organic matter (typically over $5\\text{ days}$ at $20^\\circ\\text{C}$, $\\text{BOD}_5$).\n3. **Comparison**: Since domestic wastewater always contains some non-biodegradable (refractory) organic matter in addition to biodegradable organics, and $\\text{BOD}_5$ represents only a fraction of ultimate biodegradable demand, the total chemically oxidizable demand exceeds the biochemical demand:\n$$\\text{COD} > \\text{BOD}$$\n\n### Option Evaluation\n- **Option A ($\\text{COD} = \\text{BOD}$)**: Only theoretically possible if 100% of organics were completely biodegradable and ultimate BOD matched COD.\n- **Option B ($\\text{COD} > \\text{BOD}$)**: Always true for domestic wastewater — Correct.\n- **Option C ($\\text{COD} < \\text{BOD}$)**: Physically impossible for normal domestic wastewater.\n- **Option D**: Incorrect because the relative magnitude is well-established.\n\nTherefore, the correct answer is **Option B (COD > BOD)**.",
+        "images": []
       }
     },
     "ce:2002:q20": {
@@ -905,8 +912,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Chlorination Chemistry and Disinfection Efficiency",
+        "markdown": "### Concept / Governing Principle\nWhen chlorine is added to water for disinfection, it forms free chlorine species ($\\text{HOCl}$ and $\\text{OCl}^-$) and, in the presence of ammonia, combined chlorine species (chloramines such as $\\text{NH}_2\\text{Cl}$). Their germicidal efficiencies differ significantly.\n\n### Step-by-Step Analysis\n1. **Hydrolysis of Chlorine**:\n$$\\text{Cl}_2 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HOCl} + \\text{H}^+ + \\text{Cl}^-$$\n2. **Dissociation of Hypochlorous Acid**:\n$$\\text{HOCl} \\rightleftharpoons \\text{H}^+ + \\text{OCl}^-$$\n3. **Relative Germicidal Power**:\n   - **Hypochlorous acid ($\\text{HOCl}$)** is electrically neutral and low in molecular weight, allowing it to diffuse rapidly across the negatively charged cell walls of pathogenic bacteria and disrupt essential enzymes. It is roughly $80$ to $100$ times more effective than $\\text{OCl}^-$.\n   - **Hypochlorite ion ($\\text{OCl}^-$)** is negatively charged and repelled by bacterial cell surfaces, making it much weaker.\n   - **Monochloramine ($\\text{NH}_2\\text{Cl}$)** is a combined chlorine form and is far less potent than free chlorine.\n\n### Option Evaluation\n- **Option A ($\\text{Cl}$)**, **Option B ($\\text{OCl}$)**, **Option C ($\\text{NH}_2\\text{Cl}$)**: Less effective than $\\text{HOCl}$.\n- **Option D ($\\text{HOCl}$)**: Most effective disinfecting form of chlorine — Correct.\n\nTherefore, the correct answer is **Option D (HOCl)**.",
+        "images": []
       }
     },
     "ce:2002:q21": {
@@ -950,8 +958,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Secondary Biological Wastewater Treatment — Trickling Filter",
+        "markdown": "### Concept / Governing Principle\nA trickling filter is an attached-growth aerobic biological reactor used in secondary wastewater treatment, following primary sedimentation.\n\n### Step-by-Step Analysis\n1. **Role in Treatment Train**: Large **settleable solids** are already removed prior to the trickling filter in the primary sedimentation tank (clarifier).\n2. **Mechanism**: Wastewater is distributed over a bed of coarse media (stones or plastic packing) coated with a biological slime layer (biofilm). As the liquid trickles downward, microorganisms in the biofilm adsorb and aerobically oxidize **dissolved organic matter** (soluble BOD) into $\\text{CO}_2$, $\\text{H}_2\\text{O}$, and new cellular biomass, which eventually sloughs off and is settled in the secondary clarifier.\n\n### Option Evaluation\n- **Option A (Settleable Solids)**: Removed in primary sedimentation, not designed for trickling filters (which would clog).\n- **Option B (Colloidal Solids)**: Some fine colloids are adsorbed, but the primary design target of biological secondary treatment is dissolved organic matter.\n- **Option C (Dissolved Organic Matter)**: Primary target removed by aerobic biological oxidation in a trickling filter — Correct.\n- **Option D**: Incorrect.\n\nTherefore, the correct answer is **Option C (Dissolved Organic Matter)**.",
+        "images": []
       }
     },
     "ce:2002:q22": {
@@ -1085,8 +1094,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Joints and Reinforcement in Rigid (Concrete) Pavements",
+        "markdown": "### Concept / Governing Principle\nDowel bars are load-transfer devices provided across transverse expansion and contraction joints in cement concrete pavements.\n\n### Step-by-Step Analysis\n1. **Orientation of Transverse Joints**: Transverse joints run across the width of the pavement, perpendicular to the direction of traffic.\n2. **Placement of Dowel Bars**: To bridge the transverse joint and transfer wheel loads from one slab to the adjacent slab while permitting longitudinal expansion and contraction, smooth round dowel bars are placed perpendicular to the transverse joint—that is, **along (parallel to) the direction of traffic**.\n3. *(Contrast with Tie Bars)*: Tie bars are placed across longitudinal joints and are therefore oriented perpendicular to the direction of traffic.\n\n### Option Evaluation\n- **Option A**: Along the direction of traffic — Correct.\n- **Option B**: Perpendicular to traffic (this applies to tie bars at longitudinal joints).\n- **Options C, D**: Incorrect.\n\nTherefore, the correct answer is **Option A (along the direction of traffic)**.",
+        "images": []
       }
     },
     "ce:2002:q25": {
@@ -1130,8 +1140,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Stopping Sight Distance (SSD) and Longitudinal Friction",
+        "markdown": "### Concept / Governing Principle\nStopping Sight Distance (SSD) is the minimum sight distance required on a highway for a driver travelling at design speed to stop safely without colliding with an obstruction.\n\n### Method / Equation\nFor a level road, SSD is the sum of lag distance and braking distance:\n$$\\text{SSD} = v t + \\frac{v^2}{2 g f}$$\nwhere:\n- $v$ = design speed ($\\text{m/s}$)\n- $t$ = driver reaction time ($\\text{s}$)\n- $g$ = acceleration due to gravity ($\\text{m/s}^2$)\n- $f$ = longitudinal coefficient of friction between tyre and pavement\n\n### Step-by-Step Analysis\nIn the braking distance term $\\frac{v^2}{2gf}$, the coefficient of friction $f$ appears in the denominator. Higher friction $f$ produces greater decelerating force, reducing the braking distance and hence reducing SSD; lower friction $f$ increases the required braking distance and SSD. Thus, SSD and frictional coefficient are inversely related.\n\n### Option Evaluation\n- **Option A**: Incorrect; higher friction reduces stopping distance.\n- **Option B**: Inversely proportional to each other — Correct.\n- **Options C, D**: Incorrect.\n\nTherefore, the correct answer is **Option B (inversely proportional to each other)**.",
+        "images": []
       }
     },
     "ce:2002:q26": {
@@ -1265,8 +1276,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Laplace Transform of a Piecewise Function",
+        "markdown": "### Concept / Governing Principle\nThe Laplace transform of a function $f(t)$ defined for $t \\ge 0$ is given by:\n$$\\mathcal{L}\\{f(t)\\} = \\int_0^\\infty e^{-st} f(t)\\,dt$$\n\n### Given Data\n$$f(t) = \\begin{cases} \\sin t, & 0 \\le t \\le \\pi \\\\ 0, & t > \\pi \\end{cases}$$\n\n### Step-by-Step Derivation\nSince $f(t) = 0$ for $t > \\pi$, the improper integral reduces to a definite integral over $[0, \\pi]$:\n$$\\mathcal{L}\\{f(t)\\} = \\int_0^\\pi e^{-st} \\sin t\\,dt$$\n\nUsing the standard integration formula $\\int e^{at}\\sin(bt)\\,dt = \\frac{e^{at}}{a^2+b^2}(a\\sin bt - b\\cos bt)$ with $a = -s$ and $b = 1$:\n$$\\mathcal{L}\\{f(t)\\} = \\left[ \\frac{e^{-st}}{s^2 + 1}(-s\\sin t - \\cos t) \\right]_0^\\pi$$\n\nEvaluating at the upper and lower limits (for $s > 0$):\n- At $t = \\pi$: $\\frac{e^{-\\pi s}}{1+s^2}(-s\\sin\\pi - \\cos\\pi) = \\frac{e^{-\\pi s}}{1+s^2}(0 - (-1)) = \\frac{e^{-\\pi s}}{1+s^2}$\n- At $t = 0$: $\\frac{e^{0}}{1+s^2}(-s\\sin 0 - \\cos 0) = \\frac{-1}{1+s^2}$\n\nSubtracting the lower limit from the upper limit:\n$$\\mathcal{L}\\{f(t)\\} = \\frac{e^{-\\pi s}}{1+s^2} - \\left(-\\frac{1}{1+s^2}\\right) = \\frac{1 + e^{-\\pi s}}{1 + s^2} \\quad \\text{for all } s > 0$$\n\n### Option Evaluation\n- **Options A, B, D**: Miss the boundary contribution at $t=\\pi$ or $t=0$.\n- **Option C**: Matches the derived expression $\\frac{1+e^{-\\pi s}}{1+s^2}$ for all $s > 0$ — Correct.\n\nTherefore, the correct answer is **Option C ($\\frac{1+e^{-\\pi s}}{1+s^{2}}$ for all $s\\gt 0$)**.",
+        "images": []
       }
     },
     "ce:2002:q29": {
@@ -1400,8 +1412,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Limiting Depth of Neutral Axis (IS 456:2000)",
+        "markdown": "### Concept / Governing Principle\nIn the Limit State Method of design for flexure (IS 456:2000, Clause 38.1), the limiting (maximum) depth of the neutral axis $x_{u,\\max}$ corresponds to the balanced section where concrete reaches its ultimate compressive strain $\\varepsilon_{cu} = 0.0035$ simultaneously as tension steel reaches its yield design strain $\\varepsilon_{st} = \\frac{0.87 f_y}{E_s} + 0.002$.\n\n### Method / Equations\nFrom linear strain compatibility across the beam depth $d$:\n$$\\frac{x_{u,\\max}}{d} = \\frac{0.0035}{0.0035 + 0.002 + \\frac{0.87 f_y}{E_s}} = \\frac{0.0035}{0.0055 + \\frac{0.87 f_y}{2 \\times 10^5}}$$\n\n### Step-by-Step Evaluation by Steel Grade\n1. **Fe 250 ($f_y = 250\\text{ MPa}$)**:\n   $$\\frac{x_{u,\\max}}{d} = \\frac{0.0035}{0.0055 + \\frac{0.87 \\times 250}{2 \\times 10^5}} \\approx 0.53 \\implies x_{u,\\max} = 0.53d$$\n2. **Fe 415 ($f_y = 415\\text{ MPa}$)**:\n   $$\\frac{x_{u,\\max}}{d} = \\frac{0.0035}{0.0055 + \\frac{0.87 \\times 415}{2 \\times 10^5}} \\approx 0.48 \\implies x_{u,\\max} = 0.48d$$\n3. **Fe 500 ($f_y = 500\\text{ MPa}$)**:\n   $$\\frac{x_{u,\\max}}{d} = \\frac{0.0035}{0.0055 + \\frac{0.87 \\times 500}{2 \\times 10^5}} \\approx 0.46 \\implies x_{u,\\max} = 0.46d$$\n\n### Option Evaluation\n- **Options A, B, C**: Each corresponds to only one specific grade of steel (Fe 250, Fe 415, or Fe 500).\n- **Option D**: Accounts for the dependence on the grade of steel — Correct.\n\nTherefore, the correct answer is **Option D (any of the above depending on the different grades of steel)**.",
+        "images": []
       }
     },
     "ce:2002:q32": {
@@ -1760,8 +1773,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Falling Head Permeability Test",
+        "markdown": "### Concept / Governing Principle\nIn a falling head permeability test (used for fine-grained soils), the coefficient of permeability $k$ is determined from Darcy's law integrated over the time interval $t$ during which the head drops from $h_1$ to $h_2$:\n$$k = \\frac{a L}{A t} \\ln\\left(\\frac{h_1}{h_2}\\right)$$\n\n### Given Data\n- Initial head, $h_1 = 1.0\\text{ m}$\n- Final head, $h_2 = 0.35\\text{ m}$\n- Time elapsed, $t = 3\\text{ hours} = 3 \\times 3600\\text{ s} = 10800\\text{ s}$\n- Standpipe diameter, $d = 5\\text{ mm} \\implies a = \\frac{\\pi}{4}d^2$\n- Soil specimen diameter, $D = 100\\text{ mm} \\implies A = \\frac{\\pi}{4}D^2$\n- Soil specimen length, $L = 200\\text{ mm} = 20\\text{ cm}$\n\n### Step-by-Step Calculation\nFirst, compute the area ratio:\n$$\\frac{a}{A} = \\left(\\frac{d}{D}\\right)^2 = \\left(\\frac{5\\text{ mm}}{100\\text{ mm}}\\right)^2 = (0.05)^2 = 0.0025$$\n\nSubstitute all values into the permeability equation:\n$$k = (0.0025) \\times \\frac{20\\text{ cm}}{10800\\text{ s}} \\times \\ln\\left(\\frac{1.0}{0.35}\\right)$$\n$$k = \\frac{0.05}{10800} \\times \\ln(2.8571) \\approx (4.6296 \\times 10^{-6}) \\times 1.0498\\text{ cm/s}$$\n$$k \\approx 4.86 \\times 10^{-6}\\text{ cm/s}$$\n\n### Option Evaluation\n- **Option A**: $4.86 \\times 10^{-5}\\text{ cm/s}$ — Off by one order of magnitude.\n- **Option B**: $4.86 \\times 10^{-6}\\text{ cm/s}$ — Matches our calculated value.\n- **Options C, D**: Off by orders of magnitude.\n\nTherefore, the correct answer is **Option B ($4.86 \\times 10^{-6}cm/s$)**.",
+        "images": []
       }
     },
     "ce:2002:q40": {
@@ -2255,8 +2269,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Temperature Warping Stress and Wheel Load Stress in Concrete Pavements",
+        "markdown": "### Concept / Governing Principle\nRigid (cement concrete) pavements experience two primary flexural stresses: **temperature (warping) stresses** due to a thermal gradient across the slab thickness, and **wheel load stresses** due to traffic bending.\n\n### Step-by-Step Analysis\n1. **Statement (A) — Temperature Stress During Daytime**:\n   During the day, the top surface of the concrete slab is heated by solar radiation and becomes warmer than the bottom ($T_{\\text{top}} > T_{\\text{bottom}}$). The top tries to expand more than the bottom, causing the slab to tend to curl convexly upward (edges tending to lift/curl down relative to center). The self-weight of the slab restrains this curling, inducing **compressive** stress at the top fibre and **tensile** stress at the bottom fibre. Thus, Statement (A) is **correct**.\n\n2. **Statement (B) — Load Stress at Bottom**:\n   When a wheel load acts on the pavement (at the interior or edge), the slab deflects downward directly under the load (sagging bending). This induces **compressive** stress at the top fibre and **tensile** stress at the bottom fibre. Therefore, claiming that load stress is compressive at the bottom is **wrong**.\n\n### Option Evaluation\n- **Option A**: Incorrect because Statement (B) is false.\n- **Option B**: Statement (A) is correct and (B) is wrong — Correct.\n- **Options C, D**: Incorrect.\n\nTherefore, the correct answer is **Option B (Statement (A) is correct and (B) is wrong)**.",
+        "images": []
       }
     }
   }

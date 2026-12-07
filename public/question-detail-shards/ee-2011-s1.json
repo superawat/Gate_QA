@@ -860,8 +860,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Negative-Sequence Current Protection in Power Systems",
+        "markdown": "### Concept / Governing Principle\nUnbalanced faults (such as single-line-to-ground or line-to-line faults) or unbalanced three-phase loads introduce negative-sequence currents ($I_2$) into a three-phase system. By symmetrical components theory, negative-sequence stator currents in a rotating machine produce a stator MMF that rotates in the **opposite direction** to the rotor.\n\n### Step-by-Step Derivation\n1. In a synchronous generator (**alternator**), the rotor rotates at synchronous speed $+N_s$, while the negative-sequence stator MMF rotates at $-N_s$.\n2. Consequently, the relative speed between the negative-sequence field and the rotor is $2N_s$, inducing **double-frequency ($2f$)** eddy currents in the rotor iron, retaining rings, field winding, and damper bars.\n3. These $2f$ rotor currents cause rapid and severe localized overheating of the rotor.\n4. To prevent thermal damage, alternators are equipped with a **negative-sequence current relay** (having an $I_2^2 t = K$ inverse-time characteristic) to trip the machine before rotor heating limits are exceeded.\n\n### Option Evaluation\nStatic equipment such as transformers, transmission lines, and bus bars do not have rotating rotors susceptible to $2f$ eddy-current heating from negative-sequence currents. Thus, negative-sequence relays are specifically used to protect alternators.\n\nTherefore, the correct answer is **Option A (an alternator)**.",
+        "images": []
       }
     },
     "ee:2011:q20": {
@@ -1040,8 +1041,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Dual-Trace Oscilloscope Operation in ALTernate Mode",
+        "markdown": "### Concept / Governing Principle\nA dual-trace oscilloscope uses a single electron gun and an electronic switch (multiplexer) in the vertical ($Y$) deflection amplifier to display two input signals ($Y_A$ and $Y_B$) on the CRT screen. It has two time-sharing modes:\n- **CHOP mode:** The multiplexer switches rapidly between channels at a high internal clock frequency (independent of the time-base) during a single sweep.\n- **ALTernate (ALT) mode:** The oscilloscope displays Channel A for one complete horizontal sweep, and then switches to Channel B for the next complete horizontal sweep.\n\n### Step-by-Step Derivation\n1. In **ALTernate** mode, channel switching occurs once at the end of each sweep (during the flyback/retrace interval).\n2. Therefore, the control/trigger circuitry of the vertical multiplexer is driven by pulses synchronized with the **time-base (sweep) oscillator**, i.e., at a frequency equal to the frequency of the time-base (sweep) oscillator.\n3. This ensures each channel is traced completely across the screen on alternating sweeps, making ALT mode suitable for viewing high-frequency signals.\n\nTherefore, the correct answer is **Option C (the frequency of the time base (sweep) oscillator)**.",
+        "images": []
       }
     },
     "ee:2011:q24": {
@@ -1355,8 +1357,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Variance, Mean Square Value, and RMS Value of a Uniformly Distributed Random Signal",
+        "markdown": "### Concept / Governing Principle\nFor a continuous random signal $X$ with probability density function (PDF) $f_X(x)$, the mean square value is $E[X^2] = \\int_{-\\infty}^{\\infty} x^2 f_X(x)\\,dx$, and the root-mean-square (RMS) value is:\n$$X_{\\text{rms}} = \\sqrt{E[X^2]}$$\nWhen $E[X] = 0$, the variance equals the mean square value: $\\operatorname{Var}(X) = E[X^2] - (E[X])^2 = E[X^2]$.\n\n### Given Data\n- $X$ is uniformly distributed on $[-a, +a]$:\n  $$f_X(x) = \\begin{cases} \\dfrac{1}{2a}, & -a \\le x \\le a \\\\ 0, & \\text{otherwise} \\end{cases}$$\n- Mean $E[X] = 0$.\n\n### Step-by-Step Derivation\n1. Compute the mean square value (variance):\n   $$E[X^2] = \\int_{-a}^{a} x^2 \\left(\\frac{1}{2a}\\right) dx = \\frac{1}{2a} \\left[ \\frac{x^3}{3} \\right]_{-a}^{a} = \\frac{1}{2a} \\left( \\frac{a^3 - (-a)^3}{3} \\right) = \\frac{2a^3}{6a} = \\frac{a^2}{3}$$\n2. Take the square root to obtain the RMS value:\n   $$X_{\\text{rms}} = \\sqrt{E[X^2]} = \\sqrt{\\frac{a^2}{3}} = \\frac{a}{\\sqrt{3}}$$\n\nTherefore, the correct answer is **Option A ($\\frac{a}{\\sqrt{3}}$)**.",
+        "images": []
       }
     },
     "ee:2011:q31": {

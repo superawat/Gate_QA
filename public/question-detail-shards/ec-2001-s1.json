@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:26.864Z",
+  "generatedAt": "2026-12-07T10:28:06.532Z",
   "shardKey": "ec-2001-s1",
   "yearSetKey": "ec-2001-s1",
   "yearSetIdentity": "ec:2001:set-1",
@@ -271,8 +271,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "Analog Circuits - BJT Analysis",
-        "markdown": "$h_{f e}=g_{m} \\cdot r_{\\pi}$\n\nTherefore, the correct answer is **C**."
+        "concept": "BJT Small-Signal Hybrid-$\\pi$ Model and Current Gain",
+        "markdown": "### Concept & Governing Principle\nIn the small-signal hybrid-$\\pi$ model of a Bipolar Junction Transistor (BJT) operating in the active region, the collector current is controlled by the base-emitter voltage $v_\\pi$, while the base current flows through the input resistance $r_\\pi$.\n\n### Method & Equations\nThe small-signal base current $i_b$ and short-circuit collector current $i_c$ are related to $v_\\pi$ by:\n$$i_b = \\frac{v_\\pi}{r_\\pi}$$\n$$i_c = g_m v_\\pi$$\nwhere $g_m = \\frac{I_C}{V_T}$ is the transconductance and $r_\\pi$ is the small-signal base-emitter resistance.\n\n### Step-by-Step Derivation\nThe short-circuit small-signal common-emitter current gain $\\beta$ (or $h_{fe}$) is defined as the ratio of collector current to base current:\n$$\\beta = h_{fe} = \\frac{i_c}{i_b} = \\frac{g_m v_\\pi}{v_\\pi / r_\\pi} = g_m r_\\pi$$\n\n### Option Evaluation\n- $g_m r_o$ (Option A) represents the intrinsic open-circuit voltage gain of a common-emitter amplifier, not the current gain.\n- $g_m / r_o$ (Option B) and $g_m / r_\\pi$ (Option D) have dimensions of $\\text{S}/\\Omega = \\text{A}^2/\\text{V}^2$ rather than being dimensionless.\n- $g_m r_\\pi$ (Option C) is dimensionless and equals $\\beta$.\n\nTherefore, the correct answer is **Option C ($g_{m}r_{\\pi}$)**.",
+        "images": []
       }
     },
     "ec:2001:q7": {
@@ -316,8 +317,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "Electronic Devices - BJT and FET Basics",
-        "markdown": "Voltage controlled capacitor.\n\nTherefore, the correct answer is **B**."
+        "concept": "MOSFET Gate Capacitance and Voltage-Controlled Varactor Operation",
+        "markdown": "### Concept & Governing Principle\nIn a Metal-Oxide-Semiconductor Field-Effect Transistor (MOSFET), the gate terminal is separated from the semiconductor body/channel by a thin insulating oxide layer ($\\text{SiO}_2$), forming a MOS capacitor structure.\n\n### Step-by-Step Explanation\n1. When the source, drain, and body terminals are connected together (or appropriately biased) and a gate voltage $V_G$ is applied, the semiconductor surface beneath the oxide transitions through **accumulation**, **depletion**, and **inversion** regimes.\n2. In accumulation and strong inversion, the effective capacitance is the oxide capacitance $C_{\\text{ox}}$. In the depletion region, the depletion layer acts as a series capacitance $C_{\\text{dep}}(V_G)$ whose width varies with the applied gate voltage, reducing the total capacitance:\n   $$C_{\\text{total}}(V_G) = \\frac{C_{\\text{ox}} C_{\\text{dep}}(V_G)}{C_{\\text{ox}} + C_{\\text{dep}}(V_G)}$$\n3. Because the capacitance is directly modulated by the applied gate voltage $V_G$ (with negligible DC gate current), a MOSFET functions as a **voltage-controlled capacitor** (commonly called a MOS varactor in RF/analog ICs).\n\n### Option Evaluation\n- MOSFETs do not exhibit inductive behavior (eliminating Options C and D) and are voltage-controlled rather than current-controlled devices (eliminating Option A).\n\nTherefore, the correct answer is **Option B (voltage controlled capacitor)**.",
+        "images": []
       }
     },
     "ec:2001:q8": {
@@ -406,8 +408,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Ideal Operational Amplifier (Op-Amp) Characteristics",
+        "markdown": "### Concept & Governing Principle\nAn ideal operational amplifier (op-amp) is modeled as a voltage-controlled voltage source with ideal input and output port characteristics so that it neither loads the driving stage nor suffers voltage drop when driving a load.\n\n### Step-by-Step Evaluation of Parameters\n1. **Input Resistance ($R_i$):** An ideal op-amp draws zero current into its inverting and non-inverting input terminals, which requires infinite input resistance:\n   $$R_i = \\infty$$\n2. **Open-Loop Voltage Gain ($A$):** An ideal op-amp provides infinite differential voltage amplification, enforcing the virtual short condition ($v_+ = v_-$) under negative feedback:\n   $$A = \\infty$$\n3. **Output Resistance ($R_o$):** An ideal op-amp acts as an ideal voltage source capable of delivering any required output current without terminal voltage drop, which requires zero output resistance:\n   $$R_o = 0$$\n\n### Option Evaluation\nMatching $R_i = \\infty$, $A = \\infty$, and $R_o = 0$ directly corresponds to Option A.\n\nTherefore, the correct answer is **Option A ($R_{i}=\\infty , A=\\infty , R_{0}=0$)**.",
+        "images": []
       }
     },
     "ec:2001:q10": {
@@ -496,8 +499,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Astable and Bistable Multivibrator Applications",
+        "markdown": "### Concept & Governing Principle\nMultivibrators are two-state regenerative switching circuits classified by the number of stable states they possess: astable (zero stable states), monostable (one stable state), and bistable (two stable states).\n\n### Step-by-Step Statement Analysis\n1. **Statement 1 (Astable multivibrator):** An astable multivibrator has no stable state; it continuously oscillates between its two quasi-stable states without requiring an external trigger. Consequently, its output alternates between high and low voltage levels, making it widely used as a **square-wave generator** (relaxation oscillator). Thus, **Statement 1 is correct**.\n2. **Statement 2 (Bistable multivibrator):** A bistable multivibrator (flip-flop or latch) has two stable states corresponding to logic $0$ and logic $1$, and remains indefinitely in its current state until triggered to switch. Hence, it can **store 1 bit of binary information** and forms the fundamental building block of registers and SRAM. Thus, **Statement 2 is correct**.\n\n### Option Evaluation\nSince both Statement 1 and Statement 2 are true, Option C is correct.\n\nTherefore, the correct answer is **Option C (Both the statements 1 and 2 are correct)**.",
+        "images": []
       }
     },
     "ec:2001:q12": {
@@ -835,7 +839,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "C",
+        "answer": "D",
         "tolerance": null,
         "source": "official_key"
       },
@@ -856,8 +860,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Nyquist Sampling Theorem and Signal Reconstruction",
+        "markdown": "### Concept / Governing Principle\nBy the **Shannon–Nyquist sampling theorem**, a signal band-limited to $f_m$ Hz is uniquely determined by its samples taken at the Nyquist rate $f_s = 2f_m$ Hz.\n\n### Step-by-Step Analysis\n1. Sampling produces periodic spectral replicas $X_s(f) = f_s \\sum_{k=-\\infty}^{\\infty} X(f - k f_s)$.\n2. At $f_s = 2f_m$, the baseband spectrum $[-f_m, f_m]$ touches the first replica without aliasing.\n3. Passing the sampled impulse train through an **ideal low-pass filter** with cutoff frequency $f_c = f_m$ (gain $1/f_s$) removes all higher-frequency replicas ($k \\neq 0$) and recovers $x(t)$ exactly.\n\nTherefore, the correct answer is **Option D (an ideal LPF with appropriate bandwidth)**.",
+        "images": []
       }
     },
     "ec:2001:q20": {
@@ -991,8 +996,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Heaviside Distortionless Transmission Line Condition",
+        "markdown": "### Concept & Governing Principle\nA transmission line is distortionless if the attenuation constant $\\alpha$ is independent of frequency $\\omega$ and the phase constant $\\beta$ is linearly proportional to $\\omega$ (ensuring constant phase velocity $v_p = \\omega/\\beta$ and zero group-delay dispersion for all frequency components).\n\n### Method & Equations\nFor a transmission line with primary distributed constants $R$ (resistance), $L$ (inductance), $G$ (conductance), and $C$ (capacitance) per unit length, the propagation constant is:\n$$\\gamma = \\alpha + j\\beta = \\sqrt{(R + j\\omega L)(G + j\\omega C)}$$\n\n### Step-by-Step Derivation\nFactor out $R$ and $G$ from the two factors inside the square root:\n$$\\gamma = \\sqrt{RG}\\sqrt{\\left(1 + j\\omega \\frac{L}{R}\\right)\\left(1 + j\\omega \\frac{C}{G}\\right)}$$\nFor the expression inside the square root to become a perfect square of a linear function of $j\\omega$, the two time constants must be equal:\n$$\\frac{L}{R} = \\frac{C}{G} \\implies LG = RC$$\nSubstituting $LG = RC$ into $\\gamma$ gives:\n$$\\gamma = \\sqrt{RG}\\left(1 + j\\omega \\frac{L}{R}\\right) = \\sqrt{RG} + j\\omega \\sqrt{RG}\\frac{L}{R} = \\sqrt{RG} + j\\omega\\sqrt{LC}$$\nHence, $\\alpha = \\sqrt{RG}$ (constant, independent of $\\omega$) and $\\beta = \\omega\\sqrt{LC}$ (linear in $\\omega$), confirming distortionless propagation.\n\n### Option Evaluation\nThe derived condition $LG = RC$ matches Option C.\n\nTherefore, the correct answer is **Option C (LG=RC)**.",
+        "images": []
       }
     },
     "ec:2001:q23": {
@@ -1681,7 +1687,7 @@
       "year": "gateec-2001-set1",
       "type": "MCQ",
       "marks": 1,
-      "question": "In the DRAM cell in figure, the $V_{t}$ of the NMOSFET is 1 V. For the following three combinations of WL and BL voltages.<br><img src=\"/question-images/ec/2001/ec-2001-4115a9b67a.webp\" />",
+      "question": "In the DRAM cell in figure, the $V_{t}$ of the NMOSFET is 1 V. For the following three combinations of WL and BL voltages:<br>(i) WL = 5 V, BL = 5 V<br>(ii) WL = 5 V, BL = 3 V<br>(iii) WL = 5 V, BL = 7 V<br>the voltages stored on the capacitor will respectively be<br><img src=\"/question-images/ec/2001/ec-2001-4115a9b67a.webp\" />",
       "options": [
         "5 V; 3V; 7V",
         "4 V; 3V; 4V",
@@ -1711,8 +1717,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "1T-1C DRAM Cell Threshold Voltage Drop ($V_{WL} - V_t$)",
+        "markdown": "### Concept / Governing Principle\nAn NMOS pass transistor with gate voltage $V_{WL}$ and threshold voltage $V_t = 1\\text{ V}$ conducts until the storage capacitor voltage $V_C$ reaches $V_{WL} - V_t = 5 - 1 = 4\\text{ V}$ (for $V_{BL} \\ge 4\\text{ V}$), or passes $V_{BL}$ directly when $V_{BL} < V_{WL} - V_t$.\n\n### Case-by-Case Evaluation\n1. **(i) $\\text{WL} = 5\\text{ V},\\ \\text{BL} = 5\\text{ V}$:** Capacitor charges up to $V_{WL} - V_t = 5 - 1 = 4\\text{ V}$.\n2. **(ii) $\\text{WL} = 5\\text{ V},\\ \\text{BL} = 3\\text{ V}$:** Since $V_{BL} = 3\\text{ V} < 4\\text{ V}$, the NMOS remains in triode until $V_C = 3\\text{ V}$.\n3. **(iii) $\\text{WL} = 5\\text{ V},\\ \\text{BL} = 7\\text{ V}$:** Even with $V_{BL} = 7\\text{ V}$, the gate is at $5\\text{ V}$, so the NMOS cuts off once $V_C$ reaches $V_{WL} - V_t = 4\\text{ V}$.\n\nTherefore, the correct answer is **Option B (4 V; 3V; 4V)**.",
+        "images": []
       }
     },
     "ec:2001:q39": {

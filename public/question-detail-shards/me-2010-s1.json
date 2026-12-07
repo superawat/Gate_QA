@@ -455,8 +455,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "Theory of Machine - Vibration",
-        "markdown": "$\\omega_{n}=\\sqrt{\\frac{K}{m}}$\n\nTherefore, the correct answer is **A**."
+        "concept": "Natural Frequency of a Spring-Mass System",
+        "markdown": "### Concept / Governing Principle\nFor an undamped single-degree-of-freedom linear spring-mass system with spring stiffness $k$ and mass $m$, the natural circular frequency of free vibration about its static equilibrium position is:\n$$\\omega_n = \\sqrt{\\frac{k}{m}}$$\n\n### Given Data\n- Natural frequency on Earth $= \\omega_n$\n- Gravitational acceleration on the Moon: $g_{\\text{moon}} = \\frac{g_{\\text{earth}}}{6}$\n\n### Step-by-Step Derivation\n1. Although gravity shifts the static equilibrium deflection of a vertical spring-mass system ($\\delta_{\\text{st}} = \\frac{mg}{k}$), the equation of motion for small displacement $x$ measured from the static equilibrium position is:\n   $$m\\ddot{x} + kx = 0$$\n2. The gravitational force $mg$ cancels out with the static spring force $k\\delta_{\\text{st}}$ and does not appear in the dynamic equation of motion.\n3. Since both the spring stiffness $k$ and the mass $m$ are intrinsic properties independent of gravity, the natural frequency on the Moon is:\n   $$\\omega_{n,\\text{moon}} = \\sqrt{\\frac{k}{m}} = \\omega_n$$\n\n### Option Evaluation\nThe natural frequency remains unchanged at $\\omega_n$, matching Option A.\n\nTherefore, the correct answer is **Option A ($\\omega_n$)**.",
+        "images": []
       }
     },
     "me:2010:q11": {
@@ -1715,8 +1716,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Dimensionless Numbers in Fluid Mechanics and Heat Transfer",
+        "markdown": "### Concept / Governing Principle\nDimensionless numbers express ratios of competing physical forces or transport rates, characterizing specific fluid flow and heat transfer regimes.\n\n### Step-by-Step Analysis\n1. **P. Compressible flow**:\n   - Compressibility effects become significant at high speeds and are governed by the ratio of flow velocity to the speed of sound, known as the **Mach number** ($Ma = V/c$).\n   - Hence, **P matches with Y**.\n\n2. **Q. Free surface flow**:\n   - Among the given options (with P-Y narrowing to Options C and D), free-surface interface phenomena involving surface tension are characterized by the **Weber number** ($We = \\frac{\\rho V^2 L}{\\sigma}$).\n   - Hence, **Q matches with W**.\n\n3. **R. Boundary layer flow**:\n   - Wall shear stress $\\tau_w$ developed inside a boundary layer is expressed in dimensionless form by the **Skin friction coefficient** ($C_f = \\frac{\\tau_w}{\\frac{1}{2}\\rho V^2}$).\n   - Hence, **R matches with Z**.\n\n4. **S. Pipe flow**:\n   - The transition between laminar and turbulent regimes in internal pipe flow is governed by the **Reynolds number** ($Re = \\frac{\\rho V D}{\\mu}$).\n   - Hence, **S matches with U**.\n\n5. **T. Heat convection**:\n   - The dimensionless convective heat transfer coefficient is the **Nusselt number** ($Nu = \\frac{hL}{k}$).\n   - Hence, **T matches with V**.\n\n### Option Evaluation\nThe complete matching is **P-Y; Q-W; R-Z; S-U; T-V**, which corresponds to Option D.\n\nTherefore, the correct answer is **Option D (P-Y; Q-W; R-Z; S-U; T-V)**.",
+        "images": []
       }
     },
     "me:2010:q39": {

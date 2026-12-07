@@ -140,8 +140,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Newton-Cotes Numerical Integration Quadrature Rules",
+        "markdown": "### Concept / Governing Principle\nNewton-Cotes closed quadrature formulas approximate a definite integral $\\int_a^b f(x)\\,dx$ by replacing the integrand $f(x)$ with an $n$-th order (degree) interpolating polynomial passing through $n+1$ equally spaced points.\n\n### Step-by-Step Analysis\n1. **Q. Trapezoidal Rule**:\n   - Fits a straight line (polynomial of **first** order, $n = 1$) through $2$ points $(x_0, f(x_0))$ and $(x_1, f(x_1))$:\n     $$\\int_{x_0}^{x_1} f(x)\\,dx \\approx \\frac{h}{2}\\left[f(x_0) + f(x_1)\\right]$$\n   - Hence, **Q matches with 1**.\n\n2. **R. Simpson's 1/3 Rule**:\n   - Fits a parabola (polynomial of **second** order, $n = 2$) through $3$ equally spaced points:\n     $$\\int_{x_0}^{x_2} f(x)\\,dx \\approx \\frac{h}{3}\\left[f(x_0) + 4f(x_1) + f(x_2)\\right]$$\n   - Hence, **R matches with 2**.\n\n3. **P. Simpson's 3/8 Rule**:\n   - Fits a cubic curve (polynomial of **third** order, $n = 3$) through $4$ equally spaced points:\n     $$\\int_{x_0}^{x_3} f(x)\\,dx \\approx \\frac{3h}{8}\\left[f(x_0) + 3f(x_1) + 3f(x_2) + f(x_3)\\right]$$\n   - Hence, **P matches with 3**.\n\n### Option Evaluation\nCombining the pairs gives **P-3, Q-1, R-2**, which corresponds to Option D.\n\nTherefore, the correct answer is **Option D (P-3, Q-1, R-2)**.",
+        "images": []
       }
     },
     "me:2013:q4": {

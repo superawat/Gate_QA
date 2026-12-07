@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:27.565Z",
+  "generatedAt": "2026-12-07T10:33:15.742Z",
   "shardKey": "ce-2013-s1",
   "yearSetKey": "ce-2013-s1",
   "yearSetIdentity": "ce:2013:set-1",
@@ -50,8 +50,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Method of Least Squares for Overdetermined Linear Systems",
+        "markdown": "### Concept / Governing Principle\nWhen an overdetermined system of linear equations $Ax = b$ has no exact solution, the **least squares solution** minimizes the sum of the squares of the residuals (errors), $S(x) = \\sum_{i=1}^n (a_i x - b_i)^2 = \\|Ax - b\\|_2^2$.\n\n### Given Data\nThe two inconsistent equations in one unknown $x$ are:\n- $2x = 3$\n- $4x = 1$\n\n### Method & Step-by-Step Derivation\nDefine the error (residual) for each equation:\n$$e_1 = 2x - 3, \\qquad e_2 = 4x - 1$$\n\nThe sum of squares of the errors is:\n$$S(x) = e_1^2 + e_2^2 = (2x - 3)^2 + (4x - 1)^2$$\n\nTo find the value of $x$ that minimizes $S(x)$, differentiate $S(x)$ with respect to $x$ and set the derivative to zero:\n$$\\frac{dS}{dx} = 2(2x - 3)(2) + 2(4x - 1)(4) = 0$$\n$$4(2x - 3) + 8(4x - 1) = 0$$\n$$8x - 12 + 32x - 8 = 0$$\n$$40x = 20 \\implies x = \\frac{20}{40} = 0.5$$\n\nChecking the second derivative: $\\frac{d^2S}{dx^2} = 40 > 0$, which confirms that $x = 0.5$ is a global minimum.\n\n*(Alternatively, using normal equations $A^T A x = A^T b$ with $A = [2,\\; 4]^T$ and $b = [3,\\; 1]^T$: $(2^2 + 4^2)x = 2(3) + 4(1) \\implies 20x = 10 \\implies x = 0.5$.)*\n\n### Option Evaluation\n- **Option A (0.5):** Matches our derived value.\n- **Options B (1.5), C (2), D (4):** Do not minimize $S(x)$.\n\nTherefore, the correct answer is **Option A (0.5)**.",
+        "images": []
       }
     },
     "ce:2013:q2": {
@@ -185,8 +186,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Compacting Factor Test for Workability of Fresh Concrete",
+        "markdown": "### Concept / Governing Principle\nThe **Compacting Factor Test** (as per IS 1199) measures the workability of fresh (green) concrete by determining the degree of compaction achieved by a standard amount of work done by allowing the concrete to fall through a standard height.\n\n### Definition & Equation\nThe Compacting Factor ($\\text{CF}$) is defined as:\n$$\\text{CF} = \\frac{W_p}{W_f}$$\nwhere:\n- $W_p$ = weight of partially compacted concrete in the standard cylinder (after dropping through two hoppers),\n- $W_f$ = weight of fully compacted concrete in the same cylinder (compacted in layers by vibration or tamping to expel all entrapped air).\n\n### Step-by-Step Reasoning\n1. Both $W_p$ and $W_f$ are measured in the exact same cylinder of fixed internal volume $V$.\n2. Fully compacted concrete has the minimum possible air voids, so it contains the maximum possible mass of concrete solids and water within volume $V$.\n3. Partially compacted concrete contains some entrapped air voids, so its mass in volume $V$ cannot exceed that of fully compacted concrete: $W_p \\le W_f$.\n4. In the limiting case of an extremely fluid or self-compacting mix, dropping the concrete into the cylinder achieves full compaction ($W_p = W_f$), yielding:\n$$\\text{CF}_{\\max} = \\frac{W_f}{W_f} = 1$$\n\n### Option Evaluation\n- **Option A (0.5):** Below the typical range ($0.75$ to $0.98$) and not the maximum.\n- **Option B (1):** Theoretical maximum possible value when $W_p = W_f$.\n- **Options C (1.5) & D (2):** Physically impossible since $W_p$ cannot exceed $W_f$.\n\nTherefore, the correct answer is **Option B (1)**.",
+        "images": []
       }
     },
     "ce:2013:q5": {
@@ -365,8 +367,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Euler-Bernoulli Beam Theory: Plane Sections Remain Plane",
+        "markdown": "### Concept / Governing Principle\nIn simple bending theory (Euler-Bernoulli beam theory), the fundamental kinematic assumption is that **plane cross-sections perpendicular to the longitudinal axis before bending remain plane and perpendicular to the neutral axis after bending**.\n\n### Step-by-Step Derivation\nConsider a beam segment of initial length $dx$ bent into a circular arc of radius of curvature $R$, subtending an angle $d\\theta$ at the center of curvature:\n1. At the neutral axis ($y = 0$), the length remains unchanged: $dx = R\\,d\\theta$.\n2. Because the cross-section remains plane, a longitudinal fiber at distance $y$ from the neutral axis has a deformed length $(R + y)\\,d\\theta$ (taking $y$ positive toward the tension side).\n3. The longitudinal normal strain $\\varepsilon_x$ at distance $y$ is:\n$$\\varepsilon_x(y) = \\frac{(R + y)\\,d\\theta - R\\,d\\theta}{R\\,d\\theta} = \\frac{y}{R} = \\kappa y$$\nwhere $\\kappa = 1/R$ is the curvature of the beam.\n\nSince $\\kappa$ is constant at a given cross-section, $\\varepsilon_x(y)$ varies linearly with $y$. Thus, the assumption directly implies that the **strain profile is linear** across the depth.\n\n### Option Evaluation\n- **Option A (strain profile is linear):** Directly follows from $\\varepsilon_x = y/R$, regardless of material constitutive law.\n- **Options B & C (stress profile is linear):** Stress is linear *only* if the material also obeys Hooke's law ($\\sigma = E\\varepsilon$, linear elastic). For nonlinear or inelastic materials (e.g., RCC at ultimate limit state), strain remains linear while stress is nonlinear.\n- **Option D (shear deformations are neglected):** This corresponds to the perpendicularity condition (zero transverse shear strain), whereas the \"plane section remains plane\" part specifically governs the linear axial strain distribution.\n\nTherefore, the correct answer is **Option A (strain profile is linear)**.",
+        "images": []
       }
     },
     "ce:2013:q9": {
@@ -635,8 +638,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Structure and Engineering Behavior of Compacted Cohesive Soils",
+        "markdown": "### Concept / Governing Principle\nCompacting a cohesive soil on the **dry side of optimum (DS)** versus the **wet side of optimum (WS)** produces distinct soil structures, pore pressures, and volume-change behaviors.\n\n### Evaluation of Each Statement\n1. **Soil Structure (Option A):**\n   - On DS, low water content results in a thin diffuse double layer and net interparticle attraction, producing a **flocculated** (edge-to-face) structure.\n   - On WS, higher water content expands the double layer and compactive shear aligns particles parallel, producing a **dispersed** structure.\n   - Statement A is **correct**.\n\n2. **Construction Pore Water Pressure (Option B):**\n   - On DS, the degree of saturation is low and air voids are continuous, so pore water pressure developed during construction is **low**.\n   - On WS, high degree of saturation traps air in occluded bubbles, generating **high** construction pore water pressure.\n   - Statement B is **correct**.\n\n3. **Shrinkage on Drying (Option C):**\n   - Soils compacted on WS contain more water and have a dispersed (parallel) particle arrangement, allowing particles to pack closely together upon drying. Hence, **shrinkage is high on WS and low on DS**.\n   - Statement C claims shrinkage is high on DS and low on WS, which is **incorrect**.\n\n4. **Swelling on Access to Water (Option D):**\n   - Soils compacted on DS have higher water deficiency (suction) and a flocculated fabric, leading to **high swelling on DS and low swelling on WS**.\n   - Statement D is **correct**.\n\nTherefore, the incorrect statement is **Option C (On drying, shrinkage is high on DS and low on WS.)**.",
+        "images": []
       }
     },
     "ce:2013:q15": {
@@ -725,8 +729,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Control Sections in Gradually Varied Flow (GVF)",
+        "markdown": "### Concept / Governing Principle\nA **control section** in an open channel is a location where a definite relationship exists between discharge and flow depth (e.g., critical depth, sluice gate, weir, or reservoir). Whether a control section governs upstream or downstream depends on the **Froude number** ($Fr$):\n$$Fr = \\frac{V}{c} = \\frac{V}{\\sqrt{gD}}$$\nwhere $V$ is the flow velocity and $c = \\sqrt{gD}$ is the celerity of a small gravity wave.\n\n### Step-by-Step Reasoning\n1. For **subcritical flow**, $Fr < 1$, which implies $V < c$.\n2. Because the wave celerity $c$ is greater than the flow velocity $V$, small surface disturbances can propagate **upstream** against the flow with relative speed $(c - V) > 0$.\n3. As a result, any downstream boundary condition or obstruction (such as a weir, dam, or free overfall) transmits its influence upstream, dictating the gradually varied flow (GVF) profile.\n4. Therefore, for subcritical flow, the control section is located **at the downstream end**, and GVF profile computations proceed from downstream to upstream. *(Conversely, for supercritical flow where $Fr > 1$ and $V > c$, disturbances cannot travel upstream, so the control section is at the upstream end.)*\n\n### Option Evaluation\n- **Option A (at the downstream end):** Correct for subcritical flow ($Fr < 1$).\n- **Option B (at the upstream end):** Applies to supercritical flow ($Fr > 1$).\n- **Options C & D:** Incorrect for standard subcritical GVF.\n\nTherefore, the correct answer is **Option A (at the downstream end)**.",
+        "images": []
       }
     },
     "ce:2013:q17": {
@@ -770,8 +775,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Dimensionless Numbers in Fluid Mechanics",
+        "markdown": "### Concept / Governing Principle\nDimensionless numbers in fluid mechanics represent ratios of competing physical forces (inertial, viscous, gravitational, surface tension, and elastic/compressibility forces) acting on a fluid element.\n\n### Matching Group-I with Group-II\nFrom the given table:\n- **P. Mach Number ($M$):** Defined as the ratio of fluid velocity $V$ to the velocity of sound $c$ in the medium ($M = V/c$, equivalent to $\\sqrt{\\text{Inertial force}/\\text{Elastic force}}$). This matches **2 (Ratio of fluid velocity and velocity of sound)** $\\implies \\text{P-2}$.\n- **Q. Reynolds Number ($Re$):** Defined as $Re = \\frac{\\rho V L}{\\mu}$, representing the ratio of inertial force to viscous force. This matches **3 (Ratio of inertial force and viscous force)** $\\implies \\text{Q-3}$.\n- **R. Weber Number ($We$):** Defined as $We = \\frac{\\rho V^2 L}{\\sigma}$, representing the ratio of inertial force to surface tension force. This matches **4 (Ratio of inertial force and surface tension force)** $\\implies \\text{R-4}$.\n- **S. Froude Number ($Fr$):** Defined as $Fr = \\frac{V}{\\sqrt{gL}}$ (so $Fr^2 = \\frac{\\text{Inertial force}}{\\text{Gravitational force}}$), representing the ratio of inertial force to gravitational force. This matches **1 (Ratio of inertial force and gravitational force)** $\\implies \\text{S-1}$.\n\n### Option Evaluation\nCombining all matches gives **P-2, Q-3, R-4, S-1**, which corresponds directly to **Option C**.\n\nTherefore, the correct answer is **Option C (P-2, Q-3, R-4, S-1)**.",
+        "images": []
       }
     },
     "ce:2013:q18": {
@@ -860,8 +866,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Hydrological Isolines (Isohyet)",
+        "markdown": "### Concept / Governing Principle\nIn engineering hydrology and meteorology, isolines (contour lines) connect geographic points having equal values of a specific meteorological or hydrological variable.\n\n### Evaluation of Terms\n- **Isohyet:** A line on a map joining points that receive **equal rainfall depth** (precipitation) during a given time interval. Isohyetal maps are used in the Isohyetal method to estimate the average areal precipitation over a catchment.\n- **Isotherm:** A line joining points of equal temperature (Option A).\n- **Isohum:** A line joining points of equal relative humidity (Option B).\n- **Isoevap:** A line joining points of equal evaporation (Option D).\n\n### Option Evaluation\n- **Option C (equal rainfall depth):** Exact definition of an isohyet.\n- **Options A, B, D:** Refer to temperature, humidity, and evaporation respectively.\n\nTherefore, the correct answer is **Option C (equal rainfall depth)**.",
+        "images": []
       }
     },
     "ce:2013:q20": {
@@ -875,7 +882,7 @@
       "year": "gatece-2013-set1",
       "type": "MCQ",
       "marks": 1,
-      "question": "Some of the water quality parameters are measured by titrating a water sample with a titrant.\r\n Group-I gives a list of parameters and Group-II gives the list of titrants.\r\n<br><img src=\"/question-images/ce/2013/ce-2013-92e7a279fd.webp\"/><br>\r\nThe correct match of water quality parameters in Group-I with titrants in Group-II is:",
+      "question": "Some of the water quality parameters are measured by titrating a water sample with a titrant.\nGroup-I gives a list of parameters and Group-II gives the list of titrants.\n<br><table><thead><tr><th>Group-I</th><th>Group-II</th></tr></thead><tbody><tr><td>P. Alkalinity</td><td>1. $\\frac{N}{35.5}\\,\\text{AgNO}_3$</td></tr><tr><td>Q. Hardness</td><td>2. $\\frac{N}{40}\\,\\text{Na}_2\\text{S}_2\\text{O}_3$</td></tr><tr><td>R. Chloride</td><td>3. $\\frac{N}{50}\\,\\text{H}_2\\text{SO}_4$</td></tr><tr><td>S. Dissolved Oxygen</td><td>4. $\\frac{N}{50}\\,\\text{EDTA}$</td></tr></tbody></table><br>\nThe correct match of water quality parameters in Group-I with titrants in Group-II is:",
       "options": [
         "P-1, Q-2, R-3, S-4",
         "P-3, Q-4, R-1, S-2",
@@ -905,8 +912,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Water Quality Titration Methods and Standard Titrants",
+        "markdown": "### Concept & Governing Principle\nStandard volumetric (titrimetric) methods in environmental engineering use specific normalities of titrants chosen so that $1\\text{ mL}$ of titrant corresponds directly to a convenient mass ($1\\text{ mg}$) of the target parameter.\n\n### Step-by-Step Matching\n- **P. Alkalinity $\\rightarrow$ 3 ($\\frac{N}{50}\\,\\text{H}_2\\text{SO}_4$):** Alkalinity is determined by acidimetric titration against standard $\\frac{N}{50}$ ($0.02\\text{ N}$) sulfuric acid using phenolphthalein and methyl orange indicators ($1\\text{ mL}$ of $0.02\\text{ N }\\text{H}_2\\text{SO}_4 \\equiv 1\\text{ mg}$ as $\\text{CaCO}_3$).\n- **Q. Hardness $\\rightarrow$ 4 ($\\frac{N}{50}\\,\\text{EDTA}$):** Total hardness ($\\text{Ca}^{2+}$ and $\\text{Mg}^{2+}$) is measured by complexometric titration with standard $\\frac{N}{50}$ ($0.02\\text{ N}$ / $0.01\\text{ M}$) EDTA using Eriochrome Black-T (EBT) indicator at $\\text{pH } 10$.\n- **R. Chloride $\\rightarrow$ 1 ($\\frac{N}{35.5}\\,\\text{AgNO}_3$):** Chloride ion concentration is measured by Mohr's argentometric titration against standard $\\frac{N}{35.5}$ silver nitrate using potassium chromate ($\\text{K}_2\\text{CrO}_4$) indicator ($1\\text{ mL}$ of $\\frac{N}{35.5}\\,\\text{AgNO}_3 \\equiv 1\\text{ mg Cl}^-$).\n- **S. Dissolved Oxygen $\\rightarrow$ 2 ($\\frac{N}{40}\\,\\text{Na}_2\\text{S}_2\\text{O}_3$):** Dissolved oxygen (DO) is determined via the Winkler iodometric method by titrating liberated iodine against standard $\\frac{N}{40}$ ($0.025\\text{ N}$) sodium thiosulfate using starch indicator.\n\n### Option Evaluation\nThe correct matching is **P-3, Q-4, R-1, S-2**, which corresponds to **Option B**.\n\nTherefore, the correct answer is **Option B (P-3, Q-4, R-1, S-2)**.",
+        "images": []
       }
     },
     "ce:2013:q21": {
@@ -995,8 +1003,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Design Strength Parameter for Rigid (Cement Concrete) Pavements",
+        "markdown": "### Concept / Governing Principle\nPlain jointed cement concrete (rigid) pavements distribute wheel loads over a large area of the subgrade through **slab (flexural) action**.\n\n### Step-by-Step Reasoning\n1. When heavy wheel loads and temperature gradients (curling/warping) act on a concrete pavement slab, the critical stresses induced are **flexural tensile stresses** at the bottom or top fibers of the slab.\n2. Concrete is strong in compression but relatively weak in tension and bending; hence, fatigue cracking in rigid pavements is governed by the ratio of applied flexural stress to the concrete's flexural strength.\n3. As per **IRC:58** (*Guidelines for the Design of Plain Jointed Rigid Pavements for Highways*), the strength parameter used in thickness design and fatigue analysis is the **flexural strength** (modulus of rupture, typically determined by a third-point loading beam test as per IS 516).\n\n### Option Evaluation\n- **Option A (Tensile strength):** Direct/splitting tensile strength is not the standard IRC:58 design parameter for slab bending.\n- **Option B (Compressive strength):** Used for mix quality control and elastic modulus estimation, not directly as the governing failure criterion for pavement slabs.\n- **Option C (Flexural strength):** Correct design strength parameter for plain jointed cement concrete pavements.\n- **Option D (Shear strength):** Not the governing strength parameter in slab thickness design.\n\nTherefore, the correct answer is **Option C (Flexural strength)**.",
+        "images": []
       }
     },
     "ce:2013:q23": {
@@ -1085,8 +1094,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Turning Movements in a Full Cloverleaf Interchange",
+        "markdown": "### Concept / Governing Principle\nA **full cloverleaf interchange** is a two-level grade-separated intersection used where two major divided highways cross, eliminating all at-grade crossing conflicts. It consists of four outer direct ramps and four inner **indirect (loop) ramps** ($270^\\circ$ loops).\n\n### Step-by-Step Reasoning\nUnder standard Indian traffic rules (left-hand driving, IRC:92):\n1. **Left-turning movements:** Vehicles diverge to the **left** onto an outer ramp and merge from the **left** onto the intersecting highway.\n2. **Right-turning movements:** Direct right turns are eliminated to avoid crossing opposing traffic. Instead, a vehicle wishing to turn right travels past the overpass, **diverges to the left** onto a $270^\\circ$ indirect loop ramp, and **merges from the left** onto the crossroad.\n3. Thus, for all turning movements in a full cloverleaf interchange with four indirect ramps, **both merging from the left and diverging to the left are possible** (in fact, all ramp exits and entries occur on the left side of the carriageway).\n\n### Option Evaluation\n- **Option A, C, D:** Incorrectly state that either merging from left or diverging to left (or both) is not possible.\n- **Option B (Both merging from left and diverging to left are possible):** Correctly describes the ramp geometry and turning movements.\n\nTherefore, the correct answer is **Option B (Both merging from left and diverging to left are possible.)**.",
+        "images": []
       }
     },
     "ce:2013:q25": {

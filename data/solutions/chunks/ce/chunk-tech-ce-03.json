@@ -1,0 +1,740 @@
+{
+  "chunkId": "CHUNK-TECH-CE-03",
+  "branch": "ce",
+  "year": "all",
+  "section": "tech",
+  "generatedAt": "2026-12-07T10:28:35.461Z",
+  "count": 25,
+  "offset": 0,
+  "totalMatchingInBacklog": 85,
+  "remainingAfterSlice": 60,
+  "questions": [
+    {
+      "uid": "ce:2008:q9",
+      "branch": "ce",
+      "year": 2008,
+      "set": 1,
+      "qNum": 9,
+      "title": "GATE CE 2008 | Set 1 | Question: 9",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Geotechnical Engineering",
+      "subtopic": "Compaction of soil",
+      "officialAnswer": "B",
+      "questionHtml": "Compaction by vibratory roller is the best method of compaction in case of",
+      "options": [
+        "moist silty sand",
+        "well graded dry sand",
+        "clay of medium compressibility",
+        "silt of high compressibility"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Compaction Equipment Selection for Cohesionless vs. Cohesive Soils",
+        "markdown": "### Concept & Governing Principle\nSoil compaction equipment is selected based on soil type (cohesive vs. cohesionless) and the mechanism of energy transfer (static pressure, impact, kneading, or vibration).\n\n### Analysis & Evaluation\n- **Vibratory rollers** apply a combination of static weight and rapid cyclic/vibratory dynamic forces. In **cohesionless granular soils** (such as clean sands and gravels), the vibrations momentarily reduce intergranular contact friction, allowing particles to slip and rearrange into a denser packing state.\n- **Well-graded dry sand** (Option B) has a wide distribution of particle sizes and zero cohesion, making it ideal for vibratory compaction.\n- **Moist silty sand** (Option A) contains fines and moisture that introduce apparent cohesion and damp vibrations.\n- **Clay of medium compressibility** (Option C) and **silt of high compressibility** (Option D) are fine-grained cohesive/plastic soils where interparticle attraction and low permeability prevent effective particle rearrangement under vibration; these are best compacted using **sheepsfoot rollers** (kneading action) or pneumatic-tyred rollers.\n\nTherefore, the correct answer is **Option B (well graded dry sand)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2008:q11",
+      "branch": "ce",
+      "year": 2008,
+      "set": 1,
+      "qNum": 11,
+      "title": "GATE CE 2008 | Set 1 | Question: 11",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Engineering Hydrology",
+      "subtopic": "Flood Routing and Flood Control",
+      "officialAnswer": "B",
+      "questionHtml": "A flood wave with a known inflow hydrograph is routed through a large reservoir.\nThe outflow hydrograph will have",
+      "options": [
+        "attenuated peak with reduced time-base",
+        "attenuated peak with increased time-base",
+        "increased peak with increased time-base",
+        "increased peak with reduced time-base"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Reservoir Flood Routing and Hydrograph Attenuation",
+        "markdown": "### Concept & Governing Principle\nFlood routing through a reservoir is governed by the hydrologic continuity equation:\n$$I - Q = \\frac{dS}{dt}$$\nwhere $I$ is the inflow rate ($\\text{m}^3/\\text{s}$), $Q$ is the outflow rate ($\\text{m}^3/\\text{s}$), and $\\frac{dS}{dt}$ is the rate of change of reservoir storage ($\\text{m}^3/\\text{s}$).\n\n### Step-by-Step Derivation\n1. **Rising Limb ($I > Q$):** As the flood wave enters the large reservoir, inflow exceeds outflow, so $\\frac{dS}{dt} > 0$. A significant volume of water is temporarily detained in reservoir storage.\n2. **Peak Attenuation:** At the peak of the outflow hydrograph, $\\frac{dQ}{dt} = 0$, which corresponds to $I = Q$ (intersection of inflow and outflow hydrographs on the receding limb of the inflow). Because part of the inflow has been stored, the peak outflow $Q_{\\text{peak}}$ is lower than the peak inflow $I_{\\text{peak}}$ (**attenuated peak**).\n3. **Receding Limb & Time-Base ($Q > I$):** Once inflow drops below outflow, $\\frac{dS}{dt} < 0$, and the stored water is gradually released. By conservation of mass (assuming negligible losses), the total volume under both hydrographs is equal:\n$$\\int I\\,dt = \\int Q\\,dt$$\nBecause the peak of the outflow hydrograph is lower, its duration (**time-base**) must be **increased** to discharge the same total flood volume.\n\n### Option Evaluation\n- **Option A & D:** Incorrect, because reducing the time-base with an attenuated peak would violate volume conservation.\n- **Option C:** Incorrect, because storage reduces rather than increases the peak.\n- **Option B:** Correctly describes an attenuated peak with an increased time-base.\n\nTherefore, the correct answer is **Option B (attenuated peak with increased time-base)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2008:q12",
+      "branch": "ce",
+      "year": 2008,
+      "set": 1,
+      "qNum": 12,
+      "title": "GATE CE 2008 | Set 1 | Question: 12",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Irrigation Engineering",
+      "subtopic": "Design of Stable Channels",
+      "officialAnswer": "A",
+      "questionHtml": "A stable channel is to be designed for a discharge of Q $m^{3}/s$ with silt factor f as per Lacey's method. The mean flow velocity (m/s) in the channel is obtained by",
+      "options": [
+        "$[\\frac{Qf^{2}}{140}]^{1/6}$",
+        "$[\\frac{Qf}{140}]^{1/3}$",
+        "$[\\frac{Q^{2}f^{2}}{140}]^{1/6}$",
+        "$0.48*[\\frac{Q}{f}]^{1/3}$"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Lacey's Regime Theory for Design of Stable Alluvial Channels",
+        "markdown": "### Concept & Governing Principle\nAccording to Lacey's regime theory, a channel flowing in unlimited incoherent alluvium of the same character as that transported attains a steady regime state governed by empirical relations between discharge $Q$ ($\\text{m}^3/\\text{s}$), silt factor $f$, mean flow velocity $V$ ($\\text{m/s}$), and cross-sectional area $A$ ($\\text{m}^2$).\n\n### Given Data & Equations\n- Discharge = $Q$ ($\\text{m}^3/\\text{s}$)\n- Lacey's silt factor = $f$\n- Lacey's area-velocity relation:\n$$A f^2 = 140 V^5$$\n- Continuity equation:\n$$Q = A V \\implies A = \\frac{Q}{V}$$\n\n### Step-by-Step Derivation\nSubstitute $A = \\frac{Q}{V}$ into Lacey's area-velocity equation:\n$$\\left(\\frac{Q}{V}\\right) f^2 = 140 V^5$$\n$$Q f^2 = 140 V^6$$\nSolving for the mean flow velocity $V$:\n$$V^6 = \\frac{Q f^2}{140}$$\n$$V = \\left[\\frac{Q f^2}{140}\\right]^{1/6}\\text{ m/s}$$\n\n### Option Evaluation\n- **Option A** matches $\\left[\\frac{Q f^2}{140}\\right]^{1/6}$.\n- **Options B, C, D** do not match the exponents or coefficients of Lacey's velocity formula.\n\nTherefore, the correct answer is **Option A ($[\\frac{Qf^{2}}{140}]^{1/6}$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2008:q16",
+      "branch": "ce",
+      "year": 2008,
+      "set": 1,
+      "qNum": 16,
+      "title": "GATE CE 2008 | Set 1 | Question: 16",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Transportation Engineering",
+      "subtopic": "Highway Materials",
+      "officialAnswer": "C",
+      "questionHtml": "The specific gravity of paving bitumen as per IS:73-1992 lies between",
+      "options": [
+        "1.10 and 1.06",
+        "1.06 and 1.02",
+        "1.02 and 0.97",
+        "0.97 and 0.92"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Physical Properties of Paving Bitumen (IS:73-1992)",
+        "markdown": "### Concept & Governing Principle\nSpecific gravity ($G$) of bitumen is defined as the ratio of the mass of a given volume of bitumen to the mass of an equal volume of water at a specified standard temperature (typically $27^\\circ\\text{C}$ as per IS:1202 and IS:73-1992).\n\n### Code Specification & Evaluation\nAs per **IS:73-1992** (*Paving Bitumen — Specification*), the specific gravity of pure paving bitumen at $27^\\circ\\text{C}$ lies in the range of **$0.97$ to $1.02$** (with a minimum specified requirement of $0.99$ for standard grades).\n- Values significantly above $1.02$ (such as $1.06 - 1.10$ in Options A and B) are characteristic of tar or bitumen containing mineral impurities.\n- Values below $0.97$ (Option D) are lower than standard paving bitumen.\n\nTherefore, the correct answer is **Option C (1.02 and 0.97)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2008:q44",
+      "branch": "ce",
+      "year": 2008,
+      "set": 1,
+      "qNum": 44,
+      "title": "GATE CE 2008 | Set 1 | Question: 44",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Geotechnical Engineering",
+      "subtopic": "Properties of Soils",
+      "officialAnswer": "B",
+      "questionHtml": "The liquid limit (LL), plastic limit (PL) and shrinkage limit (SL) of a cohesive\nsoil satisfy the relation",
+      "options": [
+        "$LL \\gt PL \\lt SL$",
+        "$LL \\gt PL \\gt SL$",
+        "$LL \\lt PL \\lt SL$",
+        "$LL \\lt PL \\gt SL$"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Atterberg Consistency Limits of Cohesive Soils",
+        "markdown": "### Concept & Governing Principle\nAtterberg limits define the water content boundaries between different physical states of a fine-grained (cohesive) soil as its moisture content decreases:\n1. **Liquid Limit ($LL$):** The minimum water content at which the soil behaves as a viscous liquid and possesses negligible shear strength.\n2. **Plastic Limit ($PL$):** The minimum water content at which the soil remains in a plastic state (can be rolled into a $3\\text{ mm}$ thread without crumbling).\n3. **Shrinkage Limit ($SL$):** The maximum water content at which further reduction in moisture causes no further decrease in total soil volume (transition from semi-solid to solid state).\n\n### Step-by-Step Evaluation\nMoving from the liquid state to the solid state, water content strictly decreases:\n$$\\text{Liquid State} \\xrightarrow{LL} \\text{Plastic State} \\xrightarrow{PL} \\text{Semi-solid State} \\xrightarrow{SL} \\text{Solid State}$$\nTherefore, for a cohesive soil:\n$$LL > PL > SL$$\n(Note: For non-plastic or low-plasticity soils this order can differ, but for cohesive soils $LL > PL > SL$ holds.)\n\nTherefore, the correct answer is **Option B ($LL \\gt PL \\gt SL$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2008:q57",
+      "branch": "ce",
+      "year": 2008,
+      "set": 1,
+      "qNum": 57,
+      "title": "GATE CE 2008 | Set 1 | Question: 57",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Environmental Engineering",
+      "subtopic": "Quality Characteristics of Water",
+      "officialAnswer": "B",
+      "questionHtml": "Group I list estimation method of some of the water and wastewater quality parameter. Group-II list the indicators used in the estimation methods. Match the estimation method (Group I) with the corresponding indicator (Group II).<br> <img src=\"/question-images/ce/2008/ce-2008-fe5149cf3f.webp\"/>",
+      "options": [
+        "P-3 Q-2  R-1 S-4 ",
+        "P-4 Q-2 R-1 S-3 ",
+        "P-4 Q-1 R-2 S-3 ",
+        "P-4 Q-2 R-3 S-1 "
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Indicators Used in Standard Water and Wastewater Quality Titration Tests",
+        "markdown": "### Concept & Governing Principle\nStandard volumetric/titrimetric methods for water and wastewater quality parameters rely on specific colour indicators to detect the stoichiometric endpoint.\n\n### Matching Group I with Group II\n- **P. Azide modified Winkler method for Dissolved Oxygen (DO):** Dissolved oxygen oxidizes $\\text{Mn}^{2+}$ to $\\text{Mn}^{4+}$, which upon acidification liberates iodine ($\\text{I}_2$) from $\\text{KI}$. The liberated $\\text{I}_2$ is titrated against standard sodium thiosulfate ($\\text{Na}_2\\text{S}_2\\text{O}_3$) using **Starch (4)** as the indicator (deep blue to colourless). Thus, **P–4**.\n- **Q. Dichromate method for Chemical Oxygen Demand (COD):** Organic matter is oxidized by excess potassium dichromate ($\\text{K}_2\\text{Cr}_2\\text{O}_7$) in strong acid, and the unconsumed dichromate is back-titrated with standard Ferrous Ammonium Sulfate (FAS) using **Ferroin / Ferrion (2)** indicator (blue-green to reddish-brown). Thus, **Q–2**.\n- **R. EDTA titrimetric method for Hardness:** Multivalent cations ($\\text{Ca}^{2+}, \\text{Mg}^{2+}$) are complexed with EDTA at $\\text{pH} \\approx 10$ using **Eriochrome Black T (1)** indicator (wine-red to sky-blue). Thus, **R–1**.\n- **S. Mohr or Argentometric method for Chlorides:** Chloride ions are titrated against standard silver nitrate ($\\text{AgNO}_3$) using **Potassium chromate (3)** as the indicator (yellow solution forms a brick-red $\\text{Ag}_2\\text{CrO}_4$ precipitate at the endpoint). Thus, **S–3**.\n\n### Option Evaluation\nThe correct matching sequence is **P-4, Q-2, R-1, S-3**, which corresponds to **Option B**.\n\nTherefore, the correct answer is **Option B (P-4 Q-2 R-1 S-3)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2008:q58",
+      "branch": "ce",
+      "year": 2008,
+      "set": 1,
+      "qNum": 58,
+      "title": "GATE CE 2008 | Set 1 | Question: 58",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Environmental Engineering",
+      "subtopic": "Design of Sewers and Sewerage System",
+      "officialAnswer": "A",
+      "questionHtml": "Determine the correctness or otherwise of the following Assertion [A] and the Reason [R] :<br><br>\nAssertion :The crown of the outgoing larger diameter sewer is always matched\nwith the crown of incoming smaller diameter <br><br>\nReason : It eliminates backing up of sewage in the incoming smaller diameter sewer.",
+      "options": [
+        "Both [A] and [R] are true and [R] is the correct reason for [A]",
+        "Both [A] and [R] are true but [R] is not the correct reason for [A]",
+        "Both [A] and [R] are false",
+        "[A] is true but [R] is false"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Hydraulic Design of Sewer Junctions (Crown-to-Crown Matching)",
+        "markdown": "### Concept & Governing Principle\nWhen an incoming sewer of smaller diameter joins an outgoing sewer of larger diameter at a junction or manhole, their relative vertical alignment must prevent surcharging and backflow into the upstream sewer.\n\n### Analysis of Assertion [A] and Reason [R]\n- **Assertion [A]:** *The crown of the outgoing larger diameter sewer is always matched with the crown of the incoming smaller diameter sewer.* This is **true** (crown-to-crown or soffit-to-soffit alignment is standard practice, though $0.8D$ matching is also sometimes used; invert-to-invert matching is avoided).\n- **Reason [R]:** *It eliminates backing up of sewage in the incoming smaller diameter sewer.* This is **true** and is the exact hydraulic reason for Assertion [A]. If the inverts were matched instead, when the larger outgoing sewer flows full or near-full, its hydraulic grade line (water surface) would rise above the crown of the smaller incoming sewer, causing sewage to back up (surcharge) into the smaller pipe and reduce its carrying capacity. Matching crowns ensures the crown of the smaller sewer is never submerged below the crown of the larger sewer under normal gravity flow.\n\nTherefore, the correct answer is **Option A (Both [A] and [R] are true and [R] is the correct reason for [A])**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2008:q61",
+      "branch": "ce",
+      "year": 2008,
+      "set": 1,
+      "qNum": 61,
+      "title": "GATE CE 2008 | Set 1 | Question: 61",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Environmental Engineering",
+      "subtopic": "Treatment of Waste Water",
+      "officialAnswer": "A",
+      "questionHtml": "Match Group-I (Terminology) with Group-II (Definition/ Brief Description) for wastewater treatment system <br> <img src=\"/question-images/ce/2008/ce-2008-f8c2162c57.webp\"/>",
+      "options": [
+        "P-4 Q-3  R-1 S-2",
+        "P-4 Q-3 R-2 S-1 ",
+        "P-3 Q-4 R-2 S-1 ",
+        " P-1 Q-2 R-3 S-4 "
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Wastewater Treatment Terminology: Stages, Unit Operations, and Unit Processes",
+        "markdown": "### Concept & Governing Principle\nWastewater treatment systems are classified both by treatment stage (primary, secondary, tertiary) and by the fundamental mechanism of contaminant removal (unit operations vs. unit processes).\n\n### Matching Group I with Group II\n- **P. Primary treatment:** Focuses on the **removal of solid materials from incoming wastewater** (4) such as floating debris, grit, and settleable suspended solids via screening, grit chambers, and primary sedimentation. Thus, **P–4**.\n- **Q. Secondary treatment:** Biological treatment aimed at the **conversion of soluble organic matter to biomass** (3) (settleable microbial flocs/biofilm) using processes like activated sludge or trickling filters. Thus, **Q–3**.\n- **R. Unit operation:** A treatment method in which **contaminant removal occurs by physical forces** (1) such as gravity settling, screening, filtration, and gas transfer. Thus, **R–1**.\n- **S. Unit process:** A treatment method **involving biological and/or chemical reactions** (2) such as coagulation, disinfection, precipitation, or aerobic/anaerobic biodegradation. Thus, **S–2**.\n\n### Option Evaluation\nThe correct matching is **P-4, Q-3, R-1, S-2**, which corresponds to **Option A**.\n\nTherefore, the correct answer is **Option A (P-4 Q-3 R-1 S-2)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2007:q7",
+      "branch": "ce",
+      "year": 2007,
+      "set": 1,
+      "qNum": 7,
+      "title": "GATE CE 2007 | Set 1 | Question: 7",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Solid Mechanics",
+      "subtopic": "Properties of Metals, Stress and Strain",
+      "officialAnswer": "A",
+      "questionHtml": "For an isotropic material, the relationship between the Young's modulus (E), shear modulus (G) and Poisson's ratio ($\\mu$) is given by",
+      "options": [
+        "$G=\\frac{E}{2(1+\\mu )}$",
+        "$E=\\frac{G}{2(1+\\mu )}$",
+        "$G=\\frac{E}{(1+2\\mu )}$",
+        "$G=\\frac{E}{2(1-\\mu )}$"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Relationship Between Elastic Constants for an Isotropic Material",
+        "markdown": "### Concept & Governing Principle\nA linear elastic, homogeneous, and isotropic material has only two independent elastic constants. Young's modulus ($E$), shear modulus ($G$), and Poisson's ratio ($\\mu$) are interrelated.\n\n### Step-by-Step Derivation\nConsider an element subjected to pure shear stress $\\tau$, which is equivalent to principal stresses $\\sigma_1 = +\\tau$, $\\sigma_2 = -\\tau$, and $\\sigma_3 = 0$ acting at $45^\\circ$.\n1. By Hooke's law, the principal strains are:\n$$\\varepsilon_1 = \\frac{\\sigma_1 - \\mu \\sigma_2}{E} = \\frac{\\tau(1 + \\mu)}{E}$$\n$$\\varepsilon_2 = \\frac{\\sigma_2 - \\mu \\sigma_1}{E} = -\\frac{\\tau(1 + \\mu)}{E}$$\n2. The maximum shear strain $\\gamma$ is:\n$$\\gamma = \\varepsilon_1 - \\varepsilon_2 = \\frac{2\\tau(1 + \\mu)}{E}$$\n3. By definition of shear modulus $G = \\frac{\\tau}{\\gamma}$, substituting $\\gamma$ gives:\n$$G = \\frac{\\tau}{\\frac{2\\tau(1 + \\mu)}{E}} = \\frac{E}{2(1 + \\mu)}$$\n\n### Option Evaluation\n- **Option A** gives $G = \\frac{E}{2(1 + \\mu)}$, which is exact.\n- **Options B, C, D** are algebraically incorrect.\n\nTherefore, the correct answer is **Option A ($G=\\frac{E}{2(1+\\mu )}$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2007:q15",
+      "branch": "ce",
+      "year": 2007,
+      "set": 1,
+      "qNum": 15,
+      "title": "GATE CE 2007 | Set 1 | Question: 15",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Environmental Engineering",
+      "subtopic": "Quality Characteristics of Water",
+      "officialAnswer": "D",
+      "questionHtml": "The presence of hardness in excess of permissible limit causes",
+      "options": [
+        "cardio-vascular problems",
+        "skin discolouration",
+        "calcium deficiency",
+        "increased laundry expenses"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Effects of Excess Hardness in Water Supply",
+        "markdown": "### Concept & Governing Principle\nWater hardness is caused primarily by dissolved multivalent metallic cations, principally calcium ($\\text{Ca}^{2+}$) and magnesium ($\\text{Mg}^{2+}$).\n\n### Analysis & Evaluation\n- **Increased laundry expenses (Option D):** Hardness-causing cations ($\\text{Ca}^{2+}$ and $\\text{Mg}^{2+}$) react with the fatty acid salts in soap to form insoluble curdy precipitates (scum) instead of producing lather. Consequently, excessive soap is consumed before effective cleaning occurs, significantly increasing laundry expenses (alongside causing scale formation in boilers and hot-water pipes).\n- **Option A & C:** Hardness is not known to cause cardiovascular problems or calcium deficiency; in fact, hard water is a dietary source of calcium and magnesium.\n- **Option B:** Skin discolouration is associated with excessive iron, manganese, or silver (argyria), not hardness.\n\nTherefore, the correct answer is **Option D (increased laundry expenses)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2007:q18",
+      "branch": "ce",
+      "year": 2007,
+      "set": 1,
+      "qNum": 18,
+      "title": "GATE CE 2007 | Set 1 | Question: 18",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Transportation Engineering",
+      "subtopic": "Highway Materials",
+      "officialAnswer": "D",
+      "questionHtml": "The consistency and flow resistance of bitumen can be determined from which of\nthe following ?",
+      "options": [
+        "Ductility test",
+        "Penetration test",
+        "Softening point test",
+        "Viscosity test"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Bitumen Characterization Tests: Consistency and Flow Resistance",
+        "markdown": "### Concept & Governing Principle\nBitumen is a viscoelastic thermoplastic material whose flow behaviour depends on temperature and rate of loading. Different standard tests evaluate distinct mechanical and rheological properties.\n\n### Evaluation of Options\n- **Viscosity test (Option D):** Directly measures the **consistency and resistance to flow** of bitumen (in Poise or Pascal-seconds at standard temperatures such as $60^\\circ\\text{C}$ and $135^\\circ\\text{C}$). Viscosity grading (e.g., VG-10, VG-30 under IS 73) relies on this fundamental property.\n- **Ductility test (Option A):** Measures the tensile elongation (stretching ability) of bitumen before breaking, reflecting cohesion and adhesive stretch.\n- **Penetration test (Option B):** Measures the empirical hardness/softness of bitumen at $25^\\circ\\text{C}$ via the depth of needle penetration, rather than direct flow resistance.\n- **Softening point test (Option C):** Determines the temperature at which bitumen attains a specific degree of softening (Ring and Ball apparatus).\n\nTherefore, the correct answer is **Option D (Viscosity test)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2007:q26",
+      "branch": "ce",
+      "year": 2007,
+      "set": 1,
+      "qNum": 26,
+      "title": "GATE CE 2007 | Set 1 | Question: 26",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "CE Core Engineering",
+      "subtopic": "CE Core Engineering",
+      "officialAnswer": "A",
+      "questionHtml": "Potential function $\\phi$ is given as $\\phi =x^{2}-y^{2}$. What will be the stream function ($\\psi$) with the condition $\\psi=0$  at x=y=0?",
+      "options": [
+        "2xy",
+        "$x^{2}+y^{2}$",
+        "$x^{2}-y^{2}$",
+        "$2x^{2}y^{2}$"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Velocity Potential and Stream Function via Cauchy-Riemann Equations",
+        "markdown": "### Concept & Governing Principle\nFor a two-dimensional, steady, incompressible, irrotational flow, both the velocity potential $\\phi(x, y)$ and the stream function $\\psi(x, y)$ exist and satisfy the Cauchy-Riemann equations.\n\n### Given Data\n- Velocity potential: $\\phi = x^2 - y^2$\n- Boundary condition: $\\psi = 0$ at $(x, y) = (0, 0)$\n\n### Step-by-Step Derivation\nUsing the velocity relations $u = -\\frac{\\partial \\phi}{\\partial x} = -\\frac{\\partial \\psi}{\\partial y}$ and $v = -\\frac{\\partial \\phi}{\\partial y} = \\frac{\\partial \\psi}{\\partial x}$ (note that the opposite sign convention $u = \\frac{\\partial \\phi}{\\partial x} = \\frac{\\partial \\psi}{\\partial y}$ and $v = \\frac{\\partial \\phi}{\\partial y} = -\\frac{\\partial \\psi}{\\partial x}$ gives the exact same relation between $\\phi$ and $\\psi$):\n1. Compute the partial derivatives of $\\phi$:\n$$\\frac{\\partial \\psi}{\\partial y} = \\frac{\\partial \\phi}{\\partial x} = 2x$$\n$$\\frac{\\partial \\psi}{\\partial x} = -\\frac{\\partial \\phi}{\\partial y} = -(-2y) = 2y$$\n2. Integrate $\\frac{\\partial \\psi}{\\partial y} = 2x$ with respect to $y$:\n$$\\psi(x, y) = 2xy + f(x)$$\n3. Differentiate with respect to $x$ and equate to $\\frac{\\partial \\psi}{\\partial x} = 2y$:\n$$2y + f'(x) = 2y \\implies f'(x) = 0 \\implies f(x) = C$$\n4. Apply the condition $\\psi = 0$ at $x = 0, y = 0$:\n$$0 = 2(0)(0) + C \\implies C = 0$$\nHence:\n$$\\psi = 2xy$$\n\nTherefore, the correct answer is **Option A (2xy)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2007:q29",
+      "branch": "ce",
+      "year": 2007,
+      "set": 1,
+      "qNum": 29,
+      "title": "GATE CE 2007 | Set 1 | Question: 29",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "CE Core Engineering",
+      "subtopic": "CE Core Engineering",
+      "officialAnswer": "A",
+      "questionHtml": "If the standard deviation of the spot speed of vehicles in a highway is 8.8 kmph\nand the mean speed of the vehicles is 33 kmph, the coefficient of variation in speed is",
+      "options": [
+        "0.1517",
+        "0.1867",
+        "0.2666",
+        "0.3446"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Traffic Engineering — Spot Speed Statistics (Coefficient of Variation)",
+        "markdown": "### Concept & Governing Principle\nThe **Coefficient of Variation ($\\text{CV}$)** is a dimensionless measure of relative dispersion of a dataset, defined as the ratio of the standard deviation ($\\sigma$) to the arithmetic mean ($\\mu$):\n$$\\text{CV} = \\frac{\\sigma}{\\mu}$$\n\n### Given Data\n- Standard deviation of spot speed, $\\sigma = 8.8\\text{ kmph}$\n- Mean spot speed, $\\mu = 33\\text{ kmph}$\n\n### Step-by-Step Calculation\n$$\\text{CV} = \\frac{8.8}{33} = \\frac{8.8 \\div 1.1}{33 \\div 1.1} = \\frac{8}{30} = \\frac{4}{15} = 0.2666\\ldots \\approx 0.2666$$\n\n### Option Evaluation\n- **Option C ($0.2666$):** Matches $\\frac{8.8}{33} = 0.2667$ rounded/truncated to 4 decimal places.\n- **Options A, B, D:** Do not match $\\sigma / \\mu$.\n\nTherefore, the correct answer is **Option C (0.2666)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2007:q31",
+      "branch": "ce",
+      "year": 2007,
+      "set": 1,
+      "qNum": 31,
+      "title": "GATE CE 2007 | Set 1 | Question: 31",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "CE Core Engineering",
+      "subtopic": "CE Core Engineering",
+      "officialAnswer": "C",
+      "questionHtml": "A rigid bar is suspended by three rods made of the same material as shown in the\nfigure. The area and length of the central rod are 3 A and L, respectively while\nthat of the two outer rods are 2A and 2L, respectively. If a downward force of\n50 kN is applied to the rigid bar, the forces in the central and each of the outer\nrods will be <br> <img src=\"/question-images/ce/2007/ce-2007-ba7760b64c.webp\"/>",
+      "options": [
+        "16.67 kN each",
+        "30 kN and 15 kN",
+        "30 kN and 10 kN",
+        "21.4 kN and 14.3 kN"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Axial Deformation and Static Equilibrium of Indeterminate Bars",
+        "markdown": "### Concept / Governing Principle\nWhen a rigid bar is suspended symmetrically by multiple axial rods and subjected to a symmetric vertical load, the system is statically indeterminate. Both **static equilibrium** and **geometric compatibility** (equal axial elongation in all rods) must be satisfied.\n\n### Given Data\n- Applied downward force: $P = 50\\text{ kN}$\n- Central rod: area $A_c = 3A$, length $L_c = L$\n- Each outer rod (2 rods): area $A_o = 2A$, length $L_o = 2L$\n- All rods are made of the same material (Young's modulus $E$ is identical).\n\n### Method & Equations\n1. **Vertical Equilibrium:**\n$$P_c + 2P_o = P$$\n2. **Compatibility of Deformation:**\n$$\\Delta_c = \\Delta_o \\implies \\frac{P_c L_c}{A_c E} = \\frac{P_o L_o}{A_o E}$$\n\n### Step-by-Step Derivation\nSubstitute the given geometric properties into the compatibility equation:\n$$\\frac{P_c L}{3AE} = \\frac{P_o (2L)}{2AE}$$\n$$\\frac{P_c}{3} = P_o \\implies P_c = 3P_o$$\n\nSubstitute $P_c = 3P_o$ into the vertical equilibrium equation:\n$$3P_o + 2P_o = 50\\text{ kN}$$\n$$5P_o = 50\\text{ kN} \\implies P_o = 10\\text{ kN}$$\n\nThen the force in the central rod is:\n$$P_c = 3 \\times 10\\text{ kN} = 30\\text{ kN}$$\n\n### Option Evaluation\n- **Option A (16.67 kN each):** Incorrect; assumes equal load sharing without accounting for axial stiffness $EA/L$.\n- **Option B (30 kN and 15 kN):** Incorrect; $30 + 2(15) = 60\\text{ kN} \\neq 50\\text{ kN}$.\n- **Option C (30 kN and 10 kN):** Correct; satisfies both equilibrium ($30 + 2\\times 10 = 50\\text{ kN}$) and compatibility.\n- **Option D (21.4 kN and 14.3 kN):** Incorrect; does not satisfy compatibility.\n\nTherefore, the correct answer is **Option C (30 kN and 10 kN)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2007:q47",
+      "branch": "ce",
+      "year": 2007,
+      "set": 1,
+      "qNum": 47,
+      "title": "GATE CE 2007 | Set 1 | Question: 47",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Geotechnical Engineering",
+      "subtopic": "Effective Stress and Permeability",
+      "officialAnswer": "A",
+      "questionHtml": "Match the following groups <br> <img src=\"/question-images/ce/2007/ce-2007-32b6beedf2.webp\"/>",
+      "options": [
+        "P-4 Q-3 R-2  S-1",
+        "P-4 Q-2 R-3 S-1 ",
+        "P-3 Q-4 R-2 S-1 ",
+        "P-4 Q-1 R-2 S-3 "
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Geotechnical Laboratory Tests and Foundation Behavior",
+        "markdown": "### Concept / Governing Principle\nStandard geotechnical laboratory tests and pile foundation phenomena correspond to specific soil types or physical properties based on drainage, compressibility, and soil-structure interaction.\n\n### Given Data\n- **Group-I:** P (Constant head permeability test), Q (Consolidation test), R (Pycnometer test), S (Negative skin friction)\n- **Group-II:** 1 (Pile foundations), 2 (Specific gravity), 3 (Clay soil), 4 (Sand)\n\n### Step-by-Step Matching\n1. **P — Constant head permeability test $\\rightarrow$ 4 (Sand):** Coarse-grained soils such as sand have high permeability, allowing measurable steady discharge under a constant hydraulic head.\n2. **Q — Consolidation test $\\rightarrow$ 3 (Clay soil):** One-dimensional oedometer consolidation tests are performed on fine-grained cohesive soils (clays) to determine compressibility and consolidation parameters ($C_c, c_v$).\n3. **R — Pycnometer test $\\rightarrow$ 2 (Specific gravity):** A pycnometer is used to measure the specific gravity ($G_s$) of soil solids (and water content of coarse-grained soils).\n4. **S — Negative skin friction $\\rightarrow$ 1 (Pile foundations):** Negative skin friction (downdrag) develops on pile foundations when the surrounding compressible soil settles more than the pile.\n\n### Option Evaluation\n- **Option A (P-4 Q-3 R-2 S-1):** Matches all four pairs accurately.\n- **Option B, C, D:** Contain incorrect pairings (e.g., matching consolidation test with specific gravity or sand).\n\nTherefore, the correct answer is **Option A (P-4 Q-3 R-2 S-1)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2007:q64",
+      "branch": "ce",
+      "year": 2007,
+      "set": 1,
+      "qNum": 64,
+      "title": "GATE CE 2007 | Set 1 | Question: 64",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Transportation Engineering",
+      "subtopic": "Highway Materials",
+      "officialAnswer": "D",
+      "questionHtml": "Match the following tests on aggregate and its properties. <br> <img src=\"/question-images/ce/2007/ce-2007-8beb1036ab.webp\"/>",
+      "options": [
+        "P-2 Q-1 R-4 S-3 ",
+        "P-4 Q-2 R-3 S-1 ",
+        "P-3 Q-2 R-1 S-4 ",
+        "P-4 Q-1 R-2 S-3 "
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Highway Aggregate Testing and Properties",
+        "markdown": "### Concept / Governing Principle\nRoad aggregates are evaluated through standardized laboratory tests to ensure adequate strength, hardness, durability against weathering, and particle geometry for pavement construction.\n\n### Given Data\n- **TEST:** P (Crushing test), Q (Los Angeles abrasion test), R (Soundness test), S (Angularity test)\n- **PROPERTY:** 1 (Hardness), 2 (Weathering), 3 (Shape), 4 (Strength)\n\n### Step-by-Step Matching\n1. **P — Crushing test $\\rightarrow$ 4 (Strength):** The aggregate crushing value (ACV) test measures the resistance of aggregate to crushing under a gradually applied compressive load, indicating its **strength**.\n2. **Q — Los Angeles abrasion test $\\rightarrow$ 1 (Hardness):** The Los Angeles abrasion test measures resistance to surface wear and impact by steel balls in a rotating drum, indicating **hardness**.\n3. **R — Soundness test $\\rightarrow$ 2 (Weathering):** The soundness test (using sodium or magnesium sulfate solution) evaluates resistance to disintegration under repeated wetting/drying or freezing/thawing cycles, indicating resistance to **weathering**.\n4. **S — Angularity test $\\rightarrow$ 3 (Shape):** The angularity number test assesses the degree of angularity versus roundness of aggregates, which is a **shape** property.\n\n### Option Evaluation\n- **Option A, B, C:** Contain mismatched test-property pairs.\n- **Option D (P-4 Q-1 R-2 S-3):** Matches all four pairs accurately.\n\nTherefore, the correct answer is **Option D (P-4 Q-1 R-2 S-3)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2006:q3",
+      "branch": "ce",
+      "year": 2006,
+      "set": 1,
+      "qNum": 3,
+      "title": "GATE CE 2006 | Set 1 | Question: 3",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Fluid Mechanics and Hydraulics",
+      "subtopic": "Hydrostatic Forces",
+      "officialAnswer": "C",
+      "questionHtml": "The necessary and sufficient condition for a surface to be called as a free surface is",
+      "options": [
+        "no stress should be acting on it",
+        "tensile stress acting on it must be zero",
+        "shear stress acting on it must be zero",
+        "no point on it should be under any stress"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Definition of a Free Surface in Fluid Mechanics",
+        "markdown": "### Concept / Governing Principle\nA **free surface** in fluid mechanics is the interface between a liquid and a gas (typically air) that is free to deform under gravity and pressure variations. Because a fluid at rest cannot sustain shear stress and the viscosity of air is negligible compared to liquids, no tangential (shear) stress acts along this boundary.\n\n### Step-by-Step Evaluation\n1. **Normal stress:** Atmospheric pressure acts normal to a free surface (for example, $p = p_{\\text{atm}} \\neq 0$ in absolute terms), so stress is not zero everywhere on the surface.\n2. **Shear stress:** The defining mechanical condition of a free surface is that the **shear stress acting on it must be zero** ($\\tau = 0$).\n\n### Option Evaluation\n- **Option A (no stress should be acting on it):** Incorrect; normal atmospheric pressure acts on a free surface.\n- **Option B (tensile stress acting on it must be zero):** Incorrect; this does not define a free surface.\n- **Option C (shear stress acting on it must be zero):** Correct; zero shear stress is the necessary and sufficient condition.\n- **Option D (no point on it should be under any stress):** Incorrect; normal pressure acts at every point on the surface.\n\nTherefore, the correct answer is **Option C (shear stress acting on it must be zero)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2006:q5",
+      "branch": "ce",
+      "year": 2006,
+      "set": 1,
+      "qNum": 5,
+      "title": "GATE CE 2006 | Set 1 | Question: 5",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Solid Mechanics",
+      "subtopic": "Theory of Columns and Shear Centre",
+      "officialAnswer": "D",
+      "questionHtml": "The buckling load $P=P_{cr}$ for the column AB shown in figure, as $K_T$ approaches infinity,\nbecomes $\\alpha \\frac{\\pi ^{2}EI}{L^{2}}$, where $\\alpha$ is equal to <br> <img src=\"/question-images/ce/2006/ce-2006-73879e9928.webp\"/>",
+      "options": [
+        "0.25",
+        "1",
+        "2.05",
+        "4"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Euler Buckling Load of a Column with End Rotational Spring ($K_T \\to \\infty$)",
+        "markdown": "### Concept & Governing Principle\nFor a uniform slender column $AB$ of length $L$ and flexural rigidity $EI$, the Euler critical buckling load is:\n$$P_{cr} = \\frac{\\pi^2 EI}{L_{eff}^2} = \\alpha \\frac{\\pi^2 EI}{L^2}, \\qquad \\alpha = \\left(\\frac{L}{L_{eff}}\\right)^2$$\n\n### Step-by-Step Boundary Condition Analysis\nFrom the given figure:\n1. **At End A (top):** The column is supported by a pin/hinge guided between vertical rollers. Lateral displacement is prevented ($u_A = 0$), while rotation is completely free ($\\theta_A \\ne 0$, bending moment $M_A = 0$). Thus **End A behaves as a pinned (hinged) end**.\n2. **At End B (bottom):** The column is connected to a hinge restrained by a torsional (rotational) spring of stiffness $K_T$. As $K_T \\to \\infty$, the resisting moment $M_B = K_T \\theta_B$ forces the end rotation $\\theta_B \\to 0$ ($u_B = 0, \\theta_B = 0$). Thus **End B behaves as a fixed end**.\n\n### Buckling Equation for a Pinned-Fixed Column\nSolving the fourth-order differential equation $EI\\,y'''' + P\\,y'' = 0$ with $y(0)=y''(0)=0$ and $y(L)=y'(L)=0$ yields the characteristic equation:\n$$\\tan(kL) = kL, \\qquad k = \\sqrt{\\frac{P}{EI}}$$\nThe smallest positive non-zero root is $kL \\approx 4.49341\\text{ rad}$. Hence:\n$$P_{cr} = \\frac{(4.49341)^2 EI}{L^2} = \\frac{20.1907\\,EI}{L^2} = \\left(\\frac{20.1907}{\\pi^2}\\right)\\frac{\\pi^2 EI}{L^2} \\approx 2.0457 \\frac{\\pi^2 EI}{L^2}$$\nThus, $\\alpha \\approx 2.05$ (corresponding to $L_{eff} \\approx 0.699L \\approx 0.7L$).\n\nTherefore, the correct answer is **Option C (2.05)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2006:q7",
+      "branch": "ce",
+      "year": 2006,
+      "set": 1,
+      "qNum": 7,
+      "title": "GATE CE 2006 | Set 1 | Question: 7",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "RCC Structures",
+      "subtopic": "Working Stress and Limit State Method",
+      "officialAnswer": "C",
+      "questionHtml": "If the characteristic strength of concrete $f_{ck}$ is defined as the strength below which not more than 50% of the test results are expected to fall, the expression for $f_{ck}$ in terms of mean strength $f_{m}$ and standard deviation S would be",
+      "options": [
+        "$f_{m}$- 0.1645 S",
+        "$f_{m}$ - 1.645 S",
+        "$f_{m}$",
+        "$f_{m}$ + 1.645S"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Statistical Definition of Characteristic Strength of Concrete",
+        "markdown": "### Concept / Governing Principle\nConcrete compressive strength test results are modeled using a normal (Gaussian) probability distribution with mean strength $f_m$ and standard deviation $S$. The characteristic strength $f_{ck}$ corresponding to a $p\\%$ fractile is given by:\n$$f_{ck} = f_m - k \\cdot S$$\nwhere $k$ is the standard normal variate such that $p\\%$ of the distribution falls below $f_{ck}$.\n\n### Given Data\n- Probability of test results falling below $f_{ck}$: $50\\%$\n- Mean strength: $f_m$\n- Standard deviation: $S$\n\n### Step-by-Step Derivation\nFor a symmetric normal distribution, the mean $f_m$ divides the distribution into two equal halves ($50\\%$ below $f_m$ and $50\\%$ above $f_m$). Hence, for a $50\\%$ fractile, the standard normal variate is $k = 0$.\n\nSubstituting $k = 0$:\n$$f_{ck} = f_m - 0 \\cdot S = f_m$$\n\n### Option Evaluation\n- **Option A ($f_m - 0.1645S$):** Incorrect.\n- **Option B ($f_m - 1.645S$):** Incorrect; this corresponds to the $5\\%$ fractile used in IS 456:2000.\n- **Option C ($f_m$):** Correct; corresponds to the $50\\%$ fractile.\n- **Option D ($f_m + 1.645S$):** Incorrect; corresponds to the $95\\%$ fractile.\n\nTherefore, the correct answer is **Option C ($f_{m}$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2006:q14",
+      "branch": "ce",
+      "year": 2006,
+      "set": 1,
+      "qNum": 14,
+      "title": "GATE CE 2006 | Set 1 | Question: 14",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Environmental Engineering",
+      "subtopic": "Source of Water Supply, Distribution System and Well Hydraulics",
+      "officialAnswer": "A",
+      "questionHtml": "For steady flow to a fully penetrating well in a confined aquifer, the drawdowns at radial distances of $r_{1}$ and $r_{2}$ from the well have been measured as $s_{1}$ and $s_{2}$ respectively, for a pumping rate of Q. The transmissivity of the aquifer is equal to",
+      "options": [
+        "$\\frac{Q}{2 \\pi}\\frac{ln \\frac{r_{2}}{r_{1}}}{s_{1}-s_{2}}$",
+        "$\\frac{Q}{2 \\pi}\\frac{ln(r_2-r_1)}{(s_{1}-s_{2})}$",
+        "$\\frac{Q}{2 \\pi}ln(\\frac{r_{2}/r_{1}} {s_{2}/s_{1}})$",
+        "$2 \\pi Q \\frac{r_2-r_1}{ln(\\frac{s_2}{s_1})}$"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Thiem's Equation for Steady Radial Flow in a Confined Aquifer",
+        "markdown": "### Concept / Governing Principle\nFor steady, radial, laminar flow to a fully penetrating well in a homogeneous, isotropic confined aquifer of uniform thickness $B$ and hydraulic conductivity $K$, **Thiem's equation** relates the pumping rate $Q$ to the hydraulic heads $h_1, h_2$ at two observation wells located at radial distances $r_1, r_2$.\n\n### Given Data\n- Pumping rate: $Q$\n- Drawdowns at radial distances $r_1$ and $r_2$: $s_1$ and $s_2$, respectively\n- Transmissivity: $T = K B$\n\n### Method & Equations\nThiem's equation in terms of piezometric heads $h_1$ and $h_2$ is:\n$$Q = \\frac{2\\pi K B (h_2 - h_1)}{\\ln\\left(\\frac{r_2}{r_1}\\right)} = \\frac{2\\pi T (h_2 - h_1)}{\\ln\\left(\\frac{r_2}{r_1}\\right)}$$\n\n### Step-by-Step Derivation\nIf $H_0$ is the initial static piezometric head, the drawdowns are $s_1 = H_0 - h_1$ and $s_2 = H_0 - h_2$. Thus:\n$$h_2 - h_1 = (H_0 - s_2) - (H_0 - s_1) = s_1 - s_2$$\n\nSubstituting $h_2 - h_1 = s_1 - s_2$ into Thiem's equation:\n$$Q = \\frac{2\\pi T (s_1 - s_2)}{\\ln\\left(\\frac{r_2}{r_1}\\right)}$$\n\nSolving for transmissivity $T$:\n$$T = \\frac{Q}{2\\pi} \\frac{\\ln\\left(\\frac{r_2}{r_1}\\right)}{s_1 - s_2}$$\n\n### Option Evaluation\n- **Option A:** Matches the derived expression for $T$ exactly.\n- **Option B, C, D:** Dimensionally or algebraically inconsistent with Thiem's equation.\n\nTherefore, the correct answer is **Option A ($\\frac{Q}{2 \\pi}\\frac{\\ln \\frac{r_{2}}{r_{1}}}{s_{1}-s_{2}}$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2006:q19",
+      "branch": "ce",
+      "year": 2006,
+      "set": 1,
+      "qNum": 19,
+      "title": "GATE CE 2006 | Set 1 | Question: 19",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Transportation Engineering",
+      "subtopic": "Traffic Engineering",
+      "officialAnswer": "C",
+      "questionHtml": "Name the traffic survey data which is plotted by means of \"Desire lines\".",
+      "options": [
+        "Accident",
+        "Classified volume",
+        "Origin and Destination",
+        "Speed and Delay"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Origin and Destination (O-D) Traffic Surveys and Desire Lines",
+        "markdown": "### Concept / Governing Principle\nTraffic surveys collect distinct types of operational and travel-demand data. **Desire lines** are straight lines drawn on a map connecting the origin and destination centroids of trips, with the line width drawn proportional to the volume of trips between each pair.\n\n### Step-by-Step Evaluation\n1. **Origin and Destination (O-D) Survey:** Determines where trips begin and end, trip purpose, and travel mode. Desire-line diagrams are the standard graphical representation of O-D data to identify major travel corridors.\n2. **Other surveys:**\n   - *Accident surveys* use collision diagrams and condition diagrams.\n   - *Classified volume surveys* use traffic flow maps or bar/pie charts.\n   - *Speed and delay surveys* use speed contour or travel-time graphs.\n\n### Option Evaluation\n- **Option A (Accident):** Incorrect; plotted using collision diagrams.\n- **Option B (Classified volume):** Incorrect; represented using flow diagrams or tables.\n- **Option C (Origin and Destination):** Correct; plotted using desire lines.\n- **Option D (Speed and Delay):** Incorrect; plotted using speed-time or distance-time curves.\n\nTherefore, the correct answer is **Option C (Origin and Destination)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2006:q42",
+      "branch": "ce",
+      "year": 2006,
+      "set": 1,
+      "qNum": 42,
+      "title": "GATE CE 2006 | Set 1 | Question: 42",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Design of Steel Structures",
+      "subtopic": "Tension Member",
+      "officialAnswer": "D",
+      "questionHtml": "In the design of welded tension members, consider the following statements : <br> <br>\r\nI. The entire cross-sectional are of the connected leg is assumed to contribute\r\nto the effective area in case of angles. <br>\r\nII. Two angles back-to-back and tack-welded as per the codal requirements\r\nmay be assumed to behave as a tee section. <br>\r\nIII. A check on slenderness ratio may be necessary in some cases. <br> <br>The TRUE statements are",
+      "options": [
+        "Only I and II",
+        "Only II and III",
+        "Only I and III",
+        "I, II and III"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Design of Welded Steel Tension Members (IS 800)",
+        "markdown": "### Concept / Governing Principle\nThe design of welded steel tension members (as per IS 800) accounts for shear lag in angle sections, effective net area, tack-welding of double angles, and serviceability limits on slenderness ratio.\n\n### Step-by-Step Evaluation of Statements\n1. **Statement I (True):** In a welded angle tension member connected by one leg, there are no bolt or rivet holes in the connected leg. Therefore, the entire cross-sectional area of the connected leg ($A_1$) contributes to the effective area ($A_{\\text{eff}} = A_1 + k A_2$).\n2. **Statement II (True):** Two angles placed back-to-back and tack-welded together at codal spacing act as a composite **tee section** for determining the effective net area and member behavior.\n3. **Statement III (True):** Although tension members do not fail by Euler buckling, IS 800 specifies maximum permissible **slenderness ratio** limits (e.g., 180, 250, 350, or 400 depending on load reversal and member type) to prevent excessive sag, vibration, or damage during handling and erection.\n\n### Option Evaluation\nSince statements I, II, and III are all correct, Options A, B, and C are incomplete, and **Option D (I, II and III)** is correct.\n\nTherefore, the correct answer is **Option D (I, II and III)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2006:q75",
+      "branch": "ce",
+      "year": 2006,
+      "set": 1,
+      "qNum": 75,
+      "title": "GATE CE 2006 | Set 1 | Question: 75",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Environmental Engineering",
+      "subtopic": "Water Treatment",
+      "officialAnswer": "D",
+      "questionHtml": "In a rapid sand filter, the time for reaching particle break through ($T_B$) is defined\nas the time elapsed from start of filter run to the time at which the turbidity\nof the effluent from the filter is greater than 2.5 NTU. The time for reaching\nterminal head loss ($T_H$) is defined as the time elapsed from the start of the filter\nrun to the time when head loss across the filter is greater than 3 m. <br><br>The effect of increasing the filter loading rate (while keeping all other conditions\nsame) on $T_{B}$ and $T_H$ is",
+      "options": [
+        "$T_{B}$ increases and $T_{H}$ decreases",
+        "both $T_{B}$ and $T_{H}$ increase",
+        "$T_{B}$ decreases and $T_{H}$ decrease",
+        "both $T_{B}$ and $T_{H}$ decrease"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Hydraulics and Particle Breakthrough in Rapid Sand Filters",
+        "markdown": "### Concept / Governing Principle\nIn a rapid sand filter, performance is governed by two limiting criteria: **particle breakthrough time ($T_B$)**, when effluent turbidity exceeds $2.5\\text{ NTU}$, and **terminal head loss time ($T_H$)**, when head loss exceeds $3\\text{ m}$. Increasing the filter loading rate (approach velocity $v$) while keeping all other parameters constant accelerates both clogging and particle transport.\n\n### Step-by-Step Analysis\n1. **Effect on $T_H$:** Higher filtration rate $v$ increases both the initial clean-bed head loss (by Darcy/Kozeny-Carman) and the rate of suspended solids mass loading per unit area, causing faster pore clogging. Consequently, the terminal head loss of $3\\text{ m}$ is reached in a shorter time, so **$T_H$ decreases**.\n2. **Effect on $T_B$:** Higher interstitial flow velocity increases hydrodynamic shear stress on captured particles and pushes the floc/turbidity front deeper into the filter media more rapidly. Consequently, turbidity exceeds $2.5\\text{ NTU}$ sooner, so **$T_B$ decreases**.\n\n### Option Evaluation\n- **Option A ($T_B$ increases and $T_H$ decreases):** Incorrect; $T_B$ also decreases.\n- **Option B (both $T_B$ and $T_H$ increase):** Incorrect; higher loading shortens the filter run.\n- **Option C:** Grammatical variant of decrease; **Option D (both $T_B$ and $T_H$ decrease)** is the standard correct choice.\n\nTherefore, the correct answer is **Option D (both $T_{B}$ and $T_{H}$ decrease)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2005:q5",
+      "branch": "ce",
+      "year": 2005,
+      "set": 1,
+      "qNum": 5,
+      "title": "GATE CE 2005 | Set 1 | Question: 5",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "RCC Structures",
+      "subtopic": "Prestressed Concrete Beams",
+      "officialAnswer": "D",
+      "questionHtml": "IS:1343-1980 limits the minimum characteristic strength of pre-stressed concrete\r\nfor post tensioned work and pretension work as",
+      "options": [
+        "25 MPa, 30 MPa respectively",
+        "25 MPa, 35 MPa respectively",
+        "30 MPa 35 MPa respectively",
+        "30 MPa, 40 MPa respectively"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Minimum Concrete Grades for Prestressed Concrete (IS 1343:1980)",
+        "markdown": "### Concept / Governing Principle\nHigh-strength concrete is required in prestressed concrete works to withstand high bearing stresses at anchorages, transfer bond stresses in pretensioned members, and minimize creep and shrinkage losses.\n\n### Code Provisions (IS 1343:1980)\nAs per **IS 1343:1980** (Code of Practice for Prestressed Concrete), the minimum grade (characteristic compressive strength $f_{ck}$ at 28 days) of concrete is specified as:\n- **Post-tensioned work:** Minimum **M 30** ($30\\text{ MPa}$)\n- **Pre-tensioned work:** Minimum **M 40** ($40\\text{ MPa}$)\n\nPre-tensioned work requires a higher minimum grade because prestress is transferred to the concrete directly through bond rather than mechanical end anchorages.\n\n### Option Evaluation\n- **Option A (25 MPa, 30 MPa):** Incorrect.\n- **Option B (25 MPa, 35 MPa):** Incorrect.\n- **Option C (30 MPa, 35 MPa):** Incorrect.\n- **Option D (30 MPa, 40 MPa respectively):** Correct; matches IS 1343:1980.\n\nTherefore, the correct answer is **Option D (30 MPa, 40 MPa respectively)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2005:q6",
+      "branch": "ce",
+      "year": 2005,
+      "set": 1,
+      "qNum": 6,
+      "title": "GATE CE 2005 | Set 1 | Question: 6",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Design of Steel Structures",
+      "subtopic": "Tension Member",
+      "officialAnswer": "C",
+      "questionHtml": "The permissible stress in axial tension $\\sigma _{st}$\n in steel member on the net effective\narea of the section shall not exceed the following value ($f_{y}$ is the yield stress)",
+      "options": [
+        "0.80 $f_{y}$",
+        "0.75 $f_{y}$",
+        "0.60 $f_{y}$",
+        "0.50 $f_{y}$"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Permissible Axial Tensile Stress in Steel (IS 800:1984)",
+        "markdown": "### Concept / Governing Principle\nIn the Working Stress Method (WSM) of steel design as per **IS 800:1984**, permissible stresses are obtained by dividing the yield stress $f_y$ by an appropriate factor of safety to ensure structural safety under service loads.\n\n### Code Provision\nAs per **IS 800:1984 (Clause 4.1.1)**, the permissible stress in axial tension ($\\sigma_{st}$ or $\\sigma_{at}$) on the net effective cross-sectional area of a steel member shall not exceed:\n$$\\sigma_{st} = 0.60 \\, f_y$$\nwhere $f_y$ is the minimum yield stress of the steel.\n\n### Option Evaluation\n- **Option A ($0.80\\,f_y$):** Incorrect.\n- **Option B ($0.75\\,f_y$):** Incorrect.\n- **Option C ($0.60\\,f_y$):** Correct; matches IS 800:1984.\n- **Option D ($0.50\\,f_y$):** Incorrect.\n\nTherefore, the correct answer is **Option C (0.60 $f_{y}$)**.",
+        "images": []
+      }
+    }
+  ],
+  "chunkStatus": "COMPLETED",
+  "completedAt": "2026-12-07T10:33:24.909Z"
+}

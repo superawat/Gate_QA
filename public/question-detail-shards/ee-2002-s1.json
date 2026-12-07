@@ -140,8 +140,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "Electric Circuits - Magnetically Coupled Circuits, Network Topology and Filters",
-        "markdown": "Number of links =B-(N-1) =B-N+1\n\nTherefore, the correct answer is **A**."
+        "concept": "Network Topology: Tree Branches and Links",
+        "markdown": "### Concept / Governing Principle\nIn graph theory applied to electrical networks, a **tree** of a connected graph with $N$ nodes and $B$ branches is a connected subgraph that spans all $N$ nodes without forming any closed loops.\n\n### Given Data\n- Total number of nodes: $N$\n- Total number of branches: $B$\n\n### Method / Equations\n- Number of tree branches (twigs): $T = N - 1$\n- Number of links (chords / co-tree branches): $L = B - T$\n\n### Step-by-Step Derivation\n1. To connect $N$ nodes without creating any loops, exactly $N - 1$ branches are required in the tree:\n   $$T = N - 1$$\n2. All remaining branches of the graph belong to the co-tree and are called **links**. Subtracting the number of tree branches from the total number of branches $B$ gives:\n   $$L = B - T = B - (N - 1) = B - N + 1$$\n\n### Option Evaluation\n- **Option A** correctly gives $B - N + 1$.\n- **Options B, C, D** do not satisfy $T + L = B$ with $T = N - 1$.\n\nTherefore, the correct answer is **Option A (B - N + 1)**.",
+        "images": []
       }
     },
     "ee:2002:q4": {
@@ -230,8 +231,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Gauss's Divergence Theorem",
+        "markdown": "### Concept / Governing Principle\n**Gauss's Divergence Theorem** relates the outward flux of a vector field $\\vec{F}$ through a closed surface $S$ to the volume integral of the divergence of $\\vec{F}$ over the enclosed volume $V$.\n\n### Mathematical Statement\nFor any continuously differentiable vector field $\\vec{F}$ defined on a region $V$ bounded by a closed surface $S$:\n$$\\int_S \\vec{F} \\cdot d\\vec{S} = \\int_V (\\nabla \\cdot \\vec{F})\\, dV$$\n\n### Option Evaluation\n- **Option A** correctly expresses the equality between the closed surface flux integral $\\int_S \\vec{F} \\cdot d\\vec{S}$ and the volume integral of the divergence $\\int_V \\vec{\\nabla} \\cdot \\vec{F}\\, dV$.\n- **Option B** erroneously uses the curl $\\vec{\\nabla} \\times \\vec{F}$ inside the volume integral.\n- **Options C and D** erroneously use the cross product $\\vec{F} \\times d\\vec{S}$ on the surface integral.\n\nTherefore, the correct answer is **Option A ($\\int _S\\vec{F}\\cdot d\\vec{S}=\\int _V\\vec{\\triangledown }\\cdot \\vec{F}dV$)**.",
+        "images": []
       }
     },
     "ee:2002:q6": {
@@ -365,8 +367,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Transformer Magnetizing Current under Core Saturation",
+        "markdown": "**Concept / Governing Principle:**\nIn a single-phase transformer with negligible winding resistance and leakage impedance, the applied primary voltage directly determines the core flux via Faraday's law, while the nonlinear $B$-$H$ characteristic under saturation dictates the shape of the magnetizing current.\n\n**Given Data:**\n- Rating: $1\\text{ kVA}$, $230\\text{ V}/100\\text{ V}$, $50\\text{ Hz}$\n- Winding resistance and leakage inductance: negligible ($R \\approx 0$, $L_l \\approx 0$)\n- Supply voltage on HV side: $250\\text{ V}$, $50\\text{ Hz}$ sinusoidal (causing core saturation)\n- Load: Resistive load on LV side drawing rated current\n\n**Method / Equations:**\nBy KVL on the primary side with negligible impedance:\n$$v_1(t) = e_1(t) = N_1 \\frac{d\\phi(t)}{dt}$$\nFor a sinusoidal supply $v_1(t) = V_{1m} \\sin(\\omega t)$, the core flux is:\n$$\\phi(t) = \\frac{1}{N_1} \\int v_1(t)\\,dt = -\\frac{V_{1m}}{\\omega N_1} \\cos(\\omega t)$$\n\n**Step-by-Step Derivation:**\n1. **Core flux $\\phi(t)$:** Since $v_1(t)$ is purely sinusoidal and primary impedance is negligible, $\\phi(t)$ is strictly sinusoidal.\n2. **LV induced voltage $e_2(t)$:** From $e_2(t) = N_2 \\frac{d\\phi(t)}{dt} = \\frac{N_2}{N_1} v_1(t)$, the induced voltage across the low-voltage winding is also purely sinusoidal.\n3. **Load current $i_2(t)$:** Because the load is purely resistive ($R_L$) and secondary leakage impedance is negligible, $i_2(t) = \\frac{e_2(t)}{R_L}$ is purely sinusoidal.\n4. **Source current $i_1(t)$:** The primary current is the sum of the magnetizing current and the reflected load current:\n$$i_1(t) = i_\\mu(t) + \\frac{N_2}{N_1} i_2(t)$$\nBecause the transformer is operating under **saturation**, the $\\phi$-$i_\\mu$ magnetization curve is nonlinear. Producing a sinusoidal flux $\\phi(t)$ in a saturated core requires a non-sinusoidal, peaky magnetizing current $i_\\mu(t)$ rich in odd harmonics (predominantly the 3rd harmonic). Adding a non-sinusoidal $i_\\mu(t)$ to a sinusoidal reflected load current makes $i_1(t)$ non-sinusoidal.\n\n**Option Evaluation:**\n- (A), (B), (C) are all purely sinusoidal quantities.\n- (D) Current drawn from the source contains the non-sinusoidal magnetizing current, so it is not sinusoidal.\n\nTherefore, the correct answer is **Option D (Current drawn from the source)**.",
+        "images": []
       }
     },
     "ee:2002:q9": {
@@ -725,8 +728,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Isochronous vs. Droop Speed Governor Control in Power Systems",
+        "markdown": "**Concept / Governing Principle:**\nIn parallel operation of synchronous generators, an **isochronous (zero-droop)** governor regulates the system frequency back to its rated value ($\n\\Delta f = 0$) in steady state, whereas **droop governors** change their power output solely in proportion to the steady-state frequency deviation.\n\n**Given Data:**\n- Three identical generators $G_1, G_2, G_3$ with negligible transmission losses\n- $G_1$: Speed governor maintains constant rated speed (isochronous, $R_1 = 0$)\n- $G_2, G_3$: Speed governors with $5\\%$ droop ($R_2 = R_3 = 0.05\\text{ pu}$)\n- System load is increased by $\\Delta P_L > 0$\n\n**Method / Equations:**\nFor a generator with speed-droop regulation $R$, the steady-state change in active power generation $\\Delta P_G$ for a steady-state system frequency change $\\Delta f$ is:\n$$\\Delta P_G = -\\frac{\\Delta f}{R}$$\nPower balance in steady state (neglecting losses):\n$$\\Delta P_{G1} + \\Delta P_{G2} + \\Delta P_{G3} = \\Delta P_L$$\n\n**Step-by-Step Derivation:**\n1. All three generators are synchronously coupled and share a common steady-state system frequency $f$.\n2. Because $G_1$'s governor maintains its speed constant at the rated value, the steady-state frequency deviation of the system is:\n$$\\Delta f = 0$$\n3. Substituting $\\Delta f = 0$ into the droop characteristic of $G_2$ and $G_3$:\n$$\\Delta P_{G2} = -\\frac{0}{0.05} = 0, \\qquad \\Delta P_{G3} = -\\frac{0}{0.05} = 0$$\n4. From steady-state power balance, the entire increase in load must be supplied by $G_1$:\n$$\\Delta P_{G1} = \\Delta P_L$$\n\n**Option Evaluation:**\n- Only $G_1$ increases its generation in steady state, while $G_2$ and $G_3$ return to their original pre-disturbance outputs.\n\nTherefore, the correct answer is **Option B (generation of $G_1$ alone is increased while generation of $G_2$ and $G_3$ is unchanged.)**.",
+        "images": []
       }
     },
     "ee:2002:q17": {
@@ -770,8 +774,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Electric Field Stress Around an Overhead Conductor Above Ground (Method of Images)",
+        "markdown": "**Concept / Governing Principle:**\nThe electric field around a cylindrical conductor above a conducting ground plane can be analyzed using the **method of images**, where the ground plane is replaced by an oppositely charged image conductor symmetrically located below the ground.\n\n**Given Data:**\n- Smooth round conductor of radius $r$ at height $h$ ($h > r$) above a large conducting ground plane\n- High voltage $V$ exists between the conductor and ground\n\n**Method / Equations:**\nBy the method of images, a conductor with linear charge density $+\\lambda$ at height $+h$ and an image conductor with $-\\lambda$ at $-h$ produce the same field above ground. The electric field magnitude at distance $d$ from a line charge $\\lambda$ is:\n$$E(d) = \\frac{\\lambda}{2\\pi \\varepsilon_0 d}$$\n\n**Step-by-Step Derivation:**\n1. **At the lower surface of the conductor** (closest to ground, at distance $r$ from the conductor axis and $2h - r$ from the image axis): The electric fields from $+\\lambda$ (pointing downward) and $-\\lambda$ (also pointing downward toward the negative image) **add constructively**:\n$$E_{\\text{lower}} \\approx \\frac{\\lambda}{2\\pi \\varepsilon_0} \\left( \\frac{1}{r} + \\frac{1}{2h - r} \\right)$$\n2. **At the upper surface of the conductor** (farthest from ground, at distance $r$ from the conductor axis and $2h + r$ from the image axis): The field from $+\\lambda$ points upward while that from $-\\lambda$ points downward, so they **partially oppose**:\n$$E_{\\text{upper}} \\approx \\frac{\\lambda}{2\\pi \\varepsilon_0} \\left( \\frac{1}{r} - \\frac{1}{2h + r} \\right)$$\n3. **At the ground surface and midway:** The distances to both line charges are much larger ($\\sim h$ or $h/2$ compared to $r$), so the electric stress is significantly smaller than at the conductor surface.\n\nComparing magnitudes, $E_{\\text{lower}} > E_{\\text{upper}} > E_{\\text{midway}}$, so the maximum electric stress occurs at the lower surface of the conductor.\n\n**Option Evaluation:**\n- (B) correctly identifies the lower surface of the conductor as the point of maximum electric stress.\n\nTherefore, the correct answer is **Option B (the lower surface of the conductor)**.",
+        "images": []
       }
     },
     "ee:2002:q18": {
@@ -860,8 +865,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "LTI System Response via Step Response and Convolution",
+        "markdown": "**Concept / Governing Principle:**\nFor a causal Linear Time-Invariant (LTI) system with zero initial conditions, the impulse response $h(t)$ is the time derivative of the unit step response $s(t)$, and the output $y(t)$ for any input $u(t)$ is obtained by convolution.\n\n**Given Data:**\n- Step response of the linear system (with zero initial conditions): $s(t)$\n- Arbitrary input (applied for $t \\ge 0$): $u(t)$\n\n**Method / Equations:**\nIn the Laplace domain (with zero initial conditions):\n- Let $H(s) = \\mathcal{L}\\{h(t)\\}$, $U(s) = \\mathcal{L}\\{u(t)\\}$, and $S(s) = \\mathcal{L}\\{s(t)\\}$.\n- Since the unit step has Laplace transform $\\frac{1}{s}$, the step response transform is:\n$$S(s) = \\frac{H(s)}{s} \\implies H(s) = s\\,S(s)$$\n\n**Step-by-Step Derivation:**\n1. The Laplace transform of the output $y(t)$ is:\n$$Y(s) = H(s) U(s) = s \\left[ S(s) U(s) \\right]$$\n2. By the convolution theorem, the inverse Laplace transform of $S(s) U(s)$ is:\n$$\\mathcal{L}^{-1}\\{S(s) U(s)\\} = \\int_{0}^{t} s(t - \\tau) u(\\tau)\\,d\\tau$$\n3. Multiplying by $s$ in the Laplace domain corresponds to differentiation with respect to $t$ in the time domain (noting that $\\left.\\int_0^t s(t-\\tau)u(\\tau)\\,d\\tau\\right|_{t=0} = 0$):\n$$y(t) = \\frac{d}{dt} \\left[ \\int_{0}^{t} s(t - \\tau) u(\\tau)\\,d\\tau \\right]$$\n\n**Option Evaluation:**\n- (B) matches the exact Duhamel integral / step-response convolution formula.\n\nTherefore, the correct answer is **Option B ($\\frac{\\mathrm{d} }{\\mathrm{d} t}\\left [ \\int_{0}^{t}S(t-\\tau )u(\\tau )d\\tau \\right ]$)**.",
+        "images": []
       }
     },
     "ee:2002:q20": {
@@ -995,8 +1001,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "Control Systems - State Variable Analysis",
-        "markdown": "$e^{At}=L^{-1}[sI-A]^{-1}$\n\nTherefore, the correct answer is **C**."
+        "concept": "State Transition Matrix in State-Space Analysis",
+        "markdown": "**Concept / Governing Principle:**\nFor a linear time-invariant autonomous state-space system $\\dot{X}(t) = A X(t)$, the **state transition matrix** $\\Phi(t)$ maps the initial state $X(0)$ to the state $X(t)$ at any time $t \\ge 0$.\n\n**Given Data:**\n- State equation: $\\dot{X} = A X$\n- Initial state: $X(0)$\n\n**Method / Equations:**\nTaking the unilateral Laplace transform of $\\dot{X}(t) = A X(t)$:\n$$s X(s) - X(0) = A X(s)$$\n\n**Step-by-Step Derivation:**\n1. Rearranging terms to solve for $X(s)$:\n$$(sI - A) X(s) = X(0)$$\n$$X(s) = (sI - A)^{-1} X(0)$$\n2. Taking the inverse Laplace transform gives the time-domain solution:\n$$X(t) = \\mathcal{L}^{-1}\\left\\{(sI - A)^{-1}\\right\\} X(0) = e^{At} X(0)$$\n3. By definition, $X(t) = \\Phi(t) X(0)$, where $\\Phi(t)$ is the state transition matrix. Comparing the two expressions:\n$$\\Phi(t) = e^{At} = \\mathcal{L}^{-1}\\left[(sI - A)^{-1}\\right]$$\n\n**Option Evaluation:**\n- (A) $(sI-A)^{-1}$ is the resolvent matrix in the $s$-domain, not the time-domain state transition matrix.\n- (B) and (D) equal the state vector $X(t)$, not the state transition matrix $\\Phi(t)$.\n- (C) is the exact expression for $\\Phi(t)$.\n\nTherefore, the correct answer is **Option C (Laplace inverse of $\\left [ \\left ( sI-A \\right )^{-1} \\right ]$)**.",
+        "images": []
       }
     },
     "ee:2002:q23": {
@@ -1535,8 +1542,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Inverting Schmitt Trigger Threshold Voltage Analysis",
+        "markdown": "**Concept / Governing Principle:**\nAn op-amp with positive feedback operates as a **Schmitt trigger** (bistable comparator). The output switches states whenever the inverting input voltage $v_-$ crosses the reference/threshold voltage $v_+$ set at the non-inverting terminal.\n\n**Given Data:**\n- Op-amp is ideal; output $V_o$ swings between $+15\\text{ V}$ and $-15\\text{ V}$\n- Input $v_{\\text{in}} = 10\\sin(\\omega t)$ is applied to the inverting (`-`) terminal via a $10\\text{ k}\\Omega$ resistor\n- Non-inverting (`+`) terminal is connected to the resistor divider between $V_o$ ($10\\text{ k}\\Omega$) and $+2\\text{ V}$ ($3\\text{ k}\\Omega$)\n\n**Method / Equations:**\nSince the op-amp is ideal, input bias currents are zero:\n$$v_- = v_{\\text{in}} = 10\\sin(\\omega t)$$\nApplying KCL at the non-inverting node ($v_+$):\n$$\\frac{v_+ - V_o}{10\\text{ k}\\Omega} + \\frac{v_+ - 2}{3\\text{ k}\\Omega} = 0$$\n\n**Step-by-Step Derivation:**\n1. Solving for $v_+$ in terms of $V_o$:\n$$3(v_+ - V_o) + 10(v_+ - 2) = 0 \\implies 13 v_+ = 3 V_o + 20 \\implies v_+ = \\frac{3 V_o + 20}{13}$$\n2. We want the input value at which $V_o$ changes **from $+15\\text{ V}$ to $-15\\text{ V}$**. Prior to this transition, $V_o = +15\\text{ V}$, so the upper threshold voltage at the `+` terminal is:\n$$V_{\\text{UT}} = \\left.v_+\\right|_{V_o = +15\\text{ V}} = \\frac{3(15) + 20}{13} = \\frac{65}{13} = +5\\text{ V}$$\n3. When $V_o = +15\\text{ V}$, we have $v_- < v_+$ (i.e., $v_{\\text{in}} < 5\\text{ V}$). As the input sine wave **increases** (positive slope) and crosses $+5\\text{ V}$, $v_-$ becomes greater than $v_+$, making $(v_+ - v_-) < 0$ and driving $V_o$ to $-15\\text{ V}$.\n4. Once $V_o = -15\\text{ V}$, the lower threshold shifts to $V_{\\text{LT}} = \\frac{3(-15)+20}{13} = -\\frac{25}{13}\\text{ V} \\approx -1.92\\text{ V}$, so no transition occurs at $+5\\text{ V}$ on the negative slope.\n\n**Option Evaluation:**\n- The transition from $+15\\text{ V}$ to $-15\\text{ V}$ occurs exclusively at $+5\\text{ V}$ on the rising (positive) slope.\n\nTherefore, the correct answer is **Option A (5 V in the positive slope only)**.",
+        "images": []
       }
     },
     "ee:2002:q35": {
@@ -1715,8 +1723,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Reactive Power in a Three-Phase Controlled Thyristor Bridge Rectifier",
+        "markdown": "**Concept / Governing Principle:**\nFor a three-phase fully controlled thyristor bridge rectifier (neglecting commutation overlap and ac current harmonics), the displacement angle between the fundamental ac supply voltage and current equals the firing angle $\\alpha$, which governs the reactive power absorbed from the ac grid.\n\n**Given Data:**\n- Firing angle range: $5^\\circ \\le \\alpha \\le 30^\\circ$\n- DC current $I_d$ and AC line voltage $V_L$ are constant\n- Harmonics in ac currents and commutation overlap are neglected\n\n**Method / Equations:**\n- The fundamental RMS ac line current is $I_{s1} = \\frac{\\sqrt{6}}{\\pi} I_d$, which is constant.\n- The fundamental apparent power is $S_1 = \\sqrt{3} V_L I_{s1}$, which is also constant.\n- Neglecting overlap, the displacement power factor is $\\cos\\phi_1 = \\cos\\alpha$, so the active and reactive powers are:\n$$P = S_1 \\cos\\alpha, \\qquad Q = S_1 \\sin\\alpha$$\n\n**Step-by-Step Derivation:**\n1. Since both $V_L$ and $I_d$ are constant, $S_1 = \\sqrt{3} V_L \\left(\\frac{\\sqrt{6}}{\\pi} I_d\\right)$ is independent of $\\alpha$.\n2. Therefore, the reactive power absorbed by the rectifier is:\n$$Q(\\alpha) = S_1 \\sin\\alpha$$\n3. On the interval $\\alpha \\in [5^\\circ, 30^\\circ]$, $\\sin\\alpha$ is strictly increasing.\n4. Hence, $Q(\\alpha)$ attains its maximum value at the upper endpoint $\\alpha = 30^\\circ$.\n\n**Option Evaluation:**\n- (B) correctly states that reactive power absorbed is maximum at $\\alpha = 30^\\circ$.\n\nTherefore, the correct answer is **Option B (Reactive power absorbed by the rectifier is maximum when $\\alpha =30^{\\circ}$)**.",
+        "images": []
       }
     },
     "ee:2002:q39": {
@@ -2075,8 +2084,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Eigenvalues of an Upper Triangular System Matrix",
+        "markdown": "**Concept / Governing Principle:**\nThe eigenvalues of a linear time-invariant system $\\dot{X} = A X$ are the roots of the characteristic equation $\\det(\\lambda I - A) = 0$. For any triangular matrix, the eigenvalues are equal to its main diagonal entries.\n\n**Given Data:**\n$$A = \\begin{bmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \\\\ 0 & 0 & 0 & 1 \\end{bmatrix}$$\n\n**Method / Equations:**\nThe characteristic equation is:\n$$\\det(\\lambda I - A) = 0$$\n\n**Step-by-Step Derivation:**\n1. Form $\\lambda I - A$:\n$$\\lambda I - A = \\begin{bmatrix} \\lambda & -1 & 0 & 0 \\\\ 0 & \\lambda & -1 & 0 \\\\ 0 & 0 & \\lambda & -1 \\\\ 0 & 0 & 0 & \\lambda - 1 \\end{bmatrix}$$\n2. Since $\\lambda I - A$ is upper triangular, its determinant is the product of its diagonal elements:\n$$\\det(\\lambda I - A) = \\lambda \\cdot \\lambda \\cdot \\lambda \\cdot (\\lambda - 1) = \\lambda^3 (\\lambda - 1) = 0$$\n3. Solving for $\\lambda$ yields the eigenvalues:\n$$\\lambda = 1, 0, 0, 0$$\n\n**Option Evaluation:**\n- (D) lists the exact four eigenvalues $1, 0, 0, 0$.\n\nTherefore, the correct answer is **Option D (1, 0, 0, 0)**.",
+        "images": []
       }
     },
     "ee:2002:q47": {
@@ -2210,8 +2220,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "DC Steady-State Analysis of RLC Circuits",
+        "markdown": "**Concept / Governing Principle:**\nIn a linear circuit excited by a constant DC source, once steady state is reached ($t \\to \\infty$), all inductors behave as **short circuits** ($v_L = L\\frac{di_L}{dt} = 0$) and all capacitors behave as **open circuits** ($i_C = C\\frac{dv_C}{dt} = 0$).\n\n**Given Data:**\n- DC source voltage: $V_s = 10\\text{ V}$, switched in at $t = 0$\n- Upper series branch: $1\\text{ mH}$ inductor in series with $1\\text{ }\\Omega$ resistor\n- Middle parallel branch: $1\\text{ mH}$ inductor in parallel with $5\\text{ }\\mu\\text{F}$ capacitor\n- Lower parallel branch: $1\\text{ }\\Omega$ resistor in parallel with $5\\text{ }\\mu\\text{F}$ capacitor (voltage $V_c$ across it)\n\n**Method / Equations:**\nReplace all inductors with short circuits and all capacitors with open circuits at $t \\to \\infty$, then apply the voltage divider rule.\n\n**Step-by-Step Derivation:**\n1. At DC steady state ($t \\to \\infty$):\n   - Both $1\\text{ mH}$ inductors act as short circuits. In particular, the middle $1\\text{ mH}$ inductor shorts out the upper $5\\text{ }\\mu\\text{F}$ capacitor.\n   - Both $5\\text{ }\\mu\\text{F}$ capacitors act as open circuits, so no steady-state current flows through the lower capacitor branch.\n2. The steady-state circuit simplifies to a single series loop containing the $10\\text{ V}$ source, the upper $1\\text{ }\\Omega$ resistor, and the lower $1\\text{ }\\Omega$ resistor.\n3. The steady-state voltage $V_c$ across the lower $5\\text{ }\\mu\\text{F}$ capacitor equals the voltage across the parallel lower $1\\text{ }\\Omega$ resistor:\n$$V_c(\\infty) = 10\\text{ V} \\times \\frac{1\\text{ }\\Omega}{1\\text{ }\\Omega + 1\\text{ }\\Omega} = 5\\text{ V}$$\n\n**Option Evaluation:**\n- (C) gives $5\\text{ V}$, matching the steady-state voltage divider calculation.\n\nTherefore, the correct answer is **Option C (5 V)**.",
+        "images": []
       }
     },
     "ee:2002:q50": {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:26.896Z",
+  "generatedAt": "2026-12-07T10:28:06.573Z",
   "shardKey": "ec-2005-s1",
   "yearSetKey": "ec-2005-s1",
   "yearSetIdentity": "ec:2005:set-1",
@@ -530,8 +530,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Energy Bandgap of Semiconductors",
+        "markdown": "**Concept / Governing Principle:**\nThe energy bandgap ($E_g$) of a semiconductor is the energy difference between the bottom of the conduction band ($E_C$) and the top of the valence band ($E_V$). Because lattice spacing increases with temperature, $E_g$ decreases slightly as temperature rises, following Varshni's empirical relation:\n$$E_g(T) = E_g(0) - \\frac{\\alpha T^2}{T + \\beta}$$\n\n**Given Data:**\n- Material: Silicon ($\\text{Si}$)\n- Temperature: Room temperature ($T \\approx 300\\text{ K}$)\n\n**Method / Equations:**\nFor Silicon, $E_g(0\\text{ K}) \\approx 1.169\\text{ eV}$, $\\alpha = 4.73 \\times 10^{-4}\\text{ eV/K}$, and $\\beta = 636\\text{ K}$.\n\n**Step-by-Step Derivation:**\nSubstituting $T = 300\\text{ K}$:\n$$E_g(300\\text{ K}) = 1.169 - \\frac{4.73 \\times 10^{-4} \\times (300)^2}{300 + 636} = 1.169 - \\frac{42.57}{936} \\approx 1.169 - 0.045 = 1.124\\text{ eV}$$\nRounding to one decimal place gives $E_g \\approx 1.1\\text{ eV}$.\n\n**Option Evaluation:**\n- **A ($1.3\\text{ eV}$):** Incorrect for $\\text{Si}$ at $300\\text{ K}$.\n- **B ($0.7\\text{ eV}$):** Corresponds to Germanium ($\\text{Ge}$, $\\approx 0.67\\text{ eV}$).\n- **C ($1.1\\text{ eV}$):** Matches the room-temperature bandgap of Silicon ($\\approx 1.12\\text{ eV}$).\n- **D ($1.4\\text{ eV}$):** Corresponds to Gallium Arsenide ($\\text{GaAs}$, $\\approx 1.42\\text{ eV}$).\n\nTherefore, the correct answer is **Option C (1.1 eV)**.",
+        "images": []
       }
     },
     "ec:2005:q12": {
@@ -602,7 +603,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "A",
+        "answer": "C",
         "tolerance": null,
         "source": "official_key"
       },
@@ -623,8 +624,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Why Silicon Dominates Integrated Circuit Technology",
+        "markdown": "### Concept / Governing Principle\nSilicon ($\n\\text{Si}$) is the foundational semiconductor for microelectronics primarily because it naturally forms a high-quality, thermally grown **silicon dioxide ($\\text{SiO}_2$)** layer.\n\n### Key Advantages of $\\text{SiO}_2$\n- Serves as an effective **diffusion/implantation mask** during planar IC fabrication.\n- Provides superior **surface passivation** with low interface trap density.\n- Acts as a stable, high-breakdown-strength **gate dielectric** for MOSFETs.\n\n*(Germanium oxides are water-soluble/unstable, and GaAs lacks a comparable native oxide.)*\n\nTherefore, the correct answer is **Option C (favorable properties of silicon oxide)**.",
+        "images": []
       }
     },
     "ec:2005:q14": {
@@ -668,8 +670,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Negative Feedback Topologies (Current-Shunt / Shunt-Series Feedback)",
+        "markdown": "**Concept / Governing Principle:**\nIn negative feedback amplifiers, the effect on input resistance ($R_i$) depends on the **mixing topology** at the input, and the effect on output resistance ($R_o$) depends on the **sampling topology** at the output.\n\n**Given Data:**\n- Feedback topology: Current-shunt feedback (output current sampling, input shunt mixing)\n\n**Method / Equations:**\nLet $A$ be the open-loop transresistance gain and $\\beta$ be the feedback factor, giving a desensitivity factor $D = 1 + A\\beta > 1$:\n- **Shunt mixing at input:** $R_{if} = \\frac{R_i}{1 + A\\beta}$\n- **Current (series) sampling at output:** $R_{of} = R_o(1 + A\\beta)$\n\n**Step-by-Step Derivation:**\n1. **Input Resistance:** Because the feedback signal is a current summed in **shunt** (parallel) with the input source, the effective input impedance is divided by $(1 + A\\beta)$, which **decreases** the input resistance.\n2. **Output Resistance:** Because the output **current** is sampled in series with the load, the feedback opposes changes in output current, multiplying the output impedance by $(1 + A\\beta)$, which **increases** the output resistance.\n\n**Option Evaluation:**\n- **A, B, C:** Do not match the combination of shunt input mixing (decreases $R_i$) and current output sampling (increases $R_o$).\n- **D:** Correctly states that current-shunt feedback decreases the input resistance and increases the output resistance.\n\nTherefore, the correct answer is **Option D (decrease the input resistance and increase the output resistance)**.",
+        "images": []
       }
     },
     "ec:2005:q15": {
@@ -809,8 +812,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Cascode Multistage Amplifier Configuration",
+        "markdown": "**Concept / Governing Principle:**\nThe **cascode** amplifier (printed as \"cascade\" in the question stem) is a classic two-stage BJT configuration designed to achieve high voltage gain, high output impedance, and wide high-frequency bandwidth by mitigating the Miller effect.\n\n**Given Data:**\n- Multistage BJT configuration: Cascode amplifier\n\n**Method / Equations:**\nIn a cascode stage, the input transistor is biased in the **Common-Emitter (CE)** configuration and its collector drives the emitter of the second transistor, which is biased in the **Common-Base (CB)** configuration.\n\n**Step-by-Step Derivation:**\n1. **First stage (CE):** Provides moderate-to-high input impedance and converts the input voltage into a collector current ($i_c \\approx g_{m1} v_{in}$). Because the CB stage presents a low input resistance ($r_e \\approx 1/g_{m2}$) as the load to the CE collector, the voltage gain of the CE stage is approximately $-g_{m1}/g_{m2} \\approx -1$, which minimizes the Miller multiplication of $C_{\\mu 1}$ and extends bandwidth.\n2. **Second stage (CB):** Transfers the collector current to the output load with unity current gain ($\\alpha \\approx 1$) and provides a very high output resistance ($\\approx \\beta r_o$) and high voltage gain at the output node.\n\n**Option Evaluation:**\n- **A (CC - CB):** Differential/emitter-coupled buffer-amplifier pair, not a cascode.\n- **B (CE - CB):** Standard cascode amplifier configuration.\n- **C (CB - CC):** Current buffer followed by voltage buffer.\n- **D (CE - CC):** Voltage amplifier followed by an emitter-follower output buffer.\n\nTherefore, the correct answer is **Option B (CE - CB)**.",
+        "images": []
       }
     },
     "ec:2005:q18": {
@@ -1047,8 +1051,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Time-Domain Representations of Analog Modulation Schemes",
+        "markdown": "**Concept / Governing Principle:**\nAnalog modulation schemes encode a baseband message $m(t)$ onto a high-frequency carrier $A\\sin(\\omega_c t)$ by varying either its amplitude (linear modulation: AM, DSB-SC) or its instantaneous angle $\\theta(t)$ (angle modulation: PM, FM).\n\n**Given Data (from the diagram):**\n- **P:** $\\{1 + km(t)\\} A\\sin(\\omega_c t)$\n- **Q:** $km(t) A\\sin(\\omega_c t)$\n- **R:** $A\\sin\\{\\omega_c t + km(t)\\}$\n- **S:** $A\\sin\\left(\\omega_c t + k\\int_{-\\infty}^{t} m(\\tau)\\,d\\tau\\right)$\n\n**Method / Equations:**\n- **AM:** $s_{\\text{AM}}(t) = A[1 + km(t)]\\sin(\\omega_c t)$\n- **DSB-SC:** $s_{\\text{DSB-SC}}(t) = k m(t) A\\sin(\\omega_c t)$\n- **PM:** $\\theta(t) = \\omega_c t + k_p m(t)$\n- **FM:** $\\omega_i(t) = \\frac{d\\theta(t)}{dt} = \\omega_c + k_f m(t) \\implies \\theta(t) = \\omega_c t + k_f \\int_{-\\infty}^{t} m(\\tau)\\,d\\tau$\n\n**Step-by-Step Derivation:**\n1. **P** contains both the unmodulated carrier $A\\sin(\\omega_c t)$ and the sideband term $kAm(t)\\sin(\\omega_c t)$, which is **Amplitude modulation (Y)**.\n2. **Q** multiplies $m(t)$ directly with the carrier with no separate carrier term, which is **DSB-SC modulation (Z)**.\n3. **R** varies the instantaneous phase linearly with $m(t)$, which is **Phase modulation (W)**.\n4. **S** has instantaneous frequency $\\omega_i(t) = \\frac{d}{dt}\\left(\\omega_c t + k\\int_{-\\infty}^t m(\\tau)\\,d\\tau\\right) = \\omega_c + km(t)$, so frequency varies linearly with $m(t)$, which is **Frequency modulation (X)**.\n\n**Option Evaluation:**\nMatching gives **P - Y, Q - Z, R - W, S - X**, which corresponds directly to **Option D**.\n\nTherefore, the correct answer is **Option D (P - Y, Q - Z, R -W, S - X)**.",
+        "images": []
       }
     },
     "ec:2005:q23": {
@@ -1140,8 +1145,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Power and Bandwidth Efficiency of Analog Modulation Schemes",
+        "markdown": "**Concept / Governing Principle:**\nDifferent amplitude modulation schemes trade off carrier suppression and sideband filtering to optimize transmitted power $P_t$ and channel bandwidth $B_T$ for a baseband signal of bandwidth $W$.\n\n**Given Data:**\n- Modulation schemes compared: VSB, DSB-SC, SSB, AM\n- Criteria: Minimum transmitted power and minimum channel bandwidth\n\n**Method / Equations:**\nLet $P_s$ be the power in a single sideband and $W$ be the message bandwidth:\n- **AM:** $P_t = P_c\\left(1 + \\frac{\\mu^2}{2}\\right)$ (includes wasted carrier power $P_c$ + both sidebands), $B_T = 2W$\n- **DSB-SC:** $P_t = 2P_s$ (carrier suppressed, both sidebands transmitted), $B_T = 2W$\n- **VSB:** $P_t > P_s$ (one full sideband plus a vestige of the other), $B_T = W + f_v > W$\n- **SSB:** $P_t = P_s$ (carrier and one sideband completely suppressed), $B_T = W$\n\n**Step-by-Step Derivation:**\n1. **Minimum Bandwidth:** Only **SSB** eliminates one entire sideband without any vestige, achieving the theoretical minimum channel bandwidth $B_T = W$ (half of AM and DSB-SC, and strictly less than VSB).\n2. **Minimum Transmitted Power:** Because all information is contained in a single sideband, **SSB** avoids transmitting both the carrier (saving power compared to AM) and the redundant second sideband or vestige (saving power compared to DSB-SC and VSB).\n\n**Option Evaluation:**\n- **A (VSB):** Requires bandwidth $W + f_v > W$ and slightly more power than SSB.\n- **B (DSB-SC):** Requires twice the bandwidth ($2W$) and twice the power of SSB.\n- **C (SSB):** Achieves both minimum bandwidth ($W$) and minimum transmitted power ($P_s$).\n- **D (AM):** Has the highest transmitted power (due to carrier) and $2W$ bandwidth.\n\nTherefore, the correct answer is **Option C (SSB)**.",
+        "images": []
       }
     },
     "ec:2005:q25": {
@@ -1260,7 +1266,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "A",
+        "answer": "D",
         "tolerance": null,
         "source": "official_key"
       },
@@ -1281,8 +1287,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Nyquist / Barkhausen Instability in Negative Feedback Systems",
+        "markdown": "### Concept / Governing Principle\nIn a negative feedback control system with open-loop transfer function $G(s)H(s)$, the closed-loop denominator is $1 + G(s)H(s)$.\n\n### Cause of Instability\nAt high frequencies where the open-loop phase lag reaches $-180^\\circ$ ($\\angle G(j\\omega)H(j\\omega) = -180^\\circ$), the subtracted feedback signal becomes **in phase** with the input (turning negative feedback into positive feedback). If the loop gain $|G(j\\omega)H(j\\omega)| \\ge 1$ at that phase-crossover frequency, perturbations grow unboundedly and the system becomes **unstable**.\n\nTherefore, the correct answer is **Option D (Large negative phase angle of the system at high frequency)**.",
+        "images": []
       }
     },
     "ec:2005:q28": {
@@ -1353,7 +1360,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "C",
+        "answer": "B",
         "tolerance": null,
         "source": "official_key"
       },
@@ -1374,8 +1381,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Constant Resistance Circles on the Smith Chart",
+        "markdown": "### Concept / Governing Principle\nOn the complex reflection-coefficient ($\\Gamma = \\Gamma_r + j\\Gamma_i$) plane of a Smith Chart, the normalized impedance $z = r + jx$ maps via $\\Gamma = \\frac{z - 1}{z + 1}$.\n\n### Locus Analysis\n- Eliminating $x$ gives the **constant resistance ($r$) circles**:\n  $$\\left(\\Gamma_r - \\frac{r}{r + 1}\\right)^2 + \\Gamma_i^2 = \\left(\\frac{1}{r + 1}\\right)^2$$\n- All these circles have centers $\\left(\\frac{r}{r+1}, 0\\right)$ on the **horizontal real axis** and pass through $(1, 0)$ (mutually tangent on the right), matching the figure exactly.\n\n*(Constant reactance circles are arcs centered on the vertical line $\\Gamma_r = 1$ above and below the real axis.)*\n\nTherefore, the correct answer is **Option B (Constant resistance circles)**.",
+        "images": []
       }
     },
     "ec:2005:q30": {
@@ -1707,8 +1715,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Numerical Methods and Their Applications",
+        "markdown": "**Concept / Governing Principle:**\nDifferent numerical algorithms are designed to solve specific classes of mathematical problems—root finding, ordinary differential equations (ODEs), definite integration, and linear algebraic systems.\n\n**Given Data (from the table):**\n- **E.** Newton-Raphson method\n- **F.** Runge-Kutta method\n- **G.** Simpson's Rule\n- **H.** Gauss elimination\n\n**Step-by-Step Matching:**\n1. **Newton-Raphson method (E):** Uses the iterative formula $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$ to find roots of $f(x) = 0$. Hence, it is used for **1. Solving nonlinear equations**.\n2. **Runge-Kutta method (F):** A family of iterative methods (such as RK4) for approximating solutions to initial-value problems $\\frac{dy}{dx} = f(x, y)$. Hence, it is used for **3. Solving ordinary differential equations**.\n3. **Simpson's Rule (G):** Approximates a definite integral $\\int_a^b f(x)\\,dx$ using parabolic arcs over subintervals. Hence, it is used for **4. Numerical integration**.\n4. **Gauss elimination (H):** Reduces an augmented matrix $[A\\mid b]$ to row-echelon form via elementary row operations to solve $Ax = b$. Hence, it is used for **2. Solving linear simultaneous equations**.\n\n**Option Evaluation:**\n- **A:** E-6, F-1, G-5, H-3 (Incorrect)\n- **B:** E-1, F-6, G-4, H-3 (Incorrect)\n- **C:** E-1, F-3, G-4, H-2 (Matches all four pairs)\n- **D:** E-5, F-3, G-4, H-1 (Incorrect)\n\nTherefore, the correct answer is **Option C (E - 1, F - 3, G - 4, H - 2)**.",
+        "images": []
       }
     },
     "ec:2005:q37": {
@@ -2856,8 +2865,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Fourier Representation Duality (Continuity vs. Periodicity)",
+        "markdown": "**Concept / Governing Principle:**\nIn Fourier analysis, there is a fundamental duality between the time domain and the frequency domain:\n- **Periodicity** in one domain produces **discreteness** in the other domain.\n- **Aperiodicity** in one domain produces **continuity** in the other domain.\n\n**Given Data:**\n- **E.** Continuous and aperiodic signal\n- **F.** Continuous and periodic signal\n- **G.** Discrete and aperiodic signal\n- **H.** Discrete and periodic signal\n\n**Step-by-Step Matching:**\n1. **Continuous and aperiodic signal (E):** Represented by the Continuous-Time Fourier Transform (CTFT). Because the signal is aperiodic, its spectrum is continuous; because it is continuous in time, its spectrum is aperiodic $\\rightarrow$ **1. Fourier representation is continuous and aperiodic**.\n2. **Continuous and periodic signal (F):** Represented by the Continuous-Time Fourier Series (CTFS). Periodicity in time makes the spectrum discrete, while continuity in time makes the spectrum aperiodic $\\rightarrow$ **2. Fourier representation is discrete and aperiodic**.\n3. **Discrete and aperiodic signal (G):** Represented by the Discrete-Time Fourier Transform (DTFT). Aperiodicity makes the spectrum continuous, while discreteness in time makes the spectrum periodic (with period $2\\pi$) $\\rightarrow$ **3. Fourier representation is continuous and periodic**.\n4. **Discrete and periodic signal (H):** Represented by the Discrete-Time Fourier Series (DTFS) or DFT. Both periodicity and discreteness carry over to the frequency domain $\\rightarrow$ **4. Fourier representation is discrete and periodic**.\n\n**Option Evaluation:**\n- **A:** E-3, F-2, G-4, H-1 (Incorrect)\n- **B:** E-1, F-3, G-2, H-4 (Incorrect)\n- **C:** E-1, F-2, G-3, H-4 (Matches all four representations)\n- **D:** E-2, F-1, G-4, H-3 (Incorrect)\n\nTherefore, the correct answer is **Option C (E - 1, F - 2, G - 3, H - 4)**.",
+        "images": []
       }
     },
     "ec:2005:q61": {
@@ -3045,8 +3055,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Peak Percent Overshoot of a Standard Second-Order System",
+        "markdown": "**Concept / Governing Principle:**\nThe standard peak percent overshoot formula $M_P = \\exp\\left(\\frac{-\\pi\\xi}{\\sqrt{1-\\xi^2}}\\right) \\times 100\\%$ is derived from the unit-step response of an underdamped ($0 < \\xi < 1$) standard second-order LTI system:\n$$T(s) = \\frac{\\omega_n^2}{s^2 + 2\\xi\\omega_n s + \\omega_n^2}$$\n\n**Step-by-Step Analysis of Conditions:**\n1. **Linear and Time-Invariant (Option A):** Required so that the system can be modeled by a transfer function $T(s)$ using the Laplace transform.\n2. **Pair of complex conjugate poles and no zeroes (Option B):** Required because additional poles or finite zeroes alter the transient step response $y(t)$ and change the peak overshoot.\n3. **Zero initial conditions (Option D):** Required by the definition of the transfer function $T(s) = \\frac{Y(s)}{R(s)}$ and the standard zero-state step response.\n4. **No transportation delay (Option C):** If a pure transportation delay $e^{-sT_d}$ is present, the step response becomes $y_{\\text{delayed}}(t) = y(t - T_d)u(t - T_d)$. A pure time shift delays the peak time from $t_p$ to $t_p + T_d$ without altering the peak amplitude or the steady-state value. Thus, $M_P$ remains completely unchanged.\n\n**Option Evaluation:**\n- **A, B, D:** Essential assumptions in deriving the standard $M_P$ formula.\n- **C:** NOT required, because transportation delay does not affect peak overshoot.\n\nTherefore, the correct answer is **Option C (There is no transportation delay in the system)**.",
+        "images": []
       }
     },
     "ec:2005:q65": {

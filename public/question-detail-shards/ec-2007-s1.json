@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:26.907Z",
+  "generatedAt": "2026-12-07T10:28:06.590Z",
   "shardKey": "ec-2007-s1",
   "yearSetKey": "ec-2007-s1",
   "yearSetIdentity": "ec:2007:set-1",
@@ -290,8 +290,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "First-Order Taylor Series (Linear Approximation)",
+        "markdown": "**Concept / Governing Principle:**\nThe linear approximation of a differentiable function $f(x)$ around a point $x = x_0$ is given by the first-order Taylor expansion:\n$$L(x) = f(x_0) + f'(x_0)(x - x_0)$$\n\n**Given Data:**\n- Function: $f(x) = e^{-x}$\n- Expansion point: $x_0 = 2$\n\n**Step-by-Step Derivation:**\n1. Evaluate $f(x)$ at $x_0 = 2$:\n$$f(2) = e^{-2}$$\n\n2. Compute the first derivative $f'(x)$ and evaluate at $x_0 = 2$:\n$$f'(x) = -e^{-x} \\implies f'(2) = -e^{-2}$$\n\n3. Substitute $f(2)$ and $f'(2)$ into the linear approximation formula:\n$$L(x) = e^{-2} + (-e^{-2})(x - 2) = e^{-2}(1 - x + 2) = (3 - x)e^{-2}$$\n\nTherefore, the correct answer is **Option A ($(3-x)e^{-2}$)**.",
+        "images": []
       }
     },
     "ec:2007:q7": {
@@ -527,8 +528,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Full-Wave Bridge Rectifier Topology",
+        "markdown": "**Concept / Governing Principle:**\nIn a full-wave bridge rectifier, four diodes are arranged in a diamond configuration:\n- The two diodes connected to the positive output terminal must both have their **cathodes** tied to that terminal.\n- The two diodes connected to the negative output terminal must both have their **anodes** tied to that terminal.\n- The AC input is applied across the remaining two opposite vertices.\n\n**Step-by-Step Circuit Evaluation:**\nIn all four figures, the AC `Input` is connected to the top and bottom vertices, while the `Output` is taken between the right vertex (top output terminal) and the left vertex (bottom output terminal).\n- **Circuit (A):** At the left vertex, the top-left diode has its anode connected while the bottom-left diode has its cathode connected, blocking current return during the positive half-cycle.\n- **Circuit (B):** Both top diodes have their cathodes at the top input vertex, preventing current from entering from the top input.\n- **Circuit (C):** Both top-right and bottom-right diodes have their **cathodes** connected to the right output terminal, and both top-left and bottom-left diodes have their **anodes** connected to the left output terminal.\n  - When the top input is positive, current flows through the top-right diode $\\to$ right output $\\to$ load $\\to$ left output $\\to$ bottom-left diode $\\to$ bottom input.\n  - When the bottom input is positive, current flows through the bottom-right diode $\\to$ right output $\\to$ load $\\to$ left output $\\to$ top-left diode $\\to$ top input.\n  Hence, unidirectional current flows through the load in both half-cycles.\n- **Circuit (D):** The right vertex has one cathode (top-right) and one anode (bottom-right), which does not produce full-wave rectification.\n\nTherefore, the correct answer is **Option C**.",
+        "images": []
       }
     },
     "ec:2007:q12": {
@@ -572,8 +574,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Transconductance Amplifier Input and Output Resistance",
+        "markdown": "### Concept / Governing Principle\nA **transconductance amplifier** takes an input voltage $V_i$ and produces a proportional output current $I_o = G_m V_i$, where $G_m$ is the transconductance gain.\n\n### Method & Analysis\n1. **Input Resistance ($R_{\\text{in}}$):**\n   When driven by a voltage source $V_s$ with source resistance $R_s$, the voltage appearing at the amplifier input is:\n   $$V_i = V_s \\frac{R_{\\text{in}}}{R_s + R_{\\text{in}}}$$\n   To sense the full source voltage without loading the source ($V_i \\approx V_s$), the input resistance $R_{\\text{in}}$ must be **ideally infinite** (very large, $R_{\\text{in}} \\gg R_s$).\n\n2. **Output Resistance ($R_{\\text{out}}$):**\n   When connected to a load resistance $R_L$, the output current delivered to the load by the Norton equivalent output circuit is:\n   $$I_L = G_m V_i \\frac{R_{\\text{out}}}{R_{\\text{out}} + R_L}$$\n   To deliver the full output current $G_m V_i$ independent of $R_L$ ($I_L \\approx G_m V_i$), the output resistance $R_{\\text{out}}$ must be **ideally infinite** (very large, $R_{\\text{out}} \\gg R_L$).\n\n### Option Evaluation\n- **Option A** specifies a large input resistance and a large output resistance, matching the ideal requirements of a transconductance amplifier.\n- **Options B, C, D** correspond to voltage amplifiers (large $R_{\\text{in}}$, small $R_{\\text{out}}$), current amplifiers (small $R_{\\text{in}}$, large $R_{\\text{out}}$), and transresistance amplifiers (small $R_{\\text{in}}$, small $R_{\\text{out}}$), respectively.\n\nTherefore, the correct answer is **Option A (a large input resistance and a large output resistance)**.",
+        "images": []
       }
     },
     "ec:2007:q13": {
@@ -953,8 +956,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Ampère-Maxwell Circuital Law (Integral Form)",
+        "markdown": "### Concept / Governing Principle\n**Ampère-Maxwell's circuital law** relates the circulation of the magnetic field intensity $\\vec{H}$ around a closed contour $C$ to the total current (conduction current plus displacement current) passing through any open surface $S$ bounded by $C$.\n\n### Method / Equations\nStarting from the differential form of Maxwell's fourth equation:\n$$\\nabla \\times \\vec{H} = \\vec{J} + \\frac{\\partial \\vec{D}}{\\partial t}$$\n\nIntegrating both sides over the open surface $S$ bounded by the closed curve $C$:\n$$\\iint_{S} (\\nabla \\times \\vec{H}) \\cdot d\\vec{s} = \\iint_{S} \\left(\\vec{J} + \\frac{\\partial \\vec{D}}{\\partial t}\\right) \\cdot d\\vec{s}$$\n\nApplying **Stokes' theorem** to the left-hand side converts the surface integral of the curl into a closed line integral around $C$:\n$$\\oint_{C} \\vec{H} \\cdot d\\vec{l} = \\iint_{S} \\left(\\vec{J} + \\frac{\\partial \\vec{D}}{\\partial t}\\right) \\cdot d\\vec{s}$$\n\n### Option Evaluation\n- **Options A, B, and C** incorrectly swap the line and surface integrals or use closed surface integrals ($\\oint\\oint_S$) on the wrong side.\n- **Option D** gives the correct Ampère-Maxwell integral relation (with a minor typographical artifact `\\oint_c` in the source option text).\n\nTherefore, the correct answer is **Option D**.",
+        "images": []
       }
     },
     "ec:2007:q21": {
@@ -998,8 +1002,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Linear Independence and Dimension of Span of Orthogonal Vectors",
+        "markdown": "### Concept / Governing Principle\nA set of non-zero, mutually orthogonal vectors is **linearly independent**. The **dimension** of a vector space spanned by a set of vectors is the number of vectors in any basis (a maximal linearly independent subset) of that span.\n\n### Given Data\n- $X_1, X_2, \\dots, X_M$ are $M$ non-zero, mutually orthogonal vectors ($X_i \\cdot X_j = 0$ for $i \\neq j$, and $X_i \\neq \\mathbf{0}$).\n- Spanning set: $S = \\{X_1, X_2, \\dots, X_M, -X_1, -X_2, \\dots, -X_M\\}$ ($2M$ vectors).\n\n### Step-by-Step Derivation\n1. **Linear independence of $\\{X_1, \\dots, X_M\\}$:**\n   Suppose $\\sum_{i=1}^{M} c_i X_i = \\mathbf{0}$. Taking the inner product with $X_k$ ($1 \\le k \\le M$) yields:\n   $$\\left(\\sum_{i=1}^{M} c_i X_i\\right) \\cdot X_k = c_k (X_k \\cdot X_k) = c_k \\|X_k\\|^2 = 0$$\n   Since $X_k \\neq \\mathbf{0}$, $\\|X_k\\|^2 > 0$, which forces $c_k = 0$ for all $k = 1, \\dots, M$. Hence, $\\{X_1, \\dots, X_M\\}$ is linearly independent.\n\n2. **Span of the $2M$ vectors:**\n   Each vector $-X_i$ is simply $(-1)X_i$, a scalar multiple of $X_i$. Therefore, $-X_i \\in \\operatorname{span}\\{X_1, \\dots, X_M\\}$ for all $i = 1, \\dots, M$.\n   Adding these dependent vectors does not enlarge the spanned subspace:\n   $$\\operatorname{span}(S) = \\operatorname{span}\\{X_1, X_2, \\dots, X_M\\}$$\n\n3. **Dimension:**\n   Because $\\{X_1, \\dots, X_M\\}$ is a linearly independent spanning set of $\\operatorname{span}(S)$, it forms a basis of size $M$. Thus, $\\dim(\\operatorname{span}(S)) = M$.\n\nTherefore, the correct answer is **Option C (M)**.",
+        "images": []
       }
     },
     "ec:2007:q22": {
@@ -1571,8 +1576,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Operating Bias Conditions of Special p-n Junction Diodes",
+        "markdown": "### Concept / Governing Principle\nDifferent semiconductor p-n junction devices are engineered to operate in specific bias regions (forward bias or reverse bias) depending on their physical mechanism.\n\n### Step-by-Step Evaluation\n1. **(P) Zener Diode $\\to$ (2) Reverse bias:**\n   In voltage regulation applications, a Zener diode is operated in **reverse bias** in the Zener/avalanche breakdown region, where it maintains a nearly constant voltage across its terminals.\n\n2. **(Q) Solar Cell $\\to$ (1) Forward bias:**\n   Under illumination, a solar cell generates a photovoltage across its terminals that **forward-biases** the p-n junction (fourth quadrant of the $I$-$V$ characteristic, where current flows out of the p-side into an external load while $V > 0$).\n\n3. **(R) LASER Diode $\\to$ (1) Forward bias:**\n   A semiconductor LASER diode requires **forward bias** to inject a high concentration of electrons and holes into the active region, achieving population inversion and stimulated emission.\n\n4. **(S) Avalanche Photodiode (APD) $\\to$ (2) Reverse bias:**\n   An APD is operated under high **reverse bias** (just below breakdown) so that photogenerated carriers gain enough kinetic energy in the depletion region to create secondary electron-hole pairs via impact ionization (avalanche multiplication).\n\n### Option Evaluation\nMatching the pairs gives **P - 2, Q - 1, R - 1, S - 2**, which corresponds to **Option B**.\n\nTherefore, the correct answer is **Option B (P - 2, Q - 1, R - 1, S - 2)**.",
+        "images": []
       }
     },
     "ec:2007:q34": {
@@ -1664,8 +1670,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Characteristic Properties of Semiconductor Devices",
+        "markdown": "### Concept / Governing Principle\nEach semiconductor device exhibits a defining physical phenomenon or characteristic voltage parameter associated with its operation.\n\n### Step-by-Step Evaluation\n1. **(P) BJT $\\to$ (3) Early effect:**\n   In a Bipolar Junction Transistor (BJT), increasing the collector-base reverse-bias voltage widens the collector-base depletion region, reducing the effective neutral base width. This base-width modulation is known as the **Early effect**.\n\n2. **(Q) MOS capacitor $\\to$ (4) Flat-band voltage:**\n   In a Metal-Oxide-Semiconductor (MOS) capacitor, the **flat-band voltage ($V_{FB}$)** is the gate voltage required to make the semiconductor energy bands completely flat at the oxide-semiconductor interface.\n\n3. **(R) LASER diode $\\to$ (1) Population inversion:**\n   A LASER diode relies on **population inversion** (having more carriers in the higher energy state/conduction band than in the lower energy state/valence band) so that stimulated emission dominates over absorption.\n\n4. **(S) JFET $\\to$ (2) Pinch-off voltage:**\n   In a Junction Field-Effect Transistor (JFET), the **pinch-off voltage ($V_P$)** is the voltage at which the depletion regions completely close off (pinch off) the conducting channel.\n\n### Option Evaluation\nMatching the pairs gives **P - 3, Q - 4, R - 1, S - 2**, which corresponds to **Option C**.\n\nTherefore, the correct answer is **Option C (P - 3, Q - 4, R - 1, S - 2)**.",
+        "images": []
       }
     },
     "ec:2007:q36": {
@@ -1997,8 +2004,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Operating Modes of Transistors in a Standard TTL NOT Gate",
+        "markdown": "### Concept / Governing Principle\nIn a standard TTL (Transistor-Transistor Logic) inverter with $V_{CC} = 5\\text{ V}$, a HIGH input voltage ($V_i = 2.5\\text{ V}$) forward-biases the collector-base junction of the input transistor $Q_1$, driving the phase-splitter $Q_2$ and pull-down transistor $Q_3$ into saturation while turning off the totem-pole pull-up transistor $Q_4$.\n\n### Given Data\n- $V_{CC} = 5\\text{ V}$, $V_i = 2.5\\text{ V}$\n- Base resistor of $Q_1$: $4\\text{ k}\\Omega$; Collector resistor of $Q_2$: $1.4\\text{ k}\\Omega$; Emitter resistor of $Q_2$: $1\\text{ k}\\Omega$\n- Assume $V_{BE(\\text{sat})} \\approx 0.7\\text{ V}$ to $0.8\\text{ V}$ and $V_{CE(\\text{sat})} \\approx 0.2\\text{ V}$.\n\n### Step-by-Step Analysis\n1. **Node Voltages for $Q_2$ and $Q_3$ ON:**\n   When $V_i = 2.5\\text{ V}$ is high, current flows from $V_{CC}$ through the $4\\text{ k}\\Omega$ resistor and the forward-biased base-collector junction of $Q_1$ into the base of $Q_2$, turning ON $Q_2$ and $Q_3$:\n   - $V_{B3} = V_{E2} = V_{BE3(\\text{sat})} \\approx 0.7\\text{ V}$\n   - $V_{B2} = V_{C1} = V_{E2} + V_{BE2(\\text{sat})} \\approx 0.7 + 0.7 = 1.4\\text{ V}$\n   - $V_{B1} = V_{C1} + V_{BC1(\\text{on})} \\approx 1.4 + 0.7 = 2.1\\text{ V}$\n\n2. **Mode of $Q_1$:**\n   Since $V_{E1} = V_i = 2.5\\text{ V} > V_{B1} \\approx 2.1\\text{ V}$, the emitter-base junction of $Q_1$ is **reverse-biased**, while its collector-base junction is **forward-biased**. Hence, $Q_1$ operates in the **reverse-active** mode.\n\n3. **Mode of $Q_2$:**\n   The base current of $Q_2$ is approximately:\n   $$I_{B2} \\approx \\frac{V_{CC} - V_{B1}}{4\\text{ k}\\Omega} = \\frac{5 - 2.1}{4\\text{ k}\\Omega} = 0.725\\text{ mA}$$\n   If $Q_2$ saturates ($V_{CE2(\\text{sat})} \\approx 0.2\\text{ V}$), then $V_{C2} \\approx 0.7 + 0.2 = 0.9\\text{ V}$, giving:\n   $$I_{C2} = \\frac{5 - 0.9}{1.4\\text{ k}\\Omega} \\approx 2.93\\text{ mA}$$\n   Since $I_{C2}/I_{B2} \\approx 4.0 < \\beta_F$ (typically $\\ge 20$), $Q_2$ is in **saturation**.\n\n4. **Mode of $Q_3$:**\n   The emitter current of $Q_2$ is $I_{E2} = I_{C2} + I_{B2} \\approx 3.65\\text{ mA}$. The $1\\text{ k}\\Omega$ resistor draws $0.7\\text{ V} / 1\\text{ k}\\Omega = 0.7\\text{ mA}$, leaving $I_{B3} \\approx 2.95\\text{ mA}$ to drive $Q_3$ deep into **saturation** ($V_o = V_{CE3(\\text{sat})} \\approx 0.2\\text{ V}$).\n\n5. **Mode of $Q_4$:**\n   To turn ON both $Q_4$ and diode $D$, $V_{B4}$ must be at least $V_o + V_D + V_{BE4(\\text{on})} \\approx 0.2 + 0.7 + 0.7 = 1.6\\text{ V}$. Since $V_{B4} = V_{C2} \\approx 0.9\\text{ V} < 1.6\\text{ V}$, $Q_4$ is in **cut-off**.\n\nTherefore, the correct answer is **Option B ($Q_1$ reverse active; $Q_2$ saturation; $Q_3$ saturation; $Q_4$ cut-off)**.",
+        "images": []
       }
     },
     "ec:2007:q43": {
@@ -2090,8 +2098,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Cross-Coupled NAND Latch State Transitions and Forbidden State",
+        "markdown": "### Concept / Governing Principle\nFor a cross-coupled 2-input NAND latch with inputs $X$ and $Y$ and outputs $P$ and $Q$:\n$$P = \\overline{X \\cdot Q}, \\qquad Q = \\overline{Y \\cdot P}$$\n\n### Step-by-Step Analysis\n1. **First input: $X = 0, Y = 1$**\n   - Since $X = 0$, $P = \\overline{0 \\cdot Q} = 1$.\n   - Then $Q = \\overline{1 \\cdot P} = \\overline{1 \\cdot 1} = 0$.\n   - Stable output: **$P = 1, Q = 0$**.\n\n2. **Second input: $X = 0, Y = 0$**\n   - Since $X = 0$, $P = \\overline{0 \\cdot Q} = 1$.\n   - Since $Y = 0$, $Q = \\overline{0 \\cdot P} = 1$.\n   - Stable output: **$P = 1, Q = 1$** (this is the invalid/forbidden state for an SR NAND latch because both outputs are equal).\n\n3. **Third input: $X = 1, Y = 1$**\n   - Transitioning simultaneously from $(X, Y) = (0, 0)$ to $(1, 1)$ removes the forcing $0$s while both $P$ and $Q$ are $1$.\n   - Ideally, both gates try to switch to $0$ simultaneously, creating a race/metastable condition. Due to any slight asymmetry in gate propagation delays, the latch settles into one of the two complementary stable states: **$P = 1, Q = 0$ or $P = 0, Q = 1$**.\n\n### Option Evaluation\nComparing the sequence $(P=1, Q=0)$; $(P=1, Q=1)$; $(P=1, Q=0 \\text{ or } P=0, Q=1)$ matches **Option C**.\n\nTherefore, the correct answer is **Option C (P=1 Q=0; P=1 Q=1; P=1, Q=0 or P=0,Q=1)**.",
+        "images": []
       }
     },
     "ec:2007:q45": {
@@ -2114,7 +2123,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "A",
+        "answer": "B",
         "tolerance": null,
         "source": "official_key"
       },
@@ -2135,8 +2144,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Synchronous Sequential Circuit State Transitions (D Flip-Flops)",
+        "markdown": "### Concept / Governing Principle\nIn a synchronous sequential circuit, both D flip-flops update simultaneously on each clock edge according to their next-state equations:\n$$Q_1^+ = D_1 = Q_0, \\qquad Q_0^+ = D_0 = \\overline{Q_1 + Q_0}$$\n\n### Step-by-Step State Transition Table\nStarting from $Q_1 Q_0 = 00$:\n1. From `00`: $D_1 = 0$, $D_0 = \\overline{0+0} = 1 \\implies$ next state **`01`**.\n2. From `01`: $D_1 = 1$, $D_0 = \\overline{0+1} = 0 \\implies$ next state **`10`**.\n3. From `10`: $D_1 = 0$, $D_0 = \\overline{1+0} = 0 \\implies$ next state **`00`**.\n\nThus, the state sequence is `00 -> 01 -> 10 -> 00 -> 01`.\n\nTherefore, the correct answer is **Option B (00 -> 01 -> 10 -> 00 -> 01)**.",
+        "images": []
       }
     },
     "ec:2007:q46": {
@@ -2831,7 +2841,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "B",
+        "answer": "A",
         "tolerance": null,
         "source": "official_key"
       },
@@ -2852,8 +2862,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Single-Sideband (SSB-LSB) Modulation Spectrum via Hilbert Transform",
+        "markdown": "### Concept / Governing Principle\nThe modulated signal is:\n$$y(t) = m(t)\\cos(2\\pi B t) + \\hat{m}(t)\\sin(2\\pi B t)$$\nwhere $\\hat{m}(t)$ is the Hilbert transform of $m(t)$ ($\\hat{M}(f) = -j\\operatorname{sgn}(f)M(f)$).\n\n### Step-by-Step Derivation\nTaking the Fourier transform:\n$$Y(f) = \\frac{1}{2}[M(f - B) + M(f + B)] + \\frac{1}{2j}[\\hat{M}(f - B) - \\hat{M}(f + B)]$$\n$$= \\frac{1}{2}M(f - B)\\big[1 - \\operatorname{sgn}(f - B)\\big] + \\frac{1}{2}M(f + B)\\big[1 + \\operatorname{sgn}(f + B)\\big]$$\n- For $0 < f < B$: $f - B < 0 \\implies 1 - \\operatorname{sgn}(f-B) = 2$, so $Y(f) = M(f - B)$.\n- For $f > B$: $1 - \\operatorname{sgn}(f-B) = 0$ (USB is cancelled).\n- Symmetrically for $-B < f < 0$: $Y(f) = M(f + B)$.\n\nThis produces the **Lower Sideband (LSB)** spectrum occupying $[-B, B]$ with peaks at $f = \\pm B$, matching **Option A**.\n\nTherefore, the correct answer is **Option A (A)**.",
+        "images": []
       }
     },
     "ec:2007:q61": {
@@ -3473,8 +3484,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "High-Frequency C-V Characteristics of a MOS Capacitor",
+        "markdown": "### Concept / Governing Principle\nIn a high-frequency Capacitance-Voltage ($C$-$V$) plot of a MOS capacitor:\n- **Accumulation** yields the maximum capacitance, $C_{\\max} = C_{\\text{ox}}$.\n- **Inversion** at high frequency yields the minimum capacitance, $C_{\\min} = \\frac{C_{\\text{ox}} C_{d,\\min}}{C_{\\text{ox}} + C_{d,\\min}}$.\n- Positive oxide charges ($Q_{\\text{ox}} > 0$) shift the flat-band voltage by $\\Delta V_{FB} = -\\frac{Q_{\\text{ox}}}{C_{\\text{ox}}} < 0$.\n\n### Step-by-Step Analysis\n1. **Evaluating Statement S1 (Substrate Type):**\n   From the given $C$-$V$ plot, the capacitance is at its maximum ($C_{\\text{ox}} = 7\\text{ pF}$) for **negative** gate voltages ($V < 0$) and drops to its minimum ($1\\text{ pF}$) for **positive** gate voltages ($V > 0$).\n   - Accumulation at $V_G < 0$ means majority **holes** are attracted to the $\\text{Si-SiO}_2$ interface.\n   - Therefore, the substrate is **$p$-type**, not $n$-type.\n   - Hence, **S1 is false**.\n\n2. **Evaluating Statement S2 (Effect of Positive Oxide Charge):**\n   The flat-band voltage is given by:\n   $$V_{FB} = \\phi_{ms} - \\frac{Q_{\\text{ox}}}{C_{\\text{ox}}}$$\n   Introducing positive charges into the oxide increases $Q_{\\text{ox}}$ ($\\Delta Q_{\\text{ox}} > 0$), which produces a negative shift $\\Delta V_{FB} = -\\frac{\\Delta Q_{\\text{ox}}}{C_{\\text{ox}}} < 0$. Consequently, the entire $C$-$V$ curve shifts to the **left** (toward more negative gate voltages).\n   - Hence, **S2 is true**.\n\nTherefore, the correct answer is **Option C (S1 is false and S2 is true)**.",
+        "images": []
       }
     },
     "ec:2007:q74": {

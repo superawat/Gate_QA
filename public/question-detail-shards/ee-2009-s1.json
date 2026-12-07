@@ -1130,8 +1130,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "8085 Microprocessor Arithmetic and Logical Instructions",
+        "markdown": "### Concept / Governing Principle\nIn the Intel 8085 microprocessor, arithmetic operations are performed in 8-bit two's complement binary arithmetic with the Accumulator (`A`) acting as the destination register.\n\n### Step-by-Step Execution\n1. **`XRA A` (Exclusive-OR Accumulator with itself):**\n   XORing any 8-bit number with itself yields `00 H`:\n   $$A \\leftarrow A \\oplus A = \\text{00 H} \\quad (0000\\,0000_2)$$\n\n2. **`MVI B, F0 H` (Move Immediate to Register B):**\n   Loads the immediate 8-bit data `F0 H` into register `B`:\n   $$B \\leftarrow \\text{F0 H} \\quad (1111\\,0000_2)$$\n\n3. **`SUB B` (Subtract Register B from Accumulator):**\n   Performs $A \\leftarrow A - B$ using two's complement addition:\n   - Two's complement of `F0 H` ($1111\\,0000_2$):\n     - 1's complement: $0000\\,1111_2 = \\text{0F H}$\n     - Add 1: $0001\\,0000_2 = \\text{10 H}$\n   - Add to $A = \\text{00 H}$:\n     $$A \\leftarrow \\text{00 H} + \\text{10 H} = \\text{10 H}$$\n   (The Carry/Borrow flag `CY` is set to `1` since $A < B$, and the Accumulator holds `10 H`.)\n\nTherefore, the correct answer is **Option D (10 H)**.",
+        "images": []
       }
     },
     "ee:2009:q26": {
@@ -1535,8 +1536,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Probability & Birthday Paradox",
+        "markdown": "**Concept / Governing Principle:**\nThis problem is an application of the classic Birthday Paradox using complementary probability. The probability that at least two people share a birth date is $1$ minus the probability that all $N$ people have distinct birth dates.\n\n**Given Data:**\n- Number of days in April: $D = 30$\n- Target probability: $P(\\text{at least two share a date}) > 0.5$\n\n**Method / Equations:**\nLet $E$ be the event that at least two people are born on the same date, and $E^c$ be the event that all $N$ people have distinct birth dates:\n$$P(E^c) = \\prod_{k=0}^{N-1} \\left(1 - \\frac{k}{30}\\right) = \\frac{30}{30} \\times \\frac{29}{30} \\times \\frac{28}{30} \\times \\dots \\times \\frac{30 - N + 1}{30}$$\nWe require $P(E) = 1 - P(E^c) > 0.5$, or equivalently $P(E^c) < 0.5$.\n\n**Step-by-Step Derivation:**\nEvaluating $P(E^c)$ iteratively:\n- For $N = 1$: $P(E^c) = 1$\n- For $N = 2$: $P(E^c) = \\frac{29}{30} \\approx 0.9667$\n- For $N = 3$: $P(E^c) = 0.9667 \\times \\frac{28}{30} \\approx 0.9022$\n- For $N = 4$: $P(E^c) = 0.9022 \\times \\frac{27}{30} \\approx 0.8120$\n- For $N = 5$: $P(E^c) = 0.8120 \\times \\frac{26}{30} \\approx 0.7037$\n- For $N = 6$: $P(E^c) = 0.7037 \\times \\frac{25}{30} \\approx 0.5864 \\implies P(E) = 1 - 0.5864 = 0.4136 < 0.5$\n- For $N = 7$: $P(E^c) = 0.5864 \\times \\frac{24}{30} \\approx 0.4691 \\implies P(E) = 1 - 0.4691 = 0.5309 > 0.5$\n\n**Option Evaluation:**\n- **Option B (7)** is the smallest integer $N$ for which $P(E) > 0.5$.\n\nTherefore, the correct answer is **Option B (7)**.",
+        "images": []
       }
     },
     "ee:2009:q35": {
@@ -1715,8 +1717,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Properties of Cubic Polynomials (Roots and Extrema)",
+        "markdown": "**Concept / Governing Principle:**\nFor a real cubic polynomial $f(x) = ax^3 + bx^2 + cx + d$ ($a \\neq 0$), zero crossings correspond to real roots of $f(x) = 0$, and local extrema correspond to sign changes of the first derivative $f'(x) = 3ax^2 + 2bx + c$.\n\n**Given Data:**\n- A cubic polynomial $f(x)$ with real coefficients.\n\n**Method / Equations:**\n1. **Zero Crossings:** Since $\\lim_{x \\to \\pm\\infty} f(x) = \\pm\\infty$ (with opposite signs), by the Intermediate Value Theorem $f(x)$ has at least $1$ real root. By the Fundamental Theorem of Algebra, a degree-$3$ polynomial has at most $3$ real roots.\n2. **Extrema:** The derivative $f'(x) = 3ax^2 + 2bx + c$ is a quadratic polynomial, which can have at most $2$ distinct real roots (if discriminant $\\Delta > 0$, it has $2$ extrema; if $\\Delta \\le 0$, it has $0$ extrema).\n\n**Option Evaluation:**\n- **Option A:** Incorrect, because every real cubic polynomial must cross the $x$-axis at least once.\n- **Option B:** Incorrect, because a cubic polynomial can have at most $2$ extrema (not $3$) and up to $3$ zero crossings (not $2$).\n- **Option C:** Correct, because it cannot have more than $2$ extrema and cannot have more than $3$ zero crossings.\n- **Option D:** Incorrect, as shown by $f(x) = x^3$, which has $0$ extrema and $1$ zero crossing.\n\nTherefore, the correct answer is **Option C (Cannot have more than two extrema and more than three zero crossings)**.",
+        "images": []
       }
     },
     "ee:2009:q39": {
@@ -2030,8 +2033,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Thyristor Chopper Commutation and Reapplied dv/dt",
+        "markdown": "**Concept / Governing Principle:**\nIn a voltage-commutated step-down DC chopper, when the main thyristor $T_M$ is turned off by firing the auxiliary thyristor $T_A$, the constant load current $I_0$ linearly recharges the commutating capacitor $C_1$. Because $C_1$ is effectively across $T_M$ during commutation, the rate of rise of reapplied forward voltage across $T_M$ is governed by $\\frac{dv}{dt} = \\frac{I_0}{C_1}$.\n\n**Given Data:**\n- Input DC voltage: $V_s = 100\\text{ V}$\n- Duty ratio of $T_M$: $D = 0.8$\n- Load resistance: $R = 8\\ \\Omega$\n- Maximum allowable reapplied $\\frac{dv}{dt} = 50\\text{ V}/\\mu\\text{s}$\n- Current ripple through $L_0$ is negligible (constant load current $I_0$).\n\n**Method / Equations:**\n1. Average output voltage across the load:\n$$V_0 = D \\cdot V_s$$\n2. Constant load current:\n$$I_0 = \\frac{V_0}{R}$$\n3. Minimum commutating capacitance for the $dv/dt$ limit:\n$$\\left(\\frac{dv}{dt}\\right)_{\\max} = \\frac{I_0}{C_{1,\\min}} \\implies C_{1,\\min} = \\frac{I_0}{(dv/dt)_{\\max}}$$\n\n**Step-by-Step Derivation:**\n1. Compute the average output voltage:\n$$V_0 = 0.8 \\times 100\\text{ V} = 80\\text{ V}$$\n2. Compute the load current:\n$$I_0 = \\frac{80\\text{ V}}{8\\ \\Omega} = 10\\text{ A}$$\n3. Compute the theoretical minimum value of $C_1$:\n$$C_{1,\\min} = \\frac{10\\text{ A}}{50\\text{ V}/\\mu\\text{s}} = 0.2\\ \\mu\\text{F}$$\n\n**Option Evaluation:**\n- **Option A ($0.2\\ \\mu\\text{F}$)** matches our derived value.\n\nTherefore, the correct answer is **Option A ($0.2\\ \\mu\\text{F}$)**.",
+        "images": []
       }
     },
     "ee:2009:q46": {

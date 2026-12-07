@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T12:38:14.453Z",
+  "generatedAt": "2026-12-07T10:34:54.841Z",
   "shardKey": "1997-s0",
   "yearSetKey": "1997-s0",
   "yearSetIdentity": "cse:1997:set-0",
@@ -58,7 +58,7 @@
       "title": "GATE CSE 1997 | Question: 1.2",
       "year": 1997,
       "link": "https://gateoverflow.in/2218/gate-cse-1997-question-1-2",
-      "question": "<p>The Newton-Raphson method is used to find the root of the equation $X^2-2=0$. If the iterations are started from -1, the iterations will</p>\n<ol style=\"list-style-type: upper-alpha;\"><li>\n<p>converge to -1</p>\n</li>\n<li>\n<p>converge to $\\sqrt{2}$</p>\n</li>\n<li>\n<p>converge to $\\sqrt{-2}$</p>\n</li>\n<li>\n<p>not converge</p>\n</li>\n</ol>",
+      "question": "<p>The Newton-Raphson method is used to find the root of the equation $X^2-2=0$. If the iterations are started from -1, the iterations will</p>\n<ol style=\"list-style-type: upper-alpha;\"><li>\n<p>converge to -1</p>\n</li>\n<li>\n<p>converge to $\\sqrt{2}$</p>\n</li>\n<li>\n<p>converge to $-\\sqrt{2}$</p>\n</li>\n<li>\n<p>not converge</p>\n</li>\n</ol>",
       "tags": [
         "gate1997",
         "numerical-methods",
@@ -90,6 +90,11 @@
         },
         "secondary": [],
         "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Newton–Raphson Method — Convergence Basin for $f(x) = x^2 - 2$",
+        "markdown": "### Concept & Governing Principle\nNewton–Raphson iteration for finding a root of $f(x) = 0$ starting from $x_0$ is given by:\n$$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$$\n\n### Step-by-Step Derivation\nFor $f(x) = x^2 - 2$, we have $f'(x) = 2x$. Thus:\n$$x_{n+1} = x_n - \\frac{x_n^2 - 2}{2x_n} = \\frac{1}{2}\\left(x_n + \\frac{2}{x_n}\\right)$$\n\nStarting with $x_0 = -1$:\n1. **First iteration ($n = 0$):**\n   $$x_1 = \\frac{1}{2}\\left(-1 + \\frac{2}{-1}\\right) = \\frac{-3}{2} = -1.5$$\n2. **Second iteration ($n = 1$):**\n   $$x_2 = \\frac{1}{2}\\left(-1.5 + \\frac{2}{-1.5}\\right) = \\frac{1}{2}(-1.5 - 1.3333) = -1.4167$$\n3. **Third iteration ($n = 2$):**\n   $$x_3 = \\frac{1}{2}\\left(-1.4167 - \\frac{2}{1.4167}\\right) \\approx -1.414216 \\to -\\sqrt{2}$$\n\nBecause $x_0 = -1 < 0$ lies strictly in the negative half-line (the basin of attraction of the negative root), every iterate remains negative and converges quadratically to **$-\\sqrt{2}$**.\n\nTherefore, the correct answer is **Option C (converge to $-\\sqrt{2}$)**.",
+        "images": []
       }
     },
     "go:2219": {

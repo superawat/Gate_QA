@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T12:38:14.453Z",
+  "generatedAt": "2026-12-07T10:34:54.841Z",
   "shardKey": "1989-s0",
   "yearSetKey": "1989-s0",
   "yearSetIdentity": "cse:1989:set-0",
@@ -426,14 +426,14 @@
       "exam_uid": "cse:1989:set1:main:q3-vii",
       "answer_uid": "manual:go:87141",
       "answer_meta": {
+        "type": "MSQ",
         "answer": [
           "A",
-          "C"
+          "C",
+          "D"
         ],
-        "type": "MSQ",
-        "marks": 1,
-        "negative_marks": 0,
-        "source": "manual_verified"
+        "tolerance": null,
+        "source": "manual_patch"
       },
       "paper_scope": "core",
       "source_branch": "cse",
@@ -456,6 +456,11 @@
         },
         "secondary": [],
         "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Poisson Processes, Exponential Inter-Arrival Times & Queueing Disciplines",
+        "markdown": "### Concept & Governing Principle\nIn a homogeneous Poisson arrival process with rate $\\lambda$, the number of arrivals in an interval of length $t$ follows $\\text{Poisson}(\\lambda t)$, and successive inter-arrival times $T_1, T_2, \\dots$ are independent and identically distributed (i.i.d.) $\\text{Exp}(\\lambda)$ random variables.\n\n### Evaluation of Each Statement\n- **Statement A (FALSE):** *\"For Poisson distribution, the mean is twice the variance.\"*\n  For $X \\sim \\text{Poisson}(\\lambda)$, both the mean and the variance equal $\\lambda$ ($\\mathbb{E}[X] = \\text{Var}(X) = \\lambda$), so the mean is equal to (not twice) the variance.\n- **Statement B (TRUE):** *\"In queuing theory, if arrivals occur according to Poisson distribution, then the inter-arrival time is exponentially distributed.\"*\n  By definition of a Poisson process, $P(T_1 > t) = P(N(t) = 0) = e^{-\\lambda t}$, so $T_1 \\sim \\text{Exp}(\\lambda)$.\n- **Statement C (FALSE):** *\"The distribution of waiting time is independent of the service discipline used in selecting the waiting customers for service.\"*\n  While the *expected* (mean) waiting time in an $M/M/1$ queue is invariant across work-conserving, non-preemptive disciplines that do not inspect service times, the **probability distribution** (and variance/tail) of waiting time depends strongly on the discipline (e.g., FCFS vs. LCFS vs. SIRO).\n- **Statement D (FALSE):** *\"If the time between successive arrivals is exponential, then the time between the occurrences of every third arrival is also exponential.\"*\n  The time between every third arrival is the sum of three independent $\\text{Exp}(\\lambda)$ inter-arrival times ($S_3 = T_1 + T_2 + T_3$), which follows an **Erlang-3** (or $\\text{Gamma}(3, \\lambda)$) distribution with PDF $f(t) = \\frac{\\lambda^3 t^2 e^{-\\lambda t}}{2!}$, **not** an exponential distribution.\n\nTherefore, the FALSE statements are **A, C, and D** (`[\"A\", \"C\", \"D\"]`).",
+        "images": []
       }
     }
   }

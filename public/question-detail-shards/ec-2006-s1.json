@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:26.901Z",
+  "generatedAt": "2026-12-07T10:28:06.580Z",
   "shardKey": "ec-2006-s1",
   "yearSetKey": "ec-2006-s1",
   "yearSetIdentity": "ec:2006:set-1",
@@ -434,8 +434,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Minority Carrier Transport under Low-Level Injection",
+        "markdown": "### Concept / Governing Principle\nTotal current density for minority carriers (e.g., holes in an $n$-type extrinsic semiconductor) consists of drift and diffusion components:\n$$J_p = q\\mu_p p \\mathcal{E} - q D_p \\frac{dp}{dx}$$\n\n### Step-by-Step Analysis\n1. **Low-Level Injection Assumption:**\n   Under low-level injection, the excess minority carrier concentration $\\Delta p$ is much smaller than the equilibrium majority carrier concentration ($\\Delta p \\ll n_{n0}$). Because the majority carrier concentration remains essentially unchanged and quasi-neutrality holds, the electric field $\\mathcal{E}$ in the bulk semiconductor remains very small.\n\n2. **Drift vs. Diffusion:**\n   - **Drift current ($q\\mu_p p \\mathcal{E}$):** Negligible, because both the minority carrier concentration $p$ and the electric field $\\mathcal{E}$ are very small.\n   - **Diffusion current ($-q D_p \\frac{dp}{dx}$):** Dominates, because minority carrier injection creates a steep concentration gradient $\\frac{dp}{dx}$ near the injection boundary.\n\nTherefore, the correct answer is **Option A (Diffusion current)**.",
+        "images": []
       }
     },
     "ec:2006:q10": {
@@ -479,8 +480,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Early Effect (Base-Width Modulation) in a Bipolar Junction Transistor",
+        "markdown": "### Concept / Governing Principle\nThe **Early effect** (also called **base-width modulation**) is the variation in the effective neutral base width $W_B$ of a BJT due to changes in the base-collector reverse-bias voltage.\n\n### Step-by-Step Analysis\n1. **Active-Mode Biasing:**\n   In the forward-active region, the emitter-base (E-B) junction is forward-biased and the base-collector (B-C) junction is **reverse-biased**.\n\n2. **Depletion Width Expansion:**\n   As the reverse-bias voltage $V_{CB}$ across the base-collector junction increases, the B-C depletion region widens. Since the base is typically more lightly doped than the collector (or comparable), the depletion region penetrates significantly into the base.\n\n3. **Consequence:**\n   This penetration reduces the effective neutral base width $W_B$, increasing the minority carrier concentration gradient in the base and causing the collector current $I_C$ to increase slightly with $V_{CE}$ (finite output resistance $r_o$).\n\n### Option Evaluation\n- **Option B** correctly identifies the reverse biasing of the base-collector junction as the cause of the Early effect.\n\nTherefore, the correct answer is **Option B (The reverse biasing of the base - collector junction)**.",
+        "images": []
       }
     },
     "ec:2006:q11": {
@@ -524,8 +526,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Ideal Amplifier Models (Transconductance / VCCS)",
+        "markdown": "**Concept / Governing Principle:**\nAn ideal transconductance amplifier acts as a **Voltage-Controlled Current Source (VCCS)**, producing an output short-circuit current proportional to the input voltage: $I_o = G_m V_i$, where $G_m$ is the transconductance gain (in $\\text{A/V}$ or $\\text{S}$).\n\n**Given Data:**\n- Amplifier type: Ideal transconductance amplifier (VCCS)\n- Parameters to determine: Input impedance ($Z_i$) and output impedance ($Z_0$)\n\n**Method / Equations:**\nConsider a source with voltage $V_s$ and source impedance $Z_s$ connected to the input, and a load impedance $Z_L$ connected to the output:\n$$V_i = V_s \\frac{Z_i}{Z_i + Z_s}, \\qquad I_L = G_m V_i \\frac{Z_0}{Z_0 + Z_L}$$\n\n**Step-by-Step Derivation:**\n1. **Input Impedance ($Z_i$):** For the amplifier to sense the full source voltage without loading the input source ($V_i = V_s$ regardless of $Z_s$), no input current should be drawn. Taking the limit as $Z_i \\to \\infty$ gives $\\frac{Z_i}{Z_i + Z_s} \\to 1$, so $V_i = V_s$.\n2. **Output Impedance ($Z_0$):** For the amplifier to act as an ideal current source that delivers the entire generated current $G_m V_i$ to any load $Z_L$ ($I_L = G_m V_i$ regardless of $Z_L$), the internal shunt impedance $Z_0$ must draw zero current. Taking the limit as $Z_0 \\to \\infty$ gives $\\frac{Z_0}{Z_0 + Z_L} \\to 1$, so $I_L = G_m V_i$.\n\n**Option Evaluation:**\n- **A, B, C:** Have at least one zero impedance, which would cause input voltage loading ($Z_i = 0$) or output current loss ($Z_0 = 0$).\n- **D:** $Z_i = \\infty, Z_0 = \\infty$ satisfies both ideal VCCS conditions.\n\nTherefore, the correct answer is **Option D ($Z_{i}=\\infty ,Z_{0}=\\infty$)**.",
+        "images": []
       }
     },
     "ec:2006:q12": {
@@ -1641,7 +1644,7 @@
       "question_number": 35,
       "solution_link": null,
       "year": "gateec-2006-set1",
-      "type": "MCQ",
+      "type": "MTA",
       "marks": 1,
       "question": "Consider two transfer functions <br> $G_{1}(s)=\\frac{1}{s^{2}+as+b}$ and  $G_{2}(s)=\\frac{s}{s^{2}+as+b}$ <br>The 3-dB bandwidths of their frequency responses are, respectively",
       "options": [
@@ -1651,8 +1654,8 @@
         "$\\sqrt{a^{2}+4b},\\sqrt{a^{2}+4b}$"
       ],
       "answer_meta": {
-        "type": "MCQ",
-        "answer": "D",
+        "type": "MTA",
+        "answer": "MTA",
         "tolerance": null,
         "source": "official_key"
       },
@@ -1673,8 +1676,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "3-dB Bandwidth of Second-Order Low-Pass & Band-Pass Filters (MTA)",
+        "markdown": "### Concept / Governing Principle\nFor $G_2(s) = \\frac{s}{s^2 + as + b}$ (second-order band-pass filter), $|G_2(j\\omega)| = \\frac{\\omega}{\\sqrt{(b - \\omega^2)^2 + a^2\\omega^2}}$ peaks at $\\omega_0 = \\sqrt{b}$ with $|G_2(j\\omega_0)| = 1/a$.\n\n### Step-by-Step Bandwidth Calculation\n1. Setting $|G_2(j\\omega)| = \\frac{1}{\\sqrt{2}a}$ gives $|b - \\omega^2| = a\\omega$, yielding the two positive 3-dB cutoff frequencies:\n   $$\\omega_1 = \\frac{-a + \\sqrt{a^2 + 4b}}{2}, \\qquad \\omega_2 = \\frac{a + \\sqrt{a^2 + 4b}}{2}$$\n   Hence, the 3-dB bandwidth of $G_2(s)$ is **$\\omega_2 - \\omega_1 = a$** (whereas $\\omega_1 + \\omega_2 = \\sqrt{a^2 + 4b}$).\n2. For $G_1(s) = \\frac{1}{s^2 + as + b}$ (low-pass), the 3-dB bandwidth is $\\sqrt{\\frac{-(a^2 - 2b) + \\sqrt{(a^2 - 2b)^2 + 4b^2}}{2}}$, which is neither $\\sqrt{a^2 - 4b}$ nor $\\sqrt{a^2 + 4b}$.\n\n### Why This Question Is Marks to All (MTA)\nNone of Options A–D matches the true 3-dB bandwidths of $G_1(s)$ and $G_2(s)$.\n\nTherefore, **Marks to All (MTA)** applies because none of the listed options is mathematically valid.",
+        "images": []
       }
     },
     "ec:2006:q36": {
@@ -1841,7 +1845,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "B",
+        "answer": "C",
         "tolerance": null,
         "source": "official_key"
       },
@@ -1862,8 +1866,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Applications of Varactor, PIN, Zener, and Schottky Diodes",
+        "markdown": "### Concept / Governing Principle\nEach specialized diode exploits a distinct physical property for its circuit application:\n- **Varactor diode (E):** Voltage-dependent junction capacitance $C_j(V_R)$ $\\to$ **3. Tuned circuits** (electronic VCO/PLL tuning).\n- **PIN diode (F):** Intrinsic layer conductivity modulated by forward bias current $\\to$ **4. Current controlled attenuator** (RF/microwave switches and attenuators).\n- **Zener diode (G):** Sharp reverse breakdown voltage $\\to$ **1. Voltage reference**.\n- **Schottky diode (H):** Majority-carrier metal-semiconductor junction with zero minority-carrier storage delay $\\to$ **2. High frequency switch**.\n\nTherefore, the correct answer is **Option C (E-3, F-4, G-1, H-2)**.",
+        "images": []
       }
     },
     "ec:2006:q40": {
@@ -2021,12 +2026,12 @@
       "year": "gateec-2006-set1",
       "type": "MCQ",
       "marks": 1,
-      "question": "A new Binary Coded Pentary (BCP) number system is proposed in which every\ndigit of a base-5 number is represented by its corresponding 3-bit binary code.\nFor example, the base-5 number 24 will be represented by its BCP code 010100.\nIn this numbering system, the BCP code 10001001101 corresponds of the\nfollowing number is base-5 system",
+      "question": "A new Binary Coded Pentary (BCP) number system is proposed in which every\ndigit of a base-5 number is represented by its corresponding 3-bit binary code.\nFor example, the base-5 number 24 will be represented by its BCP code 010100.\nIn this numbering system, the BCP code 100010011001 corresponds of the\nfollowing number is base-5 system",
       "options": [
         "423",
         "1324",
         "2201",
-        "4321"
+        "4231"
       ],
       "answer_meta": {
         "type": "MCQ",
@@ -2054,8 +2059,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "Digital Circuits - Number Systems",
-        "markdown": "$100010011001 \\rightarrow 4231$\n\nTherefore, the correct answer is **D**."
+        "concept": "Binary Coded Pentary (BCP) to Base-5 Conversion",
+        "markdown": "### Concept / Governing Principle\nIn Binary Coded Pentary (BCP), each base-5 digit ($0$ through $4$) is encoded as its 3-bit binary equivalent ($000$ through $100$).\n\n### Step-by-Step Decoding\nPartition the 12-bit BCP code `100010011001` into four 3-bit groups from left to right:\n- `100`$_2$ $= 4_5$\n- `010`$_2$ $= 2_5$\n- `011`$_2$ $= 3_5$\n- `001`$_2$ $= 1_5$\n\nConcatenating the base-5 digits gives **$4231$**.\n\nTherefore, the correct answer is **Option D (4231)**.",
+        "images": []
       }
     },
     "ec:2006:q44": {
@@ -3011,8 +3017,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Envelope Detector and Diagonal Clipping in AM Demodulation",
+        "markdown": "**Concept / Governing Principle:**\nIn an envelope detector used for AM demodulation, a diode charges a capacitor $C$ to the peak of the carrier and the capacitor discharges through a resistor $R$ between carrier peaks. **Diagonal clipping** occurs when the $RC$ time constant is too large, causing the capacitor voltage to decay more slowly than the downward slope of the modulating envelope.\n\n**Given Data:**\n- Message bandwidth: $W\\text{ rad/s}$\n- Carrier frequency: $\\omega_c\\text{ rad/s}$\n- Envelope detector time constant: $RC\\text{ s}$\n\n**Method / Equations:**\nFor a single-tone AM envelope $E(t) = A_c[1 + \\mu \\cos(\\omega_m t)]$ with $\\omega_m \\le W$ and modulation index $\\mu \\le 1$, the maximum magnitude of the negative slope relative to the envelope value occurs when:\n$$\\left|\\frac{1}{E(t)}\\frac{dE(t)}{dt}\\right|_{\\max} = \\frac{\\mu \\omega_m}{\\sqrt{1 - \\mu^2}}$$\nTo avoid diagonal clipping, the exponential decay rate $\\frac{1}{RC}$ must exceed this maximum envelope decay rate:\n$$\\frac{1}{RC} \\ge \\frac{\\mu \\omega_m}{\\sqrt{1 - \\mu^2}} \\implies RC \\le \\frac{\\sqrt{1 - \\mu^2}}{\\mu \\omega_m}$$\n\n**Step-by-Step Derivation:**\n1. For the worst-case message frequency $\\omega_m = W$ and practical modulation depths (where $\\frac{\\sqrt{1-\\mu^2}}{\\mu} \\lesssim 1$, or as a general upper bound across message frequencies), the time constant must satisfy:\n$$RC < \\frac{1}{W}$$\n2. Meanwhile, to filter out the high-frequency carrier ripple effectively, the lower bound on $RC$ is $RC \\gg \\frac{1}{\\omega_c}$. Combining both gives $\\frac{1}{\\omega_c} \\ll RC < \\frac{1}{W}$.\n\n**Option Evaluation:**\n- **A ($RC < \\frac{1}{W}$):** Correctly states the upper bound on $RC$ needed to prevent diagonal clipping.\n- **B ($RC > \\frac{1}{W}$):** Causes diagonal clipping because the capacitor discharges too slowly.\n- **C ($RC < \\frac{1}{\\omega_c}$):** Violates the carrier-filtering requirement and allows excessive carrier ripple.\n- **D ($RC > \\frac{1}{\\omega_c}$):** Prevents carrier ripple, not diagonal clipping.\n\nTherefore, the correct answer is **Option A ($RC < \\frac{1}{W}$)**.",
+        "images": []
       }
     },
     "ec:2006:q64": {

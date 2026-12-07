@@ -1682,8 +1682,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Gauss's Law in 1D (Metal-Dielectric-Semiconductor Structure)",
+        "markdown": "### Concept / Governing Principle\nIn one-dimensional electrostatics, Gauss's law (Poisson's equation) relates the spatial derivative of the electric field $E(x)$ to the volume charge density $\\rho(x)$ and permittivity $\\varepsilon$:\n$$\\frac{dE}{dx} = \\frac{\\rho(x)}{\\varepsilon}$$\n\n### Given Data\n- $0 < x < X_1$: Metal with positive surface charge at the interface $x = X_1$.\n- $X_1 < x < X_2$: Charge-free dielectric ($\\rho = 0$).\n- $X_2 < x < X_3$: Semiconductor with negative space charge extending to $x = X_3$.\n\n### Step-by-Step Derivation\n1. **Metal Region ($0 < x < X_1$):** Inside a conductor in electrostatic equilibrium, all free charge resides on the surface, so the electric field in the interior is zero:\n   $$|E(x)| = 0$$\n2. **Metal–Dielectric Interface ($x = X_1$):** The positive surface charge density $\\sigma_s > 0$ at $x = X_1$ produces an abrupt step increase in the electric field from $0$ to a non-zero value $E_0 = \\frac{\\sigma_s}{\\varepsilon_d}$.\n3. **Dielectric Region ($X_1 < x < X_2$):** Since there is no free charge inside the dielectric ($\\rho = 0$), $\\frac{dE}{dx} = 0$, meaning $|E(x)|$ remains **constant** across $[X_1, X_2]$.\n4. **Semiconductor Region ($X_2 < x < X_3$):** The negative space charge terminates the electric field lines originating from $x = X_1$, causing $|E(x)|$ to decrease to zero at $x = X_3$.\n\n### Option Evaluation\n- **Plot (a)** is the only profile showing $|E| = 0$ in the metal ($0 < x < X_1$), a step jump at $X_1$, constant $|E|$ in the dielectric ($X_1 < x < X_2$), and decay to zero at $X_3$.\n- **Plots (b) and (c)** erroneously show non-zero electric field inside the metal.\n- **Plot (d)** erroneously shows $|E|$ decreasing inside the charge-free dielectric.\n\nTherefore, the correct answer is **Option A (a)**.",
+        "images": []
       }
     },
     "ee:2005:q36": {

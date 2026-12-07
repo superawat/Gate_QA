@@ -12036,7 +12036,7 @@
     "title": "GATE CSE 1997 | Question: 1.2",
     "year": 1997,
     "link": "https://gateoverflow.in/2218/gate-cse-1997-question-1-2",
-    "question": "<p>The Newton-Raphson method is used to find the root of the equation $X^2-2=0$. If the iterations are started from -1, the iterations will</p>\n<ol style=\"list-style-type: upper-alpha;\"><li>\n<p>converge to -1</p>\n</li>\n<li>\n<p>converge to $\\sqrt{2}$</p>\n</li>\n<li>\n<p>converge to $\\sqrt{-2}$</p>\n</li>\n<li>\n<p>not converge</p>\n</li>\n</ol>",
+    "question": "<p>The Newton-Raphson method is used to find the root of the equation $X^2-2=0$. If the iterations are started from -1, the iterations will</p>\n<ol style=\"list-style-type: upper-alpha;\"><li>\n<p>converge to -1</p>\n</li>\n<li>\n<p>converge to $\\sqrt{2}$</p>\n</li>\n<li>\n<p>converge to $-\\sqrt{2}$</p>\n</li>\n<li>\n<p>not converge</p>\n</li>\n</ol>",
     "tags": [
       "gate1997",
       "numerical-methods",
@@ -16966,9 +16966,9 @@
     "answer_uid": "manual:go:648",
     "answer_meta": {
       "type": "MCQ",
-      "answer": "C",
+      "answer": "D",
       "tolerance": null,
-      "source": "question_uid"
+      "source": "manual_patch"
     },
     "paper_scope": "official_cse",
     "source_branch": "CSE",
@@ -107221,20 +107221,18 @@
     ],
     "question_uid": "go:2630",
     "exam_uid": "gate-cse-1995",
-    "answer_uid": "go:2630:ans",
+    "answer_uid": "manual:go:2630",
     "answer_meta": {
-      "answer": "C",
-      "type": "MCQ",
-      "marks": 1,
-      "negative_marks": 0.33,
-      "source": "manual_verified",
-      "tolerance": null
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "source": "manual_patch"
     },
     "paper_scope": "core",
     "source_branch": "cse",
     "cse_set": null,
     "source_session": null,
-    "type": "MCQ",
+    "type": "MTA",
     "answer": "C"
   },
   {
@@ -108208,14 +108206,14 @@
     "exam_uid": "cse:1989:set1:main:q3-vii",
     "answer_uid": "manual:go:87141",
     "answer_meta": {
+      "type": "MSQ",
       "answer": [
         "A",
-        "C"
+        "C",
+        "D"
       ],
-      "type": "MSQ",
-      "marks": 1,
-      "negative_marks": 0,
-      "source": "manual_verified"
+      "tolerance": null,
+      "source": "manual_patch"
     },
     "paper_scope": "core",
     "source_branch": "cse",

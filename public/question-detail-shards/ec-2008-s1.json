@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:26.911Z",
+  "generatedAt": "2026-12-07T10:28:06.609Z",
   "shardKey": "ec-2008-s1",
   "yearSetKey": "ec-2008-s1",
   "yearSetIdentity": "ec:2008:set-1",
@@ -503,14 +503,14 @@
       "marks": 1,
       "question": "The pole-zero given below correspond to a <br><img src=\"/question-images/ec/2008/ec-2008-79cd7dd2d9.webp\"/>",
       "options": [
-        "Law pass filter",
+        "Low pass filter",
         "High pass filter",
-        "Band filter",
+        "Band pass filter",
         "Notch filter"
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "C",
+        "answer": "D",
         "tolerance": null,
         "source": "official_key"
       },
@@ -531,8 +531,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Pole-Zero Plot of a Notch (Band-Stop) Filter",
+        "markdown": "### Concept / Governing Principle\nFrom the given $s$-plane pole-zero plot:\n- Two complex-conjugate **zeros** lie directly on the imaginary ($j\\omega$) axis at $s = \\pm j\\omega_0$.\n- Two real **poles** lie in the open left-half plane on the negative real axis.\n\n### Frequency Response Interpretation\nBecause $H(j\\omega)$ vanishes identically at $\\omega = \\omega_0$ ($|H(j\\omega_0)| = 0$) while passing both low ($\\omega \\to 0$) and high ($\\omega \\to \\infty$) frequencies, the system creates a sharp attenuation null at $\\omega_0$ — the defining characteristic of a **notch filter**.\n\nTherefore, the correct answer is **Option D (Notch filter)**.",
+        "images": []
       }
     },
     "ec:2008:q12": {
@@ -624,8 +625,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Capacitance and Secondary Effects in Semiconductor Devices",
+        "markdown": "**Concept / Governing Principle:**\nA $p$-$n$ junction exhibits two distinct capacitive effects depending on its bias condition, whereas channel length modulation is a phenomenon specific to field-effect transistors (MOSFETs).\n\n**Evaluation of Options:**\n- **Option A (Junction Capacitance)** and **Option C (Depletion Capacitance):** Both terms refer to the space-charge capacitance $C_j = \\frac{\\epsilon_s A}{W}$ of the depletion region, which dominates under reverse bias as the depletion width $W$ varies with applied voltage.\n- **Option B (Charge Storage Capacitance):** Also known as diffusion capacitance $C_d = \\frac{\\tau I}{\\eta V_T}$, this arises under forward bias due to the storage of injected minority carriers in the quasi-neutral regions.\n- **Option D (Channel Length Modulation):** In a MOSFET operating in saturation, increasing $V_{DS}$ beyond $V_{DS,\\text{sat}}$ shifts the pinch-off point toward the source, shortening the effective channel length $L_{\\text{eff}}$ and causing $I_D$ to increase with $V_{DS}$. This is a MOSFET channel effect and is not associated with a $p$-$n$ junction.\n\nTherefore, the correct answer is **Option D (Channel Length Modulations)**.",
+        "images": []
       }
     },
     "ec:2008:q14": {
@@ -669,8 +671,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Semiconductor Doping and Substrate Types",
+        "markdown": "**Concept / Governing Principle:**\nSilicon (Group IV) is doped with Group III acceptor impurities (such as boron) to form $p$-type silicon, or with Group V donor impurities (such as arsenic or phosphorus) to form $n$-type silicon. The superscript $+$ denotes heavy doping.\n\n**Evaluation of Options:**\n- **Option A:** Boron is a trivalent (Group III) acceptor impurity. Heavy doping of a silicon wafer with boron creates a high concentration of holes, yielding a $p^{+}$ substrate. **(Correct)**\n- **Option B:** Light doping with boron produces a lightly doped $p$ (or $p^{-}$) substrate, not a $p^{+}$ substrate.\n- **Options C and D:** Arsenic is a pentavalent (Group V) donor impurity, which produces an $n$-type ($n^{+}$ or $n$) substrate, not a $p^{+}$ substrate.\n\nTherefore, the correct answer is **Option A (A silicon wafer heavily doped with boron is a $p^{+}$ substrate)**.",
+        "images": []
       }
     },
     "ec:2008:q15": {
@@ -1290,8 +1293,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Matrix Exponential via Cayley-Hamilton Theorem",
+        "markdown": "**Concept / Governing Principle:**\nFor any $2 \\times 2$ matrix $P$ with distinct eigenvalues $\\lambda_1$ and $\\lambda_2$, the Cayley-Hamilton theorem allows any analytic function $f(P)$ (such as $e^P$) to be expressed as a linear combination of $I$ and $P$:\n$$e^{P} = \\alpha_0 I + \\alpha_1 P$$\nwhere $e^{\\lambda_i} = \\alpha_0 + \\alpha_1 \\lambda_i$ for each eigenvalue $\\lambda_i$.\n\n**Given Data:**\n$$P = \\begin{bmatrix} 0 & 1 \\\\ -2 & -3 \\end{bmatrix}$$\n\n**Step-by-Step Derivation:**\n1. **Find the eigenvalues of $P$:**\n$$\\det(\\lambda I - P) = \\det \\begin{bmatrix} \\lambda & -1 \\\\ 2 & \\lambda + 3 \\end{bmatrix} = \\lambda(\\lambda + 3) + 2 = \\lambda^2 + 3\\lambda + 2 = (\\lambda + 1)(\\lambda + 2) = 0$$\nHence, the eigenvalues are $\\lambda_1 = -1$ and $\\lambda_2 = -2$.\n\n2. **Solve for $\\alpha_0$ and $\\alpha_1$:**\n$$e^{-1} = \\alpha_0 - \\alpha_1$$\n$$e^{-2} = \\alpha_0 - 2\\alpha_1$$\nSubtracting the second equation from the first:\n$$\\alpha_1 = e^{-1} - e^{-2}$$\nSubstituting back:\n$$\\alpha_0 = e^{-1} + \\alpha_1 = 2e^{-1} - e^{-2}$$\n\n3. **Compute $e^{P}$:**\n$$e^{P} = (2e^{-1} - e^{-2})\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} + (e^{-1} - e^{-2})\\begin{bmatrix} 0 & 1 \\\\ -2 & -3 \\end{bmatrix}$$\n$$e^{P} = \\begin{bmatrix} 2e^{-1} - e^{-2} & e^{-1} - e^{-2} \\\\ -2e^{-1} + 2e^{-2} & (2e^{-1} - e^{-2}) - 3(e^{-1} - e^{-2}) \\end{bmatrix} = \\begin{bmatrix} 2e^{-1} - e^{-2} & e^{-1} - e^{-2} \\\\ -2e^{-1} + 2e^{-2} & -e^{-1} + 2e^{-2} \\end{bmatrix}$$\n\nTherefore, the correct answer is **Option D**.",
+        "images": []
       }
     },
     "ec:2008:q28": {
@@ -1650,7 +1654,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "B",
+        "answer": "A",
         "tolerance": null,
         "source": "official_key"
       },
@@ -1671,8 +1675,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Classification of Systems: Linearity and Time-Invariance",
+        "markdown": "### Concept / Governing Principle\nCheck superposition (linearity) and shift invariance (time-invariance) for each system:\n1. **$R_1: y(t) = t^2 x(t)$:** Scaling/adding $x_1, x_2$ obeys superposition (**linear**), while the explicit $t^2$ coefficient varies with time (**time-varying**) $\\to$ **$P_1$**.\n2. **$R_2: y(t) = t|x(t)|$:** Nonlinear due to $|\\cdot|$ and time-varying due to $t$.\n3. **$R_3: y(t) = |x(t)|$:** No explicit time dependence (**time-invariant**), but $|-x(t)| = |x(t)| \\neq -|x(t)|$ (**nonlinear**) $\\to$ **$P_2$**.\n4. **$R_4: y(t) = x(t - 5)$:** Pure time shift (**linear and time-invariant**) $\\to$ **$P_3$**.\n\nMatching gives $P_1\\text{-}R_1,\\ P_2\\text{-}R_3,\\ P_3\\text{-}R_4$.\n\nTherefore, the correct answer is **Option A ($P_1-R_1, P_2-R_3, P_3-R_4$)**.",
+        "images": []
       }
     },
     "ec:2008:q36": {
@@ -1764,8 +1769,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Periodic Autocorrelation and DFT Power Spectrum",
+        "markdown": "**Concept / Governing Principle:**\nFor a real-valued periodic sequence $x(n)$ with period $N$, the normalized periodic DFT (Discrete Fourier Series) pair is:\n$$X(k) = \\frac{1}{N} \\sum_{n=0}^{N-1} x(n) e^{-j\\frac{2\\pi}{N}kn}$$\nBy the circular correlation theorem, the DFT of the periodic autocorrelation $y(n)$ equals the squared magnitude of $X(k)$.\n\n**Given Data:**\n$$y(n) = \\frac{1}{N} \\sum_{r=0}^{N-1} x(r) x(n+r)$$\nwhere $x(n)$ is real-valued and periodic with period $N$.\n\n**Step-by-Step Derivation:**\n1. Take the normalized $N$-point DFT of $y(n)$:\n$$Y(k) = \\frac{1}{N} \\sum_{n=0}^{N-1} y(n) e^{-j\\frac{2\\pi}{N}kn} = \\frac{1}{N} \\sum_{n=0}^{N-1} \\left[ \\frac{1}{N} \\sum_{r=0}^{N-1} x(r) x(n+r) \\right] e^{-j\\frac{2\\pi}{N}kn}$$\n\n2. Interchange the order of summation:\n$$Y(k) = \\frac{1}{N} \\sum_{r=0}^{N-1} x(r) \\left[ \\frac{1}{N} \\sum_{n=0}^{N-1} x(n+r) e^{-j\\frac{2\\pi}{N}kn} \\right]$$\n\n3. Let $m = n + r$ (so $n = m - r$). Using the periodicity of $x(m)$ and $e^{-j\\frac{2\\pi}{N}km}$ over period $N$:\n$$\\frac{1}{N} \\sum_{n=0}^{N-1} x(n+r) e^{-j\\frac{2\\pi}{N}kn} = e^{j\\frac{2\\pi}{N}kr} \\left[ \\frac{1}{N} \\sum_{m=0}^{N-1} x(m) e^{-j\\frac{2\\pi}{N}km} \\right] = e^{j\\frac{2\\pi}{N}kr} X(k)$$\n\n4. Substitute back into $Y(k)$ and use $x(r) = x^*(r)$ (since $x(r)$ is real):\n$$Y(k) = X(k) \\left[ \\frac{1}{N} \\sum_{r=0}^{N-1} x^*(r) e^{-j\\frac{2\\pi}{N}kr} \\right]^* = X(k) X^*(k) = |X(k)|^2$$\n\nTherefore, the correct answer is **Option A ($|X(k)|^{2}$)**.",
+        "images": []
       }
     },
     "ec:2008:q38": {
@@ -2388,8 +2394,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "Analog Circuits - Multivibrators and 555 Timer",
-        "markdown": "$V_{C}$ varies between 3V to 5V.\n\nTherefore, the correct answer is **A**."
+        "concept": "IC 555 Timer Astable Multivibrator Thresholds",
+        "markdown": "**Concept / Governing Principle:**\nIn an IC 555 timer with supply $V_{CC} = 9\\text{ V}$, the internal voltage divider sets the upper comparator (Threshold, Pin 6) reference at $\\frac{2}{3}V_{CC} = 6\\text{ V}$ and the lower comparator (Trigger, Pin 2) reference at $\\frac{1}{3}V_{CC} = 3\\text{ V}$.\n\n**Given Data:**\n- Supply voltage: $V_{CC} = 9\\text{ V}$\n- Upper resistor (between $9\\text{ V}$ and Pin 6): $R_A = 30\\text{ k}\\Omega$\n- Middle resistor (between Pin 6 and Pin 2 / capacitor): $R_B = 10\\text{ k}\\Omega$\n- Discharge resistor (between capacitor and Pin 7): $R_C = 12\\text{ k}\\Omega$\n\n**Step-by-Step Derivation:**\n1. **Lower limit of $V_C$:**\nPin 2 (Trigger) is connected directly across the capacitor $V_C$. When the capacitor discharges and $V_C$ drops to the lower comparator threshold:\n$$V_{C,\\min} = \\frac{1}{3}V_{CC} = \\frac{9}{3} = 3\\text{ V}$$\nAt this point, the internal flip-flop sets, turning OFF the discharge transistor (Pin 7 open-circuited), and the capacitor begins charging toward $9\\text{ V}$ through $R_A + R_B = 40\\text{ k}\\Omega$.\n\n2. **Upper limit of $V_C$:**\nDuring charging (Pin 7 open), neglecting comparator input bias currents, the voltage at Pin 6 (Threshold) is related to $V_C$ by voltage division across $R_A$ and $R_B$:\n$$V_6 = V_C + \\frac{R_B}{R_A + R_B}(9 - V_C) = V_C + \\frac{10}{30 + 10}(9 - V_C) = \\frac{3}{4}V_C + 2.25\\text{ V}$$\nThe upper comparator resets the flip-flop (turning ON Pin 7 to discharge the capacitor) when $V_6$ reaches $\\frac{2}{3}V_{CC} = 6\\text{ V}$:\n$$\\frac{3}{4}V_{C,\\max} + 2.25 = 6 \\implies \\frac{3}{4}V_{C,\\max} = 3.75 \\implies V_{C,\\max} = 5\\text{ V}$$\n\n3. **Verify steady-state oscillation:**\nWhen Pin 7 turns ON (grounded), the capacitor discharges toward $9\\text{ V} \\times \\frac{12\\text{ k}\\Omega}{40\\text{ k}\\Omega + 12\\text{ k}\\Omega} \\approx 2.08\\text{ V} < 3\\text{ V}$, ensuring $V_C$ reliably reaches $3\\text{ V}$ on each cycle.\n\nThus, $V_C$ oscillates between $3\\text{ V}$ and $5\\text{ V}$.\n\nTherefore, the correct answer is **Option A (3 V to 5 V)**.",
+        "images": []
       }
     },
     "ec:2008:q51": {
@@ -2545,7 +2552,7 @@
       "question_number": 54,
       "solution_link": null,
       "year": "gateec-2008-set1",
-      "type": "MCQ",
+      "type": "MTA",
       "marks": 1,
       "question": "The logic function implemented by the following circuit at the terminal OUT is<br><img src=\"/question-images/ec/2008/ec-2008-29de254714.webp\"/>",
       "options": [
@@ -2555,8 +2562,8 @@
         "P AND Q"
       ],
       "answer_meta": {
-        "type": "MCQ",
-        "answer": "D",
+        "type": "MTA",
+        "answer": "MTA",
         "tolerance": null,
         "source": "official_key"
       },
@@ -2577,8 +2584,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "CMOS Logic Gate Analysis (NAND + Inverter, MTA)",
+        "markdown": "### Concept / Governing Principle\nA standard two-stage CMOS **AND** gate consists of a 2-input NAND gate (parallel PMOS pull-up, series NMOS pull-down) followed by a CMOS inverter.\n\n### Why This Question Is Marks to All (MTA)\n- **Intended exam answer (Option D: `P AND Q`):** With $P, Q$ driving a NAND stage whose output drives the third-stage inverter, $\\text{Out} = \\overline{\\overline{P \\cdot Q}} = P \\cdot Q$.\n- **Diagram defect:** In the printed schematic, the first two PMOS transistors are drawn in series rather than parallel, and the internal node feeding the third-stage gates is connected only to the NMOS side rather than the pull-up drain, leaving the internal/output nodes ill-defined for $P=0$ or $Q=0$.\n\nTherefore, **Marks to All (MTA)** applies due to the misdrawn schematic (intended logic: **Option D (`P AND Q`)**).",
+        "images": []
       }
     },
     "ec:2008:q55": {
@@ -2622,8 +2630,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Zener Breakdown and Quantum Mechanical Tunneling",
+        "markdown": "**Concept / Governing Principle:**\nZener breakdown occurs in heavily doped reverse-biased $p$-$n$ junctions due to band-to-band quantum mechanical tunneling across a very narrow depletion region.\n\n**Evaluation of Statements:**\n- **Statement S2:** In quantum mechanics, the tunneling transmission probability through a potential barrier of width $W$ decays exponentially as $T \\propto \\exp(-2\\kappa W)$. Hence, a very narrow energy barrier is required for significant quantum tunneling to occur. **S2 is true.**\n- **Statement S1:** For the Zener effect to occur, the depletion width must be sufficiently narrow (typically $< 10\\text{ nm}$) to produce an electric field of $\\sim 10^6\\text{ V/cm}$. This requires **heavy doping** on both sides of the junction ($p^+$-$n^+$), rather than merely an abrupt junction. A lightly doped abrupt junction has a wide depletion region and undergoes avalanche breakdown instead of Zener breakdown, while a heavily doped linearly graded junction can still exhibit Zener breakdown. **S1 is false.**\n\nTherefore, only S2 is true.\n\nTherefore, the correct answer is **Option A (Only S2 is true)**.",
+        "images": []
       }
     },
     "ec:2008:q56": {
@@ -2838,7 +2847,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "A",
+        "answer": "C",
         "tolerance": null,
         "source": "official_key"
       },
@@ -2859,8 +2868,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Gated NOR D-Latch Timing Analysis",
+        "markdown": "### Concept / Governing Principle\nIn the given circuit, `CLK` feeds two 2-input **NOR** gates (active when `CLK = 0`) driving a cross-coupled NOR SR latch.\n\n### Step-by-Step Trace\n1. **Initially (`CLK = 1`, `D = 0`):** Because `CLK = 1`, both input NOR gates output `0`, holding the SR latch in its previous state.\n2. **At `CLK` transition $1 \\to 0$ (with `D = 0`):** Now `CLK = 0`, so the top NOR gate (inputs `D = 0`, `CLK = 0`) outputs `1`, resetting $\\overline{Q} = 0$ and forcing **$Q = 1$**.\n3. **When `D` transitions $0 \\to 1$ (while `CLK = 0`):** The top NOR gate outputs `0` while the bottom NOR gate (inputs $\\overline{D} = 0$, `CLK = 0`) outputs `1`, forcing **$Q = 0$**.\n\nTherefore, the correct answer is **Option C (Q goes to 1 at the CLK transition and goes to 0 when D goes to 1)**.",
+        "images": []
       }
     },
     "ec:2008:q61": {
@@ -3027,7 +3037,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "C",
+        "answer": "D",
         "tolerance": null,
         "source": "official_key"
       },
@@ -3048,8 +3058,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Single-Mode Cut-Off Condition ($V$-Number) in Step-Index Optical Fibre",
+        "markdown": "### Concept / Governing Principle\nFor a step-index optical fibre, single-mode propagation requires the normalized frequency ($V$-number) to remain below the cut-off value $2.405$:\n$$V = \\frac{2\\pi a}{\\lambda}\\,\\text{NA} < 2.405$$\n\n### Option Evaluation (Starting Close to $2.405$)\n- **Option A ($a/2,\\ \\lambda/2$):** $V' = V$ (preserved).\n- **Option B ($2a,\\ 2\\lambda$):** $V' = V$ (preserved).\n- **Option C ($a/2,\\ 2\\lambda$):** $V' = V/4 < 2.405$ (preserved).\n- **Option D ($2a,\\ \\lambda/2$):** $V' = 4V \\gg 2.405$ — single-mode operation is **not preserved**.\n\nTherefore, the correct answer is **Option D (radius is doubled and operating wavelength is halved)**.",
+        "images": []
       }
     },
     "ec:2008:q65": {

@@ -1,0 +1,653 @@
+{
+  "chunkId": "CHUNK-TECH-ME-03",
+  "branch": "me",
+  "year": "all",
+  "section": "tech",
+  "generatedAt": "2026-12-07T10:16:28.982Z",
+  "count": 22,
+  "offset": 0,
+  "totalMatchingInBacklog": 22,
+  "remainingAfterSlice": 0,
+  "questions": [
+    {
+      "uid": "me:2001:q9",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 9,
+      "title": "GATE ME 2001 | Set 1 | Question: 9",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "ME Core Engineering",
+      "subtopic": "ME Core Engineering",
+      "officialAnswer": "C",
+      "questionHtml": "Bars AB and BC, each of negligible mass, support load P as shown in the figure. In this arrangement,  <br><img src=\"/question-images/me/2001/me-2001-8b644c65ec.webp\">",
+      "options": [
+        "bar AB is subjected to bending but bar BC is not subjected to bending ",
+        "bar AB is not subjected to bending but bar BC is subjected to bending",
+        "neither bar AB nor bar BC is subjected to bending ",
+        "both bars AB and BC are subjected to bending "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Two-Force Members in Pin-Jointed Trusses",
+        "markdown": "**Concept / Governing Principle:**\nIn a planar pin-jointed truss, a member of negligible weight that is connected by frictionless pins at both ends and carries no intermediate transverse loads is a **two-force member**.\n\n**Given Data:**\n- Bars $AB$ and $BC$ have negligible mass.\n- Both bars are pin-connected at the wall ($A$ and $C$) and joined by a pin at $B$, where a vertical downward load $P$ is applied.\n- No transverse loads act along the length of either bar.\n\n**Method / Equations:**\nFor a two-force member in static equilibrium, the resultant forces at the two end pins must be equal in magnitude, opposite in direction, and collinear along the axis of the member:\n$$\\sum M = 0 \\implies \\text{Shear force } V = 0, \\quad \\text{Bending moment } M = 0$$\n\n**Step-by-Step Derivation:**\n1. Consider bar $BC$: forces act only at pins $B$ and $C$. Equilibrium requires the internal force in $BC$ to be purely axial (tension), with zero shear and zero bending moment.\n2. Consider bar $AB$: forces act only at pins $A$ and $B$. Equilibrium requires the internal force in $AB$ to be purely axial (compression), with zero shear and zero bending moment.\n3. At joint $B$, the vertical load $P$ is balanced entirely by the vertical component of the axial tension in $BC$, while the horizontal component of tension in $BC$ is balanced by the axial compression in $AB$.\n\n**Option Evaluation:**\nSince both bars carry purely axial loads, neither bar experiences bending.\n\nTherefore, the correct answer is **Option C (neither bar AB nor bar BC is subjected to bending)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q10",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 10,
+      "title": "GATE ME 2001 | Set 1 | Question: 10",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Strength of Materials",
+      "subtopic": "Bending of Beams",
+      "officialAnswer": "C",
+      "questionHtml": "The area moment of inertia of a square of size 1 unit about its diagonal is  ",
+      "options": [
+        "$\\frac{1}{3}$",
+        "$\\frac{1}{4}$",
+        "$\\frac{1}{12}$",
+        "$\\frac{1}{6}$"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Area Moment of Inertia and Principal Axes of a Square",
+        "markdown": "**Concept / Governing Principle:**\nThe area moment of inertia of a planar cross-section about any centroidal axis rotated by angle $\\theta$ is given by the transformation equation (or Mohr's circle of inertia).\n\n**Given Data:**\n- Shape: Square of side $a = 1\\text{ unit}$.\n- Axis of interest: Diagonal of the square (a centroidal axis at $\\theta = 45^\\circ$ to the sides).\n\n**Method / Equations:**\nFor a square of side $a$ about centroidal axes $x$ and $y$ parallel to the sides:\n$$I_x = I_y = \\frac{a^4}{12}, \\qquad I_{xy} = 0$$\nThe moment of inertia about an axis rotated by $\\theta$ is:\n$$I_u = \\frac{I_x + I_y}{2} + \\frac{I_x - I_y}{2}\\cos 2\\theta - I_{xy}\\sin 2\\theta$$\n\n**Step-by-Step Derivation:**\n1. Substitute $a = 1\\text{ unit}$:\n   $$I_x = I_y = \\frac{1^4}{12} = \\frac{1}{12}\\text{ unit}^4$$\n2. By symmetry of the square about the $x$ and $y$ axes, the product of inertia is $I_{xy} = 0$.\n3. Because $I_x = I_y$ and $I_{xy} = 0$, Mohr's circle reduces to a single point, so the moment of inertia about *any* centroidal axis (including the diagonal at $\\theta = 45^\\circ$) is:\n   $$I_{\\text{diag}} = I_u = \\frac{\\frac{1}{12} + \\frac{1}{12}}{2} + 0 - 0 = \\frac{1}{12}\\text{ unit}^4$$\n   *(Alternatively, using the perpendicular axis theorem, $J = I_x + I_y = \\frac{1}{6}$, and by symmetry $I_{\\text{diag},1} = I_{\\text{diag},2} = \\frac{J}{2} = \\frac{1}{12}$.)*\n\n**Option Evaluation:**\nMatching with the given choices gives $\\frac{1}{12}$.\n\nTherefore, the correct answer is **Option C ($\\frac{1}{12}$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q11",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 11,
+      "title": "GATE ME 2001 | Set 1 | Question: 11",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Theory of Machine",
+      "subtopic": "Flywheel",
+      "officialAnswer": "A",
+      "questionHtml": "Which of the following statement is correct? ",
+      "options": [
+        " Flywheel reduces speed fluctuations during a cycle for a constant load, but flywheel does not control the mean speed of the engine if the load changes. ",
+        "Flywheel does not reduce speed fluctuation during a cycle for a constant load, but flywheel does not control the mean speed of the engine if the load changes. ",
+        "Governor controls speed fluctuations during a cycle for a constant load, but governor does not control the mean speed of the engine if the load changes. ",
+        "Governor controls speed fluctuations during a cycle for a constant load, and governor also control the mean speed of the engine if the load changes."
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Comparison of Flywheel and Governor Functions",
+        "markdown": "**Concept / Governing Principle:**\nA **flywheel** and a **governor** perform distinct speed-control functions in an engine:\n- A **flywheel** acts as an energy reservoir (using rotational inertia $\\frac{1}{2}I\\omega^2$) to absorb excess energy when driving torque exceeds load torque and release energy when load torque exceeds driving torque within a single thermodynamic cycle.\n- A **governor** regulates the fuel or working-fluid supply in response to sustained changes in external load to maintain a nearly constant mean engine speed over multiple cycles.\n\n**Step-by-Step Evaluation of Statements:**\n1. **Flywheel behaviour:** For a constant mean load, cyclic torque variations cause speed fluctuations during each cycle; the flywheel reduces these cyclic fluctuations. However, if the external load changes permanently, a flywheel cannot alter the fuel input and therefore cannot control the mean speed.\n2. **Governor behaviour:** A governor responds to changes in mean speed caused by load variations and adjusts the fuel supply to restore the mean speed. It does not act fast enough to suppress cyclic speed fluctuations within a single cycle.\n\n**Option Evaluation:**\n- **Option A** accurately states both that the flywheel reduces cyclic speed fluctuations for a constant load and that it does not control mean speed when the load changes.\n- **Option B** incorrectly claims the flywheel does not reduce cyclic speed fluctuations.\n- **Options C and D** incorrectly attribute cyclic speed-fluctuation control to the governor.\n\nTherefore, the correct answer is **Option A (Flywheel reduces speed fluctuations during a cycle for a constant load, but flywheel does not control the mean speed of the engine if the load changes.)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q12",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 12,
+      "title": "GATE ME 2001 | Set 1 | Question: 12",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Fluid Mechanics",
+      "subtopic": "Viscous, Turbulent Flow and Boundary Layer Theory",
+      "officialAnswer": "A",
+      "questionHtml": "The SI unit of kinematic viscosity (v) is ",
+      "options": [
+        "$m^{2}/sec$",
+        "$kg/(m-sec)$",
+        "$m/sec^{2}$",
+        "$m^{3}/sec^{2}$"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Definition and SI Units of Kinematic Viscosity",
+        "markdown": "**Concept / Governing Principle:**\n**Kinematic viscosity** ($\\nu$) is defined as the ratio of a fluid's dynamic (absolute) viscosity ($\\mu$) to its mass density ($\\rho$).\n\n**Method / Equations:**\n$$\\nu = \\frac{\\mu}{\\rho}$$\n\n**Step-by-Step Derivation:**\n1. From Newton's law of viscosity, $\\tau = \\mu \\frac{du}{dy}$, the SI unit of dynamic viscosity $\\mu$ is:\n   $$[\\mu] = \\frac{\\text{N}/\\text{m}^2}{(\\text{m}/\\text{s})/\\text{m}} = \\frac{\\text{N}\\cdot\\text{s}}{\\text{m}^2} = \\frac{(\\text{kg}\\cdot\\text{m}/\\text{s}^2)\\cdot\\text{s}}{\\text{m}^2} = \\frac{\\text{kg}}{\\text{m}\\cdot\\text{s}}$$\n2. The SI unit of density $\\rho$ is:\n   $$[\\rho] = \\frac{\\text{kg}}{\\text{m}^3}$$\n3. Dividing $[\\mu]$ by $[\\rho]$ gives the SI unit of kinematic viscosity $\\nu$:\n   $$[\\nu] = \\frac{\\text{kg}/(\\text{m}\\cdot\\text{s})}{\\text{kg}/\\text{m}^3} = \\frac{\\text{m}^2}{\\text{s}}$$\n\n**Option Evaluation:**\n- **Option A** ($m^2/sec$) is the SI unit of kinematic viscosity.\n- **Option B** ($kg/(m\\text{-}sec)$) is the SI unit of dynamic viscosity $\\mu$.\n- **Options C and D** do not correspond to viscosity.\n\nTherefore, the correct answer is **Option A ($m^{2}/sec$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q14",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 14,
+      "title": "GATE ME 2001 | Set 1 | Question: 14",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Fluid Mechanics",
+      "subtopic": "Fluid Kinematics",
+      "officialAnswer": "B",
+      "questionHtml": "A gas having a negative Joule-Thompson coefficient ($\\mu \\lt 0$ ), when throttled, will ",
+      "options": [
+        " become cooler ",
+        "become warmer   ",
+        "remain at the same temperature ",
+        " either be cooler or warmer depending on the type of gas "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Joule-Thomson Coefficient and Isenthalpic Throttling",
+        "markdown": "**Concept / Governing Principle:**\nThrottling is an **isenthalpic** ($h = \\text{constant}$) expansion process in which a fluid flows through a restriction (such as a valve or porous plug), resulting in a pressure drop ($dP < 0$).\n\n**Method / Equations:**\nThe **Joule-Thomson coefficient** ($\\mu$) measures the rate of change of temperature with respect to pressure at constant enthalpy:\n$$\\mu = \\left(\\frac{\\partial T}{\\partial P}\\right)_h$$\nFor a small pressure drop $dP$, the temperature change is:\n$$dT = \\mu \\, dP$$\n\n**Step-by-Step Derivation:**\n1. During any throttling process, pressure always decreases, so $dP < 0$.\n2. We are given that the gas has a negative Joule-Thomson coefficient: $\\mu < 0$.\n3. Evaluating the sign of the temperature change:\n   $$dT = \\underbrace{\\mu}_{(<\\,0)} \\cdot \\underbrace{dP}_{(<\\,0)} > 0$$\n4. Since $dT > 0$, the temperature of the gas increases upon throttling, meaning the gas becomes warmer.\n\n**Option Evaluation:**\nA positive temperature change corresponds to the gas becoming warmer.\n\nTherefore, the correct answer is **Option B (become warmer)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q16",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 16,
+      "title": "GATE ME 2001 | Set 1 | Question: 16",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Thermodynamics",
+      "subtopic": "Power System",
+      "officialAnswer": "A",
+      "questionHtml": "The Rateau turbine belongs to the category of ",
+      "options": [
+        "pressure compounded turbine ",
+        " reaction turbine   ",
+        "velocity compounded turbine",
+        "radial flow turbine "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Compounding of Steam Turbines (Rateau Turbine)",
+        "markdown": "**Concept / Governing Principle:**\nCompounding in impulse steam turbines is used to reduce rotor speed to practical limits by dividing the total pressure drop or velocity drop across multiple stages.\n\n**Method / Classification:**\n- **Pressure-compounded impulse turbine (Rateau turbine):** Consists of a series of simple impulse stages arranged in sequence. Each stage has a set of fixed nozzles followed by a ring of moving blades. The total pressure drop is divided into smaller drops across each nozzle ring, while the pressure remains constant across each moving blade row.\n- **Velocity-compounded impulse turbine (Curtis turbine):** The entire pressure drop occurs in a single set of nozzles, and the resulting high-velocity steam passes through multiple rows of moving blades separated by fixed guide blades.\n- **Reaction turbine (Parsons turbine):** Pressure drops continuously across both fixed and moving blades.\n\n**Option Evaluation:**\nBy definition, the Rateau turbine is a multi-stage **pressure compounded impulse turbine**.\n\nTherefore, the correct answer is **Option A (pressure compounded turbine)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q21",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 21,
+      "title": "GATE ME 2001 | Set 1 | Question: 21",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Manufacturing Engineering",
+      "subtopic": "Machining and Machine Tool Operation",
+      "officialAnswer": "D",
+      "questionHtml": "In ECM, the material removal is due to ",
+      "options": [
+        " corrosion ",
+        "erosion",
+        "fusion",
+        "ion displacement"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Material Removal Mechanism in Electrochemical Machining (ECM)",
+        "markdown": "**Concept / Governing Principle:**\n**Electrochemical Machining (ECM)** is a non-traditional machining process based on **Faraday's laws of electrolysis**, operating as the reverse of electroplating.\n\n**Method / Mechanism:**\n- The workpiece is connected as the **anode** ($+$) and the shaped tool as the **cathode** ($-$), separated by a small gap through which an electrolyte is pumped at high velocity.\n- When a DC potential is applied across the gap, metal atoms at the anode workpiece surface lose electrons and dissolve into the electrolyte as positive metal ions (anodic dissolution / **ion displacement**):\n  $$M \\rightarrow M^{n+} + n e^-$$\n- The high-velocity electrolyte flushes away the dissolved ions and reaction products (hydroxides) before they can plate onto the cathode tool.\n\n**Option Evaluation:**\n- **Corrosion** is an uncontrolled chemical/electrochemical degradation.\n- **Erosion** involves mechanical wear by abrasive particles or fluid impact.\n- **Fusion** involves melting (e.g., thermal processes).\n- **Ion displacement** (anodic dissolution) is the exact physical mechanism of material removal in ECM.\n\nTherefore, the correct answer is **Option D (ion displacement)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q22",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 22,
+      "title": "GATE ME 2001 | Set 1 | Question: 22",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Manufacturing Engineering",
+      "subtopic": "Joining-Welding",
+      "officialAnswer": "C",
+      "questionHtml": "Two plates of the same metal having equal thickness are to be butt welded with electric arc. When the plate thickness changes, welding is achieved by ",
+      "options": [
+        "adjusting the current ",
+        "adjusting the duration of current ",
+        "changing the electrode size ",
+        "changing the electrode coating "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Arc Welding Parameters and Electrode Selection",
+        "markdown": "**Concept / Governing Principle:**\nIn electric arc butt welding of plates of the same metal, increasing the plate thickness requires higher heat input and a greater filler metal deposition rate to achieve full penetration and proper joint fill.\n\n**Method / Analysis:**\n- In manual/shielded metal arc welding (SMAW), the **electrode size (diameter)** is selected primarily based on the thickness of the plates being welded.\n- A thicker plate requires a larger-diameter electrode, which in turn carries a higher welding current (within the electrode's rated current range) and provides a higher deposition rate without overheating or melting the electrode prematurely.\n- Conversely, thin plates require smaller-diameter electrodes to avoid burn-through.\n\n**Option Evaluation:**\nChanging plate thickness in arc butt welding is primarily accommodated by **changing the electrode size** (diameter) to match the required heat input and deposition rate.\n\nTherefore, the correct answer is **Option C (changing the electrode size)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q23",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 23,
+      "title": "GATE ME 2001 | Set 1 | Question: 23",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Manufacturing Engineering",
+      "subtopic": "Metrology and Inspection",
+      "officialAnswer": "B",
+      "questionHtml": "Allowance in limits and fits refers to ",
+      "options": [
+        " maximum clearance between shaft and hole   ",
+        " minimum clearance between shaft and hole  ",
+        "difference between maximum and minimum size of hole ",
+        "difference between maximum and minimum size of shaft "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Definitions in Limits, Fits, and Tolerances",
+        "markdown": "**Concept / Governing Principle:**\nIn engineering metrology (limits and fits), **allowance** specifies the intentional tightness or looseness between two mating parts (a shaft and a hole) at their extreme material conditions.\n\n**Method / Equations:**\n- **Allowance** is defined as the difference between the **Maximum Material Condition (MMC)** of the hole and the **Maximum Material Condition (MMC)** of the shaft:\n  $$\\text{Allowance} = D_{\\min} - d_{\\max}$$\n  where $D_{\\min}$ is the lower limit (minimum size) of the hole and $d_{\\max}$ is the upper limit (maximum size) of the shaft.\n- For a clearance fit, $D_{\\min} - d_{\\max} > 0$, which represents the **minimum clearance** between the shaft and the hole.\n- For an interference fit, $D_{\\min} - d_{\\max} < 0$, which represents the maximum interference.\n\n**Option Evaluation:**\n- **Option A** (maximum clearance) is $D_{\\max} - d_{\\min}$.\n- **Option B** (minimum clearance between shaft and hole) matches the definition of positive allowance ($D_{\\min} - d_{\\max}$).\n- **Options C and D** define the **tolerance** of the hole and the tolerance of the shaft, respectively.\n\nTherefore, the correct answer is **Option B (minimum clearance between shaft and hole)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q24",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 24,
+      "title": "GATE ME 2001 | Set 1 | Question: 24",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Industrial Engineering",
+      "subtopic": "Production Planning and Control",
+      "officialAnswer": "D",
+      "questionHtml": "Production flow analysis (PFA) is a method of identifying part families that uses data from ",
+      "options": [
+        "engineering drawings ",
+        "production schedule ",
+        "bill of materials ",
+        " route sheets "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Group Technology — Production Flow Analysis (PFA)",
+        "markdown": "### Concept / Governing Principle\n**Production Flow Analysis (PFA)**, introduced by John L. Burbidge, is a Group Technology (GT) technique used to form part families and machine cells by analyzing the manufacturing routing of components rather than their geometric design features.\n\n### Step-by-Step Analysis\n1. PFA constructs a **machine–component incidence matrix** showing which machines each part visits and in what sequence.\n2. This operational sequence data (list of machines, operations, and tools required to manufacture each part) is recorded directly on **route sheets** (operation process sheets).\n3. By clustering the matrix (e.g., via Rank Order Clustering), parts with similar machine routings are grouped into part families and machines into cells.\n\n### Option Evaluation\n- **Option A (engineering drawings):** Used for visual/coding classification (geometry), not PFA routing.\n- **Option B (production schedule):** Specifies timing and quantities, not machine routing.\n- **Option C (bill of materials):** Lists raw materials and sub-assemblies, not operation sequences.\n- **Option D (route sheets):** Directly provides the machine-sequence data required for PFA.\n\nTherefore, the correct answer is **Option D (route sheets)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q25",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 25,
+      "title": "GATE ME 2001 | Set 1 | Question: 25",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Industrial Engineering",
+      "subtopic": "Production Planning and Control",
+      "officialAnswer": "D",
+      "questionHtml": "When using a simple moving average to forecast demand, one would ",
+      "options": [
+        "give equal weight to all demand data ",
+        " assign more weight to the recent demand data ",
+        "include new demand data in the average without discarding the earlier data ",
+        "include new demand data in the average after discarding some of the earlier demand data "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Simple Moving Average Forecasting Method",
+        "markdown": "**Concept / Governing Principle:**\nThe **$N$-period Simple Moving Average (SMA)** is a time-series forecasting technique that estimates the next period's demand as the unweighted arithmetic mean of the most recent $N$ actual demand observations.\n\n**Method / Equations:**\nFor a window of $N$ periods, the forecast for period $t+1$ is:\n$$F_{t+1} = \\frac{D_t + D_{t-1} + \\dots + D_{t-N+1}}{N}$$\nWhen the next actual demand $D_{t+1}$ is observed, the updated forecast $F_{t+2}$ becomes:\n$$F_{t+2} = \\frac{D_{t+1} + D_t + \\dots + D_{t-N+2}}{N}$$\n\n**Step-by-Step Analysis:**\n1. To keep the sample size fixed at $N$ periods, each time a new demand data point ($D_{t+1}$) is added to the average, the oldest data point in the window ($D_{t-N+1}$) must be discarded.\n2. Equal weight ($1/N$) is given only to the $N$ data points inside the moving window, not to *all* historical demand data (Option A describes a cumulative average, and Option C describes adding without discarding).\n3. Assigning more weight to recent data (Option B) describes a weighted moving average or exponential smoothing.\n\n**Option Evaluation:**\n**Option D** accurately describes the sliding-window update of a simple moving average.\n\nTherefore, the correct answer is **Option D (include new demand data in the average after discarding some of the earlier demand data)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q26",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 26,
+      "title": "GATE ME 2001 | Set 1 | Question: 26",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Engineering Mathematics (ME)",
+      "subtopic": "Calculus",
+      "officialAnswer": "A",
+      "questionHtml": "The minimum point of the function $f(x)=(x^{3}/3)-x$\r\n is at",
+      "options": [
+        "x = 1 ",
+        " x = -1 ",
+        "x = 0 ",
+        "$x=\\frac{1}{\\sqrt{3}}$"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Local extrema of a single-variable function using first and second derivative tests.",
+        "markdown": "**Concept / Governing Principle:**\nFor a twice-differentiable function $f(x)$, stationary points occur where $f'(x) = 0$. A stationary point $x_0$ is a local minimum if $f''(x_0) > 0$ and a local maximum if $f''(x_0) < 0$.\n\n**Given Data:**\n$$f(x) = \\frac{x^3}{3} - x$$\n\n**Step-by-Step Derivation:**\n1. Compute the first derivative and set it to zero to find stationary points:\n$$f'(x) = \\frac{d}{dx}\\left(\\frac{x^3}{3} - x\\right) = x^2 - 1 = 0$$\n$$x^2 = 1 \\implies x = 1 \\text{ or } x = -1$$\n\n2. Compute the second derivative:\n$$f''(x) = 2x$$\n\n3. Evaluate $f''(x)$ at each stationary point:\n- At $x = 1$: $f''(1) = 2(1) = 2 > 0$ (local minimum).\n- At $x = -1$: $f''(-1) = 2(-1) = -2 < 0$ (local maximum).\n\n**Option Evaluation:**\n- **Option A ($x = 1$):** Satisfies $f'(1) = 0$ and $f''(1) > 0$, so it is the minimum point.\n- **Option B ($x = -1$):** Corresponds to the local maximum.\n- **Option C ($x = 0$):** $f'(0) = -1 \\neq 0$, not a stationary point.\n- **Option D ($x = 1/\\sqrt{3}$):** $f'(1/\\sqrt{3}) = -2/3 \\neq 0$, not a stationary point.\n\nTherefore, the correct answer is **Option A (x = 1)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q28",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 28,
+      "title": "GATE ME 2001 | Set 1 | Question: 28",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Engineering Mathematics (ME)",
+      "subtopic": "Probability and Statistics",
+      "officialAnswer": "D",
+      "questionHtml": "An unbiased coin is tossed three times. The probability that the head turns up in exactly two cases is ",
+      "options": [
+        "$\\frac{1}{9}$",
+        "$\\frac{1}{8}$",
+        "$\\frac{2}{3}$",
+        "$\\frac{3}{8}$"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Binomial probability distribution for independent Bernoulli trials.",
+        "markdown": "**Concept / Governing Principle:**\nFor $n$ independent tosses of an unbiased coin, the probability of obtaining exactly $k$ heads is governed by the binomial distribution:\n$$P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k}$$\n\n**Given Data:**\n- Number of tosses, $n = 3$\n- Probability of head in a single toss, $p = \\frac{1}{2}$\n- Number of heads required, $k = 2$\n\n**Step-by-Step Derivation:**\nSubstitute the values into the binomial formula:\n$$P(X = 2) = \\binom{3}{2} \\left(\\frac{1}{2}\\right)^2 \\left(1 - \\frac{1}{2}\\right)^{3 - 2}$$\n$$P(X = 2) = 3 \\times \\frac{1}{4} \\times \\frac{1}{2} = \\frac{3}{8}$$\n\n(Alternatively, out of $2^3 = 8$ equally likely outcomes, the favorable outcomes with exactly 2 heads are $\\{HHT, HTH, THH\\}$, giving $3/8$.)\n\n**Option Evaluation:**\n- **Option D ($\\frac{3}{8}$):** Matches the exact binomial probability.\n\nTherefore, the correct answer is **Option D ($\\frac{3}{8}$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q30",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 30,
+      "title": "GATE ME 2001 | Set 1 | Question: 30",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "ME Core Engineering",
+      "subtopic": "ME Core Engineering",
+      "officialAnswer": "B",
+      "questionHtml": "The maximum principal stress for the stress state shown in the figure is   <br><img src=\"/question-images/me/2001/me-2001-34c11bf643.webp\">",
+      "options": [
+        "$\\sigma$",
+        "$2\\sigma$",
+        "$3\\sigma$",
+        "$1.5\\sigma$"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Principal stresses in a 2D plane stress state.",
+        "markdown": "**Concept / Governing Principle:**\nFor a 2D state of stress with normal stresses $\\sigma_x$, $\\sigma_y$ and shear stress $\\tau_{xy}$, the principal stresses are given by:\n$$\\sigma_{1,2} = \\frac{\\sigma_x + \\sigma_y}{2} \\pm \\sqrt{\\left(\\frac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$$\n\n**Given Data (from diagram):**\n- Normal stress in $x$-direction: $\\sigma_x = \\sigma$ (tensile)\n- Normal stress in $y$-direction: $\\sigma_y = \\sigma$ (tensile)\n- In-plane shear stress: $\\tau_{xy} = \\sigma$\n\n**Step-by-Step Derivation:**\nSubstitute the given stresses into the maximum principal stress equation:\n$$\\sigma_1 = \\frac{\\sigma + \\sigma}{2} + \\sqrt{\\left(\\frac{\\sigma - \\sigma}{2}\\right)^2 + \\sigma^2}$$\n$$\\sigma_1 = \\sigma + \\sqrt{0 + \\sigma^2} = \\sigma + \\sigma = 2\\sigma$$\n\n**Option Evaluation:**\n- **Option B ($2\\sigma$):** Matches the calculated maximum principal stress.\n\nTherefore, the correct answer is **Option B ($2\\sigma$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q31",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 31,
+      "title": "GATE ME 2001 | Set 1 | Question: 31",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Theory of Machine",
+      "subtopic": "Gear and Gear Train",
+      "officialAnswer": "B",
+      "questionHtml": "The sun gear in the figure is driven clockwise at 100 rpm. The ring gear is held stationary. For the number of teeth shown on the gears, the arm rotates at  <br><img src=\"/question-images/me/2001/me-2001-9024159a96.webp\">",
+      "options": [
+        " 0 rpm ",
+        " 20 rpm ",
+        " 33.33 rpm ",
+        " 66.67 rpm "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Kinematics of an epicyclic (planetary) gear train.",
+        "markdown": "**Concept / Governing Principle:**\nIn a simple epicyclic gear train consisting of a sun gear ($S$), planet gear ($P$), ring gear ($R$), and carrier arm ($A$), the relative angular velocities satisfy:\n$$\\frac{N_R - N_A}{N_S - N_A} = -\\frac{T_S}{T_R}$$\nwhere the negative sign arises because the sun-planet mesh is external and the planet-ring mesh is internal.\n\n**Given Data (from text and diagram):**\n- Teeth on sun gear: $T_S = 20$\n- Teeth on planet gear: $T_P = 30$\n- Teeth on ring gear: $T_R = 80$ (consistent with $T_R = T_S + 2T_P = 20 + 60 = 80$)\n- Speed of sun gear: $N_S = 100\\text{ rpm}$ (clockwise, taken as positive)\n- Ring gear is stationary: $N_R = 0\\text{ rpm}$\n\n**Step-by-Step Derivation:**\nApply the epicyclic gear train relation:\n$$\\frac{0 - N_A}{100 - N_A} = -\\frac{20}{80} = -\\frac{1}{4}$$\nCross-multiplying:\n$$4 N_A = 100 - N_A$$\n$$5 N_A = 100 \\implies N_A = 20\\text{ rpm (clockwise)}$$\n\n**Option Evaluation:**\n- **Option B (20 rpm):** Matches the derived arm speed.\n\nTherefore, the correct answer is **Option B (20 rpm)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q32",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 32,
+      "title": "GATE ME 2001 | Set 1 | Question: 32",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "ME Core Engineering",
+      "subtopic": "ME Core Engineering",
+      "officialAnswer": "A",
+      "questionHtml": "For the loading on truss shown in the figure, the force in member CD is <br><img src=\"/question-images/me/2001/me-2001-3a7fc24bea.webp\">",
+      "options": [
+        "0 kN ",
+        " 1 kN ",
+        "$\\sqrt{2} kN$",
+        "$\\frac{1}{\\sqrt{2} }kN$"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Static equilibrium of a plane truss using method of sections / method of joints.",
+        "markdown": "**Concept / Governing Principle:**\nFor a statically determinate plane truss in equilibrium, the sum of vertical forces on any free-body section must be zero ($\\sum F_y = 0$).\n\n**Given Data (from diagram):**\n- Pin support at $A$ and roller support at $F$.\n- Bottom chord segments $AC = CE = EF = l$; vertical members $BC = DE = l$.\n- Diagonal $CD$ is inclined at $45^\\circ$ to the horizontal (since $CE = DE = l$).\n- Vertical downward point loads of $1\\text{ kN}$ act at joint $C$ and joint $E$.\n\n**Step-by-Step Derivation:**\n1. **Support Reactions:**\nBy symmetry of the truss geometry and loading, the total downward load of $1\\text{ kN} + 1\\text{ kN} = 2\\text{ kN}$ is shared equally by supports $A$ and $F$:\n$$R_{Ay} = R_{Fy} = 1\\text{ kN} \\text{ (upward)}, \\quad R_{Ax} = 0$$\n\n2. **Method of Sections:**\nPass a vertical section through members $BD$, $CD$, and $CE$ (between joints $C$ and $E$) and consider the equilibrium of the left portion:\n$$\\sum F_y = R_{Ay} - 1\\text{ kN} + F_{CD} \\sin 45^\\circ = 0$$\n$$1\\text{ kN} - 1\\text{ kN} + F_{CD} \\left(\\frac{1}{\\sqrt{2}}\\right) = 0$$\n$$F_{CD} = 0\\text{ kN}$$\n\n**Option Evaluation:**\n- **Option A (0 kN):** Matches the zero-force condition in member $CD$.\n\nTherefore, the correct answer is **Option A (0 kN)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q33",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 33,
+      "title": "GATE ME 2001 | Set 1 | Question: 33",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "ME Core Engineering",
+      "subtopic": "ME Core Engineering",
+      "officialAnswer": "A",
+      "questionHtml": "Bodies 1 and 2 shown in the figure have equal mass m. All surfaces are smooth. The value of force P required to prevent sliding of body 2 on body 1 is <br><img src=\"/question-images/me/2001/me-2001-21b27271ab.webp\">",
+      "options": [
+        "P = 2mg ",
+        "$p=\\sqrt{2} mg$",
+        "$p=2\\sqrt{2} mg$",
+        " P = mg "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Dynamics of Constrained Rigid Bodies on a Smooth Incline",
+        "markdown": "### Concept / Governing Principle\nFor two smooth bodies moving together without relative sliding under a horizontal driving force $P$, both bodies share the same horizontal acceleration $a$.\n\n### Given Data (from diagram)\n- Mass of body 1 (wedge): $m_1 = m$\n- Mass of body 2 (block on $45^\\circ$ incline of body 1): $m_2 = m$\n- Angle of incline: $\\theta = 45^\\circ$\n- All surfaces are smooth (frictionless).\n\n### Step-by-Step Derivation\n1. **System equation of motion:** Both bodies accelerate horizontally together with acceleration $a$, so the total mass accelerated by $P$ is $m_1 + m_2 = 2m$:\n   $$P = (m + m)a = 2ma$$\n2. **Free-body diagram of body 2 (non-inertial frame of body 1):**\n   - Downward weight component along the incline: $mg\\sin 45^\\circ$\n   - Horizontal pseudo-force $ma$ component up the incline: $ma\\cos 45^\\circ$\n3. **Condition for no sliding on the smooth $45^\\circ$ surface:**\n   $$ma\\cos 45^\\circ = mg\\sin 45^\\circ \\implies a = g\\tan 45^\\circ = g$$\n4. **Substitute $a = g$ into the system equation:**\n   $$P = 2m(g) = 2mg$$\n\n### Option Evaluation\n- **Option A ($P = 2mg$):** Correctly accounts for the total accelerated mass $2m$.\n- **Options B, C, D:** Do not match $P = 2mg$ (e.g., $mg$ accounts for only one body).\n\nTherefore, the correct answer is **Option A ($P = 2mg$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q35",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 35,
+      "title": "GATE ME 2001 | Set 1 | Question: 35",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "ME Core Engineering",
+      "subtopic": "ME Core Engineering",
+      "officialAnswer": "C",
+      "questionHtml": "Mass M slides in a frictionless slot in the horizontal direction and the bob of mass m is hinged to mass M at C, through a rigid massless rod. This system is released from rest with $\\theta =30^{\\circ}$. At the instant when $\\theta =0$, the velocities of m and M can be determined using the fact that, for the system (i.e., m and M together),  <br><img src=\"/question-images/me/2001/me-2001-4756feb10b.webp\">",
+      "options": [
+        "the linear momentum in x and y directions are conserved but the energy is not conserved ",
+        "the linear momentum in x and y directions are conserved and the energy is also conserved ",
+        "the linear momentum in x direction is conserved and the energy is also conserved ",
+        "the linear momentum in y direction is conserved and the energy is also conserved "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Conservation of linear momentum and mechanical energy for a constrained multi-body system.",
+        "markdown": "**Concept / Governing Principle:**\n- **Linear Momentum Conservation:** Linear momentum in a given direction is conserved if and only if the net external force on the system in that direction is zero ($\\sum F_{\\text{ext}, i} = 0$).\n- **Mechanical Energy Conservation:** Total mechanical energy is conserved if all non-conservative forces (such as friction) are absent and internal constraint forces do zero net work.\n\n**Given Data:**\n- System consists of block $M$ (sliding in a horizontal frictionless slot along the $x$-direction) and bob $m$ (connected via a rigid massless rod hinged at $C$).\n- Released from rest at $\\theta = 30^\\circ$.\n\n**Step-by-Step Derivation:**\n1. **$x$-direction momentum:** The slot is frictionless, so the normal reaction from the slot acts purely in the vertical ($y$) direction. Gravity also acts purely in the vertical ($y$) direction. Since there is no external force on the $(M+m)$ system in the horizontal ($x$) direction, linear momentum in the $x$-direction is conserved.\n2. **$y$-direction momentum:** External vertical forces (weights $Mg$, $mg$, and the varying normal reaction from the slot) act on the system, so linear momentum in the $y$-direction is **not** conserved.\n3. **Mechanical energy:** All contacts are frictionless and the rod is rigid (the tension/compression is an internal constraint force that does zero net work). Only conservative gravitational force does work, so total mechanical energy is conserved.\n\n**Option Evaluation:**\n- **Option C:** Correctly states that linear momentum in the $x$-direction is conserved and energy is also conserved.\n\nTherefore, the correct answer is **Option C (the linear momentum in x direction is conserved and the energy is also conserved)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q37",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 37,
+      "title": "GATE ME 2001 | Set 1 | Question: 37",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Thermodynamics",
+      "subtopic": "IC Engine",
+      "officialAnswer": "C",
+      "questionHtml": "A single-acting two-stage compressor with complete intercooling delivers air at 16 bar. Assuming an intake state of 1 bar at $15^{\\circ}C$\n, the pressure ratio per stage is ",
+      "options": [
+        "16",
+        "8",
+        "4",
+        "2"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Optimal pressure ratio per stage in a multi-stage reciprocating air compressor with complete intercooling.",
+        "markdown": "**Concept / Governing Principle:**\nFor minimum compression work in a two-stage compressor with complete intercooling (returning air to the intake temperature $T_1$ between stages), the intermediate pressure $P_i$ is the geometric mean of the intake pressure $P_1$ and delivery pressure $P_3$, resulting in equal pressure ratios across both stages:\n$$r_p = \\frac{P_i}{P_1} = \\frac{P_3}{P_i} = \\sqrt{\\frac{P_3}{P_1}}$$\n\n**Given Data:**\n- Intake pressure, $P_1 = 1\\text{ bar}$\n- Delivery pressure, $P_3 = 16\\text{ bar}$\n- Number of stages, $n = 2$ (with complete intercooling)\n\n**Step-by-Step Derivation:**\nCalculate the pressure ratio per stage:\n$$r_p = \\left(\\frac{P_3}{P_1}\\right)^{1/2} = \\sqrt{\\frac{16\\text{ bar}}{1\\text{ bar}}} = \\sqrt{16} = 4$$\n\n**Option Evaluation:**\n- **Option C (4):** Matches the optimal per-stage pressure ratio.\n\nTherefore, the correct answer is **Option C (4)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q44",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 44,
+      "title": "GATE ME 2001 | Set 1 | Question: 44",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Manufacturing Engineering",
+      "subtopic": "Casting Process",
+      "officialAnswer": "A",
+      "questionHtml": "The height of the down-sprue is 175 mm and its cross-sectional area at the base is 200 $mm^{2}$. The cross-sectional area of the horizontal runner is also 200 $mm^{2}$. Assuming no losses, indicate the correct choice for the time (in seconds) required to fill a mold cavity of volume $10^{6} mm^{3}$. (Use g = 10 $m/s^{2}$). ",
+      "options": [
+        "2.67",
+        "8.45",
+        "26.72",
+        "84.5"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Gating system design and mold filling time using Torricelli's theorem.",
+        "markdown": "**Concept / Governing Principle:**\nAssuming no frictional losses, the velocity of molten metal at the base of a down-sprue of height $h$ is given by Torricelli's theorem:\n$$v = \\sqrt{2gh}$$\nThe volume flow rate is $Q = A v$, and the mold filling time is $t = \\frac{V}{Q}$.\n\n**Given Data:**\n- Height of down-sprue, $h = 175\\text{ mm} = 0.175\\text{ m}$\n- Cross-sectional area at sprue base (and runner), $A = 200\\text{ mm}^2 = 200 \\times 10^{-6}\\text{ m}^2$\n- Volume of mold cavity, $V = 10^6\\text{ mm}^3 = 10^{-3}\\text{ m}^3$\n- Acceleration due to gravity, $g = 10\\text{ m/s}^2$\n\n**Step-by-Step Derivation:**\n1. Calculate the velocity at the base of the down-sprue:\n$$v = \\sqrt{2 \\times 10 \\times 0.175} = \\sqrt{3.5} \\approx 1.8708\\text{ m/s}$$\n\n2. Calculate the volumetric flow rate $Q$:\n$$Q = A v = (200 \\times 10^{-6}\\text{ m}^2)(1.8708\\text{ m/s}) = 3.7417 \\times 10^{-4}\\text{ m}^3/\\text{s}$$\n\n3. Calculate the time required to fill the mold cavity:\n$$t = \\frac{V}{Q} = \\frac{10^{-3}\\text{ m}^3}{3.7417 \\times 10^{-4}\\text{ m}^3/\\text{s}} \\approx 2.6726\\text{ s} \\approx 2.67\\text{ s}$$\n\n**Option Evaluation:**\n- **Option A (2.67):** Matches the calculated mold filling time in seconds.\n\nTherefore, the correct answer is **Option A (2.67)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q45",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 45,
+      "title": "GATE ME 2001 | Set 1 | Question: 45",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "ME Core Engineering",
+      "subtopic": "ME Core Engineering",
+      "officialAnswer": "B",
+      "questionHtml": "For rigid perfectly plastic work material, negligible interface friction and no redundant work, the theoretically maximum possible reduction in the wire drawing operation is ",
+      "options": [
+        "0.36",
+        "0.63",
+        "1",
+        "2.72"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Theoretical maximum reduction in ideal wire drawing.",
+        "markdown": "**Concept / Governing Principle:**\nFor a rigid-perfectly plastic material (yield stress $\\sigma_0$) under ideal wire drawing conditions (zero friction and no redundant work), the drawing stress $\\sigma_d$ required to achieve an area reduction from $A_0$ to $A_f$ is:\n$$\\sigma_d = \\sigma_0 \\ln\\left(\\frac{A_0}{A_f}\\right) = \\sigma_0 \\ln\\left(\\frac{1}{1 - r}\\right)$$\nwhere $r = \\frac{A_0 - A_f}{A_0}$ is the fractional reduction in cross-sectional area.\n\n**Step-by-Step Derivation:**\nThe limiting (maximum) reduction occurs when the drawing stress at the die exit reaches the uniaxial yield stress of the drawn wire ($\\sigma_d = \\sigma_0$), beyond which the wire yields/necking occurs outside the die:\n$$\\sigma_0 = \\sigma_0 \\ln\\left(\\frac{1}{1 - r_{\\max}}\\right)$$\n$$\\ln\\left(\\frac{1}{1 - r_{\\max}}\\right) = 1 \\implies \\frac{1}{1 - r_{\\max}} = e$$\n$$1 - r_{\\max} = \\frac{1}{e} \\approx 0.3679$$\n$$r_{\\max} = 1 - \\frac{1}{e} \\approx 1 - 0.3679 = 0.6321 \\approx 0.63$$\n\n**Option Evaluation:**\n- **Option B (0.63):** Matches the theoretical maximum reduction $1 - 1/e$.\n\nTherefore, the correct answer is **Option B (0.63)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q50",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 50,
+      "title": "GATE ME 2001 | Set 1 | Question: 50",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Manufacturing Engineering",
+      "subtopic": "Computer Integrated Manufacturing",
+      "officialAnswer": "B",
+      "questionHtml": "In an NC machining operation, the tool has to be moved from point (5,4) to point (7,2) along a circular path with center at (5,2). Before starting the operation, the tool is at (5,4). The correct G and M code for this motion is",
+      "options": [
+        "N010 G03 X7.0 Y2.0 I5.0 J2.0 ",
+        "N010 G02 X7.0 Y2.0 I5.0 J2.0 ",
+        "N010 G01 X7.0 Y2.0 I5.0 J2.0 ",
+        "N010 G00 X7.0 Y2.0 I5.0 J2.0 "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "CNC part programming using G-codes for circular interpolation.",
+        "markdown": "**Concept / Governing Principle:**\nIn CNC/NC G-code programming:\n- `G00`: Rapid positioning\n- `G01`: Linear interpolation\n- `G02`: Circular interpolation in the **clockwise (CW)** direction\n- `G03`: Circular interpolation in the **counterclockwise (CCW)** direction\n\n**Given Data:**\n- Start point: $(X_1, Y_1) = (5, 4)$\n- End point: $(X_2, Y_2) = (7, 2)$\n- Circle center: $(I, J) = (5, 2)$\n\n**Step-by-Step Derivation:**\n1. Determine the radius from the center $(5, 2)$:\n   - To start point $(5, 4)$: vector is $(0, +2)$, which lies at $90^\\circ$ (12 o'clock position) relative to the center.\n   - To end point $(7, 2)$: vector is $(+2, 0)$, which lies at $0^\\circ$ (3 o'clock position) relative to the center.\n2. Moving along the circular arc from the 12 o'clock position $(5, 4)$ to the 3 o'clock position $(7, 2)$ is a **clockwise (CW)** motion.\n3. Therefore, the required preparatory function is `G02`, followed by the target coordinates `X7.0 Y2.0` and center coordinates `I5.0 J2.0`:\n   `N010 G02 X7.0 Y2.0 I5.0 J2.0`\n\n**Option Evaluation:**\n- **Option A (`G03`):** Specifies counterclockwise motion, which is incorrect.\n- **Option B (`G02`):** Correctly specifies clockwise circular interpolation to `(7, 2)` with center `(5, 2)`.\n- **Option C (`G01`):** Specifies linear interpolation.\n- **Option D (`G00`):** Specifies rapid positioning.\n\nTherefore, the correct answer is **Option B (N010 G02 X7.0 Y2.0 I5.0 J2.0)**.",
+        "images": []
+      }
+    }
+  ],
+  "chunkStatus": "COMPLETED",
+  "completedAt": "2026-12-07T10:19:33.855Z"
+}

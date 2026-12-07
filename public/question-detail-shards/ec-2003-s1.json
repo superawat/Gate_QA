@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-29T15:22:16.416Z",
+  "generatedAt": "2026-12-07T10:28:06.557Z",
   "shardKey": "ec-2003-s1",
   "yearSetKey": "ec-2003-s1",
   "yearSetIdentity": "ec:2003:set-1",
@@ -290,8 +290,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Extrinsic Semiconductors and Donor Impurities",
+        "markdown": "### Concept / Governing Principle\nSilicon (Si) belongs to Group IV (14) of the periodic table and has four valence electrons. To obtain an **n-type** semiconductor (where electrons are the majority carriers), silicon is doped with a **pentavalent** (Group V / 15) donor impurity that contributes an extra conduction electron per impurity atom.\n\n### Option Evaluation\n- **Option A (Germanium):** Group IV element (tetravalent); isoelectronic with silicon, does not create n-type doping.\n- **Option B (Aluminium):** Group III element (trivalent acceptor); produces **p-type** silicon.\n- **Option C (Boron):** Group III element (trivalent acceptor); produces **p-type** silicon.\n- **Option D (Phosphorus):** Group V element (pentavalent donor); donates free electrons to produce **n-type** silicon.\n\nTherefore, the correct answer is **Option D (Phosphorus)**.",
+        "images": []
       }
     },
     "ec:2003:q7": {
@@ -335,8 +336,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Energy Bandgap of Semiconductors",
+        "markdown": "### Concept / Governing Principle\nThe energy bandgap $E_g$ is the energy difference between the bottom of the conduction band ($E_C$) and the top of the valence band ($E_V$). For semiconductors, $E_g$ decreases slightly with increasing temperature.\n\n### Standard Value at Room Temperature ($T = 300\\text{ K}$)\nFor **silicon (Si)** at $300\\text{ K}$:\n$$E_g \\approx 1.1\\text{ eV} \\quad (\\text{more precisely } 1.12\\text{ eV})$$\nFor comparison, Germanium (Ge) has $E_g \\approx 0.67\\text{ eV}$ and Gallium Arsenide (GaAs) has $E_g \\approx 1.42\\text{ eV}$ at $300\\text{ K}$.\n\n### Option Evaluation\n- **Option A ($1.36\\text{ eV}$):** Incorrect (closer to GaAs).\n- **Option B ($1.10\\text{ eV}$):** Matches the standard bandgap of silicon at $300\\text{ K}$.\n- **Option C ($0.80\\text{ eV}$):** Incorrect.\n- **Option D ($0.67\\text{ eV}$):** Corresponds to Germanium, not Silicon.\n\nTherefore, the correct answer is **Option B (1.10 eV)**.",
+        "images": []
       }
     },
     "ec:2003:q8": {
@@ -428,8 +430,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Operating Bias Conditions of Tunnel Diode and Avalanche Photodiode",
+        "markdown": "### Concept / Governing Principle\nSpecial-purpose semiconductor diodes are biased in specific regions to exploit their distinct physical mechanisms:\n\n1. **Tunnel Diode ($X$):**\n   A tunnel diode is a heavily doped $p\\text{-}n$ junction whose useful negative differential resistance (NDR) region occurs under **forward bias** (between the peak voltage $V_p$ and valley voltage $V_v$), due to quantum mechanical tunneling of carriers.\n\n2. **Avalanche Photodiode (APD) ($Y$):**\n   An APD is a photodetector operated under **reverse bias** (just below the avalanche breakdown voltage) so that a high electric field in the depletion region accelerates photogenerated carriers and produces internal current gain via impact ionization.\n\n### Option Evaluation\n- $X$ = **forward**, $Y$ = **reverse**.\n- Only **Option C** correctly matches both bias conditions.\n\nTherefore, the correct answer is **Option C (X: forward, Y: reverse)**.",
+        "images": []
       }
     },
     "ec:2003:q10": {
@@ -521,8 +524,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Input Resistance of BJT Amplifier Configurations (CB, CC, CE)",
+        "markdown": "### Concept / Governing Principle\nThe small-signal input resistance $R_{in}$ of a Bipolar Junction Transistor (BJT) amplifier depends strongly on which terminal is common to both input and output:\n\n1. **Common Base (CB):**\n   The input is applied at the emitter, which looks into the forward-biased base-emitter junction:\n   $$R_{in,\\text{CB}} \\approx r_e = \\frac{V_T}{I_E}$$\n   Since $r_e$ is typically a few tens of ohms, CB has **Low (LO)** input resistance.\n\n2. **Common Emitter (CE):**\n   The input is applied at the base with the emitter grounded:\n   $$R_{in,\\text{CE}} \\approx r_\\pi = \\beta r_e$$\n   Typically on the order of a few $\\text{k}\\Omega$, so CE has **Moderate (MO)** input resistance.\n\n3. **Common Collector (CC / Emitter Follower):**\n   The input is applied at the base with load resistance $R_L$ at the emitter:\n   $$R_{in,\\text{CC}} \\approx r_\\pi + (\\beta + 1)R_L$$\n   Because $R_L$ is multiplied by $(\\beta + 1)$, $R_{in,\\text{CC}}$ is typically tens to hundreds of $\\text{k}\\Omega$, giving **High (HI)** input resistance.\n\n### Option Evaluation\nMatching the configurations from the diagram gives **CB - LO, CC - HI, CE - MO**, which is **Option B**.\n\nTherefore, the correct answer is **Option B (CB - LO, CC - HI, CE -MO)**.",
+        "images": []
       }
     },
     "ec:2003:q12": {
@@ -689,7 +693,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "B",
+        "answer": "A",
         "tolerance": null,
         "source": "official_key"
       },
@@ -710,8 +714,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "High-Frequency Gain Roll-Off in Transistor Amplifiers",
+        "markdown": "### Concept / Governing Principle\nAcross the frequency spectrum of an RC-coupled transistor amplifier:\n- **Low-frequency roll-off** is caused by series **coupling** and shunt **bypass capacitors**, whose reactances $1/(\\omega C)$ become large at low $\\omega$.\n- **High-frequency roll-off** is caused by **internal (parasitic) junction/oxide capacitances** of the transistor ($C_{\\pi}, C_{\\mu}$ in BJTs; $C_{gs}, C_{gd}$ in FETs) acting as shunt paths that short out the signal at high $\\omega$.\n\nTherefore, the correct answer is **Option A (the internal capacitances of the device)**.",
+        "images": []
       }
     },
     "ec:2003:q16": {
@@ -806,8 +811,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "Digital Circuits - ADC and DAC",
-        "markdown": "$2^{n}-1=2^{8}-1=255$\n\nTherefore, the correct answer is **C**."
+        "concept": "Flash Analog-to-Digital Converter (ADC) Architecture",
+        "markdown": "### Concept / Governing Principle\nAn $n$-bit flash (parallel) ADC uses a resistive voltage divider ladder to generate $2^n - 1$ distinct reference voltage levels and compares the analog input voltage simultaneously against all of them using $2^n - 1$ comparators.\n\n### Given Data\nNumber of bits, $n = 8$.\n\n### Step-by-Step Calculation\n$$\\text{Minimum number of comparators} = 2^n - 1$$\nSubstituting $n = 8$:\n$$\\text{Number of comparators} = 2^8 - 1 = 256 - 1 = 255$$\n\n### Option Evaluation\n- **Option A ($8$):** Incorrect.\n- **Option B ($63$):** Corresponds to a 6-bit flash ADC ($2^6 - 1 = 63$).\n- **Option C ($255$):** Matches $2^8 - 1 = 255$.\n- **Option D ($256$):** Equals $2^8$ (number of quantization levels, one more than the required comparators).\n\nTherefore, the correct answer is **Option C ($255$)**.",
+        "images": []
       }
     },
     "ec:2003:q18": {
@@ -851,8 +857,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Output Stage Configurations of 74-Series TTL Logic Gates",
+        "markdown": "### Concept / Governing Principle\nThe standard 74-series Transistor-Transistor Logic (TTL) family employs two standard BJT output stage topologies depending on the gate type:\n\n1. **Totem-Pole Output:**\n   Uses an active pull-up transistor (above a diode and output pull-down transistor) to provide low output impedance in both HIGH and LOW states, enabling fast switching and good capacitive drive (e.g., 7400, 7404).\n\n2. **Open-Collector Output:**\n   Omits the active pull-up transistor and leaves the collector of the output pull-down BJT open, requiring an external pull-up resistor. This supports wired-AND logic and interfacing with higher-voltage loads (e.g., 7401, 7405).\n\n### Option Evaluation\n- **Option B** correctly identifies that 74-series TTL gates use either a totem-pole or an open-collector output configuration.\n- **Options A, C, and D** do not accurately describe the standard 74-series TTL output stages.\n\nTherefore, the correct answer is **Option B (either totem pole or open collector configuration)**.",
+        "images": []
       }
     },
     "ec:2003:q19": {
@@ -1486,7 +1493,7 @@
       "question_number": 32,
       "solution_link": null,
       "year": "gateec-2003-set1",
-      "type": "MCQ",
+      "type": "MTA",
       "marks": 1,
       "question": "The current flowing through the resistance R in the circuit in the figure has the form $P\\cos 4t$ where P is <br><img src=\"/question-images/ec/2003/ec-2003-1f6975ea2c.webp\"/>",
       "options": [
@@ -1496,8 +1503,8 @@
         "$-(0.192+j0.144)$"
       ],
       "answer_meta": {
-        "type": "MCQ",
-        "answer": "A",
+        "type": "MTA",
+        "answer": "MTA",
         "tolerance": null,
         "source": "official_key"
       },
@@ -1518,8 +1525,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Magnetically Coupled AC Circuit Analysis (MTA)",
+        "markdown": "### Concept / Governing Principle\nIn an AC circuit with two magnetically coupled inductors of self-inductances $L_1, L_2$ and mutual inductance $M$, KVL in the phasor domain requires:\n$$\\mathbf{V}_1 = j\\omega L_1 \\mathbf{I}_1 \\pm j\\omega M \\mathbf{I}_2, \\qquad \\mathbf{V}_2 = j\\omega L_2 \\mathbf{I}_2 \\pm j\\omega M \\mathbf{I}_1$$\nwhere the sign of $\\pm j\\omega M$ is determined by the **dot convention**.\n\n### Why This Question Is Marks to All (MTA)\nIn the official GATE EC 2003 figure, only $M = 0.75\\text{ H}$ is labeled—the **self-inductances $L_1, L_2$ and winding dot polarities are omitted**, making the coupled-loop equations underdetermined. (Additionally, writing $i_R(t) = P\\cos 4t$ with a complex phasor $P$ conflates phasor and time-domain notation.)\n\nTherefore, **Marks to All (MTA)** applies because $L_1, L_2$, and dot polarities are missing from the circuit.",
+        "images": []
       }
     },
     "ec:2003:q33": {
@@ -1803,8 +1811,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Electrical Conductivity and Resistance of a Semiconductor Bar",
+        "markdown": "### Concept & Governing Principle\nThe electrical conductivity $\\sigma$ of an n-type semiconductor (where majority carrier concentration $n \\gg p$) is governed by the drift of electrons:\n$$\\sigma = n q \\mu_n$$\nThe resistance $R$ of a uniform bar of length $L$ and cross-sectional area $A$ is given by:\n$$R = \\rho \\frac{L}{A} = \\frac{L}{\\sigma A}$$\n\n### Given Data\n- Length of the silicon bar, $L = 0.1\\text{ cm} = 10^{-3}\\text{ m}$\n- Cross-sectional area, $A = 100\\ \\mu\\text{m}^2 = 100 \\times (10^{-6}\\text{ m})^2 = 10^{-10}\\text{ m}^2$\n- Majority carrier concentration, $n = 5 \\times 10^{20}\\text{ m}^{-3}$ (note: the question stem prints $/\\text{m}^2$ as a typographical error for $/\\text{m}^3$)\n- Electron mobility, $\\mu_n = 0.13\\text{ m}^2/\\text{V}\\cdot\\text{s}$\n- Electronic charge, $q = 1.6 \\times 10^{-19}\\text{ C}$\n\n### Step-by-Step Derivation\n1. **Calculate conductivity ($\\sigma$):**\n   $$\\sigma = (5 \\times 10^{20}\\text{ m}^{-3})(1.6 \\times 10^{-19}\\text{ C})(0.13\\text{ m}^2/\\text{V}\\cdot\\text{s}) = 10.4\\text{ S/m}$$\n\n2. **Calculate resistance ($R$):**\n   $$R = \\frac{L}{\\sigma A} = \\frac{10^{-3}\\text{ m}}{(10.4\\text{ S/m})(10^{-10}\\text{ m}^2)} = \\frac{10^7}{10.4}\\ \\Omega \\approx 0.9615 \\times 10^6\\ \\Omega \\approx 10^6\\ \\Omega$$\n\n### Option Evaluation\nComparing with the given choices, $0.9615 \\times 10^6\\ \\Omega$ rounds to $10^6\\ \\Omega$, which matches **Option A**.\n\nTherefore, the correct answer is **Option A ($10^{6}$ Ohm)**.",
+        "images": []
       }
     },
     "ec:2003:q39": {
@@ -1823,7 +1832,7 @@
         "zero",
         "$-112$ $A/cm^{2}$",
         "$+1120$ $A/cm^{2}$",
-        "$-1112$ $A/cm^{2}$"
+        "$-1120$ $A/cm^{2}$"
       ],
       "answer_meta": {
         "type": "MCQ",
@@ -1848,8 +1857,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Electron Diffusion Current Density in n-Type Silicon",
+        "markdown": "### Concept / Governing Principle\nWith zero electric field ($\\mathcal{E} = 0$), the electron current density is purely due to diffusion:\n$$J_n = q D_n \\frac{dn}{dx}$$\n\n### Given Data\n- $n(0) = 10^{17}\\text{ cm}^{-3}$, $n(2\\ \\mu\\text{m}) = 6 \\times 10^{16}\\text{ cm}^{-3}$, $\\Delta x = 2\\ \\mu\\text{m} = 2 \\times 10^{-4}\\text{ cm}$\n- $q = 1.6 \\times 10^{-19}\\text{ C}$, $D_n = 35\\text{ cm}^2/\\text{s}$\n\n### Step-by-Step Derivation\n1. Concentration gradient:\n   $$\\frac{dn}{dx} = \\frac{6 \\times 10^{16} - 10^{17}}{2 \\times 10^{-4}} = -2 \\times 10^{20}\\text{ cm}^{-4}$$\n2. Diffusion current density:\n   $$J_n = (1.6 \\times 10^{-19})(35)(-2 \\times 10^{20}) = -1120\\text{ A/cm}^2$$\n\nTherefore, the correct answer is **Option D ($-1120$ $A/cm^{2}$)**.",
+        "images": []
       }
     },
     "ec:2003:q40": {
@@ -1893,8 +1903,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Operating Principles of Optoelectronic and Tunneling Diodes",
+        "markdown": "### Concept & Governing Principle\nEach specialized semiconductor device in Group 1 relies on a distinct physical mechanism listed in Group 2:\n- **LED (Light Emitting Diode):** Under forward bias, electrons and holes recombine radiatively across the bandgap via **spontaneous emission**, producing incoherent light.\n- **Avalanche Photodiode (APD):** Operated under high reverse bias near breakdown, photogenerated carriers undergo impact ionization, resulting in avalanche multiplication and internal **current gain**.\n- **Tunnel Diode:** Constructed with **heavy doping** ($p^+$ and $n^+$ degenerate regions) to create an extremely narrow depletion width ($\\sim 10\\text{ nm}$), allowing quantum-mechanical tunneling of carriers.\n- **LASER (Light Amplification by Stimulated Emission of Radiation):** Relies on population inversion and stimulated emission in an optical cavity to produce **coherent radiation**.\n\n### Matching Group 1 with Group 2\n- **P (LED)** $\\rightarrow$ **3 (Spontaneous emission)**\n- **Q (Avalanche photodiode)** $\\rightarrow$ **4 (Current gain)**\n- **R (Tunnel diode)** $\\rightarrow$ **1 (Heavy doping)**\n- **S (LASER)** $\\rightarrow$ **2 (Coherent radiation)**\n\n### Option Evaluation\nThe matching sequence `P - 3, Q - 4, R - 1, S - 2` corresponds to **Option C**.\n\nTherefore, the correct answer is **Option C (P - 3 Q - 4, R - 1, S - 2)**.",
+        "images": []
       }
     },
     "ec:2003:q41": {
@@ -2274,8 +2285,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Series Voltage Regulator Using Op-Amp, Zener Reference, and Pass Transistor",
+        "markdown": "### Concept & Governing Principle\nIn a series linear voltage regulator using an operational amplifier with negative feedback, the Zener diode establishes a fixed reference voltage at the non-inverting input ($V_+$). Due to virtual short at the input of an ideal op-amp, the inverting input voltage ($V_-$) tracks $V_+$. The pass transistor (emitter follower) provides current gain inside the feedback loop.\n\n### Given Data\n- Unregulated DC input voltage, $V_{\\text{in}} = 15\\text{ V}$\n- Zener breakdown voltage, $V_Z = 3\\text{ V}$\n- Feedback resistors: $R_f = 40\\text{ k}\\Omega$ (from output $V_o$ to $V_-$) and $R_1 = 20\\text{ k}\\Omega$ (from $V_-$ to ground)\n\n### Method & Equations\n1. Reference voltage at the non-inverting terminal:\n   $$V_+ = V_Z = 3\\text{ V}$$\n2. By virtual short of the ideal op-amp in negative feedback:\n   $$V_- = V_+ = 3\\text{ V}$$\n3. Applying the voltage divider rule at the inverting terminal:\n   $$V_- = V_o \\left(\\frac{R_1}{R_1 + R_f}\\right)$$\n\n### Step-by-Step Derivation\nSubstitute the given resistor values and $V_- = 3\\text{ V}$:\n$$3\\text{ V} = V_o \\left(\\frac{20\\text{ k}\\Omega}{20\\text{ k}\\Omega + 40\\text{ k}\\Omega}\\right) = V_o \\left(\\frac{20}{60}\\right) = \\frac{V_o}{3}$$\nSolving for the regulated output voltage $V_o$:\n$$V_o = 3 \\times 3\\text{ V} = 9\\text{ V}$$\nSince $V_{\\text{in}} = 15\\text{ V} > V_o + V_{BE} \\approx 9.7\\text{ V}$, the pass transistor and op-amp operate properly in the linear region.\n\n### Option Evaluation\nThe calculated regulated output voltage is $9\\text{ V}$, which matches **Option C**.\n\nTherefore, the correct answer is **Option C (9 V)**.",
+        "images": []
       }
     },
     "ec:2003:q49": {
@@ -2298,7 +2310,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "B",
+        "answer": "D",
         "tolerance": null,
         "source": "official_key"
       },
@@ -2319,8 +2331,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Small-Signal Equivalent Model of a JFET",
+        "markdown": "### Concept / Governing Principle\nIn the saturation (pinch-off) region, a JFET's drain current $i_d$ is controlled by the gate-source voltage $v_{gs}$ via the transconductance $g_m$ ($i_d = g_m v_{gs}$), while the reverse-biased gate draws negligible current ($i_g \\approx 0$).\n\nThus, the JFET acts as a **voltage-controlled current source (VCCS)**.\n\nTherefore, the correct answer is **Option D (Voltage controlled current source)**.",
+        "images": []
       }
     },
     "ec:2003:q50": {
@@ -2652,8 +2665,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Comparison of Digital IC Logic Families (DTL, TTL, ECL, CMOS)",
+        "markdown": "### Concept & Governing Principle\nDigital logic families differ in their switching mechanism, power dissipation, fan-out capability, and propagation delay:\n- **Fan-out:** DTL (Diode-Transistor Logic) has limited output current drive capability compared to TTL, ECL, and CMOS, giving it the **minimum fan-out** (typically $\\approx 8$).\n- **Power Consumption:** CMOS (Complementary MOS) draws negligible static current because one transistor in the complementary pair is always off in steady state, giving it the **minimum power consumption**.\n- **Propagation Delay:** ECL (Emitter-Coupled Logic) steers current between transistors without driving them into saturation, avoiding storage-time delay and achieving the **minimum propagation delay** (fastest switching).\n\n### Column Evaluation\nChecking the three rows against the four columns in the figure:\n1. **Fanout is minimum:** DTL (matches columns P and Q)\n2. **Power consumption is minimum:** CMOS (matches column Q)\n3. **Propagation delay is minimum:** ECL (matches column Q)\n\nOnly column **Q** correctly identifies `(DTL, CMOS, ECL)` across all three criteria.\n\nTherefore, the correct answer is **Option B (Q)**.",
+        "images": []
       }
     },
     "ec:2003:q57": {
@@ -3657,8 +3671,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Functional Blocks in Analog Communication Systems",
+        "markdown": "### Concept & Governing Principle\nEach circuit block in Group 1 performs a standard modulation, demodulation, or frequency-translation function in analog communication systems:\n- **Ring Modulator (P):** A double-balanced diode bridge multiplier that suppresses both the carrier and the modulating signal, producing a Double-Sideband Suppressed-Carrier signal (**6: Generation of DSB-SC**).\n- **VCO (Voltage Controlled Oscillator, Q):** An oscillator whose instantaneous output frequency varies linearly with the applied modulating control voltage, directly implementing frequency modulation (**5: Generation of FM**).\n- **Foster-Seeley Discriminator (R):** A phase-shift frequency discriminator circuit that converts FM frequency deviations into amplitude variations via a tuned transformer (**2: Demodulation of FM**).\n- **Mixer (S):** A nonlinear or multiplying stage that combines an input RF signal with a local oscillator signal to produce sum and difference frequencies for superheterodyne receivers (**3: Frequency conversion**).\n\n### Matching Summary\n- **P** $\\rightarrow$ **6**\n- **Q** $\\rightarrow$ **5**\n- **R** $\\rightarrow$ **2**\n- **S** $\\rightarrow$ **3**\n\n### Option Evaluation\nThe combination `P-6; Q-5; R-2; S-3` matches **Option B**.\n\nTherefore, the correct answer is **Option B (P-6; Q-5; R-2; S-3)**.",
+        "images": []
       }
     },
     "ec:2003:q78": {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:27.254Z",
+  "generatedAt": "2026-12-07T10:18:51.341Z",
   "shardKey": "me-2002-s1",
   "yearSetKey": "me-2002-s1",
   "yearSetIdentity": "me:2002:set-1",
@@ -50,8 +50,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Classical Probability — Sum of Two Fair Dice",
+        "markdown": "**Concept / Governing Principle:**\nFor an experiment with equally likely outcomes, the probability of an event $E$ is given by the ratio of the number of favourable outcomes to the total number of possible outcomes:\n$$P(E) = \\frac{n(E)}{n(S)}$$\n\n**Given Data:**\n- Two standard 6-sided dice are thrown simultaneously.\n- Target event $E$: The sum of the numbers on the two dice equals $8$.\n\n**Step-by-Step Derivation:**\n1. Total number of outcomes in the sample space $S$:\n   $$n(S) = 6 \\times 6 = 36$$\n2. Ordered pairs $(d_1, d_2)$ whose sum $d_1 + d_2 = 8$:\n   $$E = \\{(2, 6),\\ (3, 5),\\ (4, 4),\\ (5, 3),\\ (6, 2)\\}$$\n   Number of favourable outcomes: $n(E) = 5$.\n3. Probability of getting a sum of $8$:\n   $$P(E) = \\frac{5}{36}$$\n\n**Option Evaluation:**\n- **Option A ($\\frac{5}{36}$):** Matches the exact probability.\n- **Options B, C, D:** Do not match $\\frac{5}{36}$.\n\nTherefore, the correct answer is **Option A ($\\frac{5}{36}$)**.",
+        "images": []
       }
     },
     "me:2002:q2": {
@@ -119,7 +120,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "A",
+        "answer": "B",
         "tolerance": null,
         "source": "official_key"
       },
@@ -140,8 +141,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Statistical Regression Modeling — Prediction vs. Causation",
+        "markdown": "### Concept / Governing Principle\nA **regression model** expresses a dependent (response) variable $Y$ as a statistical function of an independent (predictor) variable $X$, typically $Y = f(X) + \\varepsilon$, to estimate or predict the conditional expectation $E[Y \\mid X]$.\n\n### Step-by-Step Evaluation\n1. **Prediction/Estimation:** Given a value of the predictor $X$, the fitted regression equation $\\hat{Y} = \\hat{f}(X)$ provides an estimate of $Y$.\n2. **Causation:** Statistical association or regression between $X$ and $Y$ **neither proves nor disproves** a causal relationship—correlation does not imply causation.\n3. **Exact determination:** Because of the random error/residual term $\\varepsilon$, $X$ does not *exactly* determine $Y$.\n\n### Option Evaluation\n- **Option A & D:** Incorrectly infer the presence or absence of causality from regression alone.\n- **Option B:** Correctly states that a value of $X$ may be used to estimate a value of $Y$.\n- **Option C:** Incorrect because real regression includes random error $\\varepsilon$.\n\nTherefore, the correct answer is **Option B (a value of X may be used to estimate a value of Y)**.",
+        "images": []
       }
     },
     "me:2002:q4": {
@@ -185,8 +187,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Work Study — Method Study and Principles of Motion Economy",
+        "markdown": "**Concept / Governing Principle:**\nWork Study comprises two complementary techniques: **Method Study** (systematic recording and critical examination of ways of doing work to make improvements) and **Work Measurement / Time Study** (establishing the time for a qualified worker to carry out a specified job at a defined level of performance).\n\n**Principles of Motion Economy:**\nDeveloped by Frank and Lillian Gilbreth, the principles of motion economy provide guidelines for:\n1. Use of the human body (e.g., simultaneous, symmetrical hand motions).\n2. Arrangement of the workplace (e.g., tools and materials in normal working area).\n3. Design of tools and equipment (e.g., combining tools, using jigs/fixtures).\n\n**Option Evaluation:**\n- **Option A (a method study on an operation):** Correct. Motion economy principles are directly applied during method study to eliminate wasteful motions and design an optimal work method.\n- **Option B (a time study on an operation):** Time study measures standard time after the method has already been standardized.\n- **Options C & D:** Financial appraisal and plant feasibility studies are economic/macro-level evaluations unrelated to micro-motion economy.\n\nTherefore, the correct answer is **Option A (a method study on an operation)**.",
+        "images": []
       }
     },
     "me:2002:q5": {
@@ -198,7 +201,7 @@
       "question_number": 5,
       "solution_link": null,
       "year": "gateme-2002-set1",
-      "type": "MCQ",
+      "type": "MTA",
       "marks": 1,
       "question": "The standard time of an operation while conducting a time study is ",
       "options": [
@@ -208,8 +211,8 @@
         "normal time x rating factor + allowances "
       ],
       "answer_meta": {
-        "type": "MCQ",
-        "answer": "C",
+        "type": "MTA",
+        "answer": "MTA",
         "tolerance": null,
         "source": "official_key"
       },
@@ -230,8 +233,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Work Measurement — Standard Time Formula (MTA)",
+        "markdown": "### Concept / Governing Principle\nIn stopwatch time study, **Standard Time** ($ST$) is determined from the observed cycle times, the worker's performance rating factor ($RF$), and relaxation/contingency allowances.\n\n### Governing Equations\n1. **Normal Time ($NT$):**\n   $$\\text{Normal Time} = \\text{Mean Observed Time} \\times \\text{Rating Factor}$$\n2. **Standard Time ($ST$):**\n   $$\\text{Standard Time} = \\text{Normal Time} + \\text{Allowances}$$\n   Substituting $NT$ gives the equivalent expanded form:\n   $$\\text{Standard Time} = (\\text{Mean Observed Time} \\times \\text{Rating Factor}) + \\text{Allowances}$$\n\n### Why This Question Is Marks to All (MTA)\n- **Option B** states `normal time + allowances`.\n- **Option C** states `mean observed time x rating factor + allowances`.\n- Because $\\text{Normal Time} \\equiv \\text{Mean Observed Time} \\times \\text{Rating Factor}$ by definition, **Option B and Option C are mathematically identical**, making both choices equally valid in a single-choice MCQ.\n- *(Options A and D are incorrect: Option A omits the rating factor, and Option D multiplies normal time by the rating factor a second time.)*\n\nTherefore, **Marks to All (MTA)** is awarded as both **Option B** and **Option C** are correct.",
+        "images": []
       }
     },
     "me:2002:q6": {
@@ -275,8 +279,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Work Sampling — Confidence Interval for a Proportion",
+        "markdown": "**Concept / Governing Principle:**\nIn work sampling, each observation is a Bernoulli trial (machine is either down or running). For a large sample size $n$, the sampling distribution of the sample proportion $p$ is approximately normal with standard error $\\sigma_p = \\sqrt{\\frac{p(1 - p)}{n}}$.\n\n**Given Data:**\n- Observed downtime proportion, $p = 20\\% = 0.20$\n- Proportion of uptime, $1 - p = 0.80$\n- Number of observations, $n = 100$\n- Confidence level $= 95\\%$ (in standard work sampling, $2\\sigma_p$ limits correspond to $\\approx 95\\%$ confidence; exact $z_{0.025} = 1.96 \\approx 2$)\n\n**Method / Equations:**\n$$\\sigma_p = \\sqrt{\\frac{p(1 - p)}{n}}$$\n$$\\text{Confidence Interval} = p \\pm z \\cdot \\sigma_p$$\n\n**Step-by-Step Derivation:**\n1. Calculate the standard error $\\sigma_p$:\n   $$\\sigma_p = \\sqrt{\\frac{0.20 \\times 0.80}{100}} = \\sqrt{\\frac{0.16}{100}} = \\sqrt{0.0016} = 0.04$$\n2. Compute the $95\\%$ ($2\\sigma$) confidence interval:\n   $$p \\pm 2\\sigma_p = 0.20 \\pm 2(0.04) = 0.20 \\pm 0.08 = (0.12,\\ 0.28)$$\n   (Using $z = 1.96$ gives $0.20 \\pm 0.0784 = (0.1216,\\ 0.2784)$, which rounds to $(0.12,\\ 0.28)$.)\n\n**Option Evaluation:**\n- **Option B ((0.12, 0.28)):** Matches the calculated confidence interval.\n\nTherefore, the correct answer is **Option B ((0.12, 0.28))**.",
+        "images": []
       }
     },
     "me:2002:q7": {
@@ -429,12 +434,12 @@
       "options": [
         " 4-bar mechanisms with 4 turning pairs ",
         "slider-crank mechanism ",
-        " shape mechanism ",
+        "shaper mechanism",
         " Scotch Yoke mechanism "
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "B",
+        "answer": "C",
         "tolerance": null,
         "source": "official_key"
       },
@@ -455,8 +460,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Kinematics of Mechanisms — Coriolis Component of Acceleration",
+        "markdown": "### Concept / Governing Principle\nThe **Coriolis component of acceleration**, $a_c = 2\\omega v_{\\text{rel}}$, arises whenever a link or slider has a relative sliding velocity $v_{\\text{rel}}$ along a guiding link that is simultaneously rotating with angular velocity $\\omega \\neq 0$.\n\n### Mechanism-by-Mechanism Check\n1. **4-bar mechanism with 4 turning pairs:** Contains only revolute joints (no sliding pairs), so $v_{\\text{rel}} = 0$ and Coriolis acceleration is absent.\n2. **Slider-crank mechanism:** The slider translates along a fixed stationary frame/guide ($\\omega_{\\text{guide}} = 0$), so Coriolis acceleration is absent.\n3. **Shaper mechanism (crank and slotted-lever quick-return mechanism):** A sliding block moves along the slotted lever while the slotted lever simultaneously oscillates/rotates ($\\omega \\neq 0$, $v_{\\text{rel}} \\neq 0$), producing a non-zero Coriolis acceleration.\n4. **Scotch Yoke mechanism:** The slotted yoke translates linearly along fixed guides without rotating ($\\omega_{\\text{guide}} = 0$), so Coriolis acceleration is absent.\n\nTherefore, the correct answer is **Option C (shaper mechanism)**.",
+        "images": []
       }
     },
     "me:2002:q11": {
@@ -500,8 +506,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Mechanical Properties of Materials — Stress-Strain Curve and Toughness",
+        "markdown": "**Concept / Governing Principle:**\nOn an engineering stress-strain ($\\sigma$–$\\varepsilon$) diagram obtained from a uniaxial tensile test up to fracture, the area under the curve represents the strain energy absorbed per unit volume.\n\n**Method / Equations:**\n- **Modulus of Toughness ($U_T$):** Total area under the stress-strain curve from zero strain up to the fracture strain $\\varepsilon_f$:\n  $$U_T = \\int_0^{\\varepsilon_f} \\sigma \\, d\\varepsilon$$\n  This measures the total energy per unit volume that the material can absorb before fracturing.\n\n**Option Evaluation:**\n- **Option A (ductility):** Measured by percentage elongation or percentage reduction in area at fracture, not the total area under the curve.\n- **Option B (ultimate strength):** The maximum stress (peak ordinate) on the engineering stress-strain curve.\n- **Option C (stiffness):** Measured by Young's modulus $E$, the slope of the initial linear elastic region.\n- **Option D (toughness):** Directly measured by the total area under the stress-strain curve up to failure.\n\nTherefore, the correct answer is **Option D (toughness)**.",
+        "images": []
       }
     },
     "me:2002:q12": {
@@ -545,8 +552,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Continuum Mechanics — Cauchy Stress Tensor in Three Dimensions",
+        "markdown": "**Concept / Governing Principle:**\nThe state of stress at a point in a three-dimensional continuum is represented by the $3 \\times 3$ Cauchy stress tensor:\n$$\\boldsymbol{\\sigma} = \\begin{bmatrix} \\sigma_{xx} & \\tau_{xy} & \\tau_{xz} \\\\ \\tau_{yx} & \\sigma_{yy} & \\tau_{yz} \\\\ \\tau_{zx} & \\tau_{zy} & \\sigma_{zz} \\end{bmatrix}$$\n\n**Step-by-Step Derivation:**\n1. The $3 \\times 3$ matrix contains $9$ total entries: $3$ normal stress components ($\\sigma_{xx}, \\sigma_{yy}, \\sigma_{zz}$) and $6$ shear stress components.\n2. Applying static/rotational moment equilibrium about the three coordinate axes (symmetry of the stress tensor, $\\tau_{ij} = \\tau_{ji}$) yields:\n   $$\\tau_{xy} = \\tau_{yx}, \\quad \\tau_{yz} = \\tau_{zy}, \\quad \\tau_{zx} = \\tau_{xz}$$\n3. Consequently, the stress state at any point in 3D is completely and uniquely defined by **$6$ independent components**:\n   $$\\{\\sigma_{xx},\\ \\sigma_{yy},\\ \\sigma_{zz},\\ \\tau_{xy},\\ \\tau_{yz},\\ \\tau_{zx}\\}$$\n\n**Option Evaluation:**\n- **Option C (6):** Correctly gives the number of independent stress components defining the 3D state of stress at a point.\n\nTherefore, the correct answer is **Option C (6)**.",
+        "images": []
       }
     },
     "me:2002:q13": {
@@ -590,8 +598,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Machine Tool Elements — Power Screws and Thread Profiles",
+        "markdown": "**Concept / Governing Principle:**\nA lathe lead-screw converts rotary motion into linear carriage motion during thread cutting and must:\n1. Transmit axial thrust in **both directions**.\n2. Allow smooth engagement and disengagement with a split **half-nut**.\n3. Permit easy compensation for thread wear.\n\n**Option Evaluation:**\n- **Option A (V-threads):** Have a $60^\\circ$ included angle with high flank friction; used for fastening rather than power transmission.\n- **Option B (Whitworth threads):** Have a $55^\\circ$ included angle; also used for fasteners, not power screws.\n- **Option C (Buttress threads):** Asymmetric profile designed to transmit heavy axial load in **one direction only**.\n- **Option D (Acme threads):** Have a symmetric trapezoidal profile with a $29^\\circ$ included angle. The symmetry allows rotation and power transmission in **both directions**, while the tapered flanks enable easy engagement/disengagement of the half-nuts and wear adjustment.\n\nTherefore, the correct answer is **Option D (Acme threads)**.",
+        "images": []
       }
     },
     "me:2002:q14": {
@@ -770,8 +779,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Machining Operations — Trepanning",
+        "markdown": "**Concept / Governing Principle:**\n**Trepanning** is a hole-making machining operation in which a large-diameter circular hole (or annular groove) is produced by cutting only along the periphery of the hole with a hollow/trepanning tool, leaving a solid cylindrical core at the centre rather than converting the entire hole volume into chips.\n\n**Option Evaluation:**\n- **Option A (finishing a drilled hole):** Performed by **reaming**.\n- **Option B (producing a large hole without drilling):** Correct. Trepanning produces large-diameter holes without drilling out the entire cross-section.\n- **Option C (truing a hole for alignment):** Performed by **boring**.\n- **Option D (enlarging a drilled hole):** Performed by **boring** or **counterboring**.\n\nTherefore, the correct answer is **Option B (producing a large hole without drilling)**.",
+        "images": []
       }
     },
     "me:2002:q18": {
@@ -815,8 +825,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Grinding Wheel Specification — Grade (Hardness)",
+        "markdown": "**Concept / Governing Principle:**\nIn the standard grinding wheel marking system, the **grade** (hardness) of a grinding wheel—denoted by letters from **A** (softest) to **Z** (hardest)—indicates the strength with which the bonding material holds the abrasive grains together against the cutting forces during grinding.\n\n**Option Evaluation:**\n- **Option A (hardness of abrasive grains):** Refers to the abrasive material itself (e.g., $\\text{Al}_2\\text{O}_3$, $\\text{SiC}$, CBN, diamond), not the wheel grade.\n- **Option B (ability of the bond to retain abrasives):** Correct. A \"hard\" wheel has a strong bond that retains dull grains longer, whereas a \"soft\" wheel releases dull grains more readily (self-sharpening).\n- **Option C (hardness of the bond):** Wheel grade depends on the bond's retention strength (amount and structure of bond bridges), not merely the intrinsic hardness of the bond material.\n- **Option D (ability of the grinding wheel to penetrate the work piece):** Depends on abrasive sharpness, grain size, and applied force rather than wheel grade.\n\nTherefore, the correct answer is **Option B (ability of the bond to retain abrasives)**.",
+        "images": []
       }
     },
     "me:2002:q19": {
@@ -860,8 +871,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Joule-Thomson Effect and Isenthalpic Throttling",
+        "markdown": "### Concept / Governing Principle\nThe **Joule-Thomson coefficient** ($\\mu_{JT}$) measures the rate of change of temperature with respect to pressure during an isenthalpic (constant enthalpy) throttling process:\n$$\\mu_{JT} = \\left(\\frac{\\partial T}{\\partial P}\\right)_h$$\n\n### Step-by-Step Derivation\n1. A throttling process (such as flow through a partially open valve or porous plug) is adiabatic with no shaft work and negligible changes in kinetic and potential energies, so enthalpy remains constant ($h_1 = h_2$, or $dh = 0$).\n2. Fluid flow through a throttling device always occurs from higher pressure to lower pressure, meaning the pressure change is negative ($dP < 0$).\n3. Using the definition of $\\mu_{JT}$, the differential temperature change during throttling is:\n$$dT = \\mu_{JT} \\, dP$$\n4. Given that $\\mu_{JT} > 0$ (positive) and $dP < 0$, the product is negative:\n$$dT < 0$$\nThis means the fluid temperature **decreases** (drops) during throttling.\n\n### Option Evaluation\n- **Option A:** Correctly states that temperature drops during throttling.\n- **Option B:** Corresponds to $\\mu_{JT} = 0$ (ideal gas or inversion point).\n- **Option C:** Corresponds to $\\mu_{JT} < 0$ (heating during throttling).\n- **Option D:** Incorrect since Option A is valid.\n\nTherefore, the correct answer is **Option A (temperature drops during throttling)**.",
+        "images": []
       }
     },
     "me:2002:q20": {
@@ -995,8 +1007,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "Fluid Mechanics - Fluid Dynamics",
-        "markdown": "Positive pressure thickness\n\nTherefore, the correct answer is **C**."
+        "concept": "Boundary Layer Separation and Pressure Gradient",
+        "markdown": "### Concept / Governing Principle\nFlow separation occurs when the boundary layer detaches from a solid surface due to flow reversal near the wall. The boundary layer momentum equation evaluated at the wall ($y = 0$, where $u = v = 0$) is:\n$$\\mu \\left.\\frac{\\partial^2 u}{\\partial y^2}\\right|_{y=0} = \\frac{dp}{dx}$$\n\n### Step-by-Step Derivation\n1. **Favorable pressure gradient** ($\\frac{dp}{dx} < 0$): Pressure decreases in the flow direction, accelerating the fluid and keeping the velocity profile full; separation cannot occur.\n2. **Adverse (positive) pressure gradient** ($\\frac{dp}{dx} > 0$): Pressure increases in the flow direction, opposing the fluid motion. Fluid particles near the wall, which already have low momentum due to viscous friction, decelerate further.\n3. As deceleration continues, the velocity gradient at the wall drops to zero:\n$$\\left.\\frac{\\partial u}{\\partial y}\\right|_{y=0} = 0$$\nThis defines the **point of separation**. Downstream of this point, $\\left.\\frac{\\partial u}{\\partial y}\\right|_{y=0} < 0$ (backflow/reverse flow), causing the boundary layer to separate from the solid object.\n\n### Option Evaluation\n- **Option A:** Describes cavitation, not boundary layer separation.\n- **Option B:** A negative pressure gradient is favorable and prevents separation.\n- **Option C:** A positive (adverse) pressure gradient causes deceleration and flow separation.\n- **Option D:** Boundary layer thickness increases rapidly at separation rather than reducing to zero.\n\nTherefore, the correct answer is **Option C (a positive pressure gradient)**.",
+        "images": []
       }
     },
     "me:2002:q23": {
@@ -1040,8 +1053,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Compressible Flow in Convergent-Divergent Nozzles",
+        "markdown": "### Concept / Governing Principle\nFor one-dimensional steady compressible flow in a variable-area duct, the area-velocity relation is:\n$$\\frac{dA}{A} = (M^2 - 1)\\frac{dV}{V}$$\nwhere $A$ is cross-sectional area, $V$ is velocity, and $M$ is the local Mach number.\n\n### Step-by-Step Derivation\n1. A convergent-divergent (C-D) nozzle is designed to accelerate a subsonic inlet flow ($M < 1$) to a supersonic exit flow ($M > 1$).\n2. In the converging section ($dA < 0$), $M < 1$ gives $dV > 0$ (flow accelerates).\n3. In the diverging section ($dA > 0$), to continue accelerating ($dV > 0$), the flow must be supersonic ($M > 1$).\n4. At the throat (minimum area, $dA = 0$), the transition from $M < 1$ to $M > 1$ requires:\n$$M_{\\text{throat}} = 1$$\n5. When $M = 1$ at the throat, the mass flow rate reaches its maximum possible value for the given stagnation conditions and throat area, meaning the nozzle is **choked**.\n\n### Option Evaluation\n- **Option A & D:** Ideal C-D nozzles are modeled as isentropic, while real nozzles have minor friction losses; neither \"always isentropic\" nor \"never isentropic\" characterizes the design operating state as fundamentally as choking.\n- **Option B:** At its design load (supersonic exit), a C-D nozzle always has $M = 1$ at the throat and is therefore always choked.\n- **Option C:** Incorrect, as unchoked flow remains subsonic throughout.\n\nTherefore, the correct answer is **Option B (always choked)**.",
+        "images": []
       }
     },
     "me:2002:q24": {
@@ -1130,8 +1144,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Log Mean Temperature Difference (LMTD) in Heat Exchangers",
+        "markdown": "### Concept / Governing Principle\nThe **Log Mean Temperature Difference (LMTD)** for a heat exchanger is defined as:\n$$\\Delta T_m = \\frac{\\Delta T_1 - \\Delta T_2}{\\ln(\\Delta T_1 / \\Delta T_2)}$$\nwhere $\\Delta T_1$ and $\\Delta T_2$ are the temperature differences between the hot and cold fluids at the two ends of the heat exchanger.\n\n### Given Data\nSame terminal temperatures for both configurations:\n- Hot fluid: inlet $T_{h,i}$, outlet $T_{h,o}$\n- Cold fluid: inlet $T_{c,i}$, outlet $T_{c,o}$\n\n### Step-by-Step Comparison\n1. **Parallel flow:** Both fluids enter at the same end and leave at the same end:\n$$\\Delta T_{1,p} = T_{h,i} - T_{c,i}, \\quad \\Delta T_{2,p} = T_{h,o} - T_{c,o}$$\n2. **Counter flow:** Fluids enter at opposite ends:\n$$\\Delta T_{1,c} = T_{h,i} - T_{c,o}, \\quad \\Delta T_{2,c} = T_{h,o} - T_{c,i}$$\n3. In counter flow, the temperature difference between the two streams remains more uniform along the exchanger length, avoiding the large initial $\\Delta T$ and pinched outlet $\\Delta T$ of parallel flow.\n4. Mathematically, for identical terminal temperatures (with finite heat capacity rates for both fluids):\n$$(\\Delta T_m)_{\\text{counter}} > (\\Delta T_m)_{\\text{parallel}}$$\n\n### Option Evaluation\n- **Option A & C:** Contradict the thermodynamic advantage of counter flow.\n- **Option B:** Correctly states that LMTD is greater for a counter flow heat exchanger.\n- **Option D:** LMTD depends only on the terminal temperatures, not directly on fluid properties.\n\nTherefore, the correct answer is **Option B (greater for counter flow heat exchanger than for parallel flow heat exchanger)**.",
+        "images": []
       }
     },
     "me:2002:q26": {
@@ -1175,8 +1190,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "System of Linear Equations and Determinant Criterion",
+        "markdown": "### Concept / Governing Principle\nA linear system $AX = B$ of $n$ equations in $n$ unknowns has a **unique solution** if and only if the coefficient matrix $A$ is non-singular, i.e., $\\det(A) \\neq 0$ (equivalently, $\\text{rank}(A) = \\text{rank}([A|B]) = n$).\n\n### Given Data\nThe system of equations is:\n$$\\begin{aligned}\n3x + 2y + z &= 4 \\\\\nx - y + z &= 2 \\\\\n-2x + 0y + 2z &= 5\n\\end{aligned}$$\n\n### Step-by-Step Derivation\n1. Write the coefficient matrix $A$:\n$$A = \\begin{bmatrix} 3 & 2 & 1 \\\\ 1 & -1 & 1 \\\\ -2 & 0 & 2 \\end{bmatrix}$$\n2. Compute the determinant $\\det(A)$ by expanding along the first row:\n$$\\det(A) = 3\\big((-1)(2) - (1)(0)\\big) - 2\\big((1)(2) - (1)(-2)\\big) + 1\\big((1)(0) - (-1)(-2)\\big)$$\n$$\\det(A) = 3(-2) - 2(4) + 1(-2) = -6 - 8 - 2 = -16$$\n3. Since $\\det(A) = -16 \\neq 0$, the matrix $A$ is invertible, so $\\text{rank}(A) = \\text{rank}([A|B]) = 3$.\n4. Hence, the system possesses **a unique solution**.\n\n### Option Evaluation\n- **Options A, C, D:** Require $\\det(A) = 0$, which is not the case here.\n- **Option B:** Correctly identifies that the system has a unique solution.\n\nTherefore, the correct answer is **Option B (a unique solution)**.",
+        "images": []
       }
     },
     "me:2002:q27": {
@@ -1193,7 +1209,7 @@
       "question": "The function has  $f(x,y)=2x^{2}+2xy-y^{3}$\n",
       "options": [
         "only one stationary point at (0,0) ",
-        "two stationary points at (0,0) and $\\left ( \\frac{1}{6},\\frac{1}{3} \\right )$\n",
+        "two stationary points at (0,0) and $\\left(\\frac{1}{6},-\\frac{1}{3}\\right)$",
         "two stationary points at (0,0) and (1,-1) ",
         "no stationary point "
       ],
@@ -1220,8 +1236,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Stationary Points of a Multivariable Function",
+        "markdown": "### Concept / Governing Principle\nA point $(x_0, y_0)$ is a **stationary (critical) point** of a differentiable function $f(x, y)$ if both first-order partial derivatives vanish simultaneously:\n$$\\frac{\\partial f}{\\partial x} = 0 \\quad \\text{and} \\quad \\frac{\\partial f}{\\partial y} = 0$$\n\n### Given Data\n$$f(x, y) = 2x^2 + 2xy - y^3$$\n\n### Step-by-Step Derivation\n1. Compute the first partial derivatives and set them to zero:\n   $$\\frac{\\partial f}{\\partial x} = 4x + 2y = 0 \\implies y = -2x$$\n   $$\\frac{\\partial f}{\\partial y} = 2x - 3y^2 = 0$$\n2. Substitute $y = -2x$ into the second equation:\n   $$2x - 3(-2x)^2 = 0 \\implies 2x - 12x^2 = 0 \\implies 2x(1 - 6x) = 0$$\n3. Solve for $x$ and the corresponding $y = -2x$:\n   - If $x = 0$, then $y = 0 \\implies (0, 0)$.\n   - If $x = \\frac{1}{6}$, then $y = -2\\left(\\frac{1}{6}\\right) = -\\frac{1}{3} \\implies \\left(\\frac{1}{6}, -\\frac{1}{3}\\right)$.\n\n### Option Evaluation\nThe two stationary points are $(0, 0)$ and $\\left(\\frac{1}{6}, -\\frac{1}{3}\\right)$, matching Option B.\n\nTherefore, the correct answer is **Option B (two stationary points at (0,0) and $\\left(\\frac{1}{6},-\\frac{1}{3}\\right)$)**.",
+        "images": []
       }
     },
     "me:2002:q28": {
@@ -1265,8 +1282,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Geometric Probability for Independent Uniform Random Variables",
+        "markdown": "### Concept / Governing Principle\nWhen two independent continuous random variables $X$ and $Y$ are uniformly distributed over intervals $[0, a]$ and $[0, b]$, the probability of an event corresponds to the ratio of the area of the favorable region to the total area of the sample space rectangle $[0, a] \\times [0, b]$.\n\n### Given Data\n- Waiting time at stop B: $X \\sim U(0, 8)$ minutes.\n- Waiting time at stop C: $Y \\sim U(0, 8)$ minutes.\n- Manish arrives late if total waiting time $X + Y > 13$ minutes.\n\n### Step-by-Step Derivation\n1. The sample space is the square $S = \\{(x, y) : 0 \\le x \\le 8,\\; 0 \\le y \\le 8\\}$, with total area:\n$$A_{\\text{total}} = 8 \\times 8 = 64$$\n2. The event of arriving late corresponds to the region $X + Y > 13$ inside $[0, 8] \\times [0, 8]$.\n3. The boundary line $x + y = 13$ intersects $x = 8$ at $(8, 5)$ and intersects $y = 8$ at $(5, 8)$.\n4. Thus, the region $x + y > 13$ within the square is a right-angled triangle with vertices $(8, 8)$, $(8, 5)$, and $(5, 8)$.\n5. The base and height of this triangle are both $8 - 5 = 3$. Its area is:\n$$A_{\\text{late}} = \\frac{1}{2} \\times 3 \\times 3 = \\frac{9}{2}$$\n6. Therefore, the probability that Manish arrives late is:\n$$P(X + Y > 13) = \\frac{A_{\\text{late}}}{A_{\\text{total}}} = \\frac{9/2}{64} = \\frac{9}{128}$$\n\n### Option Evaluation\n- **Option D** matches $\\frac{9}{128}$ (whereas $\\frac{119}{128}$ in Option C is the complementary probability of arriving on time).\n\nTherefore, the correct answer is **Option D ($\\frac{9}{128}$)**.",
+        "images": []
       }
     },
     "me:2002:q29": {
@@ -1355,8 +1373,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Balanced vs. Unbalanced Transportation Problems",
+        "markdown": "### Concept / Governing Principle\nA transportation problem is **balanced** when total supply equals total demand ($\\sum a_i = \\sum b_j$). If they are unequal, the problem is **unbalanced** and must be balanced before solving by introducing a dummy source (if demand exceeds supply) or a dummy destination (if supply exceeds demand) with zero unit transportation costs.\n\n### Given Data\n- Supplies at 3 sources: $50, 40, 60$ units.\n- Demands at 4 destinations: $20, 30, 10, 50$ units.\n\n### Step-by-Step Derivation\n1. Calculate total supply:\n$$\\text{Total Supply} = 50 + 40 + 60 = 150\\text{ units}$$\n2. Calculate total demand:\n$$\\text{Total Demand} = 20 + 30 + 10 + 50 = 110\\text{ units}$$\n3. Compare supply and demand:\n$$\\text{Total Supply} - \\text{Total Demand} = 150 - 110 = 40\\text{ units}$$\n4. Since supply exceeds demand by $40$ units, a **dummy destination** of capacity (demand) $40$ units must be added to absorb the excess supply.\n\n### Option Evaluation\n- **Option A:** A dummy source is needed only when total demand exceeds total supply.\n- **Option B:** Correctly states that a dummy destination of capacity $40$ units is needed.\n- **Options C & D:** Incorrect; unbalanced problems are feasible once balanced with a dummy row/column.\n\nTherefore, the correct answer is **Option B (a dummy destination of capacity 40 units is needed)**.",
+        "images": []
       }
     },
     "me:2002:q31": {
@@ -1445,8 +1464,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Shaft Couplings and Misalignment Accommodation",
+        "markdown": "### Concept / Governing Principle\nShaft couplings are selected based on the relative alignment of the connected shafts:\n- **Rigid couplings** (e.g., flange coupling): require collinear shafts with zero misalignment.\n- **Flexible bush couplings**: accommodate small axial, radial, or angular misalignments.\n- **Oldham's coupling**: connects two parallel shafts having lateral (radial) offset.\n- **Hooke's joint (Universal joint)**: connects two intersecting shafts with **large angular misalignment**.\n\n### Option Evaluation\n- **Option A (Flange coupling):** Rigid coupling for aligned/collinear shafts.\n- **Option B (Oldham's coupling):** Used for parallel shafts with lateral offset, not angular misalignment.\n- **Option C (Flexible bush coupling):** Handles only very small misalignments.\n- **Option D (Hooke's joint):** Specifically designed to transmit torque between shafts inclined at a large angle to each other.\n\nTherefore, the correct answer is **Option D (a Hooke's joint)**.",
+        "images": []
       }
     },
     "me:2002:q33": {
@@ -1580,8 +1600,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Axial Deflection of a Closely Coiled Helical Spring",
+        "markdown": "### Concept / Governing Principle\nThe axial deflection $\\delta$ of a closely coiled helical spring subjected to an axial load $W$ is given by:\n$$\\delta = \\frac{8 W D^3 n}{G d^4}$$\nwhere $D$ is the mean coil diameter, $n$ is the number of active coils, $G$ is the modulus of rigidity, and $d$ is the wire diameter.\n\n### Given Data\n- Initial wire diameter: $d_1 = 1\\text{ cm}$\n- New wire diameter: $d_2 = 2\\text{ cm}$\n- All other parameters ($W, D, n, G$) remain constant.\n\n### Step-by-Step Derivation\n1. Since $W, D, n, G$ are constant, deflection is inversely proportional to the fourth power of wire diameter:\n$$\\delta \\propto \\frac{1}{d^4}$$\n2. Taking the ratio of initial deflection $\\delta_1$ to new deflection $\\delta_2$:\n$$\\frac{\\delta_1}{\\delta_2} = \\left(\\frac{d_2}{d_1}\\right)^4 = \\left(\\frac{2\\text{ cm}}{1\\text{ cm}}\\right)^4 = 2^4 = 16$$\n3. Thus, $\\delta_2 = \\frac{\\delta_1}{16}$, meaning the deflection decreases by a factor of $16$.\n\n### Option Evaluation\n- **Option A (16):** Matches the $d^4$ dependence.\n- **Options B, C, D:** Correspond to incorrect powers ($d^3$, $d^2$, $d^1$).\n\nTherefore, the correct answer is **Option A (16)**.",
+        "images": []
       }
     },
     "me:2002:q36": {
@@ -1625,8 +1646,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Relationship Between Elastic Constants (E, K, and Poisson's Ratio)",
+        "markdown": "### Concept / Governing Principle\nFor a homogeneous, isotropic, linearly elastic material, the elastic constants—Young's modulus ($E$), Bulk modulus ($K$), and Poisson's ratio ($\\mu$)—are interrelated via generalized Hooke's law under hydrostatic loading.\n\n### Step-by-Step Derivation\n1. Consider an elastic cube subjected to uniform hydrostatic stress $\\sigma_x = \\sigma_y = \\sigma_z = -p$.\n2. By generalized Hooke's law, the normal strain in each orthogonal direction is:\n$$\\epsilon_x = \\epsilon_y = \\epsilon_z = \\frac{1}{E}\\big(\\sigma_x - \\mu(\\sigma_y + \\sigma_z)\\big) = \\frac{-p}{E}(1 - 2\\mu)$$\n3. The volumetric strain $\\epsilon_v$ is the sum of the three orthogonal normal strains:\n$$\\epsilon_v = \\epsilon_x + \\epsilon_y + \\epsilon_z = \\frac{-3p(1 - 2\\mu)}{E}$$\n4. By definition, the Bulk modulus $K$ is the ratio of hydrostatic pressure to volumetric contraction:\n$$K = \\frac{-p}{\\epsilon_v} = \\frac{-p}{-3p(1 - 2\\mu)/E} = \\frac{E}{3(1 - 2\\mu)}$$\n5. Rearranging for $E$ gives:\n$$E = 3K(1 - 2\\mu)$$\n\n### Option Evaluation\n- **Option A:** Correctly gives $E = 3K(1 - 2\\mu)$.\n- **Options B, C, D:** Incorrectly swap $E$ and $K$ or omit the factor of $2$ before $\\mu$.\n\nTherefore, the correct answer is **Option A (E = 3K(1-2$\\mu$))**.",
+        "images": []
       }
     },
     "me:2002:q37": {
@@ -1670,8 +1692,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Euler's Buckling Load for Columns with Different End Conditions",
+        "markdown": "### Concept / Governing Principle\nEuler's critical buckling load for a slender column of length $L$, flexural rigidity $EI$, and effective length $L_e$ is:\n$$P_{\\text{cr}} = \\frac{\\pi^2 E I}{L_e^2}$$\n\n### Given Data\nSame column parameters ($E, I, L$) with two end conditions:\n- Case (i): Both ends fixed ($L_{e1} = \\frac{L}{2}$)\n- Case (ii): Both ends hinged/pinned ($L_{e2} = L$)\n\n### Step-by-Step Derivation\n1. Buckling load for Case (i) (both ends fixed):\n$$P_1 = \\frac{\\pi^2 E I}{(L/2)^2} = \\frac{4\\pi^2 E I}{L^2}$$\n2. Buckling load for Case (ii) (both ends hinged):\n$$P_2 = \\frac{\\pi^2 E I}{L^2}$$\n3. Ratio of the two buckling loads:\n$$\\frac{P_1}{P_2} = \\frac{4\\pi^2 E I / L^2}{\\pi^2 E I / L^2} = 4$$\n\n### Option Evaluation\n- **Option B (4):** Matches the ratio $P_1 / P_2 = 4$.\n- **Options A, C, D:** Do not match the $1/L_e^2$ scaling.\n\nTherefore, the correct answer is **Option B (4)**.",
+        "images": []
       }
     },
     "me:2002:q38": {
@@ -1715,8 +1738,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Transverse Vibration of a Cantilever Beam with End Mass",
+        "markdown": "**Concept / Governing Principle:**\nThe natural frequency of a massless cantilever beam carrying a concentrated mass $M$ at its free end is governed by its equivalent transverse bending stiffness $k$ at the tip.\n\n**Given Data:**\n- Initial length $= L$, new length $L' = \\frac{L}{2}$\n- End mass $= M$ (constant), flexural rigidity $= EI$ (constant)\n\n**Method / Equations:**\nThe static tip deflection of a cantilever beam under an end load $P$ is $\\delta = \\frac{PL^3}{3EI}$, so the equivalent stiffness is:\n$$k = \\frac{P}{\\delta} = \\frac{3EI}{L^3}$$\nThe natural frequency of the single-degree-of-freedom system is:\n$$f_n = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{M}} = \\frac{1}{2\\pi}\\sqrt{\\frac{3EI}{ML^3}}$$\n\n**Step-by-Step Derivation:**\nSince $E$, $I$, and $M$ are unchanged, the natural frequency scales with length as:\n$$f_n \\propto L^{-3/2}$$\nWhen the length is halved ($L' = L/2$), the ratio of the new natural frequency $f_n'$ to the original natural frequency $f_n$ is:\n$$\\frac{f_n'}{f_n} = \\left(\\frac{L}{L'}\\right)^{3/2} = \\left(\\frac{L}{L/2}\\right)^{3/2} = 2^{3/2} = \\sqrt{2^3} = \\sqrt{8}$$\n\n**Option Evaluation:**\n- Option A ($2$) corresponds to $f_n \\propto L^{-1}$, which is incorrect.\n- Option B ($4$) corresponds to $f_n \\propto L^{-2}$, which is incorrect.\n- **Option C ($\\sqrt{8}$)** matches $2^{3/2}$.\n- Option D ($8$) corresponds to stiffness ratio $k'/k = 8$, not frequency ratio.\n\nTherefore, the correct answer is **Option C ($\\sqrt{8}$)**.",
+        "images": []
       }
     },
     "me:2002:q39": {
@@ -1940,8 +1964,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Built-Up Edge (BUE) Formation in Metal Cutting",
+        "markdown": "**Concept / Governing Principle:**\nA built-up edge (BUE) forms when layers of the workpiece material adhere and weld onto the rake face of the cutting tool near the cutting edge due to high normal stress, friction, and strain hardening.\n\n**Method / Analysis:**\n- **Material ductility:** Ductile materials undergo significant plastic deformation and strain hardening, producing continuous chips that can pressure-weld onto the tool rake face. Brittle materials fracture into discontinuous chips with minimal plastic flow, so they do not form a BUE.\n- **Cutting speed:** At **low cutting speeds**, the tool-chip interface temperature is relatively low, which is insufficient to cause thermal softening of the adhering work material, allowing the strain-hardened BUE to grow and persist. At high cutting speeds, elevated interface temperatures soften the chip material and reduce adhesion, suppressing BUE formation.\n\n**Option Evaluation:**\n- Option A (ductile materials at high speed): High temperature prevents BUE stability.\n- **Option B (ductile materials at low speed)**: Correct conditions for BUE formation.\n- Option C & D (brittle materials): Brittle materials form discontinuous chips without BUE.\n\nTherefore, the correct answer is **Option B (ductile materials at low speed)**.",
+        "images": []
       }
     },
     "me:2002:q44": {
@@ -1985,8 +2010,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Machining Time in Drilling",
+        "markdown": "**Concept / Governing Principle:**\nThe drilling time for a through-hole is the total axial travel distance divided by the axial feed velocity of the drill.\n\n**Given Data:**\n- Plate thickness (length of travel), $L = 25\\text{ mm}$\n- Spindle rotational speed, $N = 300\\text{ rpm}$\n- Feed per revolution, $f = 0.25\\text{ mm/rev}$\n\n**Method / Equations:**\nThe feed velocity (axial penetration rate) is:\n$$v_f = f \\times N$$\nThe machining time is:\n$$t = \\frac{L}{v_f}$$\n\n**Step-by-Step Derivation:**\n1. Calculate the feed velocity:\n$$v_f = 0.25\\text{ mm/rev} \\times 300\\text{ rev/min} = 75\\text{ mm/min}$$\n2. Calculate the drilling time (neglecting drill point approach/overtravel as no drill diameter or point angle is specified):\n$$t = \\frac{25\\text{ mm}}{75\\text{ mm/min}} = \\frac{1}{3}\\text{ min} = \\frac{1}{3} \\times 60\\text{ s} = 20\\text{ s}$$\n\n**Option Evaluation:**\n- Option A ($10\\text{ sec}$), Option C ($60\\text{ sec}$), and Option D ($100\\text{ sec}$) do not match $\\frac{25}{75}\\text{ min} = 20\\text{ s}$.\n- **Option B ($20\\text{ sec}$)** matches the derived time.\n\nTherefore, the correct answer is **Option B (20 sec)**.",
+        "images": []
       }
     },
     "me:2002:q45": {
@@ -2120,8 +2146,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Thermal Efficiency of a Carnot Cycle",
+        "markdown": "**Concept / Governing Principle:**\nThe thermal efficiency of a reversible Carnot heat engine operating between two thermal reservoirs depends solely on their absolute temperatures (in Kelvin).\n\n**Given Data:**\n- Carnot efficiency, $\\eta = 0.75$\n- High-temperature reservoir temperature, $t_H = 727^\\circ\\text{C}$\n\n**Method / Equations:**\n$$\\eta = 1 - \\frac{T_L}{T_H}$$\nwhere $T_H$ and $T_L$ are absolute temperatures in Kelvin ($T(\\text{K}) = t(^\\circ\\text{C}) + 273$).\n\n**Step-by-Step Derivation:**\n1. Convert $t_H$ to Kelvin:\n$$T_H = 727 + 273 = 1000\\text{ K}$$\n2. Solve for $T_L$:\n$$0.75 = 1 - \\frac{T_L}{1000\\text{ K}} \\implies \\frac{T_L}{1000\\text{ K}} = 0.25$$\n$$T_L = 0.25 \\times 1000\\text{ K} = 250\\text{ K}$$\n3. Convert $T_L$ back to degrees Celsius:\n$$t_L = 250 - 273 = -23^\\circ\\text{C}$$\n\n**Option Evaluation:**\n- Option A ($23^\\circ\\text{C}$) has the wrong sign.\n- **Option B ($-23^\\circ\\text{C}$)** matches the calculated sink temperature.\n- Option C ($0^\\circ\\text{C}$) and Option D ($250^\\circ\\text{C}$, which confuses $\\text{K}$ with $^\\circ\\text{C}$) are incorrect.\n\nTherefore, the correct answer is **Option B (-23 C)**.",
+        "images": []
       }
     },
     "me:2002:q48": {
@@ -2189,7 +2216,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "D",
+        "answer": "C",
         "tolerance": null,
         "source": "official_key"
       },
@@ -2210,8 +2237,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Speed of Sound in a Monoatomic Ideal Gas",
+        "markdown": "### Concept / Governing Principle\nThe speed of sound $c$ in an ideal gas at absolute temperature $T$ is given by:\n$$c = \\sqrt{\\gamma R T}$$\nwhere $\\gamma = \\frac{C_p}{C_v}$ is the adiabatic index and $R$ is the specific gas constant.\n\n### Given Data\n- Gas: **Neon** (a monoatomic gas, so $\\gamma = \\frac{5}{3} \\approx 1.667$)\n- Specific gas constant: $R = 0.4210\\text{ kJ/(kg}\\cdot\\text{K)} = 421\\text{ J/(kg}\\cdot\\text{K)}$\n- Temperature: $T = 500\\text{ K}$\n\n### Step-by-Step Derivation\nSubstitute the values into the speed-of-sound formula:\n$$c = \\sqrt{\\frac{5}{3} \\times 421 \\times 500} = \\sqrt{350833.33} \\approx 592.3\\text{ m/s} \\approx 592\\text{ m/s}$$\n\n### Option Evaluation\n- **Option C ($592\\text{ m/s}$):** Matches the calculated speed for monoatomic neon ($\\gamma = 5/3$).\n- **Option D ($543\\text{ m/s}$):** Distractor obtained by erroneously using $\\gamma = 1.4$ (diatomic gas) instead of $5/3$.\n\nTherefore, the correct answer is **Option C (592 m/s)**.",
+        "images": []
       }
     },
     "me:2002:q50": {
@@ -2255,8 +2283,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Effect of Superheating on Rankine Cycle Efficiency",
+        "markdown": "**Concept / Governing Principle:**\nThe thermal efficiency of any internally reversible power cycle can be expressed in terms of the mean (entropy-averaged) temperature of heat addition $T_{m,\\text{add}}$ and the mean temperature of heat rejection $T_{m,\\text{rej}}$:\n$$\\eta_{\\text{th}} = 1 - \\frac{T_{m,\\text{rej}}}{T_{m,\\text{add}}}, \\qquad T_{m,\\text{add}} = \\frac{q_{\\text{in}}}{\\Delta s_{\\text{in}}}$$\n\n**Method / Analysis:**\n- In a simple Rankine cycle, heat addition ends at the saturated vapor state at boiler pressure, so $T_{m,\\text{add}}$ lies between the feedwater temperature and the boiler saturation temperature $T_{\\text{sat}}$.\n- In a superheat Rankine cycle, additional heat is supplied at constant boiler pressure at temperatures **above** $T_{\\text{sat}}$, raising the mean temperature of heat addition $T_{m,\\text{add}}$ while the condenser heat-rejection temperature $T_{m,\\text{rej}}$ remains unchanged.\n- Because $T_{m,\\text{add}}$ increases and $T_{m,\\text{rej}}$ is constant, $\\eta_{\\text{th}}$ increases.\n\n**Option Evaluation:**\n- Option A: Higher enthalpy of main steam increases work output per kg, but by itself does not explain why $\\eta_{\\text{th}} = w_{\\text{net}}/q_{\\text{in}}$ increases (since $q_{\\text{in}}$ also increases).\n- **Option B (the mean temperature of heat addition is higher for superheat cycle)**: Directly explains the thermodynamic increase in efficiency.\n- Option C: Condenser temperature is determined by cooling water/ambient conditions, not superheating, and a higher condenser temperature would lower efficiency.\n- Option D: Superheating actually *increases* (improves) steam quality at the turbine exhaust/condenser inlet.\n\nTherefore, the correct answer is **Option B (the mean temperature of heat addition is higher for superheat cycle)**.",
+        "images": []
       }
     }
   }

@@ -230,8 +230,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Modulus of Rupture (Flexural Tensile Strength) of Concrete per IS 456:2000",
+        "markdown": "**Concept / Governing Principle:**\nThe flexural tensile strength (modulus of rupture, $f_{cr}$) of concrete is an empirical measure of its cracking strength in bending, specified in IS 456:2000 as a function of its characteristic cube compressive strength ($f_{ck}$).\n\n**Given Data:**\n- Characteristic cube compressive strength of concrete = $f_{ck}$ (in $\\text{MPa}$ or $\\text{N/mm}^2$)\n- Code reference: IS 456:2000 (Clause 6.2.2)\n\n**Method / Equations:**\nAccording to Clause 6.2.2 of IS 456:2000, the flexural strength of concrete is given by:\n$$f_{cr} = 0.7\\sqrt{f_{ck}} \\text{ N/mm}^2 \\text{ (or MPa)}$$\n\n**Option Evaluation:**\n- **Option A ($5000 f_{ck}$):** Incorrect; $5000\\sqrt{f_{ck}}$ (not $5000 f_{ck}$) is the short-term static modulus of elasticity $E_c$.\n- **Option B ($0.7 f_{ck}$):** Linear in $f_{ck}$ rather than proportional to $\\sqrt{f_{ck}}$.\n- **Option C ($5000\\sqrt{f_{ck}}$):** Represents the modulus of elasticity $E_c$ of concrete in $\\text{MPa}$, not the modulus of rupture.\n- **Option D ($0.7\\sqrt{f_{ck}}$):** Matches Clause 6.2.2 of IS 456:2000 for the modulus of rupture.\n\nTherefore, the correct answer is **Option D ($0.7\\sqrt{f_{ck}}$)**.",
+        "images": []
       }
     },
     "ce:2009:q6": {
@@ -275,8 +276,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Plastic Analysis: Shape Factor of Beams",
+        "markdown": "**Concept / Governing Principle:**\nIn the plastic theory of bending, a structural member reaches its full plastic moment capacity $M_p$ when the entire cross-section yields to the yield stress $f_y$, whereas the yield moment $M_y$ corresponds to the onset of yielding at the extreme fibres.\n\n**Method / Equations:**\n1. Yield moment:\n$$M_y = f_y \\cdot Z_e$$\nwhere $Z_e$ is the elastic section modulus.\n2. Plastic moment:\n$$M_p = f_y \\cdot Z_p$$\nwhere $Z_p$ is the plastic section modulus.\n3. Taking the ratio of plastic moment to yield moment:\n$$S = \\frac{M_p}{M_y} = \\frac{f_y Z_p}{f_y Z_e} = \\frac{Z_p}{Z_e}$$\n\nThis dimensionless ratio $S$ depends purely on the geometry of the cross-section and is defined as the **shape factor**.\n\n**Option Evaluation:**\n- **Option A (shape factor):** Correct, defined as $M_p / M_y = Z_p / Z_e$.\n- **Option B (plastic section modulus):** Incorrect, $Z_p$ is the geometric property used to compute $M_p$, not the ratio $M_p / M_y$.\n- **Option C (modulus of resilience):** Incorrect, it is the strain energy per unit volume up to the elastic limit ($f_y^2 / 2E$).\n- **Option D (rigidity modulus):** Incorrect, it is the shear modulus $G$ of the material.\n\nTherefore, the correct answer is **Option A (shape factor)**.",
+        "images": []
       }
     },
     "ce:2009:q7": {
@@ -320,8 +322,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "IS 456:2000 Partial Safety Factors for Materials",
+        "markdown": "**Concept / Governing Principle:**\nIn the Limit State Method of reinforced concrete design as per **IS 456:2000 (Clause 36.4.2.1)**, partial safety factors ($\\gamma_m$) are applied to the characteristic strengths of materials to account for possible reductions in material strength in the structure compared to control test specimens.\n\n**Governing Values (Limit State of Collapse):**\n- **Concrete:** Due to greater variability in batching, compaction, and curing at site, a higher partial safety factor is assigned:\n$$\\gamma_{m,\\text{concrete}} = 1.5$$\n(This leads to the design compressive strength of $0.67 f_{ck} / 1.5 \\approx 0.446 f_{ck}$.)\n- **Reinforcing Steel:** Since steel is manufactured under controlled factory conditions with lower variability, a smaller partial safety factor is used:\n$$\\gamma_{m,\\text{steel}} = 1.15$$\n(This leads to the design yield strength of $f_y / 1.15 \\approx 0.87 f_y$.)\n\n**Option Evaluation:**\n- Respectively for concrete and reinforcing steel, the partial safety factors are **$1.5$ and $1.15$**, which matches **Option C**.\n- Options A ($1.15$ and $1.5$), B ($1.0$ and $1.0$, used for serviceability limit states), and D ($1.5$ and $1.0$) do not match IS 456:2000.\n\nTherefore, the correct answer is **Option C (1.5 and 1.15)**.",
+        "images": []
       }
     },
     "ce:2009:q8": {
@@ -365,8 +368,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Shear Centre of Beam Cross-Sections",
+        "markdown": "**Concept / Governing Principle:**\nWhen a transverse load acts on a beam with an unsymmetrical cross-section (or a section with only one axis of symmetry, such as a channel section), the internal shear stresses produce a resultant couple about the centroidal axis unless the external load passes through a specific point in the cross-sectional plane.\n\n**Method / Definition:**\nThe **shear centre** (also called the centre of twist or flexural centre) is defined as the point in the plane of the beam's cross-section through which the line of action of the resultant external transverse loading must pass so that the internal shear flow balances the applied load without creating any net twisting moment (torsion). Thus, the beam undergoes pure bending (with shear) without twisting.\n\n**Option Evaluation:**\n- **Option A (moment centre):** Incorrect; an arbitrary reference point used for taking moments.\n- **Option B (centroid):** Incorrect; passing a transverse load through the centroid causes twisting in unsymmetrical sections (such as a channel section).\n- **Option C (shear centre):** Correct; loading through the shear centre ensures bending without torsion.\n- **Option D (elastic center):** Incorrect; a term used in the elastic centre method for indeterminate arches/frames.\n\nTherefore, the correct answer is **Option C (shear centre)**.",
+        "images": []
       }
     },
     "ce:2009:q9": {
@@ -500,8 +504,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Standard Penetration Test (SPT): Dilatancy Correction",
+        "markdown": "**Concept / Governing Principle:**\nIn the Standard Penetration Test (SPT), the observed blow count $N_0$ is first corrected for overburden pressure to obtain $N_1$. In fine-grained cohesionless soils below the water table, rapid driving of the split-spoon sampler induces negative pore water pressure (dilatancy), which artificially increases the measured penetration resistance.\n\n**Governing Condition & Formula (Terzaghi & Peck / IS 2131):**\nDilatancy (submergence) correction is required **only when**:\n1. The soil strata consists of **saturated fine sand or silt** (below the groundwater table), and\n2. The overburden-corrected SPT value satisfies **$N_1 > 15$**.\n\nWhen both conditions hold, the corrected SPT value $N_2$ is computed as:\n$$N_2 = 15 + \\frac{1}{2}(N_1 - 15)$$\n\n**Option Evaluation:**\n- **Option A:** Incorrect; cohesive soils do not undergo dilatancy correction.\n- **Option B:** Incorrect; no dilatancy correction is applied when $N_1 \\le 15$.\n- **Option C:** Correct; matches both the soil type (saturated silt/fine sand) and the threshold ($N > 15$ after overburden correction).\n- **Option D:** Incorrect; dry coarse sand does not develop negative pore water pressure during sampling.\n\nTherefore, the correct answer is **Option C (saturated silt/fine sand and N value of SPT>15 after the overburden correction)**.",
+        "images": []
       }
     },
     "ce:2009:q12": {
@@ -590,8 +595,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Gradually Varied Flow (GVF): Direct Step Method",
+        "markdown": "**Concept / Governing Principle:**\nIn open channel hydraulics, the **Direct Step Method** is a numerical integration technique used to compute the water surface profile for Gradually Varied Flow (GVF) by determining the longitudinal distance $\\Delta x$ between two chosen flow depths $y_1$ and $y_2$.\n\n**Method / Equations:**\nFrom the energy equation between two sections separated by $\\Delta x$:\n$$\\Delta x = \\frac{E_2 - E_1}{S_0 - \\bar{S}_f}$$\nwhere $E = y + \\frac{V^2}{2g}$ is the specific energy, $S_0$ is the bed slope, and $\\bar{S}_f = \\frac{S_{f1} + S_{f2}}{2}$ is the average friction slope.\n\nTo evaluate $E_1, E_2, S_{f1},$ and $S_{f2}$ directly from the assumed depths $y_1$ and $y_2$ *before* knowing the location $x$, the cross-sectional geometry (area $A$, wetted perimeter $P$, hydraulic radius $R$) and bed slope $S_0$ must be invariant with $x$. This condition holds strictly for **prismatic channels**.\n\n*(Note: For non-prismatic channels, where geometry varies with $x$, the Standard Step Method must be used instead.)*\n\n**Option Evaluation:**\n- **Option B (applicable to prismatic channels):** Correct.\n- **Options A, C, D:** Incorrect because the direct step method cannot handle varying cross-sections along $x$.\n\nTherefore, the correct answer is **Option B (applicable to prismatic channels)**.",
+        "images": []
       }
     },
     "ce:2009:q14": {
@@ -635,8 +641,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Aquifer Properties: Porosity, Specific Yield, and Specific Retention",
+        "markdown": "**Concept / Governing Principle:**\nPorosity ($\\eta$) of an aquifer represents the total volume of voids ($V_v$) per unit bulk volume ($V$) of the porous medium. When a saturated unconfined aquifer is drained by gravity, the total water stored in the voids divides into two parts:\n1. Water that drains freely under gravity, measured by **specific yield ($S_y$)**.\n2. Water retained against gravity by molecular attraction and surface tension, measured by **specific retention ($S_r$)**.\n\n**Step-by-Step Derivation:**\nLet $V_{wd}$ be the volume of water drained by gravity and $V_{wr}$ be the volume of water retained. Since the soil is initially saturated:\n$$V_v = V_{wd} + V_{wr}$$\nDividing throughout by the total bulk volume $V$:\n$$\\frac{V_v}{V} = \\frac{V_{wd}}{V} + \\frac{V_{wr}}{V}$$\n$$\\eta = S_y + S_r$$\nRearranging for specific yield $S_y$:\n$$S_y = \\eta - S_r$$\n\n**Option Evaluation:**\n- **Option C ($S_y = \\eta - S_r$):** Correct.\n- **Options A, B, D:** Algebraically inconsistent with $\\eta = S_y + S_r$.\n\nTherefore, the correct answer is **Option C ($S_{y}=\\eta-S_{r}$)**.",
+        "images": []
       }
     },
     "ce:2009:q15": {
@@ -815,8 +822,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "IRC Guidelines for Horizontal Curve Design: Lateral Friction",
+        "markdown": "**Concept / Governing Principle:**\nWhen a vehicle negotiates a horizontal curve of radius $R$ at design speed $V$ (in $\\text{km/h}$), centrifugal force is counteracted jointly by superelevation ($e$) and the lateral (side) friction ($f$) developed between the tyres and the pavement surface.\n\n**Governing Equation (IRC: 73-1980 / IRC: 38):**\n$$e + f = \\frac{V^2}{127 R}$$\nTo prevent lateral skidding while maintaining passenger comfort, the **Indian Roads Congress (IRC)** recommends a constant design value for the coefficient of lateral (side) friction:\n$$f = 0.15$$\n*(Note: By contrast, longitudinal friction for stopping sight distance ranges from $0.35$ to $0.40$ depending on vehicle speed.)*\n\n**Option Evaluation:**\n- **Option D (0.15):** Correct as per IRC standards for lateral friction.\n- **Options A (0.4), B (0.35):** Correspond to longitudinal friction coefficients.\n- **Option C (0.24):** Not an IRC design friction value.\n\nTherefore, the correct answer is **Option D (0.15)**.",
+        "images": []
       }
     },
     "ce:2009:q19": {
@@ -905,8 +913,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Compass Surveying: Quadrantal Bearing System",
+        "markdown": "**Concept / Governing Principle:**\nIn surveying, the direction of a line is expressed as a bearing relative to a reference meridian. Two standard systems are used:\n1. **Whole Circle Bearing (WCB):** Measured clockwise from North, ranging from $0^\\circ$ to $360^\\circ$.\n2. **Quadrantal Bearing (QB) / Reduced Bearing (RB):** Measured clockwise or counter-clockwise from either the **North (N)** or **South (S)** meridian towards **East (E)** or **West (W)**, whichever is nearer to the line.\n\n**Step-by-Step Evaluation:**\nBecause the angle is always measured from the nearest pole (North or South) toward East or West, the maximum possible angular deviation from the meridian in any quadrant is $90^\\circ$ (along the East-West line). Thus, the numerical value of the bearing in the quadrantal system always varies from **$0^\\circ$ to $90^\\circ$**, accompanied by the quadrant letters (e.g., $\\text{N } \\theta \\text{ E}$, $\\text{S } \\theta \\text{ E}$, $\\text{S } \\theta \\text{ W}$, $\\text{N } \\theta \\text{ W}$).\n\n**Option Evaluation:**\n- **Option A ($0^\\circ$ to $360^\\circ$):** Describes Whole Circle Bearing.\n- **Option B ($0^\\circ$ to $180^\\circ$):** Incorrect.\n- **Option C ($0^\\circ$ to $90^\\circ$):** Correct range for Quadrantal Bearing.\n- **Option D ($0^\\circ\\text{N}$ to $90^\\circ\\text{S}$):** Incorrect notation.\n\nTherefore, the correct answer is **Option C ($0^{\\circ} \\; to \\; 90^{\\circ}$)**.",
+        "images": []
       }
     },
     "ce:2009:q21": {
@@ -1625,8 +1634,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Plate Load Test Limitations & Corrections for Cohesionless Soils",
+        "markdown": "### Concept & Governing Principle\nWhen extrapolating the ultimate bearing capacity and settlement from a small-scale plate load test ($300\\text{ mm} \\times 300\\text{ mm}$) to a full-scale prototype footing ($2\\text{ m} \\times 2\\text{ m}$) on homogeneous sand, scale and stress-level differences must be evaluated.\n\n### Step-by-Step Analysis of Factors\n1. **Absence of overburden pressure (Option A):** Although both the plate and footing are placed at $2\\text{ m}$ depth, in a plate load test pit the test plate is typically loaded inside an open excavation of width $5B_p$, reducing the effective surcharge around the plate perimeter compared to the prototype footing; thus overburden effects are considered.\n2. **Size difference between plate and footing (Option B):** In cohesionless soils (sand), bearing capacity ($q_u = \\frac{1}{2}\\gamma B N_\\gamma + \\gamma D_f N_q$) increases directly with width $B$, and settlement scales non-linearly with width via Terzaghi–Peck ($S_f = S_p \\left[\\frac{B_f(B_p+0.3)}{B_p(B_f+0.3)}\\right]^2$). Thus a size correction is essential.\n3. **Influence of the ground water table (Option C):** The groundwater table is at $3\\text{ m}$ below GL ($1\\text{ m}$ below the $2\\text{ m}$ foundation level). In standard plate load test interpretation (per the official GATE 2009 key), because the water table lies below the test plate's immediate shear zone ($2 B_p = 0.6\\text{ m} < 1.0\\text{ m}$), a separate plate-test water-table correction is not applied here. *(Note: For the $2\\text{ m} \\times 2\\text{ m}$ prototype footing itself, $z_w = 1\\text{ m} < B_f = 2\\text{ m}$ would normally enter the Terzaghi $N_\\gamma$ water-table reduction factor in design.)*\n4. **Short recording duration of 1–2 days (Option D):** While sand settles immediately under load, standard textbook criteria categorize the short $1\\text{–}2\\text{ day}$ test window as an inherent limitation of the plate load test (preventing capture of long-term consolidation in cohesive soils) rather than a factor omitted from correction considerations.\n\nTherefore, as per the official key, the correct answer is **Option C (Influence of the ground water table)**.",
+        "images": []
       }
     },
     "ce:2009:q37": {
@@ -1850,8 +1860,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Air Pollution Meteorology: Atmospheric Dispersion Terms",
+        "markdown": "**Concept / Governing Principle:**\nAtmospheric dispersion of air pollutants is governed by planetary motion, vertical temperature profiles, and atmospheric stability.\n\n**Step-by-Step Matching (Column I to Column II):**\n- **P. Coriolis effect $\\rightarrow$ 1. Rotation of earth:** The Coriolis force is an apparent deflection of moving air masses (winds) arising from the **rotation of the Earth**.\n- **Q. Fumigation $\\rightarrow$ 3. Inversion:** Fumigation is a critical plume dispersion condition occurring when pollutants trapped beneath an **inversion** layer aloft are rapidly mixed downward to ground level as surface heating breaks the inversion from below.\n- **R. Ozone layer $\\rightarrow$ 4. Dobson:** The total column thickness/concentration of atmospheric ozone in the **ozone layer** is measured in **Dobson** units ($\\text{DU}$).\n- **S. Maximum mixing depth (mixing height) $\\rightarrow$ 2. Lapse rate and vertical temperature profile:** The maximum mixing depth is determined graphically by intersecting the dry adiabatic **lapse rate** (from the maximum surface temperature) with the ambient **vertical temperature profile**.\n\n**Option Evaluation:**\nThe correct pairing is **P-1, Q-3, R-4, S-2**, which corresponds to **Option D**.\n\nTherefore, the correct answer is **Option D (P-1 Q-3 R-4 S-2)**.",
+        "images": []
       }
     },
     "ce:2009:q42": {
@@ -1985,8 +1996,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Wastewater Treatment Units and Governing Principles",
+        "markdown": "**Concept / Governing Principle:**\nWastewater treatment involves physical unit operations (preliminary/primary/secondary sedimentation) and biological unit processes (suspended-growth and attached-growth systems).\n\n**Step-by-Step Matching (Column I to Column II):**\n- **P. Grit chamber $\\rightarrow$ 2. Stoke's law:** A grit chamber removes heavy discrete inorganic particles (sand, gravel) via Type I (discrete) settling, which is governed by **Stoke's law** (in the laminar settling regime).\n- **Q. Secondary settling tank $\\rightarrow$ 1. Zone settling:** In a secondary clarifier following biological treatment, high concentrations of flocculated biomass settle together as a blanket, exhibiting Type III (**Zone settling** / hindered settling).\n- **R. Activated sludge process $\\rightarrow$ 4. Contact stabilisation:** **Contact stabilisation** (biosorption) is a standard operational modification of the conventional **activated sludge process**.\n- **S. Trickling filter $\\rightarrow$ 3. Aerobic:** A trickling filter is an attached-growth **aerobic** biological reactor where wastewater trickles over a biofilm-coated media bed exposed to air.\n\n**Option Evaluation:**\nThe correct pairing is **P-2, Q-1, R-4, S-3**, which corresponds to **Option D**.\n\nTherefore, the correct answer is **Option D (P-2 Q-1 R-4 S-3)**.",
+        "images": []
       }
     },
     "ce:2009:q45": {
@@ -2030,8 +2042,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Design of Rigid (Concrete) Pavements: Critical Stress Locations (IRC: 58)",
+        "markdown": "**Concept / Governing Principle:**\nIn rigid (cement concrete) pavement design as per **IRC: 58** (based on Westergaard's load stress and Bradbury's warping/temperature stress analyses), two primary stresses govern slab thickness:\n1. **Wheel load stress**\n2. **Temperature (warping) stress**\n\n**Step-by-Step Analysis:**\n- **P. Load $\\rightarrow$ 2. Edge:** Under IRC: 58 design methodology, the **edge** region is identified as the critical location for wheel load stress in combination with warping stress (since transverse joints are provided with dowel bars/aggregate interlock that relieve corner stresses).\n- **Q. Temperature $\\rightarrow$ 3. Interior:** By Bradbury's warping stress equations, the restraint to thermal curling is highest in both orthogonal directions at the **interior** of the slab:\n$$S_{ti} = \\frac{E \\alpha \\Delta t}{2} \\left(\\frac{C_x + \\mu C_y}{1 - \\mu^2}\\right)$$\nFor large slabs ($C_x \\approx C_y \\approx 1$), $S_{ti} \\approx \\frac{E \\alpha \\Delta t}{2(1 - \\mu)}$, which is greater than the edge warping stress $S_{te} = \\frac{C_x E \\alpha \\Delta t}{2}$ and much greater than the corner warping stress.\n\n**Option Evaluation:**\nThe appropriate stress-location pairing is **P-2, Q-3**, which corresponds to **Option A**.\n\nTherefore, the correct answer is **Option A (P-2, Q-3)**.",
+        "images": []
       }
     },
     "ce:2009:q46": {

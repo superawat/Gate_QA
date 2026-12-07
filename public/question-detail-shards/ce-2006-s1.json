@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:27.525Z",
+  "generatedAt": "2026-12-07T10:33:15.039Z",
   "shardKey": "ce-2006-s1",
   "yearSetKey": "ce-2006-s1",
   "yearSetIdentity": "ce:2006:set-1",
@@ -146,8 +146,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Definition of a Free Surface in Fluid Mechanics",
+        "markdown": "### Concept / Governing Principle\nA **free surface** in fluid mechanics is the interface between a liquid and a gas (typically air) that is free to deform under gravity and pressure variations. Because a fluid at rest cannot sustain shear stress and the viscosity of air is negligible compared to liquids, no tangential (shear) stress acts along this boundary.\n\n### Step-by-Step Evaluation\n1. **Normal stress:** Atmospheric pressure acts normal to a free surface (for example, $p = p_{\\text{atm}} \\neq 0$ in absolute terms), so stress is not zero everywhere on the surface.\n2. **Shear stress:** The defining mechanical condition of a free surface is that the **shear stress acting on it must be zero** ($\\tau = 0$).\n\n### Option Evaluation\n- **Option A (no stress should be acting on it):** Incorrect; normal atmospheric pressure acts on a free surface.\n- **Option B (tensile stress acting on it must be zero):** Incorrect; this does not define a free surface.\n- **Option C (shear stress acting on it must be zero):** Correct; zero shear stress is the necessary and sufficient condition.\n- **Option D (no point on it should be under any stress):** Incorrect; normal pressure acts at every point on the surface.\n\nTherefore, the correct answer is **Option C (shear stress acting on it must be zero)**.",
+        "images": []
       }
     },
     "ce:2006:q4": {
@@ -218,7 +219,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "D",
+        "answer": "C",
         "tolerance": null,
         "source": "official_key"
       },
@@ -239,8 +240,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Euler Buckling Load of a Column with End Rotational Spring ($K_T \\to \\infty$)",
+        "markdown": "### Concept & Governing Principle\nFor a uniform slender column $AB$ of length $L$ and flexural rigidity $EI$, the Euler critical buckling load is:\n$$P_{cr} = \\frac{\\pi^2 EI}{L_{eff}^2} = \\alpha \\frac{\\pi^2 EI}{L^2}, \\qquad \\alpha = \\left(\\frac{L}{L_{eff}}\\right)^2$$\n\n### Step-by-Step Boundary Condition Analysis\nFrom the given figure:\n1. **At End A (top):** The column is supported by a pin/hinge guided between vertical rollers. Lateral displacement is prevented ($u_A = 0$), while rotation is completely free ($\\theta_A \\ne 0$, bending moment $M_A = 0$). Thus **End A behaves as a pinned (hinged) end**.\n2. **At End B (bottom):** The column is connected to a hinge restrained by a torsional (rotational) spring of stiffness $K_T$. As $K_T \\to \\infty$, the resisting moment $M_B = K_T \\theta_B$ forces the end rotation $\\theta_B \\to 0$ ($u_B = 0, \\theta_B = 0$). Thus **End B behaves as a fixed end**.\n\n### Buckling Equation for a Pinned-Fixed Column\nSolving the fourth-order differential equation $EI\\,y'''' + P\\,y'' = 0$ with $y(0)=y''(0)=0$ and $y(L)=y'(L)=0$ yields the characteristic equation:\n$$\\tan(kL) = kL, \\qquad k = \\sqrt{\\frac{P}{EI}}$$\nThe smallest positive non-zero root is $kL \\approx 4.49341\\text{ rad}$. Hence:\n$$P_{cr} = \\frac{(4.49341)^2 EI}{L^2} = \\frac{20.1907\\,EI}{L^2} = \\left(\\frac{20.1907}{\\pi^2}\\right)\\frac{\\pi^2 EI}{L^2} \\approx 2.0457 \\frac{\\pi^2 EI}{L^2}$$\nThus, $\\alpha \\approx 2.05$ (corresponding to $L_{eff} \\approx 0.699L \\approx 0.7L$).\n\nTherefore, the correct answer is **Option C (2.05)**.",
+        "images": []
       }
     },
     "ce:2006:q6": {
@@ -332,8 +334,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Statistical Definition of Characteristic Strength of Concrete",
+        "markdown": "### Concept / Governing Principle\nConcrete compressive strength test results are modeled using a normal (Gaussian) probability distribution with mean strength $f_m$ and standard deviation $S$. The characteristic strength $f_{ck}$ corresponding to a $p\\%$ fractile is given by:\n$$f_{ck} = f_m - k \\cdot S$$\nwhere $k$ is the standard normal variate such that $p\\%$ of the distribution falls below $f_{ck}$.\n\n### Given Data\n- Probability of test results falling below $f_{ck}$: $50\\%$\n- Mean strength: $f_m$\n- Standard deviation: $S$\n\n### Step-by-Step Derivation\nFor a symmetric normal distribution, the mean $f_m$ divides the distribution into two equal halves ($50\\%$ below $f_m$ and $50\\%$ above $f_m$). Hence, for a $50\\%$ fractile, the standard normal variate is $k = 0$.\n\nSubstituting $k = 0$:\n$$f_{ck} = f_m - 0 \\cdot S = f_m$$\n\n### Option Evaluation\n- **Option A ($f_m - 0.1645S$):** Incorrect.\n- **Option B ($f_m - 1.645S$):** Incorrect; this corresponds to the $5\\%$ fractile used in IS 456:2000.\n- **Option C ($f_m$):** Correct; corresponds to the $50\\%$ fractile.\n- **Option D ($f_m + 1.645S$):** Incorrect; corresponds to the $95\\%$ fractile.\n\nTherefore, the correct answer is **Option C ($f_{m}$)**.",
+        "images": []
       }
     },
     "ce:2006:q8": {
@@ -665,8 +668,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Thiem's Equation for Steady Radial Flow in a Confined Aquifer",
+        "markdown": "### Concept / Governing Principle\nFor steady, radial, laminar flow to a fully penetrating well in a homogeneous, isotropic confined aquifer of uniform thickness $B$ and hydraulic conductivity $K$, **Thiem's equation** relates the pumping rate $Q$ to the hydraulic heads $h_1, h_2$ at two observation wells located at radial distances $r_1, r_2$.\n\n### Given Data\n- Pumping rate: $Q$\n- Drawdowns at radial distances $r_1$ and $r_2$: $s_1$ and $s_2$, respectively\n- Transmissivity: $T = K B$\n\n### Method & Equations\nThiem's equation in terms of piezometric heads $h_1$ and $h_2$ is:\n$$Q = \\frac{2\\pi K B (h_2 - h_1)}{\\ln\\left(\\frac{r_2}{r_1}\\right)} = \\frac{2\\pi T (h_2 - h_1)}{\\ln\\left(\\frac{r_2}{r_1}\\right)}$$\n\n### Step-by-Step Derivation\nIf $H_0$ is the initial static piezometric head, the drawdowns are $s_1 = H_0 - h_1$ and $s_2 = H_0 - h_2$. Thus:\n$$h_2 - h_1 = (H_0 - s_2) - (H_0 - s_1) = s_1 - s_2$$\n\nSubstituting $h_2 - h_1 = s_1 - s_2$ into Thiem's equation:\n$$Q = \\frac{2\\pi T (s_1 - s_2)}{\\ln\\left(\\frac{r_2}{r_1}\\right)}$$\n\nSolving for transmissivity $T$:\n$$T = \\frac{Q}{2\\pi} \\frac{\\ln\\left(\\frac{r_2}{r_1}\\right)}{s_1 - s_2}$$\n\n### Option Evaluation\n- **Option A:** Matches the derived expression for $T$ exactly.\n- **Option B, C, D:** Dimensionally or algebraically inconsistent with Thiem's equation.\n\nTherefore, the correct answer is **Option A ($\\frac{Q}{2 \\pi}\\frac{\\ln \\frac{r_{2}}{r_{1}}}{s_{1}-s_{2}}$)**.",
+        "images": []
       }
     },
     "ce:2006:q15": {
@@ -902,8 +906,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Origin and Destination (O-D) Traffic Surveys and Desire Lines",
+        "markdown": "### Concept / Governing Principle\nTraffic surveys collect distinct types of operational and travel-demand data. **Desire lines** are straight lines drawn on a map connecting the origin and destination centroids of trips, with the line width drawn proportional to the volume of trips between each pair.\n\n### Step-by-Step Evaluation\n1. **Origin and Destination (O-D) Survey:** Determines where trips begin and end, trip purpose, and travel mode. Desire-line diagrams are the standard graphical representation of O-D data to identify major travel corridors.\n2. **Other surveys:**\n   - *Accident surveys* use collision diagrams and condition diagrams.\n   - *Classified volume surveys* use traffic flow maps or bar/pie charts.\n   - *Speed and delay surveys* use speed contour or travel-time graphs.\n\n### Option Evaluation\n- **Option A (Accident):** Incorrect; plotted using collision diagrams.\n- **Option B (Classified volume):** Incorrect; represented using flow diagrams or tables.\n- **Option C (Origin and Destination):** Correct; plotted using desire lines.\n- **Option D (Speed and Delay):** Incorrect; plotted using speed-time or distance-time curves.\n\nTherefore, the correct answer is **Option C (Origin and Destination)**.",
+        "images": []
       }
     },
     "ce:2006:q20": {
@@ -2003,8 +2008,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Design of Welded Steel Tension Members (IS 800)",
+        "markdown": "### Concept / Governing Principle\nThe design of welded steel tension members (as per IS 800) accounts for shear lag in angle sections, effective net area, tack-welding of double angles, and serviceability limits on slenderness ratio.\n\n### Step-by-Step Evaluation of Statements\n1. **Statement I (True):** In a welded angle tension member connected by one leg, there are no bolt or rivet holes in the connected leg. Therefore, the entire cross-sectional area of the connected leg ($A_1$) contributes to the effective area ($A_{\\text{eff}} = A_1 + k A_2$).\n2. **Statement II (True):** Two angles placed back-to-back and tack-welded together at codal spacing act as a composite **tee section** for determining the effective net area and member behavior.\n3. **Statement III (True):** Although tension members do not fail by Euler buckling, IS 800 specifies maximum permissible **slenderness ratio** limits (e.g., 180, 250, 350, or 400 depending on load reversal and member type) to prevent excessive sag, vibration, or damage during handling and erection.\n\n### Option Evaluation\nSince statements I, II, and III are all correct, Options A, B, and C are incomplete, and **Option D (I, II and III)** is correct.\n\nTherefore, the correct answer is **Option D (I, II and III)**.",
+        "images": []
       }
     },
     "ce:2006:q43": {
@@ -3584,8 +3590,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Hydraulics and Particle Breakthrough in Rapid Sand Filters",
+        "markdown": "### Concept / Governing Principle\nIn a rapid sand filter, performance is governed by two limiting criteria: **particle breakthrough time ($T_B$)**, when effluent turbidity exceeds $2.5\\text{ NTU}$, and **terminal head loss time ($T_H$)**, when head loss exceeds $3\\text{ m}$. Increasing the filter loading rate (approach velocity $v$) while keeping all other parameters constant accelerates both clogging and particle transport.\n\n### Step-by-Step Analysis\n1. **Effect on $T_H$:** Higher filtration rate $v$ increases both the initial clean-bed head loss (by Darcy/Kozeny-Carman) and the rate of suspended solids mass loading per unit area, causing faster pore clogging. Consequently, the terminal head loss of $3\\text{ m}$ is reached in a shorter time, so **$T_H$ decreases**.\n2. **Effect on $T_B$:** Higher interstitial flow velocity increases hydrodynamic shear stress on captured particles and pushes the floc/turbidity front deeper into the filter media more rapidly. Consequently, turbidity exceeds $2.5\\text{ NTU}$ sooner, so **$T_B$ decreases**.\n\n### Option Evaluation\n- **Option A ($T_B$ increases and $T_H$ decreases):** Incorrect; $T_B$ also decreases.\n- **Option B (both $T_B$ and $T_H$ increase):** Incorrect; higher loading shortens the filter run.\n- **Option C:** Grammatical variant of decrease; **Option D (both $T_B$ and $T_H$ decrease)** is the standard correct choice.\n\nTherefore, the correct answer is **Option D (both $T_{B}$ and $T_{H}$ decrease)**.",
+        "images": []
       }
     },
     "ce:2006:q76": {

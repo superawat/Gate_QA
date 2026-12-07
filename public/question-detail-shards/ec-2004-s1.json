@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:26.892Z",
+  "generatedAt": "2026-12-07T10:28:06.564Z",
   "shardKey": "ec-2004-s1",
   "yearSetKey": "ec-2004-s1",
   "yearSetIdentity": "ec:2004:set-1",
@@ -290,8 +290,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Doping Impurities in Silicon BJT Fabrication",
+        "markdown": "**Concept / Governing Principle:**\nIn an $n\\text{-}p\\text{-}n$ bipolar junction transistor (BJT), the emitter and collector are $n$-type regions (doped with Group V donors), while the base is a $p$-type region (doped with Group III acceptors).\n\n**Method / Analysis:**\n- **Group V (Donor, $n$-type):** Phosphorus ($\\text{P}$), Arsenic ($\\text{As}$), Antimony ($\\text{Sb}$).\n- **Group III (Acceptor, $p$-type):** Boron ($\\text{B}$), Gallium ($\\text{Ga}$), Indium ($\\text{In}$).\n\nAlthough Gallium, Indium, and Boron are all Group III elements, **Boron** is the standard $p$-type dopant used in silicon planar/IC BJT fabrication because:\n1. It has a low ionization energy ($\\approx 0.045\\text{ eV}$) in silicon, ensuring nearly complete ionization at room temperature.\n2. It has high solid solubility in silicon and is effectively masked by $\\text{SiO}_2$ during thermal diffusion and ion implantation.\n3. Gallium and Indium have higher ionization energies and poor oxide masking properties in silicon.\n\n**Option Evaluation:**\n- **A (Gallium) & B (Indium):** Group III elements, but rarely used for silicon IC base regions.\n- **C (Boron):** Standard Group III $p$-type impurity for the base of a silicon $n\\text{-}p\\text{-}n$ transistor.\n- **D (Phosphorus):** Group V $n$-type donor impurity.\n\nTherefore, the correct answer is **Option C (Boron)**.",
+        "images": []
       }
     },
     "ec:2004:q7": {
@@ -335,8 +336,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Operating Modes of an NPN Bipolar Junction Transistor",
+        "markdown": "**Concept / Governing Principle:**\nThe operating mode of a BJT is determined by the biasing of its Base-Emitter (BE) and Collector-Base (CB) $p\\text{-}n$ junctions:\n- **Normal active mode:** BE forward-biased, CB reverse-biased.\n- **Saturation mode:** BE forward-biased, CB forward-biased.\n- **Inverse active mode:** BE reverse-biased, CB forward-biased.\n- **Cutoff mode:** BE reverse-biased, CB reverse-biased.\n\n**Given Data:**\nFor a silicon $n\\text{-}p\\text{-}n$ transistor:\n- Base-to-emitter voltage: $V_{BE} = V_B - V_E = 0.7\\text{ V}$\n- Collector-to-base voltage: $V_{CB} = V_C - V_B = 0.2\\text{ V}$\n\n**Step-by-Step Derivation:**\n1. **BE Junction ($p$-base, $n$-emitter):** Since $V_{BE} = +0.7\\text{ V} \\approx V_{\\gamma}$ (cut-in voltage of silicon), the $p$-type base is at a higher potential than the $n$-type emitter. Hence, the **BE junction is forward-biased**.\n2. **CB Junction ($n$-collector, $p$-base):** Since $V_{CB} = +0.2\\text{ V} > 0$, we have $V_{BC} = -0.2\\text{ V} < 0$. The $n$-type collector is at a higher potential than the $p$-type base. Hence, the **CB junction is reverse-biased**.\n\n**Option Evaluation:**\n- **A (normal active mode):** BE forward-biased and CB reverse-biased. Matches.\n- **B (saturation mode):** Requires $V_{BC} > 0$ (both junctions forward-biased). Incorrect.\n- **C (inverse active mode):** Requires BE reverse-biased and CB forward-biased. Incorrect.\n- **D (cutoff mode):** Requires both junctions reverse-biased. Incorrect.\n\nTherefore, the correct answer is **Option A (normal active mode)**.",
+        "images": []
       }
     },
     "ec:2004:q8": {
@@ -428,8 +430,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Ideal Operational Amplifier Equivalent Model",
+        "markdown": "**Concept / Governing Principle:**\nControlled (dependent) sources are classified into four types based on the controlling variable (voltage or current) and the output variable (voltage or current): VCVS, VCCS, CCVS, and CCCS.\n\n**Method / Analysis:**\nAn ideal operational amplifier (op-amp) has the following terminal characteristics:\n1. **Infinite input impedance** ($R_{\\text{in}} \\to \\infty$): Draws zero input current ($i_+ = i_- = 0$), so it senses the differential input voltage $v_d = v_+ - v_-$ without loading the source.\n2. **Zero output impedance** ($R_{\\text{out}} \\to 0$): Delivers an output voltage $v_o = A_{OL}(v_+ - v_-)$ independent of the load current.\n\nSince the output is a **voltage** controlled by an input **voltage**, an ideal op-amp behaves as an ideal **voltage controlled voltage source (VCVS)**.\n\n**Option Evaluation:**\n- **A:** Voltage controlled current source (models an ideal transconductance amplifier / OTA, not a standard op-amp).\n- **B:** Voltage controlled voltage source (Correct).\n- **C:** Current controlled current source (models a current amplifier / BJT).\n- **D:** Current controlled voltage source (models a transimpedance amplifier).\n\nTherefore, the correct answer is **Option B (voltage controlled voltage source)**.",
+        "images": []
       }
     },
     "ec:2004:q10": {
@@ -473,8 +476,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Effect of Voltage-Series (Series-Shunt) Negative Feedback on Impedances",
+        "markdown": "**Concept / Governing Principle:**\nIn negative feedback amplifiers, the effect on input and output impedances depends on the feedback topology:\n- **Series mixing** at the input increases input impedance.\n- **Shunt sampling** at the output decreases output impedance.\n\n**Method / Equations:**\nIn **voltage-series (series-shunt) feedback**, the output voltage is sampled in parallel (shunt) and fed back as a voltage in series with the input. Let $A$ be the open-loop voltage gain, $\\beta$ be the feedback factor, and $D = 1 + A\\beta$ be the desensitivity factor ($D > 1$ for negative feedback).\n1. **Input Impedance ($R_{if}$):** Because the feedback voltage opposes the input voltage in series, the input current for a given applied voltage decreases:\n   $$R_{if} = R_i(1 + A\\beta) > R_i$$\n   Thus, the input impedance **increases**.\n2. **Output Impedance ($R_{of}$):** Because the output voltage is sampled in shunt and stabilized against load variations:\n   $$R_{of} = \\frac{R_o}{1 + A\\beta} < R_o$$\n   Thus, the output impedance **decreases**.\n\n**Option Evaluation:**\n- **A, B, D:** Incorrect combinations of impedance changes.\n- **C:** Increase in input impedance and decrease in output impedance (Matches).\n\nTherefore, the correct answer is **Option C (increase in input impedance and decrease in output impedance)**.",
+        "images": []
       }
     },
     "ec:2004:q11": {
@@ -614,8 +618,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Master-Slave Flip-Flop Operation",
+        "markdown": "**Concept / Governing Principle:**\nA master-slave flip-flop consists of two gated latches connected in cascade: a **master** latch followed by a **slave** latch, driven by complementary clock signals ($\\text{CLK}$ and $\\overline{\\text{CLK}}$) to prevent race-around conditions.\n\n**Step-by-Step Operation:**\n1. **During the active clock level (e.g., $\\text{CLK} = 1$):** The master is enabled and responds to the external inputs, updating the master's internal state. Meanwhile, the slave is disabled ($\\overline{\\text{CLK}} = 0$) and holds its previous output state, isolating the external output from changes in the master.\n2. **During the complementary clock level (e.g., $\\text{CLK} = 0$):** The master is disabled and locks its state. The slave is now enabled ($\\overline{\\text{CLK}} = 1$) and copies the state of the master to the final output $Q$.\n\nConsequently, the external output of the master-slave flip-flop changes **only when the state of the slave is affected**.\n\n**Option Evaluation:**\n- **A:** Incorrect; input changes are not immediately reflected at the output.\n- **B:** Incorrect; when the master's state changes, the slave is disabled, so the output does not change yet.\n- **C:** Correct; the output updates when the slave latch is enabled and changes state.\n- **D:** Incorrect; master and slave are clocked out of phase, never simultaneously.\n\nTherefore, the correct answer is **Option C (change in the output occurs when the state of the slave is affected)**.",
+        "images": []
       }
     },
     "ec:2004:q14": {
@@ -755,8 +760,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Applications of Digital Building Blocks (Shift Register, Counter, Decoder)",
+        "markdown": "**Concept / Governing Principle:**\nStandard sequential and combinational MSI digital circuits serve distinct functional roles in digital systems.\n\n**Given Data (from the table):**\n- **P.** Shift register\n- **Q.** Counter\n- **R.** Decoder\n\n**Step-by-Step Matching:**\n1. **Shift register (P):** A Serial-In Parallel-Out (SIPO) shift register shifts incoming serial bits across flip-flops on each clock pulse and makes all bits available simultaneously at the parallel outputs $\\rightarrow$ **3. Serial to parallel data conversion**.\n2. **Counter (Q):** An $n$-bit binary counter divides the input clock frequency by $2^n$ (or by $N$ for a mod-$N$ counter) $\\rightarrow$ **1. Frequency division**.\n3. **Decoder (R):** An $n$-to-$2^n$ line decoder selects one unique word line out of $2^n$ memory locations based on an $n$-bit address $\\rightarrow$ **2. Addressing in memory chips**.\n\n**Option Evaluation:**\n- **A:** P-3, Q-2, R-1 (Incorrect)\n- **B:** P-3, Q-1, R-2 (Matches all three)\n- **C:** P-2, Q-1, R-3 (Incorrect)\n- **D:** P-1, Q-2, R-2 (Incorrect)\n\nTherefore, the correct answer is **Option B (P - 3, Q - 1, R - 2)**.",
+        "images": []
       }
     },
     "ec:2004:q17": {
@@ -848,8 +854,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Voltage Transfer Characteristic (VTC) of a CMOS Inverter",
+        "markdown": "**Concept / Governing Principle:**\nThe Voltage Transfer Characteristic (VTC) of a logic inverter plots output voltage $V_{\\text{out}}$ versus input voltage $V_{\\text{in}}$ and reflects its noise margins, logic levels ($V_{OH}, V_{OL}$), and transition steepness.\n\n**Observation from the Given Diagram:**\n1. **Rail-to-rail output swing:** At $V_{\\text{in}} = 0$, $V_{\\text{out}}$ is flat at $V_{OH} = V_{DD}$. For high $V_{\\text{in}}$, $V_{\\text{out}}$ drops completely to $V_{OL} = 0\\text{ V}$.\n2. **Sharp, nearly vertical transition:** In the middle transition region, $V_{\\text{out}}$ drops steeply (nearly vertically), corresponding to both pull-up and pull-down transistors operating simultaneously in saturation with very high voltage gain.\n\n**Option Evaluation:**\n- **A (NMOS enhancement-load inverter):** Has $V_{OH} = V_{DD} - V_{tn} < V_{DD}$, $V_{OL} > 0$, and a much more gradual transition slope.\n- **B (NMOS depletion-load inverter):** Achieves $V_{OH} = V_{DD}$, but $V_{OL} > 0$ and the transition slope is significantly less steep than CMOS.\n- **C (a CMOS inverter):** Exhibits full rail-to-rail swing ($V_{OH} = V_{DD}$, $V_{OL} = 0$) and a sharp, symmetric, nearly vertical transition region. Matches the given VTC.\n- **D (a BJT inverter):** Has $V_{OL} = V_{CE(\\text{sat})} \\approx 0.2\\text{ V} > 0$ and an asymmetric VTC.\n\nTherefore, the correct answer is **Option C (a CMOS inverter)**.",
+        "images": []
       }
     },
     "ec:2004:q19": {
@@ -1037,8 +1044,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Symmetry Properties of the Fourier Transform",
+        "markdown": "**Concept / Governing Principle:**\nA function $x(t)$ is **conjugate symmetric** (Hermitian symmetric) if it satisfies:\n$$x(-t) = x^*(t)$$\n\n**Method / Equations:**\nThe Continuous-Time Fourier Transform of $x(t)$ is:\n$$X(\\omega) = \\int_{-\\infty}^{\\infty} x(t) e^{-j\\omega t}\\,dt$$\n\n**Step-by-Step Derivation:**\nTaking the complex conjugate of $X(\\omega)$:\n$$X^*(\\omega) = \\left[\\int_{-\\infty}^{\\infty} x(t) e^{-j\\omega t}\\,dt\\right]^* = \\int_{-\\infty}^{\\infty} x^*(t) e^{j\\omega t}\\,dt$$\nSubstituting $x^*(t) = x(-t)$:\n$$X^*(\\omega) = \\int_{-\\infty}^{\\infty} x(-t) e^{j\\omega t}\\,dt$$\nLet $\\tau = -t$ (so $d\\tau = -dt$, and the limits swap from $(\\infty, -\\infty)$ back to $(-\\infty, \\infty)$):\n$$X^*(\\omega) = \\int_{-\\infty}^{\\infty} x(\\tau) e^{-j\\omega \\tau}\\,d\\tau = X(\\omega)$$\nSince $X^*(\\omega) = X(\\omega)$ for all $\\omega$, the imaginary part of $X(\\omega)$ is zero, meaning $X(\\omega)$ is always **real**.\n\n**Option Evaluation:**\n- **A (imaginary):** Occurs when $x(t)$ is conjugate anti-symmetric ($x(-t) = -x^*(t)$).\n- **B (conjugate anti-symmetric):** Incorrect.\n- **C (real):** Correct, as $X^*(\\omega) = X(\\omega)$.\n- **D (conjugate symmetric):** True for the Fourier transform of a real-valued signal, not the converse.\n\nTherefore, the correct answer is **Option C (real)**.",
+        "images": []
       }
     },
     "ec:2004:q23": {
@@ -1370,8 +1378,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Phase Velocity in a Hollow Metallic Rectangular Waveguide",
+        "markdown": "**Concept / Governing Principle:**\nIn a hollow (air-filled) metallic rectangular waveguide, an electromagnetic wave in a propagating mode (such as the dominant $TE_{10}$ mode) must have an operating frequency $f$ greater than the cutoff frequency $f_c$ ($f > f_c$).\n\n**Method / Equations:**\nThe phase constant $\\beta$ for an air-filled waveguide is:\n$$\\beta = \\frac{\\omega}{c}\\sqrt{1 - \\left(\\frac{f_c}{f}\\right)^2}$$\nwhere $c$ is the velocity of light in free space.\n\nThe phase velocity $v_p$ is defined as:\n$$v_p = \\frac{\\omega}{\\beta} = \\frac{c}{\\sqrt{1 - \\left(\\frac{f_c}{f}\\right)^2}}$$\n\n**Step-by-Step Derivation:**\nFor propagation in the $TE_{10}$ mode, $f > f_c$, so $0 < \\frac{f_c}{f} < 1$.\nTherefore:\n$$0 < \\sqrt{1 - \\left(\\frac{f_c}{f}\\right)^2} < 1$$\nDividing $c$ by a number strictly between $0$ and $1$ yields:\n$$v_p > c$$\n(Note: Energy and information travel at the group velocity $v_g = c\\sqrt{1 - (f_c/f)^2} < c$, satisfying $v_p v_g = c^2$, so relativity is not violated.)\n\n**Option Evaluation:**\n- **A:** Incorrect; $v_p > c > v_g$.\n- **B & C:** Incorrect; $v_p$ exceeds $c$.\n- **D:** Correct; $v_p > c$.\n\nTherefore, the correct answer is **Option D (greater than the velocity of light in free space)**.",
+        "images": []
       }
     },
     "ec:2004:q30": {
@@ -2348,7 +2357,7 @@
       "question": "In a full-wave rectifier using two ideal diodes, $V_{dc}$ and $V_{m}$ are the dc and peak values of the voltage respectively across a resistive load. If PIV is the peak inverse voltage of the diode, then the appropriate relationships for this rectifier are",
       "options": [
         "$V_{dc}=\\frac{V_{m}}{\\pi}, PIV=2 V_{m}$",
-        "$I_{dc}=2\\frac{V_{m}}{\\pi}, PIV=2 V_{m}$",
+        "$V_{dc}=2\\frac{V_{m}}{\\pi}, PIV=2 V_{m}$",
         "$V_{dc}=2\\frac{V_{m}}{\\pi}, PIV= V_{m}$",
         "$V_{dc}=\\frac{V_{m}}{\\pi}, PIV= V_{m}$"
       ],
@@ -2375,8 +2384,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Center-Tapped Full-Wave Rectifier DC Output and PIV",
+        "markdown": "### Concept / Governing Principle\nFor a center-tapped full-wave rectifier using two ideal diodes with peak secondary half-winding voltage $V_m$:\n1. **Average (DC) output voltage:**\n   $$V_{dc} = \\frac{1}{\\pi}\\int_0^{\\pi} V_m\\sin\\theta\\,d\\theta = \\frac{2V_m}{\\pi}$$\n2. **Peak Inverse Voltage (PIV):** When one diode conducts (clamping the cathode node to $+V_m$), the non-conducting diode sees $-V_m$ at its anode, giving:\n   $$\\text{PIV} = V_m - (-V_m) = 2V_m$$\n\nTherefore, the correct answer is **Option B ($V_{dc}=2\\frac{V_{m}}{\\pi}, PIV=2 V_{m}$)**.",
+        "images": []
       }
     },
     "ec:2004:q51": {
@@ -2532,7 +2542,7 @@
       "question_number": 54,
       "solution_link": null,
       "year": "gateec-2004-set1",
-      "type": "MCQ",
+      "type": "MTA",
       "marks": 1,
       "question": "The 8255 Programmable Peripheral Interface is used as described below. <br>\n(i) An A/D converter is interface to a microprocessor through an 8255.                                                         The conversion is initiated by a signal from the 8255 on Port C. A signal on Port C causes data to be stobed into Port A. <br>\n(ii) Two computers exchange data using a pair of 8255s. Port A works as a bidirectional data port supported by appropriate handshaking signals. <br> The appropriate modes of operation of the 8255 for (i) and (ii) would be",
       "options": [
@@ -2542,8 +2552,8 @@
         "Mode 2 for (i) and Mode 1 for (ii)"
       ],
       "answer_meta": {
-        "type": "MCQ",
-        "answer": "D",
+        "type": "MTA",
+        "answer": "MTA",
         "tolerance": null,
         "source": "official_key"
       },
@@ -2564,8 +2574,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Intel 8255 PPI Operating Modes (MTA)",
+        "markdown": "### Concept / Governing Principle\nThe Intel 8255 Programmable Peripheral Interface supports three I/O modes:\n- **Mode 0:** Simple (unstrobed) I/O for Ports A, B, and C.\n- **Mode 1:** **Strobed (handshaking) unidirectional I/O** for Port A and/or Port B using Port C handshake lines.\n- **Mode 2:** **Strobed bidirectional I/O** (Port A only) using Port C handshake lines.\n\n### Why This Question Is Marks to All (MTA)\n- Scenario (i) (A/D converter strobed input into Port A via Port C) requires **Mode 1**.\n- Scenario (ii) (bidirectional data exchange on Port A with handshaking) requires **Mode 2**.\n- None of the four choices states `Mode 1 for (i) and Mode 2 for (ii)` (Option D reverses them as `Mode 2 for (i) and Mode 1 for (ii)`).\n\nTherefore, **Marks to All (MTA)** applies because the true combination (Mode 1 for (i), Mode 2 for (ii)) is absent from the options.",
+        "images": []
       }
     },
     "ec:2004:q55": {
@@ -3255,7 +3266,7 @@
       "options": [
         "$$\\frac{1}{3}\\begin{bmatrix} sin(-4t)+2sin(-t) &-2sin(-4t)+2sin(-t) \\\\ -sin(-4t)+sin(-t) & 2sin(-4t)+sin(-t) \\end{bmatrix}$$",
         "$$\\begin{bmatrix} sin(-2t) & sin(2t)\\\\ sin(t) & sin(-3t) \\end{bmatrix}$$",
-        "$$\\frac{1}{3}\\begin{bmatrix} sin(-4t)+2sin(-t) &-2sin(-4t)+2sin(-t) \\\\ -sin(-4t)+sin(-t) & 2sin(-4t)+sin(-t) \\end{bmatrix}$$",
+        "$$\\frac{1}{3}\\begin{bmatrix} sin(4t)+2sin(t) &-2sin(4t)+2sin(t) \\\\ -sin(4t)+sin(t) & 2sin(4t)+sin(t) \\end{bmatrix}$$",
         "$$\\frac{1}{3}\\begin{bmatrix} cos(-4t)+2cos(-t) &2cos(-4t)+2cos(-t) \\\\ -cos(-4t)+cos(-t) &- 2cos(-4t)+cos(-t) \\end{bmatrix}$$"
       ],
       "answer_meta": {
@@ -3281,8 +3292,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Functions of a Square Matrix via Eigenvalues and Cayley-Hamilton Theorem",
+        "markdown": "### Concept / Governing Principle\nFor a $2 \\times 2$ matrix $A$ with distinct eigenvalues $\\lambda_1$ and $\\lambda_2$, any analytic function $f(A)$ can be expressed as a linear polynomial in $A$ using the Cayley-Hamilton theorem:\n$$f(A) = \\alpha_0 I + \\alpha_1 A$$\nwhere the scalar coefficients $\\alpha_0$ and $\\alpha_1$ satisfy $f(\\lambda_i) = \\alpha_0 + \\alpha_1 \\lambda_i$ for $i = 1, 2$.\n\n### Given Data\n$$A = \\begin{bmatrix} -2 & 2 \\\\ 1 & -3 \\end{bmatrix}, \\qquad f(A) = \\sin(At)$$\n\n### Step-by-Step Derivation\n1. **Find the eigenvalues of $A$:**\n   The characteristic equation $\\det(\\lambda I - A) = 0$ gives:\n   $$(\\lambda + 2)(\\lambda + 3) - (2)(1) = 0$$\n   $$\\lambda^2 + 5\\lambda + 4 = 0 \\implies (\\lambda + 4)(\\lambda + 1) = 0$$\n   Thus, the eigenvalues are $\\lambda_1 = -4$ and $\\lambda_2 = -1$.\n\n2. **Determine $\\alpha_0$ and $\\alpha_1$ for $f(\\lambda) = \\sin(\\lambda t)$:**\n   $$\\sin(-4t) = \\alpha_0 - 4\\alpha_1 \\quad \\text{--- (1)}$$\n   $$\\sin(-t) = \\alpha_0 - \\alpha_1 \\quad \\text{--- (2)}$$\n   Subtracting (1) from (2):\n   $$3\\alpha_1 = \\sin(-t) - \\sin(-4t) \\implies \\alpha_1 = \\frac{\\sin(-t) - \\sin(-4t)}{3}$$\n   Substituting $\\alpha_1$ into (2):\n   $$\\alpha_0 = \\sin(-t) + \\alpha_1 = \\frac{4\\sin(-t) - \\sin(-4t)}{3}$$\n\n3. **Compute $\\sin(At) = \\alpha_0 I + \\alpha_1 A$:**\n   - $(1,1)$ entry: $\\alpha_0 - 2\\alpha_1 = \\frac{4\\sin(-t) - \\sin(-4t) - 2\\sin(-t) + 2\\sin(-4t)}{3} = \\frac{\\sin(-4t) + 2\\sin(-t)}{3}$\n   - $(1,2)$ entry: $2\\alpha_1 = \\frac{-2\\sin(-4t) + 2\\sin(-t)}{3}$\n   - $(2,1)$ entry: $\\alpha_1 = \\frac{-\\sin(-4t) + \\sin(-t)}{3}$\n   - $(2,2)$ entry: $\\alpha_0 - 3\\alpha_1 = \\frac{4\\sin(-t) - \\sin(-4t) - 3\\sin(-t) + 3\\sin(-4t)}{3} = \\frac{2\\sin(-4t) + \\sin(-t)}{3}$\n\n   Combining these entries:\n   $$\\sin(At) = \\frac{1}{3}\\begin{bmatrix} \\sin(-4t)+2\\sin(-t) & -2\\sin(-4t)+2\\sin(-t) \\\\ -\\sin(-4t)+\\sin(-t) & 2\\sin(-4t)+\\sin(-t) \\end{bmatrix}$$\n\n### Option Evaluation\n- **Option A** matches the derived matrix exactly.\n- **Option B** incorrectly applies $\\sin(\\cdot)$ element-wise.\n- **Option C** has opposite signs inside the sine arguments (which would correspond to $-\\sin(At)$).\n- **Option D** uses cosine terms instead of sine terms.\n\nTherefore, the correct answer is **Option A**.",
+        "images": []
       }
     },
     "ec:2004:q70": {
@@ -3806,8 +3818,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Analog and Digital Communication Systems Characteristics",
+        "markdown": "### Concept / Governing Principle\nEach modulation and coding scheme in communication systems is associated with distinct phenomena, optimum receiver structures, or quantization techniques.\n\n### Step-by-Step Matching\n1. **1. FM (Frequency Modulation) $\\leftrightarrow$ S. Capture effect:**\n   In FM receivers, when two signals are present on the same frequency, the receiver locks onto the stronger signal and suppresses the weaker one. This phenomenon is known as the **capture effect**.\n\n2. **2. DM (Delta Modulation) $\\leftrightarrow$ P. Slope overload:**\n   When the rate of change (slope) of the analog input signal exceeds the maximum tracking rate $\\frac{\\Delta}{T_s}$ of the delta modulator, the staircase approximation fails to follow the input, causing **slope overload** distortion.\n\n3. **3. PSK (Phase Shift Keying) $\\leftrightarrow$ U. Matched filter:**\n   Optimum coherent detection of digital modulation schemes like PSK in additive white Gaussian noise (AWGN) uses a **matched filter** (or correlator) to maximize the output signal-to-noise ratio at the sampling instant.\n\n4. **4. PCM (Pulse Code Modulation) $\\leftrightarrow$ Q. $\\mu$-law:**\n   Non-uniform quantization in speech PCM systems uses logarithmic companding laws such as the **$\\mu$-law** (or A-law) to maintain a nearly constant signal-to-quantization-noise ratio over a wide dynamic range.\n\n### Option Evaluation\nThe correct pairing is **1 - S, 2 - P, 3 - U, 4 - Q**, which corresponds to **Option C**.\n\nTherefore, the correct answer is **Option C (1 - S, 2 - P, 3 - U, 4 - Q)**.",
+        "images": []
       }
     },
     "ec:2004:q81": {
@@ -4070,7 +4083,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "D",
+        "answer": "A",
         "tolerance": null,
         "source": "official_key"
       },
@@ -4091,8 +4104,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "1 kHz Amplitude Modulation in Microwave VSWR Measurements",
+        "markdown": "### Concept / Governing Principle\nIn microwave bench setups, a square-law crystal diode demodulates the RF carrier to recover the $1\\text{ kHz}$ amplitude modulation envelope, which is then fed to a narrowband $1\\text{ kHz}$ tuned amplifier (VSWR meter).\n\n### Physical Reason\nAmplifying a DC detector output directly suffers from severe DC drift and low-frequency $1/f$ noise. Modulating the microwave source at $1\\text{ kHz}$ shifts the measurement to an AC audio frequency where high-gain, narrowband tuned amplification yields vastly higher signal-to-noise ratio and **increased sensitivity**.\n\nTherefore, the correct answer is **Option A (increase sensitivity)**.",
+        "images": []
       }
     },
     "ec:2004:q87": {

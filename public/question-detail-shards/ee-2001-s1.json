@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:27.054Z",
+  "generatedAt": "2026-12-07T10:23:00.963Z",
   "shardKey": "ee-2001-s1",
   "yearSetKey": "ee-2001-s1",
   "yearSetIdentity": "ee:2001:set-1",
@@ -365,8 +365,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Load Magnetization Characteristics of a Synchronous Generator (Alternator)",
+        "markdown": "**Concept / Governing Principle:**\nA **load magnetization curve** plots terminal voltage $V_t$ against exciting (field) current $I_f$ at constant speed and constant rated armature current $I_a$ for a specified load power factor. The curve's x-intercept and vertical position depend on armature reaction and synchronous reactance.\n\n**Given Data:**\n- Curves provided: No-load magnetization curve (OCC), Rated armature current at unity power factor (UPF) curve, and candidate curves A, B, C, and D\n- Target condition: Rated armature current at $0.8$ power factor **leading**\n\n**Method / Equations:**\n- At $V_t = 0$ (short-circuit condition), the armature current is limited purely by synchronous impedance $Z_s \\approx jX_s$, so the power factor is nearly zero lagging regardless of the load. Thus, every load magnetization curve for rated $I_a$ must start at the same field current $I_{f,\\text{sc}}$ on the horizontal axis.\n- For a given terminal voltage $V_t$:\n  - **Lagging pf:** Armature reaction is demagnetizing, requiring **more** $I_f$ than UPF.\n  - **Leading pf:** Armature reaction is **magnetizing** (assisting the main field), requiring **less** $I_f$ than UPF (or yielding a higher $V_t$ for the same $I_f$).\n\n**Step-by-Step Derivation:**\n1. From the figure, the UPF curve, curve C, and curve D all originate from the same x-intercept $I_{f,\\text{sc}}$, whereas curves A and B start at different field currents (so A and B cannot represent rated armature current).\n2. For a $0.8$ pf leading load, the magnetizing armature reaction reduces the field excitation needed to achieve a given terminal voltage compared to the UPF case.\n3. On the plot, **curve C** lies above/to the left of the UPF curve (higher $V_t$ for a given $I_f$, or smaller $I_f$ for a given $V_t$), while curve D lies below/to the right (corresponding to a lagging power factor).\n\n**Option Evaluation:**\n- (C) corresponds to curve C, which starts at $I_{f,\\text{sc}}$ and lies to the left of the unity power factor curve.\n\nTherefore, the correct answer is **Option C (curve C)**.",
+        "images": []
       }
     },
     "ee:2001:q9": {
@@ -410,8 +411,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Effect of Load on Core Flux in a Practical Transformer",
+        "markdown": "**Concept / Governing Principle:**\nUnlike an ideal transformer where core flux is strictly constant, a **practical transformer** has finite primary winding resistance $R_1$ and leakage reactance $X_1$, causing the primary induced EMF $E_1$ (and hence the core flux $\\Phi_m$) to vary with load.\n\n**Given Data:**\n- Practical transformer supplied at constant primary voltage $V_1$ and frequency $f$\n- Connected to a resistive load\n\n**Method / Equations:**\n- Primary KVL equation:\n$$\\vec{V}_1 = \\vec{E}_1 + \\vec{I}_1 (R_1 + jX_1)$$\n- EMF equation relating induced EMF and peak core flux $\\Phi_m$:\n$$E_1 = 4.44\\,f\\,N_1\\,\\Phi_m$$\n\n**Step-by-Step Derivation:**\n1. For a resistive load, the secondary current $\\vec{I}_2$ is in phase with the terminal voltage $\\vec{V}_2$, so the primary current $\\vec{I}_1 = \\vec{I}_0 + \\vec{I}_2'$ has a nearly unity power factor (in phase with $\\vec{V}_1$).\n2. As the resistive load increases, the magnitude of $\\vec{I}_1$ increases, increasing the primary leakage impedance drop $\\vec{I}_1(R_1 + jX_1)$.\n3. Since $\\vec{V}_1$ is constant and $\\vec{I}_1$ is nearly in phase with $\\vec{V}_1$, the resistive drop $I_1 R_1$ directly subtracts from $V_1$, reducing the magnitude of the primary induced EMF $E_1 = |\\vec{V}_1 - \\vec{I}_1(R_1 + jX_1)|$.\n4. Because $E_1 \\propto \\Phi_m$ at constant frequency $f$, a decrease in $E_1$ directly implies that the core flux $\\Phi_m$ **decreases with increased load**.\n\n**Option Evaluation:**\n- (D) accurately reflects the slight decrease in core flux due to primary impedance voltage drop under resistive loading.\n\nTherefore, the correct answer is **Option D (decreases with increased load)**.",
+        "images": []
       }
     },
     "ee:2001:q10": {
@@ -455,8 +457,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Direct-Axis Reactances of a Synchronous Machine ($X_d$, $X_d'$, $X_d''$)",
+        "markdown": "**Concept / Governing Principle:**\nDuring a sudden short circuit on a synchronous machine, Lenz's law causes induced currents in the rotor circuits (damper and field windings) to oppose the penetration of armature reaction flux into the rotor core, resulting in distinct effective reactances across the sub-transient, transient, and steady-state periods.\n\n**Given Data:**\n- $X_d$: Steady-state d-axis synchronous reactance\n- $X_d'$: Transient d-axis reactance\n- $X_d''$: Sub-transient d-axis reactance\n\n**Method / Equations:**\nIn the d-axis equivalent circuit during a fault, the armature leakage reactance $X_l$ is in series with the parallel combination of magnetizing reactance $X_{ad}$, field leakage reactance $X_{fl}$, and damper leakage reactance $X_{Dl}$:\n- Sub-transient: $X_d'' = X_l + (X_{ad} \\parallel X_{fl} \\parallel X_{Dl})$\n- Transient: $X_d' = X_l + (X_{ad} \\parallel X_{fl})$\n- Steady-state: $X_d = X_l + X_{ad}$\n\n**Step-by-Step Derivation:**\n1. **Sub-transient state ($X_d''$):** Immediately after a fault, both the damper winding and field winding carry induced currents that block armature flux from the rotor iron, providing three parallel paths ($X_{ad} \\parallel X_{fl} \\parallel X_{Dl}$) and yielding the **smallest** reactance.\n2. **Transient state ($X_d'$):** Damper currents decay rapidly, leaving only the field winding opposing the flux ($X_{ad} \\parallel X_{fl}$), so $X_d' > X_d''$.\n3. **Steady state ($X_d$):** Once the transient field current decays, armature flux fully penetrates the rotor core ($X_{ad}$ alone), giving the **largest** reactance $X_d > X_d'$.\n\nCombining these gives the universal inequality:\n$$X_d > X_d' > X_d''$$\n\n**Option Evaluation:**\n- (A) states the correct ordering $X_d > X_d' > X_d''$.\n\nTherefore, the correct answer is **Option A ($X_{d} \\gt {X}'_{d} \\gt {X}\"_{d}$)**.",
+        "images": []
       }
     },
     "ee:2001:q11": {
@@ -479,7 +482,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "A",
+        "answer": "B",
         "tolerance": null,
         "source": "official_key"
       },
@@ -500,8 +503,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Instantaneous Power in a Balanced Three-Phase Y-Connected System",
+        "markdown": "### Concept / Governing Principle\nIn a balanced three-phase system, the total instantaneous power $p(t) = p_a(t) + p_b(t) + p_c(t)$ is constant in time because the double-frequency ($2\\omega$) oscillating terms of the three phases form a balanced three-phase set and sum identically to zero.\n\n### Given Data\n- Phase-$a$ voltage: $v_a(t) = V\\cos(\\omega t)$ (where $V$ is peak phase voltage)\n- Phase-$a$ current: $i_a(t) = I\\cos(\\omega t - \\phi)$ (where $I$ is peak phase current)\n\n### Step-by-Step Derivation\n1. For a balanced three-phase Y-connected system:\n   $$p_a(t) = VI\\cos(\\omega t)\\cos(\\omega t - \\phi) = \\frac{VI}{2}\\big[\\cos\\phi + \\cos(2\\omega t - \\phi)\\big]$$\n   $$p_b(t) = \\frac{VI}{2}\\big[\\cos\\phi + \\cos(2\\omega t - \\phi - 240^\\circ)\\big]$$\n   $$p_c(t) = \\frac{VI}{2}\\big[\\cos\\phi + \\cos(2\\omega t - \\phi - 480^\\circ)\\big]$$\n2. Summing all three phases, the $2\\omega$ terms cancel ($\\cos\\theta + \\cos(\\theta - 240^\\circ) + \\cos(\\theta - 480^\\circ) = 0$):\n   $$p(t) = 3 \\cdot \\frac{VI}{2}\\cos\\phi = \\frac{3}{2}VI\\cos\\phi$$\n\nTherefore, the correct answer is **Option B (a constant with a magnitude of $\\frac{3}{2}VI\\cos\\phi$)**.",
+        "images": []
       }
     },
     "ee:2001:q12": {
@@ -545,8 +549,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Transformer Differential Protection and Harmonic Restraint",
+        "markdown": "**Concept / Governing Principle:**\nDifferential protection relays compare the primary and secondary currents of a transformer. During an internal fault, the differential current is predominantly at the fundamental frequency ($50\\text{ Hz}$ or $60\\text{ Hz}$). However, when an unloaded transformer is energized, a large transient **magnetizing inrush current** flows due to core saturation, appearing as a differential current that can cause false tripping.\n\n**Method / Analysis:**\n- Magnetizing inrush current is non-sinusoidal and contains a high percentage of **second-harmonic** (and other even/higher-order harmonic) components.\n- A **harmonic restraint** unit filters out the second-harmonic component from the differential current and uses it to restrain (block) the relay from operating when the harmonic-to-fundamental ratio exceeds a set threshold.\n\n**Option Evaluation:**\n- **Option A (magnetizing inrush current):** Correct. Harmonic restraint specifically distinguishes magnetizing inrush from internal faults.\n- **Option B (unbalanced operation):** Incorrect. Unbalanced operation is handled by negative-sequence or earth-fault relays, not harmonic restraint.\n- **Option C (lightning):** Incorrect. Lightning surges are guarded against using surge/lightning arresters.\n- **Option D (switching over-voltages):** Incorrect. Switching over-voltages are mitigated by surge arresters and circuit breaker switching resistors.\n\nTherefore, the correct answer is **Option A (magnetizing inrush current)**.",
+        "images": []
       }
     },
     "ee:2001:q13": {
@@ -590,8 +595,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Surge Impedance Loading (SIL) of a Lossless Transmission Line",
+        "markdown": "**Concept / Governing Principle:**\nFor a lossless transmission line ($R = 0, G = 0$), the characteristic (surge) impedance is purely resistive:\n$$Z_c = \\sqrt{\\frac{L}{C}}$$\nand the propagation constant is purely imaginary, $\\gamma = j\\beta = j\\omega\\sqrt{LC}$.\n\n**Method / Equations:**\nWhen the line is terminated in a load impedance equal to its surge impedance ($Z_L = Z_c$), the reflection coefficient is zero ($\\Gamma = 0$). Using the transmission line equations at a distance $x$ from the receiving end:\n$$V(x) = V_R \\cos(\\beta x) + j I_R Z_c \\sin(\\beta x)$$\n$$I(x) = I_R \\cos(\\beta x) + j \\frac{V_R}{Z_c} \\sin(\\beta x)$$\n\n**Step-by-Step Derivation:**\n1. Since $Z_L = Z_c$, we have $V_R = I_R Z_c$. Substituting this into the voltage equation:\n$$V(x) = V_R \\cos(\\beta x) + j V_R \\sin(\\beta x) = V_R e^{j\\beta x}$$\nTaking the magnitude gives $|V(x)| = |V_R|$ at every point $x$ along the line, meaning the line has a **flat voltage profile**.\n2. Similarly, the current at distance $x$ is:\n$$I(x) = I_R e^{j\\beta x} = \\frac{V_R}{Z_c} e^{j\\beta x}$$\n3. The ratio of voltage to current at any point $x$ is:\n$$\\frac{V(x)}{I(x)} = Z_c$$\nSince $Z_c$ is purely real, the voltage and current are in phase at every point along the line, resulting in **unity power factor** everywhere (zero reactive power flow).\n\n**Option Evaluation:**\n- **Option A & B:** Incorrect, because the reactive power is zero at both ends and throughout the line.\n- **Option C:** Correct, as both a flat voltage profile and unity power factor hold at all points.\n- **Option D:** Incorrect, because $|V_S| = |V_R|$.\n\nTherefore, the correct answer is **Option C (has flat voltage profile and unity power factor at all points along it)**.",
+        "images": []
       }
     },
     "ee:2001:q14": {
@@ -725,8 +731,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Energy Meter Constant Calculation",
+        "markdown": "**Concept / Governing Principle:**\nThe meter constant $K$ of an induction-type energy meter is defined as the number of revolutions made by the aluminum disc per kilowatt-hour ($\\text{kWh}$) of energy consumed:\n$$K = \\frac{N}{E} \\quad (\\text{rev/kWh})$$\n\n**Given Data:**\n- Number of revolutions, $N = 10\\text{ rev}$\n- Time duration, $t = 100\\text{ s}$\n- Load power, $P = 450\\text{ W} = 0.45\\text{ kW}$\n\n**Step-by-Step Derivation:**\n1. Convert the time into hours:\n$$t = \\frac{100}{3600}\\text{ h} = \\frac{1}{36}\\text{ h}$$\n2. Calculate the energy consumed in $\\text{kWh}$:\n$$E = P \\times t = 0.45\\text{ kW} \\times \\frac{1}{36}\\text{ h} = \\frac{0.45}{36}\\text{ kWh} = 0.0125\\text{ kWh} = \\frac{1}{80}\\text{ kWh}$$\n3. Compute the meter constant $K$:\n$$K = \\frac{10\\text{ rev}}{1/80\\text{ kWh}} = 800\\text{ rev/kWh}$$\n\n**Option Evaluation:**\n- **Option D ($800$):** Matches our calculated value of $800\\text{ rev/kWh}$.\n\nTherefore, the correct answer is **Option D (800)**.",
+        "images": []
       }
     },
     "ee:2001:q17": {
@@ -860,8 +867,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Conversion Speed Comparison of Analog-to-Digital Converters (ADCs)",
+        "markdown": "**Concept / Governing Principle:**\nDifferent ADC architectures trade off conversion speed against circuit complexity and noise immunity. For an $N$-bit ADC with clock period $T_{\\text{clk}}$:\n\n**Method / Comparison:**\n1. **Flash (parallel comparator) ADC:** Uses $2^N - 1$ comparators simultaneously; conversion takes $1$ clock cycle ($O(1)$). It is the **fastest** ADC.\n2. **Successive Approximation (SAR) ADC:** Uses a binary search over $N$ bits; conversion takes $N$ clock cycles ($O(N)$).\n3. **Counting (staircase/ramp) ADC:** Uses a counter and DAC starting from zero; worst-case conversion takes $2^N$ clock cycles.\n4. **Integrating (dual-slope) ADC:** Integrates the unknown input voltage for a fixed time $T_1 = 2^N T_{\\text{clk}}$ and then de-integrates using a reference voltage for up to $T_2 = 2^N T_{\\text{clk}}$, taking up to $2^{N+1}$ clock cycles (typically tens of milliseconds to reject $50/60\\text{ Hz}$ mains hum). It is the **slowest** among the four.\n\n**Option Evaluation:**\n- **Option C (integrating type):** Correct, as dual-slope integration requires up to $2^{N+1}$ clock periods.\n\nTherefore, the correct answer is **Option C (integrating type)**.",
+        "images": []
       }
     },
     "ee:2001:q20": {
@@ -1040,8 +1048,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Pulse Transformer Isolation in Thyristor Gate Triggering",
+        "markdown": "**Concept / Governing Principle:**\nIn power electronic circuits, the thyristor (SCR) power stage operates at high voltages and its cathode terminal may be at a floating or high potential relative to ground. In contrast, the firing/control circuit operates at low DC logic voltages (e.g., $5\\text{ V}$ to $15\\text{ V}$).\n\n**Method / Analysis:**\n- A **pulse transformer** is placed at the output stage of the triggering circuit to couple the high-frequency gate pulses magnetically while blocking any DC or low-frequency high-voltage path.\n- Its primary function is to provide **galvanic (electrical) isolation** between the low-voltage control electronics and the high-voltage power circuit, protecting the control circuitry and operators.\n\n**Option Evaluation:**\n- **Option A:** Incorrect; a pulse transformer does not amplify power (power amplification is done by a transistor/driver stage before the transformer).\n- **Option B (provide electrical isolation):** Correct.\n- **Option C & D:** Incorrect; turn-on time depends on gate pulse rise time/magnitude, and noise immunity is handled by shielding/filtering rather than the primary isolation role.\n\nTherefore, the correct answer is **Option B (provide electrical isolation)**.",
+        "images": []
       }
     },
     "ee:2001:q24": {
@@ -1085,8 +1094,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Firing Angle Relationship in Circulating-Current Dual Converters",
+        "markdown": "**Concept / Governing Principle:**\nA circulating-current dual converter consists of two controlled rectifiers (Converter 1 and Converter 2) connected in anti-parallel to a common DC load through a circulating-current-limiting reactor. Both converters are gated simultaneously.\n\n**Method / Equations:**\nLet $V_{d0}$ be the maximum average DC output voltage of each converter, and let $\\alpha_1$ and $\\alpha_2$ be the firing angles of Converter 1 and Converter 2, respectively.\n- Average DC output voltage of Converter 1: $V_{dc1} = V_{d0} \\cos\\alpha_1$\n- Average DC output voltage of Converter 2 (connected in opposite polarity): $V_{dc2} = -V_{d0} \\cos\\alpha_2$\n\n**Step-by-Step Derivation:**\nTo prevent a net DC circulating current from flowing between the two converters, their average DC output voltages must be equal ($V_{dc1} = V_{dc2}$):\n$$V_{d0} \\cos\\alpha_1 = -V_{d0} \\cos\\alpha_2$$\n$$\\cos\\alpha_1 = -\\cos\\alpha_2 = \\cos(180^{\\circ} - \\alpha_2)$$\nFor firing angles in the range $0^{\\circ} \\le \\alpha_1, \\alpha_2 \\le 180^{\\circ}$:\n$$\\alpha_1 = 180^{\\circ} - \\alpha_2 \\implies \\alpha_1 + \\alpha_2 = 180^{\\circ}$$\n\n**Option Evaluation:**\n- **Option A ($\\alpha_1 + \\alpha_2 = 180^{\\circ}$):** Matches the derived condition.\n\nTherefore, the correct answer is **Option A ($\\alpha_1 + \\alpha_2 = 180^{\\circ}$)**.",
+        "images": []
       }
     },
     "ee:2001:q25": {
@@ -1220,8 +1230,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Graph Theory of Electrical Networks (Trees and Closed Paths)",
+        "markdown": "**Concept / Governing Principle:**\nFor a connected graph with $N$ nodes (vertices) and $B$ branches (edges), a **tree** is a connected subgraph that contains all $N$ nodes without any closed paths (loops). A tree of an $N$-node connected graph always has exactly $N - 1$ branches.\n\n**Method / Equations:**\nThe number of fundamental loops (links, $L$) in a connected graph is given by:\n$$L = B - (N - 1)$$\n\n**Step-by-Step Derivation:**\n1. For one or more closed paths to exist, there must be at least one link ($L \\ge 1$):\n$$B - (N - 1) \\ge 1 \\implies B \\ge N$$\nThus, the graph must have at least $N$ branches for one or more closed paths to exist.\n2. Since at most one branch directly connects any pair of nodes (a simple graph), the maximum possible number of branches is finite and equals $\\binom{N}{2} = \\frac{N(N-1)}{2}$.\n\n**Option Evaluation:**\n- **Option A:** Correct ($B \\ge N$ for $L \\ge 1$).\n- **Option B:** Incorrect; maximum branches is $\\frac{N(N-1)}{2}$, not unlimited.\n- **Option C:** Incorrect; for $N > 3$, $\\frac{N(N-1)}{2} > N$.\n- **Option D:** Incorrect; the minimum number of branches is directly determined by $N$.\n\nTherefore, the correct answer is **Option A (must have at least N branches for one or more closed paths to exist)**.",
+        "images": []
       }
     },
     "ee:2001:q28": {
@@ -1580,8 +1591,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "AC Power and Power Factor Correction with Parallel Capacitor",
+        "markdown": "**Concept / Governing Principle:**\nAn ideal capacitor connected in parallel with an AC load only supplies reactive power ($Q_C$) and consumes zero real power ($P_C = 0$). Therefore, by conservation of real power, the real power supplied by the source equals the real power consumed by the load.\n\n**Given Data:**\n- Source RMS voltage, $V = 240\\text{ V}$\n- Load impedance, $Z_L = 10\\angle 60^{\\circ}\\ \\Omega$\n- Reactive power supplied by capacitor, $Q_C = 1250\\text{ VAR}$\n\n**Step-by-Step Derivation:**\n1. Calculate the magnitude of the load current:\n$$|I_L| = \\frac{V}{|Z_L|} = \\frac{240\\text{ V}}{10\\ \\Omega} = 24\\text{ A}$$\n2. The phase angle of the load impedance is $\\phi = 60^{\\circ}$, so the load power factor is $\\cos 60^{\\circ} = 0.5$.\n3. Compute the real power consumed by the load:\n$$P_L = V |I_L| \\cos\\phi = 240 \\times 24 \\times \\cos 60^{\\circ} = 240 \\times 24 \\times 0.5 = 2880\\text{ W}$$\n4. Since the parallel capacitor is purely reactive ($P_C = 0\\text{ W}$), the real power supplied by the source is:\n$$P_s = P_L = 2880\\text{ W}$$\n\n**Option Evaluation:**\n- **Option B ($2880\\text{ W}$):** Matches our calculated real power.\n\nTherefore, the correct answer is **Option B (2880 W)**.",
+        "images": []
       }
     },
     "ee:2001:q36": {
@@ -1715,8 +1727,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Governor-Turbine Droop Characteristics and Load Sharing",
+        "markdown": "**Concept / Governing Principle:**\nIn a lossless power system operating in steady state, all synchronous generators operate at a common system frequency $f$, and the sum of their generated active powers equals the total system load:\n$$P_1 + P_2 = P_{\\text{load}}$$\n\n**Given Data:**\n- Generator 1 characteristic: $P_1 = 50(50 - f)\\text{ MW}$\n- Generator 2 characteristic: $P_2 = 100(51 - f)\\text{ MW}$\n- Total load: $P_{\\text{load}} = 400\\text{ MW}$\n\n**Step-by-Step Derivation:**\n1. Apply the active power balance equation:\n$$P_1 + P_2 = 400$$\n$$50(50 - f) + 100(51 - f) = 400$$\n2. Expand and simplify:\n$$2500 - 50f + 5100 - 100f = 400$$\n$$7600 - 150f = 400$$\n$$150f = 7200 \\implies f = \\frac{7200}{150} = 48\\text{ Hz}$$\n3. Verify that both generators supply positive power at $f = 48\\text{ Hz}$:\n$$P_1 = 50(50 - 48) = 100\\text{ MW}, \\quad P_2 = 100(51 - 48) = 300\\text{ MW}$$\n\n**Option Evaluation:**\n- **Option B ($48\\text{ Hz}$):** Matches our calculated system frequency.\n\nTherefore, the correct answer is **Option B (48 Hz)**.",
+        "images": []
       }
     },
     "ee:2001:q39": {
@@ -1985,8 +1998,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "Analog Electronics - Oscillators and Feedback Amplifiers",
-        "markdown": "$T=2RC \\ln 3=2\\tau \\ln 3$\n\nTherefore, the correct answer is **B**."
+        "concept": "Op-Amp Relaxation Oscillator (Astable Multivibrator)",
+        "markdown": "**Concept / Governing Principle:**\nThe given circuit is an op-amp astable multivibrator (relaxation oscillator) whose output $v_o$ switches between $+V_{\\text{sat}}$ and $-V_{\\text{sat}}$. The capacitor $C$ charges and discharges through the negative-feedback resistor $R$ with time constant $\\tau = RC$, while the positive-feedback resistive divider sets the switching thresholds.\n\n**Given Data (from circuit diagram):**\n- Positive-feedback voltage divider consists of two equal resistors $R$ and $R$, giving a feedback factor:\n$$\\beta = \\frac{R}{R + R} = \\frac{1}{2}$$\n- Time constant: $\\tau = RC$\n\n**Step-by-Step Derivation:**\n1. The threshold voltages at the non-inverting terminal are $V_{UT} = +\\beta V_{\\text{sat}} = +\\frac{1}{2}V_{\\text{sat}}$ and $V_{LT} = -\\beta V_{\\text{sat}} = -\\frac{1}{2}V_{\\text{sat}}$.\n2. Suppose at $t = 0$, the output switches to $+V_{\\text{sat}}$ with initial capacitor voltage $v_C(0) = -\\frac{1}{2}V_{\\text{sat}}$. The capacitor charges toward $+V_{\\text{sat}}$:\n$$v_C(t) = V_{\\text{sat}} + \\left(-\\frac{1}{2}V_{\\text{sat}} - V_{\\text{sat}}\\right)e^{-t/\\tau} = V_{\\text{sat}}\\left(1 - \\frac{3}{2}e^{-t/\\tau}\\right)$$\n3. The output switches back to $-V_{\\text{sat}}$ when $v_C(t)$ reaches $+\\frac{1}{2}V_{\\text{sat}}$ at $t = T/2$:\n$$\\frac{1}{2}V_{\\text{sat}} = V_{\\text{sat}}\\left(1 - \\frac{3}{2}e^{-T/(2\\tau)}\\right)$$\n$$\\frac{3}{2}e^{-T/(2\\tau)} = \\frac{1}{2} \\implies e^{-T/(2\\tau)} = \\frac{1}{3} \\implies \\frac{T}{2\\tau} = \\ln 3$$\n4. By symmetry, the discharging half-cycle also takes $T/2 = \\tau \\ln 3$, so the total time period of oscillation is:\n$$T = 2\\tau \\ln 3$$\n\n**Option Evaluation:**\n- **Option B ($2\\tau \\ln 3$):** Matches our derived time period.\n\nTherefore, the correct answer is **Option B ($2\\tau \\ln 3$)**.",
+        "images": []
       }
     },
     "ee:2001:q45": {
@@ -2049,8 +2063,8 @@
       "options": [
         "2.5 mA",
         "0.25 mA",
-        "25 mA",
-        "2.5 mA"
+        "25.0 $\\mu$A",
+        "2.5 $\\mu$A"
       ],
       "answer_meta": {
         "type": "MCQ",
@@ -2075,8 +2089,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Sample-and-Hold (S/H) Circuit Droop and Leakage Current",
+        "markdown": "**Concept / Governing Principle:**\nDuring the hold mode of a sample-and-hold circuit, any leakage current $I_{\\text{leak}}$ discharges the holding capacitor $C$ over the ADC conversion time $\\Delta t$, causing a charge loss $\\Delta Q = I_{\\text{leak}} \\Delta t$.\n\n**Given Data:**\n- Holding capacitance, $C = 0.1\\text{ nF} = 10^{-10}\\text{ F}$\n- ADC conversion time, $\\Delta t = 1\\ \\mu\\text{s} = 10^{-6}\\text{ s}$\n- Maximum input voltage, $V_{\\max} = 5\\text{ V}$\n- Maximum permissible charge loss = $0.5\\%$\n\n**Step-by-Step Derivation:**\n1. Calculate the maximum charge stored on the holding capacitor:\n$$Q_{\\max} = C V_{\\max} = 10^{-10}\\text{ F} \\times 5\\text{ V} = 5 \\times 10^{-10}\\text{ C}$$\n2. Calculate the maximum allowable charge loss during the conversion time:\n$$\\Delta Q_{\\max} = 0.5\\% \\times Q_{\\max} = 0.005 \\times 5 \\times 10^{-10}\\text{ C} = 2.5 \\times 10^{-12}\\text{ C}$$\n3. Relate the charge loss to the leakage current $I_{\\text{leak}}$:\n$$I_{\\text{leak}} \\Delta t \\le \\Delta Q_{\\max} \\implies I_{\\text{leak}} \\le \\frac{2.5 \\times 10^{-12}\\text{ C}}{10^{-6}\\text{ s}} = 2.5 \\times 10^{-6}\\text{ A} = 2.5\\ \\mu\\text{A}$$\n\n**Option Evaluation:**\n- **Option D ($2.5\\ \\mu\\text{A}$):** Matches our calculated upper limit for the leakage current.\n\nTherefore, the correct answer is **Option D ($2.5\\ \\mu\\text{A}$)**.",
+        "images": []
       }
     },
     "ee:2001:q47": {

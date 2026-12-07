@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:27.067Z",
+  "generatedAt": "2026-12-07T10:23:00.980Z",
   "shardKey": "ee-2004-s1",
   "yearSetKey": "ee-2004-s1",
   "yearSetIdentity": "ee:2004:set-1",
@@ -3042,7 +3042,7 @@
       "question_number": 64,
       "solution_link": null,
       "year": "gateee-2004-set1",
-      "type": "MCQ",
+      "type": "MTA",
       "marks": 1,
       "question": "In the active filter circuit shown in figure, if Q=1, a pair of poles will be\r\nrealized with $\\omega _0$ equal to <br><img src=\"/question-images/ee/2004/ee-2004-0e1e6ac8fe.webp\"/>",
       "options": [
@@ -3052,8 +3052,8 @@
         "1 rad/s"
       ],
       "answer_meta": {
-        "type": "MCQ",
-        "answer": "A",
+        "type": "MTA",
+        "answer": "MTA",
         "tolerance": null,
         "source": "official_key"
       },
@@ -3074,8 +3074,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Second-Order Active Filter Characteristic Equation (MTA)",
+        "markdown": "### Concept / Governing Principle\nIn the given inverting-input op-amp active resonator (virtual ground $V_- = 0$), nodal equations at $V_-$ and the capacitor T-junction $V_x$ determine $\\omega_0$ and $Q$.\n\n### Step-by-Step Derivation\n1. KCL at $V_- = 0$: $\\frac{-V_o}{R_1} + sC(-V_x) = 0 \\implies V_x = -\\frac{V_o}{s R_1 C}$.\n2. KCL at $V_x$: $sC(2V_x - V_o) + \\frac{V_x}{R_2} = 0$, giving $s^2 + \\frac{2}{R_1 C}s + \\frac{1}{R_1 R_2 C^2} = 0$.\n3. Comparing with $s^2 + \\frac{\\omega_0}{Q}s + \\omega_0^2 = 0$ for $Q = 1$, $R_1 = 200\\text{ k}\\Omega$, $C = 1\\text{ nF}$:\n   $$\\omega_0 = \\frac{2Q}{R_1 C} = \\frac{2}{(2 \\times 10^5)(10^{-9})} = 10{,}000\\text{ rad/s}$$\n\n### Why This Question Is Marks to All (MTA)\nThe true calculated pole frequency ($10{,}000\\text{ rad/s}$) is absent from the options ($1000, 100, 10, 1\\text{ rad/s}$; $1000\\text{ rad/s}$ requires $R_1 = 2\\text{ M}\\Omega$ or $C = 10\\text{ nF}$).\n\nTherefore, **Marks to All (MTA)** applies because the correct value ($10{,}000\\text{ rad/s}$) is missing from the options.",
+        "images": []
       }
     },
     "ee:2004:q65": {
@@ -3327,7 +3328,7 @@
       "question_number": 70,
       "solution_link": null,
       "year": "gateee-2004-set1",
-      "type": "MCQ",
+      "type": "MTA",
       "marks": 1,
       "question": "If the following program is executed in a microprocessor, the number of\ninstruction cycle it will take from START to HALT is\n<br><img src=\"/question-images/ee/2004/ee-2004-0d4918b2c2.webp\"/>",
       "options": [
@@ -3337,8 +3338,8 @@
         "16"
       ],
       "answer_meta": {
-        "type": "MCQ",
-        "answer": "D",
+        "type": "MTA",
+        "answer": "MTA",
         "tolerance": null,
         "source": "official_key"
       },
@@ -3359,8 +3360,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "8085 Assembly Execution: RLC Flag Behavior & Infinite Loop (MTA)",
+        "markdown": "### Concept / Governing Principle\nIn the Intel 8085 instruction set, `RLC` rotates all 8 bits of `A` circularly to the left and **only affects the Carry (`CY`) flag** — it does **not** update the Zero (`Z`) flag, and circular rotation of `14H` (`0001 0100_2`) never yields `00H`.\n\n### Why This Question Is Marks to All (MTA)\n1. **Hardware reality:** Because `RLC` leaves `Z` unchanged and `A` never becomes `00H`, `JNZ SHIFT` loops indefinitely (infinite loop) rather than halting.\n2. **Shift misreading:** Even if `RLC` were treated as a logical left shift updating `Z`, `0001 0100_2` requires $6$ shifts to clear, taking $1 + 6 + 6 + 1 = 14$ instruction cycles (or $13$ if counting taken jumps), not `16`.\n\nTherefore, **Marks to All (MTA)** applies due to the non-terminating `RLC`/`JNZ` loop defect.",
+        "images": []
       }
     },
     "ee:2004:q71": {

@@ -230,8 +230,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Carrier and Atomic Concentrations in Doped Silicon",
+        "markdown": "**Concept / Governing Principle:**\nIn a doped semiconductor crystal at room temperature ($300\\text{ K}$), the concentrations of host atoms, valence electrons, dopants, and minority carriers span vastly different orders of magnitude.\n\n**Given Data:**\n- Material: n-type silicon crystal at room temperature\n- Target concentration: $4 \\times 10^{19}\\text{ cm}^{-3}$\n\n**Step-by-Step Analysis:**\n1. **Silicon atoms:** The atomic density of crystalline silicon is fixed at approximately $5 \\times 10^{22}\\text{ cm}^{-3}$, which is three orders of magnitude larger than $4 \\times 10^{19}\\text{ cm}^{-3}$.\n2. **Valence electrons:** Since each silicon atom contributes $4$ valence electrons, the valence electron concentration is $\\approx 4 \\times 5 \\times 10^{22} = 2 \\times 10^{23}\\text{ cm}^{-3}$.\n3. **Holes:** In n-type silicon, holes are minority carriers. By the mass-action law, $p = n_i^2 / n < n_i \\approx 1.5 \\times 10^{10}\\text{ cm}^{-3}$, which is far smaller than $4 \\times 10^{19}\\text{ cm}^{-3}$.\n4. **Dopant atoms:** Heavy doping ($n^+$ silicon) typically uses donor concentrations in the range of $10^{18}\\text{ to }10^{20}\\text{ cm}^{-3}$, so $4 \\times 10^{19}\\text{ cm}^{-3}$ is a physically realistic dopant atom concentration.\n\nTherefore, the correct answer is **Option C (Dopant atoms)**.",
+        "images": []
       }
     },
     "ec:2009:q6": {
@@ -365,8 +366,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Frequency Response of Compensators and Controllers",
+        "markdown": "**Concept / Governing Principle:**\nA PID (Proportional-Integral-Derivative) compensator combines low-frequency integral action (which boosts low-frequency gain to reduce steady-state error) and high-frequency derivative action (which boosts high-frequency gain to improve transient response and phase margin), resulting in a band-stop or trough-shaped magnitude response.\n\n**Given Data:**\n- Magnitude plot $|G(j\\omega)|$ vs $\\log\\omega$ starts at $+20\\text{ dB}$ at low frequencies, drops to $-40\\text{ dB}$ in the mid-frequency band, and rises back to $+20\\text{ dB}$ at high frequencies.\n\n**Step-by-Step Analysis:**\n1. **Low-frequency region:** High gain ($+20\\text{ dB}$) followed by a negative slope corresponds to integral/lag behavior.\n2. **High-frequency region:** Positive slope rising back to high gain ($+20\\text{ dB}$) corresponds to derivative/lead behavior.\n3. **Option Evaluation:**\n   - **Lead compensator:** Acts as a high-pass filter (low gain at low $\\omega$, higher gain at high $\\omega$).\n   - **Lag compensator:** Acts as a low-pass filter (higher gain at low $\\omega$, lower gain at high $\\omega$).\n   - **PID compensator:** Practical/realizable PID combines both PI (high low-frequency gain) and PD (high high-frequency gain) characteristics, producing the shown trough-shaped magnitude plot.\n   - **Lead-lag compensator:** Standard lead-lag has $0\\text{ dB}$ DC gain and typically a different asymptotic ordering than the shown $+20\\text{ dB}$ to $-40\\text{ dB}$ to $+20\\text{ dB}$ profile.\n\nTherefore, the correct answer is **Option C (PID compensator)**.",
+        "images": []
       }
     },
     "ec:2009:q9": {
@@ -500,8 +502,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Independent Bernoulli Trials Probability",
+        "markdown": "**Concept / Governing Principle:**\nEach toss of a fair coin is an independent Bernoulli trial with $P(\\text{Head}) = \\frac{1}{2}$ and $P(\\text{Tail}) = \\frac{1}{2}$. For a specific ordered sequence of $n$ independent tosses, the probability is the product of the individual probabilities.\n\n**Given Data:**\n- Total tosses: $n = 10$\n- Desired event: Only the first two tosses yield heads (tosses $1$ and $2$ are Heads, tosses $3$ through $10$ are Tails).\n\n**Step-by-Step Derivation:**\n1. The required outcome is the unique sequence $\\text{H H T T T T T T T T}$.\n2. Because all $10$ tosses are independent:\n$$P(\\text{H}_1 \\cap \\text{H}_2 \\cap \\text{T}_3 \\cap \\cdots \\cap \\text{T}_{10}) = \\left(\\frac{1}{2}\\right)^2 \\cdot \\left(\\frac{1}{2}\\right)^8 = \\left(\\frac{1}{2}\\right)^{10}$$\n\n**Option Evaluation:**\n- Option A ($(\\frac{1}{2})^2$) ignores the $8$ tails.\n- Options B and D include $^{10}C_2$, which would apply if *any* two tosses were heads rather than *only the first two*.\n- Option C ($(\\frac{1}{2})^{10}$) is exact.\n\nTherefore, the correct answer is **Option C ($(\\frac{1}{2})^{10}$)**.",
+        "images": []
       }
     },
     "ec:2009:q12": {
@@ -1040,8 +1043,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Stokes' Theorem in Vector Calculus",
+        "markdown": "**Concept / Governing Principle:**\nStokes' theorem relates the line integral of a vector field around a closed contour $C$ to the surface integral of the curl of that vector field over any open surface $S_C$ bounded by $C$.\n\n**Given Data:**\n- $\\vec{V} = \\nabla \\times \\vec{A}$ (written as $\\nabla * \\vec{A}$ in the problem statement)\n- $C$ is a closed contour and $S_C$ is any surface whose boundary is $C$.\n\n**Step-by-Step Derivation:**\n1. By Stokes' theorem for the vector field $\\vec{A}$:\n$$\\oint_C \\vec{A} \\cdot d\\vec{l} = \\iint_{S_C} (\\nabla \\times \\vec{A}) \\cdot d\\vec{S}$$\n2. Substituting $\\vec{V} = \\nabla \\times \\vec{A}$ into the right-hand side gives:\n$$\\oint_C \\vec{A} \\cdot d\\vec{l} = \\iint_{S_C} \\vec{V} \\cdot d\\vec{S}$$\n\n**Option Evaluation:**\n- Option B directly matches Stokes' theorem.\n- Options A, C, and D misplace the curl operator or swap $\\vec{A}$ and $\\vec{V}$.\n\nTherefore, the correct answer is **Option B ($\\oint_{C}\\vec{A} \\cdot \\vec{dl}=\\iint_{S_{C}}\\vec{V}\\cdot \\vec{dS}$)**.",
+        "images": []
       }
     },
     "ec:2009:q24": {
@@ -1355,8 +1359,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Steady-State Response of First-Order RL Circuit",
+        "markdown": "**Concept / Governing Principle:**\nFor a stable linear time-invariant (LTI) RL circuit ($R > 0, L > 0$), the homogeneous (natural) response decays exponentially to zero as $t \\to \\infty$, and the steady-state current depends solely on the asymptotic behavior of the forcing function.\n\n**Given Data:**\n- Governing equation: $L\\frac{di}{dt} + Ri = V_0\\left(1 + Be^{-Rt/L}\\sin t\\right)u(t)$\n- Initial current: $i(0) = \\frac{V_0}{R}$\n\n**Step-by-Step Derivation:**\n1. For $t > 0$, examine the forcing term as $t \\to \\infty$. Since $R/L > 0$ and $|\\sin t| \\le 1$:\n$$\\lim_{t \\to \\infty} B e^{-Rt/L}\\sin t = 0$$\n2. Therefore, as $t \\to \\infty$, the differential equation approaches:\n$$L\\frac{di}{dt} + Ri = V_0$$\n3. In steady state ($t \\to \\infty$), the current becomes constant ($\\frac{di}{dt} \\to 0$), yielding:\n$$R i(\\infty) = V_0 \\implies i(t) \\to \\frac{V_0}{R}$$\n(The initial condition $i(0) = V_0/R$ only affects the transient part, which decays as $e^{-Rt/L} \\to 0$.)\n\nTherefore, the correct answer is **Option A ($i(t)\\rightarrow \\frac{V_{0}}{R}$)**.",
+        "images": []
       }
     },
     "ec:2009:q31": {
@@ -1400,8 +1405,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Piecewise-Linear Analysis of Ideal Diode Circuits",
+        "markdown": "**Concept / Governing Principle:**\nAn ideal diode acts as a short circuit ($V_D = 0$, $I_D \\ge 0$) when forward biased and an open circuit ($I_D = 0$, $V_D < 0$) when reverse biased. Using KCL at the diode node determines the transition condition.\n\n**Given Data:**\n- Left branch: Voltage source $V_i$ in series with a $1\\,\\Omega$ resistor; voltage $V$ is defined across this $1\\,\\Omega$ resistor ($+$ on left, $-$ on right).\n- Middle branch: Ideal diode with anode at ground ($0\\text{ V}$) and cathode at the middle node $V_x$.\n- Right branch: $1\\,\\Omega$ resistor in series with a $1\\text{ A}$ downward current source to ground.\n\n**Step-by-Step Derivation:**\n1. Because the $1\\text{ A}$ current source is in series with the right $1\\,\\Omega$ resistor, the current leaving node $V_x$ to the right is always $1\\text{ A}$.\n2. **Case 1: Diode is OFF ($I_D = 0$, $V_x > 0$):**\nBy KCL at node $V_x$, the current through the left $1\\,\\Omega$ resistor must be $1\\text{ A}$:\n$$\\frac{V_i - V_x}{1\\,\\Omega} = 1\\text{ A} \\implies V_x = V_i - 1$$\nThe diode remains OFF when $V_x > 0 \\implies V_i > 1\\text{ V}$. In this region, the voltage across the left $1\\,\\Omega$ resistor is:\n$$V = V_i - V_x = 1\\text{ V}$$\n3. **Case 2: Diode is ON ($V_x = 0\\text{ V}$, $I_D \\ge 0$):**\nWhen $V_i \\le 1\\text{ V}$, the diode is forward biased and clamps $V_x = 0\\text{ V}$. The diode current is $I_D = 1 - V_i \\ge 0$, confirming conduction. Then:\n$$V = V_i - 0 = V_i$$\n4. Combining both cases:\n$$V = \\begin{cases} V_i, & V_i \\le 1 \\\\ 1, & V_i > 1 \\end{cases} = \\min(V_i, 1)$$\n\nTherefore, the correct answer is **Option A ($\\min(V_i, 1)$)**.",
+        "images": []
       }
     },
     "ec:2009:q32": {
@@ -1445,8 +1451,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Channel Potential and Inversion Charge Profile in MOSFETs",
+        "markdown": "**Concept / Governing Principle:**\nIn an n-channel MOSFET operating in the active region with $V_{GS} > V_{th}$ and $V_{DS} > 0$, the local inversion charge density along the channel is governed by the local gate-to-channel voltage $V_{GS} - V(x)$, where $V(x)$ is the channel potential at position $x$ from source to drain.\n\n**Given Data:**\n- S1: The inversion charge decreases from source to drain.\n- S2: The channel potential increases from source to drain.\n\n**Step-by-Step Analysis:**\n1. **Verify S2:** In an n-channel MOSFET, the drain is biased at a positive potential relative to the source ($V_{DS} > 0$). Hence, the channel potential $V(x)$ increases monotonically from $V(0) = 0$ at the source to $V(L) = V_{DS}$ (or $V_{DS,\\text{sat}}$) at the drain. Thus, **S2 is true**.\n2. **Verify S1 and Causality:** The magnitude of the inversion charge per unit area at position $x$ is:\n$$|Q_{\\text{inv}}(x)| = C_{\\text{ox}}\\left(V_{GS} - V_{th} - V(x)\\right)$$\nBecause $V(x)$ increases from source to drain (S2), the overdrive voltage $V_{GS} - V_{th} - V(x)$ decreases from source to drain, causing the inversion charge $|Q_{\\text{inv}}(x)|$ to decrease from source to drain. Thus, **S1 is true, and S2 is the direct physical reason for S1**.\n\nTherefore, the correct answer is **Option D (Both S1 and S2 are true, and S2 is a reason for S1)**.",
+        "images": []
       }
     },
     "ec:2009:q33": {
@@ -1490,8 +1497,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Op-Amp Astable Multivibrator Amplitude and Frequency",
+        "markdown": "**Concept / Governing Principle:**\nIn an op-amp astable multivibrator (relaxation oscillator), the output $v_o(t)$ switches between the positive and negative saturation levels ($\\pm V_{\\text{sat}}$) determined by the op-amp power rails, while the oscillation frequency is governed by the $RC$ charging/discharging network connected to the inverting terminal.\n\n**Given Data:**\n- Positive feedback network: Voltage divider $R_3, R_4$ setting hysteresis thresholds $\\pm \\beta V_{\\text{sat}}$, where $\\beta = \\frac{R_4}{R_3 + R_4}$.\n- Negative feedback / timing network: $R_1$ from $v_o(t)$ to the inverting ($-$) terminal, and $C$ in series with $R_2$ from the inverting ($-$) terminal to ground.\n\n**Step-by-Step Analysis:**\n1. **Amplitude:** Since the op-amp operates in positive-feedback saturation, the output $v_o(t)$ swings between $+V_{\\text{sat}}$ and $-V_{\\text{sat}}$. This peak-to-peak amplitude depends only on the op-amp supply/saturation voltages and is completely independent of $R_2$.\n2. **Frequency:** During each half-cycle, capacitor $C$ charges/discharges through the series combination $R_1 + R_2$ (time constant $\\tau = (R_1 + R_2)C$), and the inverting terminal voltage $v_-(t) = v_C(t) + i_C(t)R_2$ includes the drop across $R_2$. Changing $R_2$ directly changes the time required for $v_-(t)$ to reach the switching thresholds $\\pm \\beta V_{\\text{sat}}$, thereby changing the period $T$ and the frequency $f = 1/T$.\n\nTherefore, the correct answer is **Option A (Only the frequency)**.",
+        "images": []
       }
     },
     "ec:2009:q34": {
@@ -2705,8 +2713,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "Digital Circuits - Combinational Circuits",
-        "markdown": "2 NOT gates\n\n3 OR gates\n\nTherefore, the correct answer is **D**."
+        "concept": "Combinational Logic Minimization for 7-Segment Display Driver",
+        "markdown": "**Concept / Governing Principle:**\nA 7-segment display driver maps binary inputs $(P_1, P_2)$ to seven segment outputs $(a, b, c, d, e, f, g)$. Sharing complemented literals across multiple segment functions minimizes the total number of NOT and 2-input OR gates.\n\n**Given Data:**\n- Inputs: $P_1, P_2 \\in \\{0, 1\\}$ ($1$ = pressed, $0$ = not pressed).\n- Display truth table from the given segment patterns:\n  - $(P_1, P_2) = (0, 0) \\to \\text{'0'}$: $a=1, b=1, c=1, d=1, e=1, f=1, g=0$\n  - $(P_1, P_2) = (1, 0) \\to \\text{'2'}$: $a=1, b=1, c=0, d=1, e=1, f=0, g=1$\n  - $(P_1, P_2) = (0, 1) \\to \\text{'5'}$: $a=1, b=0, c=1, d=1, e=0, f=1, g=1$\n  - $(P_1, P_2) = (1, 1) \\to \\text{'E'}$: $a=1, b=0, c=0, d=1, e=1, f=1, g=1$\n\n**Step-by-Step Derivation:**\nWriting the minimized Boolean expressions for each segment:\n- $a = 1$ (constant logic $1$, $0$ gates)\n- $d = 1$ (constant logic $1$, $0$ gates)\n- $b = \\overline{P_2}$ ($1$ NOT gate)\n- $c = \\overline{P_1}$ ($1$ NOT gate)\n- $e = \\overline{P_2} + P_1$ (uses $\\overline{P_2}$ and $1$ OR gate)\n- $f = \\overline{P_1} + P_2$ (uses $\\overline{P_1}$ and $1$ OR gate)\n- $g = P_1 + P_2$ ($1$ OR gate)\n\nCounting the minimum required gates:\n- **NOT gates:** $2$ (for $\\overline{P_1}$ and $\\overline{P_2}$)\n- **2-input OR gates:** $3$ (for $e, f,$ and $g$)\n\nTherefore, the correct answer is **Option D (2 NOT and 3 OR)**.",
+        "images": []
       }
     }
   }

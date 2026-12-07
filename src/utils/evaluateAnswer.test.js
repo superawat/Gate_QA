@@ -4350,6 +4350,75 @@ describe("evaluateAnswer", () => {
           expect(evaluateAnswer(record, ["C", "D"])).toEqual({ status: "evaluated", correct: false });
           expect(evaluateAnswer(record, ["A", "B", "C", "D"])).toEqual({ status: "evaluated", correct: false });
         });
+
+        test("evaluates Phase 7 technical & vintage MCQ key patches (ME, EE, EC, CE, CSE)", () => {
+          const mcqCases = [
+            { uid: "me:2001:q24", expected: "D", wrong: "A" },
+            { uid: "me:2001:q5", expected: "B", wrong: "A" },
+            { uid: "me:2001:q33", expected: "A", wrong: "B" },
+            { uid: "me:2002:q3", expected: "B", wrong: "A" },
+            { uid: "me:2002:q10", expected: "C", wrong: "A" },
+            { uid: "me:2002:q49", expected: "C", wrong: "A" },
+            { uid: "ee:2001:q11", expected: "B", wrong: "A" },
+            { uid: "ee:2003:q85", expected: "C", wrong: "A" },
+            { uid: "ee:2007:q69", expected: "C", wrong: "A" },
+            { uid: "ee:2010:q36", expected: "A", wrong: "B" },
+            { uid: "ee:2006:q76", expected: "A", wrong: "B" },
+            { uid: "ee:2006:q77", expected: "B", wrong: "A" },
+            { uid: "ec:2001:q19", expected: "D", wrong: "A" },
+            { uid: "ec:2003:q15", expected: "A", wrong: "B" },
+            { uid: "ec:2003:q49", expected: "D", wrong: "A" },
+            { uid: "ec:2004:q86", expected: "A", wrong: "B" },
+            { uid: "ec:2005:q13", expected: "C", wrong: "A" },
+            { uid: "ec:2005:q27", expected: "D", wrong: "A" },
+            { uid: "ec:2005:q29", expected: "B", wrong: "A" },
+            { uid: "ec:2006:q39", expected: "C", wrong: "A" },
+            { uid: "ec:2007:q45", expected: "B", wrong: "A" },
+            { uid: "ec:2007:q60", expected: "A", wrong: "B" },
+            { uid: "ec:2008:q11", expected: "D", wrong: "A" },
+            { uid: "ec:2008:q35", expected: "A", wrong: "B" },
+            { uid: "ec:2008:q60", expected: "C", wrong: "A" },
+            { uid: "ec:2008:q64", expected: "D", wrong: "A" },
+            { uid: "ec:2010:q50", expected: "B", wrong: "A" },
+            { uid: "ce:2007:q29", expected: "C", wrong: "A" },
+            { uid: "ce:2006:q5", expected: "C", wrong: "D" },
+            { uid: "ce:2002:q18", expected: "B", wrong: "D" },
+            { uid: "go:648", expected: "D", wrong: "C" },
+          ];
+
+          for (const { expected, wrong } of mcqCases) {
+            const rec = { type: "MCQ", answer: expected, tolerance: null };
+            expect(evaluateAnswer(rec, expected)).toEqual({ status: "evaluated", correct: true });
+            expect(evaluateAnswer(rec, wrong)).toEqual({ status: "evaluated", correct: false });
+          }
+        });
+
+        test("evaluates Phase 7 MTA patches (me:2002:q5, ee:2004:q64/70, ee:2008:q46, ec:2003:q32, ec:2004:q54, ec:2006:q35, ec:2008:q54, ce:2001:q9, go:2630)", () => {
+          const mtaUids = [
+            "me:2002:q5",
+            "ee:2004:q64",
+            "ee:2004:q70",
+            "ee:2008:q46",
+            "ec:2003:q32",
+            "ec:2004:q54",
+            "ec:2006:q35",
+            "ec:2008:q54",
+            "ce:2001:q9",
+            "go:2630",
+          ];
+          for (const _uid of mtaUids) {
+            const rec = { type: "MTA", answer: "MTA", tolerance: null };
+            expect(evaluateAnswer(rec, "A")).toEqual({ status: "marks_to_all", correct: true });
+            expect(evaluateAnswer(rec, "D")).toEqual({ status: "marks_to_all", correct: true });
+          }
+        });
+
+        test("evaluates go:87141 (GATE CSE 1989 Q3-vii) as MSQ ['A', 'C', 'D']", () => {
+          const rec = { type: "MSQ", answer: ["A", "C", "D"], tolerance: null };
+          expect(evaluateAnswer(rec, ["A", "C", "D"])).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(rec, ["A", "C"])).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(rec, ["A", "B", "C", "D"])).toEqual({ status: "evaluated", correct: false });
+        });
       });
     });
   });

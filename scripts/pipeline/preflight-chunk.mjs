@@ -43,6 +43,7 @@ export function preflightChunk(chunkPath) {
 
   const issues = [];
   const dateRegex = /^\d{2}-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i;
+  const ratioRegex = /^\d{2}:\d{2}$/;
 
   chunk.questions.forEach((q, idx) => {
     const qNum = idx + 1;
@@ -58,12 +59,22 @@ export function preflightChunk(chunkPath) {
       if (!Array.isArray(q.options) || q.options.length !== 4) {
         issues.push({ qNum, uid, severity: "WARNING", message: `MCQ does not have exactly 4 options (has ${q.options?.length})` });
       } else {
+        const normalizedOpts = q.options.map((o) => String(o).trim());
+        if (new Set(normalizedOpts).size !== normalizedOpts.length) {
+          issues.push({ qNum, uid, severity: "ERROR", message: "Duplicate option strings detected (DUP_OPTS)" });
+        }
         q.options.forEach((opt, optIdx) => {
-          const optStr = String(opt);
+          const optStr = String(opt).trim();
           if (dateRegex.test(optStr)) {
             issues.push({ qNum, uid, severity: "ERROR", message: `Option ${optIdx} ("${optStr}") has Excel date corruption!` });
           }
-          if (optStr.trim().length === 0) {
+          if (ratioRegex.test(optStr)) {
+            issues.push({ qNum, uid, severity: "WARNING", message: `Option ${optIdx} ("${optStr}") has HH:MM ratio-time pattern` });
+          }
+          if (/-\s*;/.test(optStr)) {
+            issues.push({ qNum, uid, severity: "ERROR", message: `Option ${optIdx} ("${optStr}") has truncated matching token` });
+          }
+          if (optStr.length === 0) {
             issues.push({ qNum, uid, severity: "ERROR", message: `Option ${optIdx} is empty` });
           }
         });

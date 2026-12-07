@@ -1,0 +1,740 @@
+{
+  "chunkId": "CHUNK-TECH-ME-02",
+  "branch": "me",
+  "year": "all",
+  "section": "tech",
+  "generatedAt": "2026-12-07T10:16:28.911Z",
+  "count": 25,
+  "offset": 0,
+  "totalMatchingInBacklog": 47,
+  "remainingAfterSlice": 22,
+  "questions": [
+    {
+      "uid": "me:2002:q19",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 19,
+      "title": "GATE ME 2002 | Set 1 | Question: 19",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Fluid Mechanics",
+      "subtopic": "Fluid Kinematics",
+      "officialAnswer": "A",
+      "questionHtml": "A positive value of Joule-Thomson coefficient of a fluid means ",
+      "options": [
+        " temperature drops during throttling ",
+        "temperature remains constant during throttling ",
+        "temperature rises during throttling ",
+        " none of these "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Joule-Thomson Effect and Isenthalpic Throttling",
+        "markdown": "### Concept / Governing Principle\nThe **Joule-Thomson coefficient** ($\\mu_{JT}$) measures the rate of change of temperature with respect to pressure during an isenthalpic (constant enthalpy) throttling process:\n$$\\mu_{JT} = \\left(\\frac{\\partial T}{\\partial P}\\right)_h$$\n\n### Step-by-Step Derivation\n1. A throttling process (such as flow through a partially open valve or porous plug) is adiabatic with no shaft work and negligible changes in kinetic and potential energies, so enthalpy remains constant ($h_1 = h_2$, or $dh = 0$).\n2. Fluid flow through a throttling device always occurs from higher pressure to lower pressure, meaning the pressure change is negative ($dP < 0$).\n3. Using the definition of $\\mu_{JT}$, the differential temperature change during throttling is:\n$$dT = \\mu_{JT} \\, dP$$\n4. Given that $\\mu_{JT} > 0$ (positive) and $dP < 0$, the product is negative:\n$$dT < 0$$\nThis means the fluid temperature **decreases** (drops) during throttling.\n\n### Option Evaluation\n- **Option A:** Correctly states that temperature drops during throttling.\n- **Option B:** Corresponds to $\\mu_{JT} = 0$ (ideal gas or inversion point).\n- **Option C:** Corresponds to $\\mu_{JT} < 0$ (heating during throttling).\n- **Option D:** Incorrect since Option A is valid.\n\nTherefore, the correct answer is **Option A (temperature drops during throttling)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q22",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 22,
+      "title": "GATE ME 2002 | Set 1 | Question: 22",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Fluid Mechanics",
+      "subtopic": "Fluid Dynamics",
+      "officialAnswer": "C",
+      "questionHtml": "Flow separation in flow past a solid object is caused by ",
+      "options": [
+        "a reduction of pressure to vapour pressure ",
+        "a negative pressure gradient ",
+        "a positive pressure gradient ",
+        "the boundary layer thickness reducing to zero "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": "Positive pressure thickness\n\nTherefore, the correct answer is **C**.",
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Boundary Layer Separation and Pressure Gradient",
+        "markdown": "### Concept / Governing Principle\nFlow separation occurs when the boundary layer detaches from a solid surface due to flow reversal near the wall. The boundary layer momentum equation evaluated at the wall ($y = 0$, where $u = v = 0$) is:\n$$\\mu \\left.\\frac{\\partial^2 u}{\\partial y^2}\\right|_{y=0} = \\frac{dp}{dx}$$\n\n### Step-by-Step Derivation\n1. **Favorable pressure gradient** ($\\frac{dp}{dx} < 0$): Pressure decreases in the flow direction, accelerating the fluid and keeping the velocity profile full; separation cannot occur.\n2. **Adverse (positive) pressure gradient** ($\\frac{dp}{dx} > 0$): Pressure increases in the flow direction, opposing the fluid motion. Fluid particles near the wall, which already have low momentum due to viscous friction, decelerate further.\n3. As deceleration continues, the velocity gradient at the wall drops to zero:\n$$\\left.\\frac{\\partial u}{\\partial y}\\right|_{y=0} = 0$$\nThis defines the **point of separation**. Downstream of this point, $\\left.\\frac{\\partial u}{\\partial y}\\right|_{y=0} < 0$ (backflow/reverse flow), causing the boundary layer to separate from the solid object.\n\n### Option Evaluation\n- **Option A:** Describes cavitation, not boundary layer separation.\n- **Option B:** A negative pressure gradient is favorable and prevents separation.\n- **Option C:** A positive (adverse) pressure gradient causes deceleration and flow separation.\n- **Option D:** Boundary layer thickness increases rapidly at separation rather than reducing to zero.\n\nTherefore, the correct answer is **Option C (a positive pressure gradient)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q23",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 23,
+      "title": "GATE ME 2002 | Set 1 | Question: 23",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Fluid Mechanics",
+      "subtopic": "Fluid Mechanics",
+      "officialAnswer": "B",
+      "questionHtml": "A correctly designed convergent-divergent nozzle working at a designed load is ",
+      "options": [
+        " always isentropic ",
+        "always choked ",
+        "never choked ",
+        "never isentropic "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Compressible Flow in Convergent-Divergent Nozzles",
+        "markdown": "### Concept / Governing Principle\nFor one-dimensional steady compressible flow in a variable-area duct, the area-velocity relation is:\n$$\\frac{dA}{A} = (M^2 - 1)\\frac{dV}{V}$$\nwhere $A$ is cross-sectional area, $V$ is velocity, and $M$ is the local Mach number.\n\n### Step-by-Step Derivation\n1. A convergent-divergent (C-D) nozzle is designed to accelerate a subsonic inlet flow ($M < 1$) to a supersonic exit flow ($M > 1$).\n2. In the converging section ($dA < 0$), $M < 1$ gives $dV > 0$ (flow accelerates).\n3. In the diverging section ($dA > 0$), to continue accelerating ($dV > 0$), the flow must be supersonic ($M > 1$).\n4. At the throat (minimum area, $dA = 0$), the transition from $M < 1$ to $M > 1$ requires:\n$$M_{\\text{throat}} = 1$$\n5. When $M = 1$ at the throat, the mass flow rate reaches its maximum possible value for the given stagnation conditions and throat area, meaning the nozzle is **choked**.\n\n### Option Evaluation\n- **Option A & D:** Ideal C-D nozzles are modeled as isentropic, while real nozzles have minor friction losses; neither \"always isentropic\" nor \"never isentropic\" characterizes the design operating state as fundamentally as choking.\n- **Option B:** At its design load (supersonic exit), a C-D nozzle always has $M = 1$ at the throat and is therefore always choked.\n- **Option C:** Incorrect, as unchoked flow remains subsonic throughout.\n\nTherefore, the correct answer is **Option B (always choked)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q25",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 25,
+      "title": "GATE ME 2002 | Set 1 | Question: 25",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Heat Transfer",
+      "subtopic": "Heat Exchanger",
+      "officialAnswer": "B",
+      "questionHtml": "For the same inlet and outlet temperatures of hot and cold fluids, the Log Mean Temperature Difference (LMTD) is",
+      "options": [
+        "greater for parallel flow heat exchanger than for counter flow heat exchanger. ",
+        "greater for counter flow heat exchanger than for parallel flow heat exchanger. ",
+        "same for both parallel and counter flow heat exchangers. ",
+        "dependent on the properties of the fluids. "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Log Mean Temperature Difference (LMTD) in Heat Exchangers",
+        "markdown": "### Concept / Governing Principle\nThe **Log Mean Temperature Difference (LMTD)** for a heat exchanger is defined as:\n$$\\Delta T_m = \\frac{\\Delta T_1 - \\Delta T_2}{\\ln(\\Delta T_1 / \\Delta T_2)}$$\nwhere $\\Delta T_1$ and $\\Delta T_2$ are the temperature differences between the hot and cold fluids at the two ends of the heat exchanger.\n\n### Given Data\nSame terminal temperatures for both configurations:\n- Hot fluid: inlet $T_{h,i}$, outlet $T_{h,o}$\n- Cold fluid: inlet $T_{c,i}$, outlet $T_{c,o}$\n\n### Step-by-Step Comparison\n1. **Parallel flow:** Both fluids enter at the same end and leave at the same end:\n$$\\Delta T_{1,p} = T_{h,i} - T_{c,i}, \\quad \\Delta T_{2,p} = T_{h,o} - T_{c,o}$$\n2. **Counter flow:** Fluids enter at opposite ends:\n$$\\Delta T_{1,c} = T_{h,i} - T_{c,o}, \\quad \\Delta T_{2,c} = T_{h,o} - T_{c,i}$$\n3. In counter flow, the temperature difference between the two streams remains more uniform along the exchanger length, avoiding the large initial $\\Delta T$ and pinched outlet $\\Delta T$ of parallel flow.\n4. Mathematically, for identical terminal temperatures (with finite heat capacity rates for both fluids):\n$$(\\Delta T_m)_{\\text{counter}} > (\\Delta T_m)_{\\text{parallel}}$$\n\n### Option Evaluation\n- **Option A & C:** Contradict the thermodynamic advantage of counter flow.\n- **Option B:** Correctly states that LMTD is greater for a counter flow heat exchanger.\n- **Option D:** LMTD depends only on the terminal temperatures, not directly on fluid properties.\n\nTherefore, the correct answer is **Option B (greater for counter flow heat exchanger than for parallel flow heat exchanger)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q26",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 26,
+      "title": "GATE ME 2002 | Set 1 | Question: 26",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Engineering Mathematics (ME)",
+      "subtopic": "Linear Algebra",
+      "officialAnswer": "B",
+      "questionHtml": "The following set of equations has<br> $3x+2y+z=4$<br>\n$x-y+z=2$<br>\n$-2x+2z=5$\n",
+      "options": [
+        "no solution",
+        "a unique solution",
+        "multiple solution",
+        "an inconsistency"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "System of Linear Equations and Determinant Criterion",
+        "markdown": "### Concept / Governing Principle\nA linear system $AX = B$ of $n$ equations in $n$ unknowns has a **unique solution** if and only if the coefficient matrix $A$ is non-singular, i.e., $\\det(A) \\neq 0$ (equivalently, $\\text{rank}(A) = \\text{rank}([A|B]) = n$).\n\n### Given Data\nThe system of equations is:\n$$\\begin{aligned}\n3x + 2y + z &= 4 \\\\\nx - y + z &= 2 \\\\\n-2x + 0y + 2z &= 5\n\\end{aligned}$$\n\n### Step-by-Step Derivation\n1. Write the coefficient matrix $A$:\n$$A = \\begin{bmatrix} 3 & 2 & 1 \\\\ 1 & -1 & 1 \\\\ -2 & 0 & 2 \\end{bmatrix}$$\n2. Compute the determinant $\\det(A)$ by expanding along the first row:\n$$\\det(A) = 3\\big((-1)(2) - (1)(0)\\big) - 2\\big((1)(2) - (1)(-2)\\big) + 1\\big((1)(0) - (-1)(-2)\\big)$$\n$$\\det(A) = 3(-2) - 2(4) + 1(-2) = -6 - 8 - 2 = -16$$\n3. Since $\\det(A) = -16 \\neq 0$, the matrix $A$ is invertible, so $\\text{rank}(A) = \\text{rank}([A|B]) = 3$.\n4. Hence, the system possesses **a unique solution**.\n\n### Option Evaluation\n- **Options A, C, D:** Require $\\det(A) = 0$, which is not the case here.\n- **Option B:** Correctly identifies that the system has a unique solution.\n\nTherefore, the correct answer is **Option B (a unique solution)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q27",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 27,
+      "title": "GATE ME 2002 | Set 1 | Question: 27",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Engineering Mathematics (ME)",
+      "subtopic": "Calculus",
+      "officialAnswer": "B",
+      "questionHtml": "The function has  $f(x,y)=2x^{2}+2xy-y^{3}$\n",
+      "options": [
+        "only one stationary point at (0,0) ",
+        "two stationary points at (0,0) and $\\left(\\frac{1}{6},-\\frac{1}{3}\\right)$",
+        "two stationary points at (0,0) and (1,-1) ",
+        "no stationary point "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Stationary Points of a Multivariable Function",
+        "markdown": "### Concept / Governing Principle\nA point $(x_0, y_0)$ is a **stationary (critical) point** of a differentiable function $f(x, y)$ if both first-order partial derivatives vanish simultaneously:\n$$\\frac{\\partial f}{\\partial x} = 0 \\quad \\text{and} \\quad \\frac{\\partial f}{\\partial y} = 0$$\n\n### Given Data\n$$f(x, y) = 2x^2 + 2xy - y^3$$\n\n### Step-by-Step Derivation\n1. Compute the first partial derivatives and set them to zero:\n   $$\\frac{\\partial f}{\\partial x} = 4x + 2y = 0 \\implies y = -2x$$\n   $$\\frac{\\partial f}{\\partial y} = 2x - 3y^2 = 0$$\n2. Substitute $y = -2x$ into the second equation:\n   $$2x - 3(-2x)^2 = 0 \\implies 2x - 12x^2 = 0 \\implies 2x(1 - 6x) = 0$$\n3. Solve for $x$ and the corresponding $y = -2x$:\n   - If $x = 0$, then $y = 0 \\implies (0, 0)$.\n   - If $x = \\frac{1}{6}$, then $y = -2\\left(\\frac{1}{6}\\right) = -\\frac{1}{3} \\implies \\left(\\frac{1}{6}, -\\frac{1}{3}\\right)$.\n\n### Option Evaluation\nThe two stationary points are $(0, 0)$ and $\\left(\\frac{1}{6}, -\\frac{1}{3}\\right)$, matching Option B.\n\nTherefore, the correct answer is **Option B (two stationary points at (0,0) and $\\left(\\frac{1}{6},-\\frac{1}{3}\\right)$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q28",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 28,
+      "title": "GATE ME 2002 | Set 1 | Question: 28",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Engineering Mathematics (ME)",
+      "subtopic": "Probability and Statistics",
+      "officialAnswer": "D",
+      "questionHtml": "Manish has to travel from A to D changing buses at stops B and C enroute. The maximum waiting time at either stop can be 8 minutes each, but any time of waiting up to 8 minutes is equally likely at both places. He can afford up to 13 minutes of total waiting time if he is to arrive at D on time. What is the probability that Manish will arrive late at D?",
+      "options": [
+        "$\\frac{8}{13}$",
+        "$\\frac{13}{64}$",
+        "$\\frac{119}{128}$",
+        "$\\frac{9}{128}$"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Geometric Probability for Independent Uniform Random Variables",
+        "markdown": "### Concept / Governing Principle\nWhen two independent continuous random variables $X$ and $Y$ are uniformly distributed over intervals $[0, a]$ and $[0, b]$, the probability of an event corresponds to the ratio of the area of the favorable region to the total area of the sample space rectangle $[0, a] \\times [0, b]$.\n\n### Given Data\n- Waiting time at stop B: $X \\sim U(0, 8)$ minutes.\n- Waiting time at stop C: $Y \\sim U(0, 8)$ minutes.\n- Manish arrives late if total waiting time $X + Y > 13$ minutes.\n\n### Step-by-Step Derivation\n1. The sample space is the square $S = \\{(x, y) : 0 \\le x \\le 8,\\; 0 \\le y \\le 8\\}$, with total area:\n$$A_{\\text{total}} = 8 \\times 8 = 64$$\n2. The event of arriving late corresponds to the region $X + Y > 13$ inside $[0, 8] \\times [0, 8]$.\n3. The boundary line $x + y = 13$ intersects $x = 8$ at $(8, 5)$ and intersects $y = 8$ at $(5, 8)$.\n4. Thus, the region $x + y > 13$ within the square is a right-angled triangle with vertices $(8, 8)$, $(8, 5)$, and $(5, 8)$.\n5. The base and height of this triangle are both $8 - 5 = 3$. Its area is:\n$$A_{\\text{late}} = \\frac{1}{2} \\times 3 \\times 3 = \\frac{9}{2}$$\n6. Therefore, the probability that Manish arrives late is:\n$$P(X + Y > 13) = \\frac{A_{\\text{late}}}{A_{\\text{total}}} = \\frac{9/2}{64} = \\frac{9}{128}$$\n\n### Option Evaluation\n- **Option D** matches $\\frac{9}{128}$ (whereas $\\frac{119}{128}$ in Option C is the complementary probability of arriving on time).\n\nTherefore, the correct answer is **Option D ($\\frac{9}{128}$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q30",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 30,
+      "title": "GATE ME 2002 | Set 1 | Question: 30",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Industrial Engineering",
+      "subtopic": "Linear Programming",
+      "officialAnswer": "B",
+      "questionHtml": "The supply at three sources is 50, 40 and 60 units respectively whilst the demand at the four destinations is 20, 30, 10 and 50 units. In solving this transportation problem ",
+      "options": [
+        " a dummy source of capacity 40 units is needed ",
+        "a dummy destination of capacity 40 units is needed ",
+        "no solution exists as the problem is infeasible ",
+        " none solution exists as the problem is degenerate "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Balanced vs. Unbalanced Transportation Problems",
+        "markdown": "### Concept / Governing Principle\nA transportation problem is **balanced** when total supply equals total demand ($\\sum a_i = \\sum b_j$). If they are unequal, the problem is **unbalanced** and must be balanced before solving by introducing a dummy source (if demand exceeds supply) or a dummy destination (if supply exceeds demand) with zero unit transportation costs.\n\n### Given Data\n- Supplies at 3 sources: $50, 40, 60$ units.\n- Demands at 4 destinations: $20, 30, 10, 50$ units.\n\n### Step-by-Step Derivation\n1. Calculate total supply:\n$$\\text{Total Supply} = 50 + 40 + 60 = 150\\text{ units}$$\n2. Calculate total demand:\n$$\\text{Total Demand} = 20 + 30 + 10 + 50 = 110\\text{ units}$$\n3. Compare supply and demand:\n$$\\text{Total Supply} - \\text{Total Demand} = 150 - 110 = 40\\text{ units}$$\n4. Since supply exceeds demand by $40$ units, a **dummy destination** of capacity (demand) $40$ units must be added to absorb the excess supply.\n\n### Option Evaluation\n- **Option A:** A dummy source is needed only when total demand exceeds total supply.\n- **Option B:** Correctly states that a dummy destination of capacity $40$ units is needed.\n- **Options C & D:** Incorrect; unbalanced problems are feasible once balanced with a dummy row/column.\n\nTherefore, the correct answer is **Option B (a dummy destination of capacity 40 units is needed)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q32",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 32,
+      "title": "GATE ME 2002 | Set 1 | Question: 32",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Strength of Materials",
+      "subtopic": "Torsion of Shafts",
+      "officialAnswer": "D",
+      "questionHtml": "The coupling used to connect two shafts with large angular misalignment is ",
+      "options": [
+        "a Flange coupling ",
+        "an Oldham's coupling ",
+        "a Flexible bush coupling ",
+        "a Hooke's joint "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Shaft Couplings and Misalignment Accommodation",
+        "markdown": "### Concept / Governing Principle\nShaft couplings are selected based on the relative alignment of the connected shafts:\n- **Rigid couplings** (e.g., flange coupling): require collinear shafts with zero misalignment.\n- **Flexible bush couplings**: accommodate small axial, radial, or angular misalignments.\n- **Oldham's coupling**: connects two parallel shafts having lateral (radial) offset.\n- **Hooke's joint (Universal joint)**: connects two intersecting shafts with **large angular misalignment**.\n\n### Option Evaluation\n- **Option A (Flange coupling):** Rigid coupling for aligned/collinear shafts.\n- **Option B (Oldham's coupling):** Used for parallel shafts with lateral offset, not angular misalignment.\n- **Option C (Flexible bush coupling):** Handles only very small misalignments.\n- **Option D (Hooke's joint):** Specifically designed to transmit torque between shafts inclined at a large angle to each other.\n\nTherefore, the correct answer is **Option D (a Hooke's joint)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q35",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 35,
+      "title": "GATE ME 2002 | Set 1 | Question: 35",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "ME Core Engineering",
+      "subtopic": "ME Core Engineering",
+      "officialAnswer": "A",
+      "questionHtml": "If the wire diameter of a closed coil helical spring subjected to compressive load is increased from 1 cm to 2 cm, other parameters remaining same, the deflection will decrease by a factor of",
+      "options": [
+        "16",
+        "8",
+        "4",
+        "2"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Axial Deflection of a Closely Coiled Helical Spring",
+        "markdown": "### Concept / Governing Principle\nThe axial deflection $\\delta$ of a closely coiled helical spring subjected to an axial load $W$ is given by:\n$$\\delta = \\frac{8 W D^3 n}{G d^4}$$\nwhere $D$ is the mean coil diameter, $n$ is the number of active coils, $G$ is the modulus of rigidity, and $d$ is the wire diameter.\n\n### Given Data\n- Initial wire diameter: $d_1 = 1\\text{ cm}$\n- New wire diameter: $d_2 = 2\\text{ cm}$\n- All other parameters ($W, D, n, G$) remain constant.\n\n### Step-by-Step Derivation\n1. Since $W, D, n, G$ are constant, deflection is inversely proportional to the fourth power of wire diameter:\n$$\\delta \\propto \\frac{1}{d^4}$$\n2. Taking the ratio of initial deflection $\\delta_1$ to new deflection $\\delta_2$:\n$$\\frac{\\delta_1}{\\delta_2} = \\left(\\frac{d_2}{d_1}\\right)^4 = \\left(\\frac{2\\text{ cm}}{1\\text{ cm}}\\right)^4 = 2^4 = 16$$\n3. Thus, $\\delta_2 = \\frac{\\delta_1}{16}$, meaning the deflection decreases by a factor of $16$.\n\n### Option Evaluation\n- **Option A (16):** Matches the $d^4$ dependence.\n- **Options B, C, D:** Correspond to incorrect powers ($d^3$, $d^2$, $d^1$).\n\nTherefore, the correct answer is **Option A (16)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q36",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 36,
+      "title": "GATE ME 2002 | Set 1 | Question: 36",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "ME Core Engineering",
+      "subtopic": "ME Core Engineering",
+      "officialAnswer": "A",
+      "questionHtml": "The relationship between Young's modulus (E), Bulk modulus (K) and Poisson's ratio ($\\mu$) is given by ",
+      "options": [
+        "E = 3K(1-2$\\mu$)",
+        "K = 3E(1-2$\\mu$) ",
+        "E = 3K(1-$\\mu$) ",
+        "K = 3E(1-$\\mu$) "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Relationship Between Elastic Constants (E, K, and Poisson's Ratio)",
+        "markdown": "### Concept / Governing Principle\nFor a homogeneous, isotropic, linearly elastic material, the elastic constants—Young's modulus ($E$), Bulk modulus ($K$), and Poisson's ratio ($\\mu$)—are interrelated via generalized Hooke's law under hydrostatic loading.\n\n### Step-by-Step Derivation\n1. Consider an elastic cube subjected to uniform hydrostatic stress $\\sigma_x = \\sigma_y = \\sigma_z = -p$.\n2. By generalized Hooke's law, the normal strain in each orthogonal direction is:\n$$\\epsilon_x = \\epsilon_y = \\epsilon_z = \\frac{1}{E}\\big(\\sigma_x - \\mu(\\sigma_y + \\sigma_z)\\big) = \\frac{-p}{E}(1 - 2\\mu)$$\n3. The volumetric strain $\\epsilon_v$ is the sum of the three orthogonal normal strains:\n$$\\epsilon_v = \\epsilon_x + \\epsilon_y + \\epsilon_z = \\frac{-3p(1 - 2\\mu)}{E}$$\n4. By definition, the Bulk modulus $K$ is the ratio of hydrostatic pressure to volumetric contraction:\n$$K = \\frac{-p}{\\epsilon_v} = \\frac{-p}{-3p(1 - 2\\mu)/E} = \\frac{E}{3(1 - 2\\mu)}$$\n5. Rearranging for $E$ gives:\n$$E = 3K(1 - 2\\mu)$$\n\n### Option Evaluation\n- **Option A:** Correctly gives $E = 3K(1 - 2\\mu)$.\n- **Options B, C, D:** Incorrectly swap $E$ and $K$ or omit the factor of $2$ before $\\mu$.\n\nTherefore, the correct answer is **Option A (E = 3K(1-2$\\mu$))**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q37",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 37,
+      "title": "GATE ME 2002 | Set 1 | Question: 37",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Strength of Materials",
+      "subtopic": "Bending of Beams",
+      "officialAnswer": "B",
+      "questionHtml": "The ratio of Euler's buckling loads of columns with the same parameters having (i) both ends fixed, and (ii) both ends hinged is ",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Euler's Buckling Load for Columns with Different End Conditions",
+        "markdown": "### Concept / Governing Principle\nEuler's critical buckling load for a slender column of length $L$, flexural rigidity $EI$, and effective length $L_e$ is:\n$$P_{\\text{cr}} = \\frac{\\pi^2 E I}{L_e^2}$$\n\n### Given Data\nSame column parameters ($E, I, L$) with two end conditions:\n- Case (i): Both ends fixed ($L_{e1} = \\frac{L}{2}$)\n- Case (ii): Both ends hinged/pinned ($L_{e2} = L$)\n\n### Step-by-Step Derivation\n1. Buckling load for Case (i) (both ends fixed):\n$$P_1 = \\frac{\\pi^2 E I}{(L/2)^2} = \\frac{4\\pi^2 E I}{L^2}$$\n2. Buckling load for Case (ii) (both ends hinged):\n$$P_2 = \\frac{\\pi^2 E I}{L^2}$$\n3. Ratio of the two buckling loads:\n$$\\frac{P_1}{P_2} = \\frac{4\\pi^2 E I / L^2}{\\pi^2 E I / L^2} = 4$$\n\n### Option Evaluation\n- **Option B (4):** Matches the ratio $P_1 / P_2 = 4$.\n- **Options A, C, D:** Do not match the $1/L_e^2$ scaling.\n\nTherefore, the correct answer is **Option B (4)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q38",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 38,
+      "title": "GATE ME 2002 | Set 1 | Question: 38",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Strength of Materials",
+      "subtopic": "Bending of Beams",
+      "officialAnswer": "C",
+      "questionHtml": "If the length of the cantilever beam is halved, the natural frequency of the mass M at the end of this cantilever beam of negligible mass is increased by a factor of ",
+      "options": [
+        "2",
+        "4",
+        "$\\sqrt{8}$",
+        "8"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Transverse Vibration of a Cantilever Beam with End Mass",
+        "markdown": "**Concept / Governing Principle:**\nThe natural frequency of a massless cantilever beam carrying a concentrated mass $M$ at its free end is governed by its equivalent transverse bending stiffness $k$ at the tip.\n\n**Given Data:**\n- Initial length $= L$, new length $L' = \\frac{L}{2}$\n- End mass $= M$ (constant), flexural rigidity $= EI$ (constant)\n\n**Method / Equations:**\nThe static tip deflection of a cantilever beam under an end load $P$ is $\\delta = \\frac{PL^3}{3EI}$, so the equivalent stiffness is:\n$$k = \\frac{P}{\\delta} = \\frac{3EI}{L^3}$$\nThe natural frequency of the single-degree-of-freedom system is:\n$$f_n = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{M}} = \\frac{1}{2\\pi}\\sqrt{\\frac{3EI}{ML^3}}$$\n\n**Step-by-Step Derivation:**\nSince $E$, $I$, and $M$ are unchanged, the natural frequency scales with length as:\n$$f_n \\propto L^{-3/2}$$\nWhen the length is halved ($L' = L/2$), the ratio of the new natural frequency $f_n'$ to the original natural frequency $f_n$ is:\n$$\\frac{f_n'}{f_n} = \\left(\\frac{L}{L'}\\right)^{3/2} = \\left(\\frac{L}{L/2}\\right)^{3/2} = 2^{3/2} = \\sqrt{2^3} = \\sqrt{8}$$\n\n**Option Evaluation:**\n- Option A ($2$) corresponds to $f_n \\propto L^{-1}$, which is incorrect.\n- Option B ($4$) corresponds to $f_n \\propto L^{-2}$, which is incorrect.\n- **Option C ($\\sqrt{8}$)** matches $2^{3/2}$.\n- Option D ($8$) corresponds to stiffness ratio $k'/k = 8$, not frequency ratio.\n\nTherefore, the correct answer is **Option C ($\\sqrt{8}$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q43",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 43,
+      "title": "GATE ME 2002 | Set 1 | Question: 43",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Manufacturing Engineering",
+      "subtopic": "Machining and Machine Tool Operation",
+      "officialAnswer": "B",
+      "questionHtml": "A built-up-edge is formed while machining ",
+      "options": [
+        "ductile materials at high speed ",
+        "ductile materials at low speed ",
+        " brittle materials at high speed ",
+        "brittle materials at low speed "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Built-Up Edge (BUE) Formation in Metal Cutting",
+        "markdown": "**Concept / Governing Principle:**\nA built-up edge (BUE) forms when layers of the workpiece material adhere and weld onto the rake face of the cutting tool near the cutting edge due to high normal stress, friction, and strain hardening.\n\n**Method / Analysis:**\n- **Material ductility:** Ductile materials undergo significant plastic deformation and strain hardening, producing continuous chips that can pressure-weld onto the tool rake face. Brittle materials fracture into discontinuous chips with minimal plastic flow, so they do not form a BUE.\n- **Cutting speed:** At **low cutting speeds**, the tool-chip interface temperature is relatively low, which is insufficient to cause thermal softening of the adhering work material, allowing the strain-hardened BUE to grow and persist. At high cutting speeds, elevated interface temperatures soften the chip material and reduce adhesion, suppressing BUE formation.\n\n**Option Evaluation:**\n- Option A (ductile materials at high speed): High temperature prevents BUE stability.\n- **Option B (ductile materials at low speed)**: Correct conditions for BUE formation.\n- Option C & D (brittle materials): Brittle materials form discontinuous chips without BUE.\n\nTherefore, the correct answer is **Option B (ductile materials at low speed)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q44",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 44,
+      "title": "GATE ME 2002 | Set 1 | Question: 44",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Manufacturing Engineering",
+      "subtopic": "Machining and Machine Tool Operation",
+      "officialAnswer": "B",
+      "questionHtml": "The time taken to drill a hole though a 25 mm thick plate with the drill rotating at 300 rpm and moving at a feed rate of 0.25 mm/revolution is",
+      "options": [
+        "10 sec",
+        "20 sec",
+        "60 sec",
+        "100 sec"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Machining Time in Drilling",
+        "markdown": "**Concept / Governing Principle:**\nThe drilling time for a through-hole is the total axial travel distance divided by the axial feed velocity of the drill.\n\n**Given Data:**\n- Plate thickness (length of travel), $L = 25\\text{ mm}$\n- Spindle rotational speed, $N = 300\\text{ rpm}$\n- Feed per revolution, $f = 0.25\\text{ mm/rev}$\n\n**Method / Equations:**\nThe feed velocity (axial penetration rate) is:\n$$v_f = f \\times N$$\nThe machining time is:\n$$t = \\frac{L}{v_f}$$\n\n**Step-by-Step Derivation:**\n1. Calculate the feed velocity:\n$$v_f = 0.25\\text{ mm/rev} \\times 300\\text{ rev/min} = 75\\text{ mm/min}$$\n2. Calculate the drilling time (neglecting drill point approach/overtravel as no drill diameter or point angle is specified):\n$$t = \\frac{25\\text{ mm}}{75\\text{ mm/min}} = \\frac{1}{3}\\text{ min} = \\frac{1}{3} \\times 60\\text{ s} = 20\\text{ s}$$\n\n**Option Evaluation:**\n- Option A ($10\\text{ sec}$), Option C ($60\\text{ sec}$), and Option D ($100\\text{ sec}$) do not match $\\frac{25}{75}\\text{ min} = 20\\text{ s}$.\n- **Option B ($20\\text{ sec}$)** matches the derived time.\n\nTherefore, the correct answer is **Option B (20 sec)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q47",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 47,
+      "title": "GATE ME 2002 | Set 1 | Question: 47",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Thermodynamics",
+      "subtopic": "Second Law, Carnot Cycle and Entropy",
+      "officialAnswer": "B",
+      "questionHtml": "A Carnot cycle is having an efficiency of 0.75. If the temperature of the high temperature reservoir is 727 C, what is the temperature of low temperature reservoir? ",
+      "options": [
+        "23 C",
+        " -23 C ",
+        "0 C",
+        "250 C"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Thermal Efficiency of a Carnot Cycle",
+        "markdown": "**Concept / Governing Principle:**\nThe thermal efficiency of a reversible Carnot heat engine operating between two thermal reservoirs depends solely on their absolute temperatures (in Kelvin).\n\n**Given Data:**\n- Carnot efficiency, $\\eta = 0.75$\n- High-temperature reservoir temperature, $t_H = 727^\\circ\\text{C}$\n\n**Method / Equations:**\n$$\\eta = 1 - \\frac{T_L}{T_H}$$\nwhere $T_H$ and $T_L$ are absolute temperatures in Kelvin ($T(\\text{K}) = t(^\\circ\\text{C}) + 273$).\n\n**Step-by-Step Derivation:**\n1. Convert $t_H$ to Kelvin:\n$$T_H = 727 + 273 = 1000\\text{ K}$$\n2. Solve for $T_L$:\n$$0.75 = 1 - \\frac{T_L}{1000\\text{ K}} \\implies \\frac{T_L}{1000\\text{ K}} = 0.25$$\n$$T_L = 0.25 \\times 1000\\text{ K} = 250\\text{ K}$$\n3. Convert $T_L$ back to degrees Celsius:\n$$t_L = 250 - 273 = -23^\\circ\\text{C}$$\n\n**Option Evaluation:**\n- Option A ($23^\\circ\\text{C}$) has the wrong sign.\n- **Option B ($-23^\\circ\\text{C}$)** matches the calculated sink temperature.\n- Option C ($0^\\circ\\text{C}$) and Option D ($250^\\circ\\text{C}$, which confuses $\\text{K}$ with $^\\circ\\text{C}$) are incorrect.\n\nTherefore, the correct answer is **Option B (-23 C)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q49",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 49,
+      "title": "GATE ME 2002 | Set 1 | Question: 49",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "ME Core Engineering",
+      "subtopic": "ME Core Engineering",
+      "officialAnswer": "C",
+      "questionHtml": "What is the speed of sound in Neon gas at a temperature of 500K (Gas constant of Neon is 0.4210 kJ/kg-K)? ",
+      "options": [
+        "492 m/s ",
+        " 460 m/s ",
+        "592 m/s ",
+        " 543 m/s "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Speed of Sound in a Monoatomic Ideal Gas",
+        "markdown": "### Concept / Governing Principle\nThe speed of sound $c$ in an ideal gas at absolute temperature $T$ is given by:\n$$c = \\sqrt{\\gamma R T}$$\nwhere $\\gamma = \\frac{C_p}{C_v}$ is the adiabatic index and $R$ is the specific gas constant.\n\n### Given Data\n- Gas: **Neon** (a monoatomic gas, so $\\gamma = \\frac{5}{3} \\approx 1.667$)\n- Specific gas constant: $R = 0.4210\\text{ kJ/(kg}\\cdot\\text{K)} = 421\\text{ J/(kg}\\cdot\\text{K)}$\n- Temperature: $T = 500\\text{ K}$\n\n### Step-by-Step Derivation\nSubstitute the values into the speed-of-sound formula:\n$$c = \\sqrt{\\frac{5}{3} \\times 421 \\times 500} = \\sqrt{350833.33} \\approx 592.3\\text{ m/s} \\approx 592\\text{ m/s}$$\n\n### Option Evaluation\n- **Option C ($592\\text{ m/s}$):** Matches the calculated speed for monoatomic neon ($\\gamma = 5/3$).\n- **Option D ($543\\text{ m/s}$):** Distractor obtained by erroneously using $\\gamma = 1.4$ (diatomic gas) instead of $5/3$.\n\nTherefore, the correct answer is **Option C (592 m/s)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2002:q50",
+      "branch": "me",
+      "year": 2002,
+      "set": 1,
+      "qNum": 50,
+      "title": "GATE ME 2002 | Set 1 | Question: 50",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Thermodynamics",
+      "subtopic": "Power System",
+      "officialAnswer": "B",
+      "questionHtml": "The efficiency of superheat Rankine cycle is higher than that of simple Rankine cycle because ",
+      "options": [
+        "the enthalpy of main steam is higher for superheat cycle ",
+        "the mean temperature of heat addition is higher for superheat cycle ",
+        "the temperature of steam in the condenser is high ",
+        "the quality of steam in the condenser is low "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Effect of Superheating on Rankine Cycle Efficiency",
+        "markdown": "**Concept / Governing Principle:**\nThe thermal efficiency of any internally reversible power cycle can be expressed in terms of the mean (entropy-averaged) temperature of heat addition $T_{m,\\text{add}}$ and the mean temperature of heat rejection $T_{m,\\text{rej}}$:\n$$\\eta_{\\text{th}} = 1 - \\frac{T_{m,\\text{rej}}}{T_{m,\\text{add}}}, \\qquad T_{m,\\text{add}} = \\frac{q_{\\text{in}}}{\\Delta s_{\\text{in}}}$$\n\n**Method / Analysis:**\n- In a simple Rankine cycle, heat addition ends at the saturated vapor state at boiler pressure, so $T_{m,\\text{add}}$ lies between the feedwater temperature and the boiler saturation temperature $T_{\\text{sat}}$.\n- In a superheat Rankine cycle, additional heat is supplied at constant boiler pressure at temperatures **above** $T_{\\text{sat}}$, raising the mean temperature of heat addition $T_{m,\\text{add}}$ while the condenser heat-rejection temperature $T_{m,\\text{rej}}$ remains unchanged.\n- Because $T_{m,\\text{add}}$ increases and $T_{m,\\text{rej}}$ is constant, $\\eta_{\\text{th}}$ increases.\n\n**Option Evaluation:**\n- Option A: Higher enthalpy of main steam increases work output per kg, but by itself does not explain why $\\eta_{\\text{th}} = w_{\\text{net}}/q_{\\text{in}}$ increases (since $q_{\\text{in}}$ also increases).\n- **Option B (the mean temperature of heat addition is higher for superheat cycle)**: Directly explains the thermodynamic increase in efficiency.\n- Option C: Condenser temperature is determined by cooling water/ambient conditions, not superheating, and a higher condenser temperature would lower efficiency.\n- Option D: Superheating actually *increases* (improves) steam quality at the turbine exhaust/condenser inlet.\n\nTherefore, the correct answer is **Option B (the mean temperature of heat addition is higher for superheat cycle)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q1",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 1,
+      "title": "GATE ME 2001 | Set 1 | Question: 1",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Engineering Mathematics (ME)",
+      "subtopic": "Calculus",
+      "officialAnswer": "B",
+      "questionHtml": "The divergence of vector  $\\vec{r}=x\\vec{i}+y\\vec{j}+z\\vec{k}$ is",
+      "options": [
+        "$\\vec{i}+\\vec{j}+\\vec{k}$",
+        "3",
+        "0",
+        "1"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Divergence of a Position Vector Field",
+        "markdown": "**Concept / Governing Principle:**\nThe divergence of a 3D vector field $\\vec{F} = F_x\\vec{i} + F_y\\vec{j} + F_z\\vec{k}$ in Cartesian coordinates is the scalar quantity:\n$$\\nabla \\cdot \\vec{F} = \\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y} + \\frac{\\partial F_z}{\\partial z}$$\n\n**Given Data:**\n- Position vector $\\vec{r} = x\\vec{i} + y\\vec{j} + z\\vec{k}$, so $F_x = x$, $F_y = y$, $F_z = z$.\n\n**Step-by-Step Derivation:**\n$$\\nabla \\cdot \\vec{r} = \\frac{\\partial (x)}{\\partial x} + \\frac{\\partial (y)}{\\partial y} + \\frac{\\partial (z)}{\\partial z} = 1 + 1 + 1 = 3$$\n\n**Option Evaluation:**\n- Option A ($\\vec{i}+\\vec{j}+\\vec{k}$) is a vector, whereas divergence is a scalar.\n- **Option B ($3$)** is the correct scalar value.\n- Option C ($0$) and Option D ($1$) are incorrect.\n\nTherefore, the correct answer is **Option B (3)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q2",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 2,
+      "title": "GATE ME 2001 | Set 1 | Question: 2",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Engineering Mathematics (ME)",
+      "subtopic": "Linear Algebra",
+      "officialAnswer": "B",
+      "questionHtml": "Consider the system of equations given below: <br> x+y=2 <br>2x+2y=5<br>   This system has ",
+      "options": [
+        " one solution ",
+        "no solution ",
+        "infinite solutions ",
+        " four solutions "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Consistency of a System of Linear Equations",
+        "markdown": "**Concept / Governing Principle:**\nBy the Rouché–Capelli theorem, a linear system $A\\mathbf{x} = \\mathbf{b}$ is consistent if and only if $\\text{rank}(A) = \\text{rank}([A|\\mathbf{b}])$. If $\\text{rank}(A) < \\text{rank}([A|\\mathbf{b}])$, the system is inconsistent and has no solution.\n\n**Given Data:**\n$$x + y = 2 \\quad \\text{(1)}$$\n$$2x + 2y = 5 \\quad \\text{(2)}$$\n\n**Step-by-Step Derivation:**\nWrite the augmented matrix and perform row reduction ($R_2 \\leftarrow R_2 - 2R_1$):\n$$[A|\\mathbf{b}] = \\begin{bmatrix} 1 & 1 & | & 2 \\\\ 2 & 2 & | & 5 \\end{bmatrix} \\xrightarrow{R_2 - 2R_1} \\begin{bmatrix} 1 & 1 & | & 2 \\\\ 0 & 0 & | & 1 \\end{bmatrix}$$\nThe last row represents $0\\cdot x + 0\\cdot y = 1$, which is impossible. Equivalently, $\\text{rank}(A) = 1 \\neq \\text{rank}([A|\\mathbf{b}]) = 2$. Geometrically, the two equations represent parallel, non-intersecting lines.\n\n**Option Evaluation:**\n- Option A, C, and D require the system to be consistent.\n- **Option B (no solution)** correctly describes an inconsistent system.\n\nTherefore, the correct answer is **Option B (no solution)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q3",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 3,
+      "title": "GATE ME 2001 | Set 1 | Question: 3",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Engineering Mathematics (ME)",
+      "subtopic": "Calculus",
+      "officialAnswer": "D",
+      "questionHtml": "What is the derivative of  $f(z)=\\left | x\\right |$\nat $x=0?$\n",
+      "options": [
+        "1",
+        "$-1$",
+        "0",
+        "Does not exist "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Differentiability of the Absolute Value Function",
+        "markdown": "**Concept / Governing Principle:**\nA function $f(x)$ is differentiable at $x = a$ if and only if its left-hand derivative $f'_-(a)$ and right-hand derivative $f'_+(a)$ both exist as finite numbers and are equal:\n$$f'_-(a) = \\lim_{h \\to 0^-} \\frac{f(a+h) - f(a)}{h} = \\lim_{h \\to 0^+} \\frac{f(a+h) - f(a)}{h} = f'_+(a)$$\n\n**Given Data:**\n- $f(x) = |x|$ at $x = 0$ (noting $f(z)$ in the stem is a typographical label for $f(x)$).\n\n**Step-by-Step Derivation:**\n1. Compute the right-hand derivative at $x = 0$ ($h > 0 \\implies |h| = h$):\n$$f'_+(0) = \\lim_{h \\to 0^+} \\frac{|0+h| - |0|}{h} = \\lim_{h \\to 0^+} \\frac{h}{h} = 1$$\n2. Compute the left-hand derivative at $x = 0$ ($h < 0 \\implies |h| = -h$):\n$$f'_-(0) = \\lim_{h \\to 0^-} \\frac{|0+h| - |0|}{h} = \\lim_{h \\to 0^-} \\frac{-h}{h} = -1$$\nSince $f'_+(0) = 1 \\neq -1 = f'_-(0)$, there is a sharp corner at $x = 0$, and the derivative does not exist.\n\n**Option Evaluation:**\n- Options A ($1$), B ($-1$), and C ($0$) are incorrect because the one-sided derivatives do not match.\n- **Option D (Does not exist)** is correct.\n\nTherefore, the correct answer is **Option D (Does not exist)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q4",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 4,
+      "title": "GATE ME 2001 | Set 1 | Question: 4",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Engineering Mathematics (ME)",
+      "subtopic": "Calculus",
+      "officialAnswer": "A",
+      "questionHtml": "The Gauss divergence theorem relates certain ",
+      "options": [
+        "surface integrals to volume integrals ",
+        "surface integrals to line integrals ",
+        "vector quantities to other vector quantities ",
+        " line integrals to volume integrals "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Gauss's Divergence Theorem in Vector Calculus",
+        "markdown": "**Concept / Governing Principle:**\nGauss's divergence theorem (also known as Ostrogradsky's theorem) connects the outward flux of a vector field through a closed surface to the triple integral of the divergence of that field over the enclosed volume.\n\n**Method / Equations:**\nFor a continuously differentiable vector field $\\vec{F}$ on a closed bounded region $V$ bounded by a piecewise smooth closed surface $S$ with outward unit normal $\\hat{n}$:\n$$\\iint_S \\vec{F} \\cdot \\hat{n}\\,dS = \\iiint_V (\\nabla \\cdot \\vec{F})\\,dV$$\n\n**Option Evaluation:**\n- **Option A (surface integrals to volume integrals)**: Directly matches the theorem statement.\n- Option B (surface integrals to line integrals) describes Stokes' theorem.\n- Option C and D do not describe Gauss's divergence theorem.\n\nTherefore, the correct answer is **Option A (surface integrals to volume integrals)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q5",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 5,
+      "title": "GATE ME 2001 | Set 1 | Question: 5",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "ME Core Engineering",
+      "subtopic": "ME Core Engineering",
+      "officialAnswer": "B",
+      "questionHtml": "For a spring-loaded roller-follower driven with a disc cam, ",
+      "options": [
+        " the pressure angle should be larger during rise than that during return for ease of transmitting motion ",
+        "the pressure angle should be smaller during rise than that during return for ease of transmitting motion ",
+        "the pressure angle should be large during rise as well as during return for ease of transmitting motion ",
+        "the pressure angle does not affect the ease of transmitting motion "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Cam-Follower Kinematics — Pressure Angle During Rise and Return",
+        "markdown": "### Concept / Governing Principle\nIn a disc cam driving a roller follower, the **pressure angle** ($\\phi$) is the angle between the direction of follower motion and the common normal to the cam pitch curve at the point of contact.\n\n### Force & Motion Transmission\n1. When the cam transmits a normal contact force $F_n$ to the roller follower:\n   - Useful axial force along the follower guide: $F_{\\text{useful}} = F_n \\cos\\phi$\n   - Lateral side thrust against the guideways: $F_{\\text{side}} = F_n \\sin\\phi$\n2. A large pressure angle increases side thrust and guide friction, which can cause binding or jamming.\n3. During the **rise** stroke, the cam actively pushes the follower upward against both external load and spring compression, so keeping $\\phi$ **small** is critical to ensure smooth motion transmission without jamming. During the **return** stroke, the spring drives the follower back down, so a somewhat larger $\\phi$ can be tolerated.\n\n### Option Evaluation\n- **Option A & C:** Claiming a larger/large pressure angle during rise would increase side thrust and risk jamming.\n- **Option B:** Correctly states that the pressure angle should be smaller during rise than during return for ease of transmitting motion.\n- **Option D:** False, as pressure angle directly governs side thrust.\n\nTherefore, the correct answer is **Option B (the pressure angle should be smaller during rise than that during return for ease of transmitting motion)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q6",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 6,
+      "title": "GATE ME 2001 | Set 1 | Question: 6",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Strength of Materials",
+      "subtopic": "Bending of Beams",
+      "officialAnswer": "D",
+      "questionHtml": "The shape of the bending moment diagram for a uniform cantilever beam carrying a uniformly distributed load over its length is ",
+      "options": [
+        " a straight line ",
+        "a hyperbola ",
+        " a ellipse ",
+        "a parabola "
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Bending Moment Diagram for a Cantilever Beam with UDL",
+        "markdown": "**Concept / Governing Principle:**\nThe differential relationships between distributed load $w(x)$, shear force $V(x)$, and bending moment $M(x)$ are:\n$$\\frac{dV}{dx} = -w(x), \\qquad \\frac{dM}{dx} = V(x)$$\n\n**Given Data:**\n- Uniform cantilever beam of length $L$ carrying a uniformly distributed load $w$ (constant) over its entire length.\n\n**Step-by-Step Derivation:**\nMeasuring $x$ from the free end ($0 \\le x \\le L$):\n1. Shear force at distance $x$ from the free end:\n$$V(x) = -wx$$\nThis is a linear function of $x$ (degree $1$).\n2. Bending moment at distance $x$ from the free end:\n$$M(x) = \\int_0^x V(\\xi)\\,d\\xi = -\\frac{wx^2}{2}$$\nBecause $M(x)$ is a quadratic polynomial in $x$ (degree $2$), its graph is a **parabola** (with vertex at the free end $x=0$ and maximum magnitude $\\frac{wL^2}{2}$ at the fixed support $x=L$).\n\n**Option Evaluation:**\n- Option A (a straight line) applies to the shear force diagram under UDL or bending moment diagram under a point load.\n- Option B (a hyperbola) and Option C (an ellipse) are incorrect.\n- **Option D (a parabola)** matches $M(x) = -\\frac{wx^2}{2}$.\n\nTherefore, the correct answer is **Option D (a parabola)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "me:2001:q8",
+      "branch": "me",
+      "year": 2001,
+      "set": 1,
+      "qNum": 8,
+      "title": "GATE ME 2001 | Set 1 | Question: 8",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "ME Core Engineering",
+      "subtopic": "ME Core Engineering",
+      "officialAnswer": "D",
+      "questionHtml": "A particle P is projected from the earth surface at latitude 45$^{\\circ}$ with escape velocity v=11.19 km/s. The velocity direction makes an angle $\\alpha$with the local vertical. The particle will escape the earth's gravitational field <br><img src=\"/question-images/me/2001/me-2001-c9012ca793.webp\">",
+      "options": [
+        "only when $\\alpha$= 0 ",
+        " only when $\\alpha$= 45$^{\\circ}$ ",
+        "only when $\\alpha$= 90$^{\\circ}$ ",
+        "irrespective of the value of $\\alpha$"
+      ],
+      "goLink": "https://me.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Escape Velocity and Conservation of Mechanical Energy",
+        "markdown": "**Concept / Governing Principle:**\nIn a conservative central gravitational field (neglecting atmospheric drag and Earth's rotation), a particle of mass $m$ escapes to infinity ($r \\to \\infty$, $v \\to 0$) if and only if its total mechanical energy is non-negative ($E \\ge 0$).\n\n**Given Data:**\n- Latitude $= 45^\\circ$\n- Launch speed $= v = 11.19\\text{ km/s}$ (Earth's escape velocity)\n- Angle with local vertical $= \\alpha$ (as shown in the diagram, directed outward/above the horizon)\n\n**Method / Equations:**\nAt Earth's surface (radius $R$, Earth mass $M$):\n$$E = K + U = \\frac{1}{2}mv^2 - \\frac{GMm}{R}$$\nSetting $E = 0$ yields the escape speed:\n$$v_e = \\sqrt{\\frac{2GM}{R}} \\approx 11.19\\text{ km/s}$$\n\n**Step-by-Step Derivation:**\n1. Kinetic energy $K = \\frac{1}{2}mv^2$ depends only on the **scalar speed** $v$, not on the direction of projection $\\alpha$.\n2. Gravitational potential energy $U = -\\frac{GMm}{R}$ depends only on the radial distance $R$ from Earth's center.\n3. Therefore, for any launch direction above the local horizon ($0^\\circ \\le \\alpha \\le 90^\\circ$, so the trajectory does not intersect the Earth), a particle launched at $v = v_e = 11.19\\text{ km/s}$ has $E = 0$ and will escape Earth's gravitational field **irrespective of the value of $\\alpha$** (and irrespective of latitude).\n\n**Option Evaluation:**\n- Options A, B, and C restrict escape to a single specific angle, which is incorrect because mechanical energy is independent of projection direction.\n- **Option D (irrespective of the value of $\\alpha$)** is correct.\n\nTherefore, the correct answer is **Option D (irrespective of the value of $\\alpha$)**.",
+        "images": []
+      }
+    }
+  ],
+  "chunkStatus": "COMPLETED",
+  "completedAt": "2026-12-07T10:19:32.435Z"
+}

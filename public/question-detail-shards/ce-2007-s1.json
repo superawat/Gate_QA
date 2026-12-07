@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:27.532Z",
+  "generatedAt": "2026-12-07T10:33:15.368Z",
   "shardKey": "ce-2007-s1",
   "yearSetKey": "ce-2007-s1",
   "yearSetIdentity": "ce:2007:set-1",
@@ -338,8 +338,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Relationship Between Elastic Constants for an Isotropic Material",
+        "markdown": "### Concept & Governing Principle\nA linear elastic, homogeneous, and isotropic material has only two independent elastic constants. Young's modulus ($E$), shear modulus ($G$), and Poisson's ratio ($\\mu$) are interrelated.\n\n### Step-by-Step Derivation\nConsider an element subjected to pure shear stress $\\tau$, which is equivalent to principal stresses $\\sigma_1 = +\\tau$, $\\sigma_2 = -\\tau$, and $\\sigma_3 = 0$ acting at $45^\\circ$.\n1. By Hooke's law, the principal strains are:\n$$\\varepsilon_1 = \\frac{\\sigma_1 - \\mu \\sigma_2}{E} = \\frac{\\tau(1 + \\mu)}{E}$$\n$$\\varepsilon_2 = \\frac{\\sigma_2 - \\mu \\sigma_1}{E} = -\\frac{\\tau(1 + \\mu)}{E}$$\n2. The maximum shear strain $\\gamma$ is:\n$$\\gamma = \\varepsilon_1 - \\varepsilon_2 = \\frac{2\\tau(1 + \\mu)}{E}$$\n3. By definition of shear modulus $G = \\frac{\\tau}{\\gamma}$, substituting $\\gamma$ gives:\n$$G = \\frac{\\tau}{\\frac{2\\tau(1 + \\mu)}{E}} = \\frac{E}{2(1 + \\mu)}$$\n\n### Option Evaluation\n- **Option A** gives $G = \\frac{E}{2(1 + \\mu)}$, which is exact.\n- **Options B, C, D** are algebraically incorrect.\n\nTherefore, the correct answer is **Option A ($G=\\frac{E}{2(1+\\mu )}$)**.",
+        "images": []
       }
     },
     "ce:2007:q8": {
@@ -719,8 +720,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Effects of Excess Hardness in Water Supply",
+        "markdown": "### Concept & Governing Principle\nWater hardness is caused primarily by dissolved multivalent metallic cations, principally calcium ($\\text{Ca}^{2+}$) and magnesium ($\\text{Mg}^{2+}$).\n\n### Analysis & Evaluation\n- **Increased laundry expenses (Option D):** Hardness-causing cations ($\\text{Ca}^{2+}$ and $\\text{Mg}^{2+}$) react with the fatty acid salts in soap to form insoluble curdy precipitates (scum) instead of producing lather. Consequently, excessive soap is consumed before effective cleaning occurs, significantly increasing laundry expenses (alongside causing scale formation in boilers and hot-water pipes).\n- **Option A & C:** Hardness is not known to cause cardiovascular problems or calcium deficiency; in fact, hard water is a dietary source of calcium and magnesium.\n- **Option B:** Skin discolouration is associated with excessive iron, manganese, or silver (argyria), not hardness.\n\nTherefore, the correct answer is **Option D (increased laundry expenses)**.",
+        "images": []
       }
     },
     "ce:2007:q16": {
@@ -860,8 +862,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Bitumen Characterization Tests: Consistency and Flow Resistance",
+        "markdown": "### Concept & Governing Principle\nBitumen is a viscoelastic thermoplastic material whose flow behaviour depends on temperature and rate of loading. Different standard tests evaluate distinct mechanical and rheological properties.\n\n### Evaluation of Options\n- **Viscosity test (Option D):** Directly measures the **consistency and resistance to flow** of bitumen (in Poise or Pascal-seconds at standard temperatures such as $60^\\circ\\text{C}$ and $135^\\circ\\text{C}$). Viscosity grading (e.g., VG-10, VG-30 under IS 73) relies on this fundamental property.\n- **Ductility test (Option A):** Measures the tensile elongation (stretching ability) of bitumen before breaking, reflecting cohesion and adhesive stretch.\n- **Penetration test (Option B):** Measures the empirical hardness/softness of bitumen at $25^\\circ\\text{C}$ via the depth of needle penetration, rather than direct flow resistance.\n- **Softening point test (Option C):** Determines the temperature at which bitumen attains a specific degree of softening (Ring and Ball apparatus).\n\nTherefore, the correct answer is **Option D (Viscosity test)**.",
+        "images": []
       }
     },
     "ce:2007:q19": {
@@ -1241,8 +1244,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Velocity Potential and Stream Function via Cauchy-Riemann Equations",
+        "markdown": "### Concept & Governing Principle\nFor a two-dimensional, steady, incompressible, irrotational flow, both the velocity potential $\\phi(x, y)$ and the stream function $\\psi(x, y)$ exist and satisfy the Cauchy-Riemann equations.\n\n### Given Data\n- Velocity potential: $\\phi = x^2 - y^2$\n- Boundary condition: $\\psi = 0$ at $(x, y) = (0, 0)$\n\n### Step-by-Step Derivation\nUsing the velocity relations $u = -\\frac{\\partial \\phi}{\\partial x} = -\\frac{\\partial \\psi}{\\partial y}$ and $v = -\\frac{\\partial \\phi}{\\partial y} = \\frac{\\partial \\psi}{\\partial x}$ (note that the opposite sign convention $u = \\frac{\\partial \\phi}{\\partial x} = \\frac{\\partial \\psi}{\\partial y}$ and $v = \\frac{\\partial \\phi}{\\partial y} = -\\frac{\\partial \\psi}{\\partial x}$ gives the exact same relation between $\\phi$ and $\\psi$):\n1. Compute the partial derivatives of $\\phi$:\n$$\\frac{\\partial \\psi}{\\partial y} = \\frac{\\partial \\phi}{\\partial x} = 2x$$\n$$\\frac{\\partial \\psi}{\\partial x} = -\\frac{\\partial \\phi}{\\partial y} = -(-2y) = 2y$$\n2. Integrate $\\frac{\\partial \\psi}{\\partial y} = 2x$ with respect to $y$:\n$$\\psi(x, y) = 2xy + f(x)$$\n3. Differentiate with respect to $x$ and equate to $\\frac{\\partial \\psi}{\\partial x} = 2y$:\n$$2y + f'(x) = 2y \\implies f'(x) = 0 \\implies f(x) = C$$\n4. Apply the condition $\\psi = 0$ at $x = 0, y = 0$:\n$$0 = 2(0)(0) + C \\implies C = 0$$\nHence:\n$$\\psi = 2xy$$\n\nTherefore, the correct answer is **Option A (2xy)**.",
+        "images": []
       }
     },
     "ce:2007:q27": {
@@ -1361,7 +1365,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "A",
+        "answer": "C",
         "tolerance": null,
         "source": "official_key"
       },
@@ -1382,8 +1386,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Traffic Engineering — Spot Speed Statistics (Coefficient of Variation)",
+        "markdown": "### Concept & Governing Principle\nThe **Coefficient of Variation ($\\text{CV}$)** is a dimensionless measure of relative dispersion of a dataset, defined as the ratio of the standard deviation ($\\sigma$) to the arithmetic mean ($\\mu$):\n$$\\text{CV} = \\frac{\\sigma}{\\mu}$$\n\n### Given Data\n- Standard deviation of spot speed, $\\sigma = 8.8\\text{ kmph}$\n- Mean spot speed, $\\mu = 33\\text{ kmph}$\n\n### Step-by-Step Calculation\n$$\\text{CV} = \\frac{8.8}{33} = \\frac{8.8 \\div 1.1}{33 \\div 1.1} = \\frac{8}{30} = \\frac{4}{15} = 0.2666\\ldots \\approx 0.2666$$\n\n### Option Evaluation\n- **Option C ($0.2666$):** Matches $\\frac{8.8}{33} = 0.2667$ rounded/truncated to 4 decimal places.\n- **Options A, B, D:** Do not match $\\sigma / \\mu$.\n\nTherefore, the correct answer is **Option C (0.2666)**.",
+        "images": []
       }
     },
     "ce:2007:q30": {
@@ -1475,8 +1480,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Axial Deformation and Static Equilibrium of Indeterminate Bars",
+        "markdown": "### Concept / Governing Principle\nWhen a rigid bar is suspended symmetrically by multiple axial rods and subjected to a symmetric vertical load, the system is statically indeterminate. Both **static equilibrium** and **geometric compatibility** (equal axial elongation in all rods) must be satisfied.\n\n### Given Data\n- Applied downward force: $P = 50\\text{ kN}$\n- Central rod: area $A_c = 3A$, length $L_c = L$\n- Each outer rod (2 rods): area $A_o = 2A$, length $L_o = 2L$\n- All rods are made of the same material (Young's modulus $E$ is identical).\n\n### Method & Equations\n1. **Vertical Equilibrium:**\n$$P_c + 2P_o = P$$\n2. **Compatibility of Deformation:**\n$$\\Delta_c = \\Delta_o \\implies \\frac{P_c L_c}{A_c E} = \\frac{P_o L_o}{A_o E}$$\n\n### Step-by-Step Derivation\nSubstitute the given geometric properties into the compatibility equation:\n$$\\frac{P_c L}{3AE} = \\frac{P_o (2L)}{2AE}$$\n$$\\frac{P_c}{3} = P_o \\implies P_c = 3P_o$$\n\nSubstitute $P_c = 3P_o$ into the vertical equilibrium equation:\n$$3P_o + 2P_o = 50\\text{ kN}$$\n$$5P_o = 50\\text{ kN} \\implies P_o = 10\\text{ kN}$$\n\nThen the force in the central rod is:\n$$P_c = 3 \\times 10\\text{ kN} = 30\\text{ kN}$$\n\n### Option Evaluation\n- **Option A (16.67 kN each):** Incorrect; assumes equal load sharing without accounting for axial stiffness $EA/L$.\n- **Option B (30 kN and 15 kN):** Incorrect; $30 + 2(15) = 60\\text{ kN} \\neq 50\\text{ kN}$.\n- **Option C (30 kN and 10 kN):** Correct; satisfies both equilibrium ($30 + 2\\times 10 = 50\\text{ kN}$) and compatibility.\n- **Option D (21.4 kN and 14.3 kN):** Incorrect; does not satisfy compatibility.\n\nTherefore, the correct answer is **Option C (30 kN and 10 kN)**.",
+        "images": []
       }
     },
     "ce:2007:q32": {
@@ -2240,8 +2246,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Geotechnical Laboratory Tests and Foundation Behavior",
+        "markdown": "### Concept / Governing Principle\nStandard geotechnical laboratory tests and pile foundation phenomena correspond to specific soil types or physical properties based on drainage, compressibility, and soil-structure interaction.\n\n### Given Data\n- **Group-I:** P (Constant head permeability test), Q (Consolidation test), R (Pycnometer test), S (Negative skin friction)\n- **Group-II:** 1 (Pile foundations), 2 (Specific gravity), 3 (Clay soil), 4 (Sand)\n\n### Step-by-Step Matching\n1. **P — Constant head permeability test $\\rightarrow$ 4 (Sand):** Coarse-grained soils such as sand have high permeability, allowing measurable steady discharge under a constant hydraulic head.\n2. **Q — Consolidation test $\\rightarrow$ 3 (Clay soil):** One-dimensional oedometer consolidation tests are performed on fine-grained cohesive soils (clays) to determine compressibility and consolidation parameters ($C_c, c_v$).\n3. **R — Pycnometer test $\\rightarrow$ 2 (Specific gravity):** A pycnometer is used to measure the specific gravity ($G_s$) of soil solids (and water content of coarse-grained soils).\n4. **S — Negative skin friction $\\rightarrow$ 1 (Pile foundations):** Negative skin friction (downdrag) develops on pile foundations when the surrounding compressible soil settles more than the pile.\n\n### Option Evaluation\n- **Option A (P-4 Q-3 R-2 S-1):** Matches all four pairs accurately.\n- **Option B, C, D:** Contain incorrect pairings (e.g., matching consolidation test with specific gravity or sand).\n\nTherefore, the correct answer is **Option A (P-4 Q-3 R-2 S-1)**.",
+        "images": []
       }
     },
     "ce:2007:q48": {
@@ -3053,8 +3060,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Highway Aggregate Testing and Properties",
+        "markdown": "### Concept / Governing Principle\nRoad aggregates are evaluated through standardized laboratory tests to ensure adequate strength, hardness, durability against weathering, and particle geometry for pavement construction.\n\n### Given Data\n- **TEST:** P (Crushing test), Q (Los Angeles abrasion test), R (Soundness test), S (Angularity test)\n- **PROPERTY:** 1 (Hardness), 2 (Weathering), 3 (Shape), 4 (Strength)\n\n### Step-by-Step Matching\n1. **P — Crushing test $\\rightarrow$ 4 (Strength):** The aggregate crushing value (ACV) test measures the resistance of aggregate to crushing under a gradually applied compressive load, indicating its **strength**.\n2. **Q — Los Angeles abrasion test $\\rightarrow$ 1 (Hardness):** The Los Angeles abrasion test measures resistance to surface wear and impact by steel balls in a rotating drum, indicating **hardness**.\n3. **R — Soundness test $\\rightarrow$ 2 (Weathering):** The soundness test (using sodium or magnesium sulfate solution) evaluates resistance to disintegration under repeated wetting/drying or freezing/thawing cycles, indicating resistance to **weathering**.\n4. **S — Angularity test $\\rightarrow$ 3 (Shape):** The angularity number test assesses the degree of angularity versus roundness of aggregates, which is a **shape** property.\n\n### Option Evaluation\n- **Option A, B, C:** Contain mismatched test-property pairs.\n- **Option D (P-4 Q-1 R-2 S-3):** Matches all four pairs accurately.\n\nTherefore, the correct answer is **Option D (P-4 Q-1 R-2 S-3)**.",
+        "images": []
       }
     },
     "ce:2007:q65": {

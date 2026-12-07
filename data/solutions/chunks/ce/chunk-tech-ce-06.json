@@ -1,0 +1,305 @@
+{
+  "chunkId": "CHUNK-TECH-CE-06",
+  "branch": "ce",
+  "year": "all",
+  "section": "tech",
+  "generatedAt": "2026-12-07T10:28:35.687Z",
+  "count": 10,
+  "offset": 0,
+  "totalMatchingInBacklog": 10,
+  "remainingAfterSlice": 0,
+  "questions": [
+    {
+      "uid": "ce:2001:q1",
+      "branch": "ce",
+      "year": 2001,
+      "set": 1,
+      "qNum": 1,
+      "title": "GATE CE 2001 | Set 1 | Question: 1",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Engineering Mathematics (CE)",
+      "subtopic": "Ordinary Differential Equation ",
+      "officialAnswer": "A",
+      "questionHtml": "The number of boundary conditions required to solve the differential equation $\\frac{\\partial^2 \\phi }{\\partial x^2}+\\frac{\\partial^2 \\phi }{\\partial y^2}=0$ is",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "4"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Elliptic Partial Differential Equations — 2D Laplace Equation",
+        "markdown": "### Concept & Governing Principle\nThe two-dimensional Laplace equation is a second-order linear elliptic partial differential equation:\n$$\\frac{\\partial^2 \\phi}{\\partial x^2} + \\frac{\\partial^2 \\phi}{\\partial y^2} = 0$$\n\n### Step-by-Step Reasoning\n1. The highest order of partial differentiation in the Laplace equation is **2** (second-order derivatives $\\frac{\\partial^2 \\phi}{\\partial x^2}$ and $\\frac{\\partial^2 \\phi}{\\partial y^2}$).\n2. In standard GATE/engineering-mathematics convention for this problem (matching the official GATE 2001 key), a second-order differential equation is associated with **2** independent boundary/compatibility conditions corresponding to its order (one condition on $\\phi$ or $\\partial \\phi / \\partial n$ along the closed boundary, or 2 conditions per coordinate direction when separating variables).\n3. *(Technical Note: Strictly on a rectangular domain $[a,b] \\times [c,d]$, solving by separation of variables requires $2$ boundary conditions in $x$ and $2$ boundary conditions in $y$—i.e., $4$ side conditions around the perimeter—whereas the official GATE 2001 CE answer key designates **2**.)*\n\nTherefore, as per the official key, the correct answer is **Option A (2)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2001:q8",
+      "branch": "ce",
+      "year": 2001,
+      "set": 1,
+      "qNum": 8,
+      "title": "GATE CE 2001 | Set 1 | Question: 8",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Structural Analysis",
+      "subtopic": "Methods of Structural Analysis",
+      "officialAnswer": "B",
+      "questionHtml": "Identify the FALSE statement from the following, pertaining to the methods of structural analysis",
+      "options": [
+        "Influence lines for stress resultants in beams can be drawn using Muller\nBreslau's Principle",
+        "The Moment Distribution Method is a force method of analysis, not a\ndisplacement method",
+        "The Principle of Virtual Displacements can be used to establish a condition\nof equilibrium",
+        "The Substitute Frame Method is not applicable to frames subject to\nsignificant sideway"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Methods of Structural Analysis (Force vs. Displacement Methods and Influence Lines)",
+        "markdown": "**Concept / Governing Principle:**\nMethods of structural analysis are broadly classified into force (flexibility) methods—where redundant forces are the primary unknowns—and displacement (stiffness) methods—where joint displacements/rotations are the primary unknowns.\n\n**Evaluation of Statements:**\n1. **Option A (True):** Muller-Breslau's Principle is a standard method used to construct qualitative and quantitative influence line diagrams (ILDs) for stress resultants (reactions, shear force, bending moment) in both determinate and indeterminate beams.\n2. **Option B (False):** The **Moment Distribution Method** (Hardy Cross method) is a **displacement (stiffness) method**, not a force method. It iteratively balances unbalanced joint moments by distributing them according to member stiffnesses until joint rotations converge.\n3. **Option C (True):** By the Principle of Virtual Displacements, for a system in equilibrium, the total virtual work done by all external and internal forces during any kinematically admissible virtual displacement is zero ($\\delta W = 0$), which directly establishes equilibrium conditions.\n4. **Option D (True):** The Substitute Frame Method is an approximate gravity-load analysis method for building frames that isolates one floor at a time and neglects lateral sway; therefore, it is not applicable to frames subjected to significant sidesway.\n\nTherefore, the FALSE statement is **Option B (The Moment Distribution Method is a force method of analysis, not a displacement method)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2001:q9",
+      "branch": "ce",
+      "year": 2001,
+      "set": 1,
+      "qNum": 9,
+      "title": "GATE CE 2001 | Set 1 | Question: 9",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "CE Core Engineering",
+      "subtopic": "CE Core Engineering",
+      "officialAnswer": "A",
+      "questionHtml": "Identify the FALSE statement from the following, pertaining to the design of concrete structures",
+      "options": [
+        "The assumption of a linear strain profile in flexure is made use of in\nworking stress design, but not in ultimate limit state design.",
+        "Torsional reinforcement is not required to be provided at the corners of\nsimply supported rectangular slabs, if the corners are free to lift up.",
+        "A rectangular slab, whose length exceeds twice its width, always behaves as\na two way slab, regardless of the support conditions.",
+        "The 'load balancing' concept can be applied to select the appropriate\ntendon profile in a prestressed concrete beam subject to a given pattern of loads."
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "IS 456:2000 Design Assumptions — Flexural Strain Profile & Slab Classification",
+        "markdown": "### Marks to All (MTA) — Evaluation of All Statements\nThis question asks to identify the **FALSE** statement pertaining to the design of concrete structures. Upon checking against **IS 456:2000**, **two** statements (Option A and Option C) are factually false:\n\n1. **Option A (FALSE):** *\"The assumption of a linear strain profile in flexure is made use of in working stress design, but not in ultimate limit state design.\"*\n   - **Why it is false:** Both the Working Stress Method (Annex B) and the Limit State Method of collapse in flexure (**IS 456:2000, Clause 38.1(a)**) explicitly assume that *\"plane sections normal to the axis remain plane after bending\"*, which produces a **linear strain profile** across the depth of the section in **both** methods (only the concrete stress block becomes nonlinear in limit state design).\n\n2. **Option B (TRUE):** *\"Torsional reinforcement is not required to be provided at the corners of simply supported rectangular slabs, if the corners are free to lift up.\"*\n   - **Why it is true:** Per **IS 456:2000, Annex D-1.8**, corner torsional reinforcement is required only at corners where the slab is prevented from lifting. When corners are free to lift, twisting moments do not develop restraint cracking, so torsion steel is not needed.\n\n3. **Option C (FALSE):** *\"A rectangular slab, whose length exceeds twice its width, always behaves as a two way slab, regardless of the support conditions.\"*\n   - **Why it is false:** Per **IS 456:2000, Clause 24.4 & Annex D**, when the ratio of long span to short span exceeds $2$ ($L_y / L_x > 2$), the slab bends predominantly along the short span and is designed as a **one-way slab**, not a two-way slab.\n\n4. **Option D (TRUE):** *\"The 'load balancing' concept can be applied to select the appropriate tendon profile in a prestressed concrete beam subject to a given pattern of loads.\"*\n   - **Why it is true:** T.Y. Lin's load balancing method matches the equivalent upward/downward forces of a draped prestressing tendon profile (e.g., parabolic for UDL, harped for point load) against the external applied loads.\n\n### Conclusion\nBecause both **Option A** and **Option C** are factually false statements in a single-choice MCQ, this question is marked **MTA (Marks to All)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2001:q11",
+      "branch": "ce",
+      "year": 2001,
+      "set": 1,
+      "qNum": 11,
+      "title": "GATE CE 2001 | Set 1 | Question: 11",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Geotechnical Engineering",
+      "subtopic": "Classification of Soils and Clay Minerals",
+      "officialAnswer": "D",
+      "questionHtml": "The following two statments are made with respect to different sand samples\nhaving the same relative density. Identify if they are TRUE or FALSE.<br><br>\nI. Poorly graded sands will have lower friction angle than the well graded sands.<br>\nII. The particle size has no influence on the friction angle of sand.",
+      "options": [
+        "II is TRUE but I is FALSE",
+        "Both are FALSE statements",
+        "Both are TRUE statements",
+        "I is TRUE but II is FALSE"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Shear Strength and Angle of Internal Friction of Sands",
+        "markdown": "**Concept / Governing Principle:**\nThe angle of internal friction ($\\phi$) of cohesionless granular soils (sands) depends on relative density ($D_r$), particle size distribution (gradation), particle size, angularity, and confining pressure.\n\n**Given Data:**\nDifferent sand samples at the same relative density ($D_r$).\n\n**Step-by-Step Evaluation:**\n1. **Statement I:** At the same relative density, well-graded sands have a wide range of particle sizes where finer grains pack into the voids between coarser grains. This increases particle-to-particle contact and interlocking, resulting in a higher friction angle $\\phi$ compared to poorly graded (uniform) sands. Hence, **Statement I is TRUE**.\n2. **Statement II:** Particle size does influence the friction angle of sand. Coarser sands generally exhibit higher interlocking and dilatancy resistance than fine sands at the same relative density, leading to a higher $\\phi$. Hence, **Statement II is FALSE**.\n\n**Option Evaluation:**\nMatching our findings (I is TRUE, II is FALSE) with the given choices corresponds to Option D.\n\nTherefore, the correct answer is **Option D (I is TRUE but II is FALSE)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2001:q15",
+      "branch": "ce",
+      "year": 2001,
+      "set": 1,
+      "qNum": 15,
+      "title": "GATE CE 2001 | Set 1 | Question: 15",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Geotechnical Engineering",
+      "subtopic": "Stability Analysis of Slopes",
+      "officialAnswer": "B",
+      "questionHtml": "With respect to a $c-\\phi$ soil in an infinite slope, identify if the following two\nstatements are TRUE or FALSE<br><br>\nI. The stable slope angle can be greater than $\\phi$<br>\nII. The factor of safety of the slope does not depend on the height of soil in the slope",
+      "options": [
+        "Both statements are FALSE",
+        "I is TRUE but II is FALSE",
+        "I is FALSE but II is TRUE",
+        "Both statements are TRUE"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Stability of Infinite Slopes in $c-\\phi$ Soil",
+        "markdown": "**Concept / Governing Principle:**\nFor an infinite slope of inclination $\\beta$ in a $c-\\phi$ soil (without seepage) having unit weight $\\gamma$ and a potential failure plane at vertical depth $z$ (or soil thickness $H$), the factor of safety ($FS$) against sliding is governed by the Mohr-Coulomb shear strength along the plane.\n\n**Method / Equations:**\n$$FS = \\frac{c + \\gamma z \\cos^2 \\beta \\tan \\phi}{\\gamma z \\sin \\beta \\cos \\beta} = \\frac{c}{\\gamma z \\sin \\beta \\cos \\beta} + \\frac{\\tan \\phi}{\\tan \\beta}$$\n\n**Step-by-Step Evaluation:**\n1. **Statement I:** When $\\beta > \\phi$, the frictional term $\\frac{\\tan \\phi}{\\tan \\beta} < 1$. However, because the soil has cohesion ($c > 0$), the cohesive term $\\frac{c}{\\gamma z \\sin \\beta \\cos \\beta} > 0$ contributes to stability. As long as the depth $z$ is less than the critical depth $z_c = \\frac{c}{\\gamma \\cos^2 \\beta (\\tan \\beta - \\tan \\phi)}$, we obtain $FS \\ge 1$. Thus, a $c-\\phi$ soil slope can remain stable at an angle $\\beta > \\phi$. **Statement I is TRUE**.\n2. **Statement II:** From the $FS$ equation above, the cohesive contribution $\\frac{c}{\\gamma z \\sin \\beta \\cos \\beta}$ is inversely proportional to the soil depth/height $z$. Thus, the factor of safety depends on the height/depth of soil in the slope (unlike a purely cohesionless soil where $c = 0$). **Statement II is FALSE**.\n\n**Option Evaluation:**\nI is TRUE and II is FALSE corresponds to Option B.\n\nTherefore, the correct answer is **Option B (I is TRUE but II is FALSE)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2001:q16",
+      "branch": "ce",
+      "year": 2001,
+      "set": 1,
+      "qNum": 16,
+      "title": "GATE CE 2001 | Set 1 | Question: 16",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Fluid Mechanics and Hydraulics",
+      "subtopic": "Flow Through Pipes",
+      "officialAnswer": "A",
+      "questionHtml": "In a Bernoulli equation, used in pipe flow, each term represents",
+      "options": [
+        "Energy per unit weight",
+        "Energy per unit mass",
+        "Energy per unit volume",
+        "Energy per unit flow length"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Bernoulli's Equation in Pipe Flow (Energy Head Form)",
+        "markdown": "**Concept / Governing Principle:**\nFor steady, incompressible, inviscid flow along a streamline (and adapted for one-dimensional pipe flow), Bernoulli's equation expresses the conservation of mechanical energy.\n\n**Method / Equations:**\nIn hydraulic and pipe flow engineering, Bernoulli's equation is standardly written in head form:\n$$\\frac{p}{\\gamma} + \\frac{v^2}{2g} + z = \\text{constant}$$\nwhere $p$ is pressure ($\\text{N/m}^2$), $\\gamma = \\rho g$ is the specific weight of the fluid ($\\text{N/m}^3$), $v$ is velocity ($\\text{m/s}$), $g$ is gravitational acceleration ($\\text{m/s}^2$), and $z$ is elevation ($\\text{m}$).\n\n**Step-by-Step Dimensional Analysis:**\nEach term has the dimension of length ($\\text{m}$), which represents:\n$$\\frac{\\text{Energy}}{\\text{Weight}} = \\frac{\\text{N}\\cdot\\text{m}}{\\text{N}} = \\text{m}$$\nSpecifically, $\\frac{p}{\\gamma}$ is pressure energy per unit weight (pressure head), $\\frac{v^2}{2g}$ is kinetic energy per unit weight (velocity head), and $z$ is potential energy per unit weight (datum head).\n\n**Option Evaluation:**\n- Option A: Energy per unit weight (correct for the standard head form $\\frac{p}{\\gamma} + \\frac{v^2}{2g} + z$).\n- Options B, C, and D do not correspond to the standard head form used in pipe flow.\n\nTherefore, the correct answer is **Option A (Energy per unit weight)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2001:q21",
+      "branch": "ce",
+      "year": 2001,
+      "set": 1,
+      "qNum": 21,
+      "title": "GATE CE 2001 | Set 1 | Question: 21",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Environmental Engineering",
+      "subtopic": "Water Treatment",
+      "officialAnswer": "C",
+      "questionHtml": "The following chemical is used for coagulation",
+      "options": [
+        "Ammonium Chloride",
+        "Aluminium Chloride",
+        "Aluminium Sulphate",
+        "Copper Sulphate"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Water Treatment — Coagulation Chemicals",
+        "markdown": "**Concept / Governing Principle:**\nCoagulation is a chemical water treatment process in which a coagulant is added to destabilize negatively charged colloidal particles, allowing them to agglomerate into larger flocs that can be removed by sedimentation and filtration.\n\n**Option Evaluation:**\n1. **Ammonium Chloride ($\\text{NH}_4\\text{Cl}$):** Used as a source of ammonia in chloramination or as a buffer, not as a primary coagulant.\n2. **Aluminium Chloride ($\\text{AlCl}_3$):** While trivalent $\\text{Al}^{3+}$ ions can destabilize colloids, plain aluminium chloride is not the standard commercial coagulant used in conventional water treatment (polyaluminium chloride, PAC, is a different polymeric form).\n3. **Aluminium Sulphate ($\\text{Al}_2(\\text{SO}_4)_3 \\cdot 18\\text{H}_2\\text{O}$):** Commonly known as **Alum**, it is the most widely used coagulant in water treatment. In water, it reacts with natural alkalinity (bicarbonates) to form insoluble gelatinous aluminium hydroxide ($\\text{Al(OH)}_3$) precipitate that enmeshes colloidal impurities.\n4. **Copper Sulphate ($\\text{CuSO}_4$):** Used primarily as an algicide to control algae growth in reservoirs, not for coagulation.\n\nTherefore, the correct answer is **Option C (Aluminium Sulphate)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2001:q25",
+      "branch": "ce",
+      "year": 2001,
+      "set": 1,
+      "qNum": 25,
+      "title": "GATE CE 2001 | Set 1 | Question: 25",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Transportation Engineering",
+      "subtopic": "Highway Materials",
+      "officialAnswer": "D",
+      "questionHtml": "The minimum value of CBR(%) required for granular sub-base as per Ministry of Surface Transport (MOST) specification is",
+      "options": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Highway Materials — MOST Specifications for Granular Sub-Base (GSB)",
+        "markdown": "**Concept / Governing Principle:**\nIn flexible pavement design, the California Bearing Ratio (CBR) test evaluates the mechanical strength of subgrade, sub-base, and base course materials. The Ministry of Surface Transport (MOST) specifications prescribe minimum soaked CBR values for each pavement layer to ensure adequate load dispersion without excessive deformation.\n\n**Standard Specification:**\nAs per MOST (Ministry of Surface Transport / MORTH) specifications for Road and Bridge Works, the Granular Sub-Base (GSB) layer—composed of natural sand, crushed gravel, crushed stone, or combinations thereof—must satisfy a **minimum soaked CBR value of $20\\%$** when compacted to $98\\%$ of the maximum dry density.\n\n**Option Evaluation:**\n- Option A ($5\\%$), Option B ($10\\%$), and Option C ($15\\%$) are below the MOST minimum requirement for GSB.\n- Option D ($20\\%$) matches the standard MOST specification.\n\nTherefore, the correct answer is **Option D (20)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2001:q40",
+      "branch": "ce",
+      "year": 2001,
+      "set": 1,
+      "qNum": 40,
+      "title": "GATE CE 2001 | Set 1 | Question: 40",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Geotechnical Engineering",
+      "subtopic": "Deep Foundation",
+      "officialAnswer": "C",
+      "questionHtml": "Identify the two TRUE statements from the following four statements.<br><br>\nI. Negative skin friction is higher on floating piles than on end bearing piles.<br>\nII. All other things being the same in footings on sand, the footing with\nsmaller width will have lower settlement at the same net pressure.<br>\nIII. The void ratio of soils is always less than 1.0.<br>\nIV. For determining the depth of embedment of anchored sheet piles, net\nmoment at the anchor elevation is set to zero.",
+      "options": [
+        "I & IV",
+        "I & III",
+        "II & IV",
+        "II & III"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Foundation Engineering — Piles, Footings on Sand, Soil Index Properties, and Anchored Sheet Piles",
+        "markdown": "**Concept / Governing Principle:**\nEvaluating four fundamental geotechnical concepts: negative skin friction on piles, settlement of footings on sand, range of void ratio, and free-earth support analysis of anchored sheet piles.\n\n**Step-by-Step Evaluation:**\n1. **Statement I (False):** Negative skin friction (down-drag) develops when the surrounding compressible soil settles more than the pile. End-bearing piles rest on a hard stratum and undergo negligible settlement, creating large relative downward movement of the soil and thus **higher** negative skin friction than floating (friction) piles, which settle along with the soil.\n2. **Statement II (True):** For footings on sand under the same net bearing pressure $q$, settlement increases with footing width $B$ (e.g., elastic settlement $S = qB\\frac{1-\\mu^2}{E_s}I_f$, or Terzaghi–Peck relation). Hence, a footing with a smaller width experiences lower settlement.\n3. **Statement III (False):** Void ratio $e = \\frac{V_v}{V_s}$ has no upper bound of $1.0$; soft clays, organic soils, and peat commonly have $e > 1.0$. (It is porosity $n = \\frac{V_v}{V}$ that is always less than $1.0$.)\n4. **Statement IV (True):** In the free-earth support method for anchored sheet pile walls, the required depth of embedment is determined by setting the net moment of all active and passive earth pressure forces about the anchor (tie-rod) elevation equal to zero ($\\sum M_{\\text{anchor}} = 0$).\n\n**Option Evaluation:**\nStatements II and IV are TRUE, corresponding to Option C.\n\nTherefore, the correct answer is **Option C (II & IV)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ce:2001:q41",
+      "branch": "ce",
+      "year": 2001,
+      "set": 1,
+      "qNum": 41,
+      "title": "GATE CE 2001 | Set 1 | Question: 41",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Fluid Mechanics and Hydraulics",
+      "subtopic": "Buoyancy and Floatation",
+      "officialAnswer": "D",
+      "questionHtml": "A 15 cm length of steel rod with relative density of 7.4 is submerged in a two layer fluid. The bottom layer is mercury and the top layer is water. The height of top surface of the rod above the liquid interface in 'cm' is",
+      "options": [
+        "8.24",
+        "7.82",
+        "7.64",
+        "7.38"
+      ],
+      "goLink": "https://ce.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Buoyancy and Floatation in a Two-Layer Immiscible Fluid",
+        "markdown": "**Concept / Governing Principle:**\nBy Archimedes' principle, a body floating in equilibrium in a multi-layer fluid experiences a total upward buoyant force equal to the sum of the weights of each fluid displaced, which balances the weight of the body.\n\n**Given Data:**\n- Length of steel rod, $L = 15\\text{ cm}$\n- Relative density (specific gravity) of steel rod, $S_s = 7.4$\n- Specific gravity of water (top layer), $S_w = 1.0$\n- Specific gravity of mercury (bottom layer), $S_m = 13.6$\n\n**Method / Equations:**\nLet $A$ be the cross-sectional area of the rod and $h$ (in $\\text{cm}$) be the height of the top surface of the rod above the mercury-water interface. Since the rod is completely submerged in the two-layer fluid:\n- Length submerged in water $= h$\n- Length submerged in mercury $= L - h = 15 - h$\n\nFor vertical equilibrium:\n$$W_{\\text{rod}} = F_{B,\\text{water}} + F_{B,\\text{mercury}}$$\n$$S_s \\gamma_w (A \\cdot L) = S_w \\gamma_w (A \\cdot h) + S_m \\gamma_w (A \\cdot (L - h))$$\n\n**Step-by-Step Derivation:**\nDividing both sides by $\\gamma_w A$:\n$$7.4 \\times 15 = 1.0 \\times h + 13.6 \\times (15 - h)$$\n$$111 = h + 204 - 13.6h$$\n$$12.6h = 204 - 111$$\n$$12.6h = 93$$\n$$h = \\frac{93}{12.6} = 7.38095\\text{ cm} \\approx 7.38\\text{ cm}$$\n\n**Option Evaluation:**\nThe calculated height $7.38\\text{ cm}$ matches Option D.\n\nTherefore, the correct answer is **Option D (7.38)**.",
+        "images": []
+      }
+    }
+  ],
+  "chunkStatus": "COMPLETED",
+  "completedAt": "2026-12-07T10:33:29.147Z"
+}

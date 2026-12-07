@@ -365,8 +365,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Classification of Prestress Losses in Prestressed Concrete",
+        "markdown": "### Concept / Governing Principle\nIn prestressed concrete members (as per IS 1343), losses of prestress are categorized into **immediate (short-term) losses**—occurring during tensioning and transfer—and **time-dependent (long-term) losses**—occurring gradually over the service life of the member.\n\n### Classification of Losses\n1. **Immediate (Short-term) losses:**\n   - **Elastic shortening of concrete:** Occurs immediately upon transfer of prestress to the concrete.\n   - **Friction (curvature and wobble):** Occurs during post-tensioning as tendons slide against the duct.\n   - **Anchorage slip:** Occurs immediately when wedges/anchors seat during transfer in post-tensioned members.\n\n2. **Time-dependent (Long-term) losses:**\n   - **Shrinkage of concrete**\n   - **Creep of concrete**\n   - **Relaxation of steel strands:** Gradual decrease in tensile stress in high-tensile steel held at constant strain over time.\n\n### Option Evaluation\n- **Option A (Loss due to elastic shortening):** Immediate loss.\n- **Option B (Loss due to friction):** Immediate loss.\n- **Option C (Loss due to relaxation of strands):** Long-term (time-dependent) loss.\n- **Option D (Loss due to anchorage slip):** Immediate loss.\n\nTherefore, the correct answer is **Option C (Loss due to relaxation of strands)**.",
+        "images": []
       }
     },
     "ce:2012:q9": {
@@ -410,8 +411,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Failure Modes of Bolted Steel Plates (IS 800:2007)",
+        "markdown": "### Concept / Governing Principle\nUnder **IS 800:2007**, a steel plate with bolted connections subjected to axial **tension** can fail in three primary modes:\n1. **Yielding of gross section:** $T_{dg} = \\frac{A_g f_y}{\\gamma_{m0}}$\n2. **Rupture of critical (net) section:** $T_{dn} = \\frac{0.9 A_n f_u}{\\gamma_{m1}}$, where $A_n$ is the net cross-sectional area after deducting bolt holes.\n3. **Block shear failure** at the end connection.\n\n### Step-by-Step Reasoning\n- When a bolted plate is pulled in **tension**, the presence of bolt holes reduces the effective cross-sectional area to $A_n$ and creates stress concentrations around the holes. Consequently, fracture (rupture) can occur across the net section before the gross section yields.\n- In contrast, under **compression**, bolts fill the holes and transmit bearing/compressive stresses across the section, so gross section yielding and local/flexural buckling govern rather than net section rupture.\n\n### Option Evaluation\n- **Option A (tension):** Correct; net section rupture is a primary limit state for bolted tension members.\n- **Options B (compression), C (flexure), D (shear):** Net section rupture is not the governing failure mode for plates under these actions in the same manner.\n\nTherefore, the correct answer is **Option A (tension)**.",
+        "images": []
       }
     },
     "ce:2012:q10": {
@@ -635,8 +637,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Rankine's Passive Earth Pressure Theory & Principal Stress Orientation",
+        "markdown": "**Concept / Governing Principle:**\nWhen a smooth, vertical retaining wall moves *into* a cohesionless, dry granular backfill with a horizontal top surface, the soil is compressed horizontally until it reaches the **passive failure state** (Rankine's passive earth pressure condition).\n\n**Given Data:**\n- Wall: Smooth (wall friction $\\delta = 0$) and vertical.\n- Wall movement: Towards the backfill (from initial position to final position on the right, as shown in the figure).\n- Backfill: Dry, homogeneous, isotropic, cohesionless ($c = 0$), with a horizontal top surface.\n\n**Step-by-Step Analysis:**\n1. Because the wall is smooth ($\\delta = 0$) and the backfill surface is horizontal, there are no shear stresses acting on the vertical wall face or on horizontal planes within the backfill ($\\tau_{vh} = 0$).\n2. Planes with zero shear stress are **principal planes**. Therefore, the vertical stress ($\\sigma_v$) and horizontal stress ($\\sigma_h$) are principal stresses.\n3. As the wall moves into the backfill, the horizontal stress increases while the vertical overburden stress $\\sigma_v = \\gamma z$ remains constant, until passive failure occurs:\n$$\\sigma_h = K_p \\sigma_v = \\left(\\frac{1 + \\sin\\phi}{1 - \\sin\\phi}\\right) \\sigma_v$$\n4. Since $K_p > 1$ for any soil with $\\phi > 0$, we have $\\sigma_h > \\sigma_v$. Thus, the **major principal stress** ($\\sigma_1$) is $\\sigma_h$, which acts horizontally—i.e., **normal to the wall face**.\n\n**Option Evaluation:**\n- **Option A** & **C** & **D** are incorrect because zero wall friction prevents shear stress along the wall, so the principal stresses cannot be parallel or oblique to the wall face.\n- **Option B** correctly identifies that the major principal stress is normal to the wall face.\n\nTherefore, the correct answer is **Option B (normal to the wall face)**.",
+        "images": []
       }
     },
     "ce:2012:q15": {
@@ -860,8 +863,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Actual vs. Potential Evapotranspiration",
+        "markdown": "**Concept / Governing Principle:**\n- **Potential Evapotranspiration (PET)** is the maximum rate of evapotranspiration that would occur from a well-watered, fully vegetated surface under given meteorological conditions (no moisture limitation).\n- **Actual Evapotranspiration (AET)** is the real rate of evapotranspiration occurring under existing soil moisture conditions.\n\n**Mathematical Relationship:**\n1. Under unlimited moisture supply (field capacity or higher), $\\text{AET}$ reaches its upper limit equal to $\\text{PET}$:\n$$\\text{AET} \\le \\text{PET} \\implies \\frac{\\text{AET}}{\\text{PET}} \\le 1.0$$\n2. Under completely dry soil conditions (at or below the permanent wilting point), evapotranspiration ceases, giving the lower bound:\n$$\\text{AET} \\ge 0 \\implies \\frac{\\text{AET}}{\\text{PET}} \\ge 0.0$$\n\n**Conclusion:**\nCombining both bounds, the ratio $\\frac{\\text{AET}}{\\text{PET}}$ always lies in the range **$0.0$ to $1.0$**.\n\nTherefore, the correct answer is **Option C (0.0 to 1.0)**.",
+        "images": []
       }
     },
     "ce:2012:q20": {
@@ -905,8 +909,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Chemical Oxygen Demand (COD) Test — Dichromate Reflux & Back-Titration",
+        "markdown": "**Concept / Governing Principle:**\nThe Chemical Oxygen Demand (COD) test measures the oxygen equivalent of organic matter susceptible to oxidation by a strong chemical oxidant in an acidic medium.\n\n**Role of Reagents in the COD Test:**\n- **Potassium dichromate ($\\text{K}_2\\text{Cr}_2\\text{O}_7$):** The strong oxidizing agent added in a known excess amount to oxidize organic matter.\n- **Sulphuric acid ($\\text{H}_2\\text{SO}_4$):** Provides the strongly acidic medium required for the oxidation reaction.\n- **Silver sulphate ($\\text{Ag}_2\\text{SO}_4$):** Acts as a catalyst to promote the oxidation of straight-chain aliphatic compounds.\n- **Mercuric sulphate ($\\text{HgSO}_4$):** Complexes chloride ions ($\\text{Cl}^-$) to prevent interference from chloride oxidation.\n\n**Titration Step:**\nAfter digestion (refluxing), the **un-reacted (excess) potassium dichromate** is determined by back-titrating the cooled sample against a standard solution of **Ferrous Ammonium Sulphate (FAS)** using ferroin as the indicator:\n$$\\text{Cr}_2\\text{O}_7^{2-} + 6\\text{Fe}^{2+} + 14\\text{H}^+ \\rightarrow 2\\text{Cr}^{3+} + 6\\text{Fe}^{3+} + 7\\text{H}_2\\text{O}$$\nThe difference between the initial $\\text{K}_2\\text{Cr}_2\\text{O}_7$ added and the un-reacted $\\text{K}_2\\text{Cr}_2\\text{O}_7$ gives the amount consumed by organic matter, and hence the COD.\n\nTherefore, the correct answer is **Option B (potassium dichromate)**.",
+        "images": []
       }
     },
     "ce:2012:q21": {
@@ -1085,8 +1090,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Pavement Evaluation & Road Roughness Measurement",
+        "markdown": "**Concept / Governing Principle:**\nPavement evaluation involves functional evaluation (riding quality/roughness) and structural evaluation (deflection/strength), each using specialized instruments.\n\n**Instrument Evaluation:**\n- **Bump integrator (Option B):** A towed fifth-wheel device (or car-mounted integrator) used to measure longitudinal pavement unevenness/roughness in terms of the **Unevenness Index (UI)** (expressed in $\\text{mm/km}$ or $\\text{m/km}$).\n- **Benkelman beam (Option A):** Measures the elastic rebound deflection of flexible pavements under a standard wheel load for structural overlay design.\n- **Dynamic cone penetrometer (Option C):** Measures in-situ penetration resistance (correlated to CBR) of unbound subgrade and granular base layers.\n- **Falling weight deflectometer (Option D):** Applies an impulse load to measure the pavement deflection basin for back-calculating layer moduli (structural evaluation).\n\nTherefore, the correct answer is **Option B (Bump integrator)**.",
+        "images": []
       }
     },
     "ce:2012:q25": {
@@ -1535,8 +1541,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Analysis of Symmetric Two-Hinged Gabled Frame",
+        "markdown": "**Concept / Governing Principle:**\nA symmetric two-hinged frame $PQR$ with pinned supports at $P$ and $R$ (span $l$, apex height $h$) has a degree of static indeterminacy equal to $1$. Choosing the horizontal thrust $H$ at the hinges as the redundant reaction, the frame can be analyzed using **Castigliano's Second Theorem** (principle of least work).\n\n**Given Data:**\n- Span $PR = l$, symmetric members $PQ$ and $QR$ rigidly connected at $Q$ and hinged at $P$ and $R$.\n- Vertical point load $W$ suspended at apex $Q$.\n\n**Step-by-Step Derivation:**\n1. By symmetry, the vertical reactions at $P$ and $R$ are:\n$$V_P = V_R = \\frac{W}{2}$$\nand the inward horizontal reactions are $H_P = H_R = H$.\n2. Let $h$ be the vertical height of $Q$ above $PR$. At any section along member $PQ$ at horizontal distance $x$ ($0 \\le x \\le l/2$) from $P$, the vertical coordinate is $y = \\frac{2h}{l}x$. The bending moment is:\n$$M(x) = V_P x - H y = \\left(\\frac{W}{2} - \\frac{2h}{l}H\\right)x$$\n3. Neglecting axial deformation, the compatibility condition $\\frac{\\partial U}{\\partial H} = 0$ gives:\n$$2 \\int_{0}^{L_{PQ}} \\frac{M(x)}{EI} \\frac{\\partial M}{\\partial H}\\, ds = 0 \\implies \\int_{0}^{L_{PQ}} \\left(\\frac{W}{2} - \\frac{2h}{l}H\\right) x \\left(-\\frac{2h}{l}x\\right) ds = 0$$\n4. Since $x^2 \\ge 0$ everywhere along $PQ$, the constant factor must vanish:\n$$\\frac{W}{2} - \\frac{2h}{l}H = 0 \\implies H = \\frac{Wl}{4h}$$\n5. Substituting $H = \\frac{Wl}{4h}$ into the bending moment expression at $Q$ ($x = l/2$, $y = h$):\n$$M_Q = \\frac{W}{2}\\left(\\frac{l}{2}\\right) - H \\cdot h = \\frac{Wl}{4} - \\left(\\frac{Wl}{4h}\\right)h = 0$$\nIn fact, the funicular polygon for a single point load at $Q$ coincides with the frame axes $PQ$ and $QR$, so the bending moment is **zero** throughout the frame (the load is carried purely by axial compression).\n\nTherefore, the correct answer is **Option D (zero)**.",
+        "images": []
       }
     },
     "ce:2012:q35": {
@@ -1805,8 +1812,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Hydrological Parameters and Measurement/Estimation Methods",
+        "markdown": "**Concept / Governing Principle:**\nStandard hydrological and meteorological parameters are measured or estimated using specific instruments and empirical/analytical methods.\n\n**Step-by-Step Matching (from the given table):**\n- **P. Streamflow velocity $\\rightarrow$ 4. Current meter:** A current meter (cup-type or propeller-type) measures the point velocity of flowing water in open channels/streams based on rotor revolutions per unit time.\n- **Q. Evapo-transpiration rate $\\rightarrow$ 2. Penman's method:** Penman's equation combines energy balance and mass transfer (aerodynamic) approaches to estimate potential evapotranspiration.\n- **R. Infiltration rate $\\rightarrow$ 3. Horton's method:** Horton's exponential decay equation $f_p = f_c + (f_0 - f_c)e^{-kt}$ models the infiltration capacity rate over time.\n- **S. Wind velocity $\\rightarrow$ 1. Anemometer:** An anemometer measures wind speed (typically cup anemometers at meteorological stations).\n\nThus, the correct matching is **P - 4, Q - 2, R - 3, S - 1**.\n\nTherefore, the correct answer is **Option C (P - 4, Q - 2, R - 3, S - 1)**.",
+        "images": []
       }
     },
     "ce:2012:q41": {

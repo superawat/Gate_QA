@@ -1346,8 +1346,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Operation Process Chart Symbols (Work Study)",
+        "markdown": "### Concept / Governing Principle\nAn Operation Process Chart (Outline Process Chart) gives a chronological sequence of all operations and inspections performed on components and sub-assemblies in a manufacturing process using standard ASME symbols.\n\n### Step-by-Step Analysis\nThe five standard ASME process chart symbols are:\n- **Circle ($O$)**: **Operation** — represents any step that intentionally changes the physical or chemical characteristics of an item, including **assembly** or disassembly.\n- **Square ($\\square$)**: **Inspection** — represents checking for quality or quantity.\n- **Arrow ($\\rightarrow$)**: **Transportation** — represents movement of material.\n- **D-shape ($D$)**: **Delay** — represents temporary waiting.\n- **Inverted triangle ($\\nabla$)**: **Storage** — represents controlled retention.\n\nSince an Operation Process Chart records only operations and inspections, an **assembly activity** is an operation and is represented by a circle (**O**).\n\n### Option Evaluation\n- Option A ($\\square$) represents Inspection.\n- Option C ($D$) represents Delay.\n- Option D (**O**) represents Operation/Assembly.\n\nTherefore, the correct answer is **Option D (O)**.",
+        "images": []
       }
     },
     "me:2005:q29": {
@@ -3311,8 +3312,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "CNC / NC Circular Interpolation G-Code Programming",
+        "markdown": "### Concept / Governing Principle\nIn NC/CNC part programming (ISO 6983):\n- `G01`: Linear interpolation.\n- `G02`: Circular interpolation in the **clockwise (CW)** direction.\n- `G03`: Circular interpolation in the **counter-clockwise (CCW)** direction.\n\n### Given Data\n- Start point: $P_1 = (5, 5)$\n- End point: $P_2 = (10, 10)$\n- Center of circular arc: $C = (10, 5)$\n\n### Step-by-Step Derivation\n1. Determine the radius vectors from the center $C(10, 5)$:\n   - To start point $P_1(5, 5)$: $\\vec{CP_1} = (5 - 10, 5 - 5) = (-5, 0)$, which has radius $R = 5$ and lies at $\\theta_1 = 180^\\circ$ (negative $x$-direction from $C$).\n   - To end point $P_2(10, 10)$: $\\vec{CP_2} = (10 - 10, 10 - 5) = (0, 5)$, which has radius $R = 5$ and lies at $\\theta_2 = 90^\\circ$ (positive $y$-direction from $C$).\n2. Determine the direction of motion:\n   - Moving from $\\theta_1 = 180^\\circ$ to $\\theta_2 = 90^\\circ$ around center $C$ is a rotation of $90^\\circ$ in the **clockwise** direction.\n   - Therefore, the preparatory function required is **`G02`**.\n3. Match the command format:\n   - Using the format `N010 G02 X_start Y_start X_end Y_end R<radius>`, substituting $P_1(5,5)$, $P_2(10,10)$, and $R = 5$ gives:\n     `N010 G02 X5 Y5 X10 Y10 R5`\n\n### Option Evaluation\nOption D correctly specifies clockwise circular interpolation (`G02`), start point `(5,5)`, end point `(10,10)`, and radius `R5`.\n\nTherefore, the correct answer is **Option D (N010 G02 X5 Y5 X10 Y10 R5)**.",
+        "images": []
       }
     },
     "me:2005:q70": {

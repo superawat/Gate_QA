@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:27.083Z",
+  "generatedAt": "2026-12-07T10:23:00.998Z",
   "shardKey": "ee-2007-s1",
   "yearSetKey": "ee-2007-s1",
   "yearSetIdentity": "ee:2007:set-1",
@@ -1106,8 +1106,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Stability of Forward Euler Numerical Integration",
+        "markdown": "**Concept / Governing Principle:**\nDiscretizing a linear differential equation using Forward Euler's method yields a discrete-time difference equation. The discrete-time solution is stable if and only if all poles of the difference equation lie strictly inside the unit circle ($|z| < 1$).\n\n**Given Data:**\n- Differential equation: $\\frac{dx}{dt} = \\frac{1 - x}{\\tau}$\n- Time step: $\\Delta T > 0$\n\n**Method / Equations:**\nForward Euler approximation:\n$$\\frac{x[n+1] - x[n]}{\\Delta T} = \\frac{1 - x[n]}{\\tau}$$\n\n**Step-by-Step Derivation:**\n1. Rearrange into standard discrete-time form:\n$$x[n+1] = x[n] + \\frac{\\Delta T}{\\tau}(1 - x[n]) = \\left(1 - \\frac{\\Delta T}{\\tau}\\right)x[n] + \\frac{\\Delta T}{\\tau}$$\n2. The characteristic root (pole) of this first-order difference equation is:\n$$z = 1 - \\frac{\\Delta T}{\\tau}$$\n3. For stability, we require $|z| < 1$:\n$$-1 < 1 - \\frac{\\Delta T}{\\tau} < 1$$\n4. Since $\\Delta T > 0$ and $\\tau > 0$, the right inequality $1 - \\frac{\\Delta T}{\\tau} < 1$ is automatically satisfied. The left inequality gives:\n$$1 - \\frac{\\Delta T}{\\tau} > -1 \\implies \\frac{\\Delta T}{\\tau} < 2 \\implies \\Delta T < 2\\tau$$\nThus, the maximum permissible value of $\\Delta T$ (stability limit) is $2\\tau$.\n\n**Option Evaluation:**\n- **Option D ($2\\tau$)** gives the exact stability limit.\n\nTherefore, the correct answer is **Option D ($2\\tau$)**.",
+        "images": []
       }
     },
     "ee:2007:q24": {
@@ -1919,8 +1920,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Cauchy's Residue Theorem in Complex Integration",
+        "markdown": "**Concept / Governing Principle:**\nBy Cauchy's Residue Theorem, the counterclockwise contour integral of a meromorphic function $f(z)$ around a simple closed contour $C$ equals $2\\pi i$ times the sum of residues at the poles of $f(z)$ enclosed inside $C$.\n\n**Given Data:**\n- Integral: $\\oint_C \\frac{dz}{1 + z^2}$\n- Contour $C$: $|z - i/2| = 1$ (circle centered at $z_0 = i/2$ with radius $R = 1$)\n\n**Method / Equations:**\n$$1 + z^2 = (z - i)(z + i)$$\n$$\\oint_C f(z)\\,dz = 2\\pi i \\sum_{\\text{poles inside } C} \\operatorname{Res}(f, z_k)$$\n\n**Step-by-Step Derivation:**\n1. Identify the simple poles at $z = i$ and $z = -i$.\n2. Check which poles lie inside $C$ ($|z - i/2| < 1$):\n   - For $z = i$: $|i - i/2| = |i/2| = 0.5 < 1$ (inside $C$).\n   - For $z = -i$: $|-i - i/2| = |-3i/2| = 1.5 > 1$ (outside $C$).\n3. Compute the residue at the enclosed pole $z = i$:\n$$\\operatorname{Res}_{z=i} \\frac{1}{(z - i)(z + i)} = \\left.\\frac{1}{z + i}\\right|_{z=i} = \\frac{1}{2i}$$\n4. Evaluate the contour integral:\n$$\\oint_C \\frac{dz}{1 + z^2} = 2\\pi i \\left(\\frac{1}{2i}\\right) = \\pi$$\n\n**Option Evaluation:**\n- **Option B ($\\pi$)** matches the result.\n\nTherefore, the correct answer is **Option B ($\\pi$)**.",
+        "images": []
       }
     },
     "ee:2007:q41": {
@@ -2012,8 +2014,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "V/f Control of Three-Phase Induction Motor (Constant Slip Frequency)",
+        "markdown": "**Concept / Governing Principle:**\nWhen stator resistance and rotational losses are neglected and the air-gap flux is maintained constant at its rated value ($V/f = \\text{constant}$), the electromagnetic torque of a three-phase induction motor in the normal operating region is directly proportional to the rotor slip frequency $f_{sl} = s \\cdot f$.\n\n**Given Data:**\n- Rated frequency: $f_{\\text{rated}} = 50\\text{ Hz}$\n- Rated slip: $s_{\\text{rated}} = 4\\% = 0.04$\n- Required starting torque: $T_{\\text{start}} = 2 T_{\\text{rated}}$ (at starting, $s_{\\text{start}} = 1$)\n\n**Method / Equations:**\n$$f_{sl,\\text{rated}} = s_{\\text{rated}} \\cdot f_{\\text{rated}}$$\n$$\\frac{T_{\\text{start}}}{T_{\\text{rated}}} = \\frac{f_{sl,\\text{start}}}{f_{sl,\\text{rated}}}, \\quad \\text{where } f_{sl,\\text{start}} = s_{\\text{start}} \\cdot f_{\\text{start}} = 1 \\cdot f_{\\text{start}}$$\n\n**Step-by-Step Derivation:**\n1. Calculate the rated slip frequency:\n$$f_{sl,\\text{rated}} = 0.04 \\times 50\\text{ Hz} = 2\\text{ Hz}$$\n2. For twice the rated torque at starting ($s = 1$), the required slip frequency (which equals the impressed stator frequency $f_{\\text{start}}$) is:\n$$\\frac{f_{\\text{start}}}{2\\text{ Hz}} = \\frac{2 T_{\\text{rated}}}{T_{\\text{rated}}} = 2 \\implies f_{\\text{start}} = 4\\text{ Hz}$$\n\n**Option Evaluation:**\n- **Option C ($4\\text{ Hz}$)** matches the required impressed voltage frequency.\n\nTherefore, the correct answer is **Option C ($4\\text{ Hz}$)**.",
+        "images": []
       }
     },
     "ee:2007:q43": {
@@ -2633,8 +2636,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Gram Determinant (Gramian) and Cauchy-Schwarz Inequality in Vector Spaces",
+        "markdown": "**Concept / Governing Principle**\nFor two vectors $x$ and $y$ in a 3-dimensional real inner product space, the $2 \\times 2$ matrix of inner products is the **Gram matrix** $G$, and its determinant is the **Gram determinant**:\n$$\\det(G) = \\det\\begin{bmatrix} \\langle x,x \\rangle & \\langle x,y \\rangle \\\\ \\langle y,x \\rangle & \\langle y,y \\rangle \\end{bmatrix}$$\nA set of vectors is linearly independent if and only if its Gram determinant is strictly positive.\n\n**Given Data**\n- Vectors $x, y \\in \\mathbb{R}^3$.\n- Dot product denoted by $\\langle x, y \\rangle$.\n\n**Step-by-Step Derivation**\nExpanding the $2 \\times 2$ determinant:\n$$\\det(G) = \\langle x,x \\rangle \\langle y,y \\rangle - \\langle x,y \\rangle \\langle y,x \\rangle = \\|x\\|^2 \\|y\\|^2 - \\langle x,y \\rangle^2$$\nUsing $\\langle x, y \\rangle = \\|x\\|\\|y\\|\\cos\\theta$, where $\\theta$ is the angle between $x$ and $y$:\n$$\\det(G) = \\|x\\|^2 \\|y\\|^2 (1 - \\cos^2\\theta) = \\|x\\|^2 \\|y\\|^2 \\sin^2\\theta = \\|x \\times y\\|^2 \\ge 0$$\n\n**Option Evaluation**\n- **Option (A):** Incorrect. When $x$ and $y$ are linearly independent, $\\theta \\neq 0, \\pi$ and $\\|x\\|, \\|y\\| > 0$, so $\\det(G) > 0$ (not zero).\n- **Option (B):** Correct. By the Cauchy-Schwarz inequality, $\\|x\\|^2\\|y\\|^2 - \\langle x,y \\rangle^2 > 0$ whenever $x$ and $y$ are linearly independent.\n- **Option (C):** Incorrect. If $x \\neq 0$ and $y = 2x$, both are non-zero, yet $\\theta = 0$ gives $\\det(G) = 0$.\n- **Option (D):** Incorrect. $\\det(G) = 0$ whenever $x$ and $y$ are collinear (linearly dependent), even if neither vector is zero.\n\nTherefore, the correct answer is **Option B (is positive when x and y are linearly independent)**.",
+        "images": []
       }
     },
     "ee:2007:q56": {
@@ -3281,7 +3285,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "A",
+        "answer": "C",
         "tolerance": null,
         "source": "official_key"
       },
@@ -3302,8 +3306,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Microprocessor Interrupt (INT) vs. Bus Request (BRQ) Sampling",
+        "markdown": "### Concept / Governing Principle\nA microprocessor polls asynchronous external signals at different boundaries depending on whether an instruction must complete atomically or whether the system bus can be yielded mid-instruction.\n\n### Step-by-Step Analysis\n1. **Interrupt (`INT`):** Redirects program control to an ISR. Because an instruction cannot be abandoned mid-execution without corrupting internal state, `INT` is sampled **after every instruction cycle**.\n2. **Bus Request (`BRQ` / `HOLD`):** Allows a DMA controller to take over the address/data buses. The CPU can float its buses between consecutive memory/I/O accesses without losing instruction state, so `BRQ` is sampled **after every machine cycle**.\n\nTherefore, the correct answer is **Option C (The INT pin is sampled after every instruction cycle, but the BRQ is sampled after every machine cycle)**.",
+        "images": []
       }
     },
     "ee:2007:q70": {
@@ -3923,8 +3928,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "2's Complement Arithmetic and Division by 2 (Arithmetic Right Shift)",
+        "markdown": "**Concept / Governing Principle**\nIn an 8-bit 2's complement representation, dividing a signed binary number by $2$ corresponds to an **arithmetic shift right (ASR)** by 1 bit, where each bit shifts one position to the right and the most significant bit (MSB, the sign bit) is preserved.\n\n**Given Data**\n- 8-bit register `Reg` $= 11010110_2$ (in 2's complement).\n\n**Step-by-Step Derivation**\n1. **Verify the decimal value of `Reg`:**\n   Since the MSB is $1$, the number is negative. Taking the 2's complement to find its magnitude:\n   $$\\text{1's complement of } 11010110_2 = 00101001_2$$\n   $$\\text{2's complement} = 00101001_2 + 1 = 00101010_2 = 32 + 8 + 2 = 42_{10}$$\n   Thus, `Reg` represents $-42_{10}$.\n\n2. **Divide by 2:**\n   $$\\frac{-42_{10}}{2} = -21_{10}$$\n\n3. **Convert $-21_{10}$ back to 8-bit 2's complement:**\n   $$+21_{10} = 00010101_2$$\n   $$\\text{1's complement} = 11101010_2$$\n   $$\\text{2's complement} = 11101010_2 + 1 = 11101011_2$$\n   Equivalently, shifting `11010110` right by 1 bit while retaining the sign bit $1$ at the MSB yields `11101011`.\n\n**Option Evaluation**\n- **Option (A):** `01101011` ($+107_{10}$, logical right shift, wrong sign).\n- **Option (B):** `10010101` ($-107_{10}$, incorrect).\n- **Option (C):** `11101001` ($-23_{10}$, incorrect).\n- **Option (D):** `11101011` ($-21_{10}$, exact match).\n\nTherefore, the correct answer is **Option D (11101011)**.",
+        "images": []
       }
     },
     "ee:2007:q83": {
@@ -3968,8 +3974,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Microprocessor Rotate Instructions and Arithmetic Shift Right Implementation",
+        "markdown": "**Concept / Governing Principle**\nFrom the given diagram:\n- **R1** (9-bit rotate right through carry `C`): `C` $\\to b_7$, $b_7 \\to b_6$, $\\dots$, $b_1 \\to b_0$, $b_0 \\to$ `C`.\n- **R2** (8-bit rotate right without carry): $b_0 \\to b_7$ and $b_0 \\to$ `C`, while $b_7 \\to b_6$, $\\dots$, $b_1 \\to b_0$.\n- **L1** (9-bit rotate left through carry `C`): `C` $\\to b_0$, $b_0 \\to b_1$, $\\dots$, $b_6 \\to b_7$, $b_7 \\to$ `C`.\n- **L2** (8-bit rotate left without carry): $b_7 \\to b_0$ and $b_7 \\to$ `C`, while $b_6 \\to b_7$, $\\dots$, $b_0 \\to b_1$.\n\nTo divide a 2's complement number $[b_7\\,b_6\\,b_5\\,b_4\\,b_3\\,b_2\\,b_1\\,b_0]$ by $2$, we must perform an arithmetic right shift to obtain $[b_7\\,b_7\\,b_6\\,b_5\\,b_4\\,b_3\\,b_2\\,b_1]$.\n\n**Step-by-Step Derivation**\nLet `Reg` $= [b_7\\,b_6\\,b_5\\,b_4\\,b_3\\,b_2\\,b_1\\,b_0]$ initially. Trace **Option A (`L2, R2, R1`)**:\n1. **Execute `L2`:**\n   `C` $\\leftarrow b_7$, and `Reg` $\\leftarrow [b_6\\,b_5\\,b_4\\,b_3\\,b_2\\,b_1\\,b_0\\,b_7]$.\n   (For `11010110`: `Reg` $= 10101101$, `C` $= 1$.)\n2. **Execute `R2`:**\n   The LSB (which is currently $b_7$) moves to both `C` and MSB, restoring `Reg` to $[b_7\\,b_6\\,b_5\\,b_4\\,b_3\\,b_2\\,b_1\\,b_0]$ while keeping `C` $= b_7$.\n   (For `11010110`: `Reg` $= 11010110$, `C` $= 1$.)\n3. **Execute `R1`:**\n   `C` ($= b_7$) shifts into the MSB, and all bits shift right by 1:\n   `Reg` $\\leftarrow [b_7\\,b_7\\,b_6\\,b_5\\,b_4\\,b_3\\,b_2\\,b_1]$, `C` $\\leftarrow b_0$.\n   (For `11010110`: `Reg` $= 11101011$, `C` $= 0$.)\n\n**Option Evaluation**\n- **Option (A):** `L2, R2, R1` preserves the sign bit $b_7$ in `C` and shifts it into MSB during `R1`, yielding the exact division by 2.\n- **Option (B):** `L2, R1, R2` ends with `R2`, placing $b_0$ into the MSB instead of $b_7$.\n- **Option (C):** `R2, L1, R1` places $b_0$ in `C` during `R2` and shifts $b_0$ into MSB during `R1`.\n- **Option (D):** `R1, L2, R2` depends on the unknown initial value of `C`.\n\nTherefore, the correct answer is **Option A (L2, R2, R1)**.",
+        "images": []
       }
     },
     "ee:2007:q84": {
@@ -4013,8 +4020,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Distortionless Transmission in Linear Time-Invariant (LTI) Systems",
+        "markdown": "**Concept / Governing Principle**\nA filter with transfer function $G(s)$ provides **distortionless output** if the output waveform $y(t)$ is an exact scaled and time-delayed replica of the input waveform $x(t)$:\n$$y(t) = K \\, x(t - t_d)$$\nwhere $K > 0$ is a constant gain and $t_d \\ge 0$ is a constant time delay (required to be non-negative for a causal filter).\n\n**Step-by-Step Derivation**\nTaking the Fourier transform (evaluating $G(s)$ at $s = j\\omega$):\n$$Y(j\\omega) = K e^{-j\\omega t_d} X(j\\omega) \\implies G(j\\omega) = \\frac{Y(j\\omega)}{X(j\\omega)} = K e^{-j\\omega t_d}$$\nFrom $G(j\\omega)$, the two conditions for distortionless transmission are:\n1. **Constant magnitude response:** $|G(j\\omega)| = K$ for all frequencies $\\omega$.\n2. **Linear phase response:**\n   $$\\phi(\\omega) = \\angle G(j\\omega) = -\\omega t_d$$\n   The phase shift is a linear function of frequency $\\omega$, directly proportional to $\\omega$, corresponding to a constant group delay $\\tau_g = -\\frac{d\\phi(\\omega)}{d\\omega} = t_d$.\n\n**Option Evaluation**\n- **Option (A):** Zero phase shift ($t_d = 0$) only holds for a pure constant gain $G(s) = K$, not for general causal filters with delay.\n- **Option (B):** Constant non-zero phase shift causes phase distortion because different frequency components experience different time delays ($t_d(\\omega) = -\\phi_0/\\omega$).\n- **Option (C):** Linear phase shift proportional to frequency ensures all frequency components experience the same time delay $t_d$.\n- **Option (D):** Phase shift inversely proportional to frequency causes severe phase distortion.\n\nTherefore, the correct answer is **Option C (provides linear phase shift that is proportional to frequency)**.",
+        "images": []
       }
     },
     "ee:2007:q85": {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:27.089Z",
+  "generatedAt": "2026-12-07T10:23:01.008Z",
   "shardKey": "ee-2008-s1",
   "yearSetKey": "ee-2008-s1",
   "yearSetIdentity": "ee:2008:set-1",
@@ -146,8 +146,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Eigenfunctions of Continuous-Time LTI Systems",
+        "markdown": "**Concept / Governing Principle:**\nComplex exponentials of the form $e^{st}$ are eigenfunctions of a Linear Time-Invariant (LTI) system. If an input $e^{st}$ is applied to an LTI system with transfer function $H(s)$, the output is $H(s)e^{st}$—preserving the exact complex frequency $s$, while only scaling the amplitude by $|H(s)|$ and shifting the phase by $\\angle H(s)$.\n\n**Given Data:**\n- Real LTI system\n- Input signal: $x(t) = e^{-\\alpha t}\\sin(\\omega t)$\n- Output signal form: $y(t) = K e^{-\\beta t}\\sin(vt + \\phi)$\n\n**Method / Equations:**\nExpress $x(t)$ using Euler's identity with $s_0 = -\\alpha + j\\omega$:\n$$x(t) = \\frac{1}{2j}\\left(e^{(-\\alpha + j\\omega)t} - e^{(-\\alpha - j\\omega)t}\\right)$$\nSince the impulse response $h(t)$ is real, $H(s_0^*) = H^*(s_0)$. Let $H(s_0) = K e^{j\\phi}$, where $K = |H(s_0)|$ and $\\phi = \\angle H(s_0)$.\n\n**Step-by-Step Derivation:**\nBy linearity and the eigenfunction property:\n$$y(t) = \\frac{1}{2j}\\left(H(s_0)e^{(-\\alpha + j\\omega)t} - H(s_0^*)e^{(-\\alpha - j\\omega)t}\\right)$$\n$$y(t) = \\frac{1}{2j}\\left(K e^{-\\alpha t}e^{j(\\omega t + \\phi)} - K e^{-\\alpha t}e^{-j(\\omega t + \\phi)}\\right) = K e^{-\\alpha t}\\sin(\\omega t + \\phi)$$\nComparing with $K e^{-\\beta t}\\sin(vt + \\phi)$, we obtain $\\beta = \\alpha$ and $v = \\omega$.\n\n**Option Evaluation:**\n- **Option C** correctly states $\\beta = \\alpha$ and $v = \\omega$.\n\nTherefore, the correct answer is **Option C ($\\beta$ equal to $\\alpha$ and $v$ equal to $\\omega$)**.",
+        "images": []
       }
     },
     "ee:2008:q4": {
@@ -479,8 +480,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "8085 Microprocessor Memory-Mapped I/O Interfacing",
+        "markdown": "**Concept / Governing Principle:**\nIn memory-mapped I/O, an I/O device is assigned a 16-bit memory address and is accessed using standard memory-reference instructions (such as `MOV A, M` or `LDA addr`) rather than `IN`/`OUT` instructions.\n\n**Given Data:**\n- Microprocessor: Intel 8085A\n- Device address (memory-mapped): `2500H`\n- Operation required: Input data from the device into the Accumulator (`A`).\n\n**Method / Equations:**\nTo read from address `2500H` using indirect addressing via the `HL` register pair:\n1. Load the 16-bit address `2500H` directly into `HL` using `LXI H, 2500H`.\n2. Transfer the byte from the memory location pointed to by `HL` (`M`) into the Accumulator (`A`) using `MOV A, M`.\n\n**Option Evaluation:**\n- **Option A (`LXI H, 2500H` followed by `MOV A, M`):** Correctly loads `HL = 2500H` and reads the data at `2500H` into `A`.\n- **Option B (`MOV M, A`):** Writes data from `A` to `M` (output operation, not input).\n- **Options C & D (`LHLD 2500H`):** Loads `HL` with the *contents* stored at `2500H` and `2501H`, rather than the immediate address `2500H`.\n\nTherefore, the correct answer is **Option A (`LXI H, 2500H` / `MOV A, M`)**.",
+        "images": []
       }
     },
     "ee:2008:q11": {
@@ -1532,8 +1534,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Z-Transform Poles, Zeros, and ROC of Real LTI Systems",
+        "markdown": "**Concept / Governing Principle:**\nFor a discrete-time LTI system with transfer function $H(z)$, an input $x[n] = z_0^n$ produces zero output if and only if $z_0$ is a zero of $H(z)$. For a real system, complex poles and zeros must occur in complex-conjugate pairs. Additionally, if the ROC of a rational function $G(z)$ is the entire $z$-plane except $z = 0$, then $G(z)$ is a causal finite-impulse-response (FIR) polynomial in $z^{-1}$ with poles only at $z = 0$.\n\n**Given Data:**\n- $H(z)$ is a real system.\n- Input $x[n] = (1+j)^n$ yields $y[n] = 0$.\n- ROC of $G(z) = \\left(1 - \\frac{1}{2}z^{-1}\\right)H(z)$ is the entire $z$-plane except $z = 0$.\n\n**Step-by-Step Derivation:**\n1. **Minimum Zeros:** Since $x[n] = (1+j)^n$ gives zero output, $z = 1+j$ is a zero of $H(z)$. Because $H(z)$ has real coefficients, its complex conjugate $z = 1-j$ must also be a zero. Thus, $H(z)$ has **at least 2 zeros**, giving a numerator factor:\n$$(1 - (1+j)z^{-1})(1 - (1-j)z^{-1}) = 1 - 2z^{-1} + 2z^{-2} = \\frac{z^2 - 2z + 2}{z^2}$$\n2. **Minimum Poles:** Since the ROC of $G(z) = \\left(1 - \\frac{1}{2}z^{-1}\\right)H(z)$ includes $z = \\infty$ and excludes only $z = 0$, $G(z)$ has no poles at $z = \\infty$ and no finite non-zero poles. Multiplying $H(z)$ by $(1 - \\frac{1}{2}z^{-1})$ can at most cancel a pole at $z = \\frac{1}{2}$. Because the numerator of $H(z)$ has degree $2$ in $z$ (from the two zeros $1 \\pm j$) and $H(z)$ cannot have poles at $z = \\infty$, the denominator of $H(z)$ in $z$ must have degree at least $2$ (for example, $H(z) = \\frac{z^2 - 2z + 2}{z(z - 1/2)}$ or $\\frac{z^2 - 2z + 2}{z^2}$). Thus, $H(z)$ must have **at least 2 poles**.\n\n**Option Evaluation:**\n- **Option D (two poles and two zeros)** is the minimum possible count.\n\nTherefore, the correct answer is **Option D (two poles and two zeros)**.",
+        "images": []
       }
     },
     "ee:2008:q33": {
@@ -2169,7 +2172,7 @@
       "question_number": 46,
       "solution_link": null,
       "year": "gateee-2008-set1",
-      "type": "MCQ",
+      "type": "MTA",
       "marks": 1,
       "question": "A waveform generator circuit using OPAMPs is shown in the figure. It produces\r\na triangular wave at point 'P' with a peak to peak voltage of 5 V for $v_i=0$V. <br><img src=\"/question-images/ee/2008/ee-2008-a4a121672b.webp\"/><br> If the voltage $v_i$ is made +2.5 V, the voltage waveform at point 'P' will become<br><img src=\"/question-images/ee/2008/ee-2008-5059cba7c0.webp\"/>",
       "options": [
@@ -2179,8 +2182,8 @@
         "D"
       ],
       "answer_meta": {
-        "type": "MCQ",
-        "answer": "A",
+        "type": "MTA",
+        "answer": "MTA",
         "tolerance": null,
         "source": "official_key"
       },
@@ -2201,8 +2204,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Op-Amp Triangular/Square-Wave Generator with DC Offset (MTA)",
+        "markdown": "### Concept / Governing Principle\nThe circuit consists of a non-inverting Schmitt trigger (left op-amp, equal resistors $R_1$, $R_1$, Zener clamp $\\pm V_Z$) driving an inverting Miller integrator (right op-amp with bias $v_i$).\n\n### Step-by-Step Analysis\n1. For $v_i = 0\\text{ V}$, the Schmitt trigger switches when $V_P = \\mp V_Z$; since $V_{pp} = 5\\text{ V}$, $V_Z = 2.5\\text{ V}$.\n2. **Intended exam answer (Option A):** Shifting the triangular wave by $+v_i = +2.5\\text{ V}$ yields a $0\\text{ V}$ to $+5\\text{ V}$ waveform.\n3. **Exact circuit behavior:** With $v_i = +2.5\\text{ V} = V_Z$, during the $+V_Z$ state the integrator resistor current is $\\frac{V_Z - v_i}{R} = 0\\text{ A}$, halting oscillation.\n\nTherefore, **Marks to All (MTA)** applies because $v_i = +2.5\\text{ V} = V_Z$ halts oscillation in the drawn schematic (intended shift corresponds to **Option A**).",
+        "images": []
       }
     },
     "ee:2008:q47": {
@@ -2342,8 +2346,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Faraday's Law and Transformer Dot Convention",
+        "markdown": "**Concept / Governing Principle:**\nBy Faraday's law of electromagnetic induction, the induced emf in a coil of $N_2$ turns is proportional to the rate of change of magnetic flux linking it: $e = N_2 \\frac{d\\phi}{dt}$. Using the dot convention, when flux $\\phi$ (established by current entering the dotted primary terminal `p`) is increasing ($\\frac{d\\phi}{dt} > 0$), the dotted secondary terminal `r` is positive with respect to the undotted terminal `s`.\n\n**Given Data:**\n- Secondary turns: $N_2 = 200$\n- Flux $\\phi(t)$ waveform:\n  - $0 \\le t \\le 1\\text{ s}$: increases linearly from $0$ to $0.12\\text{ Wb}$\n  - $1 \\le t \\le 2\\text{ s}$: constant at $0.12\\text{ Wb}$\n  - $2 \\le t \\le 2.5\\text{ s}$: decreases linearly from $0.12\\text{ Wb}$ to $0$\n\n**Method / Equations:**\n$$e_{rs}(t) = N_2 \\frac{d\\phi(t)}{dt}$$\n\n**Step-by-Step Derivation:**\n1. **Interval $0 < t < 1\\text{ s}$:**\n   $$\\frac{d\\phi}{dt} = \\frac{0.12 - 0}{1 - 0} = +0.12\\text{ Wb/s} \\implies e_{rs} = 200 \\times 0.12 = +24\\text{ V}$$\n2. **Interval $1 < t < 2\\text{ s}$:**\n   $$\\frac{d\\phi}{dt} = 0\\text{ Wb/s} \\implies e_{rs} = 0\\text{ V}$$\n3. **Interval $2 < t < 2.5\\text{ s}$:**\n   $$\\frac{d\\phi}{dt} = \\frac{0 - 0.12}{2.5 - 2} = -0.24\\text{ Wb/s} \\implies e_{rs} = 200 \\times (-0.24) = -48\\text{ V}$$\n\n**Option Evaluation:**\n- **Option A** accurately depicts $+24\\text{ V}$ for $0 < t < 1\\text{ s}$, $0\\text{ V}$ for $1 < t < 2\\text{ s}$, and $-48\\text{ V}$ for $2 < t < 2.5\\text{ s}$.\n\nTherefore, the correct answer is **Option A**.",
+        "images": []
       }
     },
     "ee:2008:q50": {
@@ -2723,8 +2728,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Chopper-Fed Separately Excited DC Motor Speed Control",
+        "markdown": "**Concept / Governing Principle:**\nFor a separately excited DC motor with constant field flux $\\Phi$, the back EMF is proportional to speed ($E_b \\propto N$) and the electromagnetic torque is proportional to armature current ($T \\propto I_a$). A step-down chopper supplies an average armature voltage $V_t = D \\cdot V_s$.\n\n**Given Data:**\n- Rated voltage: $V_{t1} = 220\\text{ V}$, Rated current: $I_{a1} = 20\\text{ A}$, Rated speed: $N_1 = 1000\\text{ rpm}$\n- Armature resistance: $R_a = 2.5\\ \\Omega$\n- Chopper input voltage: $V_s = 250\\text{ V}$\n- Operating speed: $N_2 = 600\\text{ rpm}$ at rated torque ($I_{a2} = I_{a1} = 20\\text{ A}$)\n\n**Method / Equations:**\n$$E_{b1} = V_{t1} - I_{a1} R_a, \\quad E_{b2} = E_{b1} \\frac{N_2}{N_1}, \\quad V_{t2} = E_{b2} + I_{a2} R_a = D \\cdot V_s$$\n\n**Step-by-Step Derivation:**\n1. Calculate rated back EMF at $1000\\text{ rpm}$:\n$$E_{b1} = 220 - (20 \\times 2.5) = 220 - 50 = 170\\text{ V}$$\n2. Calculate back EMF at $600\\text{ rpm}$:\n$$E_{b2} = 170 \\times \\frac{600}{1000} = 102\\text{ V}$$\n3. Calculate required average armature voltage at $600\\text{ rpm}$ and rated torque ($I_{a2} = 20\\text{ A}$):\n$$V_{t2} = 102 + (20 \\times 2.5) = 152\\text{ V}$$\n4. Calculate the chopper duty cycle $D$:\n$$D = \\frac{V_{t2}}{V_s} = \\frac{152}{250} = 0.608$$\n\n**Option Evaluation:**\n- **Option B ($0.608$)** matches the calculated duty cycle.\n\nTherefore, the correct answer is **Option B (0.608)**.",
+        "images": []
       }
     },
     "ee:2008:q58": {
@@ -2768,8 +2774,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Single-Phase Circulating-Current Dual Converter Fed DC Motor",
+        "markdown": "**Concept / Governing Principle:**\nIn a single-phase circulating-current dual converter, the average output voltage of the motoring converter is $V_t = \\frac{2V_m}{\\pi}\\cos\\alpha_1$, and the firing angles of the two converters are constrained by $\\alpha_1 + \\alpha_2 = 180^\\circ$ to maintain equal average DC voltages and limit circulating current.\n\n**Given Data:**\n- Motor ratings: $V_{t1} = 220\\text{ V}$, $N_1 = 1400\\text{ rpm}$, $I_{a1} = 40\\text{ A}$, $R_a = 0.4\\ \\Omega$\n- AC input voltage: $V_s = 220\\text{ V}$ (rms)\n- Operating point: $50\\%$ of rated torque ($I_{a2} = 20\\text{ A}$) at $N_2 = 1000\\text{ rpm}$\n\n**Method / Equations:**\n$$E_{b1} = V_{t1} - I_{a1}R_a, \\quad E_{b2} = E_{b1}\\frac{N_2}{N_1}, \\quad V_{t2} = E_{b2} + I_{a2}R_a$$\n$$V_{t2} = \\frac{2\\sqrt{2}V_s}{\\pi}\\cos\\alpha_1, \\quad \\alpha_2 = 180^\\circ - \\alpha_1$$\n\n**Step-by-Step Derivation:**\n1. Rated back EMF:\n$$E_{b1} = 220 - (40 \\times 0.4) = 204\\text{ V}$$\n2. Back EMF at $1000\\text{ rpm}$:\n$$E_{b2} = 204 \\times \\frac{1000}{1400} \\approx 145.71\\text{ V}$$\n3. Required armature voltage at $I_{a2} = 0.5 \\times 40 = 20\\text{ A}$:\n$$V_{t2} = 145.71 + (20 \\times 0.4) = 153.71\\text{ V}$$\n4. Firing angle $\\alpha_1$:\n$$153.71 = \\frac{2\\sqrt{2} \\times 220}{\\pi}\\cos\\alpha_1 \\approx 198.07\\cos\\alpha_1$$\n$$\\cos\\alpha_1 \\approx \\frac{153.71}{198.07} \\approx 0.7760 \\implies \\alpha_1 \\approx 39.1^\\circ \\approx 39^\\circ$$\n5. Second converter firing angle $\\alpha_2$:\n$$\\alpha_2 = 180^\\circ - 39^\\circ = 141^\\circ$$\n\n**Option Evaluation:**\n- **Option C ($39^\\circ, 141^\\circ$)** matches the derived firing angles.\n\nTherefore, the correct answer is **Option C ($39^\\circ, 141^\\circ$)**.",
+        "images": []
       }
     },
     "ee:2008:q59": {

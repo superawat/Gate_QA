@@ -500,8 +500,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": "$2^{n}-1=2^{3}-1=7$"
+        "concept": "Flash (Comparator-Type) Analog-to-Digital Converter",
+        "markdown": "### Concept & Governing Principle\nA comparator-type (flash or parallel) ADC converts an analog input voltage into an $n$-bit digital output simultaneously in a single step by comparing the input against a ladder of uniformly spaced reference voltages.\n\n### Given Data\n- Resolution of the ADC, $n = 3\\text{ bits}$\n\n### Method & Equations\nAn $n$-bit binary code represents $2^n$ distinct quantization levels. Separating $2^n$ levels requires $2^n - 1$ threshold reference voltages, and each threshold requires one dedicated comparator:\n$$N_{\\text{comp}} = 2^n - 1$$\n\n### Step-by-Step Derivation\nSubstituting $n = 3$:\n$$N_{\\text{comp}} = 2^3 - 1 = 8 - 1 = 7$$\n\n### Option Evaluation\nThe required number of comparators is $7$, which matches **Option C**.\n\nTherefore, the correct answer is **Option C (7)**.",
+        "images": []
       }
     },
     "ec:2002:q12": {
@@ -545,8 +546,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "BJT Saturation Region Current Relationship",
+        "markdown": "### Concept & Governing Principle\nFor an NPN Bipolar Junction Transistor (BJT) with dc current gain $\\beta_{dc}$:\n- In the **forward-active region**, the collector-base junction is reverse-biased and the collector current is strictly proportional to the base current: $I_C = \\beta_{dc} I_B$.\n- In the **saturation region**, both the base-emitter and base-collector junctions are forward-biased. The collector current is limited by the external collector circuit ($I_{C(\\text{sat})} \\approx \\frac{V_{CC} - V_{CE(\\text{sat})}}{R_C}$), while excess base current $I_B$ continues to be injected into the base.\n\n### Step-by-Step Analysis\n1. At the **edge of saturation**, $I_C = \\beta_{dc} I_B$.\n2. As the transistor is driven **deep into saturation**, $I_B$ increases beyond the minimum base current $I_{B(\\text{min})} = I_{C(\\text{sat})} / \\beta_{dc}$, while $I_C$ remains clamped near $I_{C(\\text{sat})}$.\n3. Consequently, throughout the saturation region (including its boundary):\n   $$I_C \\le \\beta_{dc} I_B$$\n\n### Option Evaluation\n- **Option A** ($I_C = \\beta_{dc} I_B$) holds only in the active region (and at the edge of saturation).\n- **Option B** ($I_C = -\\beta_{dc} I_B$) has an incorrect sign for the given NPN current directions.\n- **Option C** ($I_C \\ge \\beta_{dc} I_B$) is the opposite of the saturation condition.\n- **Option D** ($I_C \\le \\beta_{dc} I_B$) accurately describes the saturation condition.\n\nTherefore, the correct answer is **Option D ($I_{C}$ is less than or equal to $\\beta_{dc}I_B$)**.",
+        "images": []
       }
     },
     "ec:2002:q13": {
@@ -1040,8 +1042,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Transmission Line Reflections and Voltage Standing Wave Ratio (VSWR)",
+        "markdown": "### Concept & Governing Principle\nThe Voltage Standing Wave Ratio (VSWR) measures the impedance mismatch between a transmission line of characteristic impedance $Z_0$ and a load impedance $Z_L$. It is defined as the ratio of the maximum voltage magnitude to the minimum voltage magnitude along the line.\n\n### Method & Equations\nIn terms of the voltage reflection coefficient $\\Gamma = \\frac{Z_L - Z_0}{Z_L + Z_0}$, the VSWR is given by:\n$$\\text{VSWR} = \\frac{|V|_{\\max}}{|V|_{\\min}} = \\frac{1 + |\\Gamma|}{1 - |\\Gamma|}$$\nFor any passive load ($\\text{Re}(Z_L) \\ge 0$), the magnitude of the reflection coefficient is bounded by:\n$$0 \\le |\\Gamma| \\le 1$$\n\n### Step-by-Step Derivation\n1. **Lower bound ($|\\Gamma| = 0$):** When the load is perfectly matched to the line ($Z_L = Z_0$), there is no reflected wave ($|\\Gamma| = 0$), yielding:\n   $$\\text{VSWR}_{\\min} = \\frac{1 + 0}{1 - 0} = 1$$\n2. **Upper bound ($|\\Gamma| \\to 1$):** When the load is an open circuit, short circuit, or purely reactive ($|\\Gamma| = 1$), complete reflection occurs, yielding:\n   $$\\text{VSWR}_{\\max} = \\lim_{|\\Gamma| \\to 1^-} \\frac{1 + |\\Gamma|}{1 - |\\Gamma|} = \\infty$$\n\n### Option Evaluation\nSince $|\\Gamma| \\in [0, 1]$ and $\\frac{1+|\\Gamma|}{1-|\\Gamma|}$ is strictly increasing on $[0, 1)$, VSWR can take any real value in $[1, \\infty)$. Options A, B, and C include values below $1$, which are impossible for passive transmission lines.\n\nTherefore, the correct answer is **Option D ($1$ and $\\infty$)**.",
+        "images": []
       }
     },
     "ec:2002:q24": {
@@ -1580,8 +1583,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "CMOS NOR Gate Monostable Multivibrator (One-Shot)",
+        "markdown": "### Concept & Governing Principle\nA multivibrator with one stable state and one quasi-stable state is a monostable multivibrator. When triggered by an external pulse, it transitions to the quasi-stable state for a duration determined by an $RC$ time constant before returning to its stable state.\n\n### Circuit Analysis\nFrom the given circuit diagram:\n- **Top NOR gate:** Both inputs are tied together, so it acts as a logic inverter with output $V_0$. Its input node is pulled up to $V_{SS}$ through resistor $R$ and coupled to the bottom gate's output via capacitor $C$.\n- **Bottom NOR gate:** Takes the trigger input $V_i$ and feedback $V_0$ as its two inputs.\n\n### Step-by-Step Operation\n1. **Stable State ($V_i = 0$):** The resistor $R$ pulls the input of the top NOR gate to $V_{SS}$ (logic $1$), so its output is $V_0 = 0\\text{ V}$ (logic $0$). With both inputs ($V_i = 0$ and $V_0 = 0$) low, the bottom NOR gate outputs $V_{SS}$ (logic $1$). Both plates of $C$ are at $V_{SS}$, so the capacitor is uncharged.\n2. **Triggering ($V_i$ pulses to $V_{SS}$):** The bottom NOR gate output immediately switches from $V_{SS}$ to $0\\text{ V}$. Because the voltage across capacitor $C$ cannot change instantaneously, the input to the top NOR gate drops to $0\\text{ V}$ (logic $0$), causing $V_0$ to switch to $V_{SS}$ (logic $1$).\n3. **Quasi-Stable State:** Even after $V_i$ returns to $0$, the feedback $V_0 = V_{SS}$ holds the bottom NOR gate output at $0\\text{ V}$. Capacitor $C$ now charges toward $V_{SS}$ through $R$ with time constant $\\tau = RC$.\n4. **Return to Stable State:** Once the top NOR gate input rises above its switching threshold ($\\approx V_{SS}/2$), $V_0$ switches back to $0\\text{ V}$, forcing the bottom NOR gate output back to $V_{SS}$ and restoring the initial stable state.\n\n### Option Evaluation\nBecause the circuit produces a single output pulse of fixed duration in response to an input trigger pulse, it functions as a monostable multivibrator.\n\nTherefore, the correct answer is **Option C (Monostable multivibrator)**.",
+        "images": []
       }
     },
     "ec:2002:q36": {

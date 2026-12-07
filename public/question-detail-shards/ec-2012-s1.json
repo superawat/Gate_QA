@@ -1220,8 +1220,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EC Core Engineering",
-        "markdown": null
+        "concept": "Coherent BPSK Detection with Phase Offset",
+        "markdown": "**Concept / Governing Principle:**\nIn coherent BPSK detection over an AWGN channel with two-sided noise power spectral density $N_0/2$, a phase error $\\theta$ between the received carrier and the local oscillator reduces the effective signal projection onto the correlator basis function by a factor of $\\cos\\theta$, while leaving the noise variance unchanged.\n\n**Given Data:**\n- Transmitted signals: $s_1(t) = \\sqrt{\\frac{2E}{T}}\\sin(\\omega_c t)$ and $s_2(t) = -\\sqrt{\\frac{2E}{T}}\\sin(\\omega_c t)$ over $(0, T)$ (equiprobable)\n- Noise PSD: $\\frac{N_0}{2}$\n- Local oscillator phase error: $\\theta = 45^\\circ$\n\n**Method / Equations:**\nThe local oscillator reference (unit-energy basis function) is:\n$$\\phi_{\\text{LO}}(t) = \\sqrt{\\frac{2}{T}}\\sin(\\omega_c t + 45^\\circ)$$\nFor a received signal $r(t) = s_i(t) + n(t)$, the correlator output is $Y = \\int_0^T r(t)\\phi_{\\text{LO}}(t)\\,dt$.\n\n**Step-by-Step Derivation:**\n1. **Signal Component:** Assuming $\\omega_c T \\gg 1$ (or an integer number of half-cycles), the signal projection for $s_1(t)$ is:\n$$y_1 = \\int_0^T \\sqrt{\\frac{2E}{T}}\\sin(\\omega_c t) \\cdot \\sqrt{\\frac{2}{T}}\\sin(\\omega_c t + 45^\\circ)\\,dt = \\sqrt{E}\\cos(45^\\circ) = \\sqrt{\\frac{E}{2}}$$\nSimilarly, for $s_2(t)$, $y_2 = -\\sqrt{\\frac{E}{2}}$.\n\n2. **Noise Variance:** The noise output $N = \\int_0^T n(t)\\phi_{\\text{LO}}(t)\\,dt$ is zero-mean Gaussian with variance:\n$$\\sigma^2 = \\frac{N_0}{2}\\int_0^T \\phi_{\\text{LO}}^2(t)\\,dt = \\frac{N_0}{2}$$\n\n3. **Probability of Error:** With equiprobable symbols and decision threshold $0$:\n$$P_e = Q\\left(\\frac{|y_1 - 0|}{\\sigma}\\right) = Q\\left(\\frac{\\sqrt{E/2}}{\\sqrt{N_0/2}}\\right) = Q\\left(\\sqrt{\\frac{E}{N_0}}\\right)$$\n\n**Option Evaluation:**\n- Option A ($Q(\\sqrt{2E/N_0})$) corresponds to zero phase error ($\\theta = 0^\\circ$).\n- Option B ($Q(\\sqrt{E/N_0})$) matches our derived expression.\n- Options C and D underestimate the effective SNR.\n\nTherefore, the correct answer is **Option B ($Q(\\sqrt{\\frac{E}{N_0}})$)**.",
+        "images": []
       }
     },
     "ec:2012:q28": {

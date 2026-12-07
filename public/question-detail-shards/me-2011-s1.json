@@ -770,8 +770,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Theories of Failure under Biaxial Stress State",
+        "markdown": "### Concept / Governing Principle\nUnder a biaxial principal stress state $(\\sigma_1, \\sigma_2, \\sigma_3 = 0)$, classical yield/failure theories define safe operating regions in the $\\sigma_1$-$\\sigma_2$ plane in terms of the uniaxial yield strength $\\sigma_y$.\n\n### Step-by-Step Analysis\n1. **P. Maximum-Normal-Stress Criterion (Rankine's Theory)**:\n   - Yielding/failure is avoided when $\\max(|\\sigma_1|, |\\sigma_2|) \\le \\sigma_y$.\n   - This defines a **square** bounded by $\\sigma_1 = \\pm \\sigma_y$ and $\\sigma_2 = \\pm \\sigma_y$, which is shown in **M**.\n   - Hence, **P matches with M**.\n\n2. **Q. Maximum-Distortion-Energy Criterion (von Mises Theory)**:\n   - For $\\sigma_3 = 0$, the von Mises yield locus is:\n     $$\\sigma_1^2 - \\sigma_1\\sigma_2 + \\sigma_2^2 = \\sigma_y^2$$\n   - This equation represents a tilted **ellipse** in the $\\sigma_1$-$\\sigma_2$ plane passing through $(\\pm \\sigma_y, 0)$ and $(0, \\pm \\sigma_y)$, which is shown in **N**.\n   - Hence, **Q matches with N**.\n\n3. **R. Maximum-Shear-Stress Criterion (Tresca's Theory)**:\n   - Yielding is avoided when $\\max(|\\sigma_1 - \\sigma_2|, |\\sigma_1|, |\\sigma_2|) \\le \\sigma_y$.\n   - In the 1st and 3rd quadrants ($\\sigma_1\\sigma_2 \\ge 0$), it forms square boundaries; in the 2nd and 4th quadrants ($\\sigma_1\\sigma_2 < 0$), $|\\sigma_1 - \\sigma_2| = \\sigma_y$ forms diagonal edges, resulting in a **hexagon** inscribed inside the von Mises ellipse, as shown in **L**.\n   - Hence, **R matches with L**.\n\n### Option Evaluation\nThe correct matching is **P-M, Q-N, R-L**, which is Option C.\n\nTherefore, the correct answer is **Option C (P-M, Q-N, R-L)**.",
+        "images": []
       }
     },
     "me:2011:q18": {
@@ -815,8 +816,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "Engineering Mathematics - Complex Variables",
-        "markdown": "$(1+i)(2-5 i)=7-3 i$\n\nTherefore, the correct answer is **A**."
+        "concept": "Multiplication of Complex Numbers",
+        "markdown": "### Concept / Governing Principle\nThe product of two complex numbers $(a + ib)$ and $(c + id)$ is evaluated using the distributive property and the fundamental identity $i^2 = -1$:\n$$(a + ib)(c + id) = (ac - bd) + i(ad + bc)$$\n\n### Given Data\n- First complex number: $z_1 = 1 + i$\n- Second complex number: $z_2 = 2 - 5i$\n\n### Step-by-Step Derivation\nMultiplying $z_1$ and $z_2$:\n$$z_1 \\cdot z_2 = (1 + i)(2 - 5i)$$\n$$= 1(2) + 1(-5i) + i(2) + i(-5i)$$\n$$= 2 - 5i + 2i - 5i^2$$\nSubstituting $i^2 = -1$:\n$$= 2 - 3i - 5(-1) = (2 + 5) - 3i = 7 - 3i$$\n\n### Option Evaluation\nThe resulting complex number $7 - 3i$ matches Option A.\n\nTherefore, the correct answer is **Option A (7-3i)**.",
+        "images": []
       }
     },
     "me:2011:q19": {
@@ -2075,8 +2077,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "ME Core Engineering",
-        "markdown": null
+        "concept": "Non-Traditional Machining Processes and Material Removal Mechanisms",
+        "markdown": "### Concept / Governing Principle\nNon-traditional machining (NTM) processes remove material without direct mechanical contact between a sharp cutting tool and the workpiece, relying instead on chemical, electrochemical, thermal, or mechanical-erosive mechanisms.\n\n### Step-by-Step Analysis\n1. **P. Chemical machining (CHM)**:\n   - Material is removed by controlled chemical dissolution (**corrosive reaction**) using an acidic or alkaline etchant on unmasked surfaces.\n   - Hence, **P matches with 2**.\n\n2. **Q. Electro-chemical machining (ECM)**:\n   - Material is removed by anodic dissolution in an electrolytic cell via **ion displacement** governed by Faraday's laws of electrolysis.\n   - Hence, **Q matches with 3**.\n\n3. **R. Electro-discharge machining (EDM)**:\n   - Rapidly recurring electrical sparks between the tool electrode and workpiece generate intense localized heat, removing material by **fusion and vaporization** (melting and evaporation).\n   - Hence, **R matches with 4**.\n\n4. **S. Ultrasonic machining (USM)**:\n   - A tool vibrating at ultrasonic frequency drives hard abrasive particles suspended in a slurry against a brittle workpiece, removing material by mechanical **erosion** (micro-chipping).\n   - Hence, **S matches with 1**.\n\n### Option Evaluation\nCombining these matches gives **P-2, Q-3, R-4, S-1**, which corresponds to Option A.\n\nTherefore, the correct answer is **Option A (P-2, Q-3, R-4, S-1)**.",
+        "images": []
       }
     },
     "me:2011:q47": {

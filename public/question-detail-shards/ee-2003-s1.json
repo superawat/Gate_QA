@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:27.062Z",
+  "generatedAt": "2026-12-07T10:23:00.972Z",
   "shardKey": "ee-2003-s1",
   "yearSetKey": "ee-2003-s1",
   "yearSetIdentity": "ee:2003:set-1",
@@ -1298,8 +1298,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "Thyristor (SCR) Junction Biasing in Forward Conduction State",
+        "markdown": "### Concept / Governing Principle\nA thyristor (Silicon Controlled Rectifier, SCR) is a four-layer $P\\text{-}N\\text{-}P\\text{-}N$ semiconductor device containing three $p\\text{-}n$ junctions ($J_1, J_2, J_3$) between the Anode ($A$) and Cathode ($K$), with a Gate ($G$) connected to the inner $P$-region.\n\n### Step-by-Step Analysis\n1. **Forward Blocking State ($V_{AK} > 0$, Gate open):** The two outer junctions ($J_1$ and $J_3$ in the figure) are forward biased, while the central junction ($J_2$) is reverse biased and blocks the forward anode-to-cathode voltage.\n2. **Turn-On and Forward Conduction State:** When a positive gate trigger current is applied (or forward breakover occurs), regenerative action floods the inner $N$ and $P$ layers with excess minority carriers. As a result, the depletion region at the central junction $J_2$ collapses and $J_2$ becomes **forward biased** (operating in deep saturation).\n3. Therefore, when the thyristor is turned on and conducting, **all three junctions $J_1, J_2,$ and $J_3$ are forward biased**, giving a low on-state voltage drop (typically $1\\text{–}1.5\\text{ V}$).\n\n### Option Evaluation\n- **Options A, B, C** incorrectly state that one or more junctions remain reverse biased during conduction.\n- **Option D** correctly states that $J_1$, $J_2$, and $J_3$ are all forward biased.\n\nTherefore, the correct answer is **Option D ($J_{1}$, $J_{2}$ and $J_{3}$ are all forward biased)**.",
+        "images": []
       }
     },
     "ee:2003:q28": {
@@ -4058,7 +4059,7 @@
       ],
       "answer_meta": {
         "type": "MCQ",
-        "answer": "A",
+        "answer": "C",
         "tolerance": null,
         "source": "official_key"
       },
@@ -4079,8 +4080,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "EE Core Engineering",
-        "markdown": null
+        "concept": "BJT Operating Point (Saturation vs. Active Region)",
+        "markdown": "### Concept / Governing Principle\nTo determine the Q-point $(V_{CE}, I_C)$ of a BJT, first assume active-region operation ($I_C = \\beta I_B$) and verify $V_{CE} > V_{CE(\\text{sat})}$. If KVL yields $V_{CE} < 0$, the transistor is in **saturation**.\n\n### Given Data\n- Current gain: $\\beta = 10$, Base current: $I_B = 0.5\\text{ A}$\n- Collector supply: $V_{CC} = 40\\text{ V}$, Collector resistor: $R_C = 10\\ \\Omega$\n- Ideal transistor ($V_{CE(\\text{sat})} = 0\\text{ V}$)\n\n### Step-by-Step Derivation\n1. Active-region check: $I_{C,\\text{active}} = \\beta I_B = 10 \\times 0.5\\text{ A} = 5\\text{ A}$, giving $V_{CE} = 40 - 5(10) = -10\\text{ V} < 0$.\n2. Because $V_{CE}$ cannot be negative for an active NPN transistor, the BJT is **saturated**.\n3. Saturation operating point:\n   $$V_{CE} = 0\\text{ V}, \\qquad I_C = \\frac{V_{CC}}{R_C} = \\frac{40\\text{ V}}{10\\ \\Omega} = 4\\text{ A}$$\n\nTherefore, the correct answer is **Option C (0 V, 4 A)**.",
+        "images": []
       }
     },
     "ee:2003:q86": {

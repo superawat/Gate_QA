@@ -131,7 +131,7 @@ export function integrateChunk(options = {}) {
   if (entriesToInject.length > 0) {
     if (patchContent.includes(targetMarker)) {
       const injectionBlock = `\n  // ${chunkId}\n` + entriesToInject.join("\n\n") + "\n";
-      patchContent = patchContent.replace(/};\s*export function applyAuthenticPatches\(\) {/, () => `${injectionBlock}};\n\nexport function applyAuthenticPatches() {`);
+      patchContent = patchContent.replace(/([}\]])\s*\n\s*};\s*export function applyAuthenticPatches\(\) {/, (_, prev) => `${prev},\n${injectionBlock}};\n\nexport function applyAuthenticPatches() {`);
       fs.writeFileSync(patchFile, patchContent, "utf-8");
       console.log(`✅ Injected ${entriesToInject.length} new solution patches into patch-authentic-solutions.mjs.`);
     } else {
@@ -172,12 +172,35 @@ export function integrateChunk(options = {}) {
     console.log(`✅ Updated manifest.json: ${chunkId} registered and marked COMPLETED.`);
   }
 
-  // 7. Execute authentic patches and enrichment
+  // 7. Execute authentic patches, upsert {branch}-v1.json, and run scoped enrichment
+  const branch = String(chunkData.branch || "").toLowerCase();
+  if (branch && ["ce", "ec", "ee", "me", "cse", "da"].includes(branch)) {
+    const v1Path = path.join(ROOT, `data/solutions/${branch}-v1.json`);
+    if (fs.existsSync(v1Path)) {
+      const v1Data = JSON.parse(fs.readFileSync(v1Path, "utf-8"));
+      for (const uid of uids) {
+        const data = solutionsMap[uid];
+        v1Data[uid] = {
+          ...(v1Data[uid] || {}),
+          question_uid: uid,
+          concept_summary: data.concept,
+          solution_markdown: data.markdown,
+        };
+      }
+      fs.writeFileSync(v1Path, JSON.stringify(v1Data, null, 2), "utf-8");
+      console.log(`✅ Upserted ${uids.length} solutions into data/solutions/${branch}-v1.json.`);
+    }
+  }
+
   console.log(`\nApplying authentic patches to shards and all-solutions.json...`);
   execSync("node scripts/pipeline/patch-authentic-solutions.mjs", { stdio: "inherit" });
 
-  console.log(`\nEnriching shards with solutions...`);
-  execSync("node scripts/pipeline/enrich-shards-with-solutions.mjs", { stdio: "inherit" });
+  const shardNames = [...new Set((chunkData.questions || []).map(q => q.shardName || (branch && q.year ? `${branch}-${q.year}-s${q.set || 1}` : null)).filter(Boolean))];
+  const scopeFlag = shardNames.length > 0
+    ? `--shard=${shardNames.join(",")} --force-v1`
+    : (branch ? `--branch=${branch} --force-v1` : "--force-v1");
+  console.log(`\nEnriching shards with solutions (${scopeFlag})...`);
+  execSync(`node scripts/pipeline/enrich-shards-with-solutions.mjs ${scopeFlag}`, { stdio: "inherit" });
 
   console.log(`\n========================================================`);
   console.log(`🎉 [CHUNK ${chunkId} INTEGRATION COMPLETE]`);

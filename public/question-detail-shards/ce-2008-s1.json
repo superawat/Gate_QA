@@ -386,8 +386,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Lateral Earth Pressure: Active vs Passive States",
+        "markdown": "**Concept / Governing Principle:**\nAccording to Rankine's and Coulomb's earth pressure theories, the magnitude of lateral earth pressure exerted by a backfill on a retaining wall depends on the direction and amount of wall movement.\n\n**Governing States:**\n1. **At-rest state ($K_0$):** The wall does not move; no lateral strain occurs in the soil.\n2. **Active state ($K_a$):** When the retaining wall **moves away from the backfill**, the soil mass behind the wall expands laterally. This expansion mobilizes the internal shear strength of the soil to oppose outward movement, reducing the lateral pressure on the wall to its minimum limiting value, known as **active earth pressure**:\n$$p_a = K_a \\gamma z - 2c\\sqrt{K_a}$$\n3. **Passive state ($K_p$):** When the wall is pushed **into** the backfill, the soil is compressed laterally, increasing the pressure to a maximum limiting value (passive earth pressure).\n\n**Option Evaluation:**\n- **Option D (active earth pressure):** Correct; occurs when the wall yields away from the backfill.\n- **Options A, B, C:** Incorrect.\n\nTherefore, the correct answer is **Option D (active earth pressure)**.",
+        "images": []
       }
     },
     "ce:2008:q9": {
@@ -431,8 +432,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Compaction Equipment Selection for Cohesionless vs. Cohesive Soils",
+        "markdown": "### Concept & Governing Principle\nSoil compaction equipment is selected based on soil type (cohesive vs. cohesionless) and the mechanism of energy transfer (static pressure, impact, kneading, or vibration).\n\n### Analysis & Evaluation\n- **Vibratory rollers** apply a combination of static weight and rapid cyclic/vibratory dynamic forces. In **cohesionless granular soils** (such as clean sands and gravels), the vibrations momentarily reduce intergranular contact friction, allowing particles to slip and rearrange into a denser packing state.\n- **Well-graded dry sand** (Option B) has a wide distribution of particle sizes and zero cohesion, making it ideal for vibratory compaction.\n- **Moist silty sand** (Option A) contains fines and moisture that introduce apparent cohesion and damp vibrations.\n- **Clay of medium compressibility** (Option C) and **silt of high compressibility** (Option D) are fine-grained cohesive/plastic soils where interparticle attraction and low permeability prevent effective particle rearrangement under vibration; these are best compacted using **sheepsfoot rollers** (kneading action) or pneumatic-tyred rollers.\n\nTherefore, the correct answer is **Option B (well graded dry sand)**.",
+        "images": []
       }
     },
     "ce:2008:q10": {
@@ -524,8 +526,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Reservoir Flood Routing and Hydrograph Attenuation",
+        "markdown": "### Concept & Governing Principle\nFlood routing through a reservoir is governed by the hydrologic continuity equation:\n$$I - Q = \\frac{dS}{dt}$$\nwhere $I$ is the inflow rate ($\\text{m}^3/\\text{s}$), $Q$ is the outflow rate ($\\text{m}^3/\\text{s}$), and $\\frac{dS}{dt}$ is the rate of change of reservoir storage ($\\text{m}^3/\\text{s}$).\n\n### Step-by-Step Derivation\n1. **Rising Limb ($I > Q$):** As the flood wave enters the large reservoir, inflow exceeds outflow, so $\\frac{dS}{dt} > 0$. A significant volume of water is temporarily detained in reservoir storage.\n2. **Peak Attenuation:** At the peak of the outflow hydrograph, $\\frac{dQ}{dt} = 0$, which corresponds to $I = Q$ (intersection of inflow and outflow hydrographs on the receding limb of the inflow). Because part of the inflow has been stored, the peak outflow $Q_{\\text{peak}}$ is lower than the peak inflow $I_{\\text{peak}}$ (**attenuated peak**).\n3. **Receding Limb & Time-Base ($Q > I$):** Once inflow drops below outflow, $\\frac{dS}{dt} < 0$, and the stored water is gradually released. By conservation of mass (assuming negligible losses), the total volume under both hydrographs is equal:\n$$\\int I\\,dt = \\int Q\\,dt$$\nBecause the peak of the outflow hydrograph is lower, its duration (**time-base**) must be **increased** to discharge the same total flood volume.\n\n### Option Evaluation\n- **Option A & D:** Incorrect, because reducing the time-base with an attenuated peak would violate volume conservation.\n- **Option C:** Incorrect, because storage reduces rather than increases the peak.\n- **Option B:** Correctly describes an attenuated peak with an increased time-base.\n\nTherefore, the correct answer is **Option B (attenuated peak with increased time-base)**.",
+        "images": []
       }
     },
     "ce:2008:q12": {
@@ -569,8 +572,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Lacey's Regime Theory for Design of Stable Alluvial Channels",
+        "markdown": "### Concept & Governing Principle\nAccording to Lacey's regime theory, a channel flowing in unlimited incoherent alluvium of the same character as that transported attains a steady regime state governed by empirical relations between discharge $Q$ ($\\text{m}^3/\\text{s}$), silt factor $f$, mean flow velocity $V$ ($\\text{m/s}$), and cross-sectional area $A$ ($\\text{m}^2$).\n\n### Given Data & Equations\n- Discharge = $Q$ ($\\text{m}^3/\\text{s}$)\n- Lacey's silt factor = $f$\n- Lacey's area-velocity relation:\n$$A f^2 = 140 V^5$$\n- Continuity equation:\n$$Q = A V \\implies A = \\frac{Q}{V}$$\n\n### Step-by-Step Derivation\nSubstitute $A = \\frac{Q}{V}$ into Lacey's area-velocity equation:\n$$\\left(\\frac{Q}{V}\\right) f^2 = 140 V^5$$\n$$Q f^2 = 140 V^6$$\nSolving for the mean flow velocity $V$:\n$$V^6 = \\frac{Q f^2}{140}$$\n$$V = \\left[\\frac{Q f^2}{140}\\right]^{1/6}\\text{ m/s}$$\n\n### Option Evaluation\n- **Option A** matches $\\left[\\frac{Q f^2}{140}\\right]^{1/6}$.\n- **Options B, C, D** do not match the exponents or coefficients of Lacey's velocity formula.\n\nTherefore, the correct answer is **Option A ($[\\frac{Qf^{2}}{140}]^{1/6}$)**.",
+        "images": []
       }
     },
     "ce:2008:q13": {
@@ -758,8 +762,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Physical Properties of Paving Bitumen (IS:73-1992)",
+        "markdown": "### Concept & Governing Principle\nSpecific gravity ($G$) of bitumen is defined as the ratio of the mass of a given volume of bitumen to the mass of an equal volume of water at a specified standard temperature (typically $27^\\circ\\text{C}$ as per IS:1202 and IS:73-1992).\n\n### Code Specification & Evaluation\nAs per **IS:73-1992** (*Paving Bitumen — Specification*), the specific gravity of pure paving bitumen at $27^\\circ\\text{C}$ lies in the range of **$0.97$ to $1.02$** (with a minimum specified requirement of $0.99$ for standard grades).\n- Values significantly above $1.02$ (such as $1.06 - 1.10$ in Options A and B) are characteristic of tar or bitumen containing mineral impurities.\n- Values below $0.97$ (Option D) are lower than standard paving bitumen.\n\nTherefore, the correct answer is **Option C (1.02 and 0.97)**.",
+        "images": []
       }
     },
     "ce:2008:q17": {
@@ -2099,8 +2104,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Atterberg Consistency Limits of Cohesive Soils",
+        "markdown": "### Concept & Governing Principle\nAtterberg limits define the water content boundaries between different physical states of a fine-grained (cohesive) soil as its moisture content decreases:\n1. **Liquid Limit ($LL$):** The minimum water content at which the soil behaves as a viscous liquid and possesses negligible shear strength.\n2. **Plastic Limit ($PL$):** The minimum water content at which the soil remains in a plastic state (can be rolled into a $3\\text{ mm}$ thread without crumbling).\n3. **Shrinkage Limit ($SL$):** The maximum water content at which further reduction in moisture causes no further decrease in total soil volume (transition from semi-solid to solid state).\n\n### Step-by-Step Evaluation\nMoving from the liquid state to the solid state, water content strictly decreases:\n$$\\text{Liquid State} \\xrightarrow{LL} \\text{Plastic State} \\xrightarrow{PL} \\text{Semi-solid State} \\xrightarrow{SL} \\text{Solid State}$$\nTherefore, for a cohesive soil:\n$$LL > PL > SL$$\n(Note: For non-plastic or low-plasticity soils this order can differ, but for cohesive soils $LL > PL > SL$ holds.)\n\nTherefore, the correct answer is **Option B ($LL \\gt PL \\gt SL$)**.",
+        "images": []
       }
     },
     "ce:2008:q45": {
@@ -2720,8 +2726,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Indicators Used in Standard Water and Wastewater Quality Titration Tests",
+        "markdown": "### Concept & Governing Principle\nStandard volumetric/titrimetric methods for water and wastewater quality parameters rely on specific colour indicators to detect the stoichiometric endpoint.\n\n### Matching Group I with Group II\n- **P. Azide modified Winkler method for Dissolved Oxygen (DO):** Dissolved oxygen oxidizes $\\text{Mn}^{2+}$ to $\\text{Mn}^{4+}$, which upon acidification liberates iodine ($\\text{I}_2$) from $\\text{KI}$. The liberated $\\text{I}_2$ is titrated against standard sodium thiosulfate ($\\text{Na}_2\\text{S}_2\\text{O}_3$) using **Starch (4)** as the indicator (deep blue to colourless). Thus, **P–4**.\n- **Q. Dichromate method for Chemical Oxygen Demand (COD):** Organic matter is oxidized by excess potassium dichromate ($\\text{K}_2\\text{Cr}_2\\text{O}_7$) in strong acid, and the unconsumed dichromate is back-titrated with standard Ferrous Ammonium Sulfate (FAS) using **Ferroin / Ferrion (2)** indicator (blue-green to reddish-brown). Thus, **Q–2**.\n- **R. EDTA titrimetric method for Hardness:** Multivalent cations ($\\text{Ca}^{2+}, \\text{Mg}^{2+}$) are complexed with EDTA at $\\text{pH} \\approx 10$ using **Eriochrome Black T (1)** indicator (wine-red to sky-blue). Thus, **R–1**.\n- **S. Mohr or Argentometric method for Chlorides:** Chloride ions are titrated against standard silver nitrate ($\\text{AgNO}_3$) using **Potassium chromate (3)** as the indicator (yellow solution forms a brick-red $\\text{Ag}_2\\text{CrO}_4$ precipitate at the endpoint). Thus, **S–3**.\n\n### Option Evaluation\nThe correct matching sequence is **P-4, Q-2, R-1, S-3**, which corresponds to **Option B**.\n\nTherefore, the correct answer is **Option B (P-4 Q-2 R-1 S-3)**.",
+        "images": []
       }
     },
     "ce:2008:q58": {
@@ -2765,8 +2772,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Hydraulic Design of Sewer Junctions (Crown-to-Crown Matching)",
+        "markdown": "### Concept & Governing Principle\nWhen an incoming sewer of smaller diameter joins an outgoing sewer of larger diameter at a junction or manhole, their relative vertical alignment must prevent surcharging and backflow into the upstream sewer.\n\n### Analysis of Assertion [A] and Reason [R]\n- **Assertion [A]:** *The crown of the outgoing larger diameter sewer is always matched with the crown of the incoming smaller diameter sewer.* This is **true** (crown-to-crown or soffit-to-soffit alignment is standard practice, though $0.8D$ matching is also sometimes used; invert-to-invert matching is avoided).\n- **Reason [R]:** *It eliminates backing up of sewage in the incoming smaller diameter sewer.* This is **true** and is the exact hydraulic reason for Assertion [A]. If the inverts were matched instead, when the larger outgoing sewer flows full or near-full, its hydraulic grade line (water surface) would rise above the crown of the smaller incoming sewer, causing sewage to back up (surcharge) into the smaller pipe and reduce its carrying capacity. Matching crowns ensures the crown of the smaller sewer is never submerged below the crown of the larger sewer under normal gravity flow.\n\nTherefore, the correct answer is **Option A (Both [A] and [R] are true and [R] is the correct reason for [A])**.",
+        "images": []
       }
     },
     "ce:2008:q59": {
@@ -2906,8 +2914,9 @@
         ]
       },
       "detailed_solution": {
-        "concept": "CE Core Engineering",
-        "markdown": null
+        "concept": "Wastewater Treatment Terminology: Stages, Unit Operations, and Unit Processes",
+        "markdown": "### Concept & Governing Principle\nWastewater treatment systems are classified both by treatment stage (primary, secondary, tertiary) and by the fundamental mechanism of contaminant removal (unit operations vs. unit processes).\n\n### Matching Group I with Group II\n- **P. Primary treatment:** Focuses on the **removal of solid materials from incoming wastewater** (4) such as floating debris, grit, and settleable suspended solids via screening, grit chambers, and primary sedimentation. Thus, **P–4**.\n- **Q. Secondary treatment:** Biological treatment aimed at the **conversion of soluble organic matter to biomass** (3) (settleable microbial flocs/biofilm) using processes like activated sludge or trickling filters. Thus, **Q–3**.\n- **R. Unit operation:** A treatment method in which **contaminant removal occurs by physical forces** (1) such as gravity settling, screening, filtration, and gas transfer. Thus, **R–1**.\n- **S. Unit process:** A treatment method **involving biological and/or chemical reactions** (2) such as coagulation, disinfection, precipitation, or aerobic/anaerobic biodegradation. Thus, **S–2**.\n\n### Option Evaluation\nThe correct matching is **P-4, Q-3, R-1, S-2**, which corresponds to **Option A**.\n\nTherefore, the correct answer is **Option A (P-4 Q-3 R-1 S-2)**.",
+        "images": []
       }
     },
     "ce:2008:q62": {

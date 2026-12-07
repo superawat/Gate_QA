@@ -3541,8 +3541,9 @@
     },
     "go:648": {
       "type": "MCQ",
-      "answer": "C",
-      "note": "auto_backfill:gateoverflow_widget:https://gateoverflow.in/648/gate-cse-2000-question-2-1"
+      "answer": "D",
+      "tolerance": null,
+      "note": "Phase 7C: Overlap k can only be 0 or 1, not any value between 0 and 1 (Option D None of the above)"
     },
     "go:627": {
       "type": "MCQ",
@@ -12456,10 +12457,11 @@
       "note": "gate_cse_batch_audit:Ingested missing question from GATE CSE 1995"
     },
     "go:2630": {
-      "type": "MCQ",
-      "answer": "C",
+      "type": "MTA",
+      "answer": "MTA",
       "tolerance": null,
-      "note": "gate_cse_batch_audit:Ingested missing question from GATE CSE 1995"
+      "note": "Phase 7C: Options C and D are mathematically identical general solutions",
+      "exam_uid": "cse:1995:set1:main:q2-18"
     },
     "go:2437": {
       "type": "MCQ",
@@ -12859,17 +12861,14 @@
       }
     },
     "go:87141": {
-      "answer_uid": "manual:go:87141",
       "type": "MSQ",
       "answer": [
         "A",
-        "C"
+        "C",
+        "D"
       ],
       "tolerance": null,
-      "source": {
-        "kind": "manual_verified",
-        "note": "dec_101:batch_1992_1989_audit:1989"
-      }
+      "note": "Phase 7C: Statements A, C, and D are all FALSE (sum of 3 iid Exp is Erlang-3, not Exp)"
     },
     "go:84051": {
       "answer_uid": "manual:go:84051",
@@ -13905,9 +13904,477 @@
       "answer": "D",
       "tolerance": null,
       "note": "gate_ce_2023:ga:q8_s2:apenyo_pensive_thoughtful"
+    },
+    "me:2001:q24": {
+      "type": "MCQ",
+      "answer": "D",
+      "tolerance": null,
+      "note": "gate_me_2001_q24:pfa_uses_route_sheets"
+    },
+    "pp:me:2001:q24": {
+      "type": "MCQ",
+      "answer": "D",
+      "tolerance": null,
+      "note": "gate_me_2001_q24:pfa_uses_route_sheets"
+    },
+    "me:2001:q5": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "gate_me_2001_q5:smaller_pressure_angle_during_rise"
+    },
+    "pp:me:2001:q5": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "gate_me_2001_q5:smaller_pressure_angle_during_rise"
+    },
+    "me:2001:q33": {
+      "type": "MCQ",
+      "answer": "A",
+      "tolerance": null,
+      "note": "gate_me_2001_q33:two_equal_masses_2mg"
+    },
+    "pp:me:2001:q33": {
+      "type": "MCQ",
+      "answer": "A",
+      "tolerance": null,
+      "note": "gate_me_2001_q33:two_equal_masses_2mg"
+    },
+    "me:2002:q3": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "gate_me_2002_q3:regression_estimation_not_causation"
+    },
+    "pp:me:2002:q3": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "gate_me_2002_q3:regression_estimation_not_causation"
+    },
+    "me:2002:q5": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_me_2002_q5:options_B_and_C_mathematically_identical_mta"
+    },
+    "pp:me:2002:q5": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_me_2002_q5:options_B_and_C_mathematically_identical_mta"
+    },
+    "me:2002:q10": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "gate_me_2002_q10:coriolis_in_shaper_mechanism"
+    },
+    "pp:me:2002:q10": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "gate_me_2002_q10:coriolis_in_shaper_mechanism"
+    },
+    "me:2002:q49": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "gate_me_2002_q49:neon_monoatomic_gamma_5_3_592ms"
+    },
+    "pp:me:2002:q49": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "gate_me_2002_q49:neon_monoatomic_gamma_5_3_592ms"
+    },
+    "ee:2001:q11": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "gate_ee_2001_q11:3phase_power_3_2_VI_cos_phi"
+    },
+    "pp:ee:2001:q11": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "gate_ee_2001_q11:3phase_power_3_2_VI_cos_phi"
+    },
+    "ee:2003:q85": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "gate_ee_2003_q85:bjt_saturation_0V_4A"
+    },
+    "pp:ee:2003:q85": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "gate_ee_2003_q85:bjt_saturation_0V_4A"
+    },
+    "ee:2007:q69": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "gate_ee_2007_q69:int_instruction_brq_machine_cycle"
+    },
+    "pp:ee:2007:q69": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "gate_ee_2007_q69:int_instruction_brq_machine_cycle"
+    },
+    "ee:2010:q36": {
+      "type": "MCQ",
+      "answer": "A",
+      "tolerance": null,
+      "note": "gate_ee_2010_q36:polar_plot_A_asymptote_minus_3_4"
+    },
+    "pp:ee:2010:q36": {
+      "type": "MCQ",
+      "answer": "A",
+      "tolerance": null,
+      "note": "gate_ee_2010_q36:polar_plot_A_asymptote_minus_3_4"
+    },
+    "ee:2006:q76": {
+      "type": "MCQ",
+      "answer": "A",
+      "tolerance": null,
+      "note": "gate_ee_2006_q76:orthogonal_set_option_A"
+    },
+    "pp:ee:2006:q76": {
+      "type": "MCQ",
+      "answer": "A",
+      "tolerance": null,
+      "note": "gate_ee_2006_q76:orthogonal_set_option_A"
+    },
+    "ee:2006:q77": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "gate_ee_2006_q77:linearly_dependent_option_B"
+    },
+    "pp:ee:2006:q77": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "gate_ee_2006_q77:linearly_dependent_option_B"
+    },
+    "ee:2004:q64": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_ee_2004_q64:omega0_10000_absent_from_options_mta"
+    },
+    "pp:ee:2004:q64": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_ee_2004_q64:omega0_10000_absent_from_options_mta"
+    },
+    "ee:2004:q70": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_ee_2004_q70:rlc_does_not_affect_Z_flag_infinite_loop_mta"
+    },
+    "pp:ee:2004:q70": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_ee_2004_q70:rlc_does_not_affect_Z_flag_infinite_loop_mta"
+    },
+    "ee:2008:q46": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_ee_2008_q46:vz_2_5V_halts_integrator_at_vi_2_5V_mta"
+    },
+    "pp:ee:2008:q46": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_ee_2008_q46:vz_2_5V_halts_integrator_at_vi_2_5V_mta"
+    },
+    "ec:2001:q19": {
+      "type": "MCQ",
+      "answer": "D",
+      "tolerance": null,
+      "note": "gate_ec_2001_q19:nyquist_reconstruction_ideal_lpf"
+    },
+    "pp:ec:2001:q19": {
+      "type": "MCQ",
+      "answer": "D",
+      "tolerance": null,
+      "note": "gate_ec_2001_q19:nyquist_reconstruction_ideal_lpf"
+    },
+    "ec:2003:q15": {
+      "type": "MCQ",
+      "answer": "A",
+      "tolerance": null,
+      "note": "gate_ec_2003_q15:hf_rolloff_internal_capacitances"
+    },
+    "pp:ec:2003:q15": {
+      "type": "MCQ",
+      "answer": "A",
+      "tolerance": null,
+      "note": "gate_ec_2003_q15:hf_rolloff_internal_capacitances"
+    },
+    "ec:2003:q32": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_ec_2003_q32:missing_L1_L2_dots_mta"
+    },
+    "pp:ec:2003:q32": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_ec_2003_q32:missing_L1_L2_dots_mta"
+    },
+    "ec:2003:q49": {
+      "type": "MCQ",
+      "answer": "D",
+      "tolerance": null,
+      "note": "gate_ec_2003_q49:jfet_vccs"
+    },
+    "pp:ec:2003:q49": {
+      "type": "MCQ",
+      "answer": "D",
+      "tolerance": null,
+      "note": "gate_ec_2003_q49:jfet_vccs"
+    },
+    "ec:2004:q54": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_ec_2004_q54:8255_mode1_mode2_swapped_in_options_mta"
+    },
+    "pp:ec:2004:q54": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_ec_2004_q54:8255_mode1_mode2_swapped_in_options_mta"
+    },
+    "ec:2004:q86": {
+      "type": "MCQ",
+      "answer": "A",
+      "tolerance": null,
+      "note": "gate_ec_2004_q86:1khz_am_vswr_tuned_sensitivity"
+    },
+    "pp:ec:2004:q86": {
+      "type": "MCQ",
+      "answer": "A",
+      "tolerance": null,
+      "note": "gate_ec_2004_q86:1khz_am_vswr_tuned_sensitivity"
+    },
+    "ec:2005:q13": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "gate_ec_2005_q13:si_native_sio2_properties"
+    },
+    "pp:ec:2005:q13": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "gate_ec_2005_q13:si_native_sio2_properties"
+    },
+    "ec:2005:q27": {
+      "type": "MCQ",
+      "answer": "D",
+      "tolerance": null,
+      "note": "gate_ec_2005_q27:feedback_instability_minus_180_deg"
+    },
+    "pp:ec:2005:q27": {
+      "type": "MCQ",
+      "answer": "D",
+      "tolerance": null,
+      "note": "gate_ec_2005_q27:feedback_instability_minus_180_deg"
+    },
+    "ec:2005:q29": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "gate_ec_2005_q29:smith_chart_constant_resistance_circles"
+    },
+    "pp:ec:2005:q29": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "gate_ec_2005_q29:smith_chart_constant_resistance_circles"
+    },
+    "ec:2006:q35": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_ec_2006_q35:3db_bandwidth_options_invalid_mta"
+    },
+    "pp:ec:2006:q35": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_ec_2006_q35:3db_bandwidth_options_invalid_mta"
+    },
+    "ec:2006:q39": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "gate_ec_2006_q39:varactor_tuned_schottky_switch"
+    },
+    "pp:ec:2006:q39": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "gate_ec_2006_q39:varactor_tuned_schottky_switch"
+    },
+    "ec:2007:q45": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "gate_ec_2007_q45:dff_state_sequence_00_01_10_00"
+    },
+    "pp:ec:2007:q45": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "gate_ec_2007_q45:dff_state_sequence_00_01_10_00"
+    },
+    "ec:2007:q60": {
+      "type": "MCQ",
+      "answer": "A",
+      "tolerance": null,
+      "note": "gate_ec_2007_q60:lsb_spectrum_minus_B_to_B"
+    },
+    "pp:ec:2007:q60": {
+      "type": "MCQ",
+      "answer": "A",
+      "tolerance": null,
+      "note": "gate_ec_2007_q60:lsb_spectrum_minus_B_to_B"
+    },
+    "ec:2008:q11": {
+      "type": "MCQ",
+      "answer": "D",
+      "tolerance": null,
+      "note": "gate_ec_2008_q11:notch_filter_jw_zeros"
+    },
+    "pp:ec:2008:q11": {
+      "type": "MCQ",
+      "answer": "D",
+      "tolerance": null,
+      "note": "gate_ec_2008_q11:notch_filter_jw_zeros"
+    },
+    "ec:2008:q35": {
+      "type": "MCQ",
+      "answer": "A",
+      "tolerance": null,
+      "note": "gate_ec_2008_q35:linear_tv_ti_nl_lti_matching"
+    },
+    "pp:ec:2008:q35": {
+      "type": "MCQ",
+      "answer": "A",
+      "tolerance": null,
+      "note": "gate_ec_2008_q35:linear_tv_ti_nl_lti_matching"
+    },
+    "ec:2008:q54": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_ec_2008_q54:cmos_diagram_wire_glitch_mta"
+    },
+    "pp:ec:2008:q54": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "gate_ec_2008_q54:cmos_diagram_wire_glitch_mta"
+    },
+    "ec:2008:q60": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "gate_ec_2008_q60:nor_latch_Q1_then_Q0"
+    },
+    "pp:ec:2008:q60": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "gate_ec_2008_q60:nor_latch_Q1_then_Q0"
+    },
+    "ec:2008:q64": {
+      "type": "MCQ",
+      "answer": "D",
+      "tolerance": null,
+      "note": "gate_ec_2008_q64:single_mode_not_preserved_2a_half_lambda"
+    },
+    "pp:ec:2008:q64": {
+      "type": "MCQ",
+      "answer": "D",
+      "tolerance": null,
+      "note": "gate_ec_2008_q64:single_mode_not_preserved_2a_half_lambda"
+    },
+    "ec:2010:q50": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "gate_ec_2010_q50:sfg_transfer_function_s_plus_1"
+    },
+    "pp:ec:2010:q50": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "gate_ec_2010_q50:sfg_transfer_function_s_plus_1"
+    },
+    "ce:2007:q29": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "Phase 7B-4: CV = 8.8/33 = 0.2667 (Option C)"
+    },
+    "pp:ce:2007:q29": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "Phase 7B-4: CV = 8.8/33 = 0.2667 (Option C)"
+    },
+    "ce:2006:q5": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "Phase 7B-4: Pinned-fixed column as K_T->inf gives alpha=2.05 (Option C)"
+    },
+    "pp:ce:2006:q5": {
+      "type": "MCQ",
+      "answer": "C",
+      "tolerance": null,
+      "note": "Phase 7B-4: Pinned-fixed column as K_T->inf gives alpha=2.05 (Option C)"
+    },
+    "ce:2002:q18": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "Phase 7B-4: Confined aquifer open well water level decreases when atmospheric pressure increases (Option B)"
+    },
+    "pp:ce:2002:q18": {
+      "type": "MCQ",
+      "answer": "B",
+      "tolerance": null,
+      "note": "Phase 7B-4: Confined aquifer open well water level decreases when atmospheric pressure increases (Option B)"
+    },
+    "ce:2001:q9": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "Phase 7B-4: Both Option A and Option C are factually false in single-choice MCQ"
+    },
+    "pp:ce:2001:q9": {
+      "type": "MTA",
+      "answer": "MTA",
+      "tolerance": null,
+      "note": "Phase 7B-4: Both Option A and Option C are factually false in single-choice MCQ"
     }
   },
   "stats": {
-    "records": 1969
+    "records": 2047
   }
 }

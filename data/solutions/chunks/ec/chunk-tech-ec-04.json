@@ -1,0 +1,537 @@
+{
+  "chunkId": "CHUNK-TECH-EC-04",
+  "branch": "ec",
+  "year": "all",
+  "section": "tech",
+  "generatedAt": "2026-12-07T10:24:17.316Z",
+  "count": 18,
+  "offset": 0,
+  "totalMatchingInBacklog": 18,
+  "remainingAfterSlice": 0,
+  "questions": [
+    {
+      "uid": "ec:2003:q38",
+      "branch": "ec",
+      "year": 2003,
+      "set": 1,
+      "qNum": 38,
+      "title": "GATE EC 2003 | Set 1 | Question: 38",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Electronic Devices",
+      "subtopic": "Basic Semiconductor Physics",
+      "officialAnswer": "A",
+      "questionHtml": "An n-type silicon bar 0.1 cm long and 100 $\\mu m^{2}$ in cross-sectional area has a majority carrier concentration of $5\\times 10^{20}/m^{2}$ and the carrier mobility is 0.13 $m^{2}/V-s$ at 300 K. If the charge of an electron is $1.6\\times 10^{-19}$ coulomb, then the resistance of the bar is",
+      "options": [
+        "$10^{6}$ Ohm",
+        "$10^{4}$ Ohm",
+        "$10^{-1}$ Ohm",
+        "$10^{-4}$ Ohm"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Electrical Conductivity and Resistance of a Semiconductor Bar",
+        "markdown": "### Concept & Governing Principle\nThe electrical conductivity $\\sigma$ of an n-type semiconductor (where majority carrier concentration $n \\gg p$) is governed by the drift of electrons:\n$$\\sigma = n q \\mu_n$$\nThe resistance $R$ of a uniform bar of length $L$ and cross-sectional area $A$ is given by:\n$$R = \\rho \\frac{L}{A} = \\frac{L}{\\sigma A}$$\n\n### Given Data\n- Length of the silicon bar, $L = 0.1\\text{ cm} = 10^{-3}\\text{ m}$\n- Cross-sectional area, $A = 100\\ \\mu\\text{m}^2 = 100 \\times (10^{-6}\\text{ m})^2 = 10^{-10}\\text{ m}^2$\n- Majority carrier concentration, $n = 5 \\times 10^{20}\\text{ m}^{-3}$ (note: the question stem prints $/\\text{m}^2$ as a typographical error for $/\\text{m}^3$)\n- Electron mobility, $\\mu_n = 0.13\\text{ m}^2/\\text{V}\\cdot\\text{s}$\n- Electronic charge, $q = 1.6 \\times 10^{-19}\\text{ C}$\n\n### Step-by-Step Derivation\n1. **Calculate conductivity ($\\sigma$):**\n   $$\\sigma = (5 \\times 10^{20}\\text{ m}^{-3})(1.6 \\times 10^{-19}\\text{ C})(0.13\\text{ m}^2/\\text{V}\\cdot\\text{s}) = 10.4\\text{ S/m}$$\n\n2. **Calculate resistance ($R$):**\n   $$R = \\frac{L}{\\sigma A} = \\frac{10^{-3}\\text{ m}}{(10.4\\text{ S/m})(10^{-10}\\text{ m}^2)} = \\frac{10^7}{10.4}\\ \\Omega \\approx 0.9615 \\times 10^6\\ \\Omega \\approx 10^6\\ \\Omega$$\n\n### Option Evaluation\nComparing with the given choices, $0.9615 \\times 10^6\\ \\Omega$ rounds to $10^6\\ \\Omega$, which matches **Option A**.\n\nTherefore, the correct answer is **Option A ($10^{6}$ Ohm)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2003:q39",
+      "branch": "ec",
+      "year": 2003,
+      "set": 1,
+      "qNum": 39,
+      "title": "GATE EC 2003 | Set 1 | Question: 39",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Electronic Devices",
+      "subtopic": "Basic Semiconductor Physics",
+      "officialAnswer": "D",
+      "questionHtml": "The electron concentration in a sample of uniformly doped n-type silicon at 300 K varies linearly from $10^{17}/cm^{3}$ at x = 0 to $6\\times 10^{16}/cm^{3}$ at x = 2$\\mu m$. Assume a situation that electrons are supplied to keep this concentration gradient constant with time. If electronic charge is $1.6\\times 10^{-19}$ coulomb and the diffusion constant $D_{n}=35$ $cm^{2}/s$, the current density in the silicon, if no electric field is present, is",
+      "options": [
+        "zero",
+        "$-112$ $A/cm^{2}$",
+        "$+1120$ $A/cm^{2}$",
+        "$-1112$ $A/cm^{2}$"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Electron Diffusion Current Density in n-Type Silicon",
+        "markdown": "### Concept / Governing Principle\nWith zero electric field ($\\mathcal{E} = 0$), the electron current density is purely due to diffusion:\n$$J_n = q D_n \\frac{dn}{dx}$$\n\n### Given Data\n- $n(0) = 10^{17}\\text{ cm}^{-3}$, $n(2\\ \\mu\\text{m}) = 6 \\times 10^{16}\\text{ cm}^{-3}$, $\\Delta x = 2\\ \\mu\\text{m} = 2 \\times 10^{-4}\\text{ cm}$\n- $q = 1.6 \\times 10^{-19}\\text{ C}$, $D_n = 35\\text{ cm}^2/\\text{s}$\n\n### Step-by-Step Derivation\n1. Concentration gradient:\n   $$\\frac{dn}{dx} = \\frac{6 \\times 10^{16} - 10^{17}}{2 \\times 10^{-4}} = -2 \\times 10^{20}\\text{ cm}^{-4}$$\n2. Diffusion current density:\n   $$J_n = (1.6 \\times 10^{-19})(35)(-2 \\times 10^{20}) = -1120\\text{ A/cm}^2$$\n\nTherefore, the correct answer is **Option D ($-1120$ $A/cm^{2}$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2003:q40",
+      "branch": "ec",
+      "year": 2003,
+      "set": 1,
+      "qNum": 40,
+      "title": "GATE EC 2003 | Set 1 | Question: 40",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Electronic Devices",
+      "subtopic": "PN-Junction Diodes and Special Diodes",
+      "officialAnswer": "C",
+      "questionHtml": "Match items in Group 1 with items in Group 2, most suitably.\n<br><img src=\"/question-images/ec/2003/ec-2003-852fb49bd0.webp\"/>",
+      "options": [
+        "P - 1, Q - 2, R - 4, S - 3",
+        "P - 2, Q - 3, R - 1, S - 4",
+        "P - 3 Q - 4, R - 1, S - 2",
+        "P - 2, Q - 1, R - 4, S - 3"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Operating Principles of Optoelectronic and Tunneling Diodes",
+        "markdown": "### Concept & Governing Principle\nEach specialized semiconductor device in Group 1 relies on a distinct physical mechanism listed in Group 2:\n- **LED (Light Emitting Diode):** Under forward bias, electrons and holes recombine radiatively across the bandgap via **spontaneous emission**, producing incoherent light.\n- **Avalanche Photodiode (APD):** Operated under high reverse bias near breakdown, photogenerated carriers undergo impact ionization, resulting in avalanche multiplication and internal **current gain**.\n- **Tunnel Diode:** Constructed with **heavy doping** ($p^+$ and $n^+$ degenerate regions) to create an extremely narrow depletion width ($\\sim 10\\text{ nm}$), allowing quantum-mechanical tunneling of carriers.\n- **LASER (Light Amplification by Stimulated Emission of Radiation):** Relies on population inversion and stimulated emission in an optical cavity to produce **coherent radiation**.\n\n### Matching Group 1 with Group 2\n- **P (LED)** $\\rightarrow$ **3 (Spontaneous emission)**\n- **Q (Avalanche photodiode)** $\\rightarrow$ **4 (Current gain)**\n- **R (Tunnel diode)** $\\rightarrow$ **1 (Heavy doping)**\n- **S (LASER)** $\\rightarrow$ **2 (Coherent radiation)**\n\n### Option Evaluation\nThe matching sequence `P - 3, Q - 4, R - 1, S - 2` corresponds to **Option C**.\n\nTherefore, the correct answer is **Option C (P - 3 Q - 4, R - 1, S - 2)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2003:q48",
+      "branch": "ec",
+      "year": 2003,
+      "set": 1,
+      "qNum": 48,
+      "title": "GATE EC 2003 | Set 1 | Question: 48",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Analog Circuits",
+      "subtopic": "Diodes Applications",
+      "officialAnswer": "C",
+      "questionHtml": "The output voltage of the regulated power supply shown in the figure is  <br><img src=\"/question-images/ec/2003/ec-2003-b46135833b.webp\"/>",
+      "options": [
+        "3 V",
+        "6 V",
+        "9 V",
+        "12 V"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Series Voltage Regulator Using Op-Amp, Zener Reference, and Pass Transistor",
+        "markdown": "### Concept & Governing Principle\nIn a series linear voltage regulator using an operational amplifier with negative feedback, the Zener diode establishes a fixed reference voltage at the non-inverting input ($V_+$). Due to virtual short at the input of an ideal op-amp, the inverting input voltage ($V_-$) tracks $V_+$. The pass transistor (emitter follower) provides current gain inside the feedback loop.\n\n### Given Data\n- Unregulated DC input voltage, $V_{\\text{in}} = 15\\text{ V}$\n- Zener breakdown voltage, $V_Z = 3\\text{ V}$\n- Feedback resistors: $R_f = 40\\text{ k}\\Omega$ (from output $V_o$ to $V_-$) and $R_1 = 20\\text{ k}\\Omega$ (from $V_-$ to ground)\n\n### Method & Equations\n1. Reference voltage at the non-inverting terminal:\n   $$V_+ = V_Z = 3\\text{ V}$$\n2. By virtual short of the ideal op-amp in negative feedback:\n   $$V_- = V_+ = 3\\text{ V}$$\n3. Applying the voltage divider rule at the inverting terminal:\n   $$V_- = V_o \\left(\\frac{R_1}{R_1 + R_f}\\right)$$\n\n### Step-by-Step Derivation\nSubstitute the given resistor values and $V_- = 3\\text{ V}$:\n$$3\\text{ V} = V_o \\left(\\frac{20\\text{ k}\\Omega}{20\\text{ k}\\Omega + 40\\text{ k}\\Omega}\\right) = V_o \\left(\\frac{20}{60}\\right) = \\frac{V_o}{3}$$\nSolving for the regulated output voltage $V_o$:\n$$V_o = 3 \\times 3\\text{ V} = 9\\text{ V}$$\nSince $V_{\\text{in}} = 15\\text{ V} > V_o + V_{BE} \\approx 9.7\\text{ V}$, the pass transistor and op-amp operate properly in the linear region.\n\n### Option Evaluation\nThe calculated regulated output voltage is $9\\text{ V}$, which matches **Option C**.\n\nTherefore, the correct answer is **Option C (9 V)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2003:q49",
+      "branch": "ec",
+      "year": 2003,
+      "set": 1,
+      "qNum": 49,
+      "title": "GATE EC 2003 | Set 1 | Question: 49",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Analog Circuits",
+      "subtopic": "FET and MOSFET Analysis",
+      "officialAnswer": "D",
+      "questionHtml": "The action of JFET in its equivalent circuit can best be represented as a",
+      "options": [
+        "Current controlled current source",
+        "Current controlled voltage source",
+        "Voltage controlled voltage source",
+        "Voltage controlled current source"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Small-Signal Equivalent Model of a JFET",
+        "markdown": "### Concept / Governing Principle\nIn the saturation (pinch-off) region, a JFET's drain current $i_d$ is controlled by the gate-source voltage $v_{gs}$ via the transconductance $g_m$ ($i_d = g_m v_{gs}$), while the reverse-biased gate draws negligible current ($i_g \\approx 0$).\n\nThus, the JFET acts as a **voltage-controlled current source (VCCS)**.\n\nTherefore, the correct answer is **Option D (Voltage controlled current source)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2003:q56",
+      "branch": "ec",
+      "year": 2003,
+      "set": 1,
+      "qNum": 56,
+      "title": "GATE EC 2003 | Set 1 | Question: 56",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Digital Circuits",
+      "subtopic": "Logic Families",
+      "officialAnswer": "B",
+      "questionHtml": "The DTL, TTL, ECL and CMOS famil GATE of digital ICs are compared in the following 4 columns <br><img src=\"/question-images/ec/2003/ec-2003-a199fbe4a1.webp\"/> The correct column is ",
+      "options": [
+        "P",
+        "Q",
+        "R",
+        "S"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Comparison of Digital IC Logic Families (DTL, TTL, ECL, CMOS)",
+        "markdown": "### Concept & Governing Principle\nDigital logic families differ in their switching mechanism, power dissipation, fan-out capability, and propagation delay:\n- **Fan-out:** DTL (Diode-Transistor Logic) has limited output current drive capability compared to TTL, ECL, and CMOS, giving it the **minimum fan-out** (typically $\\approx 8$).\n- **Power Consumption:** CMOS (Complementary MOS) draws negligible static current because one transistor in the complementary pair is always off in steady state, giving it the **minimum power consumption**.\n- **Propagation Delay:** ECL (Emitter-Coupled Logic) steers current between transistors without driving them into saturation, avoiding storage-time delay and achieving the **minimum propagation delay** (fastest switching).\n\n### Column Evaluation\nChecking the three rows against the four columns in the figure:\n1. **Fanout is minimum:** DTL (matches columns P and Q)\n2. **Power consumption is minimum:** CMOS (matches column Q)\n3. **Propagation delay is minimum:** ECL (matches column Q)\n\nOnly column **Q** correctly identifies `(DTL, CMOS, ECL)` across all three criteria.\n\nTherefore, the correct answer is **Option B (Q)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2003:q77",
+      "branch": "ec",
+      "year": 2003,
+      "set": 1,
+      "qNum": 77,
+      "title": "GATE EC 2003 | Set 1 | Question: 77",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Communication Systems",
+      "subtopic": "Analog Communications",
+      "officialAnswer": "B",
+      "questionHtml": "Choose the correct one from among the alternative A,B,C,D after matching an item in Group 1 with most appropriate item in Group 2. <br><img src=\"/question-images/ec/2003/ec-2003-3ddef9859b.webp\"/>",
+      "options": [
+        "P-1; Q-3; R-2; S-4",
+        "P-6; Q-5; R-2; S-3",
+        "P-6; Q-1; R-3; S-2",
+        "P-5; Q-6; R-1; S-3"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Functional Blocks in Analog Communication Systems",
+        "markdown": "### Concept & Governing Principle\nEach circuit block in Group 1 performs a standard modulation, demodulation, or frequency-translation function in analog communication systems:\n- **Ring Modulator (P):** A double-balanced diode bridge multiplier that suppresses both the carrier and the modulating signal, producing a Double-Sideband Suppressed-Carrier signal (**6: Generation of DSB-SC**).\n- **VCO (Voltage Controlled Oscillator, Q):** An oscillator whose instantaneous output frequency varies linearly with the applied modulating control voltage, directly implementing frequency modulation (**5: Generation of FM**).\n- **Foster-Seeley Discriminator (R):** A phase-shift frequency discriminator circuit that converts FM frequency deviations into amplitude variations via a tuned transformer (**2: Demodulation of FM**).\n- **Mixer (S):** A nonlinear or multiplying stage that combines an input RF signal with a local oscillator signal to produce sum and difference frequencies for superheterodyne receivers (**3: Frequency conversion**).\n\n### Matching Summary\n- **P** $\\rightarrow$ **6**\n- **Q** $\\rightarrow$ **5**\n- **R** $\\rightarrow$ **2**\n- **S** $\\rightarrow$ **3**\n\n### Option Evaluation\nThe combination `P-6; Q-5; R-2; S-3` matches **Option B**.\n\nTherefore, the correct answer is **Option B (P-6; Q-5; R-2; S-3)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2002:q11",
+      "branch": "ec",
+      "year": 2002,
+      "set": 1,
+      "qNum": 11,
+      "title": "GATE EC 2002 | Set 1 | Question: 11",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Digital Circuits",
+      "subtopic": "ADC and DAC",
+      "officialAnswer": "C",
+      "questionHtml": "The number of comparators required in a 3-bit comparator type ADC is",
+      "options": [
+        "2",
+        "3",
+        "7",
+        "8"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": "$2^{n}-1=2^{3}-1=7$",
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Flash (Comparator-Type) Analog-to-Digital Converter",
+        "markdown": "### Concept & Governing Principle\nA comparator-type (flash or parallel) ADC converts an analog input voltage into an $n$-bit digital output simultaneously in a single step by comparing the input against a ladder of uniformly spaced reference voltages.\n\n### Given Data\n- Resolution of the ADC, $n = 3\\text{ bits}$\n\n### Method & Equations\nAn $n$-bit binary code represents $2^n$ distinct quantization levels. Separating $2^n$ levels requires $2^n - 1$ threshold reference voltages, and each threshold requires one dedicated comparator:\n$$N_{\\text{comp}} = 2^n - 1$$\n\n### Step-by-Step Derivation\nSubstituting $n = 3$:\n$$N_{\\text{comp}} = 2^3 - 1 = 8 - 1 = 7$$\n\n### Option Evaluation\nThe required number of comparators is $7$, which matches **Option C**.\n\nTherefore, the correct answer is **Option C (7)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2002:q12",
+      "branch": "ec",
+      "year": 2002,
+      "set": 1,
+      "qNum": 12,
+      "title": "GATE EC 2002 | Set 1 | Question: 12",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Analog Circuits",
+      "subtopic": "BJT Analysis",
+      "officialAnswer": "D",
+      "questionHtml": "If the transistor in Figure is in saturation, then <br><img src=\"/question-images/ec/2002/ec-2002-8ca76ad208.webp\"/>",
+      "options": [
+        "$I_{C}$ is always equal to $\\beta_{dc}I_B$",
+        "$I_{C}$ is always equal to $-\\beta_{dc}I_B$",
+        "$I_{C}$ is greater than or equal to $\\beta_{dc}I_B$",
+        "$I_{C}$ is less than or equal to $\\beta_{dc}I_B$"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "BJT Saturation Region Current Relationship",
+        "markdown": "### Concept & Governing Principle\nFor an NPN Bipolar Junction Transistor (BJT) with dc current gain $\\beta_{dc}$:\n- In the **forward-active region**, the collector-base junction is reverse-biased and the collector current is strictly proportional to the base current: $I_C = \\beta_{dc} I_B$.\n- In the **saturation region**, both the base-emitter and base-collector junctions are forward-biased. The collector current is limited by the external collector circuit ($I_{C(\\text{sat})} \\approx \\frac{V_{CC} - V_{CE(\\text{sat})}}{R_C}$), while excess base current $I_B$ continues to be injected into the base.\n\n### Step-by-Step Analysis\n1. At the **edge of saturation**, $I_C = \\beta_{dc} I_B$.\n2. As the transistor is driven **deep into saturation**, $I_B$ increases beyond the minimum base current $I_{B(\\text{min})} = I_{C(\\text{sat})} / \\beta_{dc}$, while $I_C$ remains clamped near $I_{C(\\text{sat})}$.\n3. Consequently, throughout the saturation region (including its boundary):\n   $$I_C \\le \\beta_{dc} I_B$$\n\n### Option Evaluation\n- **Option A** ($I_C = \\beta_{dc} I_B$) holds only in the active region (and at the edge of saturation).\n- **Option B** ($I_C = -\\beta_{dc} I_B$) has an incorrect sign for the given NPN current directions.\n- **Option C** ($I_C \\ge \\beta_{dc} I_B$) is the opposite of the saturation condition.\n- **Option D** ($I_C \\le \\beta_{dc} I_B$) accurately describes the saturation condition.\n\nTherefore, the correct answer is **Option D ($I_{C}$ is less than or equal to $\\beta_{dc}I_B$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2002:q23",
+      "branch": "ec",
+      "year": 2002,
+      "set": 1,
+      "qNum": 23,
+      "title": "GATE EC 2002 | Set 1 | Question: 23",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Electromagnetics",
+      "subtopic": "Transmission Lines",
+      "officialAnswer": "D",
+      "questionHtml": "The VSWR can have any value between",
+      "options": [
+        "0 and 1",
+        "-1 and +1",
+        "0 and $\\infty$",
+        "1 and $\\infty$ "
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Transmission Line Reflections and Voltage Standing Wave Ratio (VSWR)",
+        "markdown": "### Concept & Governing Principle\nThe Voltage Standing Wave Ratio (VSWR) measures the impedance mismatch between a transmission line of characteristic impedance $Z_0$ and a load impedance $Z_L$. It is defined as the ratio of the maximum voltage magnitude to the minimum voltage magnitude along the line.\n\n### Method & Equations\nIn terms of the voltage reflection coefficient $\\Gamma = \\frac{Z_L - Z_0}{Z_L + Z_0}$, the VSWR is given by:\n$$\\text{VSWR} = \\frac{|V|_{\\max}}{|V|_{\\min}} = \\frac{1 + |\\Gamma|}{1 - |\\Gamma|}$$\nFor any passive load ($\\text{Re}(Z_L) \\ge 0$), the magnitude of the reflection coefficient is bounded by:\n$$0 \\le |\\Gamma| \\le 1$$\n\n### Step-by-Step Derivation\n1. **Lower bound ($|\\Gamma| = 0$):** When the load is perfectly matched to the line ($Z_L = Z_0$), there is no reflected wave ($|\\Gamma| = 0$), yielding:\n   $$\\text{VSWR}_{\\min} = \\frac{1 + 0}{1 - 0} = 1$$\n2. **Upper bound ($|\\Gamma| \\to 1$):** When the load is an open circuit, short circuit, or purely reactive ($|\\Gamma| = 1$), complete reflection occurs, yielding:\n   $$\\text{VSWR}_{\\max} = \\lim_{|\\Gamma| \\to 1^-} \\frac{1 + |\\Gamma|}{1 - |\\Gamma|} = \\infty$$\n\n### Option Evaluation\nSince $|\\Gamma| \\in [0, 1]$ and $\\frac{1+|\\Gamma|}{1-|\\Gamma|}$ is strictly increasing on $[0, 1)$, VSWR can take any real value in $[1, \\infty)$. Options A, B, and C include values below $1$, which are impossible for passive transmission lines.\n\nTherefore, the correct answer is **Option D ($1$ and $\\infty$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2002:q35",
+      "branch": "ec",
+      "year": 2002,
+      "set": 1,
+      "qNum": 35,
+      "title": "GATE EC 2002 | Set 1 | Question: 35",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Digital Circuits",
+      "subtopic": "Logic Families",
+      "officialAnswer": "C",
+      "questionHtml": "The circuit in figure has two CMOS NOR gates. This circuit functions as a: <br><img src=\"/question-images/ec/2002/ec-2002-4c125fdb12.webp\"/>",
+      "options": [
+        "flip flop",
+        "Schmitt trigger",
+        "Monostable multivibrator",
+        "Astable multivibrator"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "CMOS NOR Gate Monostable Multivibrator (One-Shot)",
+        "markdown": "### Concept & Governing Principle\nA multivibrator with one stable state and one quasi-stable state is a monostable multivibrator. When triggered by an external pulse, it transitions to the quasi-stable state for a duration determined by an $RC$ time constant before returning to its stable state.\n\n### Circuit Analysis\nFrom the given circuit diagram:\n- **Top NOR gate:** Both inputs are tied together, so it acts as a logic inverter with output $V_0$. Its input node is pulled up to $V_{SS}$ through resistor $R$ and coupled to the bottom gate's output via capacitor $C$.\n- **Bottom NOR gate:** Takes the trigger input $V_i$ and feedback $V_0$ as its two inputs.\n\n### Step-by-Step Operation\n1. **Stable State ($V_i = 0$):** The resistor $R$ pulls the input of the top NOR gate to $V_{SS}$ (logic $1$), so its output is $V_0 = 0\\text{ V}$ (logic $0$). With both inputs ($V_i = 0$ and $V_0 = 0$) low, the bottom NOR gate outputs $V_{SS}$ (logic $1$). Both plates of $C$ are at $V_{SS}$, so the capacitor is uncharged.\n2. **Triggering ($V_i$ pulses to $V_{SS}$):** The bottom NOR gate output immediately switches from $V_{SS}$ to $0\\text{ V}$. Because the voltage across capacitor $C$ cannot change instantaneously, the input to the top NOR gate drops to $0\\text{ V}$ (logic $0$), causing $V_0$ to switch to $V_{SS}$ (logic $1$).\n3. **Quasi-Stable State:** Even after $V_i$ returns to $0$, the feedback $V_0 = V_{SS}$ holds the bottom NOR gate output at $0\\text{ V}$. Capacitor $C$ now charges toward $V_{SS}$ through $R$ with time constant $\\tau = RC$.\n4. **Return to Stable State:** Once the top NOR gate input rises above its switching threshold ($\\approx V_{SS}/2$), $V_0$ switches back to $0\\text{ V}$, forcing the bottom NOR gate output back to $V_{SS}$ and restoring the initial stable state.\n\n### Option Evaluation\nBecause the circuit produces a single output pulse of fixed duration in response to an input trigger pulse, it functions as a monostable multivibrator.\n\nTherefore, the correct answer is **Option C (Monostable multivibrator)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2001:q6",
+      "branch": "ec",
+      "year": 2001,
+      "set": 1,
+      "qNum": 6,
+      "title": "GATE EC 2001 | Set 1 | Question: 6",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Analog Circuits",
+      "subtopic": "BJT Analysis",
+      "officialAnswer": "C",
+      "questionHtml": "The current gain of a BJT is",
+      "options": [
+        "$g_{m}r_{0}$",
+        "$\\frac{g_{m}}{r_{o}}$",
+        "$g_{m}r_{\\pi }$",
+        "$\\frac{g_{m}}{r_{\\pi }}$"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": "$h_{f e}=g_{m} \\cdot r_{\\pi}$\n\nTherefore, the correct answer is **C**.",
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "BJT Small-Signal Hybrid-$\\pi$ Model and Current Gain",
+        "markdown": "### Concept & Governing Principle\nIn the small-signal hybrid-$\\pi$ model of a Bipolar Junction Transistor (BJT) operating in the active region, the collector current is controlled by the base-emitter voltage $v_\\pi$, while the base current flows through the input resistance $r_\\pi$.\n\n### Method & Equations\nThe small-signal base current $i_b$ and short-circuit collector current $i_c$ are related to $v_\\pi$ by:\n$$i_b = \\frac{v_\\pi}{r_\\pi}$$\n$$i_c = g_m v_\\pi$$\nwhere $g_m = \\frac{I_C}{V_T}$ is the transconductance and $r_\\pi$ is the small-signal base-emitter resistance.\n\n### Step-by-Step Derivation\nThe short-circuit small-signal common-emitter current gain $\\beta$ (or $h_{fe}$) is defined as the ratio of collector current to base current:\n$$\\beta = h_{fe} = \\frac{i_c}{i_b} = \\frac{g_m v_\\pi}{v_\\pi / r_\\pi} = g_m r_\\pi$$\n\n### Option Evaluation\n- $g_m r_o$ (Option A) represents the intrinsic open-circuit voltage gain of a common-emitter amplifier, not the current gain.\n- $g_m / r_o$ (Option B) and $g_m / r_\\pi$ (Option D) have dimensions of $\\text{S}/\\Omega = \\text{A}^2/\\text{V}^2$ rather than being dimensionless.\n- $g_m r_\\pi$ (Option C) is dimensionless and equals $\\beta$.\n\nTherefore, the correct answer is **Option C ($g_{m}r_{\\pi}$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2001:q7",
+      "branch": "ec",
+      "year": 2001,
+      "set": 1,
+      "qNum": 7,
+      "title": "GATE EC 2001 | Set 1 | Question: 7",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Electronic Devices",
+      "subtopic": "BJT and FET Basics",
+      "officialAnswer": "B",
+      "questionHtml": "MOSFET can be used as a",
+      "options": [
+        "current controlled capacitor",
+        "voltage controlled capacitor",
+        "current controlled inductor",
+        "voltage controlled inductor"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": "Voltage controlled capacitor.\n\nTherefore, the correct answer is **B**.",
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "MOSFET Gate Capacitance and Voltage-Controlled Varactor Operation",
+        "markdown": "### Concept & Governing Principle\nIn a Metal-Oxide-Semiconductor Field-Effect Transistor (MOSFET), the gate terminal is separated from the semiconductor body/channel by a thin insulating oxide layer ($\\text{SiO}_2$), forming a MOS capacitor structure.\n\n### Step-by-Step Explanation\n1. When the source, drain, and body terminals are connected together (or appropriately biased) and a gate voltage $V_G$ is applied, the semiconductor surface beneath the oxide transitions through **accumulation**, **depletion**, and **inversion** regimes.\n2. In accumulation and strong inversion, the effective capacitance is the oxide capacitance $C_{\\text{ox}}$. In the depletion region, the depletion layer acts as a series capacitance $C_{\\text{dep}}(V_G)$ whose width varies with the applied gate voltage, reducing the total capacitance:\n   $$C_{\\text{total}}(V_G) = \\frac{C_{\\text{ox}} C_{\\text{dep}}(V_G)}{C_{\\text{ox}} + C_{\\text{dep}}(V_G)}$$\n3. Because the capacitance is directly modulated by the applied gate voltage $V_G$ (with negligible DC gate current), a MOSFET functions as a **voltage-controlled capacitor** (commonly called a MOS varactor in RF/analog ICs).\n\n### Option Evaluation\n- MOSFETs do not exhibit inductive behavior (eliminating Options C and D) and are voltage-controlled rather than current-controlled devices (eliminating Option A).\n\nTherefore, the correct answer is **Option B (voltage controlled capacitor)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2001:q9",
+      "branch": "ec",
+      "year": 2001,
+      "set": 1,
+      "qNum": 9,
+      "title": "GATE EC 2001 | Set 1 | Question: 9",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Analog Circuits",
+      "subtopic": "Operational Amplifiers",
+      "officialAnswer": "A",
+      "questionHtml": "The ideal OP-AMP has the following characteristics.",
+      "options": [
+        "$R_{i}=\\infty , A=\\infty , R_{0}=0$",
+        "$R_{i}=0, A=\\infty , R_{0}=0$",
+        "$R_{i}=\\infty , A=\\infty , R_{0}=\\infty$",
+        "$R_{i}=0 , A=\\infty , R_{0}=\\infty$"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Ideal Operational Amplifier (Op-Amp) Characteristics",
+        "markdown": "### Concept & Governing Principle\nAn ideal operational amplifier (op-amp) is modeled as a voltage-controlled voltage source with ideal input and output port characteristics so that it neither loads the driving stage nor suffers voltage drop when driving a load.\n\n### Step-by-Step Evaluation of Parameters\n1. **Input Resistance ($R_i$):** An ideal op-amp draws zero current into its inverting and non-inverting input terminals, which requires infinite input resistance:\n   $$R_i = \\infty$$\n2. **Open-Loop Voltage Gain ($A$):** An ideal op-amp provides infinite differential voltage amplification, enforcing the virtual short condition ($v_+ = v_-$) under negative feedback:\n   $$A = \\infty$$\n3. **Output Resistance ($R_o$):** An ideal op-amp acts as an ideal voltage source capable of delivering any required output current without terminal voltage drop, which requires zero output resistance:\n   $$R_o = 0$$\n\n### Option Evaluation\nMatching $R_i = \\infty$, $A = \\infty$, and $R_o = 0$ directly corresponds to Option A.\n\nTherefore, the correct answer is **Option A ($R_{i}=\\infty , A=\\infty , R_{0}=0$)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2001:q11",
+      "branch": "ec",
+      "year": 2001,
+      "set": 1,
+      "qNum": 11,
+      "title": "GATE EC 2001 | Set 1 | Question: 11",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Analog Circuits",
+      "subtopic": "Multivibrators and 555 Timer",
+      "officialAnswer": "C",
+      "questionHtml": "Consider the following two statements:<br><br>Statement 1: A stable multi-vibrator can be used for generating square wave.<br>Statement 2: B stable multi-vibrator can be used for storing binary information.",
+      "options": [
+        " Only statement 1 is correct",
+        "Only statement 2 is correct",
+        "Both the statements 1 and 2 are correct",
+        "Both the statements 1 and 2 are incorrect"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Astable and Bistable Multivibrator Applications",
+        "markdown": "### Concept & Governing Principle\nMultivibrators are two-state regenerative switching circuits classified by the number of stable states they possess: astable (zero stable states), monostable (one stable state), and bistable (two stable states).\n\n### Step-by-Step Statement Analysis\n1. **Statement 1 (Astable multivibrator):** An astable multivibrator has no stable state; it continuously oscillates between its two quasi-stable states without requiring an external trigger. Consequently, its output alternates between high and low voltage levels, making it widely used as a **square-wave generator** (relaxation oscillator). Thus, **Statement 1 is correct**.\n2. **Statement 2 (Bistable multivibrator):** A bistable multivibrator (flip-flop or latch) has two stable states corresponding to logic $0$ and logic $1$, and remains indefinitely in its current state until triggered to switch. Hence, it can **store 1 bit of binary information** and forms the fundamental building block of registers and SRAM. Thus, **Statement 2 is correct**.\n\n### Option Evaluation\nSince both Statement 1 and Statement 2 are true, Option C is correct.\n\nTherefore, the correct answer is **Option C (Both the statements 1 and 2 are correct)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2001:q19",
+      "branch": "ec",
+      "year": 2001,
+      "set": 1,
+      "qNum": 19,
+      "title": "GATE EC 2001 | Set 1 | Question: 19",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Communication Systems",
+      "subtopic": "Analog Communications",
+      "officialAnswer": "D",
+      "questionHtml": "A band limited signal is sampled at the Nyquist rate. The signal can be recovered\nby passing the samples through",
+      "options": [
+        "an RC filter ",
+        "an envelope detector",
+        "a PLL",
+        "an ideal low-pass filter with appropriate bandwidth"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Nyquist Sampling Theorem and Signal Reconstruction",
+        "markdown": "### Concept / Governing Principle\nBy the **Shannon–Nyquist sampling theorem**, a signal band-limited to $f_m$ Hz is uniquely determined by its samples taken at the Nyquist rate $f_s = 2f_m$ Hz.\n\n### Step-by-Step Analysis\n1. Sampling produces periodic spectral replicas $X_s(f) = f_s \\sum_{k=-\\infty}^{\\infty} X(f - k f_s)$.\n2. At $f_s = 2f_m$, the baseband spectrum $[-f_m, f_m]$ touches the first replica without aliasing.\n3. Passing the sampled impulse train through an **ideal low-pass filter** with cutoff frequency $f_c = f_m$ (gain $1/f_s$) removes all higher-frequency replicas ($k \\neq 0$) and recovers $x(t)$ exactly.\n\nTherefore, the correct answer is **Option D (an ideal LPF with appropriate bandwidth)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2001:q22",
+      "branch": "ec",
+      "year": 2001,
+      "set": 1,
+      "qNum": 22,
+      "title": "GATE EC 2001 | Set 1 | Question: 22",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Electromagnetics",
+      "subtopic": "Transmission Lines",
+      "officialAnswer": "C",
+      "questionHtml": "A transmission line is distortion-less if",
+      "options": [
+        "$RL=\\frac{1}{GC}$",
+        "RL=GC",
+        "LG=RC",
+        "RG=LC"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "Heaviside Distortionless Transmission Line Condition",
+        "markdown": "### Concept & Governing Principle\nA transmission line is distortionless if the attenuation constant $\\alpha$ is independent of frequency $\\omega$ and the phase constant $\\beta$ is linearly proportional to $\\omega$ (ensuring constant phase velocity $v_p = \\omega/\\beta$ and zero group-delay dispersion for all frequency components).\n\n### Method & Equations\nFor a transmission line with primary distributed constants $R$ (resistance), $L$ (inductance), $G$ (conductance), and $C$ (capacitance) per unit length, the propagation constant is:\n$$\\gamma = \\alpha + j\\beta = \\sqrt{(R + j\\omega L)(G + j\\omega C)}$$\n\n### Step-by-Step Derivation\nFactor out $R$ and $G$ from the two factors inside the square root:\n$$\\gamma = \\sqrt{RG}\\sqrt{\\left(1 + j\\omega \\frac{L}{R}\\right)\\left(1 + j\\omega \\frac{C}{G}\\right)}$$\nFor the expression inside the square root to become a perfect square of a linear function of $j\\omega$, the two time constants must be equal:\n$$\\frac{L}{R} = \\frac{C}{G} \\implies LG = RC$$\nSubstituting $LG = RC$ into $\\gamma$ gives:\n$$\\gamma = \\sqrt{RG}\\left(1 + j\\omega \\frac{L}{R}\\right) = \\sqrt{RG} + j\\omega \\sqrt{RG}\\frac{L}{R} = \\sqrt{RG} + j\\omega\\sqrt{LC}$$\nHence, $\\alpha = \\sqrt{RG}$ (constant, independent of $\\omega$) and $\\beta = \\omega\\sqrt{LC}$ (linear in $\\omega$), confirming distortionless propagation.\n\n### Option Evaluation\nThe derived condition $LG = RC$ matches Option C.\n\nTherefore, the correct answer is **Option C (LG=RC)**.",
+        "images": []
+      }
+    },
+    {
+      "uid": "ec:2001:q38",
+      "branch": "ec",
+      "year": 2001,
+      "set": 1,
+      "qNum": 38,
+      "title": "GATE EC 2001 | Set 1 | Question: 38",
+      "type": "MCQ",
+      "section": "Technical",
+      "subject": "Digital Circuits",
+      "subtopic": "Memories",
+      "officialAnswer": "B",
+      "questionHtml": "In the DRAM cell in figure, the $V_{t}$ of the NMOSFET is 1 V. For the following three combinations of WL and BL voltages.<br><img src=\"/question-images/ec/2001/ec-2001-4115a9b67a.webp\" />",
+      "options": [
+        "5 V; 3V; 7V",
+        "4 V; 3V; 4V",
+        "5 V; 5V; 5V",
+        "4 V; 4V; 4V"
+      ],
+      "goLink": "https://ec.gateoverflow.in",
+      "images": [],
+      "existingSolutionSnippet": null,
+      "status": "ACCEPTED",
+      "solution": {
+        "concept": "1T-1C DRAM Cell Threshold Voltage Drop ($V_{WL} - V_t$)",
+        "markdown": "### Concept / Governing Principle\nAn NMOS pass transistor with gate voltage $V_{WL}$ and threshold voltage $V_t = 1\\text{ V}$ conducts until the storage capacitor voltage $V_C$ reaches $V_{WL} - V_t = 5 - 1 = 4\\text{ V}$ (for $V_{BL} \\ge 4\\text{ V}$), or passes $V_{BL}$ directly when $V_{BL} < V_{WL} - V_t$.\n\n### Case-by-Case Evaluation\n1. **(i) $\\text{WL} = 5\\text{ V},\\ \\text{BL} = 5\\text{ V}$:** Capacitor charges up to $V_{WL} - V_t = 5 - 1 = 4\\text{ V}$.\n2. **(ii) $\\text{WL} = 5\\text{ V},\\ \\text{BL} = 3\\text{ V}$:** Since $V_{BL} = 3\\text{ V} < 4\\text{ V}$, the NMOS remains in triode until $V_C = 3\\text{ V}$.\n3. **(iii) $\\text{WL} = 5\\text{ V},\\ \\text{BL} = 7\\text{ V}$:** Even with $V_{BL} = 7\\text{ V}$, the gate is at $5\\text{ V}$, so the NMOS cuts off once $V_C$ reaches $V_{WL} - V_t = 4\\text{ V}$.\n\nTherefore, the correct answer is **Option B (4 V; 3V; 4V)**.",
+        "images": []
+      }
+    }
+  ],
+  "chunkStatus": "COMPLETED",
+  "completedAt": "2026-12-07T10:28:25.709Z"
+}
