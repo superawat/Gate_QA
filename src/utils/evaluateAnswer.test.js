@@ -4312,6 +4312,44 @@ describe("evaluateAnswer", () => {
           expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
           expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: false });
         });
+
+        test("evaluates ec:2026:q38 (GATE EC 2026 Set 1 Q38) as MCQ Option C (xy + \\bar{z})", () => {
+          const record = {
+            type: "MCQ",
+            answer: "C",
+            tolerance: null,
+          };
+          expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "c")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: false });
+        });
+
+        test("evaluates me:2023:q43 (GATE ME 2023 Set 1 Q43) as NAT 16.5 in [16.4, 16.6]", () => {
+          const record = {
+            type: "NAT",
+            answer: "16.5",
+            tolerance: { lower: 16.4, upper: 16.6 },
+          };
+          expect(evaluateAnswer(record, "16.5")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "16.4")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "16.6")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "16.39")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "16.61")).toEqual({ status: "evaluated", correct: false });
+        });
+
+        test("evaluates go:523108 (GATE CSE 2026 Set 2 Q38) as MSQ ['A', 'C', 'D']", () => {
+          const record = {
+            type: "MSQ",
+            answer: ["A", "C", "D"],
+            tolerance: null,
+          };
+          expect(evaluateAnswer(record, ["A", "C", "D"])).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, ["d", "a", "c"])).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, ["C", "D"])).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, ["A", "B", "C", "D"])).toEqual({ status: "evaluated", correct: false });
+        });
       });
     });
   });
