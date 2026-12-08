@@ -49,10 +49,12 @@ test.describe("UGC NET CSE Inclusion E2E", () => {
     const ugcnetBadge = page.getByTestId("ugcnet-badge").first();
     await expect(ugcnetBadge).toBeVisible({ timeout: 15000 });
 
-    // Open the question and confirm lazy paper shard fetch
+    // Open the question and confirm navigation + lazy paper shard fetch
     await page.locator("a, button").filter({ hasText: /Open/i }).first().click();
+    await expect(page).toHaveURL(/\/practice\/question\/ugcnet(?::|%3A)/i, { timeout: 15000 });
+    await expect(page.getByRole("button", { name: "Back to Results" })).toBeVisible({ timeout: 15000 });
     await expect(page.getByTestId("ugcnet-badge")).toBeVisible({ timeout: 15000 });
-    expect(requestedUrls.some((u) => u.includes("/data/ugcnet/papers/"))).toBe(true);
+    await expect.poll(() => requestedUrls.some((u) => u.includes("/data/ugcnet/papers/")), { timeout: 15000 }).toBe(true);
   });
 
   test("Cold direct navigation to /practice/question/ugcnet:544429 hydrates without redirecting", async ({ page }) => {
