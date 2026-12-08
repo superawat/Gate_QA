@@ -37,6 +37,7 @@ const shouldRuntimeCache = (url) => {
     "/data/ga/",
     "/data/da/shards/",
     "/data/da/answers-by-question-uid-v1.json",
+    "/data/ugcnet/",
     "/data/answers/",
     ".js",
     ".css",

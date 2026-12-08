@@ -3,7 +3,7 @@ import { FaCheckCircle, FaRegStar, FaStar } from "react-icons/fa";
 import { MathContent } from "../Math/MathRuntime";
 import { formatExplorePreview } from "../../utils/questionPreview";
 import { getDisplayQuestionTypeToken, MTA_EXPLANATION_TEXT } from "../../utils/questionType";
-import { isDaQuestion as isDaQuestionByMetadata, isIsroQuestion as isIsroQuestionByMetadata, isItQuestion, getQuestionTrack } from "../../utils/examTrack";
+import { isDaQuestion as isDaQuestionByMetadata, isIsroQuestion as isIsroQuestionByMetadata, isUgcnetQuestion as isUgcnetQuestionByMetadata, isItQuestion, getQuestionTrack } from "../../utils/examTrack";
 
 const typeStyles = {
   mcq: "bg-[color:var(--color-info-soft)] text-[color:var(--color-info-text)] ring-[color:var(--color-info-border)]",
@@ -15,6 +15,7 @@ const typeStyles = {
 };
 const isDaQuestion = (question = {}) => isDaQuestionByMetadata(question);
 const isIsroQuestion = (question = {}) => isIsroQuestionByMetadata(question);
+const isUgcnetQuestion = (question = {}) => isUgcnetQuestionByMetadata(question);
 
 const QuestionResultCard = ({
   question,
@@ -40,6 +41,14 @@ const QuestionResultCard = ({
                 className="rounded-full border border-amber-400/40 bg-amber-100 dark:bg-amber-950/40 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-amber-800 dark:text-amber-300"
               >
                 ISRO CS
+              </span>
+            ) : null}
+            {isUgcnetQuestion(question) ? (
+              <span
+                data-testid="ugcnet-badge"
+                className="rounded-full border border-teal-400/40 bg-teal-100 dark:bg-teal-950/40 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-teal-800 dark:text-teal-300"
+              >
+                UGC NET
               </span>
             ) : null}
             {isDaQuestion(question) ? <span className="rounded-full bg-violet-100 px-2 py-1 text-[10px] tracking-[0.12em] text-violet-800">GATE DA</span> : null}

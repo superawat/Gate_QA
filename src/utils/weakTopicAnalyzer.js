@@ -3,6 +3,7 @@ import { QuestionService } from "../services/QuestionService";
 import { AptitudeQuestionService } from "../services/AptitudeQuestionService";
 import { DaQuestionService } from "../services/DaQuestionService";
 import { IsroQuestionService } from "../services/IsroQuestionService";
+import { UgcnetQuestionService } from "../services/UgcnetQuestionService";
 import { GaOverlayService } from "../services/GaOverlayService";
 import { readAllGateGaEnabled } from "./allGateGaPreference";
 import { collectQuestionAliasUids } from "./gaProgressAlias";
@@ -127,6 +128,48 @@ const toNormalizedQuestion = (question = {}) => {
     return question?.question
       ? question
       : AptitudeQuestionService.normalizeQuestion(question);
+  }
+  if (uid.toLowerCase().startsWith("ugcnet:")) {
+    const rawSubject = question.subjectSlug || question.subject || "";
+    const paperTrack = String(question.paper_track || "").toLowerCase();
+    const isPaper1 = paperTrack === "general" || rawSubject === "paper-1" || rawSubject === "ugcnet:paper-1";
+    const canonicalSlug = isPaper1
+      ? "ugcnet:paper-1"
+      : ((typeof QuestionService?.normalizeSubjectSlug === "function"
+        ? QuestionService.normalizeSubjectSlug(rawSubject)
+        : null) || (typeof UgcnetQuestionService?.normalizeSubjectSlug === "function"
+        ? UgcnetQuestionService.normalizeSubjectSlug(rawSubject)
+        : rawSubject) || "other");
+    const canonicalLabel = isPaper1
+      ? "Paper 1: Teaching & Research Aptitude"
+      : ((typeof QuestionService?.getSubjectLabelBySlug === "function"
+        ? QuestionService.getSubjectLabelBySlug(canonicalSlug)
+        : null) || (typeof UgcnetQuestionService?.getSubjectLabelBySlug === "function"
+        ? UgcnetQuestionService.getSubjectLabelBySlug(canonicalSlug)
+        : "Specialized CS & Others"));
+
+    let subtopics = Array.isArray(question.subtopics) && question.subtopics.length > 0
+      ? question.subtopics
+      : [];
+    if (subtopics.length === 0 && Array.isArray(question.tags)) {
+      subtopics = question.tags
+        .filter((t) => t && !["ugcnet", "ugcnet-cse", canonicalSlug, rawSubject].includes(t) && !String(t).startsWith("ugcnet-"))
+        .map((t) => ({
+          slug: String(t).trim(),
+          label: typeof QuestionService?.formatSubtopicLabel === "function"
+            ? QuestionService.formatSubtopicLabel(t)
+            : String(t).replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+        }));
+    }
+
+    return {
+      ...question,
+      subjectSlug: canonicalSlug,
+      subjectLabel: canonicalLabel,
+      subject: canonicalLabel,
+      subtopics,
+      year: question.year || question.origin_year || question.exam?.year || null,
+    };
   }
   if (uid.toLowerCase().startsWith("isro:")) {
     const rawSubject = question.subjectSlug || question.subject || "";
@@ -1035,13 +1078,18 @@ export const buildWeakTopicInsights = ({
         : (!cseQ && typeof IsroQuestionService?.questionsByUid?.get === "function"
           ? IsroQuestionService.questionsByUid.get(trimmedKey)
           : null);
-      const aptQ = !cseQ && !isroQ && typeof AptitudeQuestionService?.getQuestionByUid === "function"
+      const ugcnetQ = !cseQ && !isroQ && typeof UgcnetQuestionService?.getQuestionByUid === "function"
+        ? UgcnetQuestionService.getQuestionByUid(trimmedKey)
+        : (!cseQ && !isroQ && typeof UgcnetQuestionService?.questionsByUid?.get === "function"
+          ? UgcnetQuestionService.questionsByUid.get(trimmedKey)
+          : null);
+      const aptQ = !cseQ && !isroQ && !ugcnetQ && typeof AptitudeQuestionService?.getQuestionByUid === "function"
         ? AptitudeQuestionService.getQuestionByUid(trimmedKey)
         : null;
-      const daQ = !cseQ && !isroQ && !aptQ && typeof DaQuestionService?.questionsByUid?.get === "function"
+      const daQ = !cseQ && !isroQ && !ugcnetQ && !aptQ && typeof DaQuestionService?.questionsByUid?.get === "function"
         ? DaQuestionService.questionsByUid.get(trimmedKey)
         : null;
-        const fallbackQ = cseQ || isroQ || aptQ || daQ;
+        const fallbackQ = cseQ || isroQ || ugcnetQ || aptQ || daQ;
       if (fallbackQ) {
         const rawSubject = fallbackQ.subjectSlug || fallbackQ.subject || "";
         const subjectSlug = (typeof QuestionService?.normalizeSubjectSlug === "function"
@@ -1476,13 +1524,15 @@ export const loadWeakTopicInsights = async ({
   const aptProgress = parseJson(storage?.getItem?.("gateqa_apt_progress_v1"), {});
   const daProgress = parseJson(storage?.getItem?.("gateqa_da_progress_v1"), {});
   const isroProgress = parseJson(storage?.getItem?.("gateqa_isro_progress_v1"), {});
-  const rawProgressRecords = { ...gateProgress, ...aptProgress, ...daProgress, ...isroProgress };
+  const ugcnetProgress = parseJson(storage?.getItem?.("gateqa_ugcnet_progress_v1"), {});
+  const rawProgressRecords = { ...gateProgress, ...aptProgress, ...daProgress, ...isroProgress, ...ugcnetProgress };
 
   const gateSolved = parseJson(storage?.getItem?.(SOLVED_STORAGE_KEY), []);
   const aptSolved = parseJson(storage?.getItem?.("gateqa-apt-solved-questions"), []);
   const daSolved = parseJson(storage?.getItem?.("gate_qa_da_solved_questions"), []);
   const isroSolved = parseJson(storage?.getItem?.("gate_qa_isro_solved_questions"), []);
-  const rawSolvedQuestionIds = [...gateSolved, ...aptSolved, ...daSolved, ...isroSolved];
+  const ugcnetSolved = parseJson(storage?.getItem?.("gate_qa_ugcnet_solved_questions"), []);
+  const rawSolvedQuestionIds = [...gateSolved, ...aptSolved, ...daSolved, ...isroSolved, ...ugcnetSolved];
 
   const { progressRecords, solvedQuestionIds, mockSummary } = mergeMockHistoryIntoProgress(
     rawProgressRecords,
@@ -1667,6 +1717,38 @@ export const loadWeakTopicInsights = async ({
         }
       } catch (isroErr) {
         console.warn("[WeakTopicAnalyzer] ISRO init warning:", isroErr?.message);
+      }
+    }
+  }
+
+  // 7. Enrich with UGC NET CSE Paper 2/3 questions (excludes Paper 1 General from CS technical analytics)
+  const hasUgcnetActivity = (ugcnetProgress && Object.keys(ugcnetProgress).length > 0)
+    || (Array.isArray(ugcnetSolved) && ugcnetSolved.length > 0);
+  const shouldIncludeUgcnet = hasUgcnetActivity || Boolean(options?.includeUgcnet);
+
+  if (shouldIncludeUgcnet) {
+    const appendUgcnet = (ugcnetQuestions) => {
+      if (!Array.isArray(ugcnetQuestions)) return;
+      for (const q of ugcnetQuestions) {
+        if (q?.paper_track === "general" || q?.subjectSlug === "paper-1") continue;
+        const uid = String(q?.question_uid || q?.uid || "");
+        if (uid && !seenUids.has(uid)) {
+          seenUids.add(uid);
+          questions.push(q);
+        }
+      }
+    };
+
+    if (UgcnetQuestionService.loaded && Array.isArray(UgcnetQuestionService.questions) && UgcnetQuestionService.questions.length > 0) {
+      appendUgcnet(UgcnetQuestionService.questions);
+    } else if (typeof UgcnetQuestionService?.init === "function") {
+      try {
+        await UgcnetQuestionService.init();
+        if (UgcnetQuestionService.loaded && Array.isArray(UgcnetQuestionService.questions) && UgcnetQuestionService.questions.length > 0) {
+          appendUgcnet(UgcnetQuestionService.questions);
+        }
+      } catch (ugcnetErr) {
+        console.warn("[WeakTopicAnalyzer] UGC NET init warning:", ugcnetErr?.message);
       }
     }
   }

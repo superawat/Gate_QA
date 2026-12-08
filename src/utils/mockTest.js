@@ -156,9 +156,13 @@ export const TECHNICAL_SUBJECT_SLUGS = new Set([
 ]);
 
 export const isTechnicalMockQuestion = (question = {}, questionMeta = null) => {
+  const paperTrack = String(question?.paper_track || questionMeta?.paper_track || "").trim().toLowerCase();
   const subject = String(question?.subject || questionMeta?.subject || "").trim().toLowerCase();
   const rawSlug = String(question?.subjectSlug || questionMeta?.subjectSlug || "").trim().toLowerCase();
-  const subjectSlug = rawSlug.replace(/^da:/i, "");
+  if (paperTrack === "general" || rawSlug === "paper-1" || rawSlug === "ugcnet:paper-1") {
+    return false;
+  }
+  const subjectSlug = rawSlug.replace(/^(?:da|ugcnet|isro):/i, "");
   const tags = (Array.isArray(question?.tags) ? question.tags : []).map((t) => String(t || "").toLowerCase());
 
   if (

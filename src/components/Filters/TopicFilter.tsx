@@ -109,6 +109,7 @@ const TopicFilter = () => {
             && !slug.includes('general-aptitude')
             && !slug.startsWith('da:')
             && !slug.startsWith('isro:')
+            && !slug.startsWith('ugcnet:')
             && !slug.startsWith('ec:')
             && !slug.startsWith('ec-')
             && !slug.startsWith('ee:')

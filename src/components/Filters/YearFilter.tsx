@@ -71,6 +71,10 @@ const YearFilter = () => {
                     || /^isro:/i.test(yearSetKey)
                     || /^isro\b/i.test(rawDisplay);
 
+                const isUgcnetYearSet = resolvedTrack === 'ugcnet'
+                    || /^ugcnet:/i.test(yearSetKey)
+                    || /^ugc\s*net\b/i.test(rawDisplay);
+
                 const isAdditional = Boolean(yearSet.isAdditional
                     || yearSet.paperScope === 'additional_ga'
                     || parsedKey?.isAdditional
@@ -82,7 +86,9 @@ const YearFilter = () => {
                         ? (rawDisplay.replace(/\s*IT\b/i, '').trim() || (yearSet.year ? String(yearSet.year) : rawDisplay))
                         : isIsroYearSet
                             ? (rawDisplay.replace(/\s*ISRO\s*/i, '').trim() || (yearSet.year ? String(yearSet.year) : rawDisplay))
-                            : isDaYearSet
+                            : isUgcnetYearSet
+                                ? (rawDisplay.replace(/^UGC\s*NET\s*/i, '').trim() || (yearSet.year ? String(yearSet.year) : rawDisplay))
+                                : isDaYearSet
                                 ? (rawDisplay.replace(/^gate\s+da\s+/i, '').trim() || (yearSet.year ? String(yearSet.year) : rawDisplay))
                                 : branchBadge
                                     ? (rawDisplay.replace(/^(?:gate\s+)?(?:ec|ee|me|ce)\s+/i, '').trim() || (yearSet.year ? String(yearSet.year) : rawDisplay))
@@ -90,7 +96,7 @@ const YearFilter = () => {
                 const isSelected = selectedYearSets.some((selected) => resolveCanonicalYearSetKey(selected) === rowCanonicalKey);
 
                 return (
-                    <label key={`${yearSetKey}-${branchBadge ? resolvedTrack : isIsroYearSet ? 'isro' : isDaYearSet ? 'da' : isItYearSet ? 'it' : 'cse'}`} className="flex items-center cursor-pointer group">
+                    <label key={`${yearSetKey}-${branchBadge ? resolvedTrack : isIsroYearSet ? 'isro' : isUgcnetYearSet ? 'ugcnet' : isDaYearSet ? 'da' : isItYearSet ? 'it' : 'cse'}`} className="flex items-center cursor-pointer group">
                         <input
                             data-testid={`year-filter-${yearSetKey}`}
                             type="checkbox"
@@ -114,6 +120,14 @@ const YearFilter = () => {
                                     className="rounded-full border border-amber-400/40 bg-amber-400/10 px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide text-amber-700 dark:text-amber-300"
                                 >
                                     ISRO
+                                </span>
+                            )}
+                            {isUgcnetYearSet && (
+                                <span
+                                    aria-label="UGC NET CS"
+                                    className="rounded-full border border-teal-400/40 bg-teal-400/10 px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide text-teal-700 dark:text-teal-300"
+                                >
+                                    UGC NET
                                 </span>
                             )}
                             {isDaYearSet && (

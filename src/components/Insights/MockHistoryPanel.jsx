@@ -19,8 +19,9 @@ import { AptitudeQuestionService } from "../../services/AptitudeQuestionService"
 import { BranchQuestionService } from "../../services/BranchQuestionService";
 import { DaQuestionService } from "../../services/DaQuestionService";
 import { IsroQuestionService } from "../../services/IsroQuestionService";
+import { UgcnetQuestionService } from "../../services/UgcnetQuestionService";
 import { QuestionService } from "../../services/QuestionService";
-import { isDaQuestion, isIsroQuestion } from "../../utils/examTrack";
+import { isDaQuestion, isIsroQuestion, isUgcnetQuestion } from "../../utils/examTrack";
 import { writeMockMissedReviewQueue } from "../../utils/mockMissedReview";
 import { reconstructMockAttemptReviewData } from "../../utils/mockHistoryReview";
 import { formatMockTimeSpent, getBranchSectionInfo, resolveCoreSectionTrack } from "../../utils/mockTest";
@@ -61,6 +62,9 @@ const resolveHistoryQuestionSync = (uid = "") => {
   }
   if (isIsroQuestion({ question_uid: cleanUid }) && typeof IsroQuestionService?.questionsByUid?.get === "function") {
     return IsroQuestionService.questionsByUid.get(cleanUid) || null;
+  }
+  if (isUgcnetQuestion({ question_uid: cleanUid }) && typeof UgcnetQuestionService?.questionsByUid?.get === "function") {
+    return UgcnetQuestionService.questionsByUid.get(cleanUid) || null;
   }
   if (typeof BranchQuestionService?.getQuestionByUid === "function") {
     const branchMatch = BranchQuestionService.getQuestionByUid(cleanUid);

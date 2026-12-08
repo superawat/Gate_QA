@@ -411,7 +411,8 @@ describe("HomePage", () => {
     });
     expect(marqueeRegion).toBeTruthy();
     expect(screen.getByText("WHAT'S NEW")).toBeTruthy();
-    expect(screen.getAllByText(/All Branches:/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText("UGC NET").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("All Branches").length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: "Open Profile and Disciplines" })).toBeTruthy();
   });
 

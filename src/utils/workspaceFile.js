@@ -127,6 +127,14 @@ export const buildWorkspaceSnapshot = (storage = getDefaultStorage()) => ({
       metadata: readStorageJson(APTITUDE_USER_STATE_STORAGE_KEYS.metadata, {}, storage),
       progress: readStorageJson(APTITUDE_USER_STATE_STORAGE_KEYS.progress, {}, storage),
     },
+    ugcnet: {
+      solvedQuestions: compactStringArray(readStorageJson("gate_qa_ugcnet_solved_questions", [], storage)),
+      solvedRemovals: readStorageJson("gate_qa_ugcnet_solved_removals", {}, storage),
+      solvedTimestamps: readStorageJson("gate_qa_ugcnet_solved_timestamps", {}, storage),
+      bookmarkedQuestions: compactStringArray(readStorageJson("gate_qa_ugcnet_bookmarked_questions", [], storage)),
+      bookmarkRemovals: compactStringArray(readStorageJson("gate_qa_ugcnet_bookmark_removals", [], storage)),
+      progress: readStorageJson("gateqa_ugcnet_progress_v1", {}, storage),
+    },
     sessions: {
       lastSession: sanitizeLastSession(readStorageJson(LAST_SESSION_STORAGE_KEY, null, storage)),
       mockAttempt: readMockAttemptState(storage),
@@ -137,6 +145,8 @@ export const buildWorkspaceSnapshot = (storage = getDefaultStorage()) => ({
       theme: readRaw(storage, THEME_STORAGE_KEY, ""),
       aptitudeEnabled: readRaw(storage, APTITUDE_ENABLED_STORAGE_KEY, ""),
       allGateGaEnabled: readRaw(storage, ALL_GATE_GA_ENABLED_STORAGE_KEY, ""),
+      ugcnetEnabled: readRaw(storage, "gateqa_include_ugcnet", ""),
+      ugcnetPaper1Enabled: readRaw(storage, "gateqa_include_ugcnet_paper1", ""),
       dailyGoal: parseMaybeJson(readRaw(storage, DAILY_GOAL_STORAGE_KEY, null), null),
       streakFreeze: readStorageJson(STREAK_FREEZE_STORAGE_KEY, {}, storage),
     },
@@ -178,6 +188,7 @@ export const importWorkspaceSnapshot = (payload, storage = getDefaultStorage()) 
   const data = workspace.data;
   const gate = isPlainRecord(data.gate) ? data.gate : {};
   const aptitude = isPlainRecord(data.aptitude) ? data.aptitude : {};
+  const ugcnet = isPlainRecord(data.ugcnet) ? data.ugcnet : null;
   const sessions = isPlainRecord(data.sessions) ? data.sessions : {};
   const preferences = isPlainRecord(data.preferences) ? data.preferences : {};
   const mockHistory = Array.isArray(data.mockHistory)
@@ -229,6 +240,24 @@ export const importWorkspaceSnapshot = (payload, storage = getDefaultStorage()) 
     writeWorkspaceJson(storage, STREAK_FREEZE_STORAGE_KEY, toSafeRecord(preferences.streakFreeze)),
   ];
 
+  if (ugcnet) {
+    const ugcnetSolved = compactStringArray(ugcnet.solvedQuestions);
+    const ugcnetRemovals = toSafeRecord(ugcnet.solvedRemovals);
+    const ugcnetTimestamps = toSafeRecord(ugcnet.solvedTimestamps);
+    ugcnetSolved.forEach((id) => {
+      delete ugcnetRemovals[id];
+      if (!ugcnetTimestamps[id]) ugcnetTimestamps[id] = now;
+    });
+    writes.push(
+      writeWorkspaceJson(storage, "gate_qa_ugcnet_solved_questions", ugcnetSolved),
+      writeWorkspaceJson(storage, "gate_qa_ugcnet_solved_removals", ugcnetRemovals),
+      writeWorkspaceJson(storage, "gate_qa_ugcnet_solved_timestamps", ugcnetTimestamps),
+      writeWorkspaceJson(storage, "gate_qa_ugcnet_bookmarked_questions", compactStringArray(ugcnet.bookmarkedQuestions)),
+      writeWorkspaceJson(storage, "gate_qa_ugcnet_bookmark_removals", compactStringArray(ugcnet.bookmarkRemovals)),
+      writeWorkspaceJson(storage, "gateqa_ugcnet_progress_v1", toSafeRecord(ugcnet.progress))
+    );
+  }
+
   if (typeof window !== "undefined" && window.sessionStorage && safeMockAttempt) {
     try {
       window.sessionStorage.setItem(MOCK_ATTEMPT_STORAGE_KEY, JSON.stringify(safeMockAttempt));
@@ -248,6 +277,36 @@ export const importWorkspaceSnapshot = (payload, storage = getDefaultStorage()) 
     writes.push(writeRaw(storage, APTITUDE_ENABLED_STORAGE_KEY, String(enabled)));
     if (typeof window !== "undefined") {
       window.dispatchEvent(new CustomEvent(APTITUDE_ENABLED_CHANGE_EVENT, {
+        detail: { enabled },
+      }));
+    }
+  }
+  if (
+    preferences.ugcnetEnabled !== null
+    && preferences.ugcnetEnabled !== undefined
+    && preferences.ugcnetEnabled !== ""
+  ) {
+    const enabled = preferences.ugcnetEnabled === true
+      || preferences.ugcnetEnabled === "true"
+      || preferences.ugcnetEnabled === "1";
+    writes.push(writeRaw(storage, "gateqa_include_ugcnet", String(enabled)));
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("gateqa:ugcnet-enabled-change", {
+        detail: { enabled },
+      }));
+    }
+  }
+  if (
+    preferences.ugcnetPaper1Enabled !== null
+    && preferences.ugcnetPaper1Enabled !== undefined
+    && preferences.ugcnetPaper1Enabled !== ""
+  ) {
+    const enabled = preferences.ugcnetPaper1Enabled === true
+      || preferences.ugcnetPaper1Enabled === "true"
+      || preferences.ugcnetPaper1Enabled === "1";
+    writes.push(writeRaw(storage, "gateqa_include_ugcnet_paper1", String(enabled)));
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("gateqa:ugcnet-paper1-change", {
         detail: { enabled },
       }));
     }
@@ -405,6 +464,7 @@ export const saveWorkspaceCsv = ({
 } = {}) => {
   const gateProgress = readStorageJson(USER_STATE_STORAGE_KEYS.progress, {}, storage);
   const aptitudeProgress = readStorageJson(APTITUDE_USER_STATE_STORAGE_KEYS.progress, {}, storage);
+  const ugcnetProgress = readStorageJson("gateqa_ugcnet_progress_v1", {}, storage);
   const mockHistory = readStorageJson(MOCK_TEST_HISTORY_STORAGE_KEY, [], storage);
   const rows = [
     [
@@ -422,6 +482,7 @@ export const saveWorkspaceCsv = ({
     ],
     ...buildProgressCsvRows({ source: "GATE Practice", progress: gateProgress }),
     ...buildProgressCsvRows({ source: "Aptitude Practice", progress: aptitudeProgress }),
+    ...buildProgressCsvRows({ source: "UGC NET Practice", progress: ugcnetProgress }),
     ...buildMockQuestionCsvRows(mockHistory),
   ];
 

@@ -6,6 +6,7 @@ export const EXAM_TRACKS = Object.freeze({
   ME: "me",
   CE: "ce",
   ISRO: "isro",
+  UGCNET: "ugcnet",
   APTITUDE: "aptitude",
 });
 
@@ -18,9 +19,11 @@ export const TRACK_LABELS = Object.freeze({
   [EXAM_TRACKS.CE]: "Civil Eng. (CE)",
   [EXAM_TRACKS.APTITUDE]: "General Aptitude (GA)",
   [EXAM_TRACKS.ISRO]: "ISRO Scientist (CSE)",
+  [EXAM_TRACKS.UGCNET]: "UGC NET (CSE)",
 });
 
 const YEAR_SET_KEY_RE = /^(cse|da|it|isro|ec|ee|me|ce):(\d{4}):(?:set-(\d+)|(additional))$/i;
+const UGCNET_YEAR_SET_KEY_RE = /^ugcnet:(\d{4})-([a-z]+):p(\d+)$/i;
 const LEGACY_YEAR_SET_KEY_RE = /^(?:(it|ec|ee|me|ce|da|isro)-)?(\d{4})-s(\d+)$/i;
 const LEGACY_ADDITIONAL_KEY_RE = /^(\d{4})-additional$/i;
 const YEAR_SET_LABEL_RE = /^(?:(it)\s+)?(\d{4})(?:\s+set\s*(\d+)|\s+additional(?:\s+questions)?)?$/i;
@@ -54,6 +57,9 @@ export function normalizeExamTrack(value) {
   }
   if (/^isro(?:\s|$)/.test(token) || token === "isro" || token === "isro cs" || token === "isro cse") {
     return EXAM_TRACKS.ISRO;
+  }
+  if (/^ugc\s*net(?:\s|$)/.test(token) || token === "ugcnet" || token === "ugc net" || token === "ugc net cse" || token === "ugc net cs") {
+    return EXAM_TRACKS.UGCNET;
   }
   if (/^(?:gate\s*)?da(?:\s|$)/.test(token)) {
     return EXAM_TRACKS.DA;
@@ -173,6 +179,9 @@ export function getQuestionTrack(question = {}) {
   }
 
   const questionUid = String(question?.question_uid || question?.uid || "").trim().toLowerCase();
+  if (questionUid.startsWith("ugcnet:")) {
+    return EXAM_TRACKS.UGCNET;
+  }
   if (questionUid.startsWith("isro:")) {
     return EXAM_TRACKS.ISRO;
   }
@@ -208,6 +217,9 @@ export function getQuestionTrack(question = {}) {
   if (/\bisro\b/i.test(text)) {
     return EXAM_TRACKS.ISRO;
   }
+  if (/\bugc\s*net\b/i.test(text)) {
+    return EXAM_TRACKS.UGCNET;
+  }
   if (/\bgate\s+da\b/i.test(text)) {
     return EXAM_TRACKS.DA;
   }
@@ -223,6 +235,10 @@ export function getQuestionTrack(question = {}) {
 
 export const isIsroQuestion = (question = {}) => (
   getQuestionTrack(question) === EXAM_TRACKS.ISRO
+);
+
+export const isUgcnetQuestion = (question = {}) => (
+  getQuestionTrack(question) === EXAM_TRACKS.UGCNET
 );
 
 export const isDaQuestion = (question = {}) => (
@@ -282,17 +298,42 @@ export function isItQuestion(question = {}) {
   return false;
 }
 
+const UGCNET_MONTH_LABELS = Object.freeze({
+  jan: "Jan",
+  feb: "Feb",
+  mar: "Mar",
+  apr: "Apr",
+  may: "May",
+  june: "Jun",
+  jun: "Jun",
+  july: "Jul",
+  jul: "Jul",
+  aug: "Aug",
+  sep: "Sep",
+  oct: "Oct",
+  nov: "Nov",
+  dec: "Dec",
+});
+
 export function buildTrackYearSetKey(
   track,
   year,
   set,
   isAdditional = false,
+  month = null,
+  part = null,
 ) {
   const isIt = String(track ?? "").trim().toLowerCase() === "it";
   const normalizedTrack = isIt ? "it" : (normalizeExamTrack(track) || EXAM_TRACKS.CSE);
   const yearNumber = Number.parseInt(String(year ?? ""), 10);
   if (!Number.isFinite(yearNumber) || yearNumber <= 0) {
     return null;
+  }
+  if (normalizedTrack === EXAM_TRACKS.UGCNET) {
+    const normMonth = String(month || "unknown").trim().toLowerCase() || "unknown";
+    const partNumber = Number.parseInt(String(part ?? set ?? ""), 10);
+    const normPart = Number.isFinite(partNumber) && partNumber >= 0 ? partNumber : 0;
+    return `ugcnet:${yearNumber}-${normMonth}:p${normPart}`;
   }
   if (isAdditional || String(set || "").toLowerCase() === "additional") {
     return `${normalizedTrack}:${yearNumber}:additional`;
@@ -304,6 +345,25 @@ export function buildTrackYearSetKey(
 
 export function parseTrackYearSetKey(rawValue) {
   const value = String(rawValue ?? "").trim().toLowerCase();
+  const ugcnetMatch = value.match(UGCNET_YEAR_SET_KEY_RE);
+  if (ugcnetMatch) {
+    const year = Number.parseInt(ugcnetMatch[1], 10);
+    const month = ugcnetMatch[2].toLowerCase();
+    const partNumber = Number.parseInt(ugcnetMatch[3], 10);
+    const part = Number.isFinite(partNumber) && partNumber > 0 ? partNumber : null;
+    const key = buildTrackYearSetKey(EXAM_TRACKS.UGCNET, year, part, false, month, part);
+    return {
+      track: EXAM_TRACKS.UGCNET,
+      year,
+      month,
+      part,
+      set: part,
+      isAdditional: false,
+      key,
+      legacyKey: key,
+    };
+  }
+
   const canonicalMatch = value.match(YEAR_SET_KEY_RE);
   if (canonicalMatch) {
     const track = canonicalMatch[1].toLowerCase();
@@ -369,10 +429,11 @@ export function normalizeTrackYearSetKey(
 ) {
   const parsed = parseTrackYearSetKey(rawValue);
   if (parsed) {
-    if (String(rawValue ?? "").trim().toLowerCase().match(YEAR_SET_KEY_RE)) {
+    const rawLower = String(rawValue ?? "").trim().toLowerCase();
+    if (rawLower.match(YEAR_SET_KEY_RE) || rawLower.match(UGCNET_YEAR_SET_KEY_RE)) {
       return parsed.key;
     }
-    return buildTrackYearSetKey(fallbackTrack, parsed.year, parsed.set, parsed.isAdditional);
+    return buildTrackYearSetKey(fallbackTrack, parsed.year, parsed.set, parsed.isAdditional, parsed.month, parsed.part);
   }
 
   const labelMatch = String(rawValue ?? "").trim().match(YEAR_SET_LABEL_RE);
@@ -392,6 +453,11 @@ export function formatTrackYearSetLabel(rawValue) {
   }
   if (parsed.track === "isro") {
     return `ISRO ${parsed.year}`;
+  }
+  if (parsed.track === EXAM_TRACKS.UGCNET) {
+    const monthLabel = UGCNET_MONTH_LABELS[parsed.month] || "";
+    const partLabel = parsed.part ? `P${parsed.part}` : "";
+    return ["UGC NET", monthLabel, String(parsed.year), partLabel].filter(Boolean).join(" ");
   }
   if (parsed.track === "it") {
     return `${parsed.year} IT`;
@@ -437,9 +503,11 @@ export function getQuestionYearSetIdentity(question = {}, fallbackTrack) {
     question?.isAdditional ||
     String(question?.detailShardKey || "").includes("additional");
 
-  const year = question?.year ?? question?.exam?.year;
+  const year = question?.year ?? question?.origin_year ?? question?.exam?.year;
   const set = question?.set ?? question?.exam?.set;
-  return buildTrackYearSetKey(track, year, set, isAdditional);
+  const month = question?.origin_month ?? question?.month ?? question?.exam?.month;
+  const part = question?.paper_part ?? question?.part ?? question?.exam?.part;
+  return buildTrackYearSetKey(track, year, set, isAdditional, month, part);
 }
 
 export function getTrackFromYearSetKey(rawValue) {
@@ -467,7 +535,7 @@ export function resolveCanonicalYearSetKey(yearSetOrKey, fallbackTrack = undefin
     if (!parsedRaw) {
       return rawKey;
     }
-    const hasExplicitTrack = /^(?:it|ec|ee|me|ce|da|isro)(?:[-:])|^cse:/i.test(rawKey);
+    const hasExplicitTrack = /^(?:it|ec|ee|me|ce|da|isro|ugcnet)(?:[-:])|^cse:/i.test(rawKey);
     if (hasExplicitTrack || !explicitTrack) {
       return String(parsedRaw.key || rawKey);
     }
@@ -489,7 +557,7 @@ export function resolveCanonicalYearSetKey(yearSetOrKey, fallbackTrack = undefin
   if (!parsed) {
     return raw;
   }
-  const hasExplicitTrack = /^(?:it|ec|ee|me|ce|da|isro)(?:[-:])|^cse:/i.test(raw);
+  const hasExplicitTrack = /^(?:it|ec|ee|me|ce|da|isro|ugcnet)(?:[-:])|^cse:/i.test(raw);
   if (hasExplicitTrack || !fallbackTrack) {
     return String(parsed.key || raw);
   }

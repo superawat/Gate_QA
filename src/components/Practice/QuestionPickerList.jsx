@@ -6,8 +6,9 @@ import { QuestionService } from "../../services/QuestionService";
 import { AptitudeQuestionService } from "../../services/AptitudeQuestionService";
 import { DaQuestionService } from "../../services/DaQuestionService";
 import { IsroQuestionService } from "../../services/IsroQuestionService";
+import { UgcnetQuestionService } from "../../services/UgcnetQuestionService";
 import { BranchQuestionService } from "../../services/BranchQuestionService";
-import { isDaQuestion as isDaQuestionByMetadata, isIsroQuestion as isIsroQuestionByMetadata, isItQuestion, getQuestionTrack } from "../../utils/examTrack";
+import { isDaQuestion as isDaQuestionByMetadata, isIsroQuestion as isIsroQuestionByMetadata, isUgcnetQuestion as isUgcnetQuestionByMetadata, isItQuestion, getQuestionTrack } from "../../utils/examTrack";
 import { getDistinctOtherSourcePapers } from "../../utils/gaOverlayHydrator";
 
 const prefetchQuestionShard = (question) => {
@@ -21,7 +22,9 @@ const prefetchQuestionShard = (question) => {
   }
   const uid = String(question.question_uid || "").trim();
   const track = getQuestionTrack(question);
-  if (isIsroQuestionByMetadata(question)) {
+  if (isUgcnetQuestionByMetadata(question)) {
+    UgcnetQuestionService.ensureQuestionDetail(question).catch(() => {});
+  } else if (isIsroQuestionByMetadata(question)) {
     IsroQuestionService.ensureQuestionDetail(question).catch(() => {});
   } else if (isDaQuestionByMetadata(question)) {
     DaQuestionService.ensureQuestionDetail(question).catch(() => {});
@@ -137,6 +140,14 @@ const QuestionPickerList = ({
                       ISRO CS
                     </span>
                   ) : null}
+                  {isUgcnetQuestionByMetadata(question) ? (
+                    <span
+                      data-testid="ugcnet-badge-mobile"
+                      className="inline-flex rounded-full border border-teal-400/40 bg-teal-100 dark:bg-teal-950/40 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-teal-800 dark:text-teal-300"
+                    >
+                      UGC NET
+                    </span>
+                  ) : null}
                   {["ec", "ee", "me", "ce"].includes(getQuestionTrack(question)) ? (
                     <span className="inline-flex rounded-full border border-amber-400/40 bg-amber-100 dark:bg-amber-950/40 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-amber-800 dark:text-amber-300">
                       GATE {getQuestionTrack(question).toUpperCase() === "EC" ? "EC (ECE)" : getQuestionTrack(question).toUpperCase()}
@@ -199,6 +210,14 @@ const QuestionPickerList = ({
                     className="inline-flex rounded-full border border-amber-400/40 bg-amber-100 dark:bg-amber-950/40 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-amber-800 dark:text-amber-300"
                   >
                     ISRO CS
+                  </span>
+                ) : null}
+                {isUgcnetQuestionByMetadata(question) ? (
+                  <span
+                    data-testid="ugcnet-badge"
+                    className="inline-flex rounded-full border border-teal-400/40 bg-teal-100 dark:bg-teal-950/40 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-teal-800 dark:text-teal-300"
+                  >
+                    UGC NET
                   </span>
                 ) : null}
                 {["ec", "ee", "me", "ce"].includes(getQuestionTrack(question)) ? (

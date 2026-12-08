@@ -17,6 +17,7 @@ import { useSession } from "../contexts/SessionContext";
 import { QuestionService } from "../services/QuestionService";
 import { DaQuestionService } from "../services/DaQuestionService";
 import { IsroQuestionService } from "../services/IsroQuestionService";
+import { UgcnetQuestionService } from "../services/UgcnetQuestionService";
 import { AptitudeQuestionService } from "../services/AptitudeQuestionService";
 import { BranchQuestionService } from "../services/BranchQuestionService";
 import { getShortcutKey, shouldIgnorePlainShortcut } from "../utils/keyboardShortcuts";
@@ -32,7 +33,7 @@ import { writeLastSession } from "../utils/lastSession";
 import { consumeMockMissedReviewQueue, hasPendingMockMissedReview } from "../utils/mockMissedReview";
 import { readPracticeShuffleEnabled } from "../utils/practicePreference";
 import { getDisplayQuestionTypeLabel, MTA_EXPLANATION_TEXT } from "../utils/questionType";
-import { isDaQuestion as isDaQuestionByMetadata, isIsroQuestion as isIsroQuestionByMetadata, isItQuestion, getQuestionTrack } from "../utils/examTrack";
+import { isDaQuestion as isDaQuestionByMetadata, isIsroQuestion as isIsroQuestionByMetadata, isUgcnetQuestion as isUgcnetQuestionByMetadata, isItQuestion, getQuestionTrack } from "../utils/examTrack";
 import { normalizeBranchQuestionUid } from "../utils/branchQuestionIdentity";
 import { getDistinctOtherSourcePapers } from "../utils/gaOverlayHydrator";
 import { useTheme } from "../utils/theme";
@@ -42,6 +43,7 @@ const isUnavailableQuestionDetailError = (error) => (
 );
 const isDaQuestion = (question = {}) => isDaQuestionByMetadata(question);
 const isIsroQuestion = (question = {}) => isIsroQuestionByMetadata(question);
+const isUgcnetQuestion = (question = {}) => isUgcnetQuestionByMetadata(question);
 
 const SolvePage = ({
   loading,
@@ -204,8 +206,10 @@ const SolvePage = ({
     const isBranchQuestion = ["ec", "ee", "me", "ce"].includes(track);
     const activeService = indexedQuestion._isGaOverlay
       ? null
-      : isIsroQuestion(indexedQuestion)
-        ? IsroQuestionService
+      : isUgcnetQuestion(indexedQuestion)
+        ? UgcnetQuestionService
+        : isIsroQuestion(indexedQuestion)
+          ? IsroQuestionService
         : isDaQuestion(indexedQuestion)
           ? DaQuestionService
           : isAptitudeQuestion
@@ -367,6 +371,16 @@ const SolvePage = ({
             }
           }
 
+          if (isUgcnetQuestion({ question_uid: questionUid }) || questionUid.startsWith("ugcnet:")) {
+            const ugcnetDetail = await UgcnetQuestionService.ensureQuestionDetail({ question_uid: questionUid });
+            if (ugcnetDetail && active) {
+              setResolvedQuestion(ugcnetDetail);
+              setQuestionDetailError("");
+              setIsQuestionDetailLoading(false);
+              return;
+            }
+          }
+
           if (isIsroQuestion({ question_uid: questionUid })) {
             const isroDetail = await IsroQuestionService.ensureQuestionDetail({ question_uid: questionUid });
             if (isroDetail && active) {
@@ -425,8 +439,10 @@ const SolvePage = ({
     const isBranchQuestion = ["ec", "ee", "me", "ce"].includes(questionTrack);
     const detailPromise = indexedQuestion._isGaOverlay
       ? import("../services/GaOverlayService").then(({ GaOverlayService }) => GaOverlayService.ensureQuestionDetail(indexedQuestion))
-      : (isIsroQuestion(indexedQuestion)
-        ? IsroQuestionService
+      : (isUgcnetQuestion(indexedQuestion)
+        ? UgcnetQuestionService
+        : isIsroQuestion(indexedQuestion)
+          ? IsroQuestionService
         : isDaQuestion(indexedQuestion)
           ? DaQuestionService
           : isAptitudeQuestion
@@ -722,13 +738,27 @@ const SolvePage = ({
     const isBookmarked = isQuestionBookmarked(questionProgressId);
 
     const yearSetText = targetQuestion.yearSetLabel
-      || (isIsroQuestion(targetQuestion)
-        ? `ISRO ${targetQuestion.exam?.year || targetQuestion.year || ""}`.trim()
-        : targetQuestion.exam?.year
-          ? `GATE ${targetQuestion.exam.year}${targetQuestion.exam.set ? ` Set ${targetQuestion.exam.set}` : ""}`
-          : targetQuestion.year
-            ? `GATE ${targetQuestion.year}`
-            : "");
+      || (isUgcnetQuestion(targetQuestion)
+        ? `UGC NET ${targetQuestion.exam?.year || targetQuestion.year || ""}`.trim()
+        : isIsroQuestion(targetQuestion)
+          ? `ISRO ${targetQuestion.exam?.year || targetQuestion.year || ""}`.trim()
+          : targetQuestion.exam?.year
+            ? `GATE ${targetQuestion.exam.year}${targetQuestion.exam.set ? ` Set ${targetQuestion.exam.set}` : ""}`
+            : targetQuestion.year
+              ? `GATE ${targetQuestion.year}`
+              : "");
+
+    if (isUgcnetQuestion(targetQuestion)) {
+      chips.push(
+        <span
+          key="ugcnet-cs"
+          data-testid="ugcnet-badge"
+          className="inline-flex min-h-[24px] sm:min-h-[26px] items-center rounded-md border border-teal-400/40 bg-teal-100 dark:bg-teal-950/40 px-2 py-0.5 text-[11px] sm:text-xs font-semibold text-teal-800 dark:text-teal-300"
+        >
+          UGC NET
+        </span>
+      );
+    }
 
     if (isIsroQuestion(targetQuestion)) {
       chips.push(
@@ -911,13 +941,14 @@ const SolvePage = ({
   }, [getQuestionProgressId, indexedQuestion, isQuestionBookmarked, isQuestionSolved, resolvedQuestion]);
 
   const isIsroTargetQuestion = isIsroQuestion(resolvedQuestion || indexedQuestion);
+  const isUgcnetTargetQuestion = isUgcnetQuestion(resolvedQuestion || indexedQuestion);
   const questionSubjectLabel = resolvedQuestion?.subjectLabel || resolvedQuestion?.subject || indexedQuestion?.subjectLabel || indexedQuestion?.subject || "Computer Science";
   const questionYearLabel = resolvedQuestion?.yearSetLabel
-    || (isIsroTargetQuestion ? `ISRO ${resolvedQuestion?.year || indexedQuestion?.year || ""}`.trim() : resolvedQuestion?.year ? `GATE ${resolvedQuestion.year}` : "")
+    || (isUgcnetTargetQuestion ? `UGC NET ${resolvedQuestion?.year || indexedQuestion?.year || ""}`.trim() : isIsroTargetQuestion ? `ISRO ${resolvedQuestion?.year || indexedQuestion?.year || ""}`.trim() : resolvedQuestion?.year ? `GATE ${resolvedQuestion.year}` : "")
     || indexedQuestion?.yearSetLabel
-    || (isIsroTargetQuestion ? `ISRO ${indexedQuestion?.year || ""}`.trim() : indexedQuestion?.year ? `GATE ${indexedQuestion.year}` : "")
-    || (isIsroTargetQuestion ? "ISRO CS" : "GATE CSE");
-  const examStreamLabel = isIsroTargetQuestion ? "ISRO Practice" : "GATE Practice";
+    || (isUgcnetTargetQuestion ? `UGC NET ${indexedQuestion?.year || ""}`.trim() : isIsroTargetQuestion ? `ISRO ${indexedQuestion?.year || ""}`.trim() : indexedQuestion?.year ? `GATE ${indexedQuestion.year}` : "")
+    || (isUgcnetTargetQuestion ? "UGC NET CSE" : isIsroTargetQuestion ? "ISRO CS" : "GATE CSE");
+  const examStreamLabel = isUgcnetTargetQuestion ? "UGC NET Practice" : isIsroTargetQuestion ? "ISRO Practice" : "GATE Practice";
 
   return (
     <MathRuntimeProvider>
@@ -929,6 +960,8 @@ const SolvePage = ({
           : `Question ${questionUid} — ${examStreamLabel} | GateQA`}
         description={resolvedQuestion?.question
           ? String(resolvedQuestion.question).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 160)
+          : isUgcnetTargetQuestion
+          ? "Practice UGC NET CSE previous year questions with detailed solutions on GateQA."
           : isIsroTargetQuestion
           ? "Practice ISRO CS previous year questions with detailed solutions on GateQA."
           : "Practice GATE CS previous year questions with detailed solutions on GateQA."}

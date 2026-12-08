@@ -92,7 +92,7 @@ playwright-report/
 plan/
 supabase/
 
-# Track the ISRO cloud-sync and security-hardening migrations while keeping other local Supabase state ignored.
+# Track the ISRO, UGC NET, and security-hardening migrations while keeping other local Supabase state ignored.
 !supabase/
 supabase/*
 !supabase/migrations/
@@ -101,6 +101,7 @@ supabase/migrations/*
 !supabase/migrations/20261123091644_add_isro_progress_sync.sql
 !supabase/migrations/20261201000000_bound_jsonb_and_prune_sync_log.sql
 !supabase/migrations/20261201000200_harden_handle_new_auth_user.sql
+!supabase/migrations/20261208000000_add_ugcnet_progress_sync.sql
 
 aptitude-ssc/
 artifacts/aptitude-pipeline/

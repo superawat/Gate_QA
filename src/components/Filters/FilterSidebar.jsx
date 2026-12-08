@@ -6,6 +6,7 @@ import AptitudeTopicFilter from './AptitudeTopicFilter';
 import ProgressFilterToggles from './ProgressFilterToggles';
 import DaToggle from './DaToggle';
 import IsroToggle from './IsroToggle';
+import UgcnetToggle from './UgcnetToggle';
 import BranchTopicFilter from './BranchTopicFilter';
 import GaAllBranchesToggle from './GaAllBranchesToggle';
 import { useFilterState, useFilterActions } from '../../contexts/FilterContext';
@@ -209,6 +210,13 @@ const FilterSidebar = ({ className = "", onClose, isDrawer = false }) => {
                     {isCseEnrolled && (
                         <div className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-amber-300/50 bg-gradient-to-br from-amber-50/70 to-orange-50/40 dark:border-amber-700/40 dark:from-amber-950/25 dark:to-orange-950/15 p-3">
                             <IsroToggle />
+                        </div>
+                    )}
+
+                    {/* ── UGC NET CS Section (distinct card with toggle + subjects) ── */}
+                    {isCseEnrolled && (
+                        <div className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-teal-300/50 bg-gradient-to-br from-teal-50/70 to-cyan-50/40 dark:border-teal-700/40 dark:from-teal-950/25 dark:to-cyan-950/15 p-3">
+                            <UgcnetToggle />
                         </div>
                     )}
 

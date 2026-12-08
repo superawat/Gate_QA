@@ -19,13 +19,15 @@ import {
   PRACTICE_PROGRESS_STORAGE_KEY,
   APTITUDE_PROGRESS_STORAGE_KEY,
   DA_PROGRESS_STORAGE_KEY,
+  UGCNET_PROGRESS_STORAGE_KEY,
 } from "../../utils/practiceProgress";
 import { enqueueChange } from "../../utils/syncQueue";
-import { isDaQuestion as isDaQuestionByMetadata } from "../../utils/examTrack";
+import { isDaQuestion as isDaQuestionByMetadata, isUgcnetQuestion as isUgcnetQuestionByMetadata } from "../../utils/examTrack";
 import { MTA_EXPLANATION_TEXT, isMtaQuestion } from "../../utils/questionType";
 import { collectQuestionAliasUids } from "../../utils/gaProgressAlias";
 
 const isDaQuestion = (question = {}) => isDaQuestionByMetadata(question);
+const isUgcnetQuestion = (question = {}) => isUgcnetQuestionByMetadata(question);
 
 export default function AnswerPanel({
   question = {},
@@ -143,6 +145,7 @@ export default function AnswerPanel({
   );
 
   const progressStorageKey = useMemo(() => {
+    if (isUgcnetQuestion(question) || String(targetStorageKey || "").startsWith("ugcnet:")) return UGCNET_PROGRESS_STORAGE_KEY;
     if (isDaQuestion(question)) return DA_PROGRESS_STORAGE_KEY;
     if (String(targetStorageKey || "").startsWith("APT-")) return APTITUDE_PROGRESS_STORAGE_KEY;
     return PRACTICE_PROGRESS_STORAGE_KEY;
@@ -171,7 +174,7 @@ export default function AnswerPanel({
       const storage = typeof window !== "undefined" ? window.localStorage : null;
       const storeKeysToCheck = progressStorageKey === APTITUDE_PROGRESS_STORAGE_KEY
         ? [APTITUDE_PROGRESS_STORAGE_KEY]
-        : Array.from(new Set([progressStorageKey, PRACTICE_PROGRESS_STORAGE_KEY, DA_PROGRESS_STORAGE_KEY]));
+        : Array.from(new Set([progressStorageKey, PRACTICE_PROGRESS_STORAGE_KEY, DA_PROGRESS_STORAGE_KEY, UGCNET_PROGRESS_STORAGE_KEY]));
 
       const isEntryAttempted = (entry) => {
         if (!entry) return false;

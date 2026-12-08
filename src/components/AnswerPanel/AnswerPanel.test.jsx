@@ -54,6 +54,8 @@ vi.mock("../../utils/practiceProgress", () => ({
   PRACTICE_PROGRESS_STORAGE_KEY: "gateqa_progress_v1",
   APTITUDE_PROGRESS_STORAGE_KEY: "gateqa_apt_progress_v1",
   DA_PROGRESS_STORAGE_KEY: "gateqa_da_progress_v1",
+  ISRO_PROGRESS_STORAGE_KEY: "gateqa_isro_progress_v1",
+  UGCNET_PROGRESS_STORAGE_KEY: "gateqa_ugcnet_progress_v1",
 }));
 
 vi.mock("../../utils/syncQueue", () => ({

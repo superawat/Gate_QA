@@ -4419,6 +4419,34 @@ describe("evaluateAnswer", () => {
           expect(evaluateAnswer(rec, ["A", "C"])).toEqual({ status: "evaluated", correct: false });
           expect(evaluateAnswer(rec, ["A", "B", "C", "D"])).toEqual({ status: "evaluated", correct: false });
         });
+
+        test("evaluates UGC NET CSE recovered MCQ, multi_accepted, and MTA patches", () => {
+          const singleCases = [
+            { uid: "go:60751", expected: "D", wrong: "B" },
+            { uid: "go:61334", expected: "B", wrong: "A" },
+            { uid: "go:288354", expected: "C", wrong: "D" },
+            { uid: "go:409931", expected: "D", wrong: "A" },
+            { uid: "go:410603", expected: "C", wrong: "A" },
+            { uid: "go:67821", expected: "B", wrong: "D" },
+          ];
+          for (const { expected, wrong } of singleCases) {
+            const rec = { type: "MCQ", answer: expected, tolerance: null };
+            expect(evaluateAnswer(rec, expected)).toEqual({ status: "evaluated", correct: true });
+            expect(evaluateAnswer(rec, wrong)).toEqual({ status: "evaluated", correct: false });
+          }
+
+          // multi_accepted MCQ array (e.g. go:335724 where A, B, and D all satisfy A^B=C)
+          const multiRec = { type: "MCQ", answer: ["A", "B", "D"], tolerance: null };
+          expect(evaluateAnswer(multiRec, "A")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(multiRec, "B")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(multiRec, "D")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(multiRec, "C")).toEqual({ status: "evaluated", correct: false });
+
+          // MTA (e.g. go:154132, go:65509)
+          const mtaRec = { type: "MTA", answer: "MTA", tolerance: null };
+          expect(evaluateAnswer(mtaRec, "A")).toEqual({ status: "marks_to_all", correct: true });
+          expect(evaluateAnswer(mtaRec, "C")).toEqual({ status: "marks_to_all", correct: true });
+        });
       });
     });
   });

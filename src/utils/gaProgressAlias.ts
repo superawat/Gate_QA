@@ -1,4 +1,4 @@
-export type ProgressStream = 'standard' | 'da' | 'isro' | 'aptitude' | 'both';
+export type ProgressStream = 'standard' | 'da' | 'isro' | 'ugcnet' | 'aptitude' | 'both';
 export type ConcreteProgressStream = Exclude<ProgressStream, 'both'>;
 
 export interface AliasProgressTarget {
@@ -18,6 +18,7 @@ export interface ResolveAliasOptions {
   lookupQuestion?: ((uid: string) => any) | null;
   getTrackingId?: ((question: any) => string) | null;
   isIsro?: ((target: any) => boolean) | null;
+  isUgcnet?: ((target: any) => boolean) | null;
   isDa?: ((target: any) => boolean) | null;
   isAptitudeId?: ((uid: string) => boolean) | null;
   canMergeAptitude?: boolean;
@@ -31,6 +32,8 @@ const defaultIsDaUid = (uid: string): boolean => {
 };
 
 const defaultIsIsroUid = (uid: string): boolean => uid.startsWith('isro:');
+
+const defaultIsUgcnetUid = (uid: string): boolean => uid.startsWith('ugcnet:');
 
 const defaultIsAptitudeUid = (uid: string): boolean => uid.toUpperCase().startsWith('APT-');
 
@@ -127,6 +130,9 @@ const inferTargetStream = (
   if (defaultIsIsroUid(uid) || options.isIsro?.(uid)) {
     return 'isro';
   }
+  if (defaultIsUgcnetUid(uid) || options.isUgcnet?.(uid)) {
+    return 'ugcnet';
+  }
   const canMergeApt = options.canMergeAptitude !== false;
   if (canMergeApt && (defaultIsAptitudeUid(uid) || options.isAptitudeId?.(uid))) {
     return 'aptitude';
@@ -213,6 +219,9 @@ export const resolveQuestionAliasGroup = (
     if (!hasOverlayGroup && uid === canonicalUid) {
       if (originalObj && options.isIsro?.(originalObj)) {
         return { uid, stream: 'isro' };
+      }
+      if (originalObj && options.isUgcnet?.(originalObj)) {
+        return { uid, stream: 'ugcnet' };
       }
       if (originalObj && options.isDa?.(originalObj) && inferred === 'standard') {
         return { uid, stream: 'da' };

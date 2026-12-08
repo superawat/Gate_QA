@@ -20,7 +20,7 @@ export function normalizeBranchId(branchOrTrack: any): string {
     return UNIVERSAL_APTITUDE_TRACK;
   }
   const normalized = normalizeExamTrack(raw);
-  if (normalized === EXAM_TRACKS.ISRO || normalized === EXAM_TRACKS.CSE || raw === "cs" || raw === "it") {
+  if (normalized === EXAM_TRACKS.ISRO || normalized === EXAM_TRACKS.UGCNET || normalized === EXAM_TRACKS.CSE || raw === "cs" || raw === "it") {
     return EXAM_TRACKS.CSE;
   }
   if (normalized) {
@@ -171,7 +171,7 @@ export function getTrackForSubjectSlug(slug: string = ""): string {
   if (clean.startsWith("ee-") || clean.startsWith("ee:")) return "ee";
   if (clean.startsWith("me-") || clean.startsWith("me:")) return "me";
   if (clean.startsWith("ce-") || clean.startsWith("ce:")) return "ce";
-  if (clean.startsWith("isro:") || clean.startsWith("isro-") || clean.startsWith("go:")) return "cs";
+  if (clean.startsWith("isro:") || clean.startsWith("isro-") || clean.startsWith("ugcnet:") || clean.startsWith("ugcnet-") || clean.startsWith("go:")) return "cs";
   return "cs";
 }
 
@@ -200,7 +200,7 @@ export function getTrackForSubjectOrQuestion(item: any): string {
     if (uid.startsWith("ee:") || uid.startsWith("ee-")) return "ee";
     if (uid.startsWith("me:") || uid.startsWith("me-")) return "me";
     if (uid.startsWith("ce:") || uid.startsWith("ce-")) return "ce";
-    if (uid.startsWith("isro:") || uid.startsWith("isro-") || uid.startsWith("go:")) return "cs";
+    if (uid.startsWith("isro:") || uid.startsWith("isro-") || uid.startsWith("ugcnet:") || uid.startsWith("ugcnet-") || uid.startsWith("go:")) return "cs";
 
     const subjectSlug = String(item.subjectSlug || item.subject || item.key || "").toLowerCase();
     return getTrackForSubjectSlug(subjectSlug);

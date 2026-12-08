@@ -115,8 +115,13 @@ One row per user containing the cloud backup. `user_id` is both the primary key 
 | `isro_bookmark_removals` | `jsonb` | Yes | `null` | Tombstone set of explicitly unbookmarked ISRO CS question IDs |
 | `isro_solved_removals` | `jsonb` | Yes | `null` | ISRO CS unsolve tombstones mapping question UID to removal epoch timestamp |
 | `isro_solved_timestamps` | `jsonb` | Yes | `null` | ISRO CS solve timestamps mapping question UID to solve epoch timestamp |
+| `ugcnet_solved` | `jsonb` | **No** | `'[]'::jsonb` | Canonical UGC NET CSE question IDs solved by the user (`DEC-354`) |
+| `ugcnet_bookmarks` | `jsonb` | **No** | `'[]'::jsonb` | Canonical UGC NET CSE question IDs bookmarked by the user (`DEC-354`) |
+| `ugcnet_bookmark_removals` | `jsonb` | Yes | `null` | Tombstone set of explicitly unbookmarked UGC NET CSE question IDs (`DEC-354`) |
+| `ugcnet_solved_removals` | `jsonb` | Yes | `null` | UGC NET CSE unsolve tombstones mapping question UID to removal epoch timestamp (`DEC-354`) |
+| `ugcnet_solved_timestamps` | `jsonb` | Yes | `null` | UGC NET CSE solve timestamps mapping question UID to solve epoch timestamp (`DEC-354`) |
 
-ISRO attempt histories live under `progress_records.isro`. Migration `20261123091644_add_isro_progress_sync.sql` adds the five native ISRO ID/removal columns (applied to the hosted database on 2026-12-01; verified `5` `isro_*` columns on `public.user_progress`), while the client retains fallback compatibility inside `progress_records` alongside the existing DA fallback. The application calls `upsert()` for this table, so the authenticated role needs `SELECT`, `INSERT`, and `UPDATE` access for rows it owns, and treats null or missing removal columns as empty sets.
+ISRO attempt histories live under `progress_records.isro`. Migration `20261123091644_add_isro_progress_sync.sql` adds the five native ISRO ID/removal columns (applied to the hosted database on 2026-12-01; verified `5` `isro_*` columns on `public.user_progress`), while the client retains fallback compatibility inside `progress_records` alongside the existing DA fallback. UGC NET CSE attempt histories live under `progress_records.ugcnet`, and migration `20261208000000_add_ugcnet_progress_sync.sql` adds the five native `ugcnet_*` columns with 512 KB `pg_column_size` bounds (applied to the hosted database on 2026-12-08; client retains Tier 2/3 fallback inside `progress_records`). The application calls `upsert()` for this table, so the authenticated role needs `SELECT`, `INSERT`, and `UPDATE` access for rows it owns, and treats null or missing removal columns as empty sets.
 
 ### `public.sync_log`
 
@@ -286,8 +291,10 @@ The sync is single-flight: a user must not generate overlapping sync requests wh
 | GATE DA solved/bookmarked IDs | Additive union of solved IDs; bookmarks merged minus `da_bookmark_removals` tombstones (DEC-111) |
 | ISRO CS solved IDs | LWW solve/unsolve merge using `isro_solved`, `isro_solved_removals`, and `isro_solved_timestamps`; legacy schemas store these fields inside `progress_records` |
 | ISRO CS bookmarks | Local/cloud union minus `isro_bookmark_removals`; legacy schemas store both IDs and removals inside `progress_records` |
+| UGC NET CSE solved IDs | LWW solve/unsolve merge using `ugcnet_solved`, `ugcnet_solved_removals`, and `ugcnet_solved_timestamps`; legacy schemas store these fields inside `progress_records` (`DEC-354`) |
+| UGC NET CSE bookmarks | Local/cloud union minus `ugcnet_bookmark_removals`; legacy schemas store both IDs and removals inside `progress_records` (`DEC-354`) |
 | Mock history | Combine records, deduplicate by test identity, and sort chronologically |
-| Practice progress | Merge standard, aptitude, DA, and ISRO attempt histories by timestamp and preserve the union of activity dates used by streaks |
+| Practice progress | Merge standard, aptitude, DA, ISRO, and UGC NET attempt histories by timestamp and preserve the union of activity dates used by streaks |
 
 Before a merge, the client stores a timestamped local snapshot using keys like `gate_qa_backup_<timestamp>`. A failed cloud operation must leave the original local data available.
 
@@ -303,6 +310,7 @@ GateQA uses strict key namespacing in browser `localStorage` to guarantee comple
 | **GATE DA** (195 Qs) | `gate_qa_da_solved_questions` | `gate_qa_da_bookmarked_questions` | `gate_qa_da_bookmark_removals` | `gateqa_da_progress_v1` | `gateqa_include_da` |
 | **Aptitude** (36,836 Qs) | `gateqa-apt-solved-questions` | `gateqa-apt-bookmarked-questions` | `gateqa-apt-bookmark-removals` | `gateqa_apt_progress_v1` | `gateqa-aptitude-enabled` |
 | **ISRO CS** (1,070 Qs) | `gate_qa_isro_solved_questions` | `gate_qa_isro_bookmarked_questions` | `gate_qa_isro_solved_removals`, `gate_qa_isro_solved_timestamps`, `gate_qa_isro_bookmark_removals` | `gateqa_isro_progress_v1` | `gateqa_include_isro` |
+| **UGC NET CSE** (3,879 Qs) | `gate_qa_ugcnet_solved_questions` | `gate_qa_ugcnet_bookmarked_questions` | `gate_qa_ugcnet_solved_removals`, `gate_qa_ugcnet_solved_timestamps`, `gate_qa_ugcnet_bookmark_removals` | `gateqa_ugcnet_progress_v1` | `gateqa_include_ugcnet`, `gateqa_include_ugcnet_paper1` |
 
 ### Static Data Files Registry
 
@@ -312,6 +320,7 @@ Static datasets are organized cleanly under `public/data/`:
 - **Unified All-Branch GATE GA (`DEC-332`)**: `public/data/ga/all-branches-search-index.json` (`993` deduplicated GATE GA questions across `cse`, `da`, `ec`, `ee`, `me`, `ce`; `402.15 KB` raw / `106.65 KB` gzip) and `public/data/ga/ga-answers-v1.json` (`1,266` GA UIDs; `53.87 KB` raw / `4.99 KB` gzip), generated deterministically from build-time manifest `data/ga/verified-equivalence.json`.
 - **Aptitude**: `public/aptitude-search-index.json`, `public/data/aptitude/{english,quant,reasoning}/*.json` (62 subtopic shards).
 - **ISRO CS**: `public/data/isro/isro-all.json` (1,070 questions, ~1.5 MB), `public/data/isro/answers-isro.json` (answer key registry), `public/data/isro/isro-<year>.json` (individual examination papers for 2007–2025).
+- **UGC NET CSE (`DEC-354`)**: `public/data/ugcnet/manifest.json`, `public/data/ugcnet/search-index.json`, `public/data/ugcnet/answers-ugcnet.json` (3,851 scorable answers), and `public/data/ugcnet/papers/*.json` (70 lazy-loaded paper shards covering 3,879 published questions: CS 3,420 + Paper 1 459).
 
 ---
 

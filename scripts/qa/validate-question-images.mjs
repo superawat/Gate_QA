@@ -20,6 +20,7 @@ const QUESTION_BANK_CANDIDATES = [
 ];
 
 const DETAIL_SHARDS_DIR = path.join(PUBLIC_DIR, "question-detail-shards");
+const UGCNET_PAPERS_DIR = path.join(PUBLIC_DIR, "data", "ugcnet", "papers");
 const AUDIT_DIR = path.join(ROOT, "audit");
 const LOCAL_IMAGE_RE = /\/(?:Gate_QA\/)?question-images\/([^"')\s>]+)/g;
 const REMOTE_BLOB_RE = /https:\/\/(?:[a-z0-9-]+\.)?gateoverflow\.in\/\?qa=blob(?:&amp;|&)qa_blobid=\d+/gi;
@@ -33,7 +34,15 @@ function readJson(filePath, fallback = null) {
     return fallback;
   }
 
-  return JSON.parse(fs.readFileSync(filePath, "utf8"));
+  const raw = fs.readFileSync(filePath, "utf8").replace(/^\uFEFF/, "");
+  if (filePath.startsWith(AUDIT_DIR)) {
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return fallback;
+    }
+  }
+  return JSON.parse(raw);
 }
 
 function writeJson(filePath, payload) {
@@ -68,6 +77,7 @@ function getQuestionSourceFiles() {
   return [
     getQuestionBankPath(),
     ...listJsonFiles(DETAIL_SHARDS_DIR),
+    ...listJsonFiles(UGCNET_PAPERS_DIR),
     ...listJsonFiles(AUDIT_DIR),
   ];
 }

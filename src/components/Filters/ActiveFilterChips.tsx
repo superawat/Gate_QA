@@ -162,6 +162,7 @@ const ActiveFilterChips = () => {
                 const isDa = trackToken === 'da';
                 const isIt = trackToken === 'it';
                 const isIsro = trackToken === 'isro';
+                const isUgcnet = trackToken === 'ugcnet';
                 const isEngineeringBranch = ['ec', 'ee', 'me', 'ce'].includes(trackToken);
                 const isAdditional = Boolean(
                     yearMeta?.paperScope === 'additional_ga' ||
@@ -186,6 +187,11 @@ const ActiveFilterChips = () => {
                         {isIsro && (
                             <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-1.5 py-0.2 text-[9px] font-semibold leading-none tracking-wide text-amber-700 dark:text-amber-300">
                                 ISRO
+                            </span>
+                        )}
+                        {isUgcnet && (
+                            <span className="rounded-full border border-teal-400/40 bg-teal-400/10 px-1.5 py-0.2 text-[9px] font-semibold leading-none tracking-wide text-teal-700 dark:text-teal-300">
+                                UGC NET
                             </span>
                         )}
                         {isDa && (
@@ -239,6 +245,11 @@ const ActiveFilterChips = () => {
                     {subjectSlug.startsWith('isro:') && (
                         <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-1.5 py-0.2 text-[9px] font-semibold leading-none tracking-wide text-amber-700 dark:text-amber-300">
                             ISRO
+                        </span>
+                    )}
+                    {subjectSlug.startsWith('ugcnet:') && (
+                        <span className="rounded-full border border-teal-400/40 bg-teal-400/10 px-1.5 py-0.2 text-[9px] font-semibold leading-none tracking-wide text-teal-700 dark:text-teal-300">
+                            UGC NET
                         </span>
                     )}
                     {subjectSlug.startsWith('da:') && (

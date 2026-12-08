@@ -2019,9 +2019,10 @@ describe("cloudSyncManager - Prototype-Key Guards (LOW / INFO-2)", () => {
       "20261123091644_add_isro_progress_sync.sql",
       "20261201000000_bound_jsonb_and_prune_sync_log.sql",
       "20261201000200_harden_handle_new_auth_user.sql",
+      "20261208000000_add_ugcnet_progress_sync.sql",
     ]);
 
-    // 2. Smoke test: solve EC GA, ME GA, and DA GA -> sync -> verify exact 26-column user_progress contract
+    // 2. Smoke test: solve EC GA, ME GA, and DA GA -> sync -> verify 31-column user_progress contract
     const ALLOWED_USER_PROGRESS_COLUMNS = new Set([
       "user_id",
       "bookmarks",
@@ -2049,8 +2050,13 @@ describe("cloudSyncManager - Prototype-Key Guards (LOW / INFO-2)", () => {
       "isro_solved_timestamps",
       "isro_bookmarks",
       "isro_bookmark_removals",
+      "ugcnet_solved",
+      "ugcnet_solved_removals",
+      "ugcnet_solved_timestamps",
+      "ugcnet_bookmarks",
+      "ugcnet_bookmark_removals",
     ]);
-    expect(ALLOWED_USER_PROGRESS_COLUMNS.size).toBe(26);
+    expect(ALLOWED_USER_PROGRESS_COLUMNS.size).toBe(31);
 
     localStorage.setItem("gate_qa_solved_questions", JSON.stringify(["ec:2024:s1:ga:q1", "me:2011:ga:q2"]));
     localStorage.setItem("gate_qa_solved_timestamps", JSON.stringify({ "ec:2024:s1:ga:q1": 1100, "me:2011:ga:q2": 1200 }));
@@ -2099,6 +2105,40 @@ describe("cloudSyncManager - Prototype-Key Guards (LOW / INFO-2)", () => {
     expect(upsertedPayload.da_solved).toEqual(["da:2024:s1:ga:q1"]);
     expect(upsertedPayload.solved_timestamps["ec:2024:s1:ga:q1"]).toBe(1100);
     expect(upsertedPayload.da_solved_timestamps["da:2024:s1:ga:q1"]).toBe(1300);
+  });
+
+  test("DEC-353: merges UGC NET LWW solved sets, bookmark tombstones, and progress records cleanly", () => {
+    const merged = unionMergeData(
+      {
+        solved: [],
+        bookmarks: [],
+        ugcnetSolved: ["ugcnet:544429", "ugcnet:335724"],
+        ugcnetSolvedTimestamps: { "ugcnet:544429": 2000, "ugcnet:335724": 1500 },
+        ugcnetSolvedRemovals: { "ugcnet:155026": 1800 },
+        ugcnetBookmarks: ["ugcnet:544429"],
+        ugcnetBookmarkRemovals: ["ugcnet:60751"],
+        ugcnetProgress: {
+          "ugcnet:544429": { attempts: 1, correct: true, lastSubmittedAt: "2026-12-08T10:00:00.000Z" },
+        },
+      },
+      {
+        ugcnet_solved: ["ugcnet:155026", "ugcnet:60751"],
+        ugcnet_solved_timestamps: { "ugcnet:155026": 1200, "ugcnet:60751": 1900 },
+        ugcnet_bookmarks: ["ugcnet:60751", "ugcnet:67821"],
+        progress_records: {
+          ugcnet: {
+            "ugcnet:60751": { attempts: 1, correct: true, lastSubmittedAt: "2026-12-08T11:00:00.000Z" },
+          },
+        },
+      }
+    );
+
+    expect(merged.ugcnet_solved).toEqual(expect.arrayContaining(["ugcnet:544429", "ugcnet:335724", "ugcnet:60751"]));
+    expect(merged.ugcnet_solved).not.toContain("ugcnet:155026");
+    expect(merged.ugcnet_bookmarks).toEqual(expect.arrayContaining(["ugcnet:544429", "ugcnet:67821"]));
+    expect(merged.ugcnet_bookmarks).not.toContain("ugcnet:60751");
+    expect(merged.progress_records.ugcnet).toHaveProperty("ugcnet:544429");
+    expect(merged.progress_records.ugcnet).toHaveProperty("ugcnet:60751");
   });
 });
 

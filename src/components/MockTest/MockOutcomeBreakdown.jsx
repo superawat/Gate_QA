@@ -18,9 +18,10 @@ import { AptitudeQuestionService } from "../../services/AptitudeQuestionService"
 import { BranchQuestionService } from "../../services/BranchQuestionService";
 import { DaQuestionService } from "../../services/DaQuestionService";
 import { IsroQuestionService } from "../../services/IsroQuestionService";
+import { UgcnetQuestionService } from "../../services/UgcnetQuestionService";
 import { QuestionService } from "../../services/QuestionService";
 import { formatCodeSnippets, formatInlineCode } from "../../utils/codeSnippet";
-import { getQuestionTrack, isDaQuestion, isIsroQuestion } from "../../utils/examTrack";
+import { getQuestionTrack, isDaQuestion, isIsroQuestion, isUgcnetQuestion } from "../../utils/examTrack";
 import { normalizeHtmlAssetUrls } from "../../utils/htmlAssets";
 import { sanitizeQuestionHtml } from "../../utils/htmlSanitizer";
 import { cleanLatexHtml } from "../../utils/latexClean";
@@ -136,6 +137,9 @@ const resolveQuestionByUidSync = (uid = "") => {
   if (isIsroQuestion({ question_uid: cleanUid }) && typeof IsroQuestionService?.questionsByUid?.get === "function") {
     return IsroQuestionService.questionsByUid.get(cleanUid) || null;
   }
+  if (isUgcnetQuestion({ question_uid: cleanUid }) && typeof UgcnetQuestionService?.questionsByUid?.get === "function") {
+    return UgcnetQuestionService.questionsByUid.get(cleanUid) || null;
+  }
   if (typeof BranchQuestionService?.getQuestionByUid === "function") {
     const branchMatch = BranchQuestionService.getQuestionByUid(cleanUid);
     if (branchMatch) return branchMatch;
@@ -188,6 +192,13 @@ const hydrateQuestionDetailForUid = async (question = null, uid = "") => {
       await IsroQuestionService.init();
     }
     return await IsroQuestionService.ensureQuestionDetail?.(target) || target;
+  }
+
+  if (isUgcnetQuestion(target) || targetUid.startsWith("ugcnet:")) {
+    if (!UgcnetQuestionService.loaded && typeof UgcnetQuestionService.init === "function") {
+      await UgcnetQuestionService.init();
+    }
+    return await UgcnetQuestionService.ensureQuestionDetail?.(target) || target;
   }
 
   const branchTrack = resolveBranchTrackFromQuestionOrUid(target, targetUid);

@@ -30,13 +30,14 @@ export function getQuestionBranch(question = {}) {
       if (b === "ce" || b === "civil") return "ce";
       if (b === "in" || b === "instrumentation") return "in";
       if (b === "ch" || b === "chemical") return "ch";
-      if (b === "cse" || b === "cs" || b === "computer-science") return "cse";
+      if (b === "cse" || b === "cs" || b === "computer-science" || b === "ugcnet" || b === "isro") return "cse";
       if (b === "da" || b === "data-science") return "da";
     }
   }
 
   // Check question_uid or exam_uid (e.g. "pp:me:2020:q1", "me:2020:set1:q1")
   const id = String(question?.question_uid || question?.exam_uid || question?.id || "").toLowerCase();
+  if (id.startsWith("ugcnet:") || id.startsWith("isro:")) return "cse";
   const idMatch = id.match(/^(?:pp:)?([a-z]+):/);
   if (idMatch && ["me", "ee", "ec", "ce", "in", "ch", "cse", "da"].includes(idMatch[1])) {
     return idMatch[1];

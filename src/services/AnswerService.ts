@@ -1,7 +1,8 @@
 import { getExamUidFromQuestion } from "../utils/examUid";
 import { DaQuestionService } from "./DaQuestionService";
 import { IsroQuestionService } from "./IsroQuestionService";
-import { isDaQuestion as isDaQuestionByMetadata, isIsroQuestion } from "../utils/examTrack";
+import { UgcnetQuestionService } from "./UgcnetQuestionService";
+import { isDaQuestion as isDaQuestionByMetadata, isIsroQuestion, isUgcnetQuestion } from "../utils/examTrack";
 import type { QuestionUid, AnswerRecord, AnswerRecordMap } from "../types";
 
 export interface QuestionIdentity {
@@ -246,6 +247,11 @@ export class AnswerService {
     const isIsro = isIsroQuestion(question) || String(identity.rawQuestionUid || identity.questionUid || "").startsWith("isro:");
     if (isIsro) {
       return IsroQuestionService.getAnswerForQuestion(question) as AnswerRecord | null;
+    }
+
+    const isUgcnet = isUgcnetQuestion(question) || String(identity.rawQuestionUid || identity.questionUid || "").startsWith("ugcnet:");
+    if (isUgcnet) {
+      return UgcnetQuestionService.getAnswerForQuestion(question) as AnswerRecord | null;
     }
 
     const questionUid = identity.questionUid;

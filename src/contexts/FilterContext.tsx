@@ -4,6 +4,7 @@ import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { QuestionService } from '../services/QuestionService';
 import { DaQuestionService } from '../services/DaQuestionService';
 import { IsroQuestionService } from '../services/IsroQuestionService';
+import { UgcnetQuestionService } from '../services/UgcnetQuestionService';
 import { AptitudeQuestionService } from '../services/AptitudeQuestionService';
 import { BranchQuestionService } from '../services/BranchQuestionService';
 import { AnswerService } from '../services/AnswerService';
@@ -12,6 +13,11 @@ import { useAptitudeEnabled } from '../utils/aptitudePreference';
 import { ALL_GATE_GA_BRANCHES, useAllGateGaEnabled } from '../utils/allGateGaPreference';
 import { useDaEnabled, writeDaEnabled } from '../utils/daPreference';
 import { useIsroEnabled, writeIsroEnabled } from '../utils/isroPreference';
+import {
+    readUgcnetPaper1Enabled,
+    writeUgcnetEnabled,
+    writeUgcnetPaper1Enabled,
+} from '../utils/ugcnetPreference';
 import { APTITUDE_USER_STATE_STORAGE_KEYS } from '../utils/localStorageState';
 import { enqueueChange } from '../utils/syncQueue';
 import { extractQuestionIdArray } from '../utils/cloudSyncManager';
@@ -23,6 +29,7 @@ import {
     isBranchGaQuestion,
     isDaQuestion as isDaQuestionByMetadata,
     isIsroQuestion as isIsroQuestionByMetadata,
+    isUgcnetQuestion as isUgcnetQuestionByMetadata,
     parseTrackYearSetKey,
     resolveCanonicalYearSetKey,
     toLegacyYearSetKey,
@@ -64,6 +71,14 @@ const ISRO_STORAGE_KEYS = {
     bookmarkRemovals: 'gate_qa_isro_bookmark_removals',
     progress: 'gateqa_isro_progress_v1',
 };
+const UGCNET_STORAGE_KEYS = {
+    solved: 'gate_qa_ugcnet_solved_questions',
+    solvedRemovals: 'gate_qa_ugcnet_solved_removals',
+    solvedTimestamps: 'gate_qa_ugcnet_solved_timestamps',
+    bookmarked: 'gate_qa_ugcnet_bookmarked_questions',
+    bookmarkRemovals: 'gate_qa_ugcnet_bookmark_removals',
+    progress: 'gateqa_ugcnet_progress_v1',
+};
 const APTITUDE_BOOKMARK_REMOVALS_KEY = 'gateqa-apt-bookmark-removals';
 const APTITUDE_SOLVED_REMOVALS_KEY = 'gateqa-apt-solved-removals';
 const APTITUDE_SOLVED_TIMESTAMPS_KEY = 'gateqa-apt-solved-timestamps';
@@ -80,6 +95,7 @@ const EMPTY_QUESTION_LIST = Object.freeze([]);
 const isAptitudeQuestionId = (value = '') => String(value || '').startsWith(APTITUDE_UID_PREFIX);
 const isDaQuestion = (question = {}) => isDaQuestionByMetadata(question);
 const isIsroQuestion = (question = {}) => isIsroQuestionByMetadata(question);
+const isUgcnetQuestion = (question = {}) => isUgcnetQuestionByMetadata(question);
 
 const getDaFilterSubjectKey = (question = {}) => {
     const rawSlug = question?.subjectSlug || question?.subject || question?.tags?.[1] || '';
@@ -91,6 +107,30 @@ const getIsroFilterSubjectKey = (question = {}) => {
     const rawSlug = question?.subjectSlug || question?.subject || '';
     const normalizedSlug = IsroQuestionService.normalizeSubjectSlug(rawSlug);
     return normalizedSlug ? `isro:${normalizedSlug}` : 'isro:other';
+};
+
+const getUgcnetFilterSubjectKey = (question = {}) => {
+    const rawSlug = question?.subjectSlug || question?.subject || '';
+    const normalizedSlug = UgcnetQuestionService.normalizeSubjectSlug(rawSlug);
+    return normalizedSlug ? `ugcnet:${normalizedSlug}` : 'ugcnet:other';
+};
+
+const UGCNET_MONTH_RANK: Record<string, number> = {
+    dec: 12,
+    nov: 11,
+    oct: 10,
+    sep: 9,
+    aug: 8,
+    july: 7,
+    jul: 7,
+    june: 6,
+    jun: 6,
+    may: 5,
+    apr: 4,
+    mar: 3,
+    feb: 2,
+    jan: 1,
+    unknown: 0,
 };
 
 const normalizeQuestionPool = (questions = []) => {
@@ -214,17 +254,20 @@ const mergeStructuredTags = (gateTags = {}, aptitudeTags = {}) => {
             || /\bIT\b/i.test(String(entry?.label || ''));
         const isDa = entryTrack === 'da' || parsedKey?.track === 'da';
         const isIsro = entryTrack === 'isro' || parsedKey?.track === 'isro';
+        const isUgcnet = entryTrack === 'ugcnet' || parsedKey?.track === 'ugcnet';
         const isEc = entryTrack === 'ec' || parsedKey?.track === 'ec' || rawKey.startsWith('ec-') || rawKey.startsWith('ec:');
         const isEe = entryTrack === 'ee' || parsedKey?.track === 'ee' || rawKey.startsWith('ee-') || rawKey.startsWith('ee:');
         const isMe = entryTrack === 'me' || parsedKey?.track === 'me' || rawKey.startsWith('me-') || rawKey.startsWith('me:');
         const isCe = entryTrack === 'ce' || parsedKey?.track === 'ce' || rawKey.startsWith('ce-') || rawKey.startsWith('ce:');
-        const track = isEc ? 'ec' : (isEe ? 'ee' : (isMe ? 'me' : (isCe ? 'ce' : (isIsro ? 'isro' : (isDa ? 'da' : (isIt ? 'it' : 'cse'))))));
+        const track = isEc ? 'ec' : (isEe ? 'ee' : (isMe ? 'me' : (isCe ? 'ce' : (isIsro ? 'isro' : (isUgcnet ? 'ugcnet' : (isDa ? 'da' : (isIt ? 'it' : 'cse')))))));
         const isAdditional = Boolean(entry?.isAdditional || entry?.paperScope === 'additional_ga' || parsedKey?.isAdditional || rawKey.includes('additional'));
         const identity = buildTrackYearSetKey(
             track,
             entry?.year ?? parsedKey?.year,
             entry?.set ?? parsedKey?.set,
-            isAdditional
+            isAdditional,
+            entry?.month ?? parsedKey?.month,
+            entry?.part ?? parsedKey?.part
         ) || parsedKey?.key || rawKey;
         if (!identity) return;
 
@@ -255,12 +298,19 @@ const mergeStructuredTags = (gateTags = {}, aptitudeTags = {}) => {
             return parsedLeft?.isAdditional ? 1 : -1;
         }
 
+        if (parsedLeft?.track === 'ugcnet' && parsedRight?.track === 'ugcnet') {
+            const monthDiff = (UGCNET_MONTH_RANK[parsedRight?.month || 'unknown'] || 0) - (UGCNET_MONTH_RANK[parsedLeft?.month || 'unknown'] || 0);
+            if (monthDiff !== 0) return monthDiff;
+            const partDiff = Number(parsedRight?.part || 0) - Number(parsedLeft?.part || 0);
+            if (partDiff !== 0) return partDiff;
+        }
+
         const setDifference = Number(parsedRight?.set || 0) - Number(parsedLeft?.set || 0);
         if (setDifference !== 0) return setDifference;
 
-        const trackOrder: Record<string, number> = { cse: 0, it: 1, da: 2, isro: 3, ec: 4, ee: 5, me: 6, ce: 7 };
-        const trackLeft = trackOrder[parsedLeft?.track || ''] ?? 8;
-        const trackRight = trackOrder[parsedRight?.track || ''] ?? 8;
+        const trackOrder: Record<string, number> = { cse: 0, it: 1, da: 2, isro: 3, ugcnet: 4, ec: 5, ee: 6, me: 7, ce: 8 };
+        const trackLeft = trackOrder[parsedLeft?.track || ''] ?? 9;
+        const trackRight = trackOrder[parsedRight?.track || ''] ?? 9;
         if (trackLeft !== trackRight) return trackLeft - trackRight;
 
         return 0;
@@ -339,11 +389,17 @@ const yearSetComparator = (a, b, questionService = QuestionService) => {
     if (parsedA.year !== parsedB.year) {
         return parsedB.year - parsedA.year;
     }
+    if (parsedA.track === 'ugcnet' && parsedB.track === 'ugcnet') {
+        const monthDiff = (UGCNET_MONTH_RANK[parsedB.month || 'unknown'] || 0) - (UGCNET_MONTH_RANK[parsedA.month || 'unknown'] || 0);
+        if (monthDiff !== 0) return monthDiff;
+        const partDiff = Number(parsedB.part || 0) - Number(parsedA.part || 0);
+        if (partDiff !== 0) return partDiff;
+    }
     const setDifference = (parsedB.set || 0) - (parsedA.set || 0);
     if (setDifference !== 0) return setDifference;
-    const trackOrder: Record<string, number> = { cse: 0, it: 1, da: 2, isro: 3, ec: 4, ee: 5, me: 6, ce: 7 };
-    const trackA = trackOrder[parsedA.track || ''] ?? 8;
-    const trackB = trackOrder[parsedB.track || ''] ?? 8;
+    const trackOrder: Record<string, number> = { cse: 0, it: 1, da: 2, isro: 3, ugcnet: 4, ec: 5, ee: 6, me: 7, ce: 8 };
+    const trackA = trackOrder[parsedA.track || ''] ?? 9;
+    const trackB = trackOrder[parsedB.track || ''] ?? 9;
     if (trackA !== trackB) return trackA - trackB;
     return 0;
 };
@@ -404,6 +460,14 @@ const normalizeSubjectSlugs = (rawSubjects, questionService = QuestionService) =
             const isroSlug = IsroQuestionService.normalizeSubjectSlug(token.slice(5));
             if (isroSlug) {
                 unique.add(`isro:${isroSlug}`);
+            }
+            return;
+        }
+
+        if (token.toLowerCase().startsWith('ugcnet:')) {
+            const ugcnetSlug = UgcnetQuestionService.normalizeSubjectSlug(token.slice(7));
+            if (ugcnetSlug) {
+                unique.add(`ugcnet:${ugcnetSlug}`);
             }
             return;
         }
@@ -687,8 +751,10 @@ const buildQuestionFilterMeta = (question, answerService, questionService) => {
     const isGaOverlayRow = Boolean(question?._isGaOverlay);
     const rawSubjectSlug = isGaOverlayRow
         ? 'ga'
-        : isIsroQuestionByMetadata(question)
-            ? getIsroFilterSubjectKey(question)
+        : isUgcnetQuestionByMetadata(question)
+            ? getUgcnetFilterSubjectKey(question)
+            : isIsroQuestionByMetadata(question)
+                ? getIsroFilterSubjectKey(question)
             : isDaQuestionByMetadata(question)
                 ? getDaFilterSubjectKey(question)
                 : (question.subjectSlug && question.subjectSlug !== 'unknown'
@@ -716,7 +782,7 @@ const buildQuestionFilterMeta = (question, answerService, questionService) => {
         });
     }
 
-    if (!isGaOverlayRow && !isIsroQuestionByMetadata(question) && !isDaQuestionByMetadata(question) && Array.isArray(taxonomy?.secondary)) {
+    if (!isGaOverlayRow && !isUgcnetQuestionByMetadata(question) && !isIsroQuestionByMetadata(question) && !isDaQuestionByMetadata(question) && Array.isArray(taxonomy?.secondary)) {
         for (const sec of taxonomy.secondary) {
             if (sec && sec.subjectSlug) {
                 paths.push({
@@ -1154,6 +1220,11 @@ export const FilterProvider = ({
     const [isroSolvedTimestampMap, setIsroSolvedTimestampMap] = useState({});
     const [isroBookmarkedQuestionIds, setIsroBookmarkedQuestionIds] = useState([]);
     const [isroBookmarkRemovalIds, setIsroBookmarkRemovalIds] = useState([]);
+    const [ugcnetSolvedQuestionIds, setUgcnetSolvedQuestionIds] = useState([]);
+    const [ugcnetSolvedRemovalMap, setUgcnetSolvedRemovalMap] = useState({});
+    const [ugcnetSolvedTimestampMap, setUgcnetSolvedTimestampMap] = useState({});
+    const [ugcnetBookmarkedQuestionIds, setUgcnetBookmarkedQuestionIds] = useState([]);
+    const [ugcnetBookmarkRemovalIds, setUgcnetBookmarkRemovalIds] = useState([]);
     const getInitialTrackParam = () => {
         if (typeof window === 'undefined') return null;
         try {
@@ -1214,6 +1285,15 @@ export const FilterProvider = ({
                     : urlHasTrackYearSets('isro'))
         );
     });
+    const [includeUgcnet, setIncludeUgcnetState] = useState(() => {
+        if (initialTrack && initialTrack !== 'ugcnet') return false;
+        return (
+            typeof window !== 'undefined' && window.localStorage.getItem('gateqa_include_ugcnet') !== null
+                ? window.localStorage.getItem('gateqa_include_ugcnet') === 'true'
+                : urlHasTrackYearSets('ugcnet')
+        );
+    });
+    const [includeUgcnetPaper1, setIncludeUgcnetPaper1State] = useState(() => readUgcnetPaper1Enabled());
     const [includeEc, setIncludeEcState] = useState(() => {
         if (initialTrack && initialTrack !== 'ec') return false;
         if (initialTrack === 'ec') return true;
@@ -1331,6 +1411,7 @@ export const FilterProvider = ({
             setIncludeCseState(false);
             setIncludeDaState(false);
             setIncludeIsroState(false);
+            setIncludeUgcnetState(false);
             setIncludeEcState(false);
             setIncludeEeState(false);
             setIncludeMeState(false);
@@ -1343,6 +1424,7 @@ export const FilterProvider = ({
             setIncludeCseState(true);
             setIncludeDaState(false);
             setIncludeIsroState(false);
+            setIncludeUgcnetState(false);
             setIncludeEcState(false);
             setIncludeEeState(false);
             setIncludeMeState(false);
@@ -1357,6 +1439,7 @@ export const FilterProvider = ({
             setIncludeCseState(false);
             setIncludeDaState(true);
             setIncludeIsroState(false);
+            setIncludeUgcnetState(false);
             setIncludeEcState(false);
             setIncludeEeState(false);
             setIncludeMeState(false);
@@ -1371,6 +1454,7 @@ export const FilterProvider = ({
             setIncludeCseState(false);
             setIncludeDaState(false);
             setIncludeIsroState(false);
+            setIncludeUgcnetState(false);
             setIncludeEcState(trackParam === 'ec');
             setIncludeEeState(trackParam === 'ee');
             setIncludeMeState(trackParam === 'me');
@@ -1396,11 +1480,25 @@ export const FilterProvider = ({
                 setIncludeIsroState(event.detail.enabled);
             }
         };
+        const handleUgcnetChange = (event) => {
+            if (event?.detail && typeof event.detail.enabled === 'boolean') {
+                setIncludeUgcnetState(event.detail.enabled);
+            }
+        };
+        const handleUgcnetPaper1Change = (event) => {
+            if (event?.detail && typeof event.detail.enabled === 'boolean') {
+                setIncludeUgcnetPaper1State(event.detail.enabled);
+            }
+        };
         window.addEventListener('gateqa:da-enabled-change', handleDaChange);
         window.addEventListener('gateqa:isro-enabled-change', handleIsroChange);
+        window.addEventListener('gateqa:ugcnet-enabled-change', handleUgcnetChange);
+        window.addEventListener('gateqa:ugcnet-paper1-change', handleUgcnetPaper1Change);
         return () => {
             window.removeEventListener('gateqa:da-enabled-change', handleDaChange);
             window.removeEventListener('gateqa:isro-enabled-change', handleIsroChange);
+            window.removeEventListener('gateqa:ugcnet-enabled-change', handleUgcnetChange);
+            window.removeEventListener('gateqa:ugcnet-paper1-change', handleUgcnetPaper1Change);
         };
     }, []);
 
@@ -1420,6 +1518,7 @@ export const FilterProvider = ({
                 setIncludeCeState(selected.includes(EXAM_TRACKS.CE));
                 if (!selected.includes(EXAM_TRACKS.CSE)) {
                     setIncludeIsroState(false);
+                    setIncludeUgcnetState(false);
                 }
             } else {
                 setIncludeCseState(true);
@@ -1429,6 +1528,7 @@ export const FilterProvider = ({
                 setIncludeMeState(false);
                 setIncludeCeState(false);
                 setIncludeIsroState(false);
+                setIncludeUgcnetState(false);
             }
 
             if (selected.length > 0 && !selected.includes(EXAM_TRACKS.CSE)) {
@@ -1455,6 +1555,7 @@ export const FilterProvider = ({
     const isMeEnrolled = hasBranchSelection && selectedBranches.includes(EXAM_TRACKS.ME);
     const isCeEnrolled = hasBranchSelection && selectedBranches.includes(EXAM_TRACKS.CE);
     const shouldIncludeIsro = isCseEnrolled && Boolean(includeIsro);
+    const shouldIncludeUgcnet = isCseEnrolled && Boolean(includeUgcnet);
 
     const prevShouldMergeGaOverlayRef = useRef(shouldMergeGaOverlay);
     useEffect(() => {
@@ -1525,6 +1626,11 @@ export const FilterProvider = ({
     ));
     const [isroLoading, setIsroLoading] = useState(false);
     const [isroError, setIsroError] = useState('');
+    const [ugcnetQuestions, setUgcnetQuestions] = useState(() => (
+        UgcnetQuestionService.loaded ? normalizeQuestionPool(UgcnetQuestionService.questions) : []
+    ));
+    const [ugcnetLoading, setUgcnetLoading] = useState(false);
+    const [ugcnetError, setUgcnetError] = useState('');
     const [ecQuestions, setEcQuestions] = useState(() => (
         BranchQuestionService.isLoaded('ec') ? normalizeQuestionPool(BranchQuestionService.getQuestions('ec')) : []
     ));
@@ -1775,6 +1881,53 @@ export const FilterProvider = ({
     }, [shouldIncludeIsro]);
 
     useEffect(() => {
+        if (!shouldIncludeUgcnet) {
+            setFilters((prev) => {
+                const nextSubjects = prev.selectedSubjects.filter((s) => !String(s || '').startsWith('ugcnet:'));
+                const nextSubtopics = prev.selectedSubtopics.filter((st) => !String(st || '').startsWith('ugcnet:'));
+                const nextYearSets = prev.selectedYearSets.filter((ys) => !String(ys || '').toLowerCase().startsWith('ugcnet:'));
+                if (
+                    nextSubjects.length === prev.selectedSubjects.length
+                    && nextSubtopics.length === prev.selectedSubtopics.length
+                    && nextYearSets.length === prev.selectedYearSets.length
+                ) {
+                    return prev;
+                }
+                return {
+                    ...prev,
+                    selectedSubjects: nextSubjects,
+                    selectedSubtopics: nextSubtopics,
+                    selectedYearSets: nextYearSets,
+                };
+            });
+            return undefined;
+        }
+
+        let cancelled = false;
+        const loadUgcnetQuestions = async () => {
+            if (UgcnetQuestionService.loaded) {
+                setUgcnetQuestions(normalizeQuestionPool(UgcnetQuestionService.questions));
+                return;
+            }
+            setUgcnetLoading(true);
+            setUgcnetError('');
+            try {
+                await UgcnetQuestionService.init();
+                if (!cancelled) setUgcnetQuestions(normalizeQuestionPool(UgcnetQuestionService.questions));
+            } catch (error) {
+                if (!cancelled) {
+                    setUgcnetQuestions([]);
+                    setUgcnetError(error?.message || 'Unable to load UGC NET questions.');
+                }
+            } finally {
+                if (!cancelled) setUgcnetLoading(false);
+            }
+        };
+        void loadUgcnetQuestions();
+        return () => { cancelled = true; };
+    }, [shouldIncludeUgcnet]);
+
+    useEffect(() => {
         if (!isEcEnrolled || !includeEc) {
             setFilters((prev) => {
                 const nextSubjects = prev.selectedSubjects.filter((s) => !String(s || '').startsWith('ec-') && !String(s || '').startsWith('ec:'));
@@ -1999,6 +2152,11 @@ export const FilterProvider = ({
     const activeAptitudeQuestions = shouldMergeAptitude ? aptitudeQuestions : EMPTY_QUESTION_LIST;
     const activeDaQuestions = (isDaEnrolled && includeDa) ? daQuestions : EMPTY_QUESTION_LIST;
     const activeIsroQuestions = (isCseEnrolled && shouldIncludeIsro) ? isroQuestions : EMPTY_QUESTION_LIST;
+    const activeUgcnetQuestions = useMemo(() => {
+        if (!isCseEnrolled || !shouldIncludeUgcnet) return EMPTY_QUESTION_LIST;
+        if (includeUgcnetPaper1) return ugcnetQuestions;
+        return ugcnetQuestions.filter((q) => q?.paper_track !== 'general' && q?.subjectSlug !== 'paper-1');
+    }, [includeUgcnetPaper1, isCseEnrolled, shouldIncludeUgcnet, ugcnetQuestions]);
     const activeEcQuestions = (isEcEnrolled && includeEc) ? ecQuestions : EMPTY_QUESTION_LIST;
     const activeEeQuestions = (isEeEnrolled && includeEe) ? eeQuestions : EMPTY_QUESTION_LIST;
     const activeMeQuestions = (isMeEnrolled && includeMe) ? meQuestions : EMPTY_QUESTION_LIST;
@@ -2008,6 +2166,7 @@ export const FilterProvider = ({
             !activeCseQuestions.length &&
             !activeDaQuestions.length &&
             !activeIsroQuestions.length &&
+            !activeUgcnetQuestions.length &&
             !activeAptitudeQuestions.length &&
             !activeEcQuestions.length &&
             !activeEeQuestions.length &&
@@ -2020,6 +2179,7 @@ export const FilterProvider = ({
             ...activeCseQuestions,
             ...activeDaQuestions,
             ...activeIsroQuestions,
+            ...activeUgcnetQuestions,
             ...activeAptitudeQuestions,
             ...activeEcQuestions,
             ...activeEeQuestions,
@@ -2031,6 +2191,7 @@ export const FilterProvider = ({
         activeCseQuestions,
         activeDaQuestions,
         activeIsroQuestions,
+        activeUgcnetQuestions,
         activeEcQuestions,
         activeEeQuestions,
         activeMeQuestions,
@@ -2189,6 +2350,7 @@ export const FilterProvider = ({
             activeCseQuestions.length > 0 ||
             activeDaQuestions.length > 0 ||
             activeIsroQuestions.length > 0 ||
+            activeUgcnetQuestions.length > 0 ||
             activeAptitudeQuestions.length > 0 ||
             activeEcQuestions.length > 0 ||
             activeEeQuestions.length > 0 ||
@@ -2204,7 +2366,8 @@ export const FilterProvider = ({
             (isMeEnrolled && includeMe) ||
             (isCeEnrolled && includeCe) ||
             shouldMergeAptitude ||
-            shouldIncludeIsro
+            shouldIncludeIsro ||
+            shouldIncludeUgcnet
         );
 
         if (hasActiveQuestions || hasIncludedBranch) {
@@ -2217,6 +2380,10 @@ export const FilterProvider = ({
             }
             if (activeIsroQuestions.length > 0 || (shouldIncludeIsro && IsroQuestionService.loaded)) {
                 tags = tags ? mergeStructuredTags(tags, IsroQuestionService.getStructuredTags()) : IsroQuestionService.getStructuredTags();
+            }
+            if (activeUgcnetQuestions.length > 0 || (shouldIncludeUgcnet && UgcnetQuestionService.loaded)) {
+                const ugcnetTags = UgcnetQuestionService.getStructuredTags({ includePaper1: includeUgcnetPaper1 });
+                tags = tags ? mergeStructuredTags(tags, ugcnetTags) : ugcnetTags;
             }
             if (activeAptitudeQuestions.length > 0 || (shouldMergeAptitude && AptitudeQuestionService.loaded)) {
                 tags = tags ? mergeStructuredTags(tags, AptitudeQuestionService.getStructuredTags()) : AptitudeQuestionService.getStructuredTags();
@@ -2309,6 +2476,8 @@ export const FilterProvider = ({
         includeCse,
         includeDa,
         includeIsro,
+        includeUgcnet,
+        includeUgcnetPaper1,
         includeEc,
         includeEe,
         includeMe,
@@ -2320,12 +2489,14 @@ export const FilterProvider = ({
         isMeEnrolled,
         isCeEnrolled,
         shouldIncludeIsro,
+        shouldIncludeUgcnet,
         shouldMergeAptitude,
         hasActiveGaOverlay,
         activeAptitudeQuestions.length,
         activeCseQuestions.length,
         activeDaQuestions.length,
         activeIsroQuestions.length,
+        activeUgcnetQuestions.length,
         activeEcQuestions.length,
         activeEeQuestions.length,
         activeMeQuestions.length,
@@ -2572,6 +2743,11 @@ export const FilterProvider = ({
         const storedIsroSolvedTimestamps = readJsonFromStorage(ISRO_STORAGE_KEYS.solvedTimestamps, {});
         const storedIsroBookmarked = normalizeStoredIds(readJsonFromStorage(ISRO_STORAGE_KEYS.bookmarked, []));
         const storedIsroBookmarkRemovals = normalizeStoredIds(readJsonFromStorage(ISRO_STORAGE_KEYS.bookmarkRemovals, []));
+        const storedUgcnetSolved = normalizeStoredIds(readJsonFromStorage(UGCNET_STORAGE_KEYS.solved, []));
+        const storedUgcnetSolvedRemovals = readJsonFromStorage(UGCNET_STORAGE_KEYS.solvedRemovals, {});
+        const storedUgcnetSolvedTimestamps = readJsonFromStorage(UGCNET_STORAGE_KEYS.solvedTimestamps, {});
+        const storedUgcnetBookmarked = normalizeStoredIds(readJsonFromStorage(UGCNET_STORAGE_KEYS.bookmarked, []));
+        const storedUgcnetBookmarkRemovals = normalizeStoredIds(readJsonFromStorage(UGCNET_STORAGE_KEYS.bookmarkRemovals, []));
 
         setSolvedQuestionIds(storedSolved);
         setSolvedRemovalMap(storedSolvedRemovals);
@@ -2593,6 +2769,11 @@ export const FilterProvider = ({
         setIsroSolvedTimestampMap(storedIsroSolvedTimestamps);
         setIsroBookmarkedQuestionIds(storedIsroBookmarked);
         setIsroBookmarkRemovalIds(storedIsroBookmarkRemovals);
+        setUgcnetSolvedQuestionIds(storedUgcnetSolved);
+        setUgcnetSolvedRemovalMap(storedUgcnetSolvedRemovals);
+        setUgcnetSolvedTimestampMap(storedUgcnetSolvedTimestamps);
+        setUgcnetBookmarkedQuestionIds(storedUgcnetBookmarked);
+        setUgcnetBookmarkRemovalIds(storedUgcnetBookmarkRemovals);
 
         if (storedBookmarkedRaw === null) {
             try {
@@ -2643,6 +2824,11 @@ export const FilterProvider = ({
             window.localStorage.setItem(ISRO_STORAGE_KEYS.solvedTimestamps, JSON.stringify(isroSolvedTimestampMap));
             window.localStorage.setItem(ISRO_STORAGE_KEYS.bookmarked, JSON.stringify(isroBookmarkedQuestionIds));
             window.localStorage.setItem(ISRO_STORAGE_KEYS.bookmarkRemovals, JSON.stringify(isroBookmarkRemovalIds));
+            window.localStorage.setItem(UGCNET_STORAGE_KEYS.solved, JSON.stringify(ugcnetSolvedQuestionIds));
+            window.localStorage.setItem(UGCNET_STORAGE_KEYS.solvedRemovals, JSON.stringify(ugcnetSolvedRemovalMap));
+            window.localStorage.setItem(UGCNET_STORAGE_KEYS.solvedTimestamps, JSON.stringify(ugcnetSolvedTimestampMap));
+            window.localStorage.setItem(UGCNET_STORAGE_KEYS.bookmarked, JSON.stringify(ugcnetBookmarkedQuestionIds));
+            window.localStorage.setItem(UGCNET_STORAGE_KEYS.bookmarkRemovals, JSON.stringify(ugcnetBookmarkRemovalIds));
         } catch (error) {
             setIsProgressStorageAvailable(false);
         }
@@ -2665,6 +2851,11 @@ export const FilterProvider = ({
         isroSolvedQuestionIds,
         isroSolvedRemovalMap,
         isroSolvedTimestampMap,
+        ugcnetBookmarkedQuestionIds,
+        ugcnetBookmarkRemovalIds,
+        ugcnetSolvedQuestionIds,
+        ugcnetSolvedRemovalMap,
+        ugcnetSolvedTimestampMap,
         hasLoadedProgressState,
         isProgressStorageAvailable,
         solvedQuestionIds,
@@ -2679,16 +2870,16 @@ export const FilterProvider = ({
     ]);
 
     const gateValidQuestionIdSet = useMemo(() => {
-        if (!isInitialized || (!questionService.questions.length && !daQuestions.length && !isroQuestions.length && !ecQuestions.length && !eeQuestions.length && !meQuestions.length && !ceQuestions.length)) {
+        if (!isInitialized || (!questionService.questions.length && !daQuestions.length && !isroQuestions.length && !ugcnetQuestions.length && !ecQuestions.length && !eeQuestions.length && !meQuestions.length && !ceQuestions.length)) {
             return new Set();
         }
 
         return new Set(
-            [...questionService.questions, ...daQuestions, ...isroQuestions, ...ecQuestions, ...eeQuestions, ...meQuestions, ...ceQuestions]
+            [...questionService.questions, ...daQuestions, ...isroQuestions, ...ugcnetQuestions, ...ecQuestions, ...eeQuestions, ...meQuestions, ...ceQuestions]
                 .map(question => getQuestionTrackingId(question, answerService))
                 .filter(Boolean)
         );
-    }, [answerService, daQuestions, isroQuestions, ecQuestions, eeQuestions, meQuestions, ceQuestions, isInitialized, questionDataRevision, questionService, totalQuestions]);
+    }, [answerService, daQuestions, isroQuestions, ugcnetQuestions, ecQuestions, eeQuestions, meQuestions, ceQuestions, isInitialized, questionDataRevision, questionService, totalQuestions]);
 
     const aptitudeValidQuestionIdSet = useMemo(() => {
         if (!canMergeAptitude || aptitudeQuestions.length === 0) {
@@ -2735,12 +2926,12 @@ export const FilterProvider = ({
     // Solved & bookmarked question ID sets (preserved permanently across branch loads)
 
     const solvedQuestionSet = useMemo(
-        () => new Set([...solvedQuestionIds, ...daSolvedQuestionIds, ...isroSolvedQuestionIds, ...aptitudeSolvedQuestionIds]),
-        [aptitudeSolvedQuestionIds, daSolvedQuestionIds, isroSolvedQuestionIds, solvedQuestionIds]
+        () => new Set([...solvedQuestionIds, ...daSolvedQuestionIds, ...isroSolvedQuestionIds, ...ugcnetSolvedQuestionIds, ...aptitudeSolvedQuestionIds]),
+        [aptitudeSolvedQuestionIds, daSolvedQuestionIds, isroSolvedQuestionIds, solvedQuestionIds, ugcnetSolvedQuestionIds]
     );
     const bookmarkedQuestionSet = useMemo(
-        () => new Set([...bookmarkedQuestionIds, ...daBookmarkedQuestionIds, ...isroBookmarkedQuestionIds, ...aptitudeBookmarkedQuestionIds]),
-        [aptitudeBookmarkedQuestionIds, bookmarkedQuestionIds, daBookmarkedQuestionIds, isroBookmarkedQuestionIds]
+        () => new Set([...bookmarkedQuestionIds, ...daBookmarkedQuestionIds, ...isroBookmarkedQuestionIds, ...ugcnetBookmarkedQuestionIds, ...aptitudeBookmarkedQuestionIds]),
+        [aptitudeBookmarkedQuestionIds, bookmarkedQuestionIds, daBookmarkedQuestionIds, isroBookmarkedQuestionIds, ugcnetBookmarkedQuestionIds]
     );
 
     // ── Reverse map: subtopicSlug → parent subjectSlug (for scoped filtering) ──
@@ -2910,6 +3101,16 @@ export const FilterProvider = ({
         return false;
     }, [practiceQuestionMap]);
 
+    const isUgcnetTarget = useCallback((target) => {
+        if (!target) return false;
+        if (typeof target === 'object') return isUgcnetQuestion(target);
+        const stringId = String(target).trim();
+        if (stringId.startsWith('ugcnet:')) return true;
+        const candidate = practiceQuestionMap.get(stringId);
+        if (candidate) return isUgcnetQuestion(candidate);
+        return false;
+    }, [practiceQuestionMap]);
+
     const solvedQuestionSetRef = useRef(solvedQuestionSet);
     solvedQuestionSetRef.current = solvedQuestionSet;
     const bookmarkedQuestionSetRef = useRef(bookmarkedQuestionSet);
@@ -2937,6 +3138,13 @@ export const FilterProvider = ({
             setBookmarked: setIsroBookmarkedQuestionIds,
             setBookmarkRemoval: setIsroBookmarkRemovalIds,
         },
+        ugcnet: {
+            setSolved: setUgcnetSolvedQuestionIds,
+            setSolvedTimestamp: setUgcnetSolvedTimestampMap,
+            setSolvedRemoval: setUgcnetSolvedRemovalMap,
+            setBookmarked: setUgcnetBookmarkedQuestionIds,
+            setBookmarkRemoval: setUgcnetBookmarkRemovalIds,
+        },
         aptitude: {
             setSolved: setAptitudeSolvedQuestionIds,
             setSolvedTimestamp: setAptitudeSolvedTimestampMap,
@@ -2954,6 +3162,7 @@ export const FilterProvider = ({
             lookupQuestion: lookupPracticeQuestion,
             getTrackingId: resolveTrackingId,
             isIsro: isIsroTarget,
+            isUgcnet: isUgcnetTarget,
             isDa: isDaTarget,
             isAptitudeId: isAptitudeQuestionId,
             canMergeAptitude,
@@ -2973,7 +3182,7 @@ export const FilterProvider = ({
             aliasUids.forEach((id) => nextSolvedSet.delete(id));
             solvedQuestionSetRef.current = nextSolvedSet;
 
-            const byStream = { standard: [], da: [], isro: [], aptitude: [] };
+            const byStream = { standard: [], da: [], isro: [], ugcnet: [], aptitude: [] };
             targets.forEach(({ uid, stream }) => {
                 if (stream === 'both') {
                     byStream.standard.push(uid);
@@ -3032,13 +3241,14 @@ export const FilterProvider = ({
 
             enqueueChange('SOLVE', { questionUid: canonicalUid });
         }
-    }, [canMergeAptitude, isDaTarget, isIsroTarget, lookupPracticeQuestion, resolveTrackingId, streamProgressActions]);
+    }, [canMergeAptitude, isDaTarget, isIsroTarget, isUgcnetTarget, lookupPracticeQuestion, resolveTrackingId, streamProgressActions]);
 
     const toggleBookmark = useCallback((questionOrId) => {
         const group = resolveQuestionAliasGroup(questionOrId, {
             lookupQuestion: lookupPracticeQuestion,
             getTrackingId: resolveTrackingId,
             isIsro: isIsroTarget,
+            isUgcnet: isUgcnetTarget,
             isDa: isDaTarget,
             isAptitudeId: isAptitudeQuestionId,
             canMergeAptitude,
@@ -3057,7 +3267,7 @@ export const FilterProvider = ({
             aliasUids.forEach((id) => nextBookmarkedSet.delete(id));
             bookmarkedQuestionSetRef.current = nextBookmarkedSet;
 
-            const byStream = { standard: [], da: [], isro: [], aptitude: [] };
+            const byStream = { standard: [], da: [], isro: [], ugcnet: [], aptitude: [] };
             targets.forEach(({ uid, stream }) => {
                 if (stream === 'both') {
                     byStream.standard.push(uid);
@@ -3103,7 +3313,7 @@ export const FilterProvider = ({
 
             enqueueChange('BOOKMARK', { questionUid: canonicalUid });
         }
-    }, [canMergeAptitude, isDaTarget, isIsroTarget, lookupPracticeQuestion, resolveTrackingId, streamProgressActions]);
+    }, [canMergeAptitude, isDaTarget, isIsroTarget, isUgcnetTarget, lookupPracticeQuestion, resolveTrackingId, streamProgressActions]);
 
     const markQuestionsSolved = useCallback((questionOrIds) => {
         const questionIds = normalizeProgressTargets(questionOrIds, answerService);
@@ -3112,12 +3322,16 @@ export const FilterProvider = ({
         }
 
         const isroIdSet = new Set();
+        const ugcnetIdSet = new Set();
         const daIdSet = new Set();
         const rawList = Array.isArray(questionOrIds) ? questionOrIds : [questionOrIds];
         rawList.forEach((item) => {
             if (isIsroTarget(item)) {
                 const id = typeof item === 'string' ? item.trim() : getQuestionTrackingId(item, answerService);
                 if (id) isroIdSet.add(id);
+            } else if (isUgcnetTarget(item)) {
+                const id = typeof item === 'string' ? item.trim() : getQuestionTrackingId(item, answerService);
+                if (id) ugcnetIdSet.add(id);
             } else if (isDaTarget(item)) {
                 const id = typeof item === 'string' ? item.trim() : getQuestionTrackingId(item, answerService);
                 if (id) daIdSet.add(id);
@@ -3127,10 +3341,15 @@ export const FilterProvider = ({
         const gateQuestionIds = [];
         const daQuestionIds = [];
         const isroQuestionIds = [];
+        const ugcnetQuestionIds = [];
         const aptitudeQuestionIds = [];
         questionIds.forEach((questionId) => {
             if (isroIdSet.has(questionId) || isIsroTarget(questionId)) {
                 isroQuestionIds.push(questionId);
+                return;
+            }
+            if (ugcnetIdSet.has(questionId) || isUgcnetTarget(questionId)) {
+                ugcnetQuestionIds.push(questionId);
                 return;
             }
             if (daIdSet.has(questionId) || isDaTarget(questionId)) {
@@ -3226,6 +3445,33 @@ export const FilterProvider = ({
             });
         }
 
+        if (ugcnetQuestionIds.length > 0) {
+            setUgcnetSolvedQuestionIds((prev) => {
+                const nextSet = new Set(prev);
+                ugcnetQuestionIds.forEach((questionId) => {
+                    nextSet.add(questionId);
+                });
+                const next = Array.from(nextSet);
+                return next.length === prev.length ? prev : next;
+            });
+            setUgcnetSolvedTimestampMap((prev) => {
+                const next = { ...prev };
+                ugcnetQuestionIds.forEach((id) => { next[id] = now; });
+                return next;
+            });
+            setUgcnetSolvedRemovalMap((prev) => {
+                let changed = false;
+                const next = { ...prev };
+                ugcnetQuestionIds.forEach((id) => {
+                    if (next[id]) {
+                        delete next[id];
+                        changed = true;
+                    }
+                });
+                return changed ? next : prev;
+            });
+        }
+
         enqueueChange('SOLVE', { questionUids: questionIds });
 
         if (aptitudeQuestionIds.length > 0) {
@@ -3254,7 +3500,7 @@ export const FilterProvider = ({
                 return changed ? next : prev;
             });
         }
-    }, [answerService, canMergeAptitude, isDaTarget, isIsroTarget]);
+    }, [answerService, canMergeAptitude, isDaTarget, isIsroTarget, isUgcnetTarget]);
 
     const refreshProgressState = useCallback(() => {
         if (typeof window === 'undefined' || !canUseBrowserStorage()) {
@@ -3287,6 +3533,11 @@ export const FilterProvider = ({
         setIsroSolvedTimestampMap(readJsonFromStorage(ISRO_STORAGE_KEYS.solvedTimestamps, {}));
         setIsroBookmarkedQuestionIds(normalizeStoredIds(readJsonFromStorage(ISRO_STORAGE_KEYS.bookmarked, [])));
         setIsroBookmarkRemovalIds(normalizeStoredIds(readJsonFromStorage(ISRO_STORAGE_KEYS.bookmarkRemovals, [])));
+        setUgcnetSolvedQuestionIds(normalizeStoredIds(readJsonFromStorage(UGCNET_STORAGE_KEYS.solved, [])));
+        setUgcnetSolvedRemovalMap(readJsonFromStorage(UGCNET_STORAGE_KEYS.solvedRemovals, {}));
+        setUgcnetSolvedTimestampMap(readJsonFromStorage(UGCNET_STORAGE_KEYS.solvedTimestamps, {}));
+        setUgcnetBookmarkedQuestionIds(normalizeStoredIds(readJsonFromStorage(UGCNET_STORAGE_KEYS.bookmarked, [])));
+        setUgcnetBookmarkRemovalIds(normalizeStoredIds(readJsonFromStorage(UGCNET_STORAGE_KEYS.bookmarkRemovals, [])));
     }, [canMergeAptitude, storageKeys.bookmarkRemovals, storageKeys.bookmarked, storageKeys.solved, storageKeys.solvedRemovals, storageKeys.solvedTimestamps]);
 
     useEffect(() => {
@@ -3352,6 +3603,7 @@ export const FilterProvider = ({
                     const slug = String(s || '');
                     return slug.startsWith('da:')
                         || slug.startsWith('isro:')
+                        || slug.startsWith('ugcnet:')
                         || APTITUDE_SUBJECT_SLUGS.has(slug)
                         || (preserveOverlayGa && (slug === 'ga' || slug === 'da:general-aptitude'));
                 });
@@ -3360,13 +3612,14 @@ export const FilterProvider = ({
                     return parentSlug && (
                         parentSlug.startsWith('da:')
                         || parentSlug.startsWith('isro:')
+                        || parentSlug.startsWith('ugcnet:')
                         || APTITUDE_SUBJECT_SLUGS.has(parentSlug)
                         || (preserveOverlayGa && (parentSlug === 'ga' || parentSlug === 'da:general-aptitude'))
                     );
                 });
                 const nextYearSets = prev.selectedYearSets.filter((ys) => {
                     const parsed = parseTrackYearSetKey(ys);
-                    return parsed?.track === 'da' || parsed?.track === 'isro';
+                    return parsed?.track === 'da' || parsed?.track === 'isro' || parsed?.track === 'ugcnet';
                 });
                 const nextGaBranches = preserveOverlayGa
                     ? (prev.selectedGaBranches || [])
@@ -3447,18 +3700,67 @@ export const FilterProvider = ({
         }
     }, [includeIsro]);
 
+    const setIncludeUgcnet = useCallback((value) => {
+        const isEnabled = typeof value === 'function' ? value(includeUgcnet) : Boolean(value);
+        setIncludeUgcnetState(isEnabled);
+        writeUgcnetEnabled(isEnabled);
+        if (!isEnabled) {
+            setFilters((prev) => {
+                const nextSubjects = prev.selectedSubjects.filter((s) => !String(s || '').startsWith('ugcnet:'));
+                const nextSubtopics = prev.selectedSubtopics.filter((st) => !String(st || '').startsWith('ugcnet:'));
+                const nextYearSets = prev.selectedYearSets.filter((ys) => !String(ys || '').toLowerCase().startsWith('ugcnet:'));
+                if (
+                    nextSubjects.length === prev.selectedSubjects.length
+                    && nextSubtopics.length === prev.selectedSubtopics.length
+                    && nextYearSets.length === prev.selectedYearSets.length
+                ) {
+                    return prev;
+                }
+                return {
+                    ...prev,
+                    selectedSubjects: nextSubjects,
+                    selectedSubtopics: nextSubtopics,
+                    selectedYearSets: nextYearSets,
+                };
+            });
+        }
+    }, [includeUgcnet]);
+
+    const setIncludeUgcnetPaper1 = useCallback((value) => {
+        const isEnabled = typeof value === 'function' ? value(includeUgcnetPaper1) : Boolean(value);
+        setIncludeUgcnetPaper1State(isEnabled);
+        writeUgcnetPaper1Enabled(isEnabled);
+        if (!isEnabled) {
+            setFilters((prev) => {
+                const nextSubjects = prev.selectedSubjects.filter((s) => String(s || '') !== 'ugcnet:paper-1');
+                const nextYearSets = prev.selectedYearSets.filter((ys) => {
+                    const parsed = parseTrackYearSetKey(ys);
+                    return !(parsed?.track === 'ugcnet' && Number(parsed?.part) === 1);
+                });
+                if (nextSubjects.length === prev.selectedSubjects.length && nextYearSets.length === prev.selectedYearSets.length) {
+                    return prev;
+                }
+                return {
+                    ...prev,
+                    selectedSubjects: nextSubjects,
+                    selectedYearSets: nextYearSets,
+                };
+            });
+        }
+    }, [includeUgcnetPaper1]);
+
     const solvedCount = useMemo(() => {
-        const activeSolvedIds = [...solvedQuestionIds, ...daSolvedQuestionIds, ...isroSolvedQuestionIds, ...aptitudeSolvedQuestionIds];
+        const activeSolvedIds = [...solvedQuestionIds, ...daSolvedQuestionIds, ...isroSolvedQuestionIds, ...ugcnetSolvedQuestionIds, ...aptitudeSolvedQuestionIds];
         if (validQuestionIdSet.size === 0) {
             return activeSolvedIds.length;
         }
         return activeSolvedIds.filter(id => validQuestionIdSet.has(id)).length;
-    }, [aptitudeSolvedQuestionIds, daSolvedQuestionIds, isroSolvedQuestionIds, solvedQuestionIds, validQuestionIdSet]);
+    }, [aptitudeSolvedQuestionIds, daSolvedQuestionIds, isroSolvedQuestionIds, solvedQuestionIds, ugcnetSolvedQuestionIds, validQuestionIdSet]);
 
     const bookmarkedCount = useMemo(() => {
-        const activeBookmarkedIds = [...bookmarkedQuestionIds, ...daBookmarkedQuestionIds, ...isroBookmarkedQuestionIds, ...aptitudeBookmarkedQuestionIds];
+        const activeBookmarkedIds = [...bookmarkedQuestionIds, ...daBookmarkedQuestionIds, ...isroBookmarkedQuestionIds, ...ugcnetBookmarkedQuestionIds, ...aptitudeBookmarkedQuestionIds];
         return activeBookmarkedIds.filter(id => validQuestionIdSet.has(id)).length;
-    }, [aptitudeBookmarkedQuestionIds, bookmarkedQuestionIds, daBookmarkedQuestionIds, isroBookmarkedQuestionIds, validQuestionIdSet]);
+    }, [aptitudeBookmarkedQuestionIds, bookmarkedQuestionIds, daBookmarkedQuestionIds, isroBookmarkedQuestionIds, ugcnetBookmarkedQuestionIds, validQuestionIdSet]);
 
     const allBranchGaStats = useMemo(() => {
         const seenGroups = new Set();
@@ -3544,8 +3846,8 @@ export const FilterProvider = ({
         isInitialized,
         solvedQuestionIds,
         bookmarkedQuestionIds,
-        activeBookmarkedQuestionIds: [...bookmarkedQuestionIds, ...daBookmarkedQuestionIds, ...isroBookmarkedQuestionIds, ...aptitudeBookmarkedQuestionIds],
-        activeSolvedQuestionIds: [...solvedQuestionIds, ...daSolvedQuestionIds, ...isroSolvedQuestionIds, ...aptitudeSolvedQuestionIds],
+        activeBookmarkedQuestionIds: [...bookmarkedQuestionIds, ...daBookmarkedQuestionIds, ...isroBookmarkedQuestionIds, ...ugcnetBookmarkedQuestionIds, ...aptitudeBookmarkedQuestionIds],
+        activeSolvedQuestionIds: [...solvedQuestionIds, ...daSolvedQuestionIds, ...isroSolvedQuestionIds, ...ugcnetSolvedQuestionIds, ...aptitudeSolvedQuestionIds],
         solvedCount,
         bookmarkedCount,
         progressPercentage,
@@ -3563,6 +3865,11 @@ export const FilterProvider = ({
         isroLoading,
         isroError,
         isroProgressStorageKeys: ISRO_STORAGE_KEYS,
+        includeUgcnet,
+        includeUgcnetPaper1,
+        ugcnetLoading,
+        ugcnetError,
+        ugcnetProgressStorageKeys: UGCNET_STORAGE_KEYS,
         aptitudeLoading,
         aptitudeError,
         progressScope,
@@ -3598,12 +3905,13 @@ export const FilterProvider = ({
         aptitudeSolvedQuestionIds, bookmarkedQuestionIds,
         aptitudeBookmarkedQuestionIds, daBookmarkedQuestionIds, daSolvedQuestionIds,
         isroBookmarkedQuestionIds, isroSolvedQuestionIds,
+        ugcnetBookmarkedQuestionIds, ugcnetSolvedQuestionIds,
         solvedCount, bookmarkedCount,
         progressPercentage, isProgressStorageAvailable,
         storageKeys, shouldMergeAptitude, allGateGaEnabled, aptitudeLoading, aptitudeError,
         progressScope, progressExportPrefix,
         includeExtendedProgress, questionService, includeCse, includeDa, daLoading, daError,
-        includeIsro, isroLoading, isroError, branchPreferences, isCseEnrolled, isDaEnrolled,
+        includeIsro, isroLoading, isroError, includeUgcnet, includeUgcnetPaper1, ugcnetLoading, ugcnetError, branchPreferences, isCseEnrolled, isDaEnrolled,
         isEcEnrolled, isEeEnrolled, isMeEnrolled, isCeEnrolled,
         includeEc, includeEe, includeMe, includeCe,
         ecLoading, ecError, eeLoading, eeError, meLoading, meError, ceLoading, ceError
@@ -3629,6 +3937,8 @@ export const FilterProvider = ({
         setIncludeCse,
         setIncludeDa,
         setIncludeIsro,
+        setIncludeUgcnet,
+        setIncludeUgcnetPaper1,
         setIncludeEc,
         setIncludeEe,
         setIncludeMe,
@@ -3638,7 +3948,7 @@ export const FilterProvider = ({
         toggleSolved, markQuestionsSolved, toggleBookmark, isQuestionSolved,
         isQuestionBookmarked, getQuestionProgressId,
         refreshProgressState, retryGaOverlay, setAllGateGaEnabled,
-        setHideSolved, setShowOnlySolved, setShowOnlyBookmarked, setUnlockDetailedSolutions, setIncludeCse, setIncludeDa, setIncludeIsro,
+        setHideSolved, setShowOnlySolved, setShowOnlyBookmarked, setUnlockDetailedSolutions, setIncludeCse, setIncludeDa, setIncludeIsro, setIncludeUgcnet, setIncludeUgcnetPaper1,
         setIncludeEc, setIncludeEe, setIncludeMe, setIncludeCe
     ]);
 

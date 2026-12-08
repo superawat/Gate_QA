@@ -53,6 +53,12 @@ export const LOCAL_STORAGE_KEYS = {
   isroBookmarks: "gate_qa_isro_bookmarked_questions",
   isroBookmarkRemovals: "gate_qa_isro_bookmark_removals",
   isroProgress: "gateqa_isro_progress_v1",
+  ugcnetSolved: "gate_qa_ugcnet_solved_questions",
+  ugcnetSolvedRemovals: "gate_qa_ugcnet_solved_removals",
+  ugcnetSolvedTimestamps: "gate_qa_ugcnet_solved_timestamps",
+  ugcnetBookmarks: "gate_qa_ugcnet_bookmarked_questions",
+  ugcnetBookmarkRemovals: "gate_qa_ugcnet_bookmark_removals",
+  ugcnetProgress: "gateqa_ugcnet_progress_v1",
   trackerCse: "gate_qa_tracker_cse_v1",
   trackerDa: "gate_qa_tracker_da_v1",
   trackerPrefs: "gate_qa_tracker_prefs_v1",
@@ -344,6 +350,12 @@ function readLocalData() {
   let isroBookmarks = [];
   let isroBookmarkRemovals = [];
   let isroProgress = {};
+  let ugcnetSolved = [];
+  let ugcnetSolvedRemovals = {};
+  let ugcnetSolvedTimestamps = {};
+  let ugcnetBookmarks = [];
+  let ugcnetBookmarkRemovals = [];
+  let ugcnetProgress = {};
   let streakFreeze = {};
 
   try {
@@ -402,6 +414,19 @@ function readLocalData() {
   try { isroBookmarks = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.isroBookmarks) || "[]"); } catch {}
   try { isroBookmarkRemovals = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.isroBookmarkRemovals) || "[]"); } catch {}
   try { isroProgress = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.isroProgress) || "{}"); } catch {}
+
+  try { ugcnetSolved = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.ugcnetSolved) || "[]"); } catch {}
+  try {
+    const rawUgcnetSolvedRemovals = localStorage.getItem(LOCAL_STORAGE_KEYS.ugcnetSolvedRemovals);
+    ugcnetSolvedRemovals = extractTimestampMap(rawUgcnetSolvedRemovals);
+  } catch {}
+  try {
+    const rawUgcnetSolvedTimestamps = localStorage.getItem(LOCAL_STORAGE_KEYS.ugcnetSolvedTimestamps);
+    ugcnetSolvedTimestamps = extractTimestampMap(rawUgcnetSolvedTimestamps);
+  } catch {}
+  try { ugcnetBookmarks = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.ugcnetBookmarks) || "[]"); } catch {}
+  try { ugcnetBookmarkRemovals = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.ugcnetBookmarkRemovals) || "[]"); } catch {}
+  try { ugcnetProgress = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.ugcnetProgress) || "{}"); } catch {}
 
   try {
     const rawAptitudeBookmarks = localStorage.getItem(LOCAL_STORAGE_KEYS.aptitudeBookmarks);
@@ -479,6 +504,12 @@ function readLocalData() {
     isroBookmarks,
     isroBookmarkRemovals,
     isroProgress,
+    ugcnetSolved,
+    ugcnetSolvedRemovals,
+    ugcnetSolvedTimestamps,
+    ugcnetBookmarks,
+    ugcnetBookmarkRemovals,
+    ugcnetProgress,
     streakFreeze,
   };
 }
@@ -827,6 +858,7 @@ function normalizeCloudProgress(cloudProgress) {
     || cloudProgress.aptitude
     || cloudProgress.da
     || cloudProgress.isro
+    || cloudProgress.ugcnet
     || cloudProgress.streak_freeze
   ));
   const hasEmbeddedIsroState = Boolean(cloudProgress && (
@@ -835,6 +867,11 @@ function normalizeCloudProgress(cloudProgress) {
     || cloudProgress.isro_solved_timestamps
     || cloudProgress.isro_bookmarks
     || cloudProgress.isro_bookmark_removals
+    || cloudProgress.ugcnet_solved
+    || cloudProgress.ugcnet_solved_removals
+    || cloudProgress.ugcnet_solved_timestamps
+    || cloudProgress.ugcnet_bookmarks
+    || cloudProgress.ugcnet_bookmark_removals
   ));
 
   if (hasNamedNamespaces || hasEmbeddedIsroState) {
@@ -843,6 +880,7 @@ function normalizeCloudProgress(cloudProgress) {
       aptitude: cloudProgress.aptitude || {},
       da: cloudProgress.da || {},
       isro: cloudProgress.isro || {},
+      ugcnet: cloudProgress.ugcnet || {},
       streak_freeze: cloudProgress.streak_freeze || {},
       aptitude_solved: extractQuestionIdArray(cloudProgress.aptitude_solved || cloudProgress.aptitude?.solved),
       aptitude_bookmarks: extractQuestionIdArray(cloudProgress.aptitude_bookmarks || cloudProgress.aptitude?.bookmarks),
@@ -850,6 +888,8 @@ function normalizeCloudProgress(cloudProgress) {
       da_bookmarks: extractQuestionIdArray(cloudProgress.da_bookmarks || cloudProgress.da?.bookmarks),
       isro_solved: extractQuestionIdArray(cloudProgress.isro_solved || cloudProgress.isro?.solved),
       isro_bookmarks: extractQuestionIdArray(cloudProgress.isro_bookmarks || cloudProgress.isro?.bookmarks),
+      ugcnet_solved: extractQuestionIdArray(cloudProgress.ugcnet_solved || cloudProgress.ugcnet?.solved),
+      ugcnet_bookmarks: extractQuestionIdArray(cloudProgress.ugcnet_bookmarks || cloudProgress.ugcnet?.bookmarks),
     };
   }
   // Older rows have no namespace; treat a flat object as standard progress.
@@ -858,6 +898,7 @@ function normalizeCloudProgress(cloudProgress) {
     aptitude: {},
     da: {},
     isro: {},
+    ugcnet: {},
     streak_freeze: {},
     aptitude_solved: [],
     aptitude_bookmarks: [],
@@ -865,6 +906,8 @@ function normalizeCloudProgress(cloudProgress) {
     da_bookmarks: [],
     isro_solved: [],
     isro_bookmarks: [],
+    ugcnet_solved: [],
+    ugcnet_bookmarks: [],
   };
 }
 
@@ -896,6 +939,10 @@ export function unionMergeData(localData, cloudData) {
   const mergedIsroBookmarkRemovals = Array.from(new Set([
     ...extractQuestionIdArray(localData.isroBookmarkRemovals),
     ...extractQuestionIdArray(cloudData.isro_bookmark_removals || cloudData.progress_records?.isro_bookmark_removals),
+  ]));
+  const mergedUgcnetBookmarkRemovals = Array.from(new Set([
+    ...extractQuestionIdArray(localData.ugcnetBookmarkRemovals),
+    ...extractQuestionIdArray(cloudData.ugcnet_bookmark_removals || cloudData.progress_records?.ugcnet_bookmark_removals),
   ]));
 
   // ── Bookmarks — union MINUS removals ─────────────────────────────────────────
@@ -1024,6 +1071,35 @@ export function unionMergeData(localData, cloudData) {
   const mergedDaProgress = mergeProgressRecords(localData.daProgress, cloudDaProgress);
   const mergedIsroProgress = mergeProgressRecords(localData.isroProgress, cloudProgress.isro);
 
+  const cloudUgcnetSolvedIds = [
+    ...extractQuestionIdArray(cloudData.ugcnet_solved),
+    ...extractQuestionIdArray(cloudProgress.ugcnet_solved),
+  ];
+  const cloudUgcnetBookmarkIds = [
+    ...extractQuestionIdArray(cloudData.ugcnet_bookmarks),
+    ...extractQuestionIdArray(cloudProgress.ugcnet_bookmarks),
+  ];
+
+  const ugcnetLww = mergeLwwElementSet(
+    localData.ugcnetSolved,
+    cloudUgcnetSolvedIds,
+    localData.ugcnetSolvedRemovals,
+    cloudData.ugcnet_solved_removals || cloudData.progress_records?.ugcnet_solved_removals,
+    localData.ugcnetSolvedTimestamps,
+    cloudData.ugcnet_solved_timestamps || cloudData.progress_records?.ugcnet_solved_timestamps
+  );
+  const mergedUgcnetSolved = ugcnetLww.mergedSolved;
+  const mergedUgcnetSolvedRemovals = ugcnetLww.mergedRemovals;
+  const mergedUgcnetSolvedTimestamps = ugcnetLww.mergedTimestamps;
+
+  const ugcnetBookmarkRemovalSet = new Set(mergedUgcnetBookmarkRemovals);
+  const mergedUgcnetBookmarks = Array.from(new Set([
+    ...extractQuestionIdArray(localData.ugcnetBookmarks),
+    ...extractQuestionIdArray(cloudUgcnetBookmarkIds),
+  ])).filter(id => !ugcnetBookmarkRemovalSet.has(id));
+
+  const mergedUgcnetProgress = mergeProgressRecords(localData.ugcnetProgress, cloudProgress.ugcnet);
+
   const mergedStreakFreeze = mergeStreakFreeze(
     localData.streakFreeze,
     cloudProgress.streak_freeze || cloudData.streak_freeze
@@ -1034,6 +1110,7 @@ export function unionMergeData(localData, cloudData) {
     aptitude: mergedAptitudeProgress,
     da: mergedDaProgress,
     isro: mergedIsroProgress,
+    ugcnet: mergedUgcnetProgress,
     streak_freeze: mergedStreakFreeze,
   };
 
@@ -1059,6 +1136,11 @@ export function unionMergeData(localData, cloudData) {
     isro_solved_timestamps: mergedIsroSolvedTimestamps,
     isro_bookmarks: mergedIsroBookmarks,
     isro_bookmark_removals: mergedIsroBookmarkRemovals,
+    ugcnet_solved: mergedUgcnetSolved,
+    ugcnet_solved_removals: mergedUgcnetSolvedRemovals,
+    ugcnet_solved_timestamps: mergedUgcnetSolvedTimestamps,
+    ugcnet_bookmarks: mergedUgcnetBookmarks,
+    ugcnet_bookmark_removals: mergedUgcnetBookmarkRemovals,
     mock_history: mergedMockHistory,
     progress_records: progressRecords,
     streakFreeze: mergedStreakFreeze,
@@ -1154,8 +1236,13 @@ export async function syncUserData(userId, options = {}) {
         isro_solved_timestamps: {},
         isro_bookmarks: [],
         isro_bookmark_removals: [],
+        ugcnet_solved: [],
+        ugcnet_solved_removals: {},
+        ugcnet_solved_timestamps: {},
+        ugcnet_bookmarks: [],
+        ugcnet_bookmark_removals: [],
         mock_history: [],
-        progress_records: { standard: {}, aptitude: {}, da: {}, isro: {} },
+        progress_records: { standard: {}, aptitude: {}, da: {}, isro: {}, ugcnet: {} },
       };
 
       // 4. Run the Additive Union-Merge Algorithm (with LWW-Element-Set for Solved)
@@ -1193,6 +1280,11 @@ export async function syncUserData(userId, options = {}) {
           isro_solved_timestamps: merged.isro_solved_timestamps,
           isro_bookmarks: merged.isro_bookmarks,
           isro_bookmark_removals: merged.isro_bookmark_removals,
+          ugcnet_solved: merged.ugcnet_solved,
+          ugcnet_solved_removals: merged.ugcnet_solved_removals,
+          ugcnet_solved_timestamps: merged.ugcnet_solved_timestamps,
+          ugcnet_bookmarks: merged.ugcnet_bookmarks,
+          ugcnet_bookmark_removals: merged.ugcnet_bookmark_removals,
           mock_history: merged.mock_history,
           progress_records: merged.progress_records,
           data_version: 1,
@@ -1230,6 +1322,11 @@ export async function syncUserData(userId, options = {}) {
               isro_solved_timestamps: merged.isro_solved_timestamps,
               isro_bookmarks: merged.isro_bookmarks,
               isro_bookmark_removals: merged.isro_bookmark_removals,
+              ugcnet_solved: merged.ugcnet_solved,
+              ugcnet_solved_removals: merged.ugcnet_solved_removals,
+              ugcnet_solved_timestamps: merged.ugcnet_solved_timestamps,
+              ugcnet_bookmarks: merged.ugcnet_bookmarks,
+              ugcnet_bookmark_removals: merged.ugcnet_bookmark_removals,
             },
             data_version: 1,
             last_synced_at: new Date().toISOString(),
@@ -1265,6 +1362,11 @@ export async function syncUserData(userId, options = {}) {
                 isro_solved_timestamps: merged.isro_solved_timestamps,
                 isro_bookmarks: merged.isro_bookmarks,
                 isro_bookmark_removals: merged.isro_bookmark_removals,
+                ugcnet_solved: merged.ugcnet_solved,
+                ugcnet_solved_removals: merged.ugcnet_solved_removals,
+                ugcnet_solved_timestamps: merged.ugcnet_solved_timestamps,
+                ugcnet_bookmarks: merged.ugcnet_bookmarks,
+                ugcnet_bookmark_removals: merged.ugcnet_bookmark_removals,
               },
               data_version: 1,
               last_synced_at: new Date().toISOString(),
@@ -1316,6 +1418,7 @@ export async function syncUserData(userId, options = {}) {
                   aptitudeProgressCount: Object.keys(merged.progress_records?.aptitude || {}).length,
                   daProgressCount:       Object.keys(merged.progress_records?.da || {}).length,
                   isroProgressCount:     Object.keys(merged.progress_records?.isro || {}).length,
+                  ugcnetProgressCount:   Object.keys(merged.progress_records?.ugcnet || {}).length,
                 },
               })
             );
@@ -1398,6 +1501,12 @@ export async function syncUserData(userId, options = {}) {
       localStorage.setItem(LOCAL_STORAGE_KEYS.isroBookmarks, JSON.stringify(merged.isro_bookmarks));
       localStorage.setItem(LOCAL_STORAGE_KEYS.isroBookmarkRemovals, JSON.stringify(merged.isro_bookmark_removals || []));
       localStorage.setItem(LOCAL_STORAGE_KEYS.isroProgress, JSON.stringify(merged.progress_records.isro || {}));
+      localStorage.setItem(LOCAL_STORAGE_KEYS.ugcnetSolved, JSON.stringify(merged.ugcnet_solved));
+      localStorage.setItem(LOCAL_STORAGE_KEYS.ugcnetSolvedRemovals, JSON.stringify(merged.ugcnet_solved_removals || {}));
+      localStorage.setItem(LOCAL_STORAGE_KEYS.ugcnetSolvedTimestamps, JSON.stringify(merged.ugcnet_solved_timestamps || {}));
+      localStorage.setItem(LOCAL_STORAGE_KEYS.ugcnetBookmarks, JSON.stringify(merged.ugcnet_bookmarks));
+      localStorage.setItem(LOCAL_STORAGE_KEYS.ugcnetBookmarkRemovals, JSON.stringify(merged.ugcnet_bookmark_removals || []));
+      localStorage.setItem(LOCAL_STORAGE_KEYS.ugcnetProgress, JSON.stringify(merged.progress_records.ugcnet || {}));
       if (merged.streakFreeze) {
         localStorage.setItem(LOCAL_STORAGE_KEYS.streakFreeze, JSON.stringify(merged.streakFreeze));
       }

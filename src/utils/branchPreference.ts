@@ -72,6 +72,8 @@ export function writeBranchPreferences(branches: string[], activeBranch?: string
   }
   if (sanitized.length > 0 && !sanitized.includes("cse")) {
     window.localStorage.removeItem("gateqa_include_isro");
+    window.localStorage.removeItem("gateqa_include_ugcnet");
+    window.localStorage.removeItem("gateqa_include_ugcnet_paper1");
   }
 
   // Immediately purge localStorage items for deselected branches

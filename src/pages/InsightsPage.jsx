@@ -138,6 +138,12 @@ export function resolveQuestionDisplayTitle(item = {}, getQuestionById = null) {
     return `ISRO ${branch.toUpperCase()} ${year} | Question: ${qNum}`;
   }
 
+  // 5b. UGC NET questions (e.g. ugcnet:544429)
+  const ugcnetMatch = storageKey.match(/^ugcnet:(\d+)/i);
+  if (ugcnetMatch) {
+    return `UGC NET CSE | Question #${ugcnetMatch[1]}`;
+  }
+
   // 6. DA questions (e.g. da:2024:q15 or da:2024:set1:q15)
   const daMatch = storageKey.match(/^da:(\d+)(?::set(\d+))?:q(\d+)/i);
   if (daMatch) {
@@ -2711,6 +2717,7 @@ const InsightsPage = ({
           questions: Array.isArray(questionsList) && questionsList.length > 0 ? questionsList : null,
           includeAptitude: true,
           includeIsro: true,
+          includeUgcnet: true,
         });
         if (active) {
           setInsights(result || {

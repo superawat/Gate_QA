@@ -11,6 +11,7 @@ import { EXAM_TRACKS, normalizeExamTrack } from "./examTrack";
 import { BranchQuestionService } from "../services/BranchQuestionService";
 import { DaQuestionService } from "../services/DaQuestionService";
 import { QuestionService } from "../services/QuestionService";
+import { UgcnetQuestionService } from "../services/UgcnetQuestionService";
 import { MockCatalogService } from "../services/MockCatalogService";
 import { clearInsightsCache } from "./weakTopicAnalyzer";
 
@@ -70,6 +71,7 @@ export function isUrlForDeselectedBranch(
         lowerUrl.includes("question-search-index.json") ||
         lowerUrl.includes("questions-with-answers.json") ||
         lowerUrl.includes("mock_catalog_v1.json") ||
+        lowerUrl.includes("/data/ugcnet/") ||
         // CSE legacy detail shard keys: e.g. /question-detail-shards/2024-s1.json
         (lowerUrl.includes("/question-detail-shards/") &&
           !lowerUrl.includes("/question-detail-shards/ec-") &&
@@ -150,6 +152,8 @@ export function purgeLocalStorageForBranches(
       window.localStorage.removeItem("gateqa_include_cse");
       window.localStorage.removeItem("gateqa_include_isro");
       window.localStorage.removeItem("gateqa_isro_enabled");
+      window.localStorage.removeItem("gateqa_include_ugcnet");
+      window.localStorage.removeItem("gateqa_include_ugcnet_paper1");
     }
 
     if (branch === "da") {
@@ -185,6 +189,9 @@ export function purgeInMemoryForBranches(
     } else if (branch === "cse") {
       if (typeof QuestionService?.clearBranch === "function") {
         QuestionService.clearBranch();
+      }
+      if (typeof UgcnetQuestionService?.clearBranch === "function") {
+        UgcnetQuestionService.clearBranch();
       }
     }
   }

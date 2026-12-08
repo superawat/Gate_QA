@@ -8,6 +8,7 @@ import { DaQuestionService } from "../services/DaQuestionService";
 import { MockCatalogService } from "../services/MockCatalogService";
 import { QuestionService } from "../services/QuestionService";
 import { IsroQuestionService } from "../services/IsroQuestionService";
+import { UgcnetQuestionService } from "../services/UgcnetQuestionService";
 import {
   MOCK_AUTO_AWARD_TYPES,
   MOCK_OBJECTIVE_TYPES,
@@ -20,7 +21,7 @@ import {
   normalizeMockType,
   validateMockQuestionForPool,
 } from "../utils/mockTest";
-import { getQuestionTrack, isDaQuestion, isIsroQuestion } from "../utils/examTrack";
+import { getQuestionTrack, isDaQuestion, isIsroQuestion, isUgcnetQuestion } from "../utils/examTrack";
 import { resolveQuestionType } from "../utils/questionTypeResolution.js";
 import { countStructuredEmbeddedOptions } from "../utils/stripEmbeddedOptions";
 import { appendMockTestHistoryEntry, buildMockAttemptHistoryEntry } from "../utils/mockTestHistory";
@@ -1859,6 +1860,7 @@ export const MockTestProvider = ({ children }) => {
       || (uid.startsWith("APT-") ? AptitudeQuestionService.getQuestionByUid?.(uid) : null)
       || (uid.startsWith("da:") ? DaQuestionService.questionsByUid?.get(uid) : null)
       || (uid.startsWith("isro:") ? IsroQuestionService.questionsByUid?.get(uid) : null)
+      || (uid.startsWith("ugcnet:") ? UgcnetQuestionService.questionsByUid?.get(uid) : null)
       || BranchQuestionService.getQuestionByUid?.(uid)
       || QuestionService.getQuestionByUid?.(uid)
       || null
@@ -1888,6 +1890,7 @@ export const MockTestProvider = ({ children }) => {
     let needsAptitude = false;
     let needsDa = false;
     let needsIsro = false;
+    let needsUgcnet = false;
     let needsCse = false;
 
     initialReview.questions.forEach((question) => {
@@ -1907,6 +1910,10 @@ export const MockTestProvider = ({ children }) => {
       }
       if (isIsroQuestion(question) || uid.startsWith("isro:")) {
         needsIsro = true;
+        return;
+      }
+      if (isUgcnetQuestion(question) || uid.startsWith("ugcnet:")) {
+        needsUgcnet = true;
         return;
       }
       const explicitTrack = getQuestionTrack(question);
@@ -1930,6 +1937,9 @@ export const MockTestProvider = ({ children }) => {
         : Promise.resolve(),
       needsIsro && !IsroQuestionService.loaded && typeof IsroQuestionService.init === "function"
         ? IsroQuestionService.init()
+        : Promise.resolve(),
+      needsUgcnet && !UgcnetQuestionService.loaded && typeof UgcnetQuestionService.init === "function"
+        ? UgcnetQuestionService.init()
         : Promise.resolve(),
       ...(Array.from(branchTracksToInit).map((track) => (
         !BranchQuestionService.isLoaded?.(track) && typeof BranchQuestionService.init === "function"
@@ -1958,6 +1968,8 @@ export const MockTestProvider = ({ children }) => {
           hydrated = await DaQuestionService.ensureQuestionDetail(indexed) || indexed;
         } else if ((isIsroQuestion(indexed) || uid.startsWith("isro:")) && typeof IsroQuestionService.ensureQuestionDetail === "function") {
           hydrated = await IsroQuestionService.ensureQuestionDetail(indexed) || indexed;
+        } else if ((isUgcnetQuestion(indexed) || uid.startsWith("ugcnet:")) && typeof UgcnetQuestionService.ensureQuestionDetail === "function") {
+          hydrated = await UgcnetQuestionService.ensureQuestionDetail(indexed) || indexed;
         } else {
           const explicitTrack = getQuestionTrack(indexed);
           const uidBranchMatch = uid.match(/^(?:pp:)?(ec|ee|me|ce):/i);

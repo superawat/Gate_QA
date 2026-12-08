@@ -34,6 +34,7 @@ import {
     PRACTICE_PROGRESS_STORAGE_KEY,
     DA_PROGRESS_STORAGE_KEY,
     ISRO_PROGRESS_STORAGE_KEY,
+    UGCNET_PROGRESS_STORAGE_KEY,
     APTITUDE_PROGRESS_STORAGE_KEY,
 } from "../../utils/practiceProgress";
 import { sampleSubjectStratifiedQuestions } from "../../utils/mockSampling";
@@ -313,6 +314,7 @@ const readIncorrectQuestionKeySet = () => {
         PRACTICE_PROGRESS_STORAGE_KEY,
         DA_PROGRESS_STORAGE_KEY,
         ISRO_PROGRESS_STORAGE_KEY,
+        UGCNET_PROGRESS_STORAGE_KEY,
         APTITUDE_PROGRESS_STORAGE_KEY,
     ].forEach((storageKey) => {
         const progress = readPracticeProgress(window.localStorage, storageKey);
