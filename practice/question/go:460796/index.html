@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://superawat.goatcounter.com https://*.googleusercontent.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://superawat.goatcounter.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+  />
+  <meta name="theme-color" content="#0d1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="Three floating point numbers $X, Y$, and $Z$ are stored in three registers $\mathrm{R}_{\mathrm{X}}, \mathrm{R}_{\mathrm{Y}}$, and $\mathrm{R}_{\mathrm{Z}}$, respectively in $IEEE..." />
+  <meta name="robots" content="index,follow" />
+  <link rel="preload" as="image" href="/images/loaders/gateqa_loader_dark.webp" type="image/webp" media="(prefers-color-scheme: dark)" />
+  <link rel="preload" as="image" href="/images/loaders/gateqa_loader_light.webp" type="image/webp" media="(prefers-color-scheme: light)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" />
+  <script src="/js/theme-init.js"></script>
+  <title>GATE CSE 2025 | Set 2 | Question: 39 - Digital Logic | GateQA</title>
+  <link rel="canonical" href="https://gateqa.in/practice/question/go%3A460796/" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" href="/question-bank-manifest.json" as="fetch" crossorigin="anonymous" />
+
+  <!-- Preconnect to Google Analytics origins to reduce DNS/TCP/TLS latency -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.google-analytics.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1RQ2SSMN6E"></script>
+  <script src="/js/gtag-init.js"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      text-rendering: optimizeLegibility;
+    }
+
+    #root {
+      min-height: 100vh;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    pre {
+      overflow: auto;
+    }
+
+    /* ── Static splash screen (hides FOUC until React mounts) ─────── */
+    #app-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.75rem;
+      background: #f9fafb;
+      transition: opacity 280ms ease, visibility 280ms ease;
+      /* Safe area for notched phones */
+      padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+
+    :root[data-theme="dark"] #app-splash {
+      background: #0d1117;
+    }
+
+    #app-splash.app-splash--hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #app-splash-logo {
+      /* Responsive: 2.75rem on mobile, 4rem on tablet+, 4.5rem on desktop */
+      width: clamp(2.75rem, 8vw, 4.5rem);
+      height: clamp(2.75rem, 8vw, 4.5rem);
+      object-fit: contain;
+      -webkit-user-select: none;
+              user-select: none;
+      pointer-events: none;
+      display: block;
+    }
+
+    #app-splash-text {
+      margin: 0;
+      color: #64748b;
+      /* Fluid font: 0.68rem on tiny phones, 0.78rem on larger screens */
+      font-size: clamp(0.68rem, 2.2vw, 0.78rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    :root[data-theme="dark"] #app-splash-text {
+      color: #8b949e;
+    }
+  </style>
+
+  <script src="/js/spa-redirect.js"></script>
+  <script type="module" crossorigin src="/assets/index-BUHmyFuF.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vendor-react-BtTa3Zre.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-preload-helper-CVfkMyKi.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-misc-Ci9Gz9ci.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-supabase-5dcIwzVo.js">
+  <link rel="modulepreload" crossorigin href="/assets/data-da-taxonomy-CSap4y6g.js">
+  <link rel="modulepreload" crossorigin href="/assets/data-taxonomy-lookup-BxoDmkRc.js">
+  <link rel="modulepreload" crossorigin href="/assets/util-weak-topic-vkktKByz.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-seo-BaB04rnT.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-router-DicDhK8u.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-DKe9Vum3.css">
+  <meta name="keywords" content="Digital Logic, GATE 2025, GATE CS PYQ, Digital Logic GATE questions" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="GATE CSE 2025 | Set 2 | Question: 39 - Digital Logic | GateQA" />
+  <meta property="og:description" content="Three floating point numbers $X, Y$, and $Z$ are stored in three registers $\mathrm{R}_{\mathrm{X}}, \mathrm{R}_{\mathrm{Y}}$, and $\mathrm{R}_{\mathrm{Z}}$, respectively in $IEEE..." />
+  <meta property="og:image" content="https://gateqa.in/og-cover.png" />
+  <meta property="og:url" content="https://gateqa.in/practice/question/go%3A460796/" />
+  <meta property="og:site_name" content="GateQA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GATE CSE 2025 | Set 2 | Question: 39 - Digital Logic | GateQA" />
+  <meta name="twitter:description" content="Three floating point numbers $X, Y$, and $Z$ are stored in three registers $\mathrm{R}_{\mathrm{X}}, \mathrm{R}_{\mathrm{Y}}$, and $\mathrm{R}_{\mathrm{Z}}$, respectively in $IEEE..." />
+  <meta name="twitter:image" content="https://gateqa.in/og-cover.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gateqa.in/"},{"@type":"ListItem","position":2,"name":"Digital Logic","item":"https://gateqa.in/subjects/digital-logic/"},{"@type":"ListItem","position":3,"name":"GATE 2025","item":"https://gateqa.in/gate-2025-pyq/"},{"@type":"ListItem","position":4,"name":"GATE CSE 2025 | Set 2 | Question: 39","item":"https://gateqa.in/practice/question/go%3A460796/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"QAPage","name":"GATE CSE 2025 | Set 2 | Question: 39 | GateQA","url":"https://gateqa.in/practice/question/go%3A460796/","mainEntity":{"@type":"Question","name":"GATE CSE 2025 | Set 2 | Question: 39 | GateQA","text":"Three floating point numbers $X, Y$, and $Z$ are stored in three registers $\\mathrm{R}_{\\mathrm{X}}, \\mathrm{R}_{\\mathrm{Y}}$, and $\\mathrm{R}_{\\mathrm{Z}}$, respectively in $IEEE…","answerCount":1,"acceptedAnswer":{"@type":"Answer","text":"Answer: A, B, C","upvoteCount":0}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"GATE CSE 2025 | Set 2 | Question: 39 | GateQA Practice Quiz","url":"https://gateqa.in/practice/question/go%3A460796/","about":[{"@type":"Thing","name":"Digital Logic"},{"@type":"Thing","name":"Number Representation"}],"hasPart":[{"@type":"Question","eduQuestionType":"Multiple choice","learningResourceType":"Practice problem","name":"GATE CSE 2025 | Set 2 | Question: 39 | GateQA Practice Quiz","text":"Three floating point numbers $X, Y$, and $Z$ are stored in three registers $\\mathrm{R}_{\\mathrm{X}}, \\mathrm{R}_{\\mathrm{Y}}$, and $\\mathrm{R}_{\\mathrm{Z}}$, respectively in $IEEE…"}]}</script>
+</head>
+
+<body>
+  <noscript>
+    <div style="max-width:800px;margin:40px auto;padding:20px;font-family:sans-serif;">
+      <h1>GateQA — Free GATE CS Previous Year Questions &amp; Mock Tests</h1>
+      <p>GateQA is a free GATE CS preparation platform with 3,500+ previous-year questions
+      (1987&ndash;2026), 36,000+ aptitude questions, full-length year-wise mock tests, a built-in
+      GATE calculator, performance analytics, and full offline support.</p>
+      <p>Practice questions from Operating Systems, Algorithms, DBMS, Computer Networks,
+      Theory of Computation, Discrete Mathematics, Compiler Design, Digital Logic,
+      Computer Organization, Software Engineering, and Engineering Mathematics.</p>
+      <a href="https://gateqa.in/gate-cs-pyq">Browse GATE CS PYQs</a> |
+      <a href="https://gateqa.in/mock-tests">Take Mock Tests</a> |
+      <a href="https://gateqa.in/who-will-conduct-gate-2027">GATE 2027 Organizer</a>
+    </div>
+  </noscript>
+  <div id="seo-brand-text" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+    <h1>GateQA — Free GATE CS Preparation Platform</h1>
+    <p>GateQA is a free GATE CS preparation platform featuring 3,500+ previous-year questions (1987&ndash;2026),
+    36,000+ aptitude questions, subject-wise and year-wise mock tests, performance analytics,
+    and full offline support. Practice Operating Systems, Algorithms, DBMS, Computer Networks,
+    Theory of Computation, Discrete Mathematics, Compiler Design, Digital Logic, and more.</p>
+    <a href="https://gateqa.in/who-will-conduct-gate-2027">Who will conduct GATE 2027?</a>
+  </div>
+  <div id="root">
+  <div id="app-splash" aria-live="polite" role="status">
+    <div id="app-splash-spinner" aria-hidden="true"></div>
+    <p id="app-splash-text">Loading GateQA</p>
+  </div>
+  <main class="seo-prerender" style="max-width: 860px; margin: 0 auto; padding: 32px 20px; font-family: Segoe UI, Inter, system-ui, sans-serif; line-height: 1.6; color: #0f172a;">
+    <p style="margin: 0 0 8px; color: #0369a1; font-size: 13px; font-weight: 700; text-transform: uppercase;">Digital Logic</p>
+    <h1 style="margin: 0; font-size: 36px; line-height: 1.15;">GATE CSE 2025 | Set 2 | Question: 39</h1>
+    <nav style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;"><a href="/practice/question/go%3A460796/" style="color: #0284c7; text-decoration: none; font-weight: 600; margin-right: 12px;">Open interactive question</a><a href="/practice/?years=2025" style="color: #0284c7; text-decoration: none; font-weight: 600; margin-right: 12px;">More GATE 2025 questions</a><a href="/subjects/digital-logic/" style="color: #0284c7; text-decoration: none; font-weight: 600; margin-right: 12px;">More Digital Logic</a></nav>
+    <ul style="margin-top: 24px; color: #334155;"><li>Subject: Digital Logic</li><li>Paper: 2025 Set 2</li><li>Question type: MSQ</li><li>Three floating point numbers $X, Y$, and $Z$ are stored in three registers $\mathrm{R}_{\mathrm{X}}, \mathrm{R}_{\mathrm{Y}}$, and $\mathrm{R}_{\mathrm{Z}}$, respectively in $IEEE…</li><li>Answer: A, B, C</li></ul>
+    <p style="margin-top: 36px; border-top: 1px solid #e2e8f0; padding-top: 16px; color: #64748b; font-size: 14px;">This static SEO snapshot loads the full interactive GateQA app when JavaScript is available.</p>
+  </main>
+</div>
+</body>
+
+</html>

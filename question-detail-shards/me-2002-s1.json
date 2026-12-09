@@ -1,0 +1,2292 @@
+{
+  "generatedAt": "2026-12-07T10:18:51.341Z",
+  "shardKey": "me-2002-s1",
+  "yearSetKey": "me-2002-s1",
+  "yearSetIdentity": "me:2002:set-1",
+  "track": "me",
+  "year": 2002,
+  "set": 1,
+  "label": "2002 Set 1",
+  "questionCount": 50,
+  "recordsByQuestionUid": {
+    "me:2002:q1": {
+      "question_uid": "me:2002:q1",
+      "legacy_uid": "pp:me:2002:q1",
+      "exam_uid": "me:2002:set1:main:q1",
+      "title": "GATE ME 2002 | Set 1 | Question: 1",
+      "section": "main",
+      "question_number": 1,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Two dice are thrown. What is the probability that the sum of the numbers on the two dice is eight? ",
+      "options": [
+        "$\\frac{5}{36}$",
+        "$\\frac{5}{18}$",
+        "$\\frac{1}{4}$",
+        "$\\frac{1}{3}$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-math",
+          "subjectLabel": "Engineering Mathematics (ME)",
+          "subtopicSlug": "probability-and-statistics",
+          "subtopicLabel": "Probability and Statistics"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-math",
+          "probability-and-statistics"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Classical Probability — Sum of Two Fair Dice",
+        "markdown": "**Concept / Governing Principle:**\nFor an experiment with equally likely outcomes, the probability of an event $E$ is given by the ratio of the number of favourable outcomes to the total number of possible outcomes:\n$$P(E) = \\frac{n(E)}{n(S)}$$\n\n**Given Data:**\n- Two standard 6-sided dice are thrown simultaneously.\n- Target event $E$: The sum of the numbers on the two dice equals $8$.\n\n**Step-by-Step Derivation:**\n1. Total number of outcomes in the sample space $S$:\n   $$n(S) = 6 \\times 6 = 36$$\n2. Ordered pairs $(d_1, d_2)$ whose sum $d_1 + d_2 = 8$:\n   $$E = \\{(2, 6),\\ (3, 5),\\ (4, 4),\\ (5, 3),\\ (6, 2)\\}$$\n   Number of favourable outcomes: $n(E) = 5$.\n3. Probability of getting a sum of $8$:\n   $$P(E) = \\frac{5}{36}$$\n\n**Option Evaluation:**\n- **Option A ($\\frac{5}{36}$):** Matches the exact probability.\n- **Options B, C, D:** Do not match $\\frac{5}{36}$.\n\nTherefore, the correct answer is **Option A ($\\frac{5}{36}$)**.",
+        "images": []
+      }
+    },
+    "me:2002:q2": {
+      "question_uid": "me:2002:q2",
+      "legacy_uid": "pp:me:2002:q2",
+      "exam_uid": "me:2002:set1:main:q2",
+      "title": "GATE ME 2002 | Set 1 | Question: 2",
+      "section": "main",
+      "question_number": 2,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Which of the following functions is not differentiable in the domain [-1,1]? ",
+      "options": [
+        "$f(x)=x^{2}$",
+        "f(x)=x-1 ",
+        "f(x)=2 ",
+        " f(x)=maximum(x,-x) "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-math",
+          "subjectLabel": "Engineering Mathematics (ME)",
+          "subtopicSlug": "calculus",
+          "subtopicLabel": "Calculus"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-math",
+          "calculus"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Calculus",
+        "markdown": "we know that |x|  is not differentiable at x=0 which is in interval [-1,1].\n\nRest of the functions are continuous and differentiable everywhere.\n\nTherefore, the correct answer is **D**."
+      }
+    },
+    "me:2002:q3": {
+      "question_uid": "me:2002:q3",
+      "legacy_uid": "pp:me:2002:q3",
+      "exam_uid": "me:2002:set1:main:q3",
+      "title": "GATE ME 2002 | Set 1 | Question: 3",
+      "section": "main",
+      "question_number": 3,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A regression model is used to express a variable Y as a function of another variable X. This implies that ",
+      "options": [
+        "there is a causal relationship between Y and X ",
+        "a value of X may be used to estimate a value of Y ",
+        "values of X exactly determine values of Y ",
+        "there is no causal relationship between Y and X "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-industrial-engineering",
+          "subjectLabel": "Industrial Engineering",
+          "subtopicSlug": "production-planning-and-control",
+          "subtopicLabel": "Production Planning and Control"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-industrial-engineering",
+          "production-planning-and-control"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Statistical Regression Modeling — Prediction vs. Causation",
+        "markdown": "### Concept / Governing Principle\nA **regression model** expresses a dependent (response) variable $Y$ as a statistical function of an independent (predictor) variable $X$, typically $Y = f(X) + \\varepsilon$, to estimate or predict the conditional expectation $E[Y \\mid X]$.\n\n### Step-by-Step Evaluation\n1. **Prediction/Estimation:** Given a value of the predictor $X$, the fitted regression equation $\\hat{Y} = \\hat{f}(X)$ provides an estimate of $Y$.\n2. **Causation:** Statistical association or regression between $X$ and $Y$ **neither proves nor disproves** a causal relationship—correlation does not imply causation.\n3. **Exact determination:** Because of the random error/residual term $\\varepsilon$, $X$ does not *exactly* determine $Y$.\n\n### Option Evaluation\n- **Option A & D:** Incorrectly infer the presence or absence of causality from regression alone.\n- **Option B:** Correctly states that a value of $X$ may be used to estimate a value of $Y$.\n- **Option C:** Incorrect because real regression includes random error $\\varepsilon$.\n\nTherefore, the correct answer is **Option B (a value of X may be used to estimate a value of Y)**.",
+        "images": []
+      }
+    },
+    "me:2002:q4": {
+      "question_uid": "me:2002:q4",
+      "legacy_uid": "pp:me:2002:q4",
+      "exam_uid": "me:2002:set1:main:q4",
+      "title": "GATE ME 2002 | Set 1 | Question: 4",
+      "section": "main",
+      "question_number": 4,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The principles of motion economy are mostly used while conducting  ",
+      "options": [
+        " a method study on an operation ",
+        "a time study on an operation ",
+        "a financial appraisal of an operation ",
+        "a feasibility study of the proposed manufacturing plant "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-core",
+          "subjectLabel": "ME Core Engineering",
+          "subtopicSlug": "general",
+          "subtopicLabel": "ME Core Engineering"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-core",
+          "general"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Work Study — Method Study and Principles of Motion Economy",
+        "markdown": "**Concept / Governing Principle:**\nWork Study comprises two complementary techniques: **Method Study** (systematic recording and critical examination of ways of doing work to make improvements) and **Work Measurement / Time Study** (establishing the time for a qualified worker to carry out a specified job at a defined level of performance).\n\n**Principles of Motion Economy:**\nDeveloped by Frank and Lillian Gilbreth, the principles of motion economy provide guidelines for:\n1. Use of the human body (e.g., simultaneous, symmetrical hand motions).\n2. Arrangement of the workplace (e.g., tools and materials in normal working area).\n3. Design of tools and equipment (e.g., combining tools, using jigs/fixtures).\n\n**Option Evaluation:**\n- **Option A (a method study on an operation):** Correct. Motion economy principles are directly applied during method study to eliminate wasteful motions and design an optimal work method.\n- **Option B (a time study on an operation):** Time study measures standard time after the method has already been standardized.\n- **Options C & D:** Financial appraisal and plant feasibility studies are economic/macro-level evaluations unrelated to micro-motion economy.\n\nTherefore, the correct answer is **Option A (a method study on an operation)**.",
+        "images": []
+      }
+    },
+    "me:2002:q5": {
+      "question_uid": "me:2002:q5",
+      "legacy_uid": "pp:me:2002:q5",
+      "exam_uid": "me:2002:set1:main:q5",
+      "title": "GATE ME 2002 | Set 1 | Question: 5",
+      "section": "main",
+      "question_number": 5,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MTA",
+      "marks": 1,
+      "question": "The standard time of an operation while conducting a time study is ",
+      "options": [
+        "mean observed time + allowances ",
+        "normal time + allowances ",
+        "mean observed time x rating factor + allowances ",
+        "normal time x rating factor + allowances "
+      ],
+      "answer_meta": {
+        "type": "MTA",
+        "answer": "MTA",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-industrial-engineering",
+          "subjectLabel": "Industrial Engineering",
+          "subtopicSlug": "production-planning-and-control",
+          "subtopicLabel": "Production Planning and Control"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-industrial-engineering",
+          "production-planning-and-control"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Work Measurement — Standard Time Formula (MTA)",
+        "markdown": "### Concept / Governing Principle\nIn stopwatch time study, **Standard Time** ($ST$) is determined from the observed cycle times, the worker's performance rating factor ($RF$), and relaxation/contingency allowances.\n\n### Governing Equations\n1. **Normal Time ($NT$):**\n   $$\\text{Normal Time} = \\text{Mean Observed Time} \\times \\text{Rating Factor}$$\n2. **Standard Time ($ST$):**\n   $$\\text{Standard Time} = \\text{Normal Time} + \\text{Allowances}$$\n   Substituting $NT$ gives the equivalent expanded form:\n   $$\\text{Standard Time} = (\\text{Mean Observed Time} \\times \\text{Rating Factor}) + \\text{Allowances}$$\n\n### Why This Question Is Marks to All (MTA)\n- **Option B** states `normal time + allowances`.\n- **Option C** states `mean observed time x rating factor + allowances`.\n- Because $\\text{Normal Time} \\equiv \\text{Mean Observed Time} \\times \\text{Rating Factor}$ by definition, **Option B and Option C are mathematically identical**, making both choices equally valid in a single-choice MCQ.\n- *(Options A and D are incorrect: Option A omits the rating factor, and Option D multiplies normal time by the rating factor a second time.)*\n\nTherefore, **Marks to All (MTA)** is awarded as both **Option B** and **Option C** are correct.",
+        "images": []
+      }
+    },
+    "me:2002:q6": {
+      "question_uid": "me:2002:q6",
+      "legacy_uid": "pp:me:2002:q6",
+      "exam_uid": "me:2002:set1:main:q6",
+      "title": "GATE ME 2002 | Set 1 | Question: 6",
+      "section": "main",
+      "question_number": 6,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In carrying out a work sampling study in a machine shop, it was found that a particular lathe was down for 20% of the time. What would be the 95% confidence interval of this estimate if 100 observations were made?",
+      "options": [
+        "(0.16,0.24) ",
+        "(0.12,0.28) ",
+        "(0.08,0.32)",
+        "none of these "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-core",
+          "subjectLabel": "ME Core Engineering",
+          "subtopicSlug": "general",
+          "subtopicLabel": "ME Core Engineering"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-core",
+          "general"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Work Sampling — Confidence Interval for a Proportion",
+        "markdown": "**Concept / Governing Principle:**\nIn work sampling, each observation is a Bernoulli trial (machine is either down or running). For a large sample size $n$, the sampling distribution of the sample proportion $p$ is approximately normal with standard error $\\sigma_p = \\sqrt{\\frac{p(1 - p)}{n}}$.\n\n**Given Data:**\n- Observed downtime proportion, $p = 20\\% = 0.20$\n- Proportion of uptime, $1 - p = 0.80$\n- Number of observations, $n = 100$\n- Confidence level $= 95\\%$ (in standard work sampling, $2\\sigma_p$ limits correspond to $\\approx 95\\%$ confidence; exact $z_{0.025} = 1.96 \\approx 2$)\n\n**Method / Equations:**\n$$\\sigma_p = \\sqrt{\\frac{p(1 - p)}{n}}$$\n$$\\text{Confidence Interval} = p \\pm z \\cdot \\sigma_p$$\n\n**Step-by-Step Derivation:**\n1. Calculate the standard error $\\sigma_p$:\n   $$\\sigma_p = \\sqrt{\\frac{0.20 \\times 0.80}{100}} = \\sqrt{\\frac{0.16}{100}} = \\sqrt{0.0016} = 0.04$$\n2. Compute the $95\\%$ ($2\\sigma$) confidence interval:\n   $$p \\pm 2\\sigma_p = 0.20 \\pm 2(0.04) = 0.20 \\pm 0.08 = (0.12,\\ 0.28)$$\n   (Using $z = 1.96$ gives $0.20 \\pm 0.0784 = (0.1216,\\ 0.2784)$, which rounds to $(0.12,\\ 0.28)$.)\n\n**Option Evaluation:**\n- **Option B ((0.12, 0.28)):** Matches the calculated confidence interval.\n\nTherefore, the correct answer is **Option B ((0.12, 0.28))**.",
+        "images": []
+      }
+    },
+    "me:2002:q7": {
+      "question_uid": "me:2002:q7",
+      "legacy_uid": "pp:me:2002:q7",
+      "exam_uid": "me:2002:set1:main:q7",
+      "title": "GATE ME 2002 | Set 1 | Question: 7",
+      "section": "main",
+      "question_number": 7,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "An item can be purchased for Rs.100. The ordering cost is Rs.200 and the inventory carrying cost is 10% of the item cost per annum. If the annual demand is 4000 units, the economic order quantity (in units) is",
+      "options": [
+        "50",
+        "100",
+        "200",
+        "400"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-industrial-engineering",
+          "subjectLabel": "Industrial Engineering",
+          "subtopicSlug": "inventory-control",
+          "subtopicLabel": "Inventory Control"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-industrial-engineering",
+          "inventory-control"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Industrial Engineering - Inventory Control",
+        "markdown": "D= 4000 units/year. $C_u=Rs. 100$ per unit, $C_c=10 %$ of $C_u=0.1 \\times 100 Rs. 10$ per unit per year,\n\n$C_0=Rs. 200$ per order,\n\nNow we know that\n\n$\\therefore {\\bf{EOQ}} = \\sqrt {\\frac{{2{\\bf{D}}{{\\bf{C}}_{\\bf{o}}}}}{{{{\\bf{C}}_{\\bf{c}}}}}}  = \\sqrt {\\frac{{2\\; \\times\\;4000\\;\\times\\;200}}{{10}}} = 400\\;{\\rm{units}}$\n\nTherefore, the correct answer is **D**."
+      }
+    },
+    "me:2002:q8": {
+      "question_uid": "me:2002:q8",
+      "legacy_uid": "pp:me:2002:q8",
+      "exam_uid": "me:2002:set1:main:q8",
+      "title": "GATE ME 2002 | Set 1 | Question: 8",
+      "section": "main",
+      "question_number": 8,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The minimum number of teeth on the pinion to operate without interference in standard full height involute teeth gear mechanism with $20^{\\circ}$\n pressure angle is ",
+      "options": [
+        "14",
+        "12",
+        "18",
+        "32"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-machine-design",
+          "subjectLabel": "Machine Design",
+          "subtopicSlug": "gears",
+          "subtopicLabel": "Gears"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-machine-design",
+          "gears"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Machine Design - Gears",
+        "markdown": "$Z_{\\text {tin }}=$  minimum no. of teeth on pinion to\n\navoid interference.\n\nsince gear ratio is not given so we assumed\n\nthat arrangement is rack & pinion arrangement.\n\n$$\\begin{aligned} z_{\\min } &=\\frac{2 \\times A w}{\\sin ^{2} \\phi}=\\frac{2 \\times 1}{\\sin ^{2} 20}=17.09 \\\\ & \\simeq 18 \\text { teeth } \\end{aligned}$$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "me:2002:q9": {
+      "question_uid": "me:2002:q9",
+      "legacy_uid": "pp:me:2002:q9",
+      "exam_uid": "me:2002:set1:main:q9",
+      "title": "GATE ME 2002 | Set 1 | Question: 9",
+      "section": "main",
+      "question_number": 9,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The minimum number of links in a single degree-of-freedom planar mechanism with both higher and lower kinematic pairs is ",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-theory-of-machine",
+          "subjectLabel": "Theory of Machine",
+          "subtopicSlug": "planar-mechanisms",
+          "subtopicLabel": "Planar Mechanisms"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-theory-of-machine",
+          "planar-mechanisms"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Theory of Machine - Planar Mechanisms",
+        "markdown": "<b>Given:</b>\n\nA planar mechanism has both <b>lower</b> and <b>higher kinematic pairs</b> and is of <b>single degree of freedom</b>.\n\n<b>Formula used (Kutzbach criterion for planar mechanisms):</b>\n\n$F = 3(L - 1) - 2J_1 - J_2$\n\nWhere,\n\n<b>F</b> = degree of freedom\n\n<b>L</b> = number of links\n\n<b>J1</b> = number of lower pairs\n\n<b>J2</b> = number of higher pairs\n\n<b>For single degree of freedom:</b>\n\n$F = 1$\n\n<b>Assume minimum possible number of links:</b>\n\n$L = 4$\n\n<b>Substitute values:</b>\n\n$1 = 3(4 - 1) - 2J_1 - J_2$\n\n$1 = 9 - 2J_1 - J_2$\n\n$2J_1 + J_2 = 8$\n\nThis equation can be satisfied with a valid combination of lower and higher pairs.\n\nTherefore, minimum number of links = 4\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "me:2002:q10": {
+      "question_uid": "me:2002:q10",
+      "legacy_uid": "pp:me:2002:q10",
+      "exam_uid": "me:2002:set1:main:q10",
+      "title": "GATE ME 2002 | Set 1 | Question: 10",
+      "section": "main",
+      "question_number": 10,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The Coriolis component of acceleration is present in ",
+      "options": [
+        " 4-bar mechanisms with 4 turning pairs ",
+        "slider-crank mechanism ",
+        "shaper mechanism",
+        " Scotch Yoke mechanism "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-theory-of-machine",
+          "subjectLabel": "Theory of Machine",
+          "subtopicSlug": "displacement-velocity-and-acceleration",
+          "subtopicLabel": "Displacement, Velocity and Acceleration"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-theory-of-machine",
+          "displacement-velocity-and-acceleration"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Kinematics of Mechanisms — Coriolis Component of Acceleration",
+        "markdown": "### Concept / Governing Principle\nThe **Coriolis component of acceleration**, $a_c = 2\\omega v_{\\text{rel}}$, arises whenever a link or slider has a relative sliding velocity $v_{\\text{rel}}$ along a guiding link that is simultaneously rotating with angular velocity $\\omega \\neq 0$.\n\n### Mechanism-by-Mechanism Check\n1. **4-bar mechanism with 4 turning pairs:** Contains only revolute joints (no sliding pairs), so $v_{\\text{rel}} = 0$ and Coriolis acceleration is absent.\n2. **Slider-crank mechanism:** The slider translates along a fixed stationary frame/guide ($\\omega_{\\text{guide}} = 0$), so Coriolis acceleration is absent.\n3. **Shaper mechanism (crank and slotted-lever quick-return mechanism):** A sliding block moves along the slotted lever while the slotted lever simultaneously oscillates/rotates ($\\omega \\neq 0$, $v_{\\text{rel}} \\neq 0$), producing a non-zero Coriolis acceleration.\n4. **Scotch Yoke mechanism:** The slotted yoke translates linearly along fixed guides without rotating ($\\omega_{\\text{guide}} = 0$), so Coriolis acceleration is absent.\n\nTherefore, the correct answer is **Option C (shaper mechanism)**.",
+        "images": []
+      }
+    },
+    "me:2002:q11": {
+      "question_uid": "me:2002:q11",
+      "legacy_uid": "pp:me:2002:q11",
+      "exam_uid": "me:2002:set1:main:q11",
+      "title": "GATE ME 2002 | Set 1 | Question: 11",
+      "section": "main",
+      "question_number": 11,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The total area under the stress-strain curve of a mild steel specimen tested up to failure under tension is a measure of ",
+      "options": [
+        "ductility",
+        "ultimate strength ",
+        "stiffness",
+        "toughness "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-core",
+          "subjectLabel": "ME Core Engineering",
+          "subtopicSlug": "general",
+          "subtopicLabel": "ME Core Engineering"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-core",
+          "general"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Mechanical Properties of Materials — Stress-Strain Curve and Toughness",
+        "markdown": "**Concept / Governing Principle:**\nOn an engineering stress-strain ($\\sigma$–$\\varepsilon$) diagram obtained from a uniaxial tensile test up to fracture, the area under the curve represents the strain energy absorbed per unit volume.\n\n**Method / Equations:**\n- **Modulus of Toughness ($U_T$):** Total area under the stress-strain curve from zero strain up to the fracture strain $\\varepsilon_f$:\n  $$U_T = \\int_0^{\\varepsilon_f} \\sigma \\, d\\varepsilon$$\n  This measures the total energy per unit volume that the material can absorb before fracturing.\n\n**Option Evaluation:**\n- **Option A (ductility):** Measured by percentage elongation or percentage reduction in area at fracture, not the total area under the curve.\n- **Option B (ultimate strength):** The maximum stress (peak ordinate) on the engineering stress-strain curve.\n- **Option C (stiffness):** Measured by Young's modulus $E$, the slope of the initial linear elastic region.\n- **Option D (toughness):** Directly measured by the total area under the stress-strain curve up to failure.\n\nTherefore, the correct answer is **Option D (toughness)**.",
+        "images": []
+      }
+    },
+    "me:2002:q12": {
+      "question_uid": "me:2002:q12",
+      "legacy_uid": "pp:me:2002:q12",
+      "exam_uid": "me:2002:set1:main:q12",
+      "title": "GATE ME 2002 | Set 1 | Question: 12",
+      "section": "main",
+      "question_number": 12,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The number of components in a stress tensor defining stress at a point in three dimensions is ",
+      "options": [
+        "3",
+        "4",
+        "6",
+        "9"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-core",
+          "subjectLabel": "ME Core Engineering",
+          "subtopicSlug": "general",
+          "subtopicLabel": "ME Core Engineering"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-core",
+          "general"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Continuum Mechanics — Cauchy Stress Tensor in Three Dimensions",
+        "markdown": "**Concept / Governing Principle:**\nThe state of stress at a point in a three-dimensional continuum is represented by the $3 \\times 3$ Cauchy stress tensor:\n$$\\boldsymbol{\\sigma} = \\begin{bmatrix} \\sigma_{xx} & \\tau_{xy} & \\tau_{xz} \\\\ \\tau_{yx} & \\sigma_{yy} & \\tau_{yz} \\\\ \\tau_{zx} & \\tau_{zy} & \\sigma_{zz} \\end{bmatrix}$$\n\n**Step-by-Step Derivation:**\n1. The $3 \\times 3$ matrix contains $9$ total entries: $3$ normal stress components ($\\sigma_{xx}, \\sigma_{yy}, \\sigma_{zz}$) and $6$ shear stress components.\n2. Applying static/rotational moment equilibrium about the three coordinate axes (symmetry of the stress tensor, $\\tau_{ij} = \\tau_{ji}$) yields:\n   $$\\tau_{xy} = \\tau_{yx}, \\quad \\tau_{yz} = \\tau_{zy}, \\quad \\tau_{zx} = \\tau_{xz}$$\n3. Consequently, the stress state at any point in 3D is completely and uniquely defined by **$6$ independent components**:\n   $$\\{\\sigma_{xx},\\ \\sigma_{yy},\\ \\sigma_{zz},\\ \\tau_{xy},\\ \\tau_{yz},\\ \\tau_{zx}\\}$$\n\n**Option Evaluation:**\n- **Option C (6):** Correctly gives the number of independent stress components defining the 3D state of stress at a point.\n\nTherefore, the correct answer is **Option C (6)**.",
+        "images": []
+      }
+    },
+    "me:2002:q13": {
+      "question_uid": "me:2002:q13",
+      "legacy_uid": "pp:me:2002:q13",
+      "exam_uid": "me:2002:set1:main:q13",
+      "title": "GATE ME 2002 | Set 1 | Question: 13",
+      "section": "main",
+      "question_number": 13,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A lead-screw with half nuts in a lathe, free to rotate in both directions has ",
+      "options": [
+        "V-threads ",
+        " Whitworth threads",
+        "Buttress threads ",
+        "Acme threads "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-manufacturing-engineering",
+          "subjectLabel": "Manufacturing Engineering",
+          "subtopicSlug": "machining-and-machine-tool-operation",
+          "subtopicLabel": "Machining and Machine Tool Operation"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-manufacturing-engineering",
+          "machining-and-machine-tool-operation"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Machine Tool Elements — Power Screws and Thread Profiles",
+        "markdown": "**Concept / Governing Principle:**\nA lathe lead-screw converts rotary motion into linear carriage motion during thread cutting and must:\n1. Transmit axial thrust in **both directions**.\n2. Allow smooth engagement and disengagement with a split **half-nut**.\n3. Permit easy compensation for thread wear.\n\n**Option Evaluation:**\n- **Option A (V-threads):** Have a $60^\\circ$ included angle with high flank friction; used for fastening rather than power transmission.\n- **Option B (Whitworth threads):** Have a $55^\\circ$ included angle; also used for fasteners, not power screws.\n- **Option C (Buttress threads):** Asymmetric profile designed to transmit heavy axial load in **one direction only**.\n- **Option D (Acme threads):** Have a symmetric trapezoidal profile with a $29^\\circ$ included angle. The symmetry allows rotation and power transmission in **both directions**, while the tapered flanks enable easy engagement/disengagement of the half-nuts and wear adjustment.\n\nTherefore, the correct answer is **Option D (Acme threads)**.",
+        "images": []
+      }
+    },
+    "me:2002:q14": {
+      "question_uid": "me:2002:q14",
+      "legacy_uid": "pp:me:2002:q14",
+      "exam_uid": "me:2002:set1:main:q14",
+      "title": "GATE ME 2002 | Set 1 | Question: 14",
+      "section": "main",
+      "question_number": 14,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "the primary purpose of a sprue in a casting mould is to",
+      "options": [
+        "feed the casting at a rate consistent with the rate of solidification  ",
+        "act as a reservoir for molten metal ",
+        "feed molten metal from the pouring basin to the gate ",
+        "help feed the casting until all solidification takes place "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-manufacturing-engineering",
+          "subjectLabel": "Manufacturing Engineering",
+          "subtopicSlug": "casting-process",
+          "subtopicLabel": "Casting Process"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-manufacturing-engineering",
+          "casting-process"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Manufacturing Engineering - Casting Process",
+        "markdown": "Sprue is a tapered connecting passage between pouring basin and runner for molten metal.\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "me:2002:q15": {
+      "question_uid": "me:2002:q15",
+      "legacy_uid": "pp:me:2002:q15",
+      "exam_uid": "me:2002:set1:main:q15",
+      "title": "GATE ME 2002 | Set 1 | Question: 15",
+      "section": "main",
+      "question_number": 15,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Hot rolling of mild steel is carried out",
+      "options": [
+        "at re-crystallization temperature ",
+        "between 100 C to 150 C ",
+        "between re-crystallization temperature ",
+        " above re-crystallization temperature "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-manufacturing-engineering",
+          "subjectLabel": "Manufacturing Engineering",
+          "subtopicSlug": "forming-process",
+          "subtopicLabel": "Forming Process"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-manufacturing-engineering",
+          "forming-process"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Manufacturing Engineering - Forming Process",
+        "markdown": "Any hot working process is done at a tempeature greater than recrystalline tempeature of material.\n\nTherefore, the correct answer is **D**."
+      }
+    },
+    "me:2002:q16": {
+      "question_uid": "me:2002:q16",
+      "legacy_uid": "pp:me:2002:q16",
+      "exam_uid": "me:2002:set1:main:q16",
+      "title": "GATE ME 2002 | Set 1 | Question: 16",
+      "section": "main",
+      "question_number": 16,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Which of the following arc welding processes does not use consumable electrodes ",
+      "options": [
+        "GMAW",
+        "GTAW ",
+        "Submerged Arc Welding ",
+        "none of these "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-manufacturing-engineering",
+          "subjectLabel": "Manufacturing Engineering",
+          "subtopicSlug": "joining-welding",
+          "subtopicLabel": "Joining-Welding"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-manufacturing-engineering",
+          "joining-welding"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Manufacturing Engineering - Joining-Welding",
+        "markdown": "In Gas tungsten arc welding (GTAW), nonconsumable tungsten electrode is used.\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "me:2002:q17": {
+      "question_uid": "me:2002:q17",
+      "legacy_uid": "pp:me:2002:q17",
+      "exam_uid": "me:2002:set1:main:q17",
+      "title": "GATE ME 2002 | Set 1 | Question: 17",
+      "section": "main",
+      "question_number": 17,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Trepanning is performed for ",
+      "options": [
+        "finishing a drilled hole ",
+        " producing a large hole without drilling ",
+        "truing a hole for alignment ",
+        "enlarging a drilled hole"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-core",
+          "subjectLabel": "ME Core Engineering",
+          "subtopicSlug": "general",
+          "subtopicLabel": "ME Core Engineering"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-core",
+          "general"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Machining Operations — Trepanning",
+        "markdown": "**Concept / Governing Principle:**\n**Trepanning** is a hole-making machining operation in which a large-diameter circular hole (or annular groove) is produced by cutting only along the periphery of the hole with a hollow/trepanning tool, leaving a solid cylindrical core at the centre rather than converting the entire hole volume into chips.\n\n**Option Evaluation:**\n- **Option A (finishing a drilled hole):** Performed by **reaming**.\n- **Option B (producing a large hole without drilling):** Correct. Trepanning produces large-diameter holes without drilling out the entire cross-section.\n- **Option C (truing a hole for alignment):** Performed by **boring**.\n- **Option D (enlarging a drilled hole):** Performed by **boring** or **counterboring**.\n\nTherefore, the correct answer is **Option B (producing a large hole without drilling)**.",
+        "images": []
+      }
+    },
+    "me:2002:q18": {
+      "question_uid": "me:2002:q18",
+      "legacy_uid": "pp:me:2002:q18",
+      "exam_uid": "me:2002:set1:main:q18",
+      "title": "GATE ME 2002 | Set 1 | Question: 18",
+      "section": "main",
+      "question_number": 18,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The hardness of a grinding wheel is determined by the ",
+      "options": [
+        "hardness of abrasive grains ",
+        "ability of the bond to retain abrasives ",
+        "hardness of the bond ",
+        "ability of the grinding wheel to penetrate the work piece "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-manufacturing-engineering",
+          "subjectLabel": "Manufacturing Engineering",
+          "subtopicSlug": "machining-and-machine-tool-operation",
+          "subtopicLabel": "Machining and Machine Tool Operation"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-manufacturing-engineering",
+          "machining-and-machine-tool-operation"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Grinding Wheel Specification — Grade (Hardness)",
+        "markdown": "**Concept / Governing Principle:**\nIn the standard grinding wheel marking system, the **grade** (hardness) of a grinding wheel—denoted by letters from **A** (softest) to **Z** (hardest)—indicates the strength with which the bonding material holds the abrasive grains together against the cutting forces during grinding.\n\n**Option Evaluation:**\n- **Option A (hardness of abrasive grains):** Refers to the abrasive material itself (e.g., $\\text{Al}_2\\text{O}_3$, $\\text{SiC}$, CBN, diamond), not the wheel grade.\n- **Option B (ability of the bond to retain abrasives):** Correct. A \"hard\" wheel has a strong bond that retains dull grains longer, whereas a \"soft\" wheel releases dull grains more readily (self-sharpening).\n- **Option C (hardness of the bond):** Wheel grade depends on the bond's retention strength (amount and structure of bond bridges), not merely the intrinsic hardness of the bond material.\n- **Option D (ability of the grinding wheel to penetrate the work piece):** Depends on abrasive sharpness, grain size, and applied force rather than wheel grade.\n\nTherefore, the correct answer is **Option B (ability of the bond to retain abrasives)**.",
+        "images": []
+      }
+    },
+    "me:2002:q19": {
+      "question_uid": "me:2002:q19",
+      "legacy_uid": "pp:me:2002:q19",
+      "exam_uid": "me:2002:set1:main:q19",
+      "title": "GATE ME 2002 | Set 1 | Question: 19",
+      "section": "main",
+      "question_number": 19,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A positive value of Joule-Thomson coefficient of a fluid means ",
+      "options": [
+        " temperature drops during throttling ",
+        "temperature remains constant during throttling ",
+        "temperature rises during throttling ",
+        " none of these "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-fluid-mechanics",
+          "subjectLabel": "Fluid Mechanics",
+          "subtopicSlug": "fluid-kinematics",
+          "subtopicLabel": "Fluid Kinematics"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-fluid-mechanics",
+          "fluid-kinematics"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Joule-Thomson Effect and Isenthalpic Throttling",
+        "markdown": "### Concept / Governing Principle\nThe **Joule-Thomson coefficient** ($\\mu_{JT}$) measures the rate of change of temperature with respect to pressure during an isenthalpic (constant enthalpy) throttling process:\n$$\\mu_{JT} = \\left(\\frac{\\partial T}{\\partial P}\\right)_h$$\n\n### Step-by-Step Derivation\n1. A throttling process (such as flow through a partially open valve or porous plug) is adiabatic with no shaft work and negligible changes in kinetic and potential energies, so enthalpy remains constant ($h_1 = h_2$, or $dh = 0$).\n2. Fluid flow through a throttling device always occurs from higher pressure to lower pressure, meaning the pressure change is negative ($dP < 0$).\n3. Using the definition of $\\mu_{JT}$, the differential temperature change during throttling is:\n$$dT = \\mu_{JT} \\, dP$$\n4. Given that $\\mu_{JT} > 0$ (positive) and $dP < 0$, the product is negative:\n$$dT < 0$$\nThis means the fluid temperature **decreases** (drops) during throttling.\n\n### Option Evaluation\n- **Option A:** Correctly states that temperature drops during throttling.\n- **Option B:** Corresponds to $\\mu_{JT} = 0$ (ideal gas or inversion point).\n- **Option C:** Corresponds to $\\mu_{JT} < 0$ (heating during throttling).\n- **Option D:** Incorrect since Option A is valid.\n\nTherefore, the correct answer is **Option A (temperature drops during throttling)**.",
+        "images": []
+      }
+    },
+    "me:2002:q20": {
+      "question_uid": "me:2002:q20",
+      "legacy_uid": "pp:me:2002:q20",
+      "exam_uid": "me:2002:set1:main:q20",
+      "title": "GATE ME 2002 | Set 1 | Question: 20",
+      "section": "main",
+      "question_number": 20,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "If there are m physical quantities and n fundamental dimensions in a particular process, the number of non-dimensional parameters is ",
+      "options": [
+        " m+n ",
+        "mxn ",
+        "m-n ",
+        " m/n "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-fluid-mechanics",
+          "subjectLabel": "Fluid Mechanics",
+          "subtopicSlug": "turbines-and-pumps",
+          "subtopicLabel": "Turbines and Pumps"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-fluid-mechanics",
+          "turbines-and-pumps"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Fluid Mechanics - Turbines and Pumps",
+        "markdown": "Number of non-dimensional parameters\n\n=m-n\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "me:2002:q21": {
+      "question_uid": "me:2002:q21",
+      "legacy_uid": "pp:me:2002:q21",
+      "exam_uid": "me:2002:set1:main:q21",
+      "title": "GATE ME 2002 | Set 1 | Question: 21",
+      "section": "main",
+      "question_number": 21,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "If x is the distance measured from the leading edge of a flat plate, the laminar boundary layer thickness varies as ",
+      "options": [
+        "$\\frac{1}{x}$",
+        "$x^{\\frac{4}{5}}$",
+        "$x^{2}$",
+        "$x^{\\frac{1}{2}}$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-fluid-mechanics",
+          "subjectLabel": "Fluid Mechanics",
+          "subtopicSlug": "viscous-turbulent-flow-and-boundary-layer-theory",
+          "subtopicLabel": "Viscous, Turbulent Flow and Boundary Layer Theory"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-fluid-mechanics",
+          "viscous-turbulent-flow-and-boundary-layer-theory"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Fluid Mechanics - Viscous, Turbulent Flow and Boundary Layer Theory",
+        "markdown": "Boundary layer thickness,\n\n$\\delta=\\frac{5 x}{\\sqrt{\\mathrm{Re}_{x}}}$ for laminor boundary layer\n\n$\\text { where } \\text{Re}_{x}=\\frac{V x}{v}$\n\n$\\therefore \\quad \\delta=\\frac{5 x}{\\sqrt{V x / v}}=\\frac{5 \\sqrt{x}}{\\sqrt{V / v}}$\n\n$\\delta \\propto x^{1 / 2}$\n\nTherefore, the correct answer is **D**."
+      }
+    },
+    "me:2002:q22": {
+      "question_uid": "me:2002:q22",
+      "legacy_uid": "pp:me:2002:q22",
+      "exam_uid": "me:2002:set1:main:q22",
+      "title": "GATE ME 2002 | Set 1 | Question: 22",
+      "section": "main",
+      "question_number": 22,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Flow separation in flow past a solid object is caused by ",
+      "options": [
+        "a reduction of pressure to vapour pressure ",
+        "a negative pressure gradient ",
+        "a positive pressure gradient ",
+        "the boundary layer thickness reducing to zero "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-fluid-mechanics",
+          "subjectLabel": "Fluid Mechanics",
+          "subtopicSlug": "fluid-dynamics",
+          "subtopicLabel": "Fluid Dynamics"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-fluid-mechanics",
+          "fluid-dynamics"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Boundary Layer Separation and Pressure Gradient",
+        "markdown": "### Concept / Governing Principle\nFlow separation occurs when the boundary layer detaches from a solid surface due to flow reversal near the wall. The boundary layer momentum equation evaluated at the wall ($y = 0$, where $u = v = 0$) is:\n$$\\mu \\left.\\frac{\\partial^2 u}{\\partial y^2}\\right|_{y=0} = \\frac{dp}{dx}$$\n\n### Step-by-Step Derivation\n1. **Favorable pressure gradient** ($\\frac{dp}{dx} < 0$): Pressure decreases in the flow direction, accelerating the fluid and keeping the velocity profile full; separation cannot occur.\n2. **Adverse (positive) pressure gradient** ($\\frac{dp}{dx} > 0$): Pressure increases in the flow direction, opposing the fluid motion. Fluid particles near the wall, which already have low momentum due to viscous friction, decelerate further.\n3. As deceleration continues, the velocity gradient at the wall drops to zero:\n$$\\left.\\frac{\\partial u}{\\partial y}\\right|_{y=0} = 0$$\nThis defines the **point of separation**. Downstream of this point, $\\left.\\frac{\\partial u}{\\partial y}\\right|_{y=0} < 0$ (backflow/reverse flow), causing the boundary layer to separate from the solid object.\n\n### Option Evaluation\n- **Option A:** Describes cavitation, not boundary layer separation.\n- **Option B:** A negative pressure gradient is favorable and prevents separation.\n- **Option C:** A positive (adverse) pressure gradient causes deceleration and flow separation.\n- **Option D:** Boundary layer thickness increases rapidly at separation rather than reducing to zero.\n\nTherefore, the correct answer is **Option C (a positive pressure gradient)**.",
+        "images": []
+      }
+    },
+    "me:2002:q23": {
+      "question_uid": "me:2002:q23",
+      "legacy_uid": "pp:me:2002:q23",
+      "exam_uid": "me:2002:set1:main:q23",
+      "title": "GATE ME 2002 | Set 1 | Question: 23",
+      "section": "main",
+      "question_number": 23,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A correctly designed convergent-divergent nozzle working at a designed load is ",
+      "options": [
+        " always isentropic ",
+        "always choked ",
+        "never choked ",
+        "never isentropic "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-fluid-mechanics",
+          "subjectLabel": "Fluid Mechanics",
+          "subtopicSlug": "general",
+          "subtopicLabel": "Fluid Mechanics"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-fluid-mechanics",
+          "general"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Compressible Flow in Convergent-Divergent Nozzles",
+        "markdown": "### Concept / Governing Principle\nFor one-dimensional steady compressible flow in a variable-area duct, the area-velocity relation is:\n$$\\frac{dA}{A} = (M^2 - 1)\\frac{dV}{V}$$\nwhere $A$ is cross-sectional area, $V$ is velocity, and $M$ is the local Mach number.\n\n### Step-by-Step Derivation\n1. A convergent-divergent (C-D) nozzle is designed to accelerate a subsonic inlet flow ($M < 1$) to a supersonic exit flow ($M > 1$).\n2. In the converging section ($dA < 0$), $M < 1$ gives $dV > 0$ (flow accelerates).\n3. In the diverging section ($dA > 0$), to continue accelerating ($dV > 0$), the flow must be supersonic ($M > 1$).\n4. At the throat (minimum area, $dA = 0$), the transition from $M < 1$ to $M > 1$ requires:\n$$M_{\\text{throat}} = 1$$\n5. When $M = 1$ at the throat, the mass flow rate reaches its maximum possible value for the given stagnation conditions and throat area, meaning the nozzle is **choked**.\n\n### Option Evaluation\n- **Option A & D:** Ideal C-D nozzles are modeled as isentropic, while real nozzles have minor friction losses; neither \"always isentropic\" nor \"never isentropic\" characterizes the design operating state as fundamentally as choking.\n- **Option B:** At its design load (supersonic exit), a C-D nozzle always has $M = 1$ at the throat and is therefore always choked.\n- **Option C:** Incorrect, as unchoked flow remains subsonic throughout.\n\nTherefore, the correct answer is **Option B (always choked)**.",
+        "images": []
+      }
+    },
+    "me:2002:q24": {
+      "question_uid": "me:2002:q24",
+      "legacy_uid": "pp:me:2002:q24",
+      "exam_uid": "me:2002:set1:main:q24",
+      "title": "GATE ME 2002 | Set 1 | Question: 24",
+      "section": "main",
+      "question_number": 24,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The value of Biot number is very small (less than 0.01) when ",
+      "options": [
+        "the convective resistance of the fluid is negligible ",
+        "the conductive resistance of the fluid is negligible ",
+        "the conductive resistance of the solid is negligible ",
+        "none of these "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-heat-transfer",
+          "subjectLabel": "Heat Transfer",
+          "subtopicSlug": "fins-and-unsteady-heat-transfer",
+          "subtopicLabel": "Fins and Unsteady Heat Transfer"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-heat-transfer",
+          "fins-and-unsteady-heat-transfer"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Heat Transfer - Fins and Unsteady Heat Transfer",
+        "markdown": "Biot number is defined as\n\n$\\mathrm{Bi}=\\frac{\\mathrm{R}_{\\text {cond }}}{\\mathrm{R}_{\\text {conv }}}$\n\nThe value of Biot number is very small (less than 0.01),\n\nwhen the conductive resistance of solid is negligible\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "me:2002:q25": {
+      "question_uid": "me:2002:q25",
+      "legacy_uid": "pp:me:2002:q25",
+      "exam_uid": "me:2002:set1:main:q25",
+      "title": "GATE ME 2002 | Set 1 | Question: 25",
+      "section": "main",
+      "question_number": 25,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "For the same inlet and outlet temperatures of hot and cold fluids, the Log Mean Temperature Difference (LMTD) is",
+      "options": [
+        "greater for parallel flow heat exchanger than for counter flow heat exchanger. ",
+        "greater for counter flow heat exchanger than for parallel flow heat exchanger. ",
+        "same for both parallel and counter flow heat exchangers. ",
+        "dependent on the properties of the fluids. "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-heat-transfer",
+          "subjectLabel": "Heat Transfer",
+          "subtopicSlug": "heat-exchanger",
+          "subtopicLabel": "Heat Exchanger"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-heat-transfer",
+          "heat-exchanger"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Log Mean Temperature Difference (LMTD) in Heat Exchangers",
+        "markdown": "### Concept / Governing Principle\nThe **Log Mean Temperature Difference (LMTD)** for a heat exchanger is defined as:\n$$\\Delta T_m = \\frac{\\Delta T_1 - \\Delta T_2}{\\ln(\\Delta T_1 / \\Delta T_2)}$$\nwhere $\\Delta T_1$ and $\\Delta T_2$ are the temperature differences between the hot and cold fluids at the two ends of the heat exchanger.\n\n### Given Data\nSame terminal temperatures for both configurations:\n- Hot fluid: inlet $T_{h,i}$, outlet $T_{h,o}$\n- Cold fluid: inlet $T_{c,i}$, outlet $T_{c,o}$\n\n### Step-by-Step Comparison\n1. **Parallel flow:** Both fluids enter at the same end and leave at the same end:\n$$\\Delta T_{1,p} = T_{h,i} - T_{c,i}, \\quad \\Delta T_{2,p} = T_{h,o} - T_{c,o}$$\n2. **Counter flow:** Fluids enter at opposite ends:\n$$\\Delta T_{1,c} = T_{h,i} - T_{c,o}, \\quad \\Delta T_{2,c} = T_{h,o} - T_{c,i}$$\n3. In counter flow, the temperature difference between the two streams remains more uniform along the exchanger length, avoiding the large initial $\\Delta T$ and pinched outlet $\\Delta T$ of parallel flow.\n4. Mathematically, for identical terminal temperatures (with finite heat capacity rates for both fluids):\n$$(\\Delta T_m)_{\\text{counter}} > (\\Delta T_m)_{\\text{parallel}}$$\n\n### Option Evaluation\n- **Option A & C:** Contradict the thermodynamic advantage of counter flow.\n- **Option B:** Correctly states that LMTD is greater for a counter flow heat exchanger.\n- **Option D:** LMTD depends only on the terminal temperatures, not directly on fluid properties.\n\nTherefore, the correct answer is **Option B (greater for counter flow heat exchanger than for parallel flow heat exchanger)**.",
+        "images": []
+      }
+    },
+    "me:2002:q26": {
+      "question_uid": "me:2002:q26",
+      "legacy_uid": "pp:me:2002:q26",
+      "exam_uid": "me:2002:set1:main:q26",
+      "title": "GATE ME 2002 | Set 1 | Question: 26",
+      "section": "main",
+      "question_number": 26,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The following set of equations has<br> $3x+2y+z=4$<br>\n$x-y+z=2$<br>\n$-2x+2z=5$\n",
+      "options": [
+        "no solution",
+        "a unique solution",
+        "multiple solution",
+        "an inconsistency"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-math",
+          "subjectLabel": "Engineering Mathematics (ME)",
+          "subtopicSlug": "linear-algebra",
+          "subtopicLabel": "Linear Algebra"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-math",
+          "linear-algebra"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "System of Linear Equations and Determinant Criterion",
+        "markdown": "### Concept / Governing Principle\nA linear system $AX = B$ of $n$ equations in $n$ unknowns has a **unique solution** if and only if the coefficient matrix $A$ is non-singular, i.e., $\\det(A) \\neq 0$ (equivalently, $\\text{rank}(A) = \\text{rank}([A|B]) = n$).\n\n### Given Data\nThe system of equations is:\n$$\\begin{aligned}\n3x + 2y + z &= 4 \\\\\nx - y + z &= 2 \\\\\n-2x + 0y + 2z &= 5\n\\end{aligned}$$\n\n### Step-by-Step Derivation\n1. Write the coefficient matrix $A$:\n$$A = \\begin{bmatrix} 3 & 2 & 1 \\\\ 1 & -1 & 1 \\\\ -2 & 0 & 2 \\end{bmatrix}$$\n2. Compute the determinant $\\det(A)$ by expanding along the first row:\n$$\\det(A) = 3\\big((-1)(2) - (1)(0)\\big) - 2\\big((1)(2) - (1)(-2)\\big) + 1\\big((1)(0) - (-1)(-2)\\big)$$\n$$\\det(A) = 3(-2) - 2(4) + 1(-2) = -6 - 8 - 2 = -16$$\n3. Since $\\det(A) = -16 \\neq 0$, the matrix $A$ is invertible, so $\\text{rank}(A) = \\text{rank}([A|B]) = 3$.\n4. Hence, the system possesses **a unique solution**.\n\n### Option Evaluation\n- **Options A, C, D:** Require $\\det(A) = 0$, which is not the case here.\n- **Option B:** Correctly identifies that the system has a unique solution.\n\nTherefore, the correct answer is **Option B (a unique solution)**.",
+        "images": []
+      }
+    },
+    "me:2002:q27": {
+      "question_uid": "me:2002:q27",
+      "legacy_uid": "pp:me:2002:q27",
+      "exam_uid": "me:2002:set1:main:q27",
+      "title": "GATE ME 2002 | Set 1 | Question: 27",
+      "section": "main",
+      "question_number": 27,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The function has  $f(x,y)=2x^{2}+2xy-y^{3}$\n",
+      "options": [
+        "only one stationary point at (0,0) ",
+        "two stationary points at (0,0) and $\\left(\\frac{1}{6},-\\frac{1}{3}\\right)$",
+        "two stationary points at (0,0) and (1,-1) ",
+        "no stationary point "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-math",
+          "subjectLabel": "Engineering Mathematics (ME)",
+          "subtopicSlug": "calculus",
+          "subtopicLabel": "Calculus"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-math",
+          "calculus"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Stationary Points of a Multivariable Function",
+        "markdown": "### Concept / Governing Principle\nA point $(x_0, y_0)$ is a **stationary (critical) point** of a differentiable function $f(x, y)$ if both first-order partial derivatives vanish simultaneously:\n$$\\frac{\\partial f}{\\partial x} = 0 \\quad \\text{and} \\quad \\frac{\\partial f}{\\partial y} = 0$$\n\n### Given Data\n$$f(x, y) = 2x^2 + 2xy - y^3$$\n\n### Step-by-Step Derivation\n1. Compute the first partial derivatives and set them to zero:\n   $$\\frac{\\partial f}{\\partial x} = 4x + 2y = 0 \\implies y = -2x$$\n   $$\\frac{\\partial f}{\\partial y} = 2x - 3y^2 = 0$$\n2. Substitute $y = -2x$ into the second equation:\n   $$2x - 3(-2x)^2 = 0 \\implies 2x - 12x^2 = 0 \\implies 2x(1 - 6x) = 0$$\n3. Solve for $x$ and the corresponding $y = -2x$:\n   - If $x = 0$, then $y = 0 \\implies (0, 0)$.\n   - If $x = \\frac{1}{6}$, then $y = -2\\left(\\frac{1}{6}\\right) = -\\frac{1}{3} \\implies \\left(\\frac{1}{6}, -\\frac{1}{3}\\right)$.\n\n### Option Evaluation\nThe two stationary points are $(0, 0)$ and $\\left(\\frac{1}{6}, -\\frac{1}{3}\\right)$, matching Option B.\n\nTherefore, the correct answer is **Option B (two stationary points at (0,0) and $\\left(\\frac{1}{6},-\\frac{1}{3}\\right)$)**.",
+        "images": []
+      }
+    },
+    "me:2002:q28": {
+      "question_uid": "me:2002:q28",
+      "legacy_uid": "pp:me:2002:q28",
+      "exam_uid": "me:2002:set1:main:q28",
+      "title": "GATE ME 2002 | Set 1 | Question: 28",
+      "section": "main",
+      "question_number": 28,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Manish has to travel from A to D changing buses at stops B and C enroute. The maximum waiting time at either stop can be 8 minutes each, but any time of waiting up to 8 minutes is equally likely at both places. He can afford up to 13 minutes of total waiting time if he is to arrive at D on time. What is the probability that Manish will arrive late at D?",
+      "options": [
+        "$\\frac{8}{13}$",
+        "$\\frac{13}{64}$",
+        "$\\frac{119}{128}$",
+        "$\\frac{9}{128}$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-math",
+          "subjectLabel": "Engineering Mathematics (ME)",
+          "subtopicSlug": "probability-and-statistics",
+          "subtopicLabel": "Probability and Statistics"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-math",
+          "probability-and-statistics"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geometric Probability for Independent Uniform Random Variables",
+        "markdown": "### Concept / Governing Principle\nWhen two independent continuous random variables $X$ and $Y$ are uniformly distributed over intervals $[0, a]$ and $[0, b]$, the probability of an event corresponds to the ratio of the area of the favorable region to the total area of the sample space rectangle $[0, a] \\times [0, b]$.\n\n### Given Data\n- Waiting time at stop B: $X \\sim U(0, 8)$ minutes.\n- Waiting time at stop C: $Y \\sim U(0, 8)$ minutes.\n- Manish arrives late if total waiting time $X + Y > 13$ minutes.\n\n### Step-by-Step Derivation\n1. The sample space is the square $S = \\{(x, y) : 0 \\le x \\le 8,\\; 0 \\le y \\le 8\\}$, with total area:\n$$A_{\\text{total}} = 8 \\times 8 = 64$$\n2. The event of arriving late corresponds to the region $X + Y > 13$ inside $[0, 8] \\times [0, 8]$.\n3. The boundary line $x + y = 13$ intersects $x = 8$ at $(8, 5)$ and intersects $y = 8$ at $(5, 8)$.\n4. Thus, the region $x + y > 13$ within the square is a right-angled triangle with vertices $(8, 8)$, $(8, 5)$, and $(5, 8)$.\n5. The base and height of this triangle are both $8 - 5 = 3$. Its area is:\n$$A_{\\text{late}} = \\frac{1}{2} \\times 3 \\times 3 = \\frac{9}{2}$$\n6. Therefore, the probability that Manish arrives late is:\n$$P(X + Y > 13) = \\frac{A_{\\text{late}}}{A_{\\text{total}}} = \\frac{9/2}{64} = \\frac{9}{128}$$\n\n### Option Evaluation\n- **Option D** matches $\\frac{9}{128}$ (whereas $\\frac{119}{128}$ in Option C is the complementary probability of arriving on time).\n\nTherefore, the correct answer is **Option D ($\\frac{9}{128}$)**.",
+        "images": []
+      }
+    },
+    "me:2002:q29": {
+      "question_uid": "me:2002:q29",
+      "legacy_uid": "pp:me:2002:q29",
+      "exam_uid": "me:2002:set1:main:q29",
+      "title": "GATE ME 2002 | Set 1 | Question: 29",
+      "section": "main",
+      "question_number": 29,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Arrivals at a telephone booth are considered to be Poisson, with an average time of 10 minutes between successive arrivals. The length of a phone call is distributed exponentially with mean 3 minutes. The probability that an arrival does not have to wait before service is ",
+      "options": [
+        "0.3",
+        "0.5",
+        "0.7",
+        "0.9"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-industrial-engineering",
+          "subjectLabel": "Industrial Engineering",
+          "subtopicSlug": "production-planning-and-control",
+          "subtopicLabel": "Production Planning and Control"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-industrial-engineering",
+          "production-planning-and-control"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Industrial Engineering - Production Planning and Control",
+        "markdown": "$$\\begin{aligned} \\lambda&=0.1 \\text{ per min.}\\\\ \\mu&=0.33 \\text{per min.}\\\\ \\rho&=\\frac{0.1}{0.33}=0.3 \\\\ P_{0}&=1-\\rho=0.7 \\end{aligned}$$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "me:2002:q30": {
+      "question_uid": "me:2002:q30",
+      "legacy_uid": "pp:me:2002:q30",
+      "exam_uid": "me:2002:set1:main:q30",
+      "title": "GATE ME 2002 | Set 1 | Question: 30",
+      "section": "main",
+      "question_number": 30,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The supply at three sources is 50, 40 and 60 units respectively whilst the demand at the four destinations is 20, 30, 10 and 50 units. In solving this transportation problem ",
+      "options": [
+        " a dummy source of capacity 40 units is needed ",
+        "a dummy destination of capacity 40 units is needed ",
+        "no solution exists as the problem is infeasible ",
+        " none solution exists as the problem is degenerate "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-industrial-engineering",
+          "subjectLabel": "Industrial Engineering",
+          "subtopicSlug": "linear-programming",
+          "subtopicLabel": "Linear Programming"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-industrial-engineering",
+          "linear-programming"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Balanced vs. Unbalanced Transportation Problems",
+        "markdown": "### Concept / Governing Principle\nA transportation problem is **balanced** when total supply equals total demand ($\\sum a_i = \\sum b_j$). If they are unequal, the problem is **unbalanced** and must be balanced before solving by introducing a dummy source (if demand exceeds supply) or a dummy destination (if supply exceeds demand) with zero unit transportation costs.\n\n### Given Data\n- Supplies at 3 sources: $50, 40, 60$ units.\n- Demands at 4 destinations: $20, 30, 10, 50$ units.\n\n### Step-by-Step Derivation\n1. Calculate total supply:\n$$\\text{Total Supply} = 50 + 40 + 60 = 150\\text{ units}$$\n2. Calculate total demand:\n$$\\text{Total Demand} = 20 + 30 + 10 + 50 = 110\\text{ units}$$\n3. Compare supply and demand:\n$$\\text{Total Supply} - \\text{Total Demand} = 150 - 110 = 40\\text{ units}$$\n4. Since supply exceeds demand by $40$ units, a **dummy destination** of capacity (demand) $40$ units must be added to absorb the excess supply.\n\n### Option Evaluation\n- **Option A:** A dummy source is needed only when total demand exceeds total supply.\n- **Option B:** Correctly states that a dummy destination of capacity $40$ units is needed.\n- **Options C & D:** Incorrect; unbalanced problems are feasible once balanced with a dummy row/column.\n\nTherefore, the correct answer is **Option B (a dummy destination of capacity 40 units is needed)**.",
+        "images": []
+      }
+    },
+    "me:2002:q31": {
+      "question_uid": "me:2002:q31",
+      "legacy_uid": "pp:me:2002:q31",
+      "exam_uid": "me:2002:set1:main:q31",
+      "title": "GATE ME 2002 | Set 1 | Question: 31",
+      "section": "main",
+      "question_number": 31,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A project consists of three parallel paths with mean durations and variances of (10,4), (12,4) and (12,9) respectively. According to the standard PERT assumptions, the distribution of the project duration is ",
+      "options": [
+        " Beta with mean 10 and standard deviation 2 ",
+        "Beta with mean 12 and standard deviation 2 ",
+        "Normal with mean 10 and standard deviation 3 ",
+        "Normal with mean 12 and standard deviation 3 "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-industrial-engineering",
+          "subjectLabel": "Industrial Engineering",
+          "subtopicSlug": "pert-and-cpm",
+          "subtopicLabel": "PERT and CPM"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-industrial-engineering",
+          "pert-and-cpm"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Industrial Engineering - PERT and CPM",
+        "markdown": "In PERT (Program Evaluation and Review Technique), it is assumed that:\n\n:\n\nThe project duration is governed by the critical path (the longest expected duration among all paths).\n\nThe project duration follows a normal distribution approximately, due to the Central Limit Theorem.\n\nStep 1: List the mean durations and variances for each path:\n\nPath 1: $\\mu_1 = 10, \\ \\sigma_1^2 = 4$\n\nPath 2: $\\mu_2 = 12, \\ \\sigma_2^2 = 4$\n\nPath 3: $\\mu_3 = 12, \\ \\sigma_3^2 = 9$\n\nStep 2: Identify the critical path\n\nSince the critical path is the one with the maximum mean duration:\n\n$\\max(\\mu_1, \\mu_2, \\mu_3) = \\max(10, 12, 12) = 12$\n\nWe have two paths with mean duration 12.\n\nAs per PERT, among these, the path with the larger variance is considered for total project variance (more conservative estimate).\n\nThus, select Path 3:\n\n$\\mu = 12, \\ \\sigma^2 = 9$\n\nStep 3: Write the distribution\n\nThe project duration approximately follows a normal distribution:\n\n$N(\\mu, \\sigma^2)$\n\ni.e.,\n\n$N(12, 9)$\n\nOr equivalently:\n\nMean = 12, Standard Deviation = $\\sqrt{9} = 3$.\n\nTherefore, the correct answer is **D**."
+      }
+    },
+    "me:2002:q32": {
+      "question_uid": "me:2002:q32",
+      "legacy_uid": "pp:me:2002:q32",
+      "exam_uid": "me:2002:set1:main:q32",
+      "title": "GATE ME 2002 | Set 1 | Question: 32",
+      "section": "main",
+      "question_number": 32,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The coupling used to connect two shafts with large angular misalignment is ",
+      "options": [
+        "a Flange coupling ",
+        "an Oldham's coupling ",
+        "a Flexible bush coupling ",
+        "a Hooke's joint "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-strength-of-materials",
+          "subjectLabel": "Strength of Materials",
+          "subtopicSlug": "torsion-of-shafts",
+          "subtopicLabel": "Torsion of Shafts"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-strength-of-materials",
+          "torsion-of-shafts"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Shaft Couplings and Misalignment Accommodation",
+        "markdown": "### Concept / Governing Principle\nShaft couplings are selected based on the relative alignment of the connected shafts:\n- **Rigid couplings** (e.g., flange coupling): require collinear shafts with zero misalignment.\n- **Flexible bush couplings**: accommodate small axial, radial, or angular misalignments.\n- **Oldham's coupling**: connects two parallel shafts having lateral (radial) offset.\n- **Hooke's joint (Universal joint)**: connects two intersecting shafts with **large angular misalignment**.\n\n### Option Evaluation\n- **Option A (Flange coupling):** Rigid coupling for aligned/collinear shafts.\n- **Option B (Oldham's coupling):** Used for parallel shafts with lateral offset, not angular misalignment.\n- **Option C (Flexible bush coupling):** Handles only very small misalignments.\n- **Option D (Hooke's joint):** Specifically designed to transmit torque between shafts inclined at a large angle to each other.\n\nTherefore, the correct answer is **Option D (a Hooke's joint)**.",
+        "images": []
+      }
+    },
+    "me:2002:q33": {
+      "question_uid": "me:2002:q33",
+      "legacy_uid": "pp:me:2002:q33",
+      "exam_uid": "me:2002:set1:main:q33",
+      "title": "GATE ME 2002 | Set 1 | Question: 33",
+      "section": "main",
+      "question_number": 33,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A static load is mounted at the center of a shaft rotating at uniform angular velocity. This shaft will be designed for ",
+      "options": [
+        " the maximum compressive stress (static) ",
+        "the maximum tensile (static) ",
+        "the maximum bending moment (static) ",
+        "fatigue loading "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-machine-design",
+          "subjectLabel": "Machine Design",
+          "subtopicSlug": "fatigue-strength-and-s-n-diagram",
+          "subtopicLabel": "Fatigue Strength and S-N Diagram"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-machine-design",
+          "fatigue-strength-and-s-n-diagram"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Machine Design - Fatigue Strength and S-N Diagram",
+        "markdown": "The elements of shaft will be under fatigue loadd due to its rotation.\n\nTherefore, the correct answer is **D**."
+      }
+    },
+    "me:2002:q34": {
+      "question_uid": "me:2002:q34",
+      "legacy_uid": "pp:me:2002:q34",
+      "exam_uid": "me:2002:set1:main:q34",
+      "title": "GATE ME 2002 | Set 1 | Question: 34",
+      "section": "main",
+      "question_number": 34,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Large speed reductions (greater than 20) in one stage of a gear train are possible through ",
+      "options": [
+        "Spur gearing",
+        "Worm gearing ",
+        " Bevel gearing ",
+        "Helical gearing "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-machine-design",
+          "subjectLabel": "Machine Design",
+          "subtopicSlug": "gears",
+          "subtopicLabel": "Gears"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-machine-design",
+          "gears"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Machine Design - Gears",
+        "markdown": "Reductions greater than 20 should be carried out by worm gears.\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "me:2002:q35": {
+      "question_uid": "me:2002:q35",
+      "legacy_uid": "pp:me:2002:q35",
+      "exam_uid": "me:2002:set1:main:q35",
+      "title": "GATE ME 2002 | Set 1 | Question: 35",
+      "section": "main",
+      "question_number": 35,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "If the wire diameter of a closed coil helical spring subjected to compressive load is increased from 1 cm to 2 cm, other parameters remaining same, the deflection will decrease by a factor of",
+      "options": [
+        "16",
+        "8",
+        "4",
+        "2"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-core",
+          "subjectLabel": "ME Core Engineering",
+          "subtopicSlug": "general",
+          "subtopicLabel": "ME Core Engineering"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-core",
+          "general"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Axial Deflection of a Closely Coiled Helical Spring",
+        "markdown": "### Concept / Governing Principle\nThe axial deflection $\\delta$ of a closely coiled helical spring subjected to an axial load $W$ is given by:\n$$\\delta = \\frac{8 W D^3 n}{G d^4}$$\nwhere $D$ is the mean coil diameter, $n$ is the number of active coils, $G$ is the modulus of rigidity, and $d$ is the wire diameter.\n\n### Given Data\n- Initial wire diameter: $d_1 = 1\\text{ cm}$\n- New wire diameter: $d_2 = 2\\text{ cm}$\n- All other parameters ($W, D, n, G$) remain constant.\n\n### Step-by-Step Derivation\n1. Since $W, D, n, G$ are constant, deflection is inversely proportional to the fourth power of wire diameter:\n$$\\delta \\propto \\frac{1}{d^4}$$\n2. Taking the ratio of initial deflection $\\delta_1$ to new deflection $\\delta_2$:\n$$\\frac{\\delta_1}{\\delta_2} = \\left(\\frac{d_2}{d_1}\\right)^4 = \\left(\\frac{2\\text{ cm}}{1\\text{ cm}}\\right)^4 = 2^4 = 16$$\n3. Thus, $\\delta_2 = \\frac{\\delta_1}{16}$, meaning the deflection decreases by a factor of $16$.\n\n### Option Evaluation\n- **Option A (16):** Matches the $d^4$ dependence.\n- **Options B, C, D:** Correspond to incorrect powers ($d^3$, $d^2$, $d^1$).\n\nTherefore, the correct answer is **Option A (16)**.",
+        "images": []
+      }
+    },
+    "me:2002:q36": {
+      "question_uid": "me:2002:q36",
+      "legacy_uid": "pp:me:2002:q36",
+      "exam_uid": "me:2002:set1:main:q36",
+      "title": "GATE ME 2002 | Set 1 | Question: 36",
+      "section": "main",
+      "question_number": 36,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The relationship between Young's modulus (E), Bulk modulus (K) and Poisson's ratio ($\\mu$) is given by ",
+      "options": [
+        "E = 3K(1-2$\\mu$)",
+        "K = 3E(1-2$\\mu$) ",
+        "E = 3K(1-$\\mu$) ",
+        "K = 3E(1-$\\mu$) "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-core",
+          "subjectLabel": "ME Core Engineering",
+          "subtopicSlug": "general",
+          "subtopicLabel": "ME Core Engineering"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-core",
+          "general"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Relationship Between Elastic Constants (E, K, and Poisson's Ratio)",
+        "markdown": "### Concept / Governing Principle\nFor a homogeneous, isotropic, linearly elastic material, the elastic constants—Young's modulus ($E$), Bulk modulus ($K$), and Poisson's ratio ($\\mu$)—are interrelated via generalized Hooke's law under hydrostatic loading.\n\n### Step-by-Step Derivation\n1. Consider an elastic cube subjected to uniform hydrostatic stress $\\sigma_x = \\sigma_y = \\sigma_z = -p$.\n2. By generalized Hooke's law, the normal strain in each orthogonal direction is:\n$$\\epsilon_x = \\epsilon_y = \\epsilon_z = \\frac{1}{E}\\big(\\sigma_x - \\mu(\\sigma_y + \\sigma_z)\\big) = \\frac{-p}{E}(1 - 2\\mu)$$\n3. The volumetric strain $\\epsilon_v$ is the sum of the three orthogonal normal strains:\n$$\\epsilon_v = \\epsilon_x + \\epsilon_y + \\epsilon_z = \\frac{-3p(1 - 2\\mu)}{E}$$\n4. By definition, the Bulk modulus $K$ is the ratio of hydrostatic pressure to volumetric contraction:\n$$K = \\frac{-p}{\\epsilon_v} = \\frac{-p}{-3p(1 - 2\\mu)/E} = \\frac{E}{3(1 - 2\\mu)}$$\n5. Rearranging for $E$ gives:\n$$E = 3K(1 - 2\\mu)$$\n\n### Option Evaluation\n- **Option A:** Correctly gives $E = 3K(1 - 2\\mu)$.\n- **Options B, C, D:** Incorrectly swap $E$ and $K$ or omit the factor of $2$ before $\\mu$.\n\nTherefore, the correct answer is **Option A (E = 3K(1-2$\\mu$))**.",
+        "images": []
+      }
+    },
+    "me:2002:q37": {
+      "question_uid": "me:2002:q37",
+      "legacy_uid": "pp:me:2002:q37",
+      "exam_uid": "me:2002:set1:main:q37",
+      "title": "GATE ME 2002 | Set 1 | Question: 37",
+      "section": "main",
+      "question_number": 37,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The ratio of Euler's buckling loads of columns with the same parameters having (i) both ends fixed, and (ii) both ends hinged is ",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-strength-of-materials",
+          "subjectLabel": "Strength of Materials",
+          "subtopicSlug": "bending-of-beams",
+          "subtopicLabel": "Bending of Beams"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-strength-of-materials",
+          "bending-of-beams"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Euler's Buckling Load for Columns with Different End Conditions",
+        "markdown": "### Concept / Governing Principle\nEuler's critical buckling load for a slender column of length $L$, flexural rigidity $EI$, and effective length $L_e$ is:\n$$P_{\\text{cr}} = \\frac{\\pi^2 E I}{L_e^2}$$\n\n### Given Data\nSame column parameters ($E, I, L$) with two end conditions:\n- Case (i): Both ends fixed ($L_{e1} = \\frac{L}{2}$)\n- Case (ii): Both ends hinged/pinned ($L_{e2} = L$)\n\n### Step-by-Step Derivation\n1. Buckling load for Case (i) (both ends fixed):\n$$P_1 = \\frac{\\pi^2 E I}{(L/2)^2} = \\frac{4\\pi^2 E I}{L^2}$$\n2. Buckling load for Case (ii) (both ends hinged):\n$$P_2 = \\frac{\\pi^2 E I}{L^2}$$\n3. Ratio of the two buckling loads:\n$$\\frac{P_1}{P_2} = \\frac{4\\pi^2 E I / L^2}{\\pi^2 E I / L^2} = 4$$\n\n### Option Evaluation\n- **Option B (4):** Matches the ratio $P_1 / P_2 = 4$.\n- **Options A, C, D:** Do not match the $1/L_e^2$ scaling.\n\nTherefore, the correct answer is **Option B (4)**.",
+        "images": []
+      }
+    },
+    "me:2002:q38": {
+      "question_uid": "me:2002:q38",
+      "legacy_uid": "pp:me:2002:q38",
+      "exam_uid": "me:2002:set1:main:q38",
+      "title": "GATE ME 2002 | Set 1 | Question: 38",
+      "section": "main",
+      "question_number": 38,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "If the length of the cantilever beam is halved, the natural frequency of the mass M at the end of this cantilever beam of negligible mass is increased by a factor of ",
+      "options": [
+        "2",
+        "4",
+        "$\\sqrt{8}$",
+        "8"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-strength-of-materials",
+          "subjectLabel": "Strength of Materials",
+          "subtopicSlug": "bending-of-beams",
+          "subtopicLabel": "Bending of Beams"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-strength-of-materials",
+          "bending-of-beams"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Transverse Vibration of a Cantilever Beam with End Mass",
+        "markdown": "**Concept / Governing Principle:**\nThe natural frequency of a massless cantilever beam carrying a concentrated mass $M$ at its free end is governed by its equivalent transverse bending stiffness $k$ at the tip.\n\n**Given Data:**\n- Initial length $= L$, new length $L' = \\frac{L}{2}$\n- End mass $= M$ (constant), flexural rigidity $= EI$ (constant)\n\n**Method / Equations:**\nThe static tip deflection of a cantilever beam under an end load $P$ is $\\delta = \\frac{PL^3}{3EI}$, so the equivalent stiffness is:\n$$k = \\frac{P}{\\delta} = \\frac{3EI}{L^3}$$\nThe natural frequency of the single-degree-of-freedom system is:\n$$f_n = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{M}} = \\frac{1}{2\\pi}\\sqrt{\\frac{3EI}{ML^3}}$$\n\n**Step-by-Step Derivation:**\nSince $E$, $I$, and $M$ are unchanged, the natural frequency scales with length as:\n$$f_n \\propto L^{-3/2}$$\nWhen the length is halved ($L' = L/2$), the ratio of the new natural frequency $f_n'$ to the original natural frequency $f_n$ is:\n$$\\frac{f_n'}{f_n} = \\left(\\frac{L}{L'}\\right)^{3/2} = \\left(\\frac{L}{L/2}\\right)^{3/2} = 2^{3/2} = \\sqrt{2^3} = \\sqrt{8}$$\n\n**Option Evaluation:**\n- Option A ($2$) corresponds to $f_n \\propto L^{-1}$, which is incorrect.\n- Option B ($4$) corresponds to $f_n \\propto L^{-2}$, which is incorrect.\n- **Option C ($\\sqrt{8}$)** matches $2^{3/2}$.\n- Option D ($8$) corresponds to stiffness ratio $k'/k = 8$, not frequency ratio.\n\nTherefore, the correct answer is **Option C ($\\sqrt{8}$)**.",
+        "images": []
+      }
+    },
+    "me:2002:q39": {
+      "question_uid": "me:2002:q39",
+      "legacy_uid": "pp:me:2002:q39",
+      "exam_uid": "me:2002:set1:main:q39",
+      "title": "GATE ME 2002 | Set 1 | Question: 39",
+      "section": "main",
+      "question_number": 39,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In centrifugal casting, the impurities are ",
+      "options": [
+        "uniformly distributed ",
+        "forced towards the outer surface ",
+        "trapped near the mean radius of the casting ",
+        "collected at the center of the casting "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-manufacturing-engineering",
+          "subjectLabel": "Manufacturing Engineering",
+          "subtopicSlug": "casting-process",
+          "subtopicLabel": "Casting Process"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-manufacturing-engineering",
+          "casting-process"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Manufacturing Engineering - Casting Process",
+        "markdown": "Lighter impurities with lower densities stay at the centre, while high density material moves away from centre due to centrifugal action.\n\nTherefore, the correct answer is **D**."
+      }
+    },
+    "me:2002:q40": {
+      "question_uid": "me:2002:q40",
+      "legacy_uid": "pp:me:2002:q40",
+      "exam_uid": "me:2002:set1:main:q40",
+      "title": "GATE ME 2002 | Set 1 | Question: 40",
+      "section": "main",
+      "question_number": 40,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The ductility of a material with work hardening",
+      "options": [
+        "increases",
+        "decreases",
+        "remain unaffected",
+        "unpredictable"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-manufacturing-engineering",
+          "subjectLabel": "Manufacturing Engineering",
+          "subtopicSlug": "forming-process",
+          "subtopicLabel": "Forming Process"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-manufacturing-engineering",
+          "forming-process"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Manufacturing Engineering - Forming Process",
+        "markdown": "On strain hardening or work hardening, ductility\n\nof material decreases.\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "me:2002:q41": {
+      "question_uid": "me:2002:q41",
+      "legacy_uid": "pp:me:2002:q41",
+      "exam_uid": "me:2002:set1:main:q41",
+      "title": "GATE ME 2002 | Set 1 | Question: 41",
+      "section": "main",
+      "question_number": 41,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The temperature of a carburising flame in gas welding is _______ that of a neutral or an oxidizing flame. ",
+      "options": [
+        "lower than",
+        "higher than",
+        "equal to",
+        "unrelated to"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-manufacturing-engineering",
+          "subjectLabel": "Manufacturing Engineering",
+          "subtopicSlug": "joining-welding",
+          "subtopicLabel": "Joining-Welding"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-manufacturing-engineering",
+          "joining-welding"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Manufacturing Engineering - Joining-Welding",
+        "markdown": "Due to lesser amount of oxygen, temperature of carburizing flame is lower than that of neutral or oxidizing flame.\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "me:2002:q42": {
+      "question_uid": "me:2002:q42",
+      "legacy_uid": "pp:me:2002:q42",
+      "exam_uid": "me:2002:set1:main:q42",
+      "title": "GATE ME 2002 | Set 1 | Question: 42",
+      "section": "main",
+      "question_number": 42,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In a blanking operation, the clearance is provided on ",
+      "options": [
+        "the dia",
+        "both die and the punch equally",
+        "the punch",
+        "neither the punch nor the die "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-manufacturing-engineering",
+          "subjectLabel": "Manufacturing Engineering",
+          "subtopicSlug": "sheet-metal-operation",
+          "subtopicLabel": "Sheet Metal Operation"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-manufacturing-engineering",
+          "sheet-metal-operation"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Manufacturing Engineering - Sheet Metal Operation",
+        "markdown": "In blanking, size is controlled by die hence clearance is provided on punch.\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "me:2002:q43": {
+      "question_uid": "me:2002:q43",
+      "legacy_uid": "pp:me:2002:q43",
+      "exam_uid": "me:2002:set1:main:q43",
+      "title": "GATE ME 2002 | Set 1 | Question: 43",
+      "section": "main",
+      "question_number": 43,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A built-up-edge is formed while machining ",
+      "options": [
+        "ductile materials at high speed ",
+        "ductile materials at low speed ",
+        " brittle materials at high speed ",
+        "brittle materials at low speed "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-manufacturing-engineering",
+          "subjectLabel": "Manufacturing Engineering",
+          "subtopicSlug": "machining-and-machine-tool-operation",
+          "subtopicLabel": "Machining and Machine Tool Operation"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-manufacturing-engineering",
+          "machining-and-machine-tool-operation"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Built-Up Edge (BUE) Formation in Metal Cutting",
+        "markdown": "**Concept / Governing Principle:**\nA built-up edge (BUE) forms when layers of the workpiece material adhere and weld onto the rake face of the cutting tool near the cutting edge due to high normal stress, friction, and strain hardening.\n\n**Method / Analysis:**\n- **Material ductility:** Ductile materials undergo significant plastic deformation and strain hardening, producing continuous chips that can pressure-weld onto the tool rake face. Brittle materials fracture into discontinuous chips with minimal plastic flow, so they do not form a BUE.\n- **Cutting speed:** At **low cutting speeds**, the tool-chip interface temperature is relatively low, which is insufficient to cause thermal softening of the adhering work material, allowing the strain-hardened BUE to grow and persist. At high cutting speeds, elevated interface temperatures soften the chip material and reduce adhesion, suppressing BUE formation.\n\n**Option Evaluation:**\n- Option A (ductile materials at high speed): High temperature prevents BUE stability.\n- **Option B (ductile materials at low speed)**: Correct conditions for BUE formation.\n- Option C & D (brittle materials): Brittle materials form discontinuous chips without BUE.\n\nTherefore, the correct answer is **Option B (ductile materials at low speed)**.",
+        "images": []
+      }
+    },
+    "me:2002:q44": {
+      "question_uid": "me:2002:q44",
+      "legacy_uid": "pp:me:2002:q44",
+      "exam_uid": "me:2002:set1:main:q44",
+      "title": "GATE ME 2002 | Set 1 | Question: 44",
+      "section": "main",
+      "question_number": 44,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The time taken to drill a hole though a 25 mm thick plate with the drill rotating at 300 rpm and moving at a feed rate of 0.25 mm/revolution is",
+      "options": [
+        "10 sec",
+        "20 sec",
+        "60 sec",
+        "100 sec"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-manufacturing-engineering",
+          "subjectLabel": "Manufacturing Engineering",
+          "subtopicSlug": "machining-and-machine-tool-operation",
+          "subtopicLabel": "Machining and Machine Tool Operation"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-manufacturing-engineering",
+          "machining-and-machine-tool-operation"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Machining Time in Drilling",
+        "markdown": "**Concept / Governing Principle:**\nThe drilling time for a through-hole is the total axial travel distance divided by the axial feed velocity of the drill.\n\n**Given Data:**\n- Plate thickness (length of travel), $L = 25\\text{ mm}$\n- Spindle rotational speed, $N = 300\\text{ rpm}$\n- Feed per revolution, $f = 0.25\\text{ mm/rev}$\n\n**Method / Equations:**\nThe feed velocity (axial penetration rate) is:\n$$v_f = f \\times N$$\nThe machining time is:\n$$t = \\frac{L}{v_f}$$\n\n**Step-by-Step Derivation:**\n1. Calculate the feed velocity:\n$$v_f = 0.25\\text{ mm/rev} \\times 300\\text{ rev/min} = 75\\text{ mm/min}$$\n2. Calculate the drilling time (neglecting drill point approach/overtravel as no drill diameter or point angle is specified):\n$$t = \\frac{25\\text{ mm}}{75\\text{ mm/min}} = \\frac{1}{3}\\text{ min} = \\frac{1}{3} \\times 60\\text{ s} = 20\\text{ s}$$\n\n**Option Evaluation:**\n- Option A ($10\\text{ sec}$), Option C ($60\\text{ sec}$), and Option D ($100\\text{ sec}$) do not match $\\frac{25}{75}\\text{ min} = 20\\text{ s}$.\n- **Option B ($20\\text{ sec}$)** matches the derived time.\n\nTherefore, the correct answer is **Option B (20 sec)**.",
+        "images": []
+      }
+    },
+    "me:2002:q45": {
+      "question_uid": "me:2002:q45",
+      "legacy_uid": "pp:me:2002:q45",
+      "exam_uid": "me:2002:set1:main:q45",
+      "title": "GATE ME 2002 | Set 1 | Question: 45",
+      "section": "main",
+      "question_number": 45,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The properties of mercury at 300 K are: density = 13529 $kg/m^{3}$,  specific heat at constant pressure = 0.1393 kJ/kg-K,  dynamic viscosity = $0.1523\\times 10^{-2} N.s/m^{2}$\n and thermal conductivity =8.540 W/m-K. The Prandtl number of the mercury at 300 K is ",
+      "options": [
+        "0.0248",
+        "2.48",
+        "24.8",
+        "248"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-heat-transfer",
+          "subjectLabel": "Heat Transfer",
+          "subtopicSlug": "free-and-forced-convection",
+          "subtopicLabel": "Free and Forced Convection"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-heat-transfer",
+          "free-and-forced-convection"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Heat Transfer - Free and Forced Convection",
+        "markdown": "$$\\begin{aligned} \\rho &=13529 \\mathrm{kg} / \\mathrm{m}^{3} \\\\ c_{p} &=0.1393 \\mathrm{kJ} / \\mathrm{kgK} \\\\ &=139.3 \\mathrm{J} / \\mathrm{kgK} \\\\ \\mu &=0.1523 \\times 10^{-2} \\mathrm{Ns} / \\mathrm{m}^{2} \\\\ k_{f} &=8.540 \\mathrm{W} / \\mathrm{mK} \\end{aligned}$$\n\nPrandtl number,\n\n$$\\begin{aligned} P r &=\\frac{\\mu C_{p}}{k_{f}} \\\\ &=\\frac{0.1523 \\times 10^{-2} \\times 139.3}{8.540} \\\\ &=0.0248 \\end{aligned}$$\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "me:2002:q46": {
+      "question_uid": "me:2002:q46",
+      "legacy_uid": "pp:me:2002:q46",
+      "exam_uid": "me:2002:set1:main:q46",
+      "title": "GATE ME 2002 | Set 1 | Question: 46",
+      "section": "main",
+      "question_number": 46,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "What is the value of the view factor for two inclined flat hving common edge of equal width, and with an angle of 20 degrees?",
+      "options": [
+        "0.83",
+        "1.17",
+        "0.66",
+        "1.34"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-heat-transfer",
+          "subjectLabel": "Heat Transfer",
+          "subtopicSlug": "radiation",
+          "subtopicLabel": "Radiation"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-heat-transfer",
+          "radiation"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Heat Transfer - Radiation",
+        "markdown": "<img src=\"/question-images/me/2002/me-2002-a028bc11f8.webp\" />\n\nLet l be the length of both plates and assumed\n\nthat surrounding between two large plate be\n\nas surface 3.\n\n$$\\begin{aligned} A_{1} &=A_{2} \\\\ F_{11}+F_{12}+F_{13} &=0 \\; \\; \\; \\left(F_{11}=0\\right) \\\\ F_{21}+F_{22}+F_{23} &=1 \\; \\; \\; \\left(F_{22}=0\\right) \\\\ F_{31}+F_{32}+F_{33} &=1 \\; \\; \\; \\left(F_{33}=0\\right) \\\\ \\text{By symmetry }F_{31}&=F_{32} \\\\ 2 F_{31}&=2 F_{32}=1 \\\\ F_{31} &=F_{32}=0.5 \\\\ A_{1} F_{13} &=A_{3} F_{31} \\times \\l \\times w) \\times F_{13} \\\\&=\\left(2 l \\sin 10^{\\circ} \\times w\\right) \\times 0.5 \\\\ F_{13} &=\\sin 10^{\\circ} \\end{aligned}$$\n\nBy cosine law\n\n$$\\begin{aligned} b^{2} &=l^{2}+l^{2}-2 l^{2} \\cos 20^{\\circ} \\\\ \\Rightarrow \\quad b^{2} &=2 l^{2}\\left(1-\\cos 20^{\\circ}\\right) \\\\ &=2 l^{2} \\times 2 \\sin ^{2} 10^{\\circ} \\\\ &=4 l^{2} \\sin ^{2} 10^{\\circ} \\\\ b &=2 l \\sin 10^{\\circ} \\\\ F_{12} &=1-F_{13}=1-\\sin 10^{\\circ} \\end{aligned}$$\n\nBy symmetry\n\n$$\\begin{aligned} F_{12} &=F_{21}=1-\\sin 10^{\\circ} \\\\ &=0.826 \\end{aligned}$$\n\nAlternatively:\n\n$$\\begin{aligned} F_{12} &=F_{21}=1-\\sin \\frac{\\theta}{2} \\\\ &=1-\\sin \\left(\\frac{20^{\\circ}}{2}\\right)=0.826 \\end{aligned}$$\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "me:2002:q47": {
+      "question_uid": "me:2002:q47",
+      "legacy_uid": "pp:me:2002:q47",
+      "exam_uid": "me:2002:set1:main:q47",
+      "title": "GATE ME 2002 | Set 1 | Question: 47",
+      "section": "main",
+      "question_number": 47,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A Carnot cycle is having an efficiency of 0.75. If the temperature of the high temperature reservoir is 727 C, what is the temperature of low temperature reservoir? ",
+      "options": [
+        "23 C",
+        " -23 C ",
+        "0 C",
+        "250 C"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-thermodynamics",
+          "subjectLabel": "Thermodynamics",
+          "subtopicSlug": "second-law-carnot-cycle-and-entropy",
+          "subtopicLabel": "Second Law, Carnot Cycle and Entropy"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-thermodynamics",
+          "second-law-carnot-cycle-and-entropy"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Thermal Efficiency of a Carnot Cycle",
+        "markdown": "**Concept / Governing Principle:**\nThe thermal efficiency of a reversible Carnot heat engine operating between two thermal reservoirs depends solely on their absolute temperatures (in Kelvin).\n\n**Given Data:**\n- Carnot efficiency, $\\eta = 0.75$\n- High-temperature reservoir temperature, $t_H = 727^\\circ\\text{C}$\n\n**Method / Equations:**\n$$\\eta = 1 - \\frac{T_L}{T_H}$$\nwhere $T_H$ and $T_L$ are absolute temperatures in Kelvin ($T(\\text{K}) = t(^\\circ\\text{C}) + 273$).\n\n**Step-by-Step Derivation:**\n1. Convert $t_H$ to Kelvin:\n$$T_H = 727 + 273 = 1000\\text{ K}$$\n2. Solve for $T_L$:\n$$0.75 = 1 - \\frac{T_L}{1000\\text{ K}} \\implies \\frac{T_L}{1000\\text{ K}} = 0.25$$\n$$T_L = 0.25 \\times 1000\\text{ K} = 250\\text{ K}$$\n3. Convert $T_L$ back to degrees Celsius:\n$$t_L = 250 - 273 = -23^\\circ\\text{C}$$\n\n**Option Evaluation:**\n- Option A ($23^\\circ\\text{C}$) has the wrong sign.\n- **Option B ($-23^\\circ\\text{C}$)** matches the calculated sink temperature.\n- Option C ($0^\\circ\\text{C}$) and Option D ($250^\\circ\\text{C}$, which confuses $\\text{K}$ with $^\\circ\\text{C}$) are incorrect.\n\nTherefore, the correct answer is **Option B (-23 C)**.",
+        "images": []
+      }
+    },
+    "me:2002:q48": {
+      "question_uid": "me:2002:q48",
+      "legacy_uid": "pp:me:2002:q48",
+      "exam_uid": "me:2002:set1:main:q48",
+      "title": "GATE ME 2002 | Set 1 | Question: 48",
+      "section": "main",
+      "question_number": 48,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "An ideal air standard Otto cycle has a compression ratio of 8.5. If the ratio of the specific heats of air ($\\gamma$) is 1.4, what is the thermal efficiency (in percentage) of the Otto cycle? ",
+      "options": [
+        "57.5",
+        "45.7",
+        "52.5",
+        "95"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-thermodynamics",
+          "subjectLabel": "Thermodynamics",
+          "subtopicSlug": "ic-engine",
+          "subtopicLabel": "IC Engine"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-thermodynamics",
+          "ic-engine"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Thermodynamics - IC Engine",
+        "markdown": "$$\\begin{aligned} \\eta &=1-\\frac{1}{r^{\\gamma-1}}=1-\\frac{1}{(8.5)^{1.4-1}} \\\\ &=0.5751=57.51 \\% \\end{aligned}$$\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "me:2002:q49": {
+      "question_uid": "me:2002:q49",
+      "legacy_uid": "pp:me:2002:q49",
+      "exam_uid": "me:2002:set1:main:q49",
+      "title": "GATE ME 2002 | Set 1 | Question: 49",
+      "section": "main",
+      "question_number": 49,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "What is the speed of sound in Neon gas at a temperature of 500K (Gas constant of Neon is 0.4210 kJ/kg-K)? ",
+      "options": [
+        "492 m/s ",
+        " 460 m/s ",
+        "592 m/s ",
+        " 543 m/s "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-core",
+          "subjectLabel": "ME Core Engineering",
+          "subtopicSlug": "general",
+          "subtopicLabel": "ME Core Engineering"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-core",
+          "general"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Speed of Sound in a Monoatomic Ideal Gas",
+        "markdown": "### Concept / Governing Principle\nThe speed of sound $c$ in an ideal gas at absolute temperature $T$ is given by:\n$$c = \\sqrt{\\gamma R T}$$\nwhere $\\gamma = \\frac{C_p}{C_v}$ is the adiabatic index and $R$ is the specific gas constant.\n\n### Given Data\n- Gas: **Neon** (a monoatomic gas, so $\\gamma = \\frac{5}{3} \\approx 1.667$)\n- Specific gas constant: $R = 0.4210\\text{ kJ/(kg}\\cdot\\text{K)} = 421\\text{ J/(kg}\\cdot\\text{K)}$\n- Temperature: $T = 500\\text{ K}$\n\n### Step-by-Step Derivation\nSubstitute the values into the speed-of-sound formula:\n$$c = \\sqrt{\\frac{5}{3} \\times 421 \\times 500} = \\sqrt{350833.33} \\approx 592.3\\text{ m/s} \\approx 592\\text{ m/s}$$\n\n### Option Evaluation\n- **Option C ($592\\text{ m/s}$):** Matches the calculated speed for monoatomic neon ($\\gamma = 5/3$).\n- **Option D ($543\\text{ m/s}$):** Distractor obtained by erroneously using $\\gamma = 1.4$ (diatomic gas) instead of $5/3$.\n\nTherefore, the correct answer is **Option C (592 m/s)**.",
+        "images": []
+      }
+    },
+    "me:2002:q50": {
+      "question_uid": "me:2002:q50",
+      "legacy_uid": "pp:me:2002:q50",
+      "exam_uid": "me:2002:set1:main:q50",
+      "title": "GATE ME 2002 | Set 1 | Question: 50",
+      "section": "main",
+      "question_number": 50,
+      "solution_link": null,
+      "year": "gateme-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The efficiency of superheat Rankine cycle is higher than that of simple Rankine cycle because ",
+      "options": [
+        "the enthalpy of main steam is higher for superheat cycle ",
+        "the mean temperature of heat addition is higher for superheat cycle ",
+        "the temperature of steam in the condenser is high ",
+        "the quality of steam in the condenser is low "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "me",
+      "yearSetKey": "me-2002-s1",
+      "yearSetIdentity": "me:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "me-thermodynamics",
+          "subjectLabel": "Thermodynamics",
+          "subtopicSlug": "power-system",
+          "subtopicLabel": "Power System"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "me-thermodynamics",
+          "power-system"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Effect of Superheating on Rankine Cycle Efficiency",
+        "markdown": "**Concept / Governing Principle:**\nThe thermal efficiency of any internally reversible power cycle can be expressed in terms of the mean (entropy-averaged) temperature of heat addition $T_{m,\\text{add}}$ and the mean temperature of heat rejection $T_{m,\\text{rej}}$:\n$$\\eta_{\\text{th}} = 1 - \\frac{T_{m,\\text{rej}}}{T_{m,\\text{add}}}, \\qquad T_{m,\\text{add}} = \\frac{q_{\\text{in}}}{\\Delta s_{\\text{in}}}$$\n\n**Method / Analysis:**\n- In a simple Rankine cycle, heat addition ends at the saturated vapor state at boiler pressure, so $T_{m,\\text{add}}$ lies between the feedwater temperature and the boiler saturation temperature $T_{\\text{sat}}$.\n- In a superheat Rankine cycle, additional heat is supplied at constant boiler pressure at temperatures **above** $T_{\\text{sat}}$, raising the mean temperature of heat addition $T_{m,\\text{add}}$ while the condenser heat-rejection temperature $T_{m,\\text{rej}}$ remains unchanged.\n- Because $T_{m,\\text{add}}$ increases and $T_{m,\\text{rej}}$ is constant, $\\eta_{\\text{th}}$ increases.\n\n**Option Evaluation:**\n- Option A: Higher enthalpy of main steam increases work output per kg, but by itself does not explain why $\\eta_{\\text{th}} = w_{\\text{net}}/q_{\\text{in}}$ increases (since $q_{\\text{in}}$ also increases).\n- **Option B (the mean temperature of heat addition is higher for superheat cycle)**: Directly explains the thermodynamic increase in efficiency.\n- Option C: Condenser temperature is determined by cooling water/ambient conditions, not superheating, and a higher condenser temperature would lower efficiency.\n- Option D: Superheating actually *increases* (improves) steam quality at the turbine exhaust/condenser inlet.\n\nTherefore, the correct answer is **Option B (the mean temperature of heat addition is higher for superheat cycle)**.",
+        "images": []
+      }
+    }
+  }
+}
