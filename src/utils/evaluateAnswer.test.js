@@ -4447,6 +4447,24 @@ describe("evaluateAnswer", () => {
           expect(evaluateAnswer(mtaRec, "A")).toEqual({ status: "marks_to_all", correct: true });
           expect(evaluateAnswer(mtaRec, "C")).toEqual({ status: "marks_to_all", correct: true });
         });
+
+        test("evaluates December 9 question audit patches (ec:2014:q8 NAT, ec:2014:q6-s2 MCQ, go:1326 MCQ)", () => {
+          // ec:2014:q8 converted from malformed 1-option MCQ to NAT = 8
+          const ecQ8 = { type: "NAT", answer: "8", tolerance: null };
+          expect(evaluateAnswer(ecQ8, "8")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(ecQ8, "8.0")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(ecQ8, "7")).toEqual({ status: "evaluated", correct: false });
+
+          // ec:2014:q6-s2 MCQ = D
+          const ecQ6 = { type: "MCQ", answer: "D", tolerance: null };
+          expect(evaluateAnswer(ecQ6, "D")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(ecQ6, "B")).toEqual({ status: "evaluated", correct: false });
+
+          // go:1326 MCQ = C
+          const go1326 = { type: "MCQ", answer: "C", tolerance: null };
+          expect(evaluateAnswer(go1326, "C")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(go1326, "D")).toEqual({ status: "evaluated", correct: false });
+        });
       });
     });
   });
