@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:27.272Z",
+  "generatedAt": "2026-12-15T11:02:04.392Z",
   "shardKey": "me-2005-s1",
   "yearSetKey": "me-2005-s1",
   "yearSetIdentity": "me:2005:set-1",
@@ -1347,8 +1347,7 @@
       },
       "detailed_solution": {
         "concept": "Operation Process Chart Symbols (Work Study)",
-        "markdown": "### Concept / Governing Principle\nAn Operation Process Chart (Outline Process Chart) gives a chronological sequence of all operations and inspections performed on components and sub-assemblies in a manufacturing process using standard ASME symbols.\n\n### Step-by-Step Analysis\nThe five standard ASME process chart symbols are:\n- **Circle ($O$)**: **Operation** — represents any step that intentionally changes the physical or chemical characteristics of an item, including **assembly** or disassembly.\n- **Square ($\\square$)**: **Inspection** — represents checking for quality or quantity.\n- **Arrow ($\\rightarrow$)**: **Transportation** — represents movement of material.\n- **D-shape ($D$)**: **Delay** — represents temporary waiting.\n- **Inverted triangle ($\\nabla$)**: **Storage** — represents controlled retention.\n\nSince an Operation Process Chart records only operations and inspections, an **assembly activity** is an operation and is represented by a circle (**O**).\n\n### Option Evaluation\n- Option A ($\\square$) represents Inspection.\n- Option C ($D$) represents Delay.\n- Option D (**O**) represents Operation/Assembly.\n\nTherefore, the correct answer is **Option D (O)**.",
-        "images": []
+        "markdown": "### Concept / Governing Principle\nAn Operation Process Chart (Outline Process Chart) gives a chronological sequence of all operations and inspections performed on components and sub-assemblies in a manufacturing process using standard ASME symbols.\n\n### Step-by-Step Analysis\nThe five standard ASME process chart symbols are:\n- **Circle ($O$)**: **Operation** — represents any step that intentionally changes the physical or chemical characteristics of an item, including **assembly** or disassembly.\n- **Square ($\\square$)**: **Inspection** — represents checking for quality or quantity.\n- **Arrow ($\\rightarrow$)**: **Transportation** — represents movement of material.\n- **D-shape ($D$)**: **Delay** — represents temporary waiting.\n- **Inverted triangle ($\\nabla$)**: **Storage** — represents controlled retention.\n\nSince an Operation Process Chart records only operations and inspections, an **assembly activity** is an operation and is represented by a circle (**O**).\n\n### Option Evaluation\n- Option A ($\\square$) represents Inspection.\n- Option C ($D$) represents Delay.\n- Option D (**O**) represents Operation/Assembly.\n\nTherefore, the correct answer is **Option D (O)**."
       }
     },
     "me:2005:q29": {
@@ -3234,7 +3233,7 @@
       "year": "gateme-2005-set1",
       "type": "MCQ",
       "marks": 1,
-      "question": "A 600 mm x 300 mm flat surface of a plate is to be finish machined on a shaper. The plate has been fixed with the 600 mm side along the tool travel direction. If the tool over-travel at each end of the plate is 20 mm, average cutting speed is 8 m/min, feed rate is 0.3 mm/stroke and the ratio of return time to cutting time of the tool is 1:2, the time required for machining will be ",
+      "question": "A 600 mm x 30 mm flat surface of a plate is to be finish machined on a shaper. The plate has been fixed with the 600 mm side along the tool travel direction. If the tool over-travel at each end of the plate is 20 mm, average cutting speed is 8 m/min, feed rate is 0.3 mm/stroke and the ratio of return time to cutting time of the tool is 1:2, the time required for machining will be ",
       "options": [
         "8 minutes",
         "12 minutes",
@@ -3268,7 +3267,7 @@
       },
       "detailed_solution": {
         "concept": "Manufacturing Engineering - Machining and Machine Tool Operation",
-        "markdown": "Length travellent in forward stroke\n\n$$\\begin{aligned} &=600+20+20 \\\\ &=640 \\mathrm{mm} \\\\ \\text { Total strokes }&=\\frac{30}{0.3}=100\\\\ \\text{Total trand} &=640 \\times 100 \\\\ &=64000 \\mathrm{mm}=64 \\mathrm{m} \\end{aligned}$$\n\n$$\\begin{array}{l} \\text { Time of strokes }=\\frac{64}{8}=8 \\text { minutes } \\\\ \\text { Return time }=\\frac{\\text { cutting time }}{2}=\\frac{8}{2}=4 \\mathrm{min} \\end{array}$$\n\nNumber of strokes required\n\n$$\\begin{aligned} &=\\frac{\\text { Thickness of flat plate }}{\\text { feed rate / stroke }} \\\\ &=\\frac{30}{0.3}=100 \\text { strokes } \\\\ \\text { Total time } &=8+4 \\min =12 \\min \\end{aligned}$$\n\nTherefore, the correct answer is **B**."
+        "markdown": "Length travelled in one forward (cutting) stroke $=600+20+20=640$ mm (the 600 mm side lies along tool travel, with 20 mm over-travel at each end).\n\nNumber of cutting strokes $=\\dfrac{\\text{width of surface across the feed direction}}{\\text{feed per stroke}}=\\dfrac{30}{0.3}=100$.\n\nTotal cutting distance $=640 \\times 100 = 64000$ mm $=64$ m.\n\nCutting time $=\\dfrac{64}{8}=8$ min at the average cutting speed of 8 m/min.\n\nReturn time $=\\dfrac{\\text{cutting time}}{2}=\\dfrac{8}{2}=4$ min, since return time : cutting time $=1:2$.\n\nTotal time $=8+4=12$ min.\n\nTherefore, the correct answer is **B**."
       }
     },
     "me:2005:q69": {
@@ -3313,8 +3312,7 @@
       },
       "detailed_solution": {
         "concept": "CNC / NC Circular Interpolation G-Code Programming",
-        "markdown": "### Concept / Governing Principle\nIn NC/CNC part programming (ISO 6983):\n- `G01`: Linear interpolation.\n- `G02`: Circular interpolation in the **clockwise (CW)** direction.\n- `G03`: Circular interpolation in the **counter-clockwise (CCW)** direction.\n\n### Given Data\n- Start point: $P_1 = (5, 5)$\n- End point: $P_2 = (10, 10)$\n- Center of circular arc: $C = (10, 5)$\n\n### Step-by-Step Derivation\n1. Determine the radius vectors from the center $C(10, 5)$:\n   - To start point $P_1(5, 5)$: $\\vec{CP_1} = (5 - 10, 5 - 5) = (-5, 0)$, which has radius $R = 5$ and lies at $\\theta_1 = 180^\\circ$ (negative $x$-direction from $C$).\n   - To end point $P_2(10, 10)$: $\\vec{CP_2} = (10 - 10, 10 - 5) = (0, 5)$, which has radius $R = 5$ and lies at $\\theta_2 = 90^\\circ$ (positive $y$-direction from $C$).\n2. Determine the direction of motion:\n   - Moving from $\\theta_1 = 180^\\circ$ to $\\theta_2 = 90^\\circ$ around center $C$ is a rotation of $90^\\circ$ in the **clockwise** direction.\n   - Therefore, the preparatory function required is **`G02`**.\n3. Match the command format:\n   - Using the format `N010 G02 X_start Y_start X_end Y_end R<radius>`, substituting $P_1(5,5)$, $P_2(10,10)$, and $R = 5$ gives:\n     `N010 G02 X5 Y5 X10 Y10 R5`\n\n### Option Evaluation\nOption D correctly specifies clockwise circular interpolation (`G02`), start point `(5,5)`, end point `(10,10)`, and radius `R5`.\n\nTherefore, the correct answer is **Option D (N010 G02 X5 Y5 X10 Y10 R5)**.",
-        "images": []
+        "markdown": "### Concept / Governing Principle\nIn NC/CNC part programming (ISO 6983):\n- `G01`: Linear interpolation.\n- `G02`: Circular interpolation in the **clockwise (CW)** direction.\n- `G03`: Circular interpolation in the **counter-clockwise (CCW)** direction.\n\n### Given Data\n- Start point: $P_1 = (5, 5)$\n- End point: $P_2 = (10, 10)$\n- Center of circular arc: $C = (10, 5)$\n\n### Step-by-Step Derivation\n1. Determine the radius vectors from the center $C(10, 5)$:\n   - To start point $P_1(5, 5)$: $\\vec{CP_1} = (5 - 10, 5 - 5) = (-5, 0)$, which has radius $R = 5$ and lies at $\\theta_1 = 180^\\circ$ (negative $x$-direction from $C$).\n   - To end point $P_2(10, 10)$: $\\vec{CP_2} = (10 - 10, 10 - 5) = (0, 5)$, which has radius $R = 5$ and lies at $\\theta_2 = 90^\\circ$ (positive $y$-direction from $C$).\n2. Determine the direction of motion:\n   - Moving from $\\theta_1 = 180^\\circ$ to $\\theta_2 = 90^\\circ$ around center $C$ is a rotation of $90^\\circ$ in the **clockwise** direction.\n   - Therefore, the preparatory function required is **`G02`**.\n3. Match the command format:\n   - Using the format `N010 G02 X_start Y_start X_end Y_end R<radius>`, substituting $P_1(5,5)$, $P_2(10,10)$, and $R = 5$ gives:\n     `N010 G02 X5 Y5 X10 Y10 R5`\n\n### Option Evaluation\nOption D correctly specifies clockwise circular interpolation (`G02`), start point `(5,5)`, end point `(10,10)`, and radius `R5`.\n\nTherefore, the correct answer is **Option D (N010 G02 X5 Y5 X10 Y10 R5)**."
       }
     },
     "me:2005:q70": {

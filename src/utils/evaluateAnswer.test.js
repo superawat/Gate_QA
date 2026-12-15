@@ -3847,6 +3847,58 @@ describe("evaluateAnswer", () => {
         expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: false });
         expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
       });
+
+      test("evaluates go:1050 (GATE CSE 2004 Q54) as MCQ Option B (Ethernet backoff probability 0.625)", () => {
+        const record = {
+          type: "MCQ",
+          answer: "B",
+          tolerance: null,
+        };
+        expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: true });
+        expect(evaluateAnswer(record, "b")).toEqual({ status: "evaluated", correct: true });
+        expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: false });
+        expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
+        expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: false });
+      });
+
+      test("evaluates go:357410 (GATE CSE 2021 Set 1 Q41) as MSQ Option B only (root articulation criterion)", () => {
+        const record = {
+          type: "MSQ",
+          answer: ["B"],
+          tolerance: null,
+        };
+        expect(evaluateAnswer(record, ["B"])).toEqual({ status: "evaluated", correct: true });
+        expect(evaluateAnswer(record, ["B", "D"])).toEqual({ status: "evaluated", correct: false });
+        expect(evaluateAnswer(record, ["A"])).toEqual({ status: "evaluated", correct: false });
+        expect(evaluateAnswer(record, ["C"])).toEqual({ status: "evaluated", correct: false });
+        expect(evaluateAnswer(record, ["D"])).toEqual({ status: "evaluated", correct: false });
+      });
+
+      test("evaluates me:2005:q68 (GATE ME 2005 Q68) as MCQ Option B (shaper time 12 minutes)", () => {
+        const record = {
+          type: "MCQ",
+          answer: "B",
+          tolerance: null,
+        };
+        expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: true });
+        expect(evaluateAnswer(record, "b")).toEqual({ status: "evaluated", correct: true });
+        expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: false });
+        expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
+        expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: false });
+      });
+
+      test("evaluates ec:2001:q40 (GATE EC 2001 Q40) as MCQ Option C (G2 and H from signal-flow graph)", () => {
+        const record = {
+          type: "MCQ",
+          answer: "C",
+          tolerance: null,
+        };
+        expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: true });
+        expect(evaluateAnswer(record, "c")).toEqual({ status: "evaluated", correct: true });
+        expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: false });
+        expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: false });
+        expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: false });
+      });
       test("evaluates go:426482 (GATE Civil 2024 Set 1 GA Q10) as MCQ Option B (Distance ratio 382)", () => {
         const record = {
           type: "MCQ",

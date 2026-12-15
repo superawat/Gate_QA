@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-05T18:35:12.883Z",
+  "generatedAt": "2026-12-15T11:02:18.286Z",
   "shardKey": "it-2004-s0",
   "yearSetKey": "it-2004-s0",
   "yearSetIdentity": "it:2004:set-0",
@@ -1517,7 +1517,7 @@
       "title": "GATE IT 2004 | Question: 40",
       "year": 2004,
       "link": "https://gateoverflow.in/3683/gate-it-2004-question-40",
-      "question": "<p>Let $M = (K, Σ, Г, Δ, s, F)$ be a pushdown automaton, where</p>\n<p>$K = (s, f), F = \\{f\\}, \\Sigma = \\{a, b\\}, Г = \\{a\\}$ and<br/>\n$Δ = \\{((s, a, \\epsilon), (s, a)), ((s, b, \\epsilon), (s, a)), (( s, a, a), (f, \\epsilon)), ((f, a, a), (f, \\epsilon)), ((f, b, a), (f, \\epsilon))\\}$.</p>\n<p>Which one of the following strings is not a member of $L(M)$?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$aaa$</li>\n<li>$aabab$</li>\n<li>$baaba$</li>\n<li>$bab$</li>\n</ol>",
+      "question": "<p>Let $M = (K, Σ, Г, Δ, s, F)$ be a pushdown automaton, where</p>\n<p>$K = (s, f), F = \\{f\\}, \\Sigma = \\{a, b\\}, Г = \\{a\\}$ and<br/>\n$Δ = \\{((s, a, \\epsilon), (s, a)), ((s, b, \\epsilon), (s, a)), (( s, a, a), (f, \\epsilon)), ((f, a, a), (f, \\epsilon)), ((f, b, a), (f, \\epsilon))\\}$.</p>\n<p>$M$ accepts a string by <b>final state</b>: the whole input is read and the machine ends in state $f \\in F$ (the stack need not be empty).</p>\n<p>Which one of the following strings is not a member of $L(M)$?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$aaa$</li>\n<li>$aabab$</li>\n<li>$baaba$</li>\n<li>$bab$</li>\n</ol>",
       "tags": [
         "gateit-2004",
         "theory-of-computation",
@@ -1529,9 +1529,9 @@
       "answer_uid": "v2:10.14.12",
       "answer_meta": {
         "type": "MCQ",
-        "answer": "C",
+        "answer": "D",
         "tolerance": null,
-        "source": "question_uid"
+        "source": "manual_patch"
       },
       "paper_scope": "official_it",
       "source_branch": "IT",
@@ -1539,7 +1539,8 @@
       "source_session": null,
       "branch": "IT",
       "paper": "IT",
-      "answer": "C",
+      "answer": "D",
+      "type": "MCQ",
       "track": "cse",
       "yearSetKey": "it-2004-s0",
       "yearSetIdentity": "it:2004:set-0",
@@ -1553,7 +1554,6 @@
         "secondary": [],
         "conceptTags": []
       },
-      "type": "MCQ",
       "detailed_solution": {
         "concept": "Theory of Computation - Pushdown Automata",
         "markdown": "- **Concept / Theoretical Foundation**:\n  - We analyze Pushdown Automaton $M = (K, \\Sigma, \\Gamma, \\Delta, s, F)$ where:\n    - Set of states: $K = \\{s, f\\}$, with start state $s$ and final (accepting) state set $F = \\{f\\}$.\n    - Input alphabet: $\\Sigma = \\{a, b\\}$, Stack alphabet: $\\Gamma = \\{a\\}$.\n    - Transition set $\\Delta$:\n      1. $((s, a, \\epsilon), (s, a))$: In state $s$, on reading input symbol $a$, push $a$ onto stack, remain in state $s$.\n      2. $((s, b, \\epsilon), (s, a))$: In state $s$, on reading input symbol $b$, push $a$ onto stack, remain in state $s$.\n      3. $((s, a, a), (f, \\epsilon))$: In state $s$, on reading input symbol $a$ with stack top $a$, pop $a$ from stack and transition to state $f$.\n      4. $((f, a, a), (f, \\epsilon))$: In state $f$, on reading input symbol $a$ with stack top $a$, pop $a$ from stack, remain in state $f$.\n      5. $((f, b, a), (f, \\epsilon))$: In state $f$, on reading input symbol $b$ with stack top $a$, pop $a$ from stack, remain in state $f$.\n\n- **Language Acceptance Criterion & Operational Rules**:\n  1. The automaton accepts by **final state**: a string $w$ is accepted if there exists a valid sequence of transitions processing $w$ completely and terminating in state $f \\in F$.\n  2. While in state $s$, reading any input symbol ($a$ or $b$) pushes $a$ onto the stack.\n  3. The **only** way to reach the final state $f$ from state $s$ is via Transition 3: $((s, a, a), (f, \\epsilon))$. This requires:\n     - The current input symbol must be **'a'**.\n     - The stack must **not be empty** and its top symbol must be **'a'**.\n     - It **pops** this 'a' from the stack upon entering state $f$.\n  4. Once in state $f$, every subsequent input symbol ($a$ or $b$) must pop one 'a' from the stack. If the stack is empty while in state $f$ and input symbols remain, the automaton cannot make any further moves and gets stuck.\n\n- **Option-by-Option Trace**:\n  - **Option A (\"aaa\")**:\n    - Symbol 1 ('a'): In state $s$, apply Rule 1 $\\implies$ pushes $a$. Configuration: $(s, \\text{stack}=[a])$.\n    - Symbol 2 ('a'): In state $s$, apply Rule 1 $\\implies$ pushes $a$. Configuration: $(s, \\text{stack}=[a, a])$.\n    - Symbol 3 ('a'): In state $s$, apply Rule 3 $\\implies$ pops $a$, transitions to state $f$. Configuration: $(f, \\text{stack}=[a])$.\n    - Input is fully consumed, and machine is in final state $f \\in F$. **Accepted ($aaa \\in L(M)$)**.\n\n  - **Option B (\"aabab\")**:\n    - Symbol 1 ('a'): In state $s$, apply Rule 1 $\\implies$ pushes $a$. Stack: $[a]$.\n    - Symbol 2 ('a'): In state $s$, apply Rule 1 $\\implies$ pushes $a$. Stack: $[a, a]$.\n    - Symbol 3 ('b'): In state $s$, apply Rule 2 $\\implies$ pushes $a$. Stack: $[a, a, a]$.\n    - Symbol 4 ('a'): In state $s$, apply Rule 3 $\\implies$ pops $a$, transitions to $f$. Stack: $[a, a]$, State: $f$.\n    - Symbol 5 ('b'): In state $f$, apply Rule 5 $\\implies$ pops $a$. Stack: $[a]$, State: $f$.\n    - Input is fully consumed, terminating in final state $f \\in F$. **Accepted ($aabab \\in L(M)$)**.\n\n  - **Option C (\"baaba\")**:\n    - Symbol 1 ('b'): In state $s$, apply Rule 2 $\\implies$ pushes $a$. Stack: $[a]$.\n    - Symbol 2 ('a'): In state $s$, apply Rule 1 $\\implies$ pushes $a$. Stack: $[a, a]$.\n    - Symbol 3 ('a'): In state $s$, apply Rule 1 $\\implies$ pushes $a$. Stack: $[a, a, a]$.\n    - Symbol 4 ('b'): In state $s$, apply Rule 2 $\\implies$ pushes $a$. Stack: $[a, a, a, a]$.\n    - Symbol 5 ('a'): In state $s$, apply Rule 3 $\\implies$ pops $a$, transitions to $f$. Stack: $[a, a, a]$, State: $f$.\n    - Input is fully consumed, terminating in final state $f \\in F$. **Accepted ($baaba \\in L(M)$)**.\n\n  - **Option D (\"bab\")**:\n    - Symbol 1 ('b'): In state $s$, stack is empty $\\epsilon$. Only Rule 2 can be applied $\\implies$ pushes $a$. State: $s$, Stack: $[a]$.\n    - Symbol 2 ('a'): We are in state $s$ with stack $[a]$. Two possible non-deterministic branches:\n      - *Branch 1 (Stay in $s$)*: Apply Rule 1 $\\implies$ pushes $a$. State: $s$, Stack: $[a, a]$. Then for Symbol 3 ('b'), only Rule 2 applies $\\implies$ pushes $a$. State: $s$, Stack: $[a, a, a]$. All input is consumed, but the automaton is in state $s \\notin F$. **Rejected**.\n      - *Branch 2 (Transition to $f$)*: Apply Rule 3 $((s, a, a), (f, \\epsilon)) \\implies$ pops $a$ and transitions to state $f$. The stack is now **empty** $\\epsilon$, and state is $f$. Next, for Symbol 3 ('b') in state $f$, both Rule 4 and Rule 5 require popping 'a' from the stack. Because the stack is empty, no transition is defined. The automaton hangs/crashes without reading 'b'. **Rejected**.\n    - No execution path exists that completely processes the string \"bab\" and ends in state $f$.\n    - Therefore, **\"bab\" is NOT a member of $L(M)$**.\n\nTherefore, the correct answer is **Option D (bab)**.",

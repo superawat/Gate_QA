@@ -2416,8 +2416,8 @@
         "conceptTags": []
       },
       "detailed_solution": {
-        "concept": "Computer Networks - Token Ring vs Ethernet Channel Utilization",
-        "markdown": "- **Performance Characteristics**:\n  - Ethernet (CSMA/CD) performs exceptionally well under light load with low delay, but degrades under heavy load due to frequent packet collisions.\n  - Token Ring is collision-free (token controlled), providing bounded latency and higher channel efficiency under heavy load.\n\nTherefore, the correct answer is **Option B**.",
+        "concept": "computer-networks: ethernet-binary-exponential-backoff-probability",
+        "markdown": "### Binary Exponential Backoff (CSMA/CD)\n\nAfter a frame suffers its $k$-th collision, the station picks its backoff slot uniformly at random from $\\{0, 1, \\ldots, 2^{k}-1\\}$ (a window of $2^{k}$ slots).\n\n- **First collision:** both $A$ and $B$ are on their first collision, so each picks uniformly from $\\{0, 1\\}$. $A$ wins this race.\n- **Second collision:** $A$ now has a fresh frame, so this is its first collision and it again picks uniformly from $\\{0, 1\\}$. $B$ is still retrying its pending frame, so this is its second collision and its window has doubled: it picks uniformly from $\\{0, 1, 2, 3\\}$.\n\n$A$ wins the second race iff its chosen slot is strictly smaller than $B$'s (equal slots collide again):\n\n$$P(\\text{$A$ wins}) = P(A=0)P(B>0) + P(A=1)P(B>1) = \\frac{1}{2}\\cdot\\frac{3}{4} + \\frac{1}{2}\\cdot\\frac{1}{2} = \\frac{3}{8} + \\frac{2}{8} = \\frac{5}{8} = 0.625$$\n\nTherefore, the correct answer is **Option B**.",
         "images": []
       }
     },

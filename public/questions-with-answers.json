@@ -92906,7 +92906,7 @@
     "title": "GATE IT 2004 | Question: 40",
     "year": 2004,
     "link": "https://gateoverflow.in/3683/gate-it-2004-question-40",
-    "question": "<p>Let $M = (K, Σ, Г, Δ, s, F)$ be a pushdown automaton, where</p>\n<p>$K = (s, f), F = \\{f\\}, \\Sigma = \\{a, b\\}, Г = \\{a\\}$ and<br/>\n$Δ = \\{((s, a, \\epsilon), (s, a)), ((s, b, \\epsilon), (s, a)), (( s, a, a), (f, \\epsilon)), ((f, a, a), (f, \\epsilon)), ((f, b, a), (f, \\epsilon))\\}$.</p>\n<p>Which one of the following strings is not a member of $L(M)$?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$aaa$</li>\n<li>$aabab$</li>\n<li>$baaba$</li>\n<li>$bab$</li>\n</ol>",
+    "question": "<p>Let $M = (K, Σ, Г, Δ, s, F)$ be a pushdown automaton, where</p>\n<p>$K = (s, f), F = \\{f\\}, \\Sigma = \\{a, b\\}, Г = \\{a\\}$ and<br/>\n$Δ = \\{((s, a, \\epsilon), (s, a)), ((s, b, \\epsilon), (s, a)), (( s, a, a), (f, \\epsilon)), ((f, a, a), (f, \\epsilon)), ((f, b, a), (f, \\epsilon))\\}$.</p>\n<p>$M$ accepts a string by <b>final state</b>: the whole input is read and the machine ends in state $f \\in F$ (the stack need not be empty).</p>\n<p>Which one of the following strings is not a member of $L(M)$?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$aaa$</li>\n<li>$aabab$</li>\n<li>$baaba$</li>\n<li>$bab$</li>\n</ol>",
     "tags": [
       "gateit-2004",
       "theory-of-computation",
@@ -92918,9 +92918,9 @@
     "answer_uid": "v2:10.14.12",
     "answer_meta": {
       "type": "MCQ",
-      "answer": "C",
+      "answer": "D",
       "tolerance": null,
-      "source": "question_uid"
+      "source": "manual_patch"
     },
     "paper_scope": "official_it",
     "source_branch": "IT",
@@ -92928,7 +92928,8 @@
     "source_session": null,
     "branch": "IT",
     "paper": "IT",
-    "answer": "C"
+    "answer": "D",
+    "type": "MCQ"
   },
   {
     "title": "GATE IT 2004 | Question: 41",

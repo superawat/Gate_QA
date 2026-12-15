@@ -290,7 +290,63 @@ $$T_{\text{total}} = (N + 1) T_t = (1000 + 1) \times 0.008\text{ s} = 8.000\text
 
 Therefore, the correct answer is **Option B ($8.008$)**.`;
 
+const GO1050_SOLUTION = String.raw`### Binary Exponential Backoff (CSMA/CD)
+
+After a frame suffers its $k$-th collision, the station picks its backoff slot uniformly at random from $\{0, 1, \ldots, 2^{k}-1\}$ (a window of $2^{k}$ slots).
+
+- **First collision:** both $A$ and $B$ are on their first collision, so each picks uniformly from $\{0, 1\}$. $A$ wins this race.
+- **Second collision:** $A$ now has a fresh frame, so this is its first collision and it again picks uniformly from $\{0, 1\}$. $B$ is still retrying its pending frame, so this is its second collision and its window has doubled: it picks uniformly from $\{0, 1, 2, 3\}$.
+
+$A$ wins the second race iff its chosen slot is strictly smaller than $B$'s (equal slots collide again):
+
+$$P(\text{$A$ wins}) = P(A=0)P(B>0) + P(A=1)P(B>1) = \frac{1}{2}\cdot\frac{3}{4} + \frac{1}{2}\cdot\frac{1}{2} = \frac{3}{8} + \frac{2}{8} = \frac{5}{8} = 0.625$$
+
+Therefore, the correct answer is **Option B**.`;
+
+const GO357410_SOLUTION = String.raw`Checking each statement:
+
+- **Option A ("Root of $T$ can never be an articulation point") --- FALSE:** a root with two or more DFS children is an articulation point, because in an undirected DFS there are no cross edges, so its child subtrees meet only at the root.
+- **Option B ("Root is an articulation point iff it has 2 or more children") --- TRUE:** with $\ge 2$ children, removing the root separates the child subtrees; with exactly one child, removing the root leaves that single subtree connected.
+- **Option C ("A leaf of $T$ can be an articulation point") --- FALSE:** removing a leaf of $T$ leaves $T$ minus that leaf connected, so $G$ minus that leaf is still connected.
+- **Option D ("all $x$ to $y$ paths pass through $u$") --- FALSE:** $u$ may be an articulation point because of one child subtree, while another descendant $y$ still connects to an ancestor $x$ above $u$ through a back edge. Counterexample: root $r$ with child $u$; $u$ has DFS children $c_1$ and $c_2$; some descendant $d$ of $c_1$ has a back edge $(d, r)$ in $G$, but $c_2$'s subtree has no back edge above $u$, so removing $u$ disconnects $c_2$'s subtree and $u$ is an articulation point. Taking $x = r$ (ancestor of $u$) and $y = d$ (descendant of $u$), the edge $(r, d)$ is an $x$-to-$y$ path avoiding $u$. (The claim only holds when $y$ lies in the specific child subtree whose separation makes $u$ an articulation point.)
+
+Hence only **Option B** is correct.`;
+
+const ME2005_Q68_SOLUTION = String.raw`Length travelled in one forward (cutting) stroke $=600+20+20=640$ mm (the 600 mm side lies along tool travel, with 20 mm over-travel at each end).
+
+Number of cutting strokes $=\dfrac{\text{width of surface across the feed direction}}{\text{feed per stroke}}=\dfrac{30}{0.3}=100$.
+
+Total cutting distance $=640 \times 100 = 64000$ mm $=64$ m.
+
+Cutting time $=\dfrac{64}{8}=8$ min at the average cutting speed of 8 m/min.
+
+Return time $=\dfrac{\text{cutting time}}{2}=\dfrac{8}{2}=4$ min, since return time : cutting time $=1:2$.
+
+Total time $=8+4=12$ min.
+
+Therefore, the correct answer is **B**.`;
+
 export const AUTHENTIC_PATCHES = {
+  "go:1050": {
+    concept: "computer-networks: ethernet-binary-exponential-backoff-probability",
+    markdown: GO1050_SOLUTION,
+    images: [],
+  },
+  "go:357410": {
+    concept: "data-structures: articulation-points-in-dfs-tree",
+    markdown: GO357410_SOLUTION,
+    images: [],
+  },
+  "me:2005:q68": {
+    concept: "Manufacturing Engineering - Machining and Machine Tool Operation",
+    markdown: ME2005_Q68_SOLUTION,
+    images: [],
+  },
+  "pp:me:2005:q68": {
+    concept: "Manufacturing Engineering - Machining and Machine Tool Operation",
+    markdown: ME2005_Q68_SOLUTION,
+    images: [],
+  },
   "go:1019": {
     concept: "computer-networks: asynchronous-serial-transmission-baud-rate",
     markdown: GO1019_SOLUTION,
