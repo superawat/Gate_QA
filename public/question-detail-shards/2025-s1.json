@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T08:33:21.642Z",
+  "generatedAt": "2026-12-16T11:03:05.071Z",
   "shardKey": "2025-s1",
   "yearSetKey": "2025-s1",
   "yearSetIdentity": "cse:2025:set-1",
@@ -3350,7 +3350,7 @@
       "title": "GATE CSE 2025 | Set 1 | Question: 51",
       "year": "gatecse-2025-set1",
       "link": "https://gateoverflow.in/460029/gate-cse-2025-set-1-question-51",
-      "question": "<div class=\"qa-q-view-content\">\n<a name=\"460029\"></a><div itemprop=\"text\"><p> </p><pre class=\"prettyprint linenums lang-c_cpp\" data-pbcklang=\"c_cpp\" data-pbcktabsize=\"4\">#include &lt;stdio.h&gt;\nint foo(int S,int size) {\n    if(size == 0) return 0;\n    if(size == 1) return 1;\n    if(S[0] != S[1]) return 1+foo(S+1,size-1);\n    return foo(S+1,size-1);\n}\nint main() {\n    int A={0,1,2,2,2,0,0,1,1};\n    printf(\"%d\",foo(A,9));\n    return 0;\n}</pre><p>The value printed by the given $C$ program is ___________. (Answer in integer)</p></div>\n</div>",
+      "question": "<div class=\"qa-q-view-content\">\n<a name=\"460029\"></a><div itemprop=\"text\"><p> </p><pre class=\"prettyprint linenums lang-c_cpp\" data-pbcklang=\"c_cpp\" data-pbcktabsize=\"4\">#include &lt;stdio.h&gt;\nint foo(int S[],int size) {\n    if(size == 0) return 0;\n    if(size == 1) return 1;\n    if(S[0] != S[1]) return 1+foo(S+1,size-1);\n    return foo(S+1,size-1);\n}\nint main() {\n    int A[]={0,1,2,2,2,0,0,1,1};\n    printf(\"%d\",foo(A,9));\n    return 0;\n}</pre><p>The value printed by the given $C$ program is ___________. (Answer in integer)</p></div>\n</div>",
       "tags": [
         "programming-in-c",
         "recursion",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:38.210Z",
+  "generatedAt": "2026-12-16T10:39:12.696Z",
   "shardKey": "it-2006-s0",
   "yearSetKey": "it-2006-s0",
   "yearSetIdentity": "it:2006:set-0",
@@ -2087,7 +2087,7 @@
       "title": "GATE IT 2006 | Question: 49",
       "year": 2006,
       "link": "https://gateoverflow.in/3592/gate-it-2006-question-49",
-      "question": "<p>Which one of the choices given below would be printed when the following program is executed ?</p>\n<pre class=\"prettyprint lang-c_cpp\">#include &lt;stdio.h&gt;\nstruct test {\n               int i;\n               char *c;\n}st = {5, \"become\", 4, \"better\", 6, \"jungle\", 8, \"ancestor\", 7, \"brother\"};\nmain \n{ \n    struct test *p = st;\n    p += 1;\n    ++p -&gt; c;\n    printf(\"%s,\", p++ -&gt; c);\n    printf(\"%c,\", *++p -&gt; c);\n    printf(\"%d,\", p[0].i);\n    printf(\"%s \\n\", p -&gt; c);\n}</pre>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$\\text{jungle, n, 8, nclastor}$</li>\n<li>$\\text{etter, u, 6, ungle}$</li>\n<li>$\\text{cetter, k, 6, jungle}$</li>\n<li>$\\text{etter, u, 8, ncestor}$</li>\n</ol>",
+      "question": "<p>Which one of the choices given below would be printed when the following program is executed ?</p>\n<pre class=\"prettyprint lang-c_cpp\">#include &lt;stdio.h&gt;\nstruct test {\n               int i;\n               char *c;\n}st[] = {5, \"become\", 4, \"better\", 6, \"jungle\", 8, \"ancestor\", 7, \"brother\"};\nmain \n{ \n    struct test *p = st;\n    p += 1;\n    ++p -&gt; c;\n    printf(\"%s,\", p++ -&gt; c);\n    printf(\"%c,\", *++p -&gt; c);\n    printf(\"%d,\", p[0].i);\n    printf(\"%s \\n\", p -&gt; c);\n}</pre>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$\\text{jungle, n, 8, nclastor}$</li>\n<li>$\\text{etter, u, 6, ungle}$</li>\n<li>$\\text{cetter, k, 6, jungle}$</li>\n<li>$\\text{etter, u, 8, ncestor}$</li>\n</ol>",
       "tags": [
         "gateit-2006",
         "programming",

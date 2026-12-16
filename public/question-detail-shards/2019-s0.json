@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T12:38:14.453Z",
+  "generatedAt": "2026-12-16T11:03:05.071Z",
   "shardKey": "2019-s0",
   "yearSetKey": "2019-s0",
   "yearSetIdentity": "cse:2019:set-0",
@@ -1536,7 +1536,7 @@
       "title": "GATE CSE 2019 | Question: 24",
       "year": 2019,
       "link": "https://gateoverflow.in/302824/gate-cse-2019-question-24",
-      "question": "<p>Consider the following C program:</p>\n<pre class=\"prettyprint linenums lang-c_cpp\" data-pbcklang=\"c_cpp\" data-pbcktabsize=\"4\">#include &lt;stdio.h&gt;\nint main() {\n        int arr={1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 5}, *ip=arr+4;\n        printf(“%d\\n”, ip[1]);\n        return 0;\n}</pre>\n<p>The number that will be displayed on execution of the program is _______</p>",
+      "question": "<p>Consider the following C program:</p>\n<pre class=\"prettyprint linenums lang-c_cpp\" data-pbcklang=\"c_cpp\" data-pbcktabsize=\"4\">#include &lt;stdio.h&gt;\nint main() {\n        int arr[]={1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 5}, *ip=arr+4;\n        printf(“%d\\n”, ip[1]);\n        return 0;\n}</pre>\n<p>The number that will be displayed on execution of the program is _______</p>",
       "tags": [
         "gatecse-2019",
         "numerical-answers",
@@ -2891,7 +2891,7 @@
       "title": "GATE CSE 2019 | Question: 53",
       "year": 2019,
       "link": "https://gateoverflow.in/302795/gate-cse-2019-question-53",
-      "question": "<p>Consider the following C program:</p>\n<pre class=\"prettyprint linenums lang-c_cpp\" data-pbcklang=\"c_cpp\" data-pbcktabsize=\"4\">#include &lt;stdio.h&gt;\nint main\n{\n    int a = {2, 4, 6, 8, 10};\n    int i, sum=0, *b=a+4;\n    for (i=0; i&lt;5; i++)\n        sum=sum+(*b-i)-*(b-i);\n    printf(\"%d\\n\", sum);\n    return 0;\n}</pre>\n<p>The output of the above C program is _______</p>",
+      "question": "<p>Consider the following C program:</p>\n<pre class=\"prettyprint linenums lang-c_cpp\" data-pbcklang=\"c_cpp\" data-pbcktabsize=\"4\">#include &lt;stdio.h&gt;\nint main\n{\n    int a[] = {2, 4, 6, 8, 10};\n    int i, sum=0, *b=a+4;\n    for (i=0; i&lt;5; i++)\n        sum=sum+(*b-i)-*(b-i);\n    printf(\"%d\\n\", sum);\n    return 0;\n}</pre>\n<p>The output of the above C program is _______</p>",
       "tags": [
         "gatecse-2019",
         "numerical-answers",

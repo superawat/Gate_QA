@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T12:38:14.453Z",
+  "generatedAt": "2026-12-16T11:03:05.071Z",
   "shardKey": "it-2007-s0",
   "yearSetKey": "it-2007-s0",
   "yearSetIdentity": "it:2007:set-0",
@@ -1146,7 +1146,7 @@
       "title": "GATE IT 2007 | Question: 31",
       "year": 2007,
       "link": "https://gateoverflow.in/3464/gate-it-2007-question-31",
-      "question": "<p>Consider the C program given below : </p>\n<pre class=\"prettyprint lang-c_cpp\">#include &lt;stdio.h&gt;\nint main     {\n    int sum = 0, maxsum = 0,  i,  n = 6;\n    int a  = {2, -2, -1, 3, 4, 2};\n    for (i = 0; i &lt; n; i++)    {\n            if (i == 0 || a [i]  &lt; 0  || a [i] &lt; a [i - 1])  {\n                     if (sum &gt; maxsum) maxsum = sum;\n                     sum = (a [i] &gt; 0) ? a [i] : 0;\n            }\n            else sum += a [i];\n    }\n    if (sum &gt; maxsum) maxsum = sum ;\n    printf (\"%d\\n\", maxsum);\n\n}\n</pre>\n<p>What is the value printed out when this program is executed?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$9$</li>\n<li>$8$</li>\n<li>$7$</li>\n<li>$6$</li>\n</ol>",
+      "question": "<p>Consider the C program given below : </p>\n<pre class=\"prettyprint lang-c_cpp\">#include &lt;stdio.h&gt;\nint main     {\n    int sum = 0, maxsum = 0,  i,  n = 6;\n    int a [] = {2, -2, -1, 3, 4, 2};\n    for (i = 0; i &lt; n; i++)    {\n            if (i == 0 || a [i]  &lt; 0  || a [i] &lt; a [i - 1])  {\n                     if (sum &gt; maxsum) maxsum = sum;\n                     sum = (a [i] &gt; 0) ? a [i] : 0;\n            }\n            else sum += a [i];\n    }\n    if (sum &gt; maxsum) maxsum = sum ;\n    printf (\"%d\\n\", maxsum);\n\n}\n</pre>\n<p>What is the value printed out when this program is executed?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$9$</li>\n<li>$8$</li>\n<li>$7$</li>\n<li>$6$</li>\n</ol>",
       "tags": [
         "gateit-2007",
         "programming",
