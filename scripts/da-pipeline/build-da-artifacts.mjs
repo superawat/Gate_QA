@@ -12,6 +12,7 @@ import {
 } from "./da-utils.mjs";
 import { mirrorDaImages } from "./mirror-da-images.mjs";
 import { buildTrackYearSetKey } from "../../src/utils/examTrack.js";
+import { evaluateMockQuestionReadiness } from "../../src/utils/mockPaperValidation.js";
 
 const DA_MANIFEST_PATH = path.join(DA_DATA_DIR, "manifest.json");
 const DA_SEARCH_INDEX_PATH = path.join(DA_DATA_DIR, "search-index.json");
@@ -229,50 +230,74 @@ export async function buildDaPublicArtifacts() {
       .filter((question) => !isQuestionGa(question))
       .sort((left, right) => Number(getQuestionNumber(left)) - Number(getQuestionNumber(right)));
 
-    gaQuestions.forEach((question, gaIndex) => {
+    const registerDaSlot = (question, section, slotIndex) => {
       const questionUid = getQuestionUid(question);
       const answerRecord = answersByQuestionUid[questionUid] || null;
-      const type = String(answerRecord?.type || (question.tags || []).find((tag) => ["mcq", "msq", "nat"].includes(String(tag || "").toLowerCase())) || "").toUpperCase();
       const marks = (question.tags || []).includes("two-marks") ? 2 : 1;
-      mockByQuestionUid[questionUid] = {
+      const readiness = evaluateMockQuestionReadiness({
+        question,
+        answerRecord,
+        checkLocalImageExists: (rel) => fs.existsSync(path.join(PUBLIC_DIR, "question-images", rel)),
+      });
+      const type = readiness.type || String(
+        answerRecord?.type || (question.tags || []).find((tag) => ["mcq", "msq", "nat"].includes(String(tag || "").toLowerCase())) || ""
+      ).toUpperCase();
+      const scorable = readiness.scorable;
+      const meta = {
         questionUid,
         yearSetKey: `${year}-s1`,
         yearSetIdentity: buildTrackYearSetKey("da", year, 1),
+        detailShardKey: getShardKey(String(year)),
         track: "da",
-        orderIndex: gaIndex + 1,
-        section: "GA",
+        orderIndex: slotIndex + 1,
+        section,
         title: question.title,
         type,
         marks,
         negativeMarks: type === "MCQ" ? (marks === 1 ? 0.3333333333 : 0.6666666667) : 0,
         paperReady: true,
-        scorable: Boolean(answerRecord),
-        autoAwarded: false,
+        scorable,
+        autoAwarded: readiness.autoAwarded,
+        ...(!scorable ? { paperBonus: true } : {}),
+        ...(readiness.bonusReason ? { bonusReason: readiness.bonusReason } : (!scorable ? { bonusReason: "mock_data_issue" } : {})),
+        ...(readiness.validationIssues.length > 0 ? { validationIssues: readiness.validationIssues } : {}),
         source: "gateda",
       };
-    });
+      mockByQuestionUid[questionUid] = meta;
+      return meta;
+    };
 
-    csQuestions.forEach((question, csIndex) => {
-      const questionUid = getQuestionUid(question);
-      const answerRecord = answersByQuestionUid[questionUid] || null;
-      const type = String(answerRecord?.type || (question.tags || []).find((tag) => ["mcq", "msq", "nat"].includes(String(tag || "").toLowerCase())) || "").toUpperCase();
-      const marks = (question.tags || []).includes("two-marks") ? 2 : 1;
-      mockByQuestionUid[questionUid] = {
-        questionUid,
-        yearSetKey: `${year}-s1`,
-        yearSetIdentity: buildTrackYearSetKey("da", year, 1),
-        track: "da",
-        orderIndex: csIndex + 1,
-        section: "CS",
-        title: question.title,
-        type,
-        marks,
-        negativeMarks: type === "MCQ" ? (marks === 1 ? 0.3333333333 : 0.6666666667) : 0,
-        paperReady: true,
-        scorable: Boolean(answerRecord),
-        autoAwarded: false,
-        source: "gateda",
-      };
+    const gaMetas = gaQuestions.map((question, gaIndex) => registerDaSlot(question, "GA", gaIndex));
+    const csMetas = csQuestions.map((question, csIndex) => registerDaSlot(question, "CS", csIndex));
+    const allMetas = [...gaMetas, ...csMetas];
+    const blockedQuestions = allMetas
+      .filter((meta) => !meta.scorable)
+      .map((meta) => ({
+        questionUid: meta.questionUid,
+        title: meta.title,
+        section: meta.section,
+        orderIndex: meta.orderIndex,
+        marks: meta.marks,
+        bonusReason: meta.bonusReason || "mock_data_issue",
+        validationIssues: meta.validationIssues || [],
+      }));
+    const scorableGaCount = gaMetas.filter((meta) => meta.scorable).length;
+    const scorableCsCount = csMetas.filter((meta) => meta.scorable).length;
+    const scorableCount = scorableGaCount + scorableCsCount;
+    const officialBonusCount = allMetas.filter((meta) => meta.scorable && meta.autoAwarded).length;
+    const mockBonusCount = blockedQuestions.length;
+    const paperReady = paperQuestions.length > 0 && scorableCsCount > 0;
+    let statusReason = "Release-ready.";
+    if (scorableCsCount === 0) {
+      statusReason = "Paper has no scorable technical-section questions.";
+    } else if (paperQuestions.length !== 65 || gaQuestions.length !== 10 || csQuestions.length !== 55) {
+      statusReason = `Paper ready with ${gaQuestions.length} GA / ${csQuestions.length} DA questions${mockBonusCount > 0 ? ` (${mockBonusCount} bonus)` : ""}.`;
+    } else if (mockBonusCount > 0) {
+      statusReason = `Paper ready with ${mockBonusCount} bonus-awarded question${mockBonusCount === 1 ? "" : "s"} (unresolved question/answer metadata).`;
+    }
+
+    allMetas.forEach((meta) => {
+      meta.paperReady = paperReady;
     });
 
     mockPapers.push({
@@ -282,19 +307,22 @@ export async function buildDaPublicArtifacts() {
       year,
       set: 1,
       label: `GATE DA ${year}`,
-      paperReady: paperQuestions.length === 65 && gaQuestions.length === 10 && csQuestions.length === 55,
+      paperReady,
       gaCount: gaQuestions.length,
       csCount: csQuestions.length,
-      requiredQuestionCount: 65,
-      requiredGaCount: 10,
-      requiredCsCount: 55,
+      requiredQuestionCount: paperQuestions.length === 65 ? 65 : paperQuestions.length,
+      requiredGaCount: gaQuestions.length === 10 ? 10 : gaQuestions.length,
+      requiredCsCount: csQuestions.length === 55 ? 55 : csQuestions.length,
       durationMinutes: 180,
-      scorableCount: paperQuestions.filter((question) => Boolean(answersByQuestionUid[getQuestionUid(question)])).length,
-      scorableGaCount: gaQuestions.filter((question) => Boolean(answersByQuestionUid[getQuestionUid(question)])).length,
-      scorableCsCount: csQuestions.filter((question) => Boolean(answersByQuestionUid[getQuestionUid(question)])).length,
-      missingScorableCount: paperQuestions.filter((question) => !answersByQuestionUid[getQuestionUid(question)]).length,
-      statusReason: paperQuestions.length === 65 ? "Release-ready." : "Incomplete paper.",
-      blockedQuestions: [],
+      scorableCount,
+      scorableGaCount,
+      scorableCsCount,
+      missingScorableCount: Math.max(paperQuestions.length - scorableCount, 0),
+      bonusCount: officialBonusCount + mockBonusCount,
+      mockBonusCount,
+      orderedUids: allMetas.map((meta) => meta.questionUid),
+      statusReason,
+      blockedQuestions,
       source: "gateda",
     });
   }

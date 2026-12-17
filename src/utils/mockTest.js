@@ -713,13 +713,30 @@ export const buildMockQuestionResult = ({
     answer: answerRecord?.answer ?? question?.answer_meta?.answer ?? question?.answerMeta?.answer,
   });
   const type = typeResolution.type;
-  const autoAwarded = Boolean(
-    type && (questionMeta?.autoAwarded || isMockAutoAwardType(type))
+  const explicitAutoAwarded = Boolean(
+    questionMeta?.autoAwarded
+    || question?.autoAwarded
+    || question?.unavailable
   );
-  const marks = Number(questionMeta?.marks || 0);
-  const negativeMarks = Number.isFinite(Number(questionMeta?.negativeMarks))
-    ? Number(questionMeta.negativeMarks)
-    : getNegativeMarksForQuestion(type, marks);
+  const autoAwarded = Boolean(
+    explicitAutoAwarded || (type && isMockAutoAwardType(type))
+  );
+  const bonusReason = autoAwarded
+    ? (
+      questionMeta?.bonusReason
+      || question?.bonusReason
+      || (question?.unavailable
+        ? "unavailable"
+        : (type && isMockAutoAwardType(type) ? "official_mta" : "mock_data_issue"))
+    )
+    : undefined;
+  const rawMarks = questionMeta?.marks ?? question?.marks ?? 0;
+  const marks = Number(rawMarks || 0);
+  const negativeMarks = autoAwarded
+    ? 0
+    : (Number.isFinite(Number(questionMeta?.negativeMarks))
+      ? Number(questionMeta.negativeMarks)
+      : getNegativeMarksForQuestion(type, marks));
   const answered = autoAwarded ? false : hasMeaningfulResponse(response, type);
   const normalizedTimeSpentSeconds = normalizeMockTimeSpentSeconds(timeSpentSeconds);
 
@@ -737,10 +754,19 @@ export const buildMockQuestionResult = ({
     status: answered ? "incorrect" : "unanswered",
     correct: false,
     autoAwarded,
+    ...(bonusReason ? { bonusReason } : {}),
     timeSpentSeconds: normalizedTimeSpentSeconds,
     slowThresholdSeconds: MOCK_SLOW_QUESTION_THRESHOLD_SECONDS,
     timeExceededThreshold: normalizedTimeSpentSeconds > MOCK_SLOW_QUESTION_THRESHOLD_SECONDS,
   };
+
+  if (autoAwarded) {
+    return {
+      ...baseResult,
+      status: "bonus",
+      scoreDelta: Number.isFinite(marks) ? marks : 0,
+    };
+  }
 
   if (!type || typeResolution.issues.length > 0) {
     return {
@@ -753,14 +779,6 @@ export const buildMockQuestionResult = ({
       excluded: true,
       exclusionReason: typeResolution.issues[0] || "missing_type",
       typeResolutionIssues: typeResolution.issues.length > 0 ? typeResolution.issues : ["missing_type"],
-    };
-  }
-
-  if (autoAwarded) {
-    return {
-      ...baseResult,
-      status: "bonus",
-      scoreDelta: Number.isFinite(marks) ? marks : 0,
     };
   }
 

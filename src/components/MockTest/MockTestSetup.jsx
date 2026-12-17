@@ -589,6 +589,7 @@ const MockTestSetup = ({
     const canStart = Boolean(availability?.canStart);
     const availableSummary = availability?.availableSummary || "0";
     const validationMessage = availability?.message || "";
+    const bonusWarningMessage = availability?.warningMessage || "";
 
     const kindMeta = KIND_META[kind.id] || KIND_META.custom;
     const accent = ACCENT_CLASSES[kindMeta.accent] || ACCENT_CLASSES.amber;
@@ -912,8 +913,12 @@ const MockTestSetup = ({
                                     const paperTestToken = paper.yearSetKey || paperIdentity;
                                     const isSelected = paperIdentity === selectedPaperYearSetKey;
                                     const blockedQuestions = Array.isArray(paper.blockedQuestions) ? paper.blockedQuestions : [];
+                                    const mockBonusCount = Number(paper.mockBonusCount || 0);
+                                    const hasMockBonus = paper.paperReady && mockBonusCount > 0;
                                     const statusLabel = paper.paperReady
-                                        ? (paper.legacyPartial ? "Legacy-ready" : "Release-ready")
+                                        ? (hasMockBonus
+                                            ? `${mockBonusCount} Bonus`
+                                            : (paper.legacyPartial ? "Legacy-ready" : "Release-ready"))
                                         : `Needs ${paper.missingScorableCount || blockedQuestions.length || 0} answer${(paper.missingScorableCount || blockedQuestions.length || 0) === 1 ? "" : "s"}`;
                                     const badgeLabel = isItPaper ? "GATE IT" : conf.badgeTrack;
                                     const badgeClass = isItPaper ? "bg-cyan-50 text-cyan-700 border-cyan-200" : conf.badgeClass;
@@ -954,20 +959,20 @@ const MockTestSetup = ({
                                                         <span className="tabular-nums font-medium text-slate-700">{paper.gaCount}</span> GA and{" "}
                                                         <span className="tabular-nums font-medium text-slate-700">{paper.csCount || paper.daCount || paper.questionCount || 55}</span> {trackShort} questions in paper order.
                                                     </p>
-                                                    {!paper.paperReady && paper.statusReason ? (
+                                                    {(!paper.paperReady || hasMockBonus) && paper.statusReason ? (
                                                         <p className="mt-1 text-xs font-medium text-amber-700">
                                                             {paper.statusReason}
                                                         </p>
                                                     ) : null}
-                                                    {!paper.paperReady && blockedQuestions.length > 0 ? (
+                                                    {(!paper.paperReady || hasMockBonus) && blockedQuestions.length > 0 ? (
                                                         <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
-                                                            Missing:{" "}
+                                                            {hasMockBonus ? "Bonus-awarded: " : "Missing: "}
                                                             {blockedQuestions.slice(0, 3).map((question) => `${question.section} Q${question.orderIndex}`).join(", ")}
                                                             {blockedQuestions.length > 3 ? "..." : ""}
                                                         </p>
                                                     ) : null}
                                                 </div>
-                                                {isSelected || !paper.paperReady ? (
+                                                {isSelected || !paper.paperReady || hasMockBonus ? (
                                                     <span className={joinClasses(
                                                         "mocktest-pill inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider shrink-0 mt-0.5",
                                                         isSelected
@@ -1647,6 +1652,15 @@ const MockTestSetup = ({
                                     </div>
                                 ) : null}
                             </>
+                        ) : null}
+
+                        {canStart && isPaperMode && bonusWarningMessage ? (
+                            <div
+                                data-testid="mock-paper-bonus-notice"
+                                className="rounded-[var(--radius-card)] border border-amber-200 bg-amber-50 p-3 text-xs sm:text-sm text-amber-900"
+                            >
+                                <p>{bonusWarningMessage}</p>
+                            </div>
                         ) : null}
 
                         {!canStart && validationMessage ? (

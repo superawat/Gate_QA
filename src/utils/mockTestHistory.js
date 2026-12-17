@@ -138,6 +138,7 @@ const normalizeQuestionRecord = (question = {}) => {
   const userResponse = normalizeCompactUserResponse(question.userResponse ?? question.response);
   const subjectLabel = normalizeShortText(question.subjectLabel, 80);
   const subtopicLabel = normalizeShortText(question.subtopicLabel, 80);
+  const bonusReason = normalizeShortText(question.bonusReason, 40);
   const numericMarks = Number(question.marks);
   const numericNegMarks = Number(question.negativeMarks);
 
@@ -166,6 +167,9 @@ const normalizeQuestionRecord = (question = {}) => {
   }
   if (subtopicLabel) {
     normalized.subtopicLabel = subtopicLabel;
+  }
+  if (bonusReason) {
+    normalized.bonusReason = bonusReason;
   }
 
   return normalized;
@@ -484,6 +488,7 @@ export const buildMockAttemptHistoryEntry = ({
       userResponse: result.answered ? rawResponse : undefined,
       marks: meta.marks ?? result.marks,
       negativeMarks: meta.negativeMarks ?? result.negativeMarks,
+      bonusReason: result.bonusReason || meta.bonusReason || question?.bonusReason || undefined,
       subjectLabel,
       subtopicLabel,
     });

@@ -157,6 +157,12 @@ const ExpandedAttemptAnalysis = ({ attempt }) => {
             <span className="text-[10px] font-bold uppercase tracking-wide text-amber-800 dark:text-amber-400">Unanswered</span>
             <span className="text-sm font-bold tabular-nums text-amber-950 dark:text-amber-100">{attempt.unanswered}</span>
           </div>
+          {Number(attempt.bonus || 0) > 0 ? (
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400 bg-sky-100/90 px-2 py-1 dark:border-sky-900/40 dark:bg-sky-950/20">
+              <span className="text-[10px] font-bold uppercase tracking-wide text-sky-800 dark:text-sky-400">Bonus</span>
+              <span className="text-sm font-bold tabular-nums text-sky-950 dark:text-sky-100">{attempt.bonus}</span>
+            </div>
+          ) : null}
         </div>
 
         {inRouter ? (
@@ -216,6 +222,8 @@ const getAttemptQuestionTimeRows = (attempt = {}) => {
     ["correct", attempt.correctQuestions || []],
     ["incorrect", attempt.incorrectQuestions || []],
     ["unanswered", attempt.unansweredQuestions || []],
+    ["bonus", attempt.bonusQuestions || []],
+    ["excluded", attempt.excludedQuestions || []],
   ];
   const sectionRank = { GA: 0, CS: 1, DA: 1 };
 

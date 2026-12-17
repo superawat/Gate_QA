@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parsePipelineScopeArgs } from "./shared.mjs";
+import { evaluateMockQuestionReadiness } from "../../src/utils/mockPaperValidation.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
@@ -101,12 +102,26 @@ export function generateBranchSearchIndices(options = {}) {
           .join(" ")
           .toLowerCase();
 
+        const answerRecord = q.answer_meta || q.answerMeta || null;
+        const readiness = evaluateMockQuestionReadiness({
+          question: q,
+          answerRecord,
+          checkLocalImageExists: (rel) => fs.existsSync(path.join(PUBLIC_DIR, "question-images", rel)),
+        });
+        const resolvedOrderIndex = Number.isFinite(Number(q.question_number))
+          ? Number(q.question_number)
+          : (Number.isFinite(Number(q.qNum)) ? Number(q.qNum) : null);
+        const resolvedMarks = Number.isFinite(Number(q.marks)) && Number(q.marks) > 0
+          ? Number(q.marks)
+          : 1;
+
         questions.push({
           question_uid: uid,
           exam_uid: q.exam_uid || `${branch}:${year}:set${set}:q${q.qNum || 0}`,
           title: q.title || `GATE ${branch.toUpperCase()} ${year} | Question`,
           section: q.section || (rawSubjectSlug === "ga" ? "ga" : "main"),
           question_number: q.question_number ?? null,
+          orderIndex: resolvedOrderIndex,
           solution_link: q.solution_link ?? null,
           track: branch,
           year,
@@ -115,8 +130,12 @@ export function generateBranchSearchIndices(options = {}) {
           yearSetIdentity,
           yearSetLabel,
           detailShardKey: shardData.shardKey || file.replace(".json", ""),
-          type: q.type || "MCQ",
-          marks: q.marks || 1,
+          type: readiness.type || q.type || "MCQ",
+          marks: resolvedMarks,
+          scorable: readiness.scorable,
+          autoAwarded: readiness.autoAwarded,
+          ...(readiness.bonusReason ? { bonusReason: readiness.bonusReason } : {}),
+          ...(readiness.validationIssues.length > 0 ? { validationIssues: readiness.validationIssues } : {}),
           preview,
           searchText,
           subject: rawSubjectLabel,

@@ -1228,5 +1228,100 @@ describe("MockTestShell", () => {
     expect(durationInput.value).toBe("180");
     expect(screen.getByRole("button", { name: /start mock/i }).disabled).toBe(false);
   });
+
+  test("launches catalog paper with orderedUids even when a GA item is missing from runtime pool and marks missing shard hydration as unavailable bonus", async () => {
+    const validCs = {
+      question_uid: "cs:2023-q1",
+      title: "GATE CSE 2023 | Question: 1",
+      subject: "Operating System",
+      subjectSlug: "os",
+      question: "<p>Valid CS question</p>",
+      options: [{ label: "A", html: "A" }, { label: "B", html: "B" }],
+      answerMeta: { type: "MCQ", answer: "A" },
+      yearSetKey: "2023-s0",
+      exam: { year: 2023, yearSetKey: "2023-s0" },
+    };
+
+    mockMockTestContext.mockQuestionPool = [validCs];
+    mockFilterContext.allQuestions = [validCs];
+    mockMockTestContext.questionMetaByUid = {
+      "ga:missing-from-pool": {
+        questionUid: "ga:missing-from-pool",
+        section: "GA",
+        type: "MCQ",
+        marks: 1,
+        negativeMarks: 0.3333333333,
+        yearSetKey: "2023-s0",
+        detailShardKey: "2023-s0",
+        orderIndex: 1,
+        scorable: false,
+        paperBonus: true,
+        bonusReason: "mock_data_issue",
+        paperReady: true,
+      },
+      "cs:2023-q1": {
+        questionUid: "cs:2023-q1",
+        section: "CS",
+        type: "MCQ",
+        marks: 2,
+        negativeMarks: 0.6666666667,
+        yearSetKey: "2023-s0",
+        detailShardKey: "2023-s0",
+        orderIndex: 1,
+        scorable: true,
+        paperReady: true,
+      },
+    };
+    mockMockTestContext.paperCatalog = [
+      {
+        yearSetKey: "2023-s0",
+        year: 2023,
+        set: null,
+        label: "2023",
+        paperReady: true,
+        gaCount: 1,
+        csCount: 1,
+        requiredQuestionCount: 2,
+        requiredGaCount: 1,
+        requiredCsCount: 1,
+        mockBonusCount: 1,
+        bonusCount: 1,
+        orderedUids: ["ga:missing-from-pool", "cs:2023-q1"],
+        statusReason: "Paper ready with 1 bonus-awarded question (unresolved question/answer metadata).",
+        blockedQuestions: [{ questionUid: "ga:missing-from-pool", section: "GA", orderIndex: 1, bonusReason: "mock_data_issue" }],
+      },
+    ];
+
+    renderInMockRoute(<MockTestShell onExit={vi.fn()} />);
+    fireEvent.click(screen.getByTestId("mock-portal-option-paper_mode"));
+    fireEvent.click(screen.getByTestId("mock-portal-continue"));
+
+    expect(screen.getByTestId("mock-paper-bonus-notice")).toBeTruthy();
+    expect(screen.getByText(/Bonus-awarded: GA Q1/i)).toBeTruthy();
+    const startButton = screen.getByRole("button", { name: /start mock/i });
+    expect(startButton.disabled).toBe(false);
+
+    fireEvent.click(startButton);
+
+    await waitFor(() => {
+      expect(mockMockTestContext.startTest).toHaveBeenCalledTimes(1);
+    });
+
+    const startConfig = mockMockTestContext.startTest.mock.calls[0][0];
+    expect(startConfig.gaQuestions).toHaveLength(1);
+    expect(startConfig.gaQuestions[0]).toMatchObject({
+      question_uid: "ga:missing-from-pool",
+      autoAwarded: true,
+      unavailable: true,
+      bonusReason: "unavailable",
+    });
+    expect(startConfig.csQuestions).toHaveLength(1);
+    expect(startConfig.csQuestions[0].question_uid).toBe("cs:2023-q1");
+    expect(startConfig.meta.runtimeBonusByUid["ga:missing-from-pool"]).toMatchObject({
+      autoAwarded: true,
+      bonusReason: "unavailable",
+      marks: 1,
+    });
+  });
 });
 

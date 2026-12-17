@@ -855,6 +855,67 @@ describe("mockTest utilities", () => {
     expect(resolveCoreSectionTrack({ attemptMeta: { track: "da" } })).toBe("da");
     expect(getBranchSectionInfo("da").full).toBe("Data Science and AI");
   });
+
+  test("autoAwarded and unavailable mock slots score as bonus even when type or options are broken", () => {
+    const missingTypeBonus = buildMockQuestionResult({
+      question: { question_uid: "go:bad-type", unavailable: true, marks: 2 },
+      questionMeta: {
+        questionUid: "go:bad-type",
+        section: "GA",
+        type: "",
+        marks: 2,
+        negativeMarks: 0,
+        autoAwarded: true,
+        bonusReason: "unavailable",
+      },
+      response: "A",
+      answerRecord: null,
+    });
+    expect(missingTypeBonus).toMatchObject({
+      status: "bonus",
+      answered: false,
+      autoAwarded: true,
+      bonusReason: "unavailable",
+      scoreDelta: 2,
+      negativeMarks: 0,
+    });
+
+    const summary = buildMockResultSummary({
+      questions: [
+        { question_uid: "go:bad-type", unavailable: true },
+        { question_uid: "cs:valid" },
+      ],
+      responses: { "cs:valid": "B" },
+      questionMetaByUid: {
+        "go:bad-type": {
+          questionUid: "go:bad-type",
+          section: "GA",
+          type: "MCQ",
+          marks: 2,
+          negativeMarks: 0,
+          autoAwarded: true,
+          bonusReason: "mock_data_issue",
+        },
+        "cs:valid": {
+          questionUid: "cs:valid",
+          section: "CS",
+          type: "MCQ",
+          marks: 1,
+          negativeMarks: 0.3333333333,
+        },
+      },
+      getAnswerRecord: (q) => (q.question_uid === "cs:valid" ? { type: "MCQ", answer: "B" } : null),
+    });
+
+    expect(summary).toMatchObject({
+      bonus: 1,
+      correct: 1,
+      excluded: 0,
+      score: 3,
+      maxScore: 3,
+    });
+    expect(summary.perQuestionResult["go:bad-type"].bonusReason).toBe("mock_data_issue");
+  });
 });
 
 

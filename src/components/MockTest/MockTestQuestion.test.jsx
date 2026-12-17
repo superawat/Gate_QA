@@ -540,5 +540,50 @@ describe("MockTestQuestion", () => {
     expect(screen.getByText(/Engineering Mathematics › Probability/i)).toBeTruthy();
     expect(screen.getByText(/Also: Discrete Mathematics › Relations/i)).toBeTruthy();
   });
+
+  test("renders bonus banner with 0 negative marks for unresolved mock-bonus items and unavailable placeholders", () => {
+    mockContextValue.currentQuestion = {
+      ...baseMcqQuestion,
+      question_uid: "go:unkeyed-slot",
+      autoAwarded: true,
+      bonusReason: "mock_data_issue",
+    };
+    mockContextValue.currentQuestionMeta = {
+      questionUid: "go:unkeyed-slot",
+      section: "GA",
+      type: "MCQ",
+      marks: 2,
+      negativeMarks: 0.67,
+      autoAwarded: true,
+      bonusReason: "mock_data_issue",
+    };
+
+    const { container, rerender } = render(<MockTestQuestion isReviewPhase={false} />);
+    expect(screen.getByTestId("mock-bonus-banner").textContent).toContain("unresolved answer key");
+    expect(screen.getByTestId("mock-options-display")).toBeTruthy();
+    expect(container.querySelector(".mocktest-negative-marks").textContent).toBe("0");
+
+    mockContextValue.currentQuestion = {
+      question_uid: "go:missing-shard",
+      question: "",
+      options: [],
+      unavailable: true,
+      autoAwarded: true,
+      bonusReason: "unavailable",
+    };
+    mockContextValue.currentQuestionMeta = {
+      questionUid: "go:missing-shard",
+      section: "CS",
+      type: "",
+      marks: 1,
+      negativeMarks: 0,
+      autoAwarded: true,
+      bonusReason: "unavailable",
+    };
+
+    rerender(<MockTestQuestion isReviewPhase={false} />);
+    expect(screen.getByTestId("mock-unavailable-stem")).toBeTruthy();
+    expect(screen.getByTestId("mock-bonus-banner").textContent).toContain("could not be loaded");
+  });
 });
 

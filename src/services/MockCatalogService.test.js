@@ -208,4 +208,64 @@ describe("MockCatalogService", () => {
       }
     }
   });
+
+  test("keeps branch papers launchable with bonus count when 1 question is unready and blocks only when technical section has 0 scorable questions", async () => {
+    const originalFetch = global.fetch;
+    const originalWindow = globalThis.window;
+    globalThis.window = {
+      localStorage: {
+        getItem: (key) => (key === "gateqa_selected_branches" ? JSON.stringify(["ec"]) : null),
+      },
+    };
+    global.fetch = vi.fn(async (url) => {
+      const urlStr = String(url);
+      if (urlStr.includes("data/ec/search-index.json")) {
+        return {
+          ok: true,
+          json: async () => ({
+            yearSets: [
+              { key: "ec-2023-s1", identity: "ec:2023:set-1", track: "ec", year: 2023, set: 1 },
+              { key: "ec-2022-s1", identity: "ec:2022:set-1", track: "ec", year: 2022, set: 1 },
+            ],
+            questions: [
+              { question_uid: "ec:2023:q1", subjectSlug: "ga", yearSetKey: "ec-2023-s1", orderIndex: 1, type: "MCQ", marks: 1, scorable: false, validationIssues: ["missing_answer"] },
+              { question_uid: "ec:2023:q11", subjectSlug: "ec-network-theory", yearSetKey: "ec-2023-s1", orderIndex: 1, type: "MCQ", marks: 2, scorable: true },
+              { question_uid: "ec:2022:q1", subjectSlug: "ga", yearSetKey: "ec-2022-s1", orderIndex: 1, type: "MCQ", marks: 1, scorable: true },
+              { question_uid: "ec:2022:q11", subjectSlug: "ec-network-theory", yearSetKey: "ec-2022-s1", orderIndex: 1, type: "MCQ", marks: 2, scorable: false, validationIssues: ["missing_answer"] },
+            ],
+          }),
+        };
+      }
+      return { ok: false, status: 404, json: async () => ({}) };
+    });
+
+    try {
+      const catalog = await MockCatalogService.init({ force: true });
+      const ec2023 = catalog.papers.find((p) => p.yearSetKey === "ec-2023-s1");
+      const ec2022 = catalog.papers.find((p) => p.yearSetKey === "ec-2022-s1");
+
+      expect(ec2023).toMatchObject({
+        paperReady: true,
+        scorableCount: 1,
+        mockBonusCount: 1,
+        orderedUids: ["ec:2023:q1", "ec:2023:q11"],
+      });
+      expect(catalog.byQuestionUid["ec:2023:q1"]).toMatchObject({
+        scorable: false,
+        paperBonus: true,
+        bonusReason: "mock_data_issue",
+      });
+      expect(ec2022).toMatchObject({
+        paperReady: false,
+        scorableCsCount: 0,
+      });
+    } finally {
+      global.fetch = originalFetch;
+      if (originalWindow === undefined) {
+        delete globalThis.window;
+      } else {
+        globalThis.window = originalWindow;
+      }
+    }
+  });
 });

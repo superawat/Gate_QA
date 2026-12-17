@@ -2136,4 +2136,170 @@ describe("MockTestContext", () => {
       scoreDelta: 1,
     });
   });
+
+  test("paper_mode starts, restores, and scores paperBonus and unavailable bonus items without recording practice attempts", async () => {
+    const validCs = buildQuestion("cs:valid-1", "Operating System", "2023-s0", 2023);
+    const missingKeyGa = {
+      question_uid: "ga:unkeyed-1",
+      title: "GA Q1",
+      subject: "General Aptitude",
+      subjectSlug: "ga",
+      question: "<p>Unkeyed GA stem</p>",
+      options: [{ label: "A", html: "Opt A" }, { label: "B", html: "Opt B" }],
+      autoAwarded: true,
+      bonusReason: "mock_data_issue",
+    };
+    const unavailableGa = {
+      question_uid: "ga:missing-shard-1",
+      title: "GA Q2",
+      subject: "General Aptitude",
+      subjectSlug: "ga",
+      question: "",
+      options: [],
+      unavailable: true,
+      autoAwarded: true,
+      bonusReason: "unavailable",
+    };
+
+    mockAllQuestions = [validCs];
+    MockCatalogService.catalog = MockCatalogService.normalizeCatalog({
+      papers: [
+        {
+          yearSetKey: "2023-s0",
+          year: 2023,
+          label: "2023",
+          paperReady: true,
+          gaCount: 2,
+          csCount: 1,
+          orderedUids: ["ga:unkeyed-1", "ga:missing-shard-1", "cs:valid-1"],
+        },
+      ],
+      byQuestionUid: {
+        "ga:unkeyed-1": {
+          questionUid: "ga:unkeyed-1",
+          section: "GA",
+          type: "MCQ",
+          marks: 1,
+          negativeMarks: 0.3333333333,
+          yearSetKey: "2023-s0",
+          orderIndex: 1,
+          scorable: false,
+          paperBonus: true,
+          bonusReason: "mock_data_issue",
+          paperReady: true,
+        },
+        "ga:missing-shard-1": {
+          questionUid: "ga:missing-shard-1",
+          section: "GA",
+          type: "MCQ",
+          marks: 2,
+          negativeMarks: 0.6666666667,
+          yearSetKey: "2023-s0",
+          orderIndex: 2,
+          scorable: true,
+          paperReady: true,
+        },
+        "cs:valid-1": {
+          questionUid: "cs:valid-1",
+          section: "CS",
+          type: "MCQ",
+          marks: 2,
+          negativeMarks: 0.6666666667,
+          yearSetKey: "2023-s0",
+          orderIndex: 1,
+          scorable: true,
+          paperReady: true,
+        },
+      },
+      scorableQuestionUids: ["ga:missing-shard-1", "cs:valid-1"],
+    });
+    MockCatalogService.loaded = true;
+
+    let latest = null;
+    const Probe = () => {
+      latest = useMockTest();
+      return null;
+    };
+
+    const firstRender = render(
+      <MockTestProvider>
+        <Probe />
+      </MockTestProvider>
+    );
+
+    await waitFor(() => {
+      expect(latest.catalogLoading).toBe(false);
+    });
+
+    let started = false;
+    act(() => {
+      started = latest.startTest({
+        gaQuestions: [missingKeyGa, unavailableGa],
+        csQuestions: [validCs],
+        timeSeconds: 1800,
+        meta: {
+          kindId: "paper_mode",
+          kindTitle: "Past Papers",
+          selectedPaperYearSetKey: "cse:2023:set-0",
+          selectedPaperLabel: "2023",
+          strictSectionCounts: { GA: 2, CS: 1 },
+          runtimeBonusByUid: {
+            "ga:missing-shard-1": { autoAwarded: true, bonusReason: "unavailable", marks: 2 },
+          },
+        },
+      });
+    });
+
+    expect(started).toBe(true);
+    await waitFor(() => {
+      expect(latest.testActive).toBe(true);
+      expect(latest.questions).toHaveLength(3);
+    });
+
+    firstRender.unmount();
+
+    let restored = null;
+    const RestoredProbe = () => {
+      restored = useMockTest();
+      return null;
+    };
+
+    render(
+      <MockTestProvider>
+        <RestoredProbe />
+      </MockTestProvider>
+    );
+
+    await waitFor(() => {
+      expect(restored.testActive).toBe(true);
+      expect(restored.questions).toHaveLength(3);
+    });
+
+    act(() => {
+      restored.saveResponse("cs:valid-1", "A");
+      restored.submitTest();
+    });
+
+    await waitFor(() => {
+      expect(restored.testSubmitted).toBe(true);
+    });
+
+    expect(restored.resultSummary).toMatchObject({
+      bonus: 2,
+      correct: 1,
+      excluded: 0,
+      score: 5,
+      maxScore: 5,
+    });
+    expect(restored.resultSummary.perQuestionResult["ga:unkeyed-1"]).toMatchObject({
+      status: "bonus",
+      bonusReason: "mock_data_issue",
+      scoreDelta: 1,
+    });
+    expect(restored.resultSummary.perQuestionResult["ga:missing-shard-1"]).toMatchObject({
+      status: "bonus",
+      bonusReason: "unavailable",
+      scoreDelta: 2,
+    });
+  });
 });

@@ -169,6 +169,7 @@ export const reconstructMockAttemptReviewData = (
       negativeMarks: record.negativeMarks ?? 0,
       scorable: record.status !== "excluded",
       autoAwarded: record.status === "bonus",
+      ...(record.bonusReason ? { bonusReason: record.bonusReason } : {}),
       paperReady: false,
     };
 
@@ -183,6 +184,7 @@ export const reconstructMockAttemptReviewData = (
       answered: isAnswered,
       correct: isCorrect,
       autoAwarded: record.status === "bonus",
+      ...(record.bonusReason ? { bonusReason: record.bonusReason } : {}),
       excluded: record.status === "excluded",
       status: record.status,
       response: record.userResponse,
@@ -219,6 +221,7 @@ export const reconstructMockAttemptReviewData = (
       label: displayLabel,
       type: record.type || answerRecord?.type || questionObject.type || "MCQ",
       status: record.status,
+      ...(record.bonusReason ? { bonusReason: record.bonusReason } : {}),
       scoreDelta,
       timeSpentSeconds,
       userResponse: record.userResponse,

@@ -221,11 +221,23 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
         return Array.from({ length: blankCount }, (_, i) => `Blank ${i + 1}`);
     }, [isMultiNAT, blankCount, reviewResult?.answerRecord, currentQuestion]);
     const isMSQ = effectiveType === "MSQ";
-    const isAutoAwarded = isMockAutoAwardType(effectiveType);
+    const isAutoAwarded = isMockAutoAwardType(effectiveType)
+        || Boolean(currentQuestionMeta?.autoAwarded || currentQuestion?.autoAwarded || currentQuestion?.unavailable);
+    const bonusReason = currentQuestionMeta?.bonusReason
+        || currentQuestion?.bonusReason
+        || (currentQuestion?.unavailable
+            ? "unavailable"
+            : (isMockAutoAwardType(effectiveType) ? "official_mta" : (isAutoAwarded ? "mock_data_issue" : "")));
+    const resolvedTypeLabel = (isAutoAwarded && !effectiveType) ? "Bonus" : typeLabel;
+    const displayNegativeMarks = isAutoAwarded ? "0" : negativeMarks;
 
-    const autoAwardMessage = effectiveType === "SUBJECTIVE"
-        ? "This legacy subjective prompt is awarded automatically. No response is required."
-        : `${MTA_EXPLANATION_TEXT} No response is required.`;
+    const autoAwardMessage = bonusReason === "unavailable"
+        ? "This question could not be loaded and is awarded as Bonus so you can continue the rest of the paper. No response is required."
+        : bonusReason === "mock_data_issue"
+            ? "This question has an unresolved answer key or formatting issue in this paper and is awarded as Bonus so you can attempt the rest of the paper. No response is required."
+            : (effectiveType === "SUBJECTIVE"
+                ? "This legacy subjective prompt is awarded automatically. No response is required."
+                : `${MTA_EXPLANATION_TEXT} No response is required.`);
     const currentResponse = responses[questionUid];
     const verdictCopy = getVerdictCopy(reviewResult);
     const correctOptionSet = useMemo(
@@ -302,10 +314,15 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
     }
     const reviewTimeText = formatMockTimeSpent(reviewResult?.timeSpentSeconds);
     const reviewTimeExceeded = Boolean(reviewResult?.timeExceededThreshold);
+    const reviewBonusReason = reviewResult?.bonusReason || bonusReason;
     const reviewMessage = reviewResult?.status === "excluded"
         ? "This question has defective options (no option is correct) and is excluded from scoring."
         : reviewResult?.status === "bonus"
-        ? MTA_EXPLANATION_TEXT
+        ? (reviewBonusReason === "unavailable"
+            ? "This question could not be loaded and was awarded as Bonus."
+            : reviewBonusReason === "mock_data_issue"
+                ? "This question had an unresolved answer key or metadata issue and was awarded as Bonus."
+                : MTA_EXPLANATION_TEXT)
         : reviewResult?.status === "missing_answer"
         ? "No mapped answer record."
         : reviewResult?.status === "unsupported_type"
@@ -412,12 +429,12 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-white">
             <div className="mocktest-meta-row flex items-center justify-between bg-white px-3 text-[13px] text-[#1f2a36]">
                 <div className="font-semibold">
-                    Question Type: <span className="font-bold">{typeLabel}</span>
+                    Question Type: <span className="font-bold">{resolvedTypeLabel}</span>
                 </div>
                 <div className="font-normal text-[#44505d]">
                     Marks for correct answer: <span className="font-semibold text-[#0f6f2f]">{marks}</span>
                     <span className="px-1 text-[#8894a0]">|</span>
-                    Negative Marks: <span className="mocktest-negative-marks font-semibold text-[#c4302b]">{negativeMarks}</span>
+                    Negative Marks: <span className="mocktest-negative-marks font-semibold text-[#c4302b]">{displayNegativeMarks}</span>
                 </div>
             </div>
 
@@ -466,23 +483,48 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
                         data-testid="mock-question-content"
                     >
                         <div className="mocktest-question-stem mb-6 border-l-2 border-transparent py-3">
-                            <MathContent
-                                as="div"
-                                key={questionUid}
-                                dynamic
-                                className="mt-1 max-w-full overflow-auto whitespace-normal text-lg sm:text-xl leading-relaxed text-[color:var(--color-text)]"
-                            >
-                                <div
-                                    className="mocktest-html-body"
-                                    dangerouslySetInnerHTML={{ __html: sanitizedQuestionHtml }}
-                                ></div>
-                            </MathContent>
+                            {currentQuestion?.unavailable && !sanitizedQuestionHtml ? (
+                                <p className="text-sm text-slate-600" data-testid="mock-unavailable-stem">
+                                    Question content is currently unavailable for this paper slot.
+                                </p>
+                            ) : (
+                                <MathContent
+                                    as="div"
+                                    key={questionUid}
+                                    dynamic
+                                    className="mt-1 max-w-full overflow-auto whitespace-normal text-lg sm:text-xl leading-relaxed text-[color:var(--color-text)]"
+                                >
+                                    <div
+                                        className="mocktest-html-body"
+                                        dangerouslySetInnerHTML={{ __html: sanitizedQuestionHtml }}
+                                    ></div>
+                                </MathContent>
+                            )}
                         </div>
 
                         <div className="pl-1">
                             {isAutoAwarded ? (
-                                <div className="rounded border border-[#c8e6d1] bg-[#f1fbf4] px-3 py-3 text-sm font-semibold text-[#0f6f2f]">
-                                    {autoAwardMessage}
+                                <div className="mt-2 flex flex-col gap-3">
+                                    <div
+                                        data-testid="mock-bonus-banner"
+                                        className="rounded border border-[#c8e6d1] bg-[#f1fbf4] px-3 py-3 text-sm font-semibold text-[#0f6f2f]"
+                                    >
+                                        {autoAwardMessage}
+                                    </div>
+                                    {!currentQuestion?.unavailable && displayOptions.length > 0 ? (
+                                        <div className="flex flex-col gap-2 opacity-85" data-testid="mock-options-display">
+                                            {sanitizedDisplayOptions.map((option, index) => (
+                                                option.sanitizedHtml ? (
+                                                    <div key={index} className="flex items-start gap-2 text-[15px] text-gray-800">
+                                                        <span className="font-bold flex-shrink-0">{option.label || OPTION_LABELS[index]}.</span>
+                                                        <MathContent as="div" dynamic className="mock-option-text flex-1 overflow-auto">
+                                                            <span dangerouslySetInnerHTML={{ __html: option.sanitizedHtml }} />
+                                                        </MathContent>
+                                                    </div>
+                                                ) : null
+                                            ))}
+                                        </div>
+                                    ) : null}
                                 </div>
                             ) : !isTypeResolved ? (
                                 <div className="mt-2 flex flex-col gap-3">

@@ -291,4 +291,57 @@ describe("mockTestHistory", () => {
     expect(trimmed[0].id).toBe("entry-0");
     expect(MAX_MOCK_HISTORY_BYTES).toBeLessThan(524288);
   });
+
+  test("preserves bonusReason on bonusQuestions through history normalization and review reconstruction", () => {
+    const entry = buildMockAttemptHistoryEntry({
+      attemptMeta: {
+        kindId: "paper_mode",
+        kindTitle: "Past Papers",
+        selectedPaperLabel: "2023",
+        track: "cse",
+        questionCount: 2,
+        durationMinutes: 180,
+      },
+      questionMetaByUid: {
+        "go:399254": { section: "GA", orderIndex: 2, type: "MCQ", marks: 1, negativeMarks: 0, autoAwarded: true, bonusReason: "mock_data_issue" },
+        "go:399255": { section: "GA", orderIndex: 1, type: "MCQ", marks: 1, negativeMarks: 0.33 },
+      },
+      questions: [
+        { question_uid: "go:399255", subjectLabel: "General Aptitude" },
+        { question_uid: "go:399254", subjectLabel: "General Aptitude", autoAwarded: true, bonusReason: "mock_data_issue" },
+      ],
+      resultSummary: {
+        score: 2,
+        maxScore: 2,
+        attempted: 1,
+        correct: 1,
+        incorrect: 0,
+        unanswered: 0,
+        bonus: 1,
+        excluded: 0,
+        sectionSummary: {
+          GA: { total: 2, attempted: 1, correct: 1, incorrect: 0, unanswered: 0, bonus: 1, excluded: 0, score: 2, maxScore: 2 },
+          CS: { total: 0, attempted: 0, correct: 0, incorrect: 0, unanswered: 0, bonus: 0, excluded: 0, score: 0, maxScore: 0 },
+        },
+        perQuestionResult: {
+          "go:399255": { section: "GA", orderIndex: 1, type: "MCQ", correct: true, answered: true, response: "B", scoreDelta: 1, timeSpentSeconds: 20 },
+          "go:399254": { section: "GA", orderIndex: 2, type: "MCQ", status: "bonus", autoAwarded: true, bonusReason: "mock_data_issue", answered: false, scoreDelta: 1, timeSpentSeconds: 5 },
+        },
+      },
+      submittedAt: "2026-12-17T10:00:00.000Z",
+    });
+
+    expect(entry.bonus).toBe(1);
+    expect(entry.bonusQuestions[0].bonusReason).toBe("mock_data_issue");
+
+    const reconstructed = reconstructMockAttemptReviewData(entry);
+    expect(reconstructed.resultSummary.bonus).toBe(1);
+    expect(reconstructed.resultSummary.maxScore).toBe(2);
+    expect(reconstructed.resultSummary.perQuestionResult["go:399254"]).toMatchObject({
+      status: "bonus",
+      autoAwarded: true,
+      bonusReason: "mock_data_issue",
+      scoreDelta: 1,
+    });
+  });
 });

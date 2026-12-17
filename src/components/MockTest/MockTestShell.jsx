@@ -1298,9 +1298,66 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
         [scorableCsCount, scorableGaCount]
     );
 
+    const poolQuestionByUid = useMemo(() => {
+        const pool = Array.isArray(mockQuestionPool) && mockQuestionPool.length > 0
+            ? mockQuestionPool
+            : baseMockQuestions;
+        const map = new Map();
+        (Array.isArray(pool) ? pool : []).forEach((question) => {
+            const uid = String(question?.question_uid || "").trim();
+            if (uid && !map.has(uid)) {
+                map.set(uid, question);
+            }
+        });
+        return map;
+    }, [baseMockQuestions, mockQuestionPool]);
+
     const paperQuestions = useMemo(() => {
         if (!selectedPaperYearSetKey) {
             return [];
+        }
+
+        const catalogOrderedUids = Array.isArray(selectedPaper?.orderedUids)
+            ? selectedPaper.orderedUids.map((uid) => String(uid || "").trim()).filter(Boolean)
+            : [];
+
+        if (catalogOrderedUids.length > 0) {
+            return catalogOrderedUids.map((uid) => {
+                const meta = questionMetaByUid[uid] || {};
+                const poolRow = poolQuestionByUid.get(uid);
+                const isPaperBonus = Boolean(meta?.autoAwarded || meta?.paperBonus);
+                if (poolRow) {
+                    return {
+                        ...poolRow,
+                        track: poolRow.track || meta.track || selectedPaper?.track,
+                        yearSetKey: poolRow.yearSetKey || meta.yearSetKey || selectedPaper?.yearSetKey,
+                        yearSetIdentity: poolRow.yearSetIdentity || meta.yearSetIdentity || selectedPaper?.yearSetIdentity,
+                        detailShardKey: poolRow.detailShardKey || meta.detailShardKey || meta.yearSetKey || selectedPaper?.yearSetKey,
+                        ...(isPaperBonus ? {
+                            autoAwarded: true,
+                            bonusReason: meta.bonusReason || "mock_data_issue",
+                        } : {}),
+                    };
+                }
+                return {
+                    question_uid: uid,
+                    uid,
+                    title: meta.title || uid,
+                    track: meta.track || selectedPaper?.track,
+                    yearSetKey: meta.yearSetKey || selectedPaper?.yearSetKey,
+                    yearSetIdentity: meta.yearSetIdentity || selectedPaper?.yearSetIdentity,
+                    detailShardKey: meta.detailShardKey || meta.yearSetKey || selectedPaper?.yearSetKey,
+                    section: meta.section || "CS",
+                    orderIndex: meta.orderIndex || null,
+                    type: meta.type || "",
+                    marks: meta.marks ?? 1,
+                    negativeMarks: meta.negativeMarks ?? 0,
+                    ...(isPaperBonus ? {
+                        autoAwarded: true,
+                        bonusReason: meta.bonusReason || "mock_data_issue",
+                    } : {}),
+                };
+            });
         }
 
         const rows = scorableQuestions.filter((question) => {
@@ -1310,7 +1367,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
         });
 
         return sortByCatalogOrder(rows, questionMetaByUid);
-    }, [questionMetaByUid, scorableQuestions, selectedPaperYearSetKey]);
+    }, [poolQuestionByUid, questionMetaByUid, scorableQuestions, selectedPaper?.orderedUids, selectedPaper?.track, selectedPaper?.yearSetIdentity, selectedPaper?.yearSetKey, selectedPaperYearSetKey]);
 
     const paperSections = useMemo(
         () => splitByCatalogSection(paperQuestions, questionMetaByUid),
@@ -1358,6 +1415,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
             }
 
             const isReadyPaper = Boolean(selectedPaper?.paperReady);
+            const hasOrderedCatalog = Array.isArray(selectedPaper?.orderedUids) && selectedPaper.orderedUids.length > 0;
             const requiredGaCount = Number.parseInt(
                 String(selectedPaper?.requiredGaCount ?? MOCK_SECTION_COUNTS.GA),
                 10
@@ -1372,10 +1430,18 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
             );
             const safeRequiredGaCount = Number.isFinite(requiredGaCount) ? requiredGaCount : MOCK_SECTION_COUNTS.GA;
             const safeRequiredCsCount = Number.isFinite(requiredCsCount) ? requiredCsCount : MOCK_SECTION_COUNTS.CS;
-            const hasRequiredValidatedRows =
-                paperGaQuestions.length === safeRequiredGaCount
-                && paperCsQuestions.length === safeRequiredCsCount;
+            const hasRequiredValidatedRows = hasOrderedCatalog
+                ? paperCsQuestions.length > 0
+                : (paperGaQuestions.length === safeRequiredGaCount
+                    && paperCsQuestions.length === safeRequiredCsCount);
             const canStartPaper = isReadyPaper && hasRequiredValidatedRows;
+            const paperBonusCount = Number(selectedPaper?.mockBonusCount || 0)
+                || (Array.isArray(selectedPaper?.blockedQuestions) ? selectedPaper.blockedQuestions.length : 0);
+            const paperWarningMessage = canStartPaper && paperBonusCount > 0
+                ? (selectedPaper?.statusReason && selectedPaper.statusReason !== "Release-ready."
+                    ? selectedPaper.statusReason
+                    : `${paperBonusCount} question${paperBonusCount === 1 ? "" : "s"} in this paper will be auto-awarded as Bonus so you can attempt the rest.`)
+                : "";
 
             return {
                 canStart: canStartPaper,
@@ -1387,6 +1453,8 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
                         : (MOCK_SECTION_COUNTS.GA + MOCK_SECTION_COUNTS.CS)
                 ),
                 availableSummary: paperSectionSummary,
+                warningMessage: paperWarningMessage,
+                bonusCount: paperBonusCount,
                 message: canStartPaper
                     ? ""
                     : (
@@ -1928,12 +1996,61 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
             const rawHydratedGa = await hydrateQuestions(gaQuestions);
             const rawHydratedCs = await hydrateQuestions(csQuestions);
 
-            const hydratedGaQuestions = rawHydratedGa.filter((q) => hasHydratedQuestionPayload(q));
-            const hydratedCsQuestions = rawHydratedCs.filter((q) => hasHydratedQuestionPayload(q));
+            const runtimeBonusByUid = {};
+            const normalizePaperHydratedSlot = (q) => {
+                const uid = String(q?.question_uid || "").trim();
+                const meta = questionMetaByUid[uid] || {};
+                const isCatalogBonus = Boolean(q?.autoAwarded || meta?.autoAwarded || meta?.paperBonus);
+                if (hasHydratedQuestionPayload(q)) {
+                    if (isCatalogBonus) {
+                        const bonusReason = q?.bonusReason || meta?.bonusReason || (meta?.autoAwarded ? "official_mta" : "mock_data_issue");
+                        runtimeBonusByUid[uid] = {
+                            autoAwarded: true,
+                            bonusReason,
+                            marks: Number(meta?.marks ?? q?.marks ?? 1),
+                        };
+                        return {
+                            ...q,
+                            autoAwarded: true,
+                            bonusReason,
+                        };
+                    }
+                    return q;
+                }
+                const slotMarks = Number(meta?.marks ?? q?.marks ?? 1);
+                runtimeBonusByUid[uid] = {
+                    autoAwarded: true,
+                    bonusReason: "unavailable",
+                    marks: Number.isFinite(slotMarks) ? slotMarks : 1,
+                };
+                return {
+                    ...q,
+                    question: q?.question || "",
+                    unavailable: true,
+                    autoAwarded: true,
+                    bonusReason: "unavailable",
+                };
+            };
 
-            if (selectedKind.id === "paper_mode" && (hydratedGaQuestions.length !== gaQuestions.length || hydratedCsQuestions.length !== csQuestions.length)) {
-                setStartError("Unable to load full question details for one or more questions in this paper. Please retry.");
-                return;
+            let hydratedGaQuestions;
+            let hydratedCsQuestions;
+            if (selectedKind.id === "paper_mode") {
+                hydratedGaQuestions = rawHydratedGa.map(normalizePaperHydratedSlot);
+                hydratedCsQuestions = rawHydratedCs.map(normalizePaperHydratedSlot);
+                if (strictSectionCounts) {
+                    strictSectionCounts = {
+                        GA: hydratedGaQuestions.length,
+                        CS: hydratedCsQuestions.length,
+                    };
+                }
+                const renderableCsCount = hydratedCsQuestions.filter((q) => !q.unavailable).length;
+                if (renderableCsCount === 0 && hydratedCsQuestions.length > 0) {
+                    setStartError("Unable to load full question details for this paper. Please retry.");
+                    return;
+                }
+            } else {
+                hydratedGaQuestions = rawHydratedGa.filter((q) => hasHydratedQuestionPayload(q));
+                hydratedCsQuestions = rawHydratedCs.filter((q) => hasHydratedQuestionPayload(q));
             }
 
             const totalQuestions = hydratedGaQuestions.length + hydratedCsQuestions.length;
@@ -1969,6 +2086,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
                     questionCount: totalQuestions,
                     selectedPaperYearSetKey,
                     selectedPaperLabel,
+                    ...(Object.keys(runtimeBonusByUid).length > 0 ? { runtimeBonusByUid } : {}),
                     setup: {
                         ...setupState,
                         customCount,

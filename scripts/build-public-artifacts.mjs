@@ -14,6 +14,7 @@ import { resolveQuestionType } from "../src/utils/questionTypeResolution.js";
 import { buildHomepageSearchCatalog } from "./build-homepage-search-catalog.mjs";
 import { enrichShardsWithSolutions } from "./pipeline/enrich-shards-with-solutions.mjs";
 import { buildGaOverlayArtifacts } from "./pipeline/build-ga-overlay-index.mjs";
+import { evaluateMockQuestionReadiness } from "../src/utils/mockPaperValidation.js";
 
 const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, "public");
@@ -1314,15 +1315,15 @@ function buildMockCatalog(questions = [], answersByQuestionUid = {}) {
     }
 
     const answerRecord = answersByQuestionUid[questionUid] || null;
-    const typeResolution = resolveMockQuestionType(question, answerRecord);
-    const type = typeResolution.type;
-    const isObjectiveType = Boolean(type && MOCK_OBJECTIVE_TYPES.has(type));
-    const isAutoAwardType = Boolean(type && MOCK_AUTO_AWARD_TYPES.has(type));
-    const validationIssues = [
-      ...typeResolution.issues,
-      ...(isObjectiveType ? getMockQuestionValidationIssues(question, answerRecord, type) : []),
-    ];
-    const mockReady = isAutoAwardType || (isObjectiveType && validationIssues.length === 0);
+    const readiness = evaluateMockQuestionReadiness({
+      question,
+      answerRecord,
+      checkLocalImageExists: (rel) => fs.existsSync(path.join(QUESTION_IMAGE_DIR, rel)),
+    });
+    const type = readiness.type;
+    const isAutoAwardType = readiness.autoAwarded;
+    const validationIssues = readiness.validationIssues;
+    const mockReady = readiness.scorable;
 
     if (!paperGroups.has(yearSet.key)) {
       paperGroups.set(yearSet.key, {
@@ -1359,6 +1360,7 @@ function buildMockCatalog(questions = [], answersByQuestionUid = {}) {
         title: String(question.title || "").trim(),
         type,
         autoAwarded: isAutoAwardType,
+        bonusReason: readiness.bonusReason,
         validationIssues,
         mockReady,
         legacyToken,
@@ -1379,6 +1381,7 @@ function buildMockCatalog(questions = [], answersByQuestionUid = {}) {
       questionUid,
       yearSetKey: yearSet.key,
       yearSetIdentity: yearSet.yearSetIdentity,
+      detailShardKey: yearSet.key,
       orderIndex: paperPosition.orderIndex,
       section: paperPosition.section,
       title: String(question.title || "").trim(),
@@ -1388,6 +1391,8 @@ function buildMockCatalog(questions = [], answersByQuestionUid = {}) {
       paperReady: false,
       scorable,
       autoAwarded: isAutoAwardType,
+      ...(!scorable ? { paperBonus: true } : {}),
+      ...(readiness.bonusReason ? { bonusReason: readiness.bonusReason } : (!scorable ? { bonusReason: "mock_data_issue" } : {})),
       ...(validationIssues.length > 0 ? { validationIssues } : {}),
     };
 
@@ -1427,6 +1432,7 @@ function buildMockCatalog(questions = [], answersByQuestionUid = {}) {
         questionUid: entry.questionUid,
         yearSetKey: entry.yearSetKey,
         yearSetIdentity: group.yearSetIdentity,
+        detailShardKey: entry.yearSetKey,
         orderIndex,
         section,
         title: entry.title,
@@ -1436,6 +1442,8 @@ function buildMockCatalog(questions = [], answersByQuestionUid = {}) {
         paperReady: false,
         scorable,
         autoAwarded: entry.autoAwarded,
+        ...(!scorable ? { paperBonus: true } : {}),
+        ...(entry.bonusReason ? { bonusReason: entry.bonusReason } : (!scorable ? { bonusReason: "mock_data_issue" } : {})),
         ...(entry.validationIssues?.length > 0 ? { validationIssues: entry.validationIssues } : {}),
       }, byQuestionUid);
     });
@@ -1457,42 +1465,44 @@ function buildMockCatalog(questions = [], answersByQuestionUid = {}) {
       const requiredCsCount = isLegacyPartialCandidate ? csCount : MOCK_SECTION_COUNTS.CS;
       const belowLegacyMinimum =
         isLegacyPartialCandidate && requiredQuestionCount < MOCK_LEGACY_PARTIAL_MIN_QUESTIONS;
-      const blockedQuestions = group.questionUids
+      const orderedMetas = group.questionUids
         .map((questionUid) => byQuestionUid[questionUid])
-        .filter((meta) => meta && !meta.scorable)
-        .sort(sortMockMetaByOrder)
+        .filter(Boolean)
+        .sort(sortMockMetaByOrder);
+      const orderedUids = orderedMetas.map((meta) => meta.questionUid);
+      const blockedQuestions = orderedMetas
+        .filter((meta) => !meta.scorable)
         .map((meta) => ({
           questionUid: meta.questionUid,
           title: meta.title,
           section: meta.section,
           orderIndex: meta.orderIndex,
           marks: meta.marks,
+          bonusReason: meta.bonusReason || "mock_data_issue",
           validationIssues: meta.validationIssues || [],
         }));
+      const officialBonusCount = orderedMetas.filter((meta) => meta.scorable && meta.autoAwarded).length;
+      const mockBonusCount = blockedQuestions.length;
       const paperReady =
         !group.hasDuplicatePosition
         && requiredQuestionCount > 0
         && !belowLegacyMinimum
-        && group.questionUids.length === requiredQuestionCount
-        && (isLegacyPartialCandidate || (hasCompleteGaSection && hasCompleteCsSection))
-        && group.scorableCandidateCount === requiredQuestionCount;
+        && group.questionUids.length > 0
+        && group.scorableCsCount > 0;
       let statusReason = "Release-ready.";
 
       if (group.hasDuplicatePosition) {
         statusReason = "Duplicate paper slots detected in the parsed question set.";
       } else if (belowLegacyMinimum) {
         statusReason = `Legacy paper has only ${requiredQuestionCount} parsed questions (minimum ${MOCK_LEGACY_PARTIAL_MIN_QUESTIONS} required).`;
+      } else if (group.scorableCsCount === 0) {
+        statusReason = "Paper has no scorable technical-section questions.";
       } else if (!isLegacyPartialCandidate && group.questionUids.length !== MOCK_STANDARD_TOTAL_QUESTIONS) {
-        statusReason = `Parsed ${group.questionUids.length}/65 total questions for this paper.`;
+        statusReason = `Paper ready with ${group.questionUids.length}/${MOCK_STANDARD_TOTAL_QUESTIONS} parsed questions${mockBonusCount > 0 ? ` (${mockBonusCount} bonus)` : ""}.`;
       } else if (!isLegacyPartialCandidate && (!hasCompleteGaSection || !hasCompleteCsSection)) {
-        statusReason = `Incomplete paper structure (${gaCount} GA / ${csCount} CS parsed).`;
-      } else if (blockedQuestions.length > 0) {
-        const validationBlockedCount = blockedQuestions.filter((question) => (
-          Array.isArray(question.validationIssues) && question.validationIssues.length > 0
-        )).length;
-        statusReason = validationBlockedCount > 0
-          ? `Invalid mock question data for ${validationBlockedCount} question${validationBlockedCount === 1 ? "" : "s"}.`
-          : `Missing verified answers for ${blockedQuestions.length} question${blockedQuestions.length === 1 ? "" : "s"}.`;
+        statusReason = `Paper ready with incomplete structure (${gaCount} GA / ${csCount} CS parsed${mockBonusCount > 0 ? `, ${mockBonusCount} bonus` : ""}).`;
+      } else if (mockBonusCount > 0) {
+        statusReason = `Paper ready with ${mockBonusCount} bonus-awarded question${mockBonusCount === 1 ? "" : "s"} (unresolved question/answer metadata).`;
       } else if (isLegacyPartialCandidate) {
         statusReason = `Legacy partial paper ready (${requiredQuestionCount} parsed questions).`;
       }
@@ -1528,6 +1538,9 @@ function buildMockCatalog(questions = [], answersByQuestionUid = {}) {
           requiredQuestionCount - group.scorableCandidateCount,
           0
         ),
+        bonusCount: officialBonusCount + mockBonusCount,
+        mockBonusCount,
+        orderedUids,
         statusReason,
         blockedQuestions,
       };

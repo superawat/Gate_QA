@@ -77,6 +77,9 @@ export const isValidEmbeddedQuestion = (q) => {
   if (rawType && !VALID_MOCK_TYPES.has(rawType)) {
     return false;
   }
+  if (q.autoAwarded || q.unavailable || q.paperBonus) {
+    return true;
+  }
   const questionContent = String(q.question || q.preview || q.searchText || "").trim();
   const hasContent = questionContent.length > 0;
   const hasOptions = Array.isArray(q.options) && q.options.length > 0;
@@ -617,6 +620,10 @@ const serializeEmbeddedAttemptQuestion = (q = {}) => ({
   exam: q.exam,
   marks: q.marks,
   negativeMarks: q.negativeMarks,
+  ...(q.autoAwarded ? { autoAwarded: true } : {}),
+  ...(q.bonusReason ? { bonusReason: q.bonusReason } : {}),
+  ...(q.unavailable ? { unavailable: true } : {}),
+  ...(q.paperBonus ? { paperBonus: true } : {}),
   ...(q.answerMeta ? { answerMeta: q.answerMeta } : (q.answer_meta ? { answerMeta: q.answer_meta } : {})),
 });
 
@@ -777,19 +784,52 @@ export const MockTestProvider = ({ children }) => {
     () => buildFallbackMockMetaByUid(mockQuestionPool),
     [mockQuestionPool, answersLoaded]
   );
+  const paperModeMetaByUid = useMemo(() => {
+    const base = {
+      ...catalogQuestionMetaByUid,
+      ...aptitudeQuestionMetaByUid,
+    };
+    const runtimeBonusByUid = attemptMeta?.runtimeBonusByUid && typeof attemptMeta.runtimeBonusByUid === "object"
+      ? attemptMeta.runtimeBonusByUid
+      : {};
+    const promoted = {};
+    Object.entries(base).forEach(([uid, meta]) => {
+      if (meta?.paperBonus || meta?.autoAwarded || runtimeBonusByUid[uid]) {
+        const override = runtimeBonusByUid[uid] || {};
+        promoted[uid] = {
+          ...meta,
+          ...override,
+          autoAwarded: true,
+          negativeMarks: 0,
+          bonusReason: override.bonusReason || meta?.bonusReason || "mock_data_issue",
+        };
+      } else {
+        promoted[uid] = meta;
+      }
+    });
+    Object.entries(runtimeBonusByUid).forEach(([uid, override]) => {
+      if (!promoted[uid]) {
+        promoted[uid] = {
+          questionUid: uid,
+          ...override,
+          autoAwarded: true,
+          negativeMarks: 0,
+        };
+      }
+    });
+    return promoted;
+  }, [aptitudeQuestionMetaByUid, attemptMeta?.runtimeBonusByUid, catalogQuestionMetaByUid]);
+
   const questionMetaByUid = useMemo(() => {
     if (attemptMeta?.kindId === "paper_mode") {
-      return {
-        ...catalogQuestionMetaByUid,
-        ...aptitudeQuestionMetaByUid,
-      };
+      return paperModeMetaByUid;
     }
     return {
       ...fallbackQuestionMetaByUid,
       ...catalogQuestionMetaByUid,
       ...aptitudeQuestionMetaByUid,
     };
-  }, [aptitudeQuestionMetaByUid, attemptMeta?.kindId, catalogQuestionMetaByUid, fallbackQuestionMetaByUid]);
+  }, [aptitudeQuestionMetaByUid, attemptMeta?.kindId, catalogQuestionMetaByUid, fallbackQuestionMetaByUid, paperModeMetaByUid]);
   const paperCatalog = useMemo(
     () => (Array.isArray(catalog?.papers) ? catalog.papers : []),
     [catalog]
@@ -1147,9 +1187,28 @@ export const MockTestProvider = ({ children }) => {
     const isPaperMode = parsedAttempt?.meta?.kindId === "paper_mode";
     const embeddedQuestions = Array.isArray(parsedAttempt?.questions) ? parsedAttempt.questions : [];
     const embeddedMetaByUid = buildFallbackMockMetaByUid(embeddedQuestions);
-    const effectiveMetaByUid = isPaperMode
+    const baseEffectiveMetaByUid = isPaperMode
       ? { ...catalogQuestionMetaByUid, ...aptitudeQuestionMetaByUid }
       : { ...embeddedMetaByUid, ...fallbackQuestionMetaByUid, ...catalogQuestionMetaByUid, ...aptitudeQuestionMetaByUid };
+    const runtimeBonusByUid = isPaperMode && parsedAttempt?.meta?.runtimeBonusByUid && typeof parsedAttempt.meta.runtimeBonusByUid === "object"
+      ? parsedAttempt.meta.runtimeBonusByUid
+      : {};
+    const effectiveMetaByUid = isPaperMode
+      ? Object.fromEntries(
+          Object.entries({ ...baseEffectiveMetaByUid, ...runtimeBonusByUid }).map(([uid, meta]) => {
+            const override = runtimeBonusByUid[uid];
+            if (meta?.paperBonus || meta?.autoAwarded || override) {
+              return [uid, {
+                ...meta,
+                ...(override || {}),
+                autoAwarded: true,
+                negativeMarks: 0,
+              }];
+            }
+            return [uid, meta];
+          })
+        )
+      : baseEffectiveMetaByUid;
     const embeddedMap = new Map(
       embeddedQuestions
         .filter((q) => isValidEmbeddedQuestion(q))
@@ -1179,6 +1238,9 @@ export const MockTestProvider = ({ children }) => {
             : embeddedQuestion.normalizedOptions,
           answerMeta: currentQuestion.answerMeta || currentQuestion.answer_meta || embeddedQuestion.answerMeta || embeddedQuestion.answer_meta,
           detailed_solution: currentQuestion.detailed_solution || embeddedQuestion.detailed_solution,
+          ...(embeddedQuestion.unavailable ? { unavailable: true } : {}),
+          ...(embeddedQuestion.autoAwarded ? { autoAwarded: true } : {}),
+          ...(embeddedQuestion.bonusReason ? { bonusReason: embeddedQuestion.bonusReason } : {}),
         };
         question = restoreEmbeddedQuestionWithCatalogType(merged, catalogQuestionMetaByUid);
       } else {
@@ -1187,7 +1249,11 @@ export const MockTestProvider = ({ children }) => {
       if (!question) {
         return { ok: false, reason: "invalid_uid", retry: true };
       }
-      if (!hasValidMockQuestionForPool(question, effectiveMetaByUid) && !embeddedMap.has(uid)) {
+      const meta = effectiveMetaByUid[uid];
+      const isAllowedBonus = Boolean(
+        isPaperMode && (question?.autoAwarded || question?.unavailable || meta?.autoAwarded || meta?.paperBonus)
+      );
+      if (!isAllowedBonus && !hasValidMockQuestionForPool(question, effectiveMetaByUid) && !embeddedMap.has(uid)) {
         return { ok: false, reason: "invalid_uid" };
       }
       restoredQuestions.push(question);
@@ -1508,10 +1574,38 @@ export const MockTestProvider = ({ children }) => {
     gaQuestions = normalizedSections.ga;
     csQuestions = normalizedSections.cs;
 
+    const isPaperStart = config?.meta?.kindId === "paper_mode";
+    const startRuntimeBonus = isPaperStart && config?.meta?.runtimeBonusByUid && typeof config.meta.runtimeBonusByUid === "object"
+      ? config.meta.runtimeBonusByUid
+      : {};
+    const effectiveMetaForStart = isPaperStart
+      ? Object.fromEntries(
+          Object.entries({ ...catalogQuestionMetaByUid, ...aptitudeQuestionMetaByUid, ...startRuntimeBonus }).map(([uid, meta]) => {
+            const override = startRuntimeBonus[uid];
+            if (meta?.paperBonus || meta?.autoAwarded || override) {
+              return [uid, {
+                ...meta,
+                ...(override || {}),
+                autoAwarded: true,
+                negativeMarks: 0,
+              }];
+            }
+            return [uid, meta];
+          })
+        )
+      : questionMetaByUid;
+
     const orderedQuestions = [...gaQuestions, ...csQuestions];
     if (
       orderedQuestions.length === 0
-      || !orderedQuestions.every((question) => hasValidMockQuestionForPool(question, questionMetaByUid))
+      || !orderedQuestions.every((question) => {
+        const uid = normalizeUid(question?.question_uid);
+        const meta = effectiveMetaForStart[uid];
+        if (isPaperStart && (question?.autoAwarded || question?.unavailable || question?.paperBonus || meta?.autoAwarded || meta?.paperBonus)) {
+          return Boolean(uid);
+        }
+        return hasValidMockQuestionForPool(question, effectiveMetaForStart);
+      })
     ) {
       return false;
     }
@@ -1544,7 +1638,7 @@ export const MockTestProvider = ({ children }) => {
       questions: orderedQuestions,
       responses: {},
       questionTimeSpent: {},
-      questionMetaByUid,
+      questionMetaByUid: effectiveMetaForStart,
       attemptMeta: config?.meta || null,
     };
 
@@ -1794,7 +1888,11 @@ export const MockTestProvider = ({ children }) => {
         }
 
         const questionResult = nextSummary.perQuestionResult?.[questionUid];
-        if (!questionResult?.answered && questionResult?.correct !== true) {
+        if (
+          (!questionResult?.answered && questionResult?.correct !== true)
+          || questionResult?.status === "bonus"
+          || questionResult?.status === "excluded"
+        ) {
           return;
         }
 

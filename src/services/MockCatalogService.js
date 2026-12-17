@@ -1,6 +1,6 @@
 import { getQuestionTrack, getQuestionYearSetIdentity } from "../utils/examTrack";
 import { readBranchPreferences } from "../utils/branchPreference";
-import { getNegativeMarksForQuestion } from "../utils/mockTest";
+import { getNegativeMarksForQuestion, isMockAutoAwardType } from "../utils/mockTest";
 
 export const getMockPaperYearSetIdentity = (paper = {}) => (
   String(paper?.yearSetIdentity || getQuestionYearSetIdentity(paper, paper?.track) || paper?.yearSetKey || "").trim()
@@ -24,7 +24,10 @@ export class MockCatalogService {
           ...paper,
           track,
           yearSetIdentity: getQuestionYearSetIdentity(paper, track),
+          orderedUids: Array.isArray(paper?.orderedUids) ? paper.orderedUids : [],
           blockedQuestions: Array.isArray(paper?.blockedQuestions) ? paper.blockedQuestions : [],
+          mockBonusCount: Number.isFinite(Number(paper?.mockBonusCount)) ? Number(paper.mockBonusCount) : 0,
+          bonusCount: Number.isFinite(Number(paper?.bonusCount)) ? Number(paper.bonusCount) : 0,
           statusReason: String(paper?.statusReason || ""),
         };
       })
@@ -120,28 +123,82 @@ export class MockCatalogService {
                     const qNumMatch = uid.match(/[:\-q](\d+)$/i) || String(q.title || "").match(/question:\s*(\d+)/i);
                     const qNum = qNumMatch ? parseInt(qNumMatch[1], 10) : (questionsByYearSet.get(ysKey)?.length || 1);
                     const qType = q.type || "MCQ";
-                    const qMarks = q.marks || 1;
+                    const qMarks = Number.isFinite(Number(q.marks)) && Number(q.marks) > 0 ? Number(q.marks) : 1;
+                    const qAutoAwarded = Boolean(q.autoAwarded || isMockAutoAwardType(qType));
+                    const qValidationIssues = Array.isArray(q.validationIssues) ? q.validationIssues : [];
+                    const qScorable = q.scorable !== undefined
+                      ? Boolean(q.scorable)
+                      : (qValidationIssues.length === 0 && (qAutoAwarded || Boolean(qType)));
+                    const qBonusReason = q.bonusReason || (qAutoAwarded ? "official_mta" : (!qScorable ? "mock_data_issue" : undefined));
                     branchByQuestionUid[uid] = {
                       questionUid: uid,
                       track,
                       yearSetKey: q.yearSetKey || ysKey,
                       yearSetIdentity: q.yearSetIdentity || ysKey,
-                      orderIndex: q.orderIndex || qNum,
+                      detailShardKey: q.detailShardKey || q.yearSetKey || ysKey,
+                      orderIndex: Number.isFinite(Number(q.orderIndex)) ? Number(q.orderIndex) : (Number.isFinite(Number(q.question_number)) ? Number(q.question_number) : qNum),
                       section: isGa ? "GA" : "CS",
+                      title: q.title || "",
                       type: qType,
                       marks: qMarks,
                       negativeMarks: getNegativeMarksForQuestion(qType, qMarks),
-                      scorable: true,
+                      scorable: qScorable,
+                      autoAwarded: qAutoAwarded,
+                      ...(!qScorable ? { paperBonus: true } : {}),
+                      ...(qBonusReason ? { bonusReason: qBonusReason } : {}),
+                      ...(qValidationIssues.length > 0 ? { validationIssues: qValidationIssues } : {}),
                       paperReady: true,
                     };
-                    branchScorableQuestionUids.push(uid);
+                    if (qScorable) {
+                      branchScorableQuestionUids.push(uid);
+                    }
                   }
                 }
 
                 for (const ys of data.yearSets) {
                   const ysQuestions = questionsByYearSet.get(ys.identity) || questionsByYearSet.get(ys.key) || [];
-                  const gaCount = ysQuestions.filter((q) => q.subjectSlug === "ga" || q.subject === "General Aptitude").length;
-                  const csCount = ysQuestions.length - gaCount;
+                  const ysMetas = ysQuestions
+                    .map((q) => branchByQuestionUid[String(q.question_uid || "").trim()])
+                    .filter(Boolean)
+                    .sort((left, right) => {
+                      if (left.section !== right.section) {
+                        return left.section === "GA" ? -1 : 1;
+                      }
+                      if ((left.orderIndex || 0) !== (right.orderIndex || 0)) {
+                        return (left.orderIndex || 0) - (right.orderIndex || 0);
+                      }
+                      return String(left.questionUid).localeCompare(String(right.questionUid));
+                    });
+                  const gaMetas = ysMetas.filter((m) => m.section === "GA");
+                  const csMetas = ysMetas.filter((m) => m.section === "CS");
+                  const gaCount = gaMetas.length;
+                  const csCount = csMetas.length;
+                  const scorableGaCount = gaMetas.filter((m) => m.scorable).length;
+                  const scorableCsCount = csMetas.filter((m) => m.scorable).length;
+                  const scorableCount = scorableGaCount + scorableCsCount;
+                  const blockedQuestions = ysMetas
+                    .filter((m) => !m.scorable)
+                    .map((m) => ({
+                      questionUid: m.questionUid,
+                      title: m.title,
+                      section: m.section,
+                      orderIndex: m.orderIndex,
+                      marks: m.marks,
+                      bonusReason: m.bonusReason || "mock_data_issue",
+                      validationIssues: m.validationIssues || [],
+                    }));
+                  const officialBonusCount = ysMetas.filter((m) => m.scorable && m.autoAwarded).length;
+                  const mockBonusCount = blockedQuestions.length;
+                  const paperReady = ysQuestions.length > 0 && scorableCsCount > 0;
+                  let statusReason = "Release-ready.";
+                  if (ysQuestions.length === 0 || scorableCsCount === 0) {
+                    statusReason = "Paper has no scorable technical-section questions.";
+                  } else if (mockBonusCount > 0) {
+                    statusReason = `Paper ready with ${mockBonusCount} bonus-awarded question${mockBonusCount === 1 ? "" : "s"} (unresolved question/answer metadata).`;
+                  }
+                  ysMetas.forEach((m) => {
+                    m.paperReady = paperReady;
+                  });
                   branchPapers.push({
                     yearSetKey: ys.key,
                     yearSetIdentity: ys.identity,
@@ -149,19 +206,22 @@ export class MockCatalogService {
                     year: ys.year,
                     set: ys.set || 1,
                     label: `GATE ${(ys.track || track).toUpperCase()} ${ys.year}${ys.set && ys.set > 1 ? ` Set ${ys.set}` : ""}`,
-                    paperReady: ysQuestions.length > 0,
-                    gaCount: gaCount,
-                    csCount: csCount,
+                    paperReady,
+                    gaCount,
+                    csCount,
                     requiredQuestionCount: ysQuestions.length,
                     requiredGaCount: gaCount,
                     requiredCsCount: csCount,
                     durationMinutes: 180,
-                    scorableCount: ysQuestions.length,
-                    scorableGaCount: gaCount,
-                    scorableCsCount: csCount,
-                    missingScorableCount: 0,
-                    statusReason: "Release-ready.",
-                    blockedQuestions: [],
+                    scorableCount,
+                    scorableGaCount,
+                    scorableCsCount,
+                    missingScorableCount: Math.max(ysQuestions.length - scorableCount, 0),
+                    bonusCount: officialBonusCount + mockBonusCount,
+                    mockBonusCount,
+                    orderedUids: ysMetas.map((m) => m.questionUid),
+                    statusReason,
+                    blockedQuestions,
                     source: `gate${track}`,
                   });
                 }
