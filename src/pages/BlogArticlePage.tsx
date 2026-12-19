@@ -19,7 +19,7 @@ export default function BlogArticlePage() {
           path={slug ? buildBlogArticlePath(slug) : BLOG_ROUTE}
           noIndex
         />
-        <PageShell contentClassName="flex items-center justify-center py-12">
+        <PageShell showHeader={false} contentClassName="flex items-center justify-center py-12">
           <section className="w-full max-w-xl rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[color:var(--color-text-muted)]">
               GateQA Guides

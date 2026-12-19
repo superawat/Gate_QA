@@ -166,7 +166,7 @@ export default function BlogListPage() {
         schemaOrg={[breadcrumbsSchema, collectionSchema, itemListSchema]}
       />
 
-      <PageShell contentClassName="py-4 sm:py-7" fluid>
+      <PageShell contentClassName="py-4 sm:py-7" fluid showHeader={false}>
         <div className="mx-auto w-full max-w-[88rem] space-y-6 sm:space-y-8">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[color:var(--color-text-muted)]">
             <Link to="/" className="hover:text-[color:var(--color-primary-text)]">Home</Link>

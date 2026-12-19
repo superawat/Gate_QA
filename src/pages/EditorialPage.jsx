@@ -580,7 +580,7 @@ export default function EditorialPage({ data: propData }) {
         schemaOrg={schemas}
       />
 
-      <PageShell fluid contentClassName="ep-shell">
+      <PageShell fluid showHeader={false} contentClassName="ep-shell">
         <motion.div
           initial="hidden"
           animate="visible"

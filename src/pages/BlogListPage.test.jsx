@@ -9,7 +9,12 @@ import { describe, expect, test, vi } from "vitest";
 import BlogListPage from "./BlogListPage";
 
 vi.mock("../components/Layout/PageShell", () => ({
-  default: ({ children }) => <div>{children}</div>,
+  default: ({ children, showHeader }) => (
+    <div>
+      {showHeader === false ? null : <div className="app-header-inner">Site Header</div>}
+      {children}
+    </div>
+  ),
 }));
 
 vi.mock("../components/SEO/SEOHead", () => ({
@@ -27,6 +32,8 @@ describe("BlogListPage", () => {
     );
 
     expect(screen.getByRole("heading", { name: /prep guides & exam insights/i })).toBeTruthy();
+    // Site header removed from the blog listing page
+    expect(screen.queryByText("Site Header")).toBeNull();
     expect(screen.getByPlaceholderText(/search articles/i)).toBeTruthy();
     expect(screen.getByText(/high priority topics for gate cs/i)).toBeTruthy();
     expect(screen.getByRole("button", { name: /^all$/i })).toBeTruthy();

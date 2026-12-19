@@ -16,7 +16,7 @@ vi.mock("../components/SEO/SEOHead", () => ({
 
 describe("BlogArticlePage", () => {
   test("renders valid article by slug", () => {
-    render(
+    const { container } = render(
       <MemoryRouter initialEntries={["/blog/gate-cse-2027-syllabus-changes"]}>
         <Routes>
           <Route path="/blog/:slug" element={<BlogArticlePage />} />
@@ -26,6 +26,9 @@ describe("BlogArticlePage", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: /GATE CS 2027 Syllabus Revision/i })).toBeTruthy();
     expect(screen.getByText(/Back to all articles/i)).toBeTruthy();
+    // Site header removed from blog articles
+    expect(container.querySelector(".app-header-inner")).toBeNull();
+    expect(screen.queryByText("Back Home")).toBeNull();
     // Sidebars removed: single reading column on web and mobile
     expect(screen.queryByText("On this page")).toBeNull();
     expect(screen.queryByRole("heading", { name: /Boost Your Score/i })).toBeNull();
