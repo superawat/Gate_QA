@@ -63,7 +63,7 @@ describe("HomeMarquee", () => {
   test("clicking a branch chip navigates to the GATE 2027 exam dates article", () => {
     render(<HomeMarquee />);
 
-    const csChip = screen.getAllByRole("button", { name: /^CS:/i })[0];
+    const csChip = screen.getAllByRole("button", { name: /^CS\s/i })[0];
     fireEvent.click(csChip);
     expect(navigateMock).toHaveBeenCalledWith("/blog/gate-2027-exam-dates");
   });
@@ -73,9 +73,10 @@ describe("HomeMarquee", () => {
 
     render(<HomeMarquee />);
 
+    const knownBadges = ["All Papers", "CS", "DA", "EC", "EE", "ME", "CE", "IN"];
     const chipBadges = screen
       .getAllByRole("button")
-      .map((button) => button.getAttribute("aria-label")?.split(":")[0])
+      .map((button) => knownBadges.find((badge) => button.textContent?.startsWith(badge)))
       .filter(Boolean);
     expect(chipBadges[0]).toBe("All Papers");
     expect(chipBadges[1]).toBe("EC");

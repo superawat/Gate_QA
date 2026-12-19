@@ -12,7 +12,6 @@ import {
   FaLightbulb,
   FaBookOpen,
   FaExclamationTriangle,
-  FaList,
   FaTimes,
   FaCalendarAlt,
   FaEdit,
@@ -48,98 +47,6 @@ const staggerContainer = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
 };
-
-/* ─── Build ToC from richCopy ──────────────────────────────────────────────── */
-function buildToC(richCopy = []) {
-  const toc = [];
-  richCopy.forEach((item, idx) => {
-    if (item?.type === "h2") {
-      toc.push({ id: `section-${idx}`, label: item.text });
-    }
-  });
-  return toc;
-}
-
-/* ─── Sticky Table of Contents ─────────────────────────────────────────────── */
-function TableOfContents({ items, activeId }) {
-  if (!items.length) return null;
-  return (
-    <nav aria-label="Table of contents" className="ep-toc">
-      <p className="ep-toc__title">On this page</p>
-      <ul className="ep-toc__list">
-        {items.map((item) => (
-          <li key={item.id}>
-            <a
-              href={`#${item.id}`}
-              className={`ep-toc__link${activeId === item.id ? " ep-toc__link--active" : ""}`}
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-              }}
-            >
-              <span className="ep-toc__dot" />
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
-/* ─── Mobile ToC Drawer ─────────────────────────────────────────────────────── */
-function MobileToCDrawer({ items, activeId }) {
-  const [open, setOpen] = useState(false);
-  if (!items.length) return null;
-  return (
-    <div className="ep-mob-toc">
-      <button
-        type="button"
-        className="ep-mob-toc__trigger"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls="mobile-toc-panel"
-      >
-        <FaList size={13} />
-        <span>On this page</span>
-        <FaChevronDown size={11} className={`ep-mob-toc__chevron${open ? " ep-mob-toc__chevron--open" : ""}`} />
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id="mobile-toc-panel"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: "easeInOut" }}
-            className="overflow-hidden"
-          >
-            <ul className="ep-mob-toc__list">
-              {items.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    className={`ep-mob-toc__link${activeId === item.id ? " ep-mob-toc__link--active" : ""}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setOpen(false);
-                      setTimeout(() => {
-                        document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-                      }, 200);
-                    }}
-                  >
-                    <FaChevronRight size={8} className="shrink-0 opacity-50" />
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
 
 /* ─── FAQ Accordion ─────────────────────────────────────────────────────────── */
 const FaqAccordionItem = ({ faq, isOpen, onToggle }) => (
@@ -577,30 +484,11 @@ export default function EditorialPage({ data: propData }) {
   const location = useLocation();
   const data = propData || EDITORIAL_PAGES.find((p) => p.path === location.pathname) || EDITORIAL_PAGES[0];
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
-  const [activeId, setActiveId] = useState("");
   const [readingProgress, setReadingProgress] = useState(0);
   const mainRef = useRef(null);
 
-  const toc = buildToC(data?.richCopy);
   const isBlogArticle = data?.showInBlog === true;
   const adjacentArticles = isBlogArticle ? getAdjacentBlogArticles(data.slug || "") : {};
-
-  /* Intersection Observer for ToC highlight */
-  useEffect(() => {
-    if (!toc.length || typeof IntersectionObserver === "undefined") return;
-    const observers = [];
-    toc.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActiveId(id); },
-        { rootMargin: "-20% 0px -70% 0px" }
-      );
-      obs.observe(el);
-      observers.push(obs);
-    });
-    return () => observers.forEach((o) => o.disconnect());
-  }, [toc]);
 
   useEffect(() => {
     if (!isBlogArticle) return undefined;
@@ -692,7 +580,7 @@ export default function EditorialPage({ data: propData }) {
         schemaOrg={schemas}
       />
 
-      <PageShell contentClassName="ep-shell">
+      <PageShell fluid contentClassName="ep-shell">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -754,20 +642,8 @@ export default function EditorialPage({ data: propData }) {
             </div>
           </motion.header>
 
-          {/* Mobile ToC */}
-          <motion.div variants={fadeUp}>
-            <MobileToCDrawer items={toc} activeId={activeId} />
-          </motion.div>
-
-          {/* Main 3-column grid: ToC | Content | Sidebar */}
+          {/* Single centered reading column (no sidebars) */}
           <div className="ep-layout">
-
-            {/* Desktop ToC column */}
-            <aside className="ep-toc-col">
-              <div className="ep-toc-col__sticky">
-                <TableOfContents items={toc} activeId={activeId} />
-              </div>
-            </aside>
 
             {/* Main content */}
             <motion.main variants={fadeUp} className="ep-main">
@@ -858,48 +734,6 @@ export default function EditorialPage({ data: propData }) {
                 </nav>
               )}
             </motion.main>
-
-            {/* Right Sidebar */}
-            <motion.aside variants={fadeUp} className="ep-sidebar">
-              <div className="ep-sidebar__sticky">
-                {/* CTA Card */}
-                <div className="ep-sidebar__cta-card">
-                  <div className="ep-sidebar__cta-icon"><FaBookOpen /></div>
-                  <h3 className="ep-sidebar__cta-title">Boost Your Score</h3>
-                  <p className="ep-sidebar__cta-desc">
-                    Solve actual previous exam papers in a timed environment and track your progress.
-                  </p>
-                  <div className="ep-sidebar__steps">
-                    {["Category & Subject Filters", "Performance Insights", "Detailed Solutions"].map((step, i) => (
-                      <div key={step} className="ep-sidebar__step">
-                        <span className="ep-sidebar__step-num">{i + 1}</span>
-                        <span className="ep-sidebar__step-label">{step}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <Link to={data.ctaHref} className="ep-sidebar__cta-btn">
-                    {data.ctaLabel}
-                    <FaArrowRight size={12} />
-                  </Link>
-                </div>
-
-                {/* Related Articles */}
-                {data.relatedArticles?.length > 0 && (
-                  <div className="ep-sidebar__related">
-                    <h3 className="ep-sidebar__related-title">
-                      <FaBookOpen size={13} className="text-[color:var(--color-primary-text)]" />
-                      More Articles
-                    </h3>
-                    {data.relatedArticles.map((art, i) => (
-                      <Link key={i} to={art.path} className="ep-sidebar__related-link">
-                        <FaChevronRight size={9} className="ep-sidebar__related-chevron" />
-                        <span>{art.label}</span>
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </motion.aside>
           </div>
         </motion.div>
       </PageShell>

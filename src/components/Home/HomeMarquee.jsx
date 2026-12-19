@@ -131,6 +131,14 @@ export default function HomeMarquee() {
         <ul className="home-marquee-track" role="list">
           {items.map((item, index) => {
             const isDuplicate = index >= updates.length;
+            const chipClassName = `home-marquee-chip ${item.isNew ? "home-marquee-chip--highlight" : ""}`;
+            const chipContent = (
+              <>
+                <span className="home-marquee-chip-badge">{item.badge}</span>{" "}
+                <span className="home-marquee-chip-text">{item.text}</span>
+                <FiArrowRight className="home-marquee-chip-arrow" aria-hidden="true" />
+              </>
+            );
             return (
               /* eslint-disable-next-line react/no-array-index-key */
               <li
@@ -138,17 +146,19 @@ export default function HomeMarquee() {
                 className={`home-marquee-item ${isDuplicate ? "home-marquee-item--duplicate" : ""}`}
                 aria-hidden={isDuplicate ? "true" : undefined}
               >
-                <button
-                  type="button"
-                  className={`home-marquee-chip ${item.isNew ? "home-marquee-chip--highlight" : ""}`}
-                  tabIndex={isDuplicate ? -1 : 0}
-                  aria-label={`${item.badge}: ${item.text}`}
-                  onClick={() => handleItemClick(item)}
-                >
-                  <span className="home-marquee-chip-badge">{item.badge}</span>
-                  <span className="home-marquee-chip-text">{item.text}</span>
-                  <FiArrowRight className="home-marquee-chip-arrow" aria-hidden="true" />
-                </button>
+                {isDuplicate ? (
+                  // Decorative loop clone: a plain span, never a focusable control
+                  // inside aria-hidden content.
+                  <span className={chipClassName}>{chipContent}</span>
+                ) : (
+                  <button
+                    type="button"
+                    className={chipClassName}
+                    onClick={() => handleItemClick(item)}
+                  >
+                    {chipContent}
+                  </button>
+                )}
               </li>
             );
           })}

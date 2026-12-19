@@ -597,7 +597,7 @@ function buildStaticRoot(page) {
     '    <div id="app-splash-spinner" aria-hidden="true"></div>',
     '    <p id="app-splash-text">Loading GateQA</p>',
     '  </div>',
-    '  <main class="seo-prerender" style="max-width: 860px; margin: 0 auto; padding: 32px 20px; font-family: Segoe UI, Inter, system-ui, sans-serif; line-height: 1.6; color: #0f172a;">',
+    '  <main class="seo-prerender" style="max-width: 860px; margin: 0 auto; padding: 32px 20px; font-family: Inter, "Segoe UI", system-ui, sans-serif; line-height: 1.6; color: #0f172a;">',
     `    <p style="margin: 0 0 8px; color: #0369a1; font-size: 13px; font-weight: 700; text-transform: uppercase;">${escapeHtml(page.eyebrow || "GateQA")}</p>`,
     `    <h1 style="margin: 0; font-size: 36px; line-height: 1.15;">${escapeHtml(page.h1 || page.title)}</h1>`,
     links ? `    <nav style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;">${links}</nav>` : "",

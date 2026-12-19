@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -103,6 +103,7 @@
 
 :root {
   --font-display: 'DM Serif Display', Georgia, serif;
+  --font-sans: "Inter", "SF Pro Display", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   color-scheme: light;
   --color-bg: #f9fafb;
   --color-surface: #ffffff;
@@ -2447,8 +2448,10 @@ body {
   min-width: 320px;
   background: #f9fafb;
   color: var(--color-text);
-  font-family: "Inter", "SF Pro Display", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 :root[data-theme="dark"] body {
@@ -3996,11 +3999,13 @@ canvas {
 .ep-back-blog:hover { text-decoration: underline; }
 
 .ep-root {
-  max-width: 88rem;
+  max-width: none;
+  width: 100%;
   margin-inline: auto;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  font-family: var(--font-sans);
 }
 
 /* Breadcrumb */
@@ -4052,12 +4057,14 @@ canvas {
   width: fit-content;
 }
 .ep-hero__h1 {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.65rem, 3.5vw, 2.6rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  /* DM Serif Display only ships weight 400 — 800 would be synthesized faux-bold */
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 1.18;
   color: var(--color-text);
+  text-wrap: balance;
 }
 .ep-hero__meta {
   display: flex;
@@ -4082,18 +4089,13 @@ canvas {
   flex-shrink: 0;
 }
 
-/* 3-column layout */
+/* Single centered reading column (sidebars removed) */
 .ep-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.75rem;
   align-items: start;
-}
-@media (min-width: 1024px) {
-  .ep-layout { grid-template-columns: 14rem 1fr 18rem; }
-}
-@media (min-width: 1280px) {
-  .ep-layout { grid-template-columns: 15rem 1fr 19rem; }
+  width: 100%;
 }
 
 /* Desktop ToC column */
@@ -4186,12 +4188,13 @@ canvas {
 .ep-main { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
 
 .ep-content-card {
-  max-width: 74ch;
-  border-radius: 1.25rem;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-soft);
-  overflow: hidden;
+  max-width: none;
+  width: 100%;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
 }
 
 /* Collapsible section */
@@ -4202,7 +4205,7 @@ canvas {
   align-items: center;
   gap: 0.75rem;
   width: 100%;
-  padding: 1.1rem 1.25rem;
+  padding: 1.1rem 0;
   background: none;
   border: none;
   cursor: pointer;
@@ -4228,7 +4231,7 @@ canvas {
 @media (min-width: 640px) { .ep-section__title { font-size: 1.15rem; } }
 .ep-section__toggle-icon { color: var(--color-text-muted); flex-shrink: 0; }
 .ep-section__body {
-  padding: 0 1.5rem 1.5rem;
+  padding: 0 0 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
@@ -4236,7 +4239,7 @@ canvas {
 
 /* Preamble (before first h2) */
 .ep-richcopy__preamble {
-  padding: 1.5rem;
+  padding: 0 0 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -4244,7 +4247,7 @@ canvas {
 }
 
 /* Prose elements */
-.ep-prose { font-size: 0.95rem; line-height: 1.85; color: var(--color-text-muted); }
+.ep-prose { font-size: 0.95rem; line-height: 1.65; color: var(--color-text-muted); max-width: none; text-wrap: pretty; }
 @media (min-width: 640px) { .ep-prose { font-size: 1rem; } }
 
 .ep-h3 {
@@ -4260,8 +4263,8 @@ canvas {
 }
 @media (min-width: 640px) { .ep-h3 { font-size: 0.95rem; } }
 
-.ep-ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.55rem; }
-.ep-ul__item { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.92rem; line-height: 1.75; color: var(--color-text-muted); }
+.ep-ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.55rem; max-width: none; }
+.ep-ul__item { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.92rem; line-height: 1.65; color: var(--color-text-muted); }
 .ep-ul__dot {
   width: 5px; height: 5px;
   border-radius: 50%;
@@ -4273,7 +4276,7 @@ canvas {
 
 /* Table */
 .ep-table-wrap { overflow-x: auto; border-radius: 0.75rem; border: 1px solid var(--color-border); }
-.ep-table { width: 100%; min-width: max-content; border-collapse: collapse; font-size: 0.84rem; }
+.ep-table { width: 100%; min-width: max-content; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
 @media (min-width: 640px) { .ep-table { font-size: 0.9rem; } }
 .ep-table__th { background: var(--color-primary); color: #fff; padding: 0.65rem 1rem; font-weight: 600; text-align: left; white-space: nowrap; }
 .ep-table__row-even { background: var(--color-surface); }
@@ -6055,7 +6058,7 @@ footer {
   overflow: hidden;
   background-color: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
-  height: 30px;
+  height: 32px;
   position: relative;
   width: 100%;
   z-index: 20;
@@ -6157,7 +6160,7 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 21px;
+  height: 24px;
   padding: 0 8px 0 3px;
   border-radius: 9999px;
   border: 1px solid var(--color-border);
@@ -6216,8 +6219,8 @@ footer {
 }
 
 .home-marquee-chip--highlight .home-marquee-chip-badge {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
   color: #ffffff;
 }
 
@@ -6248,7 +6251,7 @@ footer {
   color: var(--color-primary-text);
 }
 
-/* Right-side Profile CTA button */
+/* Right-side READ CTA button (opens the GATE 2027 schedule article) */
 .home-marquee-cta {
   display: inline-flex;
   align-items: center;
@@ -6325,7 +6328,7 @@ footer {
 /* Mobile responsive optimizations (<= 540px) */
 @media (max-width: 540px) {
   .home-marquee-strip {
-    height: 28px;
+    height: 32px;
   }
   .home-marquee-label-full {
     display: none;
@@ -6353,7 +6356,7 @@ footer {
     gap: 3px;
   }
   .home-marquee-chip {
-    height: 19px;
+    height: 24px;
     padding: 0 7px 0 3px;
     font-size: 0.7rem;
     gap: 5px;
@@ -6384,7 +6387,7 @@ footer {
 /* Ultra-compact screens (<= 360px, e.g. Galaxy Fold cover / 320px devices) */
 @media (max-width: 360px) {
   .home-marquee-strip {
-    height: 26px;
+    height: 32px;
   }
   .home-marquee-label {
     padding: 0 6px 0 7px;
@@ -6396,7 +6399,7 @@ footer {
     font-size: 0.65rem;
   }
   .home-marquee-chip {
-    height: 18px;
+    height: 24px;
     padding: 0 6px 0 3px;
     font-size: 0.68rem;
   }

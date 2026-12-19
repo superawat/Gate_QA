@@ -26,6 +26,10 @@ describe("BlogArticlePage", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: /GATE CS 2027 Syllabus Revision/i })).toBeTruthy();
     expect(screen.getByText(/Back to all articles/i)).toBeTruthy();
+    // Sidebars removed: single reading column on web and mobile
+    expect(screen.queryByText("On this page")).toBeNull();
+    expect(screen.queryByRole("heading", { name: /Boost Your Score/i })).toBeNull();
+    expect(screen.queryByRole("heading", { name: /^More Articles$/i })).toBeNull();
   });
 
   test("renders 404 fallback with browse button when slug does not exist", () => {
