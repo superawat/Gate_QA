@@ -1381,7 +1381,7 @@ const EDITORIAL_PAGE_SOURCE = [
       {
         type: "callout",
         variant: "quick-answer",
-        text: "<ul style='margin-left: 1rem; list-style-type: disc;'><li><strong>Exam dates:</strong> 6, 7, 13, 14, 20 &amp; 21 February 2027 (Saturday–Sunday)</li><li><strong>Forenoon (FN):</strong> 9:30 AM – 12:30 PM</li><li><strong>Afternoon (AN):</strong> 2:30 PM – 5:30 PM</li><li><strong>GATE CS 2027:</strong> CS1 on 6 Feb (FN), CS2 on 6 Feb (AN), CS3 on 7 Feb (FN) — one shift is allotted</li><li><strong>Status:</strong> Tentative and subject to change, as per IIT Madras</li></ul>",
+        text: "<ul style='margin-left: 1rem; list-style-type: disc;'><li><strong>Exam dates:</strong> 6, 7, 13, 14, 20 &amp; 21 February 2027 (Saturday–Sunday)</li><li><strong>Forenoon (FN):</strong> 9:30 AM – 12:30 PM</li><li><strong>Afternoon (AN):</strong> 2:30 PM – 5:30 PM</li><li><strong>GATE CS 2027:</strong> 3 shifts — CS1 on 6 Feb (FN), CS2 on 6 Feb (AN), CS3 on 7 Feb (FN)</li><li><strong>Status:</strong> Tentative and subject to change, as per IIT Madras</li></ul>",
       },
       {
         type: "cards",
@@ -1417,12 +1417,12 @@ const EDITORIAL_PAGE_SOURCE = [
         type: "table",
         headers: ["Paper", "Paper Code(s)", "Date(s) & Shift(s)"],
         rows: [
-          ["Computer Science & IT (CS)", "CS1 / CS2 / CS3", "6 Feb FN, 6 Feb AN, or 7 Feb FN — one allotted"],
-          ["Data Science & AI (DA)", "DA1 / DA2", "14 Feb FN or 14 Feb AN — one allotted"],
-          ["Electronics & Communication (EC)", "EC1 / EC2", "13 Feb FN or 13 Feb AN — one allotted"],
+          ["Computer Science & IT (CS)", "CS1 / CS2 / CS3", "3 shifts: 6 Feb FN, 6 Feb AN, 7 Feb FN"],
+          ["Data Science & AI (DA)", "DA1 / DA2", "2 shifts: 14 Feb FN, 14 Feb AN"],
+          ["Electronics & Communication (EC)", "EC1 / EC2", "2 shifts: 13 Feb FN, 13 Feb AN"],
           ["Electrical Engineering (EE)", "EE", "7 Feb, AN (2:30–5:30 PM)"],
           ["Mechanical Engineering (ME)", "ME", "13 Feb, AN (2:30–5:30 PM)"],
-          ["Civil Engineering (CE)", "CE1 / CE2", "20 Feb FN or 20 Feb AN — one allotted"],
+          ["Civil Engineering (CE)", "CE1 / CE2", "2 shifts: 20 Feb FN, 20 Feb AN"],
           ["Instrumentation Engineering (IN)", "IN", "14 Feb, FN (9:30 AM–12:30 PM)"],
         ],
       },
@@ -1431,8 +1431,8 @@ const EDITORIAL_PAGE_SOURCE = [
       {
         type: "ul",
         items: [
-          "<strong>CS is split into CS1, CS2 and CS3</strong> — 6 Feb FN, 6 Feb AN and 7 Feb FN respectively. A CS candidate appears in only <strong>one</strong> of these shifts; the exact code and shift allotted will be printed on your admit card.",
-          "<strong>EC is split into EC1 and EC2</strong> (13 Feb FN / AN), <strong>CE into CE1 and CE2</strong> (20 Feb FN / AN), and <strong>DA into DA1 and DA2</strong> (14 Feb FN / AN), on the same one-shift-per-candidate basis.",
+          "<strong>CS is conducted in 3 shifts — CS1, CS2 and CS3</strong> — 6 Feb FN, 6 Feb AN and 7 Feb FN respectively. Your admit card will show which one of the three shifts is allotted to you.",
+          "<strong>EC is conducted in 2 shifts — EC1 and EC2</strong> (13 Feb FN / AN), <strong>CE in 2 shifts — CE1 and CE2</strong> (20 Feb FN / AN), and <strong>DA in 2 shifts — DA1 and DA2</strong> (14 Feb FN / AN).",
           "The syllabus and pattern are the same across the split shifts of a paper — only the question set and session differ. Do not plan travel or leave until your city allotted and admit card confirm your exact date and shift.",
         ],
       },
@@ -1506,7 +1506,7 @@ const EDITORIAL_PAGE_SOURCE = [
       },
       {
         question: "When is GATE CS 2027?",
-        answer: "CS is split across three shifts: CS1 on 6th February FN, CS2 on 6th February AN, and CS3 on 7th February FN. A candidate appears in only one allotted shift, which will be shown on the admit card.",
+        answer: "CS is conducted in 3 shifts: CS1 on 6th February FN, CS2 on 6th February AN, and CS3 on 7th February FN. EC, CE and DA are each conducted in 2 shifts (EC1/EC2, CE1/CE2 and DA1/DA2). Your admit card will show which shift is allotted to you.",
       },
       {
         question: "When are GATE EC, EE, ME, CE and DA in 2027?",
