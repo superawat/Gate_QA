@@ -178,7 +178,7 @@ const EDITORIAL_PAGE_SOURCE = [
     keyword: "GATE 2027",
     category: "Exam Guides",
     showInBlog: true,
-    dateModified: "2026-08-29",
+    dateModified: "2026-12-19",
     readingTime: 8,
     h1: "GATE 2027 Official Notification, Schedule, Eligibility & Examination Details",
     description:
@@ -192,6 +192,7 @@ const EDITORIAL_PAGE_SOURCE = [
       { name: "GATE 2027", url: "https://gateqa.in/gate-2027" },
     ],
     relatedArticles: [
+      { path: "/gate-2027-exam-dates", label: "GATE 2027 Exam Dates & Paper Schedule (Shift-Wise)" },
       { path: "/who-will-conduct-gate-2027", label: "Who Is Conducting GATE 2027? (IIT Madras)" },
       { path: "/gate-cse-2027-syllabus-changes", label: "GATE CS 2027 Syllabus Changes & Revisions" },
       { path: "/gate-2027-syllabus", label: "GATE CS Syllabus Blueprint — All 10 Sections" },
@@ -207,28 +208,35 @@ const EDITORIAL_PAGE_SOURCE = [
         text: "<strong>Official Status Confirmed:</strong> IIT Madras is the official organizing institute for GATE 2027. The examination will be conducted as a Computer Based Test (CBT) across 3 weekends on <strong>February 6–7, 13–14, and 20–21, 2027</strong> in two daily shifts."
       },
       { type: "h2", text: "Official GATE 2027 Important Dates & Schedule" },
-      "The complete official timeline for the GATE 2027 examination cycle is outlined below:",
+      "The complete official timeline for the GATE 2027 examination cycle is outlined below. IIT Madras has revised a few registration deadlines, so the table below shows the <strong>latest revised dates</strong> (earlier announced dates that were struck through on the official important-dates page are not shown):",
       {
         type: "table",
-        headers: ["Event / Milestone", "Official Schedule"],
+        headers: ["Activity", "Date*", "Day"],
         rows: [
-          ["Opening of Online Application (GOAPS Portal)", "27th August 2026"],
-          ["Closing Date of Regular Registration", "27th September 2026"],
-          ["Closing Date of Extended Registration (with late fee)", "5th October 2026"],
-          ["Application Form Rectification / Correction Window", "14th October – 21st October 2026"],
-          ["Availability of GATE 2027 Admit Card", "January 2027"],
-          ["GATE 2027 Examination Dates", "6th & 7th, 13th & 14th, 20th & 21st February 2027"],
-          ["Daily Examination Session Timings", "Forenoon: 09:30 AM – 12:30 PM | Afternoon: 02:30 PM – 05:30 PM"],
-          ["Announcement of GATE 2027 Results", "19th March 2027"],
-          ["Availability of Scorecards for Download", "March 2027 – May 2027 (Free download window)"],
-          ["GATE Scorecard Validity", "3 Years from the date of announcement of results"]
+          ["Opening Date of GATE Online Application Processing System (GOAPS)", "2nd September 2026", "Wednesday"],
+          ["Closing Date of REGULAR online registration (without late fee)", "5th October 2026", "Monday"],
+          ["Closing Date of EXTENDED online registration (with late fee)", "12th October 2026", "Monday"],
+          ["Special Window for Registration (with late fee)", "15th October 2026, 10:30 AM to 16th October 2026, 10:29 AM", "Thursday to Friday"],
+          ["Opening Date of GATE 2027 Application Rectification — Scrutiny Defects (without fee)", "14th October 2026", "Wednesday"],
+          ["Closing Date of GATE 2027 Application Rectification — Scrutiny Defects (without fee)", "30th November 2026", "Monday"],
+          ["GATE 2027 Application Data Correction Window (Candidate Request, with fee)", "10th November 2026 to 14th November 2026", "Tuesday to Saturday"],
+          ["City Allotment Notification", "4th January 2027", "Monday"],
+          ["Admit Card Download", "TBA", "TBA"],
+          ["GATE 2027 Examinations — Week 1", "6th & 7th February 2027", "Saturday & Sunday"],
+          ["GATE 2027 Examinations — Week 2", "13th & 14th February 2027", "Saturday & Sunday"],
+          ["GATE 2027 Examinations — Week 3", "20th & 21st February 2027", "Saturday & Sunday"],
+          ["Daily Examination Session Timings", "FN: 9:30 AM – 12:30 PM | AN: 2:30 PM – 5:30 PM", "—"],
+          ["Announcement of GATE 2027 Results", "19th March 2027", "Friday"],
+          ["Availability of Scorecards for Download", "March 2027 – May 2027 (Free download window)", "—"],
+          ["GATE Scorecard Validity", "3 Years from the date of announcement of results", "—"]
         ]
       },
+      "<em>*All dates are liable to change.</em> For the shift-wise breakup of which paper is held on which date (CS1/CS2/CS3, EC1/EC2, CE1/CE2, DA1/DA2 and others), see <a href='/blog/gate-2027-exam-dates'>GATE 2027 Exam Dates &amp; Paper Schedule</a>.",
       { type: "h2", text: "Application Fee Structure (Per Test Paper)" },
       "Candidates can register online on the GOAPS portal during the regular or extended registration windows:",
       {
         type: "table",
-        headers: ["Candidate Category", "Regular Period (Up to 27 Sep 2026)", "Extended Period (28 Sep – 05 Oct 2026)"],
+        headers: ["Candidate Category", "Regular Period (Up to 5 Oct 2026)", "Extended Period (6 Oct – 12 Oct 2026)"],
         rows: [
           ["Female Candidates", "₹1,000", "₹1,500"],
           ["SC / ST / PwD Candidates", "₹1,000", "₹1,500"],
@@ -238,7 +246,7 @@ const EDITORIAL_PAGE_SOURCE = [
       {
         type: "callout",
         variant: "warning",
-        text: "<strong>Two-Paper Fee Rule:</strong> Candidates appearing for two test papers must pay twice the applicable single-paper fee (e.g. ₹2,000 regular for Female/SC/ST/PwD; ₹4,000 regular for All Other candidates)."
+        text: "<strong>Two-Paper Fee Rule:</strong> For two test papers, Female/SC/ST/PwD candidates pay ₹2,000 (regular) / ₹2,500 (extended), and All Other candidates pay ₹4,000 (regular) / ₹4,500 (extended) per the official fee table."
       },
       { type: "h2", text: "Mandatory DigiLocker Requirement for Indian Nationals" },
       "Registration for GATE 2027 through <a href='https://www.digilocker.gov.in' target='_blank' rel='noopener noreferrer'>DigiLocker</a> is <strong>mandatory for all Indian nationals</strong>. Candidates must create or update their verified DigiLocker account before filling out the online application on the GOAPS portal.",
@@ -286,6 +294,16 @@ const EDITORIAL_PAGE_SOURCE = [
             href: "https://gate2027.iitm.ac.in/"
           },
           {
+            icon: "clock",
+            label: "GATE 2027 Important Dates (Official, Revised)",
+            href: "https://gate2027.iitm.ac.in/important_dates"
+          },
+          {
+            icon: "calendar",
+            label: "GATE 2027 Paper Schedule — Shift-Wise Paper Codes",
+            href: "https://gate2027.iitm.ac.in/examination_schedule"
+          },
+          {
             icon: "pdf",
             label: "GATE CS 2027 Official Syllabus PDF",
             href: "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CS_GATE2027_Syllabus.pdf"
@@ -300,6 +318,7 @@ const EDITORIAL_PAGE_SOURCE = [
       {
         type: "related-articles",
         articles: [
+          { path: "/gate-2027-exam-dates", label: "GATE 2027 Exam Dates & Paper Schedule (Shift-Wise)" },
           { path: "/who-will-conduct-gate-2027", label: "Who Is Conducting GATE 2027? (IIT Madras)" },
           { path: "/gate-cse-2027-syllabus-changes", label: "GATE CS 2027 Syllabus Changes Analysis" },
           { path: "/gate-2027-syllabus", label: "GATE CS Syllabus Blueprint — All 10 Sections" },
@@ -320,11 +339,11 @@ const EDITORIAL_PAGE_SOURCE = [
       },
       {
         question: "What is the GATE 2027 registration schedule?",
-        answer: "Online registration opens on 27th August 2026. The regular registration deadline is 27th September 2026, and the extended registration deadline with late fee is 5th October 2026 on the official GOAPS portal."
+        answer: "As per the latest revised schedule from IIT Madras, GOAPS opened on 2nd September 2026. The regular registration deadline (without late fee) is 5th October 2026, the extended deadline (with late fee) is 12th October 2026, and a special registration window with late fee runs from 15th October 2026, 10:30 AM to 16th October 2026, 10:29 AM. All dates are liable to change."
       },
       {
         question: "What is the application fee for GATE 2027?",
-        answer: "For regular registration, the application fee is ₹1,000 for Female/SC/ST/PwD candidates and ₹2,000 for All Other candidates (including foreign nationals). During the extended window, the fees are ₹1,500 and ₹2,500 respectively. Two-paper candidates pay twice the single-paper fee."
+        answer: "For regular registration (up to 5th October 2026), the application fee per paper is ₹1,000 for Female/SC/ST/PwD candidates and ₹2,000 for All Other candidates (including foreign nationals). During the extended window (6th–12th October 2026), the per-paper fees are ₹1,500 and ₹2,500 respectively. For two papers, the total is ₹2,000/₹4,000 in the regular period and ₹2,500/₹4,500 in the extended period."
       },
       {
         question: "Is DigiLocker mandatory for GATE 2027 registration?",
@@ -1049,7 +1068,7 @@ const EDITORIAL_PAGE_SOURCE = [
     ctaLabel: "Practice GATE CS PYQs for Free",
     ctaHref: "/practice",
     datePublished: "2026-07-07",
-    dateModified: "2026-08-29",
+    dateModified: "2026-12-19",
     ctaTitle: "Preparing for GATE 2027? Practice Previous Year Questions for Free",
     ctaFeatures: [
       "3,500+ Official GATE CSE PYQs (1987–2026)",
@@ -1065,6 +1084,7 @@ const EDITORIAL_PAGE_SOURCE = [
       { name: "Who Will Conduct GATE 2027?", url: "https://gateqa.in/who-will-conduct-gate-2027" },
     ],
     relatedArticles: [
+      { path: "/gate-2027-exam-dates", label: "GATE 2027 Exam Dates & Paper Schedule (Shift-Wise)" },
       { path: "/gate-2027", label: "GATE 2027 Official Notification & Schedule" },
       { path: "/gate-cse-2027-syllabus-changes", label: "GATE CS 2027 Syllabus Changes & Analysis" },
       { path: "/gate-2027-syllabus", label: "GATE 2027 Syllabus for CSE" },
@@ -1077,12 +1097,12 @@ const EDITORIAL_PAGE_SOURCE = [
       {
         type: "callout",
         variant: "info",
-        text: "<strong>Official Confirmation:</strong> <strong>Indian Institute of Technology Madras (IIT Madras)</strong> is the official organizing institute for <strong>GATE 2027</strong>. The official portal is live at <a href='https://gate2027.iitm.ac.in' target='_blank' rel='noopener noreferrer'>gate2027.iitm.ac.in</a>. Online registration opens on 27th August 2026, and examinations will be held on February 6–7, 13–14, and 20–21, 2027."
+        text: "<strong>Official Confirmation:</strong> <strong>Indian Institute of Technology Madras (IIT Madras)</strong> is the official organizing institute for <strong>GATE 2027</strong>. The official portal is live at <a href='https://gate2027.iitm.ac.in' target='_blank' rel='noopener noreferrer'>gate2027.iitm.ac.in</a>. Online registration opened on 2nd September 2026 (revised date), and examinations will be held on February 6–7, 13–14, and 20–21, 2027."
       },
       {
         type: "callout",
         variant: "quick-answer",
-        text: "<ul style='margin-left: 1rem; list-style-type: disc;'><li><strong>Official Organizing Institute:</strong> IIT Madras</li><li><strong>Official Portal:</strong> gate2027.iitm.ac.in</li><li><strong>Registration Opens:</strong> 27th August 2026</li><li><strong>Exam Dates:</strong> 6th–7th, 13th–14th, and 20th–21st February 2027</li></ul>"
+        text: "<ul style='margin-left: 1rem; list-style-type: disc;'><li><strong>Official Organizing Institute:</strong> IIT Madras</li><li><strong>Official Portal:</strong> gate2027.iitm.ac.in</li><li><strong>Registration Opened:</strong> 2nd September 2026 (revised)</li><li><strong>Regular Registration Closed:</strong> 5th October 2026</li><li><strong>Exam Dates:</strong> 6th–7th, 13th–14th, and 20th–21st February 2027</li></ul>"
       },
 
       "The official announcement confirms that IIT Madras will organize the Graduate Aptitude Test in Engineering (GATE 2027). While the syllabus, exam pattern, and evaluation standards remain uniform across years, understanding the host institute and official dates helps candidates structure their preparation timeline effectively.",
@@ -1120,16 +1140,17 @@ const EDITORIAL_PAGE_SOURCE = [
         ]
       },
       { type: "h2", text: "Official GATE 2027 Timeline & Deadlines" },
-      "Mark the confirmed official dates released by IIT Madras for GATE 2027:",
+      "Mark the latest revised official dates released by IIT Madras for GATE 2027 (<em>all dates are liable to change</em>):",
       {
         type: "cards",
         items: [
-          { icon: "calendar", accent: "blue",   title: "Registration Opens", subtitle: "27th August 2026 on the official GOAPS portal (gate2027.iitm.ac.in)." },
-          { icon: "edit", accent: "green",  title: "Regular Deadline", subtitle: "27th September 2026 (Regular fee: ₹1000 Female/SC/ST/PwD, ₹2000 Others)." },
-          { icon: "ticket", accent: "amber",  title: "Extended Deadline", subtitle: "5th October 2026 (with late fee: ₹1500 / ₹2500)." },
+          { icon: "calendar", accent: "blue",   title: "Registration Opened", subtitle: "2nd September 2026 on the official GOAPS portal (gate2027.iitm.ac.in)." },
+          { icon: "edit", accent: "green",  title: "Regular Deadline", subtitle: "5th October 2026 (Regular fee: ₹1000 Female/SC/ST/PwD, ₹2000 Others)." },
+          { icon: "ticket", accent: "amber",  title: "Extended Deadline", subtitle: "12th October 2026 (with late fee: ₹1500 / ₹2500)." },
           { icon: "clock", accent: "purple", title: "Exam Dates", subtitle: "6th–7th, 13th–14th, and 20th–21st February 2027 (3 consecutive weekends)." }
         ]
       },
+      "Also note the official follow-up dates: a <strong>special registration window</strong> (with late fee) ran from 15th October 2026, 10:30 AM to 16th October 2026, 10:29 AM; the <strong>exam city allotment notification</strong> is scheduled for 4th January 2027; and <strong>results</strong> will be announced on 19th March 2027. For the complete activity-wise table and the shift-wise paper codes, see <a href='/blog/gate-2027'>GATE 2027 Official Notification &amp; Schedule</a> and <a href='/blog/gate-2027-exam-dates'>GATE 2027 Exam Dates &amp; Paper Schedule</a>.",
       { type: "h2", text: "Preparation Strategy for GATE 2027 CS Aspirants" },
       {
         type: "ul",
@@ -1145,6 +1166,7 @@ const EDITORIAL_PAGE_SOURCE = [
       {
         type: "related-articles",
         articles: [
+          { path: "/gate-2027-exam-dates", label: "GATE 2027 Exam Dates & Paper Schedule (Shift-Wise)" },
           { path: "/gate-2027", label: "GATE 2027 Complete Official Notification Guide" },
           { path: "/gate-cse-2027-syllabus-changes", label: "GATE CS 2027 Syllabus Changes & Revisions" },
           { path: "/gate-2027-syllabus", label: "GATE 2027 Syllabus for CSE" },
@@ -1166,11 +1188,11 @@ const EDITORIAL_PAGE_SOURCE = [
       },
       {
         question: "When are the GATE 2027 exams scheduled?",
-        answer: "GATE 2027 will be held on February 6, 7, 13, 14, 20, and 21, 2027 across three weekends in two daily sessions."
+        answer: "GATE 2027 will be held on February 6, 7, 13, 14, 20, and 21, 2027 across three weekends in two daily sessions — Forenoon (FN) 9:30 AM–12:30 PM and Afternoon (AN) 2:30 PM–5:30 PM. The paper-wise schedule is tentative and subject to change; results are scheduled for 19th March 2027."
       },
       {
         question: "When does GATE 2027 registration start?",
-        answer: "GATE 2027 online registration opens on 27th August 2026 and closes on 27th September 2026 for regular applications (5th October 2026 for extended registration with late fee)."
+        answer: "As per the latest revised schedule from IIT Madras, GATE 2027 online registration opened on 2nd September 2026. Regular registration (without late fee) closed on 5th October 2026, extended registration (with late fee) closed on 12th October 2026, and a special registration window with late fee ran from 15th October 2026, 10:30 AM to 16th October 2026, 10:29 AM. All dates are liable to change."
       },
       {
         question: "Does the organizing institute change the syllabus?",
@@ -1328,7 +1350,178 @@ const EDITORIAL_PAGE_SOURCE = [
         answer: "Solving PYQs is mandatory, but using standard books or curated notes ensures you understand the underlying theory before attempting new question variations."
       }
     ]
-  }
+  },
+  {
+    path: "/gate-2027-exam-dates",
+    keyword: "GATE 2027 Exam Dates & Paper Schedule",
+    category: "Exam Guides",
+    showInBlog: true,
+    datePublished: "2026-12-19",
+    dateModified: "2026-12-19",
+    readingTime: 5,
+    h1: "GATE 2027 Exam Dates & Paper Schedule: February 6, 7, 13, 14, 20 & 21 — Shift-Wise Paper Codes",
+    description:
+      "GATE 2027 will be held on 6, 7, 13, 14, 20 and 21 February 2027 in FN (9:30 AM–12:30 PM) and AN (2:30–5:30 PM) shifts. Check the complete paper-code schedule for CS1, CS2, CS3, EC, ME, EE, CE, DA and all 30 papers.",
+    eyebrow: "GATE 2027 Paper Schedule",
+    ctaLabel: "Start Practising GATE 2027 PYQs Shift-Wise →",
+    ctaHref: "/practice",
+    breadcrumbs: [
+      { name: "Home", url: "https://gateqa.in/" },
+      { name: "Articles", url: "https://gateqa.in/blog" },
+      { name: "GATE 2027 Exam Dates", url: "https://gateqa.in/gate-2027-exam-dates" },
+    ],
+    relatedArticles: [
+      { path: "/gate-2027", label: "GATE 2027 Official Notification, Eligibility & Fees" },
+      { path: "/who-will-conduct-gate-2027", label: "Who Is Conducting GATE 2027? (IIT Madras)" },
+      { path: "/gate-exam-pattern", label: "GATE Exam Pattern — 65Q, 100 Marks, 3 Hours" },
+      { path: "/gate-cs-vs-gate-da", label: "GATE CS vs GATE DA — Paper Choice Compared" },
+    ],
+    richCopy: [
+      "IIT Madras has released the <strong>GATE 2027 Paper Schedule</strong>. The examination will be conducted over <strong>three weekends — 6th &amp; 7th, 13th &amp; 14th, and 20th &amp; 21st February 2027</strong> — in two shifts every day. This page reproduces the official date-, day- and shift-wise paper codes exactly as published, so you can find your exact exam day in seconds.",
+      {
+        type: "callout",
+        variant: "quick-answer",
+        text: "<ul style='margin-left: 1rem; list-style-type: disc;'><li><strong>Exam dates:</strong> 6, 7, 13, 14, 20 &amp; 21 February 2027 (Saturday–Sunday)</li><li><strong>Forenoon (FN):</strong> 9:30 AM – 12:30 PM</li><li><strong>Afternoon (AN):</strong> 2:30 PM – 5:30 PM</li><li><strong>GATE CS 2027:</strong> CS1 on 6 Feb (FN), CS2 on 6 Feb (AN), CS3 on 7 Feb (FN) — one shift is allotted</li><li><strong>Status:</strong> Tentative and subject to change, as per IIT Madras</li></ul>",
+      },
+      {
+        type: "cards",
+        items: [
+          { icon: "calendar", accent: "blue", title: "6 Exam Days", subtitle: "6th, 7th, 13th, 14th, 20th & 21st February 2027 — spread over 3 weekends." },
+          { icon: "clock", accent: "green", title: "2 Shifts Daily", subtitle: "FN 9:30 AM–12:30 PM and AN 2:30 PM–5:30 PM. Always confirm your shift on the admit card." },
+          { icon: "check-circle", accent: "purple", title: "30 Test Papers", subtitle: "From CS, DA, EC, EE, ME and CE to the newly introduced RA (Robotics & Automation)." },
+          { icon: "warning", accent: "amber", title: "Tentative Schedule", subtitle: "IIT Madras marks the paper schedule with an asterisk: tentative and subject to change." },
+        ],
+      },
+      { type: "h2", text: "GATE 2027 Paper Schedule (Official)" },
+      "Every paper code is assigned one date and one shift. <strong>FN</strong> means the forenoon session (9:30 AM to 12:30 PM) and <strong>AN</strong> means the afternoon session (2:30 PM to 5:30 PM). Find your paper code in the table below:",
+      {
+        type: "table",
+        headers: ["Date", "Day", "FN — 9:30 AM to 12:30 PM", "AN — 2:30 PM to 5:30 PM"],
+        rows: [
+          ["6th February 2027", "Saturday", "CS1, MT", "CS2, ES"],
+          ["7th February 2027", "Sunday", "CS3, GG, RA", "AG, BM, EE, GE, MN, XH"],
+          ["13th February 2027", "Saturday", "EC1, ST, XE, XL", "EC2, ME"],
+          ["14th February 2027", "Sunday", "AE, AR, DA1, EY, IN, PE", "CH, DA2, PI"],
+          ["20th February 2027", "Saturday", "CE1", "CE2"],
+          ["21st February 2027", "Sunday", "BT, MA", "CY, NM, PH"],
+        ],
+      },
+      {
+        type: "callout",
+        variant: "warning",
+        text: "<strong>* Tentative and subject to change.</strong> This is the footnote carried on the official schedule published by IIT Madras. Treat these dates as the working plan for your preparation and travel, but re-check the official GATE 2027 website before booking anything non-refundable.",
+      },
+      { type: "h2", text: "Find Your Branch Paper in Seconds" },
+      "Most aspirants search only for their own branch. Here is the same schedule filtered for the most opted papers — note that a few papers (CS, EC, CE and DA) are split across shifts, explained in the next section:",
+      {
+        type: "table",
+        headers: ["Paper", "Paper Code(s)", "Date(s) & Shift(s)"],
+        rows: [
+          ["Computer Science & IT (CS)", "CS1 / CS2 / CS3", "6 Feb FN, 6 Feb AN, or 7 Feb FN — one allotted"],
+          ["Data Science & AI (DA)", "DA1 / DA2", "14 Feb FN or 14 Feb AN — one allotted"],
+          ["Electronics & Communication (EC)", "EC1 / EC2", "13 Feb FN or 13 Feb AN — one allotted"],
+          ["Electrical Engineering (EE)", "EE", "7 Feb, AN (2:30–5:30 PM)"],
+          ["Mechanical Engineering (ME)", "ME", "13 Feb, AN (2:30–5:30 PM)"],
+          ["Civil Engineering (CE)", "CE1 / CE2", "20 Feb FN or 20 Feb AN — one allotted"],
+          ["Instrumentation Engineering (IN)", "IN", "14 Feb, FN (9:30 AM–12:30 PM)"],
+        ],
+      },
+      { type: "h2", text: "What Do CS1, CS2, CS3, EC1, EC2 and CE1, CE2 Mean?" },
+      "Papers with very large numbers of candidates are conducted in more than one shift, and each shift gets its own code:",
+      {
+        type: "ul",
+        items: [
+          "<strong>CS is split into CS1, CS2 and CS3</strong> — 6 Feb FN, 6 Feb AN and 7 Feb FN respectively. A CS candidate appears in only <strong>one</strong> of these shifts; the exact code and shift allotted will be printed on your admit card.",
+          "<strong>EC is split into EC1 and EC2</strong> (13 Feb FN / AN), <strong>CE into CE1 and CE2</strong> (20 Feb FN / AN), and <strong>DA into DA1 and DA2</strong> (14 Feb FN / AN), on the same one-shift-per-candidate basis.",
+          "The syllabus and pattern are the same across the split shifts of a paper — only the question set and session differ. Do not plan travel or leave until your city allotted and admit card confirm your exact date and shift.",
+        ],
+      },
+      { type: "h2", text: "Weekend-Wise Summary" },
+      {
+        type: "table",
+        headers: ["Weekend", "Dates", "Major Papers in This Weekend"],
+        rows: [
+          ["Week 1", "6th–7th February 2027", "CS (CS1/CS2/CS3), EE, RA, ES, MT, GG, AG, BM, GE, MN, XH"],
+          ["Week 2", "13th–14th February 2027", "EC (EC1/EC2), ME, DA (DA1/DA2), IN, AE, AR, CH, PI, ST, XE, XL, EY, PE"],
+          ["Week 3", "20th–21st February 2027", "CE (CE1/CE2), MA, BT, CY, NM, PH"],
+        ],
+      },
+      "This weekend split also fixes your effective revision deadline: a Week-1 paper (like CS) means your full syllabus should be finished well before 6 February, while Week-3 papers (like CE) get roughly two extra weeks — but only if your branch is actually scheduled there. Always work backwards from <strong>your</strong> date above, not from the last exam date.",
+      { type: "h2", text: "Appearing for Two Papers? Check for a Slot Clash" },
+      "GATE allows a candidate to appear in up to two test papers, but the secondary paper must be from the officially permitted combinations and the two papers must not fall in the same shift. For example, CS (primary) can be combined with DA, EC, ME, MA, PH, RA, ST or GE as the secondary paper — none of which clash with the CS1/CS2/CS3 slots in Week 1. IIT Madras also notes that the centre for the secondary paper may be in the same city but different from the primary paper centre, so check both admit-card entries carefully.",
+      { type: "h2", text: "Other Key GATE 2027 Dates to Watch" },
+      "Alongside the exam days, mark these milestones from the official important-dates page (all dates are liable to change):",
+      {
+        type: "table",
+        headers: ["Milestone", "Official Date"],
+        rows: [
+          ["GOAPS opened", "2nd September 2026"],
+          ["Regular registration closed", "5th October 2026"],
+          ["Extended registration closed (with late fee)", "12th October 2026"],
+          ["Special registration window (with late fee)", "15th October 2026, 10:30 AM – 16th October 2026, 10:29 AM"],
+          ["Exam city allotment notification", "4th January 2027"],
+          ["Admit card download", "To be announced (TBA)"],
+          ["Announcement of results", "19th March 2027"],
+        ],
+      },
+      { type: "h2", text: "What Should You Do With This Schedule?" },
+      {
+        type: "ul",
+        items: [
+          "<strong>Note your date and shift,</strong> then set your syllabus-completion deadline at least 3–4 weeks before it for revision and mocks.",
+          "<strong>Do not book non-refundable travel yet</strong> — the schedule is marked tentative and your exact CS1/CS2/CS3-type shift is confirmed only on the admit card.",
+          "<strong>Download the official mock tests</strong> in your paper's shift timing so your body clock matches a 9:30 AM or 2:30 PM start.",
+          "<strong>Keep practising PYQs</strong> — work backwards from your exam date with subject-wise previous-year questions.",
+        ],
+      },
+      { type: "h2", text: "Official Resources" },
+      "Always cross-check this page against IIT Madras before acting on any date:",
+      {
+        type: "official-links",
+        links: [
+          { icon: "calendar", label: "GATE 2027 Paper Schedule (Official)", href: "https://gate2027.iitm.ac.in/examination_schedule" },
+          { icon: "clock", label: "GATE 2027 Important Dates (Official)", href: "https://gate2027.iitm.ac.in/important_dates" },
+          { icon: "book", label: "Test Papers & Syllabus — All 30 Papers (Official)", href: "https://gate2027.iitm.ac.in/exam_papers_and_syllabus" },
+          { icon: "globe", label: "Official GATE 2027 Portal (IIT Madras)", href: "https://gate2027.iitm.ac.in/" },
+        ],
+      },
+      {
+        type: "related-articles",
+        articles: [
+          { path: "/gate-2027", label: "GATE 2027 Official Notification, Eligibility & Fees" },
+          { path: "/who-will-conduct-gate-2027", label: "Who Is Conducting GATE 2027? (IIT Madras)" },
+          { path: "/gate-exam-pattern", label: "GATE Exam Pattern — 65Q, 100 Marks, 3 Hours" },
+          { path: "/gate-cs-vs-gate-da", label: "GATE CS vs GATE DA — Paper Choice Compared" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "When is GATE 2027?",
+        answer: "GATE 2027 will be held on 6th, 7th, 13th, 14th, 20th and 21st February 2027 — three consecutive Saturday–Sunday weekends — in two shifts each day.",
+      },
+      {
+        question: "What are the GATE 2027 shift timings?",
+        answer: "The forenoon (FN) shift is 9:30 AM to 12:30 PM and the afternoon (AN) shift is 2:30 PM to 5:30 PM, on all six exam days.",
+      },
+      {
+        question: "When is GATE CS 2027?",
+        answer: "CS is split across three shifts: CS1 on 6th February FN, CS2 on 6th February AN, and CS3 on 7th February FN. A candidate appears in only one allotted shift, which will be shown on the admit card.",
+      },
+      {
+        question: "When are GATE EC, EE, ME, CE and DA in 2027?",
+        answer: "EC is on 13th February (EC1 FN, EC2 AN), EE on 7th February AN, ME on 13th February AN, CE on 20th February (CE1 FN, CE2 AN), and DA on 14th February (DA1 FN, DA2 AN).",
+      },
+      {
+        question: "Is the GATE 2027 paper schedule final?",
+        answer: "No. IIT Madras publishes the schedule as tentative and subject to change. Always confirm your exact date, shift and paper code on the official website and your admit card before making travel plans.",
+      },
+      {
+        question: "When will GATE 2027 results be declared?",
+        answer: "As per the official important-dates page, GATE 2027 results will be announced on 19th March 2027. The exam city allotment notification is scheduled for 4th January 2027, and admit card download dates are yet to be announced.",
+      },
+    ],
+  },
 ];
 
 // Keep editorial data consumable by the plain Node build scripts while
@@ -1355,6 +1548,7 @@ const BLOG_TAGS_BY_SLUG = {
   "gate-cs-vs-gate-da": ["Computer Science", "Data Science", "Paper choice"],
   "gate-cutoff-iit-bombay": ["GATE cutoff", "IIT Bombay", "Admission"],
   "best-books-for-gate-cs": ["Computer Science", "Books", "Preparation"],
+  "gate-2027-exam-dates": ["GATE 2027", "Exam dates", "Paper schedule"],
 };
 
 const BLOG_CATEGORY_BY_SLUG = {
@@ -1369,6 +1563,7 @@ const BLOG_CATEGORY_BY_SLUG = {
   "gate-cs-vs-gate-da": "Preparation Strategy",
   "gate-cutoff-iit-bombay": "Cutoffs & Analysis",
   "best-books-for-gate-cs": "Preparation Strategy",
+  "gate-2027-exam-dates": "Exam Guides",
 };
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

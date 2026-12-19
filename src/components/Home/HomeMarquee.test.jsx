@@ -10,9 +10,8 @@ vi.mock("react-router-dom", () => ({
   useNavigate: () => navigateMock,
 }));
 
-import HomeMarquee, { getMarqueeUpdates, MARQUEE_UPDATES } from "./HomeMarquee";
-import { BRANCH_ONBOARDING_KEY, BRANCH_PREFERENCE_STORAGE_KEY } from "../../utils/branchPreference";
-import { UGCNET_ENABLED_STORAGE_KEY } from "../../utils/ugcnetPreference";
+import HomeMarquee, { getMarqueeUpdates, MARQUEE_UPDATES, GATE_EXAM_DATES_ROUTE } from "./HomeMarquee";
+import { BRANCH_PREFERENCE_STORAGE_KEY } from "../../utils/branchPreference";
 
 describe("HomeMarquee", () => {
   beforeEach(() => {
@@ -20,68 +19,74 @@ describe("HomeMarquee", () => {
     window.localStorage.clear();
   });
 
-  test("renders WHAT'S NEW label, UGC NET update, and announcement items", () => {
+  test("renders GATE 2027 label and branch-wise schedule chips, without the old announcements", () => {
     render(<HomeMarquee />);
 
-    expect(screen.getByText("WHAT'S NEW")).toBeTruthy();
-    expect(screen.getAllByText("UGC NET").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Zero Penalty").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("All Branches").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Clear Topics").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Study Tracker").length).toBeGreaterThan(0);
-    expect(screen.queryByRole("button", { name: "Pause announcements" })).toBeNull();
-    expect(screen.getByRole("button", { name: "Open Profile and Disciplines" })).toBeTruthy();
-  });
-
-  test("keeps announcement copy free of numbers and stats for both CSE and non-CSE modes", () => {
-    [...MARQUEE_UPDATES, ...getMarqueeUpdates({ isCseEnrolled: false })].forEach((item) => {
-      expect(item.text).not.toMatch(/\d/);
-      expect(item.badge).not.toMatch(/\d/);
+    expect(screen.getByText("GATE 2027")).toBeTruthy();
+    expect(screen.getAllByText("All Papers").length).toBeGreaterThan(0);
+    ["CS", "DA", "EC", "EE", "ME", "CE", "IN"].forEach((badge) => {
+      expect(screen.getAllByText(badge).length).toBeGreaterThan(0);
     });
+    // Old announcement chips are removed.
+    expect(screen.queryByText("WHAT'S NEW")).toBeNull();
+    expect(screen.queryByText("UGC NET")).toBeNull();
+    expect(screen.queryByText("Study Tracker")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Pause announcements" })).toBeNull();
+    expect(screen.getByRole("button", { name: "READ: Open GATE 2027 full exam dates and paper schedule" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Open Profile and Disciplines" })).toBeNull();
   });
 
-  test("enables UGC NET and navigates to /practice when CSE user clicks UGC NET chip", () => {
+  test("every chip carries its exam date and opens the full GATE 2027 schedule article", () => {
+    MARQUEE_UPDATES.forEach((item) => {
+      expect(item.route).toBe("/blog/gate-2027-exam-dates");
+      expect(item.text).toMatch(/Feb/);
+    });
+    expect(GATE_EXAM_DATES_ROUTE).toBe("/blog/gate-2027-exam-dates");
+    expect(MARQUEE_UPDATES[0].badge).toBe("All Papers");
+    expect(MARQUEE_UPDATES.find((item) => item.badge === "CS").text).toContain("3 shifts");
+    expect(MARQUEE_UPDATES.find((item) => item.badge === "CS").text).toContain("CS1");
+    ["DA", "EC", "CE"].forEach((badge) => {
+      expect(MARQUEE_UPDATES.find((item) => item.badge === badge).text).toContain("2 shifts");
+    });
+    expect(MARQUEE_UPDATES.find((item) => item.badge === "EE").text).toContain("7 Feb");
+    expect(MARQUEE_UPDATES.find((item) => item.badge === "CE").text).toContain("20 Feb");
+  });
+
+  test("visitor's enrolled branches are shown first, in their own order", () => {
+    const badges = getMarqueeUpdates({ selectedBranches: ["me", "cse"] }).map((item) => item.badge);
+    expect(badges.slice(0, 3)).toEqual(["All Papers", "ME", "CS"]);
+
+    const defaultBadges = getMarqueeUpdates().map((item) => item.badge);
+    expect(defaultBadges.slice(0, 2)).toEqual(["All Papers", "CS"]);
+  });
+
+  test("clicking a branch chip navigates to the GATE 2027 exam dates article", () => {
     render(<HomeMarquee />);
 
-    const ugcnetChip = screen.getAllByRole("button", { name: /^UGC NET:/i })[0];
-    fireEvent.click(ugcnetChip);
-
-    expect(window.localStorage.getItem(UGCNET_ENABLED_STORAGE_KEY)).toBe("true");
-    expect(navigateMock).toHaveBeenCalledWith("/practice");
+    const csChip = screen.getAllByRole("button", { name: /^CS:/i })[0];
+    fireEvent.click(csChip);
+    expect(navigateMock).toHaveBeenCalledWith("/blog/gate-2027-exam-dates");
   });
 
-  test("routes non-CSE users to /profile when clicking the UGC NET chip", () => {
+  test("EC-enrolled visitor sees the EC chip first after the overview chip", () => {
     window.localStorage.setItem(BRANCH_PREFERENCE_STORAGE_KEY, JSON.stringify(["ec"]));
-    window.localStorage.setItem(BRANCH_ONBOARDING_KEY, "true");
 
     render(<HomeMarquee />);
 
-    const ugcnetChip = screen.getAllByRole("button", { name: /^UGC NET:/i })[0];
-    fireEvent.click(ugcnetChip);
-
-    expect(window.localStorage.getItem(UGCNET_ENABLED_STORAGE_KEY)).toBeNull();
-    expect(navigateMock).toHaveBeenCalledWith("/profile");
+    const chipBadges = screen
+      .getAllByRole("button")
+      .map((button) => button.getAttribute("aria-label")?.split(":")[0])
+      .filter(Boolean);
+    expect(chipBadges[0]).toBe("All Papers");
+    expect(chipBadges[1]).toBe("EC");
   });
 
-  test("clicking announcement chips navigates to their matching feature routes", () => {
+  test("clicking 'READ' CTA navigates to the GATE 2027 schedule blog", () => {
     render(<HomeMarquee />);
 
-    const gaChip = screen.getAllByRole("button", { name: /^All Branches:/i })[0];
-    fireEvent.click(gaChip);
-    expect(navigateMock).toHaveBeenCalledWith("/practice?gaBranches=cse,da,ec,ee,me,ce");
-
-    const trackerChip = screen.getAllByRole("button", { name: /^Study Tracker:/i })[0];
-    fireEvent.click(trackerChip);
-    expect(navigateMock).toHaveBeenCalledWith("/tracker");
-  });
-
-  test("clicking 'Profile' CTA navigates to /profile", () => {
-    render(<HomeMarquee />);
-
-    const cta = screen.getByRole("button", { name: "Open Profile and Disciplines" });
+    const cta = screen.getByRole("button", { name: "READ: Open GATE 2027 full exam dates and paper schedule" });
     fireEvent.click(cta);
-
-    expect(navigateMock).toHaveBeenCalledWith("/profile");
+    expect(navigateMock).toHaveBeenCalledWith("/blog/gate-2027-exam-dates");
   });
 
   test("touch interactions toggle the paused state for mobile accessibility", () => {

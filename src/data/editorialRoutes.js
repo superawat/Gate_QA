@@ -18,6 +18,7 @@ export const EDITORIAL_PAGE_ROUTES = [
   { path: "/blog/gate-cs-vs-gate-da", keyword: "GATE CS vs GATE DA", readingTime: 6, showInBlog: true },
   { path: "/blog/gate-cutoff-iit-bombay", keyword: "GATE CS Cutoff IIT Bombay", readingTime: 5, showInBlog: true },
   { path: "/blog/best-books-for-gate-cs", keyword: "Best Books for GATE CS", readingTime: 6, showInBlog: true },
+  { path: "/blog/gate-2027-exam-dates", keyword: "GATE 2027 Exam Dates & Paper Schedule", readingTime: 5, showInBlog: true },
 ];
 
 export const LEGACY_BLOG_REDIRECTS = [
@@ -32,4 +33,5 @@ export const LEGACY_BLOG_REDIRECTS = [
   { from: "/gate-cs-vs-gate-da", to: "/blog/gate-cs-vs-gate-da" },
   { from: "/gate-cutoff-iit-bombay", to: "/blog/gate-cutoff-iit-bombay" },
   { from: "/best-books-for-gate-cs", to: "/blog/best-books-for-gate-cs" },
+  { from: "/gate-2027-exam-dates", to: "/blog/gate-2027-exam-dates" },
 ];

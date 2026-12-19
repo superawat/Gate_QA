@@ -407,13 +407,13 @@ describe("HomePage", () => {
     renderHomePage();
 
     const marqueeRegion = screen.getByRole("region", {
-      name: "Platform updates and announcements",
+      name: "GATE 2027 exam dates and paper schedule by branch",
     });
     expect(marqueeRegion).toBeTruthy();
-    expect(screen.getByText("WHAT'S NEW")).toBeTruthy();
-    expect(screen.getAllByText("UGC NET").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("All Branches").length).toBeGreaterThan(0);
-    expect(screen.getByRole("button", { name: "Open Profile and Disciplines" })).toBeTruthy();
+    expect(screen.getByText("GATE 2027")).toBeTruthy();
+    expect(screen.getAllByText("All Papers").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("CS").length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: "READ: Open GATE 2027 full exam dates and paper schedule" })).toBeTruthy();
   });
 
   test("renders search bar without moving light (border beam) on homepage", () => {

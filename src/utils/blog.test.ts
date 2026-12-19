@@ -11,7 +11,7 @@ import {
 describe("blog utilities", () => {
   test("getAllBlogArticles returns only showInBlog articles sorted newest first", () => {
     const articles = getAllBlogArticles();
-    expect(articles.length).toBe(11);
+    expect(articles.length).toBe(12);
     expect(articles.every((a) => a.showInBlog === true)).toBe(true);
     expect(articles.every((a) => Boolean(a.slug))).toBe(true);
     expect(articles.every((a) => a.path.startsWith("/blog/"))).toBe(true);
