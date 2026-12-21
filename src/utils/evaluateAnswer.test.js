@@ -4543,6 +4543,20 @@ describe("evaluateAnswer", () => {
           expect(evaluateAnswer(go1326, "C")).toEqual({ status: "evaluated", correct: true });
           expect(evaluateAnswer(go1326, "D")).toEqual({ status: "evaluated", correct: false });
         });
+
+        test("evaluates go:2089 (GATE CSE 2014 Set 3 Q54) as MCQ Option D, not C (DEC-429 report audit)", () => {
+          // NOT EXISTS (C.rating <> 'GOOD') <=> no non-GOOD customer <=> (each
+          // employee has >= 1 customer) ALL customers GOOD = Option D.
+          // Option C ("none GOOD") would require NOT EXISTS (C.rating = 'GOOD').
+          // Official IIT Kharagpur key + GateOverflow widget both say D; the
+          // 19 Dec 2026 "OPTION C IS CORRECT" report is invalid.
+          const record = { type: "MCQ", answer: "D", tolerance: null };
+          expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "d")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
+        });
       });
     });
   });

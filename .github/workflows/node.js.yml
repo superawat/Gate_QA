@@ -69,6 +69,7 @@ jobs:
       run: |
         test -f dist/mathjax/tex-mml-chtml.js
         test -f dist/mathjax/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff
+        test -f dist/mathjax/input/tex/extensions/boldsymbol.js
     - name: Verify generated public artifacts
       run: |
         test -f dist/question-bank-manifest.json
@@ -120,6 +121,7 @@ jobs:
         test -f dist/calculator/calculator.html
         test -f dist/mathjax/tex-mml-chtml.js
         test -f dist/mathjax/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff
+        test -f dist/mathjax/input/tex/extensions/boldsymbol.js
         test -f dist/question-bank-manifest.json
         test -f dist/question-search-index.json
         test -d dist/question-detail-shards

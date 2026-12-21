@@ -77,6 +77,38 @@ describe("MathRuntime self-hosting & CSP hygiene", () => {
     expect(fs.existsSync(fontPath)).toBe(true);
   });
 
+  test("sync-mathjax mirrors lazy-load TeX autoload extensions (DEC-429, go:422955 \\boldsymbol)", () => {
+    const root = process.cwd();
+    const syncScript = fs.readFileSync(
+      path.join(root, "scripts", "deployment", "sync-mathjax.mjs"),
+      "utf8"
+    );
+    expect(syncScript).toContain("input");
+    expect(syncScript).toContain("extensions");
+
+    const publicExtDir = path.join(root, "public", "mathjax", "input", "tex", "extensions");
+    const boldsymbolPath = path.join(publicExtDir, "boldsymbol.js");
+    expect(fs.existsSync(boldsymbolPath)).toBe(true);
+    expect(fs.statSync(boldsymbolPath).size).toBeGreaterThan(0);
+
+    const sourceExtDir = path.join(
+      root,
+      "node_modules",
+      "mathjax-full",
+      "es5",
+      "input",
+      "tex",
+      "extensions"
+    );
+    if (fs.existsSync(sourceExtDir)) {
+      const expected = fs.readdirSync(sourceExtDir).filter((f) => f.endsWith(".js"));
+      expect(expected.length).toBeGreaterThan(0);
+      for (const file of expected) {
+        expect(fs.existsSync(path.join(publicExtDir, file)), file).toBe(true);
+      }
+    }
+  });
+
   test("index.html enforces a baseline CSP without unsafe-inline scripts or cdnjs", () => {
     const root = process.cwd();
     const html = fs.readFileSync(path.join(root, "index.html"), "utf8");

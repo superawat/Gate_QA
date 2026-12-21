@@ -3261,8 +3261,8 @@
         "conceptTags": []
       },
       "detailed_solution": {
-        "concept": "Databases - SQL",
-        "markdown": "The subquery finds this employee's customers whose rating is not 'GOOD'. NOT EXISTS keeps the employee only if there are none.\n\nSince every employee has at least one customer, this means all of the employee's customers are rated 'GOOD'.",
+        "concept": "Databases - SQL NOT EXISTS (Universal Quantification)",
+        "markdown": "### Concept & Governing Principle\nFor a correlated subquery, `NOT EXISTS (condition)` is true exactly when **no** customer row of that employee satisfies `condition` — i.e. `NOT EXISTS P ≡ FOR ALL (¬P)`.\n\n### Step-by-Step Derivation\nThe inner query\n\n`SELECT custId FROM customer C WHERE C.salesRepId = E.empId AND C.rating <> 'GOOD'`\n\nfinds the employee's customers whose rating is **not** 'GOOD' (at least one such customer makes the subquery non-empty).\n\n`WHERE NOT EXISTS (...)` therefore keeps an employee only if there is **no** customer with a non-'GOOD' rating. Since every employee makes at least one sale, every remaining employee has customers, and none of them is non-'GOOD' — so **all** of the employee's customers are rated 'GOOD'.\n\n### Option Evaluation\n- **Option A (at least one GOOD customer):** Would be `EXISTS (C.rating = 'GOOD')` — weaker, it permits additional non-'GOOD' customers.\n- **Option B (at most one GOOD customer):** Not expressed by this query at all.\n- **Option C (none of their customers having a 'GOOD' rating):** Would be `NOT EXISTS (C.rating = 'GOOD')` — the negation is applied to the **opposite** condition. Here the negated condition is `rating <> 'GOOD'`, so its negation is `rating = 'GOOD'` for every customer.\n- **Option D (all their customers having a 'GOOD' rating):** **True**, by the derivation above.\n\nTherefore, the correct answer is **Option D**.",
         "images": []
       }
     },
