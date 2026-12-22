@@ -872,6 +872,50 @@ describe("evaluateAnswer", () => {
     });
   });
 
+  test("evaluates GATE CE 2022 Set 1 GA Q10 (ce:2022:ga:q10) MTA dropped question automatically", () => {
+    // Provisional IIT KGP key listed D, final key dropped the question (no option
+    // satisfies adjacency + chirality + vertical-stroke orientation): MTA.
+    const record = {
+      type: "MTA",
+      answer: "MTA",
+    };
+    expect(evaluateAnswer(record, "A")).toEqual({
+      status: "marks_to_all",
+      correct: true,
+    });
+    expect(evaluateAnswer(record, "D")).toEqual({
+      status: "marks_to_all",
+      correct: true,
+    });
+    expect(evaluateAnswer(record, null)).toEqual({
+      status: "marks_to_all",
+      correct: true,
+    });
+    expect(evaluateAnswer(record, "")).toEqual({
+      status: "marks_to_all",
+      correct: true,
+    });
+  });
+
+  test("evaluates GATE EE 2023 Set 1 GA Q6 (ee:2023:ga:q6) as MCQ Option D (only (iii))", () => {
+    // Only statement (iii) is inferable with certainty: no Human Sciences student
+    // registered, so every eligible voter is certainly not from Human Sciences.
+    const record = { type: "MCQ", answer: "D", tolerance: null };
+    expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: true });
+    expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: false });
+    expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: false });
+    expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
+  });
+
+  test("evaluates GATE CE 2022 Set 2 GA Q10 (ce:2022:ga:q10-s2) as MCQ Option C (pentagram)", () => {
+    // Five 10 cm moves with 144° clockwise turns trace the pentagram in Option C.
+    const record = { type: "MCQ", answer: "C", tolerance: null };
+    expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: true });
+    expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: false });
+    expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: false });
+    expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: false });
+  });
+
   test("evaluates GATE CSE 2023 CS Q50 (go:399261) NAT range [2.374, 2.376]", () => {
     const record = {
       type: "NAT",
