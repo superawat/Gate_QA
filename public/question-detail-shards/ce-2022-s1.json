@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:27.650Z",
+  "generatedAt": "2026-12-21T09:17:23.678Z",
   "shardKey": "ce-2022-s1",
   "yearSetKey": "ce-2022-s1",
   "yearSetIdentity": "ce:2022:set-1",
@@ -2842,7 +2842,7 @@
       "question_number": 10,
       "solution_link": null,
       "year": "gatece-2022-set1",
-      "type": "MCQ",
+      "type": "MTA",
       "marks": 2,
       "question": "<br><img src=\"/question-images/ce/2022/ce-2022-924acc367e.webp\" /><br>Consider a cube made by folding a single sheet of paper of appropriate shape.\r\nThe interior faces of the cube are all blank. However, the exterior faces that are\r\nnot visible in the above view may not be blank.<br>\r\nWhich one of the following represents a possible unfolding of the cube?<br><img src=\"/question-images/ce/2022/ce-2022-d7d1404c48.webp\" /><br>",
       "options": [
@@ -2852,8 +2852,8 @@
         "D"
       ],
       "answer_meta": {
-        "type": "MCQ",
-        "answer": "A",
+        "type": "MTA",
+        "answer": "MTA",
         "tolerance": null,
         "source": "official_key"
       },
@@ -2874,7 +2874,7 @@
       },
       "detailed_solution": {
         "concept": "Spatial Aptitude - 3D Cube Folding & Net Chirality (MTA Analysis)",
-        "markdown": "### 1. Spatial Geometry of the Folded Cube\nFrom the 3D isometric view of the folded cube:\n* Three exterior faces meet at a single corner vertex:\n  - **Top face**: Solid Black\n  - **Left vertical face**: Blank / White\n  - **Right vertical face**: Shaded / Gray\n* Examining the corner vertex where these three faces meet:\n  - The Black face, Gray face, and White face are mutually adjacent (they share common edges and intersect at a common vertex).\n  - Tracing their cyclic order clockwise around their shared vertex yields:\n    $$\\text{Top (Black)} \\longrightarrow \\text{Right (Gray)} \\longrightarrow \\text{Left (White)}$$\n\n---\n\n### 2. Analyzing Cube Nets (Unfoldings)\nWhen a cube is unfolded into a 2D planar net of six squares:\n1. Two faces separated by exactly one intervening face in a row or column of the net fold to become **opposite faces** of the cube.\n2. For any valid cube net corresponding to the given figure, the single Black face and the single Gray face must be adjacent or share a vertex when folded; they cannot be opposite faces.\n3. Furthermore, when folded into a 3D cube with the printed side facing **exteriorly** (as specified: *\"The interior faces of the cube are all blank\"*), the handedness (chirality) around the corner vertex must match the clockwise sequence Black $\\to$ Gray $\\to$ White.\n\n---\n\n### 3. Rigorous Rationale for the Official MTA (Marks to All)\nDuring the official evaluation of GATE 2022 by IIT Kharagpur, this question was designated as **Marks to All (MTA)** for the following technical reasons:\n1. **Folding Chirality Ambiguity**: A planar net can be folded in two directions: folding edges inward (*valley fold*, keeping the printed pattern inside) or folding edges outward (*mountain fold*, keeping the printed pattern outside). While the stem notes that interior faces are blank, folding standard printed paper along the crease lines without flipping alters the exterior chirality unless the orientation of the sheet is explicitly defined.\n2. **Face-Vertex Alignment Discrepancies**: In candidate nets (such as Option A), folding the outer tabs either positions the gray and black faces into opposite pairs or reverses the cyclic parity around the triple-vertex junction, leaving no single option unambiguously consistent under all standard topological folding conventions.\n\nConsequently, full marks were awarded to all candidates (**MTA**). Pedagogically, the intended candidate net closest to preserving vertex adjacency is **Option A**.\n\nTherefore, the correct evaluation is **Option A (MTA)**.",
+        "markdown": "### 1. What the Folded Cube Shows\nIn the 3D view, three exterior faces meet at a single corner:\n* **Top face:** solid black\n* **Front face:** white with a short **vertical** stroke\n* **Right face:** solid gray\n\nHence the black face, the gray face and the stroke-face are pairwise adjacent (no two of them are opposite), they meet at one vertex, and their cyclic order around that vertex (viewed from outside the corner) is Black → Gray → Stroke-face. The printed side must face outward, because the interior faces are blank. A valid net must therefore satisfy all of the following at once: (i) pairwise adjacency of the three faces, (ii) this handedness (chirality), and (iii) the stroke vertical on the front face.\n\n---\n\n### 2. Option-by-Option Folding (Printed Side Outward)\n\n* **Option A:** With the stroke-face placed at the front, the black square folds to its right and the gray square (below the stroke-face) folds to the bottom. The three faces meet at the front-right-bottom vertex. Rotating the cube about the front-back axis brings black to the top and gray to the right, but that same 90° rotation turns the front face in its own plane, so the stroke becomes **horizontal**, not vertical. Fails condition (iii).\n* **Option B:** With the stroke-face at the front, black folds to its right and the gray square (attached below black) folds to the bottom. Again the three faces meet at one vertex, and rotating black to the top and gray to the right rotates the front face by 90°, making the stroke horizontal. Fails condition (iii).\n* **Option C:** The stroke-face is at the front with a vertical stroke, but black folds to the **right** face and gray folds to the **top** face. Black and gray are interchanged relative to the cube (required: black on top, gray on right), so the cyclic order around their common vertex is reversed. Fails condition (ii).\n* **Option D:** The stroke-face here carries a horizontal stroke, black is attached to its left and gray below it. Folding with the printed side outward, black, gray and the stroke-face occur around their common vertex in the **mirror-image** cyclic order to the cube: no proper rotation of the folded cube can put black on top, gray on the right and the stroke-face in front simultaneously (that placement would require a reflection, not a rotation). Fails condition (ii). This is why the provisional answer-key choice **D**, based on adjacency alone, could not be sustained.\n\n---\n\n### 3. Why the Question Was Dropped (Marks to All)\nOptions A and B fail the stroke orientation, while Options C and D fail the handedness. **No option satisfies conditions (i)–(iii) simultaneously, so no option is correct.** IIT Kharagpur initially keyed Option D in the provisional answer key, but in the final evaluation the question was dropped and full marks were awarded to all candidates.\n\nTherefore, the correct evaluation is **MTA (Marks to All)**.",
         "images": [
           "/question-images/ce/2022/ce-2022-924acc367e.webp",
           "/question-images/ce/2022/ce-2022-d7d1404c48.webp"
