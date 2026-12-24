@@ -5,7 +5,12 @@ import { describe, expect, test } from "vitest";
 import {
   buildMockQuestionResult,
   buildMockResultSummary,
+  buildMockTypeBreakdown,
+  computeMockMetricsFromAttempt,
   filterMockQuestionsByScope,
+  formatMockMarks,
+  formatMockNegativeMarks,
+  formatMockPercent,
   getMockQuestionSubjectKey,
   getMockQuestionYearSetIdentity,
   formatExpectedAnswer,
@@ -915,6 +920,218 @@ describe("mockTest utilities", () => {
       maxScore: 3,
     });
     expect(summary.perQuestionResult["go:bad-type"].bonusReason).toBe("mock_data_issue");
+  });
+
+  test("buildMockResultSummary computes negativeMarks, positiveMarks, bonusMarks, accuracy, attemptRate, scorePercentage, and typeBreakdown", () => {
+    const questions = [
+      { question_uid: "ga:1" }, // MCQ 1m correct -> +1
+      { question_uid: "ga:2" }, // MCQ 2m wrong -> -0.6667
+      { question_uid: "cs:1" }, // MSQ 2m wrong -> 0 penalty
+      { question_uid: "cs:2" }, // NAT 2m unanswered -> 0
+      { question_uid: "cs:3" }, // MCQ 1m bonus -> +1 (excluded from accuracy/attemptRate)
+      { question_uid: "cs:4" }, // MCQ 1m missing_answer -> 0 penalty
+    ];
+    const questionMetaByUid = {
+      "ga:1": { questionUid: "ga:1", section: "GA", type: "MCQ", marks: 1, negativeMarks: 0.3333333333 },
+      "ga:2": { questionUid: "ga:2", section: "GA", type: "MCQ", marks: 2, negativeMarks: 0.6666666667 },
+      "cs:1": { questionUid: "cs:1", section: "CS", type: "MSQ", marks: 2, negativeMarks: 0 },
+      "cs:2": { questionUid: "cs:2", section: "CS", type: "NAT", marks: 2, negativeMarks: 0 },
+      "cs:3": { questionUid: "cs:3", section: "CS", type: "MCQ", marks: 1, negativeMarks: 0, autoAwarded: true },
+      "cs:4": { questionUid: "cs:4", section: "CS", type: "MCQ", marks: 1, negativeMarks: 0.3333333333 },
+    };
+    const responses = {
+      "ga:1": "A",
+      "ga:2": "B",
+      "cs:1": ["A"],
+      "cs:2": "",
+      "cs:4": "C",
+    };
+    const answers = {
+      "ga:1": { type: "MCQ", answer: "A" },
+      "ga:2": { type: "MCQ", answer: "D" },
+      "cs:1": { type: "MSQ", answer: ["A", "B"] },
+      "cs:2": { type: "NAT", answer: "10" },
+      "cs:3": { type: "MCQ", answer: "A" },
+      "cs:4": null,
+    };
+
+    const summary = buildMockResultSummary({
+      questions,
+      responses,
+      questionMetaByUid,
+      getAnswerRecord: (q) => answers[q.question_uid] || null,
+    });
+
+    expect(summary).toMatchObject({
+      attempted: 4,
+      correct: 1,
+      incorrect: 3,
+      unanswered: 1,
+      bonus: 1,
+      excluded: 0,
+      positiveMarks: 1,
+      bonusMarks: 1,
+      negativeMarks: 0.6667,
+      negativeQuestionCount: 1,
+      score: 1.3333,
+      maxScore: 9,
+      accuracy: 25,
+      attemptRate: 80,
+      scorePercentage: 14.8,
+    });
+    expect(Number((summary.positiveMarks + summary.bonusMarks - summary.negativeMarks).toFixed(4))).toBe(summary.score);
+
+    expect(summary.sectionSummary.GA).toMatchObject({
+      positiveMarks: 1,
+      negativeMarks: 0.6667,
+      negativeQuestionCount: 1,
+      accuracy: 50,
+      attemptRate: 100,
+    });
+    expect(summary.sectionSummary.CS).toMatchObject({
+      positiveMarks: 0,
+      bonusMarks: 1,
+      negativeMarks: 0,
+      negativeQuestionCount: 0,
+      accuracy: 0,
+    });
+
+    expect(summary.typeBreakdown).toEqual([
+      expect.objectContaining({
+        type: "MCQ",
+        total: 3,
+        attempted: 3,
+        correct: 1,
+        incorrect: 2,
+        negativeMarks: 0.6667,
+        accuracy: 33.3,
+      }),
+      expect.objectContaining({
+        type: "MSQ",
+        total: 1,
+        attempted: 1,
+        correct: 0,
+        incorrect: 1,
+        negativeMarks: 0,
+        accuracy: 0,
+      }),
+      expect.objectContaining({
+        type: "NAT",
+        total: 1,
+        attempted: 0,
+        correct: 0,
+        incorrect: 0,
+        unanswered: 1,
+        negativeMarks: 0,
+        accuracy: null,
+      }),
+    ]);
+  });
+
+  test("zero-attempt mock returns null accuracy, 0 attemptRate, and signed negative scorePercentage", () => {
+    const emptyAttempt = buildMockResultSummary({
+      questions: [{ question_uid: "ga:1" }],
+      responses: {},
+      questionMetaByUid: {
+        "ga:1": { questionUid: "ga:1", section: "GA", type: "MCQ", marks: 1, negativeMarks: 0.3333333333 },
+      },
+      getAnswerRecord: () => ({ type: "MCQ", answer: "A" }),
+    });
+    expect(emptyAttempt.accuracy).toBeNull();
+    expect(emptyAttempt.attemptRate).toBe(0);
+    expect(emptyAttempt.negativeMarks).toBe(0);
+    expect(emptyAttempt.scorePercentage).toBe(0);
+
+    const negativeScore = buildMockResultSummary({
+      questions: [{ question_uid: "ga:1" }],
+      responses: { "ga:1": "B" },
+      questionMetaByUid: {
+        "ga:1": { questionUid: "ga:1", section: "GA", type: "MCQ", marks: 1, negativeMarks: 0.3333333333 },
+      },
+      getAnswerRecord: () => ({ type: "MCQ", answer: "A" }),
+    });
+    expect(negativeScore.scorePercentage).toBe(-33.3);
+    expect(negativeScore.negativeMarks).toBe(0.3333);
+    expect(negativeScore.negativeQuestionCount).toBe(1);
+  });
+
+  test("formatMockMarks, formatMockNegativeMarks, formatMockPercent, and computeMockMetricsFromAttempt handle edge cases", () => {
+    expect(formatMockMarks(1.6667)).toBe("1.67");
+    expect(formatMockMarks(2)).toBe("2");
+    expect(formatMockMarks(-0.0001)).toBe("0");
+    expect(formatMockMarks(-0.3333)).toBe("-0.33");
+
+    expect(formatMockNegativeMarks(0)).toBe("0");
+    expect(formatMockNegativeMarks(0.6667)).toBe("-0.67");
+    expect(formatMockNegativeMarks(-0.3333)).toBe("-0.33");
+
+    expect(formatMockPercent(null)).toBe("—");
+    expect(formatMockPercent(undefined)).toBe("—");
+    expect(formatMockPercent(75)).toBe("75%");
+    expect(formatMockPercent(66.66)).toBe("66.7%");
+    expect(formatMockPercent(-22.2)).toBe("-22.2%");
+
+    const fromAttempt = computeMockMetricsFromAttempt({
+      score: 1.6667,
+      maxScore: 5,
+      correctQuestions: [{ questionUid: "q1", section: "GA", type: "MCQ", marks: 2, scoreDelta: 2 }],
+      incorrectQuestions: [
+        { questionUid: "q2", section: "CS", type: "MCQ", marks: 1, scoreDelta: -0.3333 },
+        { questionUid: "q3", section: "CS", type: "MSQ", marks: 2, scoreDelta: 0 },
+      ],
+      unansweredQuestions: [],
+    });
+    expect(fromAttempt).toMatchObject({
+      attempted: 3,
+      correct: 1,
+      incorrect: 2,
+      positiveMarks: 2,
+      negativeMarks: 0.3333,
+      negativeQuestionCount: 1,
+      accuracy: 33.3,
+      scorePercentage: 33.3,
+    });
+
+    const legacy = computeMockMetricsFromAttempt({
+      score: 12,
+      maxScore: 20,
+      correct: 6,
+      incorrect: 2,
+      unanswered: 2,
+    });
+    expect(legacy).toMatchObject({
+      attempted: 8,
+      accuracy: 75,
+      attemptRate: 80,
+      scorePercentage: 60,
+      negativeMarks: 0,
+    });
+
+    expect(buildMockTypeBreakdown([{ type: "MULTI_NAT", status: "correct", answered: true, correct: true, marks: 2, scoreDelta: 2 }])).toEqual([
+      expect.objectContaining({ type: "NAT", correct: 1, accuracy: 100 }),
+    ]);
+
+    const partial = computeMockMetricsFromAttempt({
+      score: 12,
+      maxScore: 20,
+      correct: 6,
+      incorrect: 1,
+      unanswered: 1,
+      incorrectQuestions: [{ questionUid: "go:wrong-1", scoreDelta: -0.3333 }],
+      unansweredQuestions: [{ questionUid: "go:skip-2" }],
+    });
+    expect(partial).toMatchObject({
+      attempted: 7,
+      correct: 6,
+      incorrect: 1,
+      unanswered: 1,
+      accuracy: 85.7,
+      attemptRate: 87.5,
+      scorePercentage: 60,
+      negativeMarks: 0.3333,
+      negativeQuestionCount: 1,
+      positiveMarks: 12.3333,
+    });
   });
 });
 

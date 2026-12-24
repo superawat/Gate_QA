@@ -516,6 +516,8 @@ describe("HomePage", () => {
     expect(card).toBeTruthy();
     expect(within(card).getByText("Custom Builder — Algorithms Mix")).toBeTruthy();
     expect(within(card).getByText(/Score 12 \/ 20/)).toBeTruthy();
+    expect(within(card).getByText(/85.7% Accuracy/)).toBeTruthy();
+    expect(within(card).queryByText(/Neg/)).toBeNull();
 
     // Card must sit below the Practice Map (activity heatmap) on the dashboard.
     const heatmap = screen.getByLabelText("Practice map heatmap");
@@ -533,5 +535,31 @@ describe("HomePage", () => {
       "go:wrong-1",
       "go:skip-2",
     ]);
+  });
+
+  test("renders negative marks in Latest Test Analysis banner when negativeMarks > 0", () => {
+    readMockTestHistoryMock.mockReturnValue([
+      {
+        id: "attempt-neg-1",
+        submittedAt: "2026-12-24T10:30:00.000Z",
+        kindTitle: "Past Papers",
+        selectedPaperLabel: "GATE CSE 2024",
+        score: 1.3333,
+        maxScore: 4,
+        correct: 1,
+        incorrect: 1,
+        unanswered: 0,
+        correctQuestions: [{ questionUid: "go:ok-1", type: "MCQ", marks: 2, scoreDelta: 2 }],
+        incorrectQuestions: [{ questionUid: "go:bad-1", type: "MCQ", marks: 2, scoreDelta: -0.6667 }],
+        unansweredQuestions: [],
+      },
+    ]);
+
+    renderHomePage({ mockModeEnabled: true });
+
+    const card = screen.getByTestId("home-latest-mock-card");
+    expect(within(card).getByText(/Score 1.33 \/ 4/)).toBeTruthy();
+    expect(within(card).getByText(/50% Accuracy/)).toBeTruthy();
+    expect(within(card).getByText(/-0.67 Neg/)).toBeTruthy();
   });
 });

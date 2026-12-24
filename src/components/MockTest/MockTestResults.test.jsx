@@ -371,4 +371,90 @@ describe("MockTestResults component", () => {
     fireEvent.click(historyBtn);
     expect(onOpenHistory).toHaveBeenCalledTimes(1);
   });
+
+  test("renders Net Score, Accuracy, Marks Earned, Negative Marks, section metrics, and Question-Type breakdown", () => {
+    renderResults({
+      resultSummary: {
+        attempted: 3,
+        correct: 1,
+        incorrect: 2,
+        unanswered: 1,
+        bonus: 0,
+        excluded: 0,
+        positiveMarks: 2,
+        bonusMarks: 0,
+        negativeMarks: 0.6667,
+        negativeQuestionCount: 1,
+        accuracy: 33.3,
+        attemptRate: 75,
+        scorePercentage: 19,
+        score: 1.3333,
+        maxScore: 7,
+        typeBreakdown: [
+          { type: "MCQ", total: 2, attempted: 2, correct: 1, incorrect: 1, unanswered: 0, bonus: 0, negativeMarks: 0.6667, accuracy: 50 },
+          { type: "MSQ", total: 1, attempted: 1, correct: 0, incorrect: 1, unanswered: 0, bonus: 0, negativeMarks: 0, accuracy: 0 },
+          { type: "NAT", total: 1, attempted: 0, correct: 0, incorrect: 0, unanswered: 1, bonus: 0, negativeMarks: 0, accuracy: null },
+        ],
+        timeAnalysis: { totalSeconds: 180, averageSeconds: 45, slowQuestionCount: 0, slowThresholdSeconds: 180 },
+        sectionSummary: {
+          GA: { total: 2, attempted: 2, correct: 1, incorrect: 1, unanswered: 0, bonus: 0, score: 1.3333, maxScore: 4, positiveMarks: 2, bonusMarks: 0, negativeMarks: 0.6667, accuracy: 50, scorePercentage: 33.3 },
+          CS: { total: 2, attempted: 1, correct: 0, incorrect: 1, unanswered: 1, bonus: 0, score: 0, maxScore: 3, positiveMarks: 0, bonusMarks: 0, negativeMarks: 0, accuracy: 0, scorePercentage: 0 },
+        },
+        perQuestionResult: {
+          "ga:1": { correct: true, answered: true, status: "correct", type: "MCQ", marks: 2, scoreDelta: 2, timeSpentSeconds: 60 },
+          "pp:me:2024:q1": { correct: false, answered: true, status: "incorrect", type: "MCQ", marks: 2, scoreDelta: -0.6667, timeSpentSeconds: 60 },
+        },
+      },
+    });
+
+    expect(screen.getByText("Net Score")).toBeTruthy();
+    expect(screen.getAllByText("1.33 / 7").length).toBeGreaterThan(0);
+    expect(screen.getByText("19%")).toBeTruthy();
+    expect(screen.getAllByText("33.3%").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("+2").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("-0.67").length).toBeGreaterThan(0);
+    expect(screen.getByText("from 1 wrong MCQ")).toBeTruthy();
+    expect(screen.getByText("75% rate")).toBeTruthy();
+    expect(screen.getByText(/Negative marking deducted 0.67 marks across 1 incorrect MCQ/i)).toBeTruthy();
+
+    const typeTable = screen.getByTestId("mock-type-breakdown");
+    expect(typeTable).toBeTruthy();
+    expect(screen.getByTestId("type-breakdown-row-MCQ").textContent).toContain("-0.67");
+    expect(screen.getByTestId("type-breakdown-row-MCQ").textContent).toContain("50%");
+    expect(screen.getByTestId("type-breakdown-row-MSQ").textContent).toContain("0%");
+    expect(screen.getByTestId("type-breakdown-row-NAT").textContent).toContain("—");
+  });
+
+  test("renders em-dash for Accuracy and 0 for Negative Marks when no questions were attempted", () => {
+    renderResults({
+      resultSummary: {
+        attempted: 0,
+        correct: 0,
+        incorrect: 0,
+        unanswered: 2,
+        bonus: 0,
+        score: 0,
+        maxScore: 3,
+        positiveMarks: 0,
+        bonusMarks: 0,
+        negativeMarks: 0,
+        negativeQuestionCount: 0,
+        accuracy: null,
+        attemptRate: 0,
+        scorePercentage: 0,
+        typeBreakdown: [],
+        timeAnalysis: { totalSeconds: 0, averageSeconds: 0, slowQuestionCount: 0, slowThresholdSeconds: 180 },
+        sectionSummary: {
+          GA: { total: 1, attempted: 0, correct: 0, incorrect: 0, unanswered: 1, bonus: 0, score: 0, maxScore: 1 },
+          CS: { total: 1, attempted: 0, correct: 0, incorrect: 0, unanswered: 1, bonus: 0, score: 0, maxScore: 2 },
+        },
+        perQuestionResult: {},
+      },
+    });
+
+    expect(screen.getAllByText("—").length).toBeGreaterThan(0);
+    expect(screen.getByText("No attempts")).toBeTruthy();
+    expect(screen.getByText("No penalty")).toBeTruthy();
+    expect(screen.queryByTestId("mock-type-breakdown")).toBeNull();
+  });
 });

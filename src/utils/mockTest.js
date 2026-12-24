@@ -848,6 +848,277 @@ export const buildMockQuestionResult = ({
   };
 };
 
+const roundMockMarks4 = (value = 0) => {
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric) || numeric === 0) return 0;
+  const rounded = Number(numeric.toFixed(4));
+  return Object.is(rounded, -0) ? 0 : rounded;
+};
+
+const roundMockPercent1 = (numerator = 0, denominator = 0) => {
+  const num = Number(numerator);
+  const den = Number(denominator);
+  if (!Number.isFinite(num) || !Number.isFinite(den) || den <= 0) {
+    return null;
+  }
+  const rounded = Number(((num / den) * 100).toFixed(1));
+  return Object.is(rounded, -0) ? 0 : rounded;
+};
+
+export const formatMockMarks = (value = 0) => {
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric) || numeric === 0) return "0";
+  const rounded = Number(numeric.toFixed(2));
+  return Object.is(rounded, -0) ? "0" : String(rounded);
+};
+
+export const formatMockNegativeMarks = (value = 0) => {
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric) || numeric === 0) return "0";
+  const rounded = Number(Math.abs(numeric).toFixed(2));
+  return rounded === 0 ? "0" : `-${rounded}`;
+};
+
+export const formatMockPercent = (value) => {
+  if (value === null || value === undefined || value === "") {
+    return "—";
+  }
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric)) {
+    return "—";
+  }
+  const rounded = Number(numeric.toFixed(1));
+  return `${Object.is(rounded, -0) ? 0 : rounded}%`;
+};
+
+const createEmptyMockMetricsBucket = () => ({
+  total: 0,
+  attempted: 0,
+  correct: 0,
+  incorrect: 0,
+  unanswered: 0,
+  bonus: 0,
+  excluded: 0,
+  score: 0,
+  maxScore: 0,
+  positiveMarks: 0,
+  bonusMarks: 0,
+  negativeMarks: 0,
+  negativeQuestionCount: 0,
+});
+
+const applyResultToMockMetricsBucket = (bucket, result = {}) => {
+  const scoreDelta = Number.isFinite(Number(result.scoreDelta)) ? Number(result.scoreDelta) : 0;
+  const marks = Number(result.marks);
+  const isExcluded = result.status === "excluded" || Boolean(result.excluded);
+
+  bucket.total += 1;
+  bucket.score += scoreDelta;
+
+  if (Number.isFinite(marks) && marks > 0 && !isExcluded) {
+    bucket.maxScore += marks;
+  }
+
+  if (isExcluded) {
+    bucket.excluded += 1;
+    return;
+  }
+
+  if (result.status === "bonus") {
+    bucket.bonus += 1;
+    if (scoreDelta > 0) {
+      bucket.bonusMarks += scoreDelta;
+    }
+    return;
+  }
+
+  const isAnswered = result.answered !== undefined
+    ? Boolean(result.answered)
+    : (result.status === "correct" || result.status === "incorrect" || result.status === "missing_answer");
+
+  if (!isAnswered) {
+    bucket.unanswered += 1;
+    return;
+  }
+
+  bucket.attempted += 1;
+  const isCorrect = result.status === "correct" || Boolean(result.correct);
+  if (isCorrect) {
+    bucket.correct += 1;
+    if (scoreDelta > 0) {
+      bucket.positiveMarks += scoreDelta;
+    }
+    return;
+  }
+
+  bucket.incorrect += 1;
+  if (scoreDelta < 0) {
+    bucket.negativeMarks += Math.abs(scoreDelta);
+    bucket.negativeQuestionCount += 1;
+  }
+};
+
+export const finalizeMockMetricsBucket = (bucket = {}) => {
+  const total = Math.max(0, Math.round(Number(bucket.total || 0)));
+  const attempted = Math.max(0, Math.round(Number(bucket.attempted || 0)));
+  const correct = Math.max(0, Math.round(Number(bucket.correct || 0)));
+  const incorrect = Math.max(0, Math.round(Number(bucket.incorrect || 0)));
+  const unanswered = Math.max(0, Math.round(Number(bucket.unanswered || 0)));
+  const bonus = Math.max(0, Math.round(Number(bucket.bonus || 0)));
+  const excluded = Math.max(0, Math.round(Number(bucket.excluded || 0)));
+  const score = roundMockMarks4(bucket.score);
+  const maxScore = roundMockMarks4(bucket.maxScore);
+  const positiveMarks = roundMockMarks4(bucket.positiveMarks);
+  const bonusMarks = roundMockMarks4(bucket.bonusMarks);
+  const negativeMarks = roundMockMarks4(bucket.negativeMarks);
+  const negativeQuestionCount = Math.max(0, Math.round(Number(bucket.negativeQuestionCount || 0)));
+
+  return {
+    total,
+    attempted,
+    correct,
+    incorrect,
+    unanswered,
+    bonus,
+    excluded,
+    score,
+    maxScore,
+    positiveMarks,
+    bonusMarks,
+    negativeMarks,
+    negativeQuestionCount,
+    accuracy: roundMockPercent1(correct, attempted),
+    attemptRate: roundMockPercent1(attempted, attempted + unanswered),
+    scorePercentage: roundMockPercent1(score, maxScore),
+  };
+};
+
+export const computeMockMetricsFromResults = (results = []) => {
+  const bucket = createEmptyMockMetricsBucket();
+  (Array.isArray(results) ? results : []).forEach((result) => {
+    if (!result || typeof result !== "object") return;
+    applyResultToMockMetricsBucket(bucket, result);
+  });
+  return finalizeMockMetricsBucket(bucket);
+};
+
+const normalizeMockTypeBucket = (rawType = "") => {
+  const upper = String(rawType || "").trim().toUpperCase();
+  if (upper === "MCQ") return "MCQ";
+  if (upper === "MSQ") return "MSQ";
+  if (upper === "NAT" || upper === "MULTI_NAT" || upper === "MULTI_BLANK_NAT") return "NAT";
+  return "";
+};
+
+export const buildMockTypeBreakdown = (results = []) => {
+  const buckets = new Map();
+  const order = ["MCQ", "MSQ", "NAT"];
+
+  (Array.isArray(results) ? results : []).forEach((result) => {
+    if (!result || typeof result !== "object") return;
+    const isExcluded = result.status === "excluded" || Boolean(result.excluded);
+    if (isExcluded || result.status === "bonus") return;
+    const bucketKey = normalizeMockTypeBucket(result.type);
+    if (!bucketKey) return;
+    if (!buckets.has(bucketKey)) {
+      buckets.set(bucketKey, createEmptyMockMetricsBucket());
+    }
+    applyResultToMockMetricsBucket(buckets.get(bucketKey), result);
+  });
+
+  return order
+    .filter((type) => buckets.has(type))
+    .map((type) => ({
+      type,
+      ...finalizeMockMetricsBucket(buckets.get(type)),
+    }));
+};
+
+const extractAttemptQuestionResults = (attempt = {}) => {
+  const safe = attempt && typeof attempt === "object" ? attempt : {};
+  const toResultList = (items, status) => (
+    (Array.isArray(items) ? items : [])
+      .filter((item) => item && typeof item === "object")
+      .map((item) => ({
+        ...item,
+        status,
+        answered: status === "correct" || status === "incorrect",
+        correct: status === "correct",
+        excluded: status === "excluded",
+      }))
+  );
+
+  return [
+    ...toResultList(safe.correctQuestions, "correct"),
+    ...toResultList(safe.incorrectQuestions, "incorrect"),
+    ...toResultList(safe.unansweredQuestions, "unanswered"),
+    ...toResultList(safe.bonusQuestions, "bonus"),
+    ...toResultList(safe.excludedQuestions, "excluded"),
+  ];
+};
+
+export const computeMockMetricsFromAttempt = (attempt = {}) => {
+  const safe = attempt && typeof attempt === "object" ? attempt : {};
+  const records = extractAttemptQuestionResults(safe);
+  const derived = records.length > 0 ? computeMockMetricsFromResults(records) : null;
+
+  const hasTopCounts = [safe.correct, safe.incorrect, safe.unanswered, safe.attempted]
+    .some((value) => Number.isFinite(Number(value)));
+  const hasTopScore = Number.isFinite(Number(safe.score));
+  const hasTopMax = Number.isFinite(Number(safe.maxScore)) && Number(safe.maxScore) > 0;
+
+  if (derived && !hasTopCounts) {
+    const score = hasTopScore ? roundMockMarks4(safe.score) : derived.score;
+    const maxScore = hasTopMax ? roundMockMarks4(safe.maxScore) : derived.maxScore;
+    return {
+      ...derived,
+      score,
+      maxScore,
+      scorePercentage: roundMockPercent1(score, maxScore),
+    };
+  }
+
+  const correct = hasTopCounts ? Math.max(0, Math.round(Number(safe.correct || 0))) : (derived?.correct ?? 0);
+  const incorrect = hasTopCounts ? Math.max(0, Math.round(Number(safe.incorrect || 0))) : (derived?.incorrect ?? 0);
+  const unanswered = hasTopCounts ? Math.max(0, Math.round(Number(safe.unanswered || 0))) : (derived?.unanswered ?? 0);
+  const bonus = Number.isFinite(Number(safe.bonus))
+    ? Math.max(0, Math.round(Number(safe.bonus)))
+    : (derived?.bonus ?? 0);
+  const excluded = Number.isFinite(Number(safe.excluded))
+    ? Math.max(0, Math.round(Number(safe.excluded)))
+    : (derived?.excluded ?? 0);
+  const attempted = Number.isFinite(Number(safe.attempted))
+    ? Math.max(0, Math.round(Number(safe.attempted)))
+    : correct + incorrect;
+  const score = hasTopScore ? roundMockMarks4(safe.score) : (derived?.score ?? 0);
+  const maxScore = hasTopMax ? roundMockMarks4(safe.maxScore) : (derived?.maxScore ?? 0);
+  const negativeMarks = derived?.negativeMarks ?? 0;
+  const negativeQuestionCount = derived?.negativeQuestionCount ?? 0;
+  const bonusMarks = derived?.bonusMarks ?? 0;
+  const hasCompleteCorrectRecords = derived
+    && Array.isArray(safe.correctQuestions)
+    && safe.correctQuestions.length >= correct;
+  const positiveMarks = hasCompleteCorrectRecords
+    ? derived.positiveMarks
+    : roundMockMarks4(Math.max(0, score + negativeMarks - bonusMarks));
+
+  return finalizeMockMetricsBucket({
+    total: attempted + unanswered + bonus + excluded,
+    attempted,
+    correct,
+    incorrect,
+    unanswered,
+    bonus,
+    excluded,
+    score,
+    maxScore,
+    positiveMarks,
+    bonusMarks,
+    negativeMarks,
+    negativeQuestionCount,
+  });
+};
+
 export const buildMockResultSummary = ({
   questions = [],
   responses = {},
@@ -855,27 +1126,16 @@ export const buildMockResultSummary = ({
   questionTimeSpentByUid = {},
   getAnswerRecord = () => null,
 } = {}) => {
-  const summary = {
-    attempted: 0,
-    correct: 0,
-    incorrect: 0,
-    unanswered: 0,
-    bonus: 0,
-    excluded: 0,
-    score: 0,
-    maxScore: 0,
-    sectionSummary: {
-      GA: { total: 0, attempted: 0, correct: 0, incorrect: 0, unanswered: 0, bonus: 0, excluded: 0, score: 0, maxScore: 0 },
-      CS: { total: 0, attempted: 0, correct: 0, incorrect: 0, unanswered: 0, bonus: 0, excluded: 0, score: 0, maxScore: 0 },
-    },
-    timeAnalysis: {
-      totalSeconds: 0,
-      averageSeconds: 0,
-      slowQuestionCount: 0,
-      slowThresholdSeconds: MOCK_SLOW_QUESTION_THRESHOLD_SECONDS,
-    },
-    perQuestionResult: {},
+  const overallBucket = createEmptyMockMetricsBucket();
+  const gaBucket = createEmptyMockMetricsBucket();
+  const csBucket = createEmptyMockMetricsBucket();
+  const timeAnalysis = {
+    totalSeconds: 0,
+    averageSeconds: 0,
+    slowQuestionCount: 0,
+    slowThresholdSeconds: MOCK_SLOW_QUESTION_THRESHOLD_SECONDS,
   };
+  const perQuestionResult = {};
 
   questions.forEach((question) => {
     const questionUid = String(question?.question_uid || "").trim();
@@ -893,63 +1153,51 @@ export const buildMockResultSummary = ({
       timeSpentSeconds: questionTimeSpentByUid[questionUid],
     });
 
-    summary.perQuestionResult[questionUid] = result;
-    summary.score += result.scoreDelta;
-    summary.timeAnalysis.totalSeconds += result.timeSpentSeconds;
+    perQuestionResult[questionUid] = result;
+    timeAnalysis.totalSeconds += result.timeSpentSeconds;
     if (result.timeExceededThreshold) {
-      summary.timeAnalysis.slowQuestionCount += 1;
+      timeAnalysis.slowQuestionCount += 1;
     }
 
-    const sectionKey = result.section === "GA" ? "GA" : "CS";
-    const sectionSummary = summary.sectionSummary[sectionKey];
-    sectionSummary.total += 1;
-    sectionSummary.score += result.scoreDelta;
-
-    if (Number.isFinite(Number(result.marks)) && Number(result.marks) > 0 && result.status !== "excluded") {
-      summary.maxScore += Number(result.marks);
-      sectionSummary.maxScore += Number(result.marks);
-    }
-
-    if (result.status === "excluded" || result.excluded) {
-      summary.excluded += 1;
-      sectionSummary.excluded += 1;
-      return;
-    }
-
-    if (result.status === "bonus") {
-      summary.bonus += 1;
-      sectionSummary.bonus += 1;
-      return;
-    }
-
-    if (!result.answered) {
-      summary.unanswered += 1;
-      sectionSummary.unanswered += 1;
-      return;
-    }
-
-    summary.attempted += 1;
-    sectionSummary.attempted += 1;
-
-    if (result.correct) {
-      summary.correct += 1;
-      sectionSummary.correct += 1;
-      return;
-    }
-
-    summary.incorrect += 1;
-    sectionSummary.incorrect += 1;
+    applyResultToMockMetricsBucket(overallBucket, result);
+    const sectionBucket = result.section === "GA" ? gaBucket : csBucket;
+    applyResultToMockMetricsBucket(sectionBucket, result);
   });
 
-  summary.score = Number(summary.score.toFixed(4));
-  summary.sectionSummary.GA.score = Number(summary.sectionSummary.GA.score.toFixed(4));
-  summary.sectionSummary.CS.score = Number(summary.sectionSummary.CS.score.toFixed(4));
-  summary.timeAnalysis.totalSeconds = normalizeMockTimeSpentSeconds(summary.timeAnalysis.totalSeconds);
-  summary.timeAnalysis.averageSeconds = questions.length > 0
-    ? Math.round(summary.timeAnalysis.totalSeconds / questions.length)
+  const finalizedOverall = finalizeMockMetricsBucket(overallBucket);
+  const finalizedGa = finalizeMockMetricsBucket(gaBucket);
+  const finalizedCs = finalizeMockMetricsBucket(csBucket);
+  const typeBreakdown = buildMockTypeBreakdown(Object.values(perQuestionResult));
+
+  timeAnalysis.totalSeconds = normalizeMockTimeSpentSeconds(timeAnalysis.totalSeconds);
+  timeAnalysis.averageSeconds = questions.length > 0
+    ? Math.round(timeAnalysis.totalSeconds / questions.length)
     : 0;
 
-  return summary;
+  return {
+    attempted: finalizedOverall.attempted,
+    correct: finalizedOverall.correct,
+    incorrect: finalizedOverall.incorrect,
+    unanswered: finalizedOverall.unanswered,
+    bonus: finalizedOverall.bonus,
+    excluded: finalizedOverall.excluded,
+    score: finalizedOverall.score,
+    maxScore: finalizedOverall.maxScore,
+    positiveMarks: finalizedOverall.positiveMarks,
+    bonusMarks: finalizedOverall.bonusMarks,
+    negativeMarks: finalizedOverall.negativeMarks,
+    negativeQuestionCount: finalizedOverall.negativeQuestionCount,
+    accuracy: finalizedOverall.accuracy,
+    attemptRate: finalizedOverall.attemptRate,
+    scorePercentage: finalizedOverall.scorePercentage,
+    typeBreakdown,
+    sectionSummary: {
+      GA: finalizedGa,
+      CS: finalizedCs,
+    },
+    timeAnalysis,
+    perQuestionResult,
+  };
 };
 
 export const BRANCH_SECTION_INFO = Object.freeze({

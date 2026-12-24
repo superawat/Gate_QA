@@ -1,31 +1,134 @@
 import React from "react";
 import { useMockTest } from "../../contexts/MockTestContext";
 import { AnswerService } from "../../services/AnswerService";
-import { formatMockTimeSpent, resolveCoreSectionTrack, getBranchSectionInfo } from "../../utils/mockTest";
+import {
+    buildMockTypeBreakdown,
+    computeMockMetricsFromResults,
+    formatMockMarks,
+    formatMockNegativeMarks,
+    formatMockPercent,
+    formatMockTimeSpent,
+    getBranchSectionInfo,
+    resolveCoreSectionTrack,
+} from "../../utils/mockTest";
 import { FaExclamationTriangle, FaCheckCircle, FaBook } from "react-icons/fa";
 import MockOutcomeBreakdown from "./MockOutcomeBreakdown";
 
-const ResultCard = ({ label, value, accentClass }) => (
-    <div className={`rounded-lg border px-3 py-2.5 text-center ${accentClass}`}>
-        <div className="text-2xl font-bold leading-none">{value}</div>
-        <div className="mt-1 text-[10px] font-semibold uppercase tracking-wide">{label}</div>
+const ResultCard = ({ label, value, sublabel, accentClass, compact = false }) => (
+    <div className={`rounded-lg border px-3 text-center ${compact ? "py-2" : "py-2.5"} ${accentClass}`}>
+        <div className={`${compact ? "text-xl" : "text-2xl"} font-bold leading-none tabular-nums`}>{value}</div>
+        <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.05em]">{label}</div>
+        {sublabel ? (
+            <div className="mt-0.5 text-[11px] font-medium leading-tight opacity-85 tabular-nums">{sublabel}</div>
+        ) : null}
     </div>
 );
 
-const SectionSummaryCard = ({ title, summary }) => (
-    <div className="rounded-lg border border-[#d6e0ea] bg-[#f8fbff] p-3">
-        <div className="text-xs font-bold uppercase tracking-wide text-[#1f2f40]">{title}</div>
-        <div className="mt-2 grid grid-cols-3 gap-x-3 gap-y-1.5 text-xs text-[#41576c]">
-            <div>Total: <span className="font-semibold">{summary.total}</span></div>
-            <div>Attempted: <span className="font-semibold">{summary.attempted}</span></div>
-            <div>Correct: <span className="font-semibold">{summary.correct}</span></div>
-            <div>Incorrect: <span className="font-semibold">{summary.incorrect}</span></div>
-            <div>Unanswered: <span className="font-semibold">{summary.unanswered}</span></div>
-            <div>Bonus: <span className="font-semibold">{summary.bonus || 0}</span></div>
-            <div>Score: <span className="font-semibold">{summary.score} / {summary.maxScore}</span></div>
+const SectionSummaryCard = ({ title, summary = {} }) => {
+    const accuracy = summary.accuracy !== undefined
+        ? summary.accuracy
+        : (Number(summary.attempted || 0) > 0
+            ? Number(((Number(summary.correct || 0) / Number(summary.attempted || 0)) * 100).toFixed(1))
+            : null);
+    const positiveMarks = Number(summary.positiveMarks || 0);
+    const bonusMarks = Number(summary.bonusMarks || 0);
+    const negativeMarks = Number(summary.negativeMarks || 0);
+    const hasBonusMarks = bonusMarks > 0;
+    const scorePct = summary.scorePercentage !== undefined
+        ? summary.scorePercentage
+        : (Number(summary.maxScore || 0) > 0
+            ? Number(((Number(summary.score || 0) / Number(summary.maxScore || 0)) * 100).toFixed(1))
+            : null);
+
+    return (
+        <div className="rounded-lg border border-[#d6e0ea] bg-[#f8fbff] p-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div className="text-xs font-bold uppercase tracking-[0.05em] text-[#1f2f40]">{title}</div>
+                <div className="text-xs font-bold text-[#125B9A] tabular-nums">
+                    {formatMockMarks(summary.score)} / {formatMockMarks(summary.maxScore)}
+                    {scorePct !== null ? (
+                        <span className="ml-1.5 text-[11px] font-semibold text-[#61758a]">
+                            ({formatMockPercent(scorePct)})
+                        </span>
+                    ) : null}
+                </div>
+            </div>
+            <div className="mt-2 grid grid-cols-3 gap-x-3 gap-y-1.5 text-xs text-[#41576c] tabular-nums">
+                <div>Total: <span className="font-semibold text-[#1f2f40]">{summary.total || 0}</span></div>
+                <div>Attempted: <span className="font-semibold text-[#1f2f40]">{summary.attempted || 0}</span></div>
+                <div>Correct: <span className="font-semibold text-emerald-700">{summary.correct || 0}</span></div>
+                <div>Incorrect: <span className="font-semibold text-rose-700">{summary.incorrect || 0}</span></div>
+                <div>Unanswered: <span className="font-semibold text-amber-700">{summary.unanswered || 0}</span></div>
+                <div>Bonus: <span className="font-semibold text-[#1f2f40]">{summary.bonus || 0}</span></div>
+                <div>Accuracy: <span className="font-semibold text-[#1f2f40]">{formatMockPercent(accuracy)}</span></div>
+                <div>
+                    Earned: <span className="font-semibold text-emerald-700">+{formatMockMarks(positiveMarks)}</span>
+                    {hasBonusMarks ? (
+                        <span className="ml-1 text-[11px] font-medium text-sky-700">(+{formatMockMarks(bonusMarks)} bonus)</span>
+                    ) : null}
+                </div>
+                <div>
+                    Negative: <span className={`font-semibold ${negativeMarks > 0 ? "text-rose-700" : "text-[#41576c]"}`}>{formatMockNegativeMarks(negativeMarks)}</span>
+                </div>
+            </div>
         </div>
-    </div>
-);
+    );
+};
+
+const QuestionTypeBreakdownCard = ({ breakdown = [] }) => {
+    if (!Array.isArray(breakdown) || breakdown.length === 0) {
+        return null;
+    }
+
+    return (
+        <div
+            data-testid="mock-type-breakdown"
+            className="mt-3 rounded-lg border border-[#d6e0ea] bg-[#f8fbff] p-3"
+        >
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div className="text-xs font-bold uppercase tracking-[0.05em] text-[#1f2f40]">
+                    Performance by Question Type
+                </div>
+                <div className="text-[11px] font-medium text-[#61758a]">
+                    Only MCQ carries negative marking in GATE
+                </div>
+            </div>
+            <div className="mt-2 overflow-x-auto">
+                <table className="w-full min-w-[440px] border-collapse text-left text-xs tabular-nums">
+                    <thead>
+                        <tr className="border-b border-[#dbe5ef] text-[10px] font-bold uppercase tracking-[0.05em] text-[#61758a]">
+                            <th className="py-1.5 pr-3">Type</th>
+                            <th className="px-2 py-1.5 text-right">Attempted</th>
+                            <th className="px-2 py-1.5 text-right">Correct</th>
+                            <th className="px-2 py-1.5 text-right">Incorrect</th>
+                            <th className="px-2 py-1.5 text-right">Negative</th>
+                            <th className="pl-2 py-1.5 text-right">Accuracy</th>
+                        </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#e6edf5] bg-white">
+                        {breakdown.map((row) => (
+                            <tr key={row.type} data-testid={`type-breakdown-row-${row.type}`}>
+                                <td className="py-1.5 pl-2 pr-3 font-bold text-[#1f2f40]">{row.type}</td>
+                                <td className="px-2 py-1.5 text-right font-semibold text-[#41576c]">
+                                    {row.attempted}
+                                    <span className="ml-1 text-[11px] font-normal text-[#61758a]">/ {row.total}</span>
+                                </td>
+                                <td className="px-2 py-1.5 text-right font-semibold text-emerald-700">{row.correct}</td>
+                                <td className="px-2 py-1.5 text-right font-semibold text-rose-700">{row.incorrect}</td>
+                                <td className={`px-2 py-1.5 text-right font-semibold ${row.negativeMarks > 0 ? "text-rose-700" : "text-[#61758a]"}`}>
+                                    {formatMockNegativeMarks(row.negativeMarks)}
+                                </td>
+                                <td className="pl-2 pr-2 py-1.5 text-right font-bold text-[#1f2f40]">
+                                    {formatMockPercent(row.accuracy)}
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    );
+};
 
 const formatQuestionLabel = (result = {}, fallbackIndex = 0) => {
     const section = String(result.section || "").trim().toUpperCase();
@@ -137,6 +240,25 @@ const generatePerformanceAnalysis = (questions = [], summary = {}, attemptMeta =
     const observations = [];
     const accuracy = summary.attempted > 0 ? (summary.correct / summary.attempted) * 100 : 0;
     const improvementAreas = [];
+    const negativeMarks = Number.isFinite(Number(summary.negativeMarks))
+        ? Number(summary.negativeMarks)
+        : Object.values(summary?.perQuestionResult || {}).reduce(
+            (sum, item) => sum + ((item && item.status !== "bonus" && item.status !== "excluded" && Number(item.scoreDelta) < 0) ? Math.abs(Number(item.scoreDelta)) : 0),
+            0
+        );
+    const negativeQuestionCount = Number.isFinite(Number(summary.negativeQuestionCount))
+        ? Number(summary.negativeQuestionCount)
+        : Object.values(summary?.perQuestionResult || {}).filter(
+            (item) => item && item.status !== "bonus" && item.status !== "excluded" && Number(item.scoreDelta) < 0
+        ).length;
+
+    if (negativeMarks > 0 && Number.isFinite(Number(summary.score))) {
+        const scoreWithoutPenalty = Number(summary.score) + negativeMarks;
+        observations.push({
+            type: "caution",
+            text: `Negative marking deducted ${formatMockMarks(negativeMarks)} ${Math.abs(negativeMarks) === 1 ? "mark" : "marks"} across ${negativeQuestionCount} incorrect ${negativeQuestionCount === 1 ? "MCQ" : "MCQs"} (score without penalty: ${formatMockMarks(scoreWithoutPenalty)}).`,
+        });
+    }
 
     if (summary.incorrect > 4) {
         observations.push({
@@ -368,8 +490,17 @@ const MockTestResults = ({ onExit, onReview, onPracticeMistakes, onOpenHistory }
         incorrect: 0,
         unanswered: questions.length,
         bonus: 0,
+        excluded: 0,
         score: 0,
         maxScore: 0,
+        positiveMarks: 0,
+        bonusMarks: 0,
+        negativeMarks: 0,
+        negativeQuestionCount: 0,
+        accuracy: null,
+        attemptRate: questions.length > 0 ? 0 : null,
+        scorePercentage: null,
+        typeBreakdown: [],
         timeAnalysis: {
             totalSeconds: 0,
             averageSeconds: 0,
@@ -377,11 +508,44 @@ const MockTestResults = ({ onExit, onReview, onPracticeMistakes, onOpenHistory }
             slowThresholdSeconds: 180,
         },
         sectionSummary: {
-            GA: { total: 0, attempted: 0, correct: 0, incorrect: 0, unanswered: 0, bonus: 0, score: 0, maxScore: 0 },
-            CS: { total: 0, attempted: 0, correct: 0, incorrect: 0, unanswered: 0, bonus: 0, score: 0, maxScore: 0 },
+            GA: { total: 0, attempted: 0, correct: 0, incorrect: 0, unanswered: 0, bonus: 0, excluded: 0, score: 0, maxScore: 0, positiveMarks: 0, bonusMarks: 0, negativeMarks: 0, negativeQuestionCount: 0, accuracy: null, attemptRate: null, scorePercentage: null },
+            CS: { total: 0, attempted: 0, correct: 0, incorrect: 0, unanswered: 0, bonus: 0, excluded: 0, score: 0, maxScore: 0, positiveMarks: 0, bonusMarks: 0, negativeMarks: 0, negativeQuestionCount: 0, accuracy: null, attemptRate: null, scorePercentage: null },
         },
         perQuestionResult: {},
     };
+
+    const derivedOverallMetrics = React.useMemo(() => {
+        const resultValues = Object.values(summary?.perQuestionResult || {}).filter(Boolean);
+        const computed = resultValues.length > 0 ? computeMockMetricsFromResults(resultValues) : null;
+        const attempted = Number(summary.attempted || 0);
+        const correct = Number(summary.correct || 0);
+        const unanswered = Number(summary.unanswered || 0);
+        const score = Number(summary.score || 0);
+        const maxScore = Number(summary.maxScore || 0);
+
+        return {
+            positiveMarks: summary.positiveMarks !== undefined ? Number(summary.positiveMarks) : (computed?.positiveMarks ?? 0),
+            bonusMarks: summary.bonusMarks !== undefined ? Number(summary.bonusMarks) : (computed?.bonusMarks ?? 0),
+            negativeMarks: summary.negativeMarks !== undefined ? Number(summary.negativeMarks) : (computed?.negativeMarks ?? 0),
+            negativeQuestionCount: summary.negativeQuestionCount !== undefined ? Number(summary.negativeQuestionCount) : (computed?.negativeQuestionCount ?? 0),
+            accuracy: summary.accuracy !== undefined
+                ? summary.accuracy
+                : (attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : null),
+            attemptRate: summary.attemptRate !== undefined
+                ? summary.attemptRate
+                : ((attempted + unanswered) > 0 ? Number(((attempted / (attempted + unanswered)) * 100).toFixed(1)) : null),
+            scorePercentage: summary.scorePercentage !== undefined
+                ? summary.scorePercentage
+                : (maxScore > 0 ? Number(((score / maxScore) * 100).toFixed(1)) : null),
+        };
+    }, [summary]);
+
+    const typeBreakdown = React.useMemo(() => {
+        if (Array.isArray(summary.typeBreakdown) && summary.typeBreakdown.length > 0) {
+            return summary.typeBreakdown;
+        }
+        return buildMockTypeBreakdown(Object.values(summary?.perQuestionResult || {}));
+    }, [summary]);
 
     const missedQuestions = React.useMemo(() => {
         const list = [];
@@ -428,43 +592,81 @@ const MockTestResults = ({ onExit, onReview, onPracticeMistakes, onOpenHistory }
                     Your responses have been evaluated. Review your answers and solutions directly below or switch to exam review mode.
                 </p>
 
-                <div className="mb-5 grid grid-cols-3 gap-2 md:grid-cols-6">
+                <div className="mb-2.5 grid grid-cols-2 gap-2.5 md:grid-cols-4">
                     <ResultCard
-                        label="Score"
-                        value={`${summary.score} / ${summary.maxScore}`}
-                        accentClass="border-blue-100 bg-blue-50 text-blue-700"
+                        label="Net Score"
+                        value={`${formatMockMarks(summary.score)} / ${formatMockMarks(summary.maxScore)}`}
+                        sublabel={derivedOverallMetrics.scorePercentage !== null ? formatMockPercent(derivedOverallMetrics.scorePercentage) : undefined}
+                        accentClass="border-blue-100 bg-blue-50 text-blue-800"
                     />
                     <ResultCard
+                        label="Accuracy"
+                        value={formatMockPercent(derivedOverallMetrics.accuracy)}
+                        sublabel={summary.attempted > 0 ? `${summary.correct} / ${summary.attempted} correct` : "No attempts"}
+                        accentClass="border-sky-100 bg-sky-50 text-sky-800"
+                    />
+                    <ResultCard
+                        label="Marks Earned"
+                        value={`+${formatMockMarks(derivedOverallMetrics.positiveMarks)}`}
+                        sublabel={derivedOverallMetrics.bonusMarks > 0 ? `+${formatMockMarks(derivedOverallMetrics.bonusMarks)} bonus` : "From correct answers"}
+                        accentClass="border-emerald-100 bg-emerald-50 text-emerald-800"
+                    />
+                    <ResultCard
+                        label="Negative Marks"
+                        value={formatMockNegativeMarks(derivedOverallMetrics.negativeMarks)}
+                        sublabel={derivedOverallMetrics.negativeQuestionCount > 0 ? `from ${derivedOverallMetrics.negativeQuestionCount} wrong ${derivedOverallMetrics.negativeQuestionCount === 1 ? "MCQ" : "MCQs"}` : "No penalty"}
+                        accentClass={derivedOverallMetrics.negativeMarks > 0 ? "border-rose-200 bg-rose-50 text-rose-800" : "border-slate-200 bg-slate-50 text-slate-700"}
+                    />
+                </div>
+
+                <div className={`mb-5 grid grid-cols-3 gap-2 ${Number(summary.excluded || 0) > 0 ? "md:grid-cols-6" : "md:grid-cols-5"}`}>
+                    <ResultCard
+                        compact
                         label="Attempted"
                         value={summary.attempted}
-                        accentClass="border-slate-100 bg-slate-50 text-slate-700"
+                        sublabel={derivedOverallMetrics.attemptRate !== null ? `${formatMockPercent(derivedOverallMetrics.attemptRate)} rate` : undefined}
+                        accentClass="border-slate-200 bg-slate-50 text-slate-700"
                     />
                     <ResultCard
+                        compact
                         label="Correct"
                         value={summary.correct}
                         accentClass="border-green-100 bg-green-50 text-green-700"
                     />
                     <ResultCard
+                        compact
                         label="Incorrect"
                         value={summary.incorrect}
                         accentClass="border-red-100 bg-red-50 text-red-700"
                     />
                     <ResultCard
+                        compact
                         label="Unanswered"
                         value={summary.unanswered}
                         accentClass="border-amber-100 bg-amber-50 text-amber-700"
                     />
                     <ResultCard
+                        compact
                         label="Bonus"
                         value={summary.bonus || 0}
                         accentClass="border-emerald-100 bg-emerald-50 text-emerald-700"
                     />
+                    {Number(summary.excluded || 0) > 0 ? (
+                        <ResultCard
+                            compact
+                            label="Excluded"
+                            value={summary.excluded}
+                            accentClass="border-slate-200 bg-slate-100 text-slate-700"
+                        />
+                    ) : null}
                 </div>
 
                 <div className="grid gap-3 md:grid-cols-2">
                     <SectionSummaryCard title="General Aptitude" summary={summary.sectionSummary.GA} />
                     <SectionSummaryCard title={coreSectionTitle} summary={summary.sectionSummary.CS} />
                 </div>
+
+                <QuestionTypeBreakdownCard breakdown={typeBreakdown} />
 
                 <TimeDistributionSummary questions={questions} summary={summary} />
 
@@ -522,6 +724,7 @@ const MockTestResults = ({ onExit, onReview, onPracticeMistakes, onOpenHistory }
 export {
     formatQuestionLabel,
     generatePerformanceAnalysis,
+    QuestionTypeBreakdownCard,
     SectionSummaryCard,
     StructuredReviewSection,
     TimeDistributionSummary,

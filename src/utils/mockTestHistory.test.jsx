@@ -344,4 +344,57 @@ describe("mockTestHistory", () => {
       scoreDelta: 1,
     });
   });
+
+  test("reconstructMockAttemptReviewData enriches legacy saved sectionSummary with derived negative marks, accuracy, and typeBreakdown", () => {
+    const legacyEntry = {
+      id: "legacy-metrics-1",
+      submittedAt: "2026-10-01T10:00:00.000Z",
+      kindId: "paper_mode",
+      kindTitle: "Past Papers",
+      score: 1.3333,
+      maxScore: 5,
+      attempted: 3,
+      correct: 1,
+      incorrect: 2,
+      unanswered: 0,
+      bonus: 0,
+      sectionSummary: {
+        GA: { total: 2, attempted: 2, correct: 1, incorrect: 1, unanswered: 0, bonus: 0, excluded: 0, score: 1.3333, maxScore: 4 },
+        CS: { total: 1, attempted: 1, correct: 0, incorrect: 1, unanswered: 0, bonus: 0, excluded: 0, score: 0, maxScore: 1 },
+      },
+      correctQuestions: [
+        { questionUid: "ga:1", section: "GA", orderIndex: 1, type: "MCQ", marks: 2, scoreDelta: 2, timeSpentSeconds: 30 },
+      ],
+      incorrectQuestions: [
+        { questionUid: "ga:2", section: "GA", orderIndex: 2, type: "MCQ", marks: 2, scoreDelta: -0.6667, timeSpentSeconds: 45 },
+        { questionUid: "cs:1", section: "CS", orderIndex: 1, type: "MSQ", marks: 1, scoreDelta: 0, timeSpentSeconds: 20 },
+      ],
+      unansweredQuestions: [],
+      bonusQuestions: [],
+    };
+
+    const reconstructed = reconstructMockAttemptReviewData(legacyEntry);
+    expect(reconstructed.resultSummary).toMatchObject({
+      positiveMarks: 2,
+      negativeMarks: 0.6667,
+      negativeQuestionCount: 1,
+      accuracy: 33.3,
+      attemptRate: 100,
+      scorePercentage: 26.7,
+    });
+    expect(reconstructed.resultSummary.sectionSummary.GA).toMatchObject({
+      positiveMarks: 2,
+      negativeMarks: 0.6667,
+      accuracy: 50,
+    });
+    expect(reconstructed.resultSummary.sectionSummary.CS).toMatchObject({
+      positiveMarks: 0,
+      negativeMarks: 0,
+      accuracy: 0,
+    });
+    expect(reconstructed.resultSummary.typeBreakdown).toEqual([
+      expect.objectContaining({ type: "MCQ", negativeMarks: 0.6667, accuracy: 50 }),
+      expect.objectContaining({ type: "MSQ", negativeMarks: 0, accuracy: 0 }),
+    ]);
+  });
 });

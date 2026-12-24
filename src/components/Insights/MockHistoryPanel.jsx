@@ -24,11 +24,19 @@ import { QuestionService } from "../../services/QuestionService";
 import { isDaQuestion, isIsroQuestion, isUgcnetQuestion } from "../../utils/examTrack";
 import { writeMockMissedReviewQueue } from "../../utils/mockMissedReview";
 import { reconstructMockAttemptReviewData } from "../../utils/mockHistoryReview";
-import { formatMockTimeSpent, getBranchSectionInfo, resolveCoreSectionTrack } from "../../utils/mockTest";
+import {
+  computeMockMetricsFromAttempt,
+  formatMockMarks,
+  formatMockNegativeMarks,
+  formatMockPercent,
+  formatMockTimeSpent,
+  getBranchSectionInfo,
+  resolveCoreSectionTrack,
+} from "../../utils/mockTest";
 import { readMockTestHistory } from "../../utils/mockTestHistory";
 import { buildSolvePath, MOCK_ROUTE } from "../../utils/routes";
 import MockOutcomeBreakdown from "../MockTest/MockOutcomeBreakdown";
-import { SectionSummaryCard, StructuredReviewSection } from "../MockTest/MockTestResults";
+import { QuestionTypeBreakdownCard, SectionSummaryCard, StructuredReviewSection } from "../MockTest/MockTestResults";
 
 const formatNumber = (value) => {
   const numeric = Number(value);
@@ -133,11 +141,26 @@ const ExpandedAttemptAnalysis = ({ attempt }) => {
   const gaSection = reviewData.resultSummary.sectionSummary?.GA;
   const csSection = reviewData.resultSummary.sectionSummary?.CS;
   const examReviewPath = `${MOCK_ROUTE}?stage=review&historyId=${encodeURIComponent(attempt.id)}`;
+  const positiveMarks = Number(reviewData.resultSummary.positiveMarks || 0);
+  const negativeMarks = Number(reviewData.resultSummary.negativeMarks || 0);
+  const accuracy = reviewData.resultSummary.accuracy;
 
   return (
     <div className="mt-2.5 space-y-3 border-t border-slate-100 dark:border-slate-800 pt-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-2">
+          <div className="inline-flex items-center gap-1.5 rounded-lg border border-sky-300 bg-sky-50 px-2 py-1 dark:border-sky-900/40 dark:bg-sky-950/30">
+            <span className="text-[10px] font-bold uppercase tracking-wide text-sky-800 dark:text-sky-300">Accuracy</span>
+            <span className="text-sm font-bold tabular-nums text-sky-950 dark:text-sky-100">{formatMockPercent(accuracy)}</span>
+          </div>
+          <div className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-2 py-1 dark:border-emerald-900/40 dark:bg-emerald-950/20">
+            <span className="text-[10px] font-bold uppercase tracking-wide text-emerald-800 dark:text-emerald-400">Earned</span>
+            <span className="text-sm font-bold tabular-nums text-emerald-950 dark:text-emerald-100">+{formatMockMarks(positiveMarks)}</span>
+          </div>
+          <div className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 ${negativeMarks > 0 ? "border-rose-300 bg-rose-50 dark:border-rose-900/40 dark:bg-rose-950/25" : "border-slate-300 bg-slate-100 dark:border-slate-800 dark:bg-slate-900/50"}`}>
+            <span className={`text-[10px] font-bold uppercase tracking-wide ${negativeMarks > 0 ? "text-rose-800 dark:text-rose-300" : "text-slate-700 dark:text-slate-400"}`}>Negative</span>
+            <span className={`text-sm font-bold tabular-nums ${negativeMarks > 0 ? "text-rose-950 dark:text-rose-100" : "text-slate-900 dark:text-slate-100"}`}>{formatMockNegativeMarks(negativeMarks)}</span>
+          </div>
           <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2 py-1 dark:border-slate-800 dark:bg-slate-900/50">
             <span className="text-[10px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-400">Attempted</span>
             <span className="text-sm font-bold tabular-nums text-slate-950 dark:text-slate-100">{attempt.attempted}</span>
@@ -199,6 +222,8 @@ const ExpandedAttemptAnalysis = ({ attempt }) => {
           <SectionSummaryCard title={coreSectionTitle} summary={csSection} />
         </div>
       ) : null}
+
+      <QuestionTypeBreakdownCard breakdown={reviewData.resultSummary.typeBreakdown} />
 
       <TimeDistributionPanel attempt={attempt} />
 
@@ -329,10 +354,14 @@ const MockAnalyticsCharts = ({ history = [] }) => {
       }
     });
 
+    const metrics = computeMockMetricsFromAttempt(attempt);
+
     return {
       name: `Mock ${index + 1}`,
       date: new Date(attempt.submittedAt).toLocaleDateString("en-IN", { month: "short", day: "numeric" }),
       score: attempt.score,
+      accuracy: metrics.accuracy,
+      negativeMarks: metrics.negativeMarks,
       gaScore: Number(gaScore.toFixed(2)),
       coreScore: Number(coreScore.toFixed(2)),
       fullLabel: attempt.selectedPaperLabel || attempt.kindTitle,
@@ -340,7 +369,7 @@ const MockAnalyticsCharts = ({ history = [] }) => {
   });
 
   return (
-    <div className="mb-8 grid gap-6 lg:grid-cols-2">
+    <div className="mb-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
       {/* Score Trend Chart */}
       <div className="rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-5 shadow-[var(--shadow-soft)]">
         <h3 className="mb-4 text-sm font-bold uppercase tracking-[0.1em] text-[color:var(--color-text-muted)]">Score Trend</h3>
@@ -353,7 +382,7 @@ const MockAnalyticsCharts = ({ history = [] }) => {
               <Tooltip
                 contentStyle={{ borderRadius: "8px", border: "1px solid var(--color-border)", background: "var(--color-surface)", color: "var(--color-text)", boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }}
                 labelStyle={{ fontWeight: "bold", color: "var(--color-text)", marginBottom: "4px" }}
-                formatter={(value) => [`${value} Marks`, "Total Score"]}
+                formatter={(value) => [`${formatMockMarks(value)} Marks`, "Total Score"]}
               />
               <Line
                 type="monotone"
@@ -368,8 +397,39 @@ const MockAnalyticsCharts = ({ history = [] }) => {
         </div>
       </div>
 
+      {/* Accuracy Trend Chart */}
+      <div
+        data-testid="mock-accuracy-trend-chart"
+        className="rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-5 shadow-[var(--shadow-soft)]"
+      >
+        <h3 className="mb-4 text-sm font-bold uppercase tracking-[0.1em] text-[color:var(--color-text-muted)]">Accuracy Trend</h3>
+        <div className="h-64">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-border)" />
+              <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "var(--color-text-muted)" }} dy={10} />
+              <YAxis domain={[0, 100]} axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "var(--color-text-muted)" }} tickFormatter={(v) => `${v}%`} />
+              <Tooltip
+                contentStyle={{ borderRadius: "8px", border: "1px solid var(--color-border)", background: "var(--color-surface)", color: "var(--color-text)", boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }}
+                labelStyle={{ fontWeight: "bold", color: "var(--color-text)", marginBottom: "4px" }}
+                formatter={(value) => [formatMockPercent(value), "Accuracy"]}
+              />
+              <Line
+                type="monotone"
+                dataKey="accuracy"
+                stroke="#10b981"
+                strokeWidth={3}
+                connectNulls
+                dot={{ r: 4, strokeWidth: 2 }}
+                activeDot={{ r: 6, stroke: "#10b981", strokeWidth: 0 }}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
       {/* Section-wise Breakdown Chart */}
-      <div className="rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-5 shadow-[var(--shadow-soft)]">
+      <div className="rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-5 shadow-[var(--shadow-soft)] md:col-span-2 xl:col-span-1">
         <h3 className="mb-4 text-sm font-bold uppercase tracking-[0.1em] text-[color:var(--color-text-muted)]">Section-wise Breakdown</h3>
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
@@ -477,6 +537,7 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
             ? `${attempt.kindTitle} - ${attempt.selectedPaperLabel}`
             : attempt.kindTitle;
           const isOpen = openAttemptId === attempt.id;
+          const attemptMetrics = computeMockMetricsFromAttempt(attempt);
 
           return (
             <details
@@ -507,11 +568,23 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
                     <p className="mt-0.5 text-xs text-[color:var(--color-text-muted)] font-medium">{formatAttemptDate(attempt.submittedAt)}</p>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-end gap-2">
+                  <div className="flex flex-wrap items-center justify-end gap-2 tabular-nums">
                     <div className="rounded-lg bg-slate-50 px-2.5 py-1.5 text-right border border-slate-100 dark:border-slate-800 dark:bg-slate-900/70">
                       <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">Score</p>
                       <p className="mt-0.5 text-base font-bold text-slate-900 leading-none dark:text-slate-100">
-                        {attempt.score} <span className="text-xs text-slate-400 font-normal">/ {attempt.maxScore}</span>
+                        {formatMockMarks(attempt.score)} <span className="text-xs text-slate-400 font-normal">/ {formatMockMarks(attempt.maxScore)}</span>
+                      </p>
+                    </div>
+                    <div className="rounded-lg bg-sky-50/70 px-2.5 py-1.5 text-right border border-sky-100 dark:border-sky-900/40 dark:bg-sky-950/30">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-sky-600 dark:text-sky-400">Accuracy</p>
+                      <p className="mt-0.5 text-base font-bold text-sky-900 leading-none dark:text-sky-100">
+                        {formatMockPercent(attemptMetrics.accuracy)}
+                      </p>
+                    </div>
+                    <div className={`rounded-lg px-2.5 py-1.5 text-right border ${attemptMetrics.negativeMarks > 0 ? "bg-rose-50/80 border-rose-100 dark:border-rose-900/40 dark:bg-rose-950/30" : "bg-slate-50 border-slate-100 dark:border-slate-800 dark:bg-slate-900/70"}`}>
+                      <p className={`text-[10px] font-bold uppercase tracking-[0.14em] ${attemptMetrics.negativeMarks > 0 ? "text-rose-600 dark:text-rose-400" : "text-slate-400 dark:text-slate-500"}`}>Negative</p>
+                      <p className={`mt-0.5 text-base font-bold leading-none ${attemptMetrics.negativeMarks > 0 ? "text-rose-800 dark:text-rose-200" : "text-slate-700 dark:text-slate-300"}`}>
+                        {formatMockNegativeMarks(attemptMetrics.negativeMarks)}
                       </p>
                     </div>
                     <div className="rounded-lg bg-slate-50 px-2.5 py-1.5 text-right border border-slate-100 dark:border-slate-800 dark:bg-slate-900/70">

@@ -1,4 +1,6 @@
 import {
+  buildMockTypeBreakdown,
+  computeMockMetricsFromResults,
   MOCK_SLOW_QUESTION_THRESHOLD_SECONDS,
   normalizeMockTimeSpentSeconds,
   resolveCoreSectionTrack,
@@ -98,10 +100,6 @@ export const reconstructMockAttemptReviewData = (
   const outcomeItems = [];
   const missedUids = [];
   const questionMetaByUid = {};
-  const computedSections = {
-    GA: { total: 0, attempted: 0, correct: 0, incorrect: 0, unanswered: 0, bonus: 0, excluded: 0, score: 0, maxScore: 0 },
-    CS: { total: 0, attempted: 0, correct: 0, incorrect: 0, unanswered: 0, bonus: 0, excluded: 0, score: 0, maxScore: 0 },
-  };
 
   orderedRecords.forEach((record, index) => {
     const uid = record.questionUid;
@@ -194,24 +192,6 @@ export const reconstructMockAttemptReviewData = (
       timeExceededThreshold: Boolean(record.timeExceededThreshold),
     };
 
-    const bucketStats = computedSections[section];
-    if (record.status === "excluded") {
-      bucketStats.excluded += 1;
-    } else {
-      bucketStats.total += 1;
-      bucketStats.maxScore += inferredMarks;
-      bucketStats.score += scoreDelta;
-      if (record.status === "bonus") {
-        bucketStats.bonus += 1;
-      } else if (isAnswered) {
-        bucketStats.attempted += 1;
-        if (isCorrect) bucketStats.correct += 1;
-        else bucketStats.incorrect += 1;
-      } else {
-        bucketStats.unanswered += 1;
-      }
-    }
-
     if (record.status === "incorrect" || record.status === "unanswered") {
       missedUids.push(uid);
     }
@@ -233,33 +213,75 @@ export const reconstructMockAttemptReviewData = (
     });
   });
 
-  const roundSectionStats = (section) => ({
-    ...section,
-    score: Number(section.score.toFixed(2)),
-    maxScore: Number(section.maxScore.toFixed(2)),
-  });
+  const allResults = Object.values(perQuestionResult);
+  const overallMetrics = computeMockMetricsFromResults(allResults);
+  const gaMetrics = computeMockMetricsFromResults(allResults.filter((r) => r.section === "GA"));
+  const csMetrics = computeMockMetricsFromResults(allResults.filter((r) => r.section !== "GA"));
+  const typeBreakdown = buildMockTypeBreakdown(allResults);
 
   const savedSections = safeAttempt.sectionSummary;
   const hasSavedSections = Boolean(
     savedSections
     && ((savedSections.GA?.total || 0) + (savedSections.CS?.total || 0) > 0)
   );
+  const mergeSectionMetrics = (saved, computed) => {
+    if (!saved) return computed;
+    const score = Number.isFinite(Number(saved.score)) ? Number(saved.score) : computed.score;
+    const maxScore = Number.isFinite(Number(saved.maxScore)) ? Number(saved.maxScore) : computed.maxScore;
+    const correct = Number.isFinite(Number(saved.correct)) ? Math.max(0, Math.round(Number(saved.correct))) : computed.correct;
+    const attempted = Number.isFinite(Number(saved.attempted)) ? Math.max(0, Math.round(Number(saved.attempted))) : computed.attempted;
+    const unanswered = Number.isFinite(Number(saved.unanswered)) ? Math.max(0, Math.round(Number(saved.unanswered))) : computed.unanswered;
+    return {
+      ...computed,
+      ...saved,
+      score,
+      maxScore,
+      positiveMarks: computed.positiveMarks,
+      bonusMarks: computed.bonusMarks,
+      negativeMarks: computed.negativeMarks,
+      negativeQuestionCount: computed.negativeQuestionCount,
+      accuracy: attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : null,
+      attemptRate: (attempted + unanswered) > 0 ? Number(((attempted / (attempted + unanswered)) * 100).toFixed(1)) : null,
+      scorePercentage: maxScore > 0 ? Number(((score / maxScore) * 100).toFixed(1)) : null,
+    };
+  };
   const sectionSummary = hasSavedSections
-    ? savedSections
+    ? {
+        GA: mergeSectionMetrics(savedSections.GA, gaMetrics),
+        CS: mergeSectionMetrics(savedSections.CS, csMetrics),
+      }
     : {
-        GA: roundSectionStats(computedSections.GA),
-        CS: roundSectionStats(computedSections.CS),
+        GA: gaMetrics,
+        CS: csMetrics,
       };
 
+  const resolvedScore = Number.isFinite(Number(safeAttempt.score)) ? Number(safeAttempt.score) : overallMetrics.score;
+  const resolvedMaxScore = Number.isFinite(Number(safeAttempt.maxScore)) && Number(safeAttempt.maxScore) > 0
+    ? Number(safeAttempt.maxScore)
+    : overallMetrics.maxScore;
+  const resolvedCorrect = safeAttempt.correct;
+  const resolvedAttempted = safeAttempt.attempted;
+  const resolvedUnanswered = safeAttempt.unanswered;
+
   const resultSummary = {
-    attempted: safeAttempt.attempted,
-    correct: safeAttempt.correct,
+    attempted: resolvedAttempted,
+    correct: resolvedCorrect,
     incorrect: safeAttempt.incorrect,
-    unanswered: safeAttempt.unanswered,
+    unanswered: resolvedUnanswered,
     bonus: safeAttempt.bonus,
     excluded: safeAttempt.excluded,
-    score: safeAttempt.score,
-    maxScore: safeAttempt.maxScore,
+    score: resolvedScore,
+    maxScore: resolvedMaxScore,
+    positiveMarks: overallMetrics.positiveMarks,
+    bonusMarks: overallMetrics.bonusMarks,
+    negativeMarks: overallMetrics.negativeMarks,
+    negativeQuestionCount: overallMetrics.negativeQuestionCount,
+    accuracy: resolvedAttempted > 0 ? Number(((resolvedCorrect / resolvedAttempted) * 100).toFixed(1)) : null,
+    attemptRate: (resolvedAttempted + resolvedUnanswered) > 0
+      ? Number(((resolvedAttempted / (resolvedAttempted + resolvedUnanswered)) * 100).toFixed(1))
+      : null,
+    scorePercentage: resolvedMaxScore > 0 ? Number(((resolvedScore / resolvedMaxScore) * 100).toFixed(1)) : null,
+    typeBreakdown,
     sectionSummary,
     timeAnalysis: safeAttempt.timeAnalysis || {
       totalSeconds: 0,

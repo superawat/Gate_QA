@@ -39,6 +39,12 @@ import StreakBanner from "../components/Home/StreakBanner";
 import ActivityHeatmap from "../components/Home/ActivityHeatmap";
 import { HomeSearchBar } from "../components/HomeSearch";
 import { loadStudyActivityFast } from "../utils/weakTopicAnalyzer";
+import {
+  computeMockMetricsFromAttempt,
+  formatMockMarks,
+  formatMockNegativeMarks,
+  formatMockPercent,
+} from "../utils/mockTest";
 import { readMockTestHistory } from "../utils/mockTestHistory";
 import { writeMockMissedReviewQueue } from "../utils/mockMissedReview";
 import { buildSolvePath } from "../utils/routes";
@@ -105,6 +111,7 @@ const LatestMockAnalysisBanner = ({ attempt, onOpenMockHistory }) => {
   const hasCounts = Number.isFinite(Number(attempt.correct))
     || Number.isFinite(Number(attempt.incorrect))
     || Number.isFinite(Number(attempt.unanswered));
+  const metrics = computeMockMetricsFromAttempt(attempt);
 
   const seedMissedQueue = () => {
     writeMockMissedReviewQueue(missedUids);
@@ -136,8 +143,18 @@ const LatestMockAnalysisBanner = ({ attempt, onOpenMockHistory }) => {
             </h2>
             <div className="home-latest-mock-card__stats flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold tabular-nums text-[color:var(--color-text-muted)]">
               <span className="text-[color:var(--color-text)]">
-                Score {attempt.score ?? 0} / {attempt.maxScore ?? 0}
+                Score {formatMockMarks(attempt.score ?? 0)} / {formatMockMarks(attempt.maxScore ?? 0)}
               </span>
+              {metrics.attempted > 0 ? (
+                <span className="text-sky-700 dark:text-sky-400">
+                  {formatMockPercent(metrics.accuracy)} Accuracy
+                </span>
+              ) : null}
+              {metrics.negativeMarks > 0 ? (
+                <span className="text-rose-700 dark:text-rose-400">
+                  {formatMockNegativeMarks(metrics.negativeMarks)} Neg
+                </span>
+              ) : null}
               {hasCounts ? (
                 <>
                   <span className="text-emerald-700 dark:text-emerald-400">
