@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:26.982Z",
+  "generatedAt": "2026-12-24T12:37:29.254Z",
   "shardKey": "ec-2017-s1",
   "yearSetKey": "ec-2017-s1",
   "yearSetIdentity": "ec:2017:set-1",
@@ -599,7 +599,7 @@
       "year": "gateec-2017-set1",
       "type": "MCQ",
       "marks": 1,
-      "question": "A periodic signal x(t) has a trigonometric Fourier series expansion <br> $x(t)=a_{0}+\\sum_{n=1}^{\\infty}(a_{n}cosn\\omega_{0}t)$ <br> <br> If $x(t)=-x-(t)=-x(t-\\pi/\\omega_{0})$, we can conclude that",
+      "question": "A periodic signal x(t) has a trigonometric Fourier series expansion <br> $x(t)=a_{0}+\\sum_{n=1}^{\\infty}(a_{n}\\cos n\\omega_{0}t+b_{n}\\sin n\\omega_{0}t)$ <br> <br> If $x(t)=-x(-t)=-x(t-\\pi/\\omega_{0})$, we can conclude that",
       "options": [
         "$a_{n}$ are zero for all n and $b_{n}$ are zero for n even",
         "$a_{n}$ are zero for all n and $b_{n}$ are zero for n odd",
@@ -630,7 +630,7 @@
       },
       "detailed_solution": {
         "concept": "Signals and Systems - Fourier Series",
-        "markdown": "Signal has odd and half wave symmetries.So at $a_{n}$ are zero and $b_{n}$ are zero to n even.\n\nTherefore, the correct answer is **A**."
+        "markdown": "### Concept & Governing Principle\nWrite the trigonometric Fourier series (period $T = 2\\pi/\\omega_0$) as\n$$x(t) = a_0 + \\sum_{n=1}^{\\infty} \\left( a_n \\cos n\\omega_0 t + b_n \\sin n\\omega_0 t \\right)$$\n$\\cos$ is even and $\\sin$ is odd, so each symmetry forces whole sets of coefficients to vanish.\n\n### Step 1: Odd Symmetry $x(t) = -x(-t)$\n$$-x(-t) = -\\left( a_0 + \\sum_{n=1}^{\\infty} a_n \\cos n\\omega_0 t - \\sum_{n=1}^{\\infty} b_n \\sin n\\omega_0 t \\right)$$\nEquating the even (cosine) terms with $x(t)$ gives $a_0 = 0$ and $a_n = 0$ for **every** $n$; the sine terms match automatically, so odd symmetry alone imposes no restriction on $b_n$.\n\n### Step 2: Half-Wave Symmetry $x(t) = -x(t - \\pi/\\omega_0)$\nHere $\\pi/\\omega_0 = T/2$. Shifting by half a period multiplies the $n$-th harmonic by $(-1)^n$, so the condition equates each coefficient $c_n$ with $-(-1)^n c_n$. This holds only for odd $n$; hence every **even** harmonic vanishes: $b_n = 0$ for $n$ even (and likewise $a_n = 0$ for $n$ even, already covered).\n\n### Conclusion\nCombining both symmetries: $a_n$ are zero for all $n$ (including $a_0$) and $b_n$ are zero for $n$ even.\n\nTherefore, the correct answer is **Option A**."
       }
     },
     "ec:2017:q15": {

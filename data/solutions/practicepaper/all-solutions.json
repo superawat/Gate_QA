@@ -33666,8 +33666,8 @@
     "year": 2024,
     "set": 1,
     "qNum": 57,
-    "has_detailed_solution": false,
-    "detailed_solution": null,
+    "has_detailed_solution": true,
+    "detailed_solution": "### Concept & Governing Principle\nColouring the 15 parts so that parts sharing a boundary segment (not merely a corner) differ is graph colouring of the region-adjacency graph. The minimum number needed is its chromatic number.\n\n### Why 3 Colours Do Not Suffice\nThe central circle is split into 3 sectors that pairwise share a radial boundary, so the 3 sectors need 3 distinct colours, say $1, 2, 3$ (upper-left, upper-right, lower).\n\nNow look at the 4 parts of the square ring around the circle (top, right, bottom, left), separated by the 4 diagonals from the square's corners to the circle:\n- The **top** part shares boundaries with the upper-left (1) and upper-right (2) sectors, so in any 3-colouring it must be colour **3**.\n- The **right** part shares boundaries with the upper-right (2) and lower (3) sectors, so it must be colour **1**.\n- The **bottom** part shares a boundary with the lower sector (3) and with the right part (1), so it must be colour **2**.\n- The **left** part shares boundaries with the lower sector (3) and the upper-left sector (1), and with the top part (3) and the bottom part (2).\n\nSo the left part is adjacent to parts using all three colours $1, 2$ and $3$ — no colour remains for it. Hence no 3-colouring exists.\n\n### Why 4 Colours Suffice\nGive the left ring part the fourth colour; the remaining outer parts can then be coloured with the 4 colours (each outer part borders only parts that leave at least one of the 4 colours available). Equivalently, the figure is a planar map, so by the Four Colour Theorem 4 colours always suffice.\n\nSince 3 colours are impossible and 4 colours work, the minimum is **4**.\n\nTherefore, the correct answer is **Option A (4)**.",
     "images": [],
     "gateoverflow_url": "https://gateoverflow.in/422970/gate-ds%26ai-2024-ga-question-2#a_list"
   },
@@ -52198,7 +52198,7 @@
     "set": 1,
     "qNum": 14,
     "has_detailed_solution": true,
-    "detailed_solution": "Signal has odd and half wave symmetries.So at $a_{n}$ are zero and $b_{n}$ are zero to n even.",
+    "detailed_solution": "### Concept & Governing Principle\nWrite the trigonometric Fourier series (period $T = 2\\pi/\\omega_0$) as\n$$x(t) = a_0 + \\sum_{n=1}^{\\infty} \\left( a_n \\cos n\\omega_0 t + b_n \\sin n\\omega_0 t \\right)$$\n$\\cos$ is even and $\\sin$ is odd, so each symmetry forces whole sets of coefficients to vanish.\n\n### Step 1: Odd Symmetry $x(t) = -x(-t)$\n$$-x(-t) = -\\left( a_0 + \\sum_{n=1}^{\\infty} a_n \\cos n\\omega_0 t - \\sum_{n=1}^{\\infty} b_n \\sin n\\omega_0 t \\right)$$\nEquating the even (cosine) terms with $x(t)$ gives $a_0 = 0$ and $a_n = 0$ for **every** $n$; the sine terms match automatically, so odd symmetry alone imposes no restriction on $b_n$.\n\n### Step 2: Half-Wave Symmetry $x(t) = -x(t - \\pi/\\omega_0)$\nHere $\\pi/\\omega_0 = T/2$. Shifting by half a period multiplies the $n$-th harmonic by $(-1)^n$, so the condition equates each coefficient $c_n$ with $-(-1)^n c_n$. This holds only for odd $n$; hence every **even** harmonic vanishes: $b_n = 0$ for $n$ even (and likewise $a_n = 0$ for $n$ even, already covered).\n\n### Conclusion\nCombining both symmetries: $a_n$ are zero for all $n$ (including $a_0$) and $b_n$ are zero for $n$ even.\n\nTherefore, the correct answer is **Option A**.",
     "images": []
   },
   "pp:ec:2017:q15": {

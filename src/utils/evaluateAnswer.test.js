@@ -4601,6 +4601,31 @@ describe("evaluateAnswer", () => {
           expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: false });
           expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
         });
+
+        test("evaluates go:422970 (GATE DA 2024 GA Q2) map colouring as MCQ Option A (4 colours) (DEC-455)", () => {
+          // 15-part map: centre 3 sectors pairwise adjacent; the left square-ring
+          // part borders parts using all 3 colours, so 3 colours cannot suffice
+          // and the minimum is 4 = Option A. (Report: detailed solution wrongly
+          // derived an eigenvalue determinant; replaced via AUTHENTIC_PATCHES.)
+          const record = { type: "MCQ", answer: "A", tolerance: null };
+          expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "a")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: false });
+        });
+
+        test("evaluates ec:2017:q14 (GATE EC 2017 Set 1 Q14) Fourier symmetries as MCQ Option A (DEC-455)", () => {
+          // x(t)=-x(-t) (odd) => a_n zero for all n; x(t)=-x(t-pi/w0)
+          // (half-wave) => b_n zero for n even. Option A. (Report: stem was
+          // missing the b_n sin term and garbled -x(-t); restored in audit raw.)
+          const record = { type: "MCQ", answer: "A", tolerance: null };
+          expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "a")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: false });
+        });
       });
     });
   });

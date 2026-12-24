@@ -326,6 +326,44 @@ Total time $=8+4=12$ min.
 
 Therefore, the correct answer is **B**.`;
 
+const GO422970_SOLUTION = String.raw`### Concept & Governing Principle
+Colouring the 15 parts so that parts sharing a boundary segment (not merely a corner) differ is graph colouring of the region-adjacency graph. The minimum number needed is its chromatic number.
+
+### Why 3 Colours Do Not Suffice
+The central circle is split into 3 sectors that pairwise share a radial boundary, so the 3 sectors need 3 distinct colours, say $1, 2, 3$ (upper-left, upper-right, lower).
+
+Now look at the 4 parts of the square ring around the circle (top, right, bottom, left), separated by the 4 diagonals from the square's corners to the circle:
+- The **top** part shares boundaries with the upper-left (1) and upper-right (2) sectors, so in any 3-colouring it must be colour **3**.
+- The **right** part shares boundaries with the upper-right (2) and lower (3) sectors, so it must be colour **1**.
+- The **bottom** part shares a boundary with the lower sector (3) and with the right part (1), so it must be colour **2**.
+- The **left** part shares boundaries with the lower sector (3) and the upper-left sector (1), and with the top part (3) and the bottom part (2).
+
+So the left part is adjacent to parts using all three colours $1, 2$ and $3$ — no colour remains for it. Hence no 3-colouring exists.
+
+### Why 4 Colours Suffice
+Give the left ring part the fourth colour; the remaining outer parts can then be coloured with the 4 colours (each outer part borders only parts that leave at least one of the 4 colours available). Equivalently, the figure is a planar map, so by the Four Colour Theorem 4 colours always suffice.
+
+Since 3 colours are impossible and 4 colours work, the minimum is **4**.
+
+Therefore, the correct answer is **Option A (4)**.`;
+
+const EC2017_Q14_SOLUTION = String.raw`### Concept & Governing Principle
+Write the trigonometric Fourier series (period $T = 2\pi/\omega_0$) as
+$$x(t) = a_0 + \sum_{n=1}^{\infty} \left( a_n \cos n\omega_0 t + b_n \sin n\omega_0 t \right)$$
+$\cos$ is even and $\sin$ is odd, so each symmetry forces whole sets of coefficients to vanish.
+
+### Step 1: Odd Symmetry $x(t) = -x(-t)$
+$$-x(-t) = -\left( a_0 + \sum_{n=1}^{\infty} a_n \cos n\omega_0 t - \sum_{n=1}^{\infty} b_n \sin n\omega_0 t \right)$$
+Equating the even (cosine) terms with $x(t)$ gives $a_0 = 0$ and $a_n = 0$ for **every** $n$; the sine terms match automatically, so odd symmetry alone imposes no restriction on $b_n$.
+
+### Step 2: Half-Wave Symmetry $x(t) = -x(t - \pi/\omega_0)$
+Here $\pi/\omega_0 = T/2$. Shifting by half a period multiplies the $n$-th harmonic by $(-1)^n$, so the condition equates each coefficient $c_n$ with $-(-1)^n c_n$. This holds only for odd $n$; hence every **even** harmonic vanishes: $b_n = 0$ for $n$ even (and likewise $a_n = 0$ for $n$ even, already covered).
+
+### Conclusion
+Combining both symmetries: $a_n$ are zero for all $n$ (including $a_0$) and $b_n$ are zero for $n$ even.
+
+Therefore, the correct answer is **Option A**.`;
+
 export const AUTHENTIC_PATCHES = {
   "go:1050": {
     concept: "computer-networks: ethernet-binary-exponential-backoff-probability",
@@ -6059,6 +6097,21 @@ All side effects (such as post-increment \`j++\`) in a statement are fully appli
     "concept": "Databases - SQL NOT EXISTS (Universal Quantification)",
     "markdown": "### Concept & Governing Principle\nFor a correlated subquery, `NOT EXISTS (condition)` is true exactly when **no** customer row of that employee satisfies `condition` — i.e. `NOT EXISTS P ≡ FOR ALL (¬P)`.\n\n### Step-by-Step Derivation\nThe inner query\n\n`SELECT custId FROM customer C WHERE C.salesRepId = E.empId AND C.rating <> 'GOOD'`\n\nfinds the employee's customers whose rating is **not** 'GOOD' (at least one such customer makes the subquery non-empty).\n\n`WHERE NOT EXISTS (...)` therefore keeps an employee only if there is **no** customer with a non-'GOOD' rating. Since every employee makes at least one sale, every remaining employee has customers, and none of them is non-'GOOD' — so **all** of the employee's customers are rated 'GOOD'.\n\n### Option Evaluation\n- **Option A (at least one GOOD customer):** Would be `EXISTS (C.rating = 'GOOD')` — weaker, it permits additional non-'GOOD' customers.\n- **Option B (at most one GOOD customer):** Not expressed by this query at all.\n- **Option C (none of their customers having a 'GOOD' rating):** Would be `NOT EXISTS (C.rating = 'GOOD')` — the negation is applied to the **opposite** condition. Here the negated condition is `rating <> 'GOOD'`, so its negation is `rating = 'GOOD'` for every customer.\n- **Option D (all their customers having a 'GOOD' rating):** **True**, by the derivation above.\n\nTherefore, the correct answer is **Option D**.",
     "images": []
+  },
+  "go:422970": {
+    concept: "quantitative-aptitude: graph-coloring (map colouring)",
+    markdown: GO422970_SOLUTION,
+    images: [],
+  },
+  "ec:2017:q14": {
+    concept: "Signals and Systems - Fourier Series",
+    markdown: EC2017_Q14_SOLUTION,
+    images: [],
+  },
+  "pp:ec:2017:q14": {
+    concept: "Signals and Systems - Fourier Series",
+    markdown: EC2017_Q14_SOLUTION,
+    images: [],
   }
 };
 
