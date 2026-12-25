@@ -4626,6 +4626,30 @@ describe("evaluateAnswer", () => {
           expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
           expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: false });
         });
+
+        test("evaluates go:1479 (GATE CSE 1999 Q2.1) probability independence as MCQ Option C (DEC-462)", () => {
+          // P(E1)=1/2, P(E2)=1/3, P(E1∩E2)=1/5 != 1/6 => not independent (C).
+          // P(E1∪E2)=19/30 != 2/3 (A false); P(E1|E2)=3/5 != 4/5 (D false).
+          // (Report: detailed solution wrongly described binary relations 2^(n^2).)
+          const record = { type: "MCQ", answer: "C", tolerance: null };
+          expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "c")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: false });
+        });
+
+        test("evaluates go:2601 (GATE CSE 1995 Q1.14) linker object module as MCQ Option D (DEC-462)", () => {
+          // Restored omitted "not" ("need not be included"): object code (A),
+          // relocation bits (B), and exported external symbols (C) are required;
+          // absolute addresses of internal symbols (D) are not.
+          const record = { type: "MCQ", answer: "D", tolerance: null };
+          expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "d")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
+        });
       });
     });
   });

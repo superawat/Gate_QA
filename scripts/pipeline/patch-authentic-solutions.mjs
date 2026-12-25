@@ -364,6 +364,54 @@ Combining both symmetries: $a_n$ are zero for all $n$ (including $a_0$) and $b_n
 
 Therefore, the correct answer is **Option A**.`;
 
+const GO1479_SOLUTION = String.raw`### Concept & Governing Principle
+For any two events $E_1$ and $E_2$ with $\Pr[E_2] > 0$:
+1. **Addition rule (inclusion–exclusion):**
+   $$\Pr[E_1 \cup E_2] = \Pr[E_1] + \Pr[E_2] - \Pr[E_1 \cap E_2]$$
+2. **Independence test:** $E_1$ and $E_2$ are independent if and only if
+   $$\Pr[E_1 \cap E_2] = \Pr[E_1] \cdot \Pr[E_2]$$
+3. **Conditional probability:**
+   $$\Pr[E_1 \mid E_2] = \frac{\Pr[E_1 \cap E_2]}{\Pr[E_2]}$$
+
+### Given Data
+- $\Pr[E_1] = \frac{1}{2}$
+- $\Pr[E_2] = \frac{1}{3}$
+- $\Pr[E_1 \text{ and } E_2] = \Pr[E_1 \cap E_2] = \frac{1}{5}$
+
+### Option-by-Option Evaluation
+- **Option A ($\Pr[E_1 \text{ or } E_2] = \frac{2}{3}$):**
+  $$\Pr[E_1 \cup E_2] = \frac{1}{2} + \frac{1}{3} - \frac{1}{5} = \frac{15 + 10 - 6}{30} = \frac{19}{30} \neq \frac{2}{3}$$
+  Hence **Option A is false**.
+
+- **Options B & C (Independence of $E_1$ and $E_2$):**
+  $$\Pr[E_1] \cdot \Pr[E_2] = \frac{1}{2} \cdot \frac{1}{3} = \frac{1}{6}$$
+  Comparing with the given intersection probability:
+  $$\Pr[E_1 \cap E_2] = \frac{1}{5} \neq \frac{1}{6} = \Pr[E_1] \cdot \Pr[E_2]$$
+  Since the product rule fails, $E_1$ and $E_2$ are **not independent**. Hence **Option B is false** and **Option C is true**.
+
+- **Option D ($\Pr[E_1 \mid E_2] = \frac{4}{5}$):**
+  $$\Pr[E_1 \mid E_2] = \frac{\Pr[E_1 \cap E_2]}{\Pr[E_2]} = \frac{1/5}{1/3} = \frac{3}{5} \neq \frac{4}{5}$$
+  Hence **Option D is false**.
+
+Therefore, the correct answer is **Option C (Events $E_1$ and $E_2$ are not independent)**.`;
+
+const GO2601_SOLUTION = String.raw`### Concept & Governing Principle
+When programs are compiled separately into independent **object modules** (relocatable object files), each module is translated without knowing the final memory addresses at which it or other modules will be placed. The **linker** combines these modules and resolves inter-module references, and the **loader** maps the final executable into memory.
+
+*(Note: Some copies of the original GATE CSE 1995 paper omitted the word "not" and printed "need to be included". As corrected on GateOverflow and in standard references, the intended question asks what information **need not** be included in an object module.)*
+
+### Option-by-Option Evaluation
+- **Option A (Object code) — Required:**
+  The translated machine instructions and initialized data form the core payload of the object module. Without it, there is no program to link or execute.
+- **Option B (Relocation bits / relocation information) — Required:**
+  These entries identify instructions and pointers whose relative offsets must be patched by the linker/loader when modules are merged and assigned new memory addresses.
+- **Option C (Names and locations of all external symbols defined in the object module) — Required:**
+  This is the exported symbol table (entry table). Without the names and relative offsets of global functions/variables defined in this module, the linker cannot resolve references made to them from other separately compiled modules.
+- **Option D (Absolute addresses of internal symbols) — NOT required:**
+  An object module is **relocatable**, not bound to fixed physical memory. Internal symbols are addressed using **relative offsets** (from the start of the module/section, e.g., $0$). Final absolute addresses cannot be known at separate compile time and are assigned only during linking and loading.
+
+Therefore, the correct answer is **Option D (Absolute addresses of internal symbols)**.`;
+
 export const AUTHENTIC_PATCHES = {
   "go:1050": {
     concept: "computer-networks: ethernet-binary-exponential-backoff-probability",
@@ -6111,6 +6159,16 @@ All side effects (such as post-increment \`j++\`) in a statement are fully appli
   "pp:ec:2017:q14": {
     concept: "Signals and Systems - Fourier Series",
     markdown: EC2017_Q14_SOLUTION,
+    images: [],
+  },
+  "go:1479": {
+    concept: "Engineering Mathematics - Probability",
+    markdown: GO1479_SOLUTION,
+    images: [],
+  },
+  "go:2601": {
+    concept: "Compiler Design - Runtime Environment (Linkers & Object Modules)",
+    markdown: GO2601_SOLUTION,
     images: [],
   }
 };

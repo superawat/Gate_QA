@@ -3739,6 +3739,26 @@ describe("GATE CSE 2011 Answer Key Audit - AnswerService Integration (DEC-080)",
                 answer: "B",
               });
             });
+
+            test("resolves go:2601 (GATE CSE 1995 Q1.14) as MCQ Option D (DEC-462)", () => {
+              AnswerService.answersByQuestionUid = {
+                "go:2601": {
+                  answer_uid: "v2:3.19.7",
+                  type: "MCQ",
+                  answer: "D",
+                  tolerance: null,
+                },
+              };
+              const answer = AnswerService.getAnswerForQuestion({
+                question_uid: "go:2601",
+                exam_uid: "cse:1995:set1:main:q1-14",
+                title: "GATE CSE 1995 | Question: 1.14",
+              });
+              expect(answer).toMatchObject({
+                type: "MCQ",
+                answer: "D",
+              });
+            });
           });
         });
       });

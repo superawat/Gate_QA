@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T10:34:54.841Z",
+  "generatedAt": "2026-12-25T15:50:20.082Z",
   "shardKey": "1995-s0",
   "yearSetKey": "1995-s0",
   "yearSetIdentity": "cse:1995:set-0",
@@ -559,7 +559,7 @@
       "title": "GATE CSE 1995 | Question: 1.14",
       "year": 1995,
       "link": "https://gateoverflow.in/2601/gate-cse-1995-question-1-14",
-      "question": "<p>A linker is given object modules for a set of programs that were compiled separately. What information need to be included in an object module?</p>\n<ol style=\"list-style-type: upper-alpha;\"><li>\n<p>Object code</p>\n</li>\n<li>\n<p>Relocation bits</p>\n</li>\n<li>\n<p>Names and locations of all external symbols defined in the object module</p>\n</li>\n<li>\n<p>Absolute addresses of internal symbols</p>\n</li>\n</ol>",
+      "question": "<p>A linker is given object modules for a set of programs that were compiled separately. What information need not be included in an object module?</p>\n<ol style=\"list-style-type: upper-alpha;\"><li>\n<p>Object code</p>\n</li>\n<li>\n<p>Relocation bits</p>\n</li>\n<li>\n<p>Names and locations of all external symbols defined in the object module</p>\n</li>\n<li>\n<p>Absolute addresses of internal symbols</p>\n</li>\n</ol>",
       "tags": [
         "gate1995",
         "compiler-design",
@@ -571,15 +571,16 @@
       "answer_uid": "v2:3.19.7",
       "answer_meta": {
         "type": "MCQ",
-        "answer": "C",
+        "answer": "D",
         "tolerance": null,
-        "source": "question_uid"
+        "source": "manual_patch"
       },
       "paper_scope": "official_cse",
       "source_branch": "CSE",
       "cse_set": null,
       "source_session": null,
-      "answer": "C",
+      "answer": "D",
+      "type": "MCQ",
       "track": "cse",
       "yearSetKey": "1995-s0",
       "yearSetIdentity": "cse:1995:set-0",
@@ -593,10 +594,9 @@
         "secondary": [],
         "conceptTags": []
       },
-      "type": "MCQ",
       "detailed_solution": {
-        "concept": "Compiler Design - Runtime Environment",
-        "markdown": "### 1. Role of the Linker and Object Modules\nWhen source programs are compiled separately into independent **object modules** (e.g., `.o` or `.obj` files), each module is compiled in isolation without prior knowledge of the physical or virtual memory addresses at which it or other modules will reside.\n\nThe **linker (link-editor)** takes these separate object modules as input and resolves cross-module references to create a single executable program or shared library.\n\n---\n\n### 2. Information Required in an Object Module\nTo enable separate compilation and cross-module resolution, an object module must include:\n1. **Object Code / Text Segment:** The translated machine instructions and initialized data.\n2. **Relocation Information / Relocation Bits:** Markers indicating which instructions, memory references, or pointers inside the object code contain relative offsets that must be adjusted when segments are merged and bound to memory.\n3. **Exported / External Symbol Table:** The **names and locations (internal relative offsets)** of all public/external functions and global variables defined within this module that can be referenced by other separately compiled modules (the *export table* or *entry table*).\n4. **Imported Symbol Table:** Names of external symbols that are referenced in this module but defined elsewhere.\n\n---\n\n### 3. Distractor Analysis & Specific Linker Requirement\n- **Option A (Object code) & Option B (Relocation bits):** Are essential parts of any object file, but in the context of linking *separately compiled programs*, the defining requirement that enables the linker to bind inter-module calls is knowing which symbols are externally accessible and where they reside in each module.\n- **Option C (\"Names and locations of all external symbols defined in the object module\"):** This directly describes the symbol definition table (exports). Without this table, the linker cannot locate external functions (like `extern int foo();`) defined in one module and called from another.\n- **Option D (\"Absolute addresses of internal symbols\"):** **Completely incorrect.** Object modules are relocatable; internal symbols are assigned relative offsets from the module origin ($0$), never absolute memory addresses. Absolute addresses are only determined during link-time layout and loading.\n\n---\n\n### 4. Conclusion\nTherefore, the correct answer is **Option C (Names and locations of all external symbols defined in the object module)**.",
+        "concept": "Compiler Design - Runtime Environment (Linkers & Object Modules)",
+        "markdown": "### Concept & Governing Principle\nWhen programs are compiled separately into independent **object modules** (relocatable object files), each module is translated without knowing the final memory addresses at which it or other modules will be placed. The **linker** combines these modules and resolves inter-module references, and the **loader** maps the final executable into memory.\n\n*(Note: Some copies of the original GATE CSE 1995 paper omitted the word \"not\" and printed \"need to be included\". As corrected on GateOverflow and in standard references, the intended question asks what information **need not** be included in an object module.)*\n\n### Option-by-Option Evaluation\n- **Option A (Object code) — Required:**\n  The translated machine instructions and initialized data form the core payload of the object module. Without it, there is no program to link or execute.\n- **Option B (Relocation bits / relocation information) — Required:**\n  These entries identify instructions and pointers whose relative offsets must be patched by the linker/loader when modules are merged and assigned new memory addresses.\n- **Option C (Names and locations of all external symbols defined in the object module) — Required:**\n  This is the exported symbol table (entry table). Without the names and relative offsets of global functions/variables defined in this module, the linker cannot resolve references made to them from other separately compiled modules.\n- **Option D (Absolute addresses of internal symbols) — NOT required:**\n  An object module is **relocatable**, not bound to fixed physical memory. Internal symbols are addressed using **relative offsets** (from the start of the module/section, e.g., $0$). Final absolute addresses cannot be known at separate compile time and are assigned only during linking and loading.\n\nTherefore, the correct answer is **Option D (Absolute addresses of internal symbols)**.",
         "images": []
       }
     },
