@@ -121,9 +121,11 @@ test("custom builder flow: submit shows outcome breakdown, home persists latest 
   await page.getByTestId("mock-submit-button").click();
   await page.locator(".mocktest-submit-modal").getByRole("button", { name: /^Submit$/ }).click();
 
-  // Inline outcome breakdown & Solved reassurance render immediately on Results
+  // Inline outcome breakdown & Solved reassurance render immediately on Results (collapsed by default)
   await expect(page.getByTestId("mock-outcome-breakdown")).toBeVisible({ timeout: 15000 });
   await expect(page.getByTestId("mock-solved-reassurance")).toBeVisible();
+  await expect(page.getByTestId("outcome-tab-unanswered")).toBeHidden();
+  await page.getByRole("button", { name: "Expand Question-by-Question Review" }).click();
   await expect(page.getByTestId("outcome-tab-unanswered")).toBeVisible();
 
   await page.getByRole("button", { name: /return to dashboard/i }).click();
