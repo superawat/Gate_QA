@@ -59,7 +59,7 @@ describe("generatePerformanceAnalysis", () => {
     const analysis = generatePerformanceAnalysis(questions, summary, null);
     expect(analysis.observations.length).toBeGreaterThan(0);
     // Should resolve ME from questions
-    expect(analysis.observations[0].text).toContain("Mechanical Engineering");
+    expect(analysis.observations.some((obs) => obs.text.includes("Mechanical Engineering"))).toBe(true);
   });
 
   test("generates info observation recommending core practice when GA accuracy exceeds core by > 25%", () => {
@@ -125,8 +125,49 @@ describe("generatePerformanceAnalysis", () => {
       },
     };
 
+    // Handles single-section papers safely without adding cross-section comparison
     const analysis = generatePerformanceAnalysis(questions, summary, null);
     expect(analysis.observations.some((obs) => obs.text.includes("General Aptitude"))).toBe(false);
+  });
+
+  test("flags skipped marks, names top skipped topics, and avoids generic moderate-accuracy fluff", () => {
+    const questions = [
+      { question_uid: "e1", subjectLabel: "English", subtopics: [{ label: "Fill in the Blanks" }] },
+      { question_uid: "e2", subjectLabel: "English", subtopics: [{ label: "Fill in the Blanks" }] },
+      { question_uid: "e3", subjectLabel: "English", subtopics: [{ label: "Synonyms" }] },
+      { question_uid: "e4", subjectLabel: "English", subtopics: [{ label: "Synonyms" }] },
+      { question_uid: "e5", subjectLabel: "English", subtopics: [{ label: "Spelling Check" }] },
+      { question_uid: "e6", subjectLabel: "English", subtopics: [{ label: "Spelling Check" }] },
+      { question_uid: "e7", subjectLabel: "English", subtopics: [{ label: "Spelling Check" }] },
+    ];
+    const summary = {
+      attempted: 3,
+      correct: 2,
+      incorrect: 1,
+      unanswered: 4,
+      score: 1.67,
+      negativeMarks: 0.33,
+      negativeQuestionCount: 1,
+      sectionSummary: {
+        GA: { total: 0, attempted: 0, correct: 0 },
+        CS: { total: 7, attempted: 3, correct: 2 },
+      },
+      perQuestionResult: {
+        e1: { correct: false, answered: true, status: "incorrect", marks: 1, scoreDelta: -0.33 },
+        e2: { correct: true, answered: true, status: "correct", marks: 1, scoreDelta: 1 },
+        e3: { correct: true, answered: true, status: "correct", marks: 1, scoreDelta: 1 },
+        e4: { correct: false, answered: false, status: "unanswered", marks: 1, scoreDelta: 0 },
+        e5: { correct: false, answered: false, status: "unanswered", marks: 1, scoreDelta: 0 },
+        e6: { correct: false, answered: false, status: "unanswered", marks: 1, scoreDelta: 0 },
+        e7: { correct: false, answered: false, status: "unanswered", marks: 1, scoreDelta: 0 },
+      },
+    };
+
+    const analysis = generatePerformanceAnalysis(questions, summary, null);
+    expect(analysis.observations.some((obs) => obs.text.includes("Most penalty came from Fill in the Blanks"))).toBe(true);
+    expect(analysis.observations.some((obs) => obs.text.includes("You skipped 4 of 7 questions") && obs.text.includes("Spelling Check (3)"))).toBe(true);
+    expect(analysis.observations.some((obs) => obs.text.includes("clear cutoffs consistently"))).toBe(false);
+    expect(analysis.skippedTopics[0]).toMatchObject({ subtopic: "Spelling Check", count: 3, marksAvailable: 3 });
   });
 });
 
@@ -173,7 +214,7 @@ describe("StructuredReviewSection component", () => {
       />
     );
 
-    expect(screen.getByText("Structured Performance Diagnostic")).toBeTruthy();
+    expect(screen.getByText("Key Improvements")).toBeTruthy();
     expect(screen.getByText(/Electrical Engineering/)).toBeTruthy();
   });
 });
@@ -239,16 +280,15 @@ describe("MockTestResults component", () => {
     renderResults();
 
     expect(screen.getByText("Exam Submitted Successfully")).toBeTruthy();
-    expect(screen.getByText("Structured Performance Diagnostic")).toBeTruthy();
+    expect(screen.queryByText("Key Improvements")).toBeNull();
     expect(screen.getByText("Mechanical Engineering")).toBeTruthy();
-    expect(screen.getByText(/Strong performance in General Aptitude/)).toBeTruthy();
   });
 
   test("renders results safely when attemptMeta is null (e.g. unauthenticated or minimal attempt)", () => {
     renderResults({ attemptMeta: null });
 
     expect(screen.getByText("Exam Submitted Successfully")).toBeTruthy();
-    expect(screen.getByText("Structured Performance Diagnostic")).toBeTruthy();
+    expect(screen.queryByText("Key Improvements")).toBeNull();
   });
 
   test("renders inline Question-by-Question Review tabs, answers, expandable solution, and solved reassurance", () => {
@@ -340,6 +380,10 @@ describe("MockTestResults component", () => {
     expect(screen.getByTestId("mock-outcome-breakdown")).toBeTruthy();
     expect(screen.getByTestId("mock-solved-reassurance").textContent).toContain("Unsolved");
 
+    // Collapsed by default; expand Question-by-Question Review to inspect tabs & rows
+    expect(screen.queryByTestId("outcome-row-pp:me:2024:q1")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Expand Question-by-Question Review" }));
+
     // Defaults to Incorrect tab when incorrect > 0
     expect(screen.getByTestId("outcome-row-pp:me:2024:q1")).toBeTruthy();
     expect(screen.queryByTestId("outcome-row-ga:1")).toBeNull();
@@ -358,7 +402,7 @@ describe("MockTestResults component", () => {
     expect(screen.getByTestId("outcome-row-ga:1")).toBeTruthy();
 
     // Practice Missed passes both incorrect and unanswered UIDs
-    fireEvent.click(screen.getByRole("button", { name: /Practice Missed \(2\)/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^Practice Missed \(2\)$/ }));
     expect(onPracticeMistakes).toHaveBeenCalledWith(["pp:me:2024:q1", "pp:me:2024:q2"]);
   });
 
@@ -415,10 +459,12 @@ describe("MockTestResults component", () => {
     expect(screen.getAllByText("-0.67").length).toBeGreaterThan(0);
     expect(screen.getByText("from 1 wrong MCQ")).toBeTruthy();
     expect(screen.getByText("75% rate")).toBeTruthy();
-    expect(screen.getByText(/Negative marking deducted 0.67 marks across 1 incorrect MCQ/i)).toBeTruthy();
+    expect(screen.queryByText(/Negative marking deducted 0.67 marks across 1 incorrect MCQ/i)).toBeNull();
 
     const typeTable = screen.getByTestId("mock-type-breakdown");
     expect(typeTable).toBeTruthy();
+    expect(screen.queryByTestId("type-breakdown-row-MCQ")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Expand Performance by Question Type" }));
     expect(screen.getByTestId("type-breakdown-row-MCQ").textContent).toContain("-0.67");
     expect(screen.getByTestId("type-breakdown-row-MCQ").textContent).toContain("50%");
     expect(screen.getByTestId("type-breakdown-row-MSQ").textContent).toContain("0%");
@@ -456,5 +502,101 @@ describe("MockTestResults component", () => {
     expect(screen.getByText("No attempts")).toBeTruthy();
     expect(screen.getByText("No penalty")).toBeTruthy();
     expect(screen.queryByTestId("mock-type-breakdown")).toBeNull();
+  });
+
+  test("renders non-truncated subject-first weak topics with Show all (N) toggle and pill jump to MockOutcomeBreakdown", () => {
+    const subtopics = [
+      "TCP Congestion Control",
+      "Routing Protocols",
+      "IP Packet Fragmentation",
+      "Error Detection CRC",
+      "Flow Control Sliding Window",
+      "MAC Layer CSMA",
+      "Application Layer HTTP",
+    ];
+    const questions = subtopics.map((st, idx) => ({
+      question_uid: `cs:${idx + 1}`,
+      subject: "Computer Networks",
+      subjectSlug: "cn",
+      subjectLabel: "Computer Networks",
+      question: `<p>CN Question ${idx + 1} on ${st}</p>`,
+      subtopics: [{ label: st }],
+      detailed_solution: { markdown: `Solution for ${st}` },
+    }));
+    questions.push({
+      question_uid: "cs:8",
+      subject: "Computer Networks",
+      subjectSlug: "cn",
+      subjectLabel: "Computer Networks",
+      question: "<p>Skipped DNS question</p>",
+      subtopics: [{ label: "DNS Lookup" }],
+      detailed_solution: { markdown: "DNS explanation." },
+    });
+
+    const perQuestionResult = {};
+    subtopics.forEach((st, idx) => {
+      perQuestionResult[`cs:${idx + 1}`] = {
+        section: "CS",
+        orderIndex: idx + 1,
+        type: "MCQ",
+        correct: false,
+        answered: true,
+        status: "incorrect",
+        response: "B",
+        answerRecord: { type: "MCQ", answer: "A" },
+        scoreDelta: -0.3333,
+        marks: 1,
+        timeSpentSeconds: 30,
+      };
+    });
+    perQuestionResult["cs:8"] = {
+      section: "CS",
+      orderIndex: 8,
+      type: "NAT",
+      correct: false,
+      answered: false,
+      status: "unanswered",
+      response: "",
+      answerRecord: { type: "NAT", answer: "42" },
+      scoreDelta: 0,
+      marks: 2,
+      timeSpentSeconds: 10,
+    };
+
+    renderResults({
+      questions,
+      resultSummary: {
+        attempted: 7,
+        correct: 0,
+        incorrect: 7,
+        unanswered: 1,
+        bonus: 0,
+        excluded: 0,
+        score: -2.3331,
+        maxScore: 9,
+        positiveMarks: 0,
+        bonusMarks: 0,
+        negativeMarks: 2.3331,
+        negativeQuestionCount: 7,
+        accuracy: 0,
+        attemptRate: 87.5,
+        scorePercentage: -25.9,
+        timeAnalysis: { totalSeconds: 220, averageSeconds: 28, slowQuestionCount: 0, slowThresholdSeconds: 180 },
+        sectionSummary: {
+          GA: { total: 0, attempted: 0, correct: 0, incorrect: 0, unanswered: 0, bonus: 0, score: 0, maxScore: 0 },
+          CS: { total: 8, attempted: 7, correct: 0, incorrect: 7, unanswered: 1, bonus: 0, score: -2.3331, maxScore: 9, positiveMarks: 0, negativeMarks: 2.3331, accuracy: 0 },
+        },
+        perQuestionResult,
+      },
+    });
+
+    // Key Improvements section removed; subject starts collapsed by default, expand Computer Networks then click CS-8 pill
+    expect(screen.queryByText("Key Improvements")).toBeNull();
+    expect(screen.queryAllByTestId("weak-topic-chip")).toHaveLength(0);
+    expect(screen.queryByTestId("topic-pill-cs:8")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Expand Computer Networks" }));
+    fireEvent.click(screen.getByTestId("topic-pill-cs:8"));
+    expect(screen.getByTestId("outcome-row-cs:8")).toBeTruthy();
+    expect(screen.getByText(/DNS explanation\./)).toBeTruthy();
   });
 });

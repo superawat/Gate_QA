@@ -353,8 +353,14 @@ describe("InsightsPage", () => {
     const summary = screen.getAllByText("Full Mock")[0].closest("summary");
     fireEvent.click(summary);
 
-    expect(screen.getByText("Logic Question")).toBeTruthy();
-    expect(screen.getByText(/id q1/i)).toBeTruthy();
+    // Expand Question-by-Question Review if collapsed
+    const reviewToggle = screen.queryByRole("button", { name: /Question-by-Question Review/i });
+    if (reviewToggle && reviewToggle.getAttribute("aria-expanded") === "false") {
+      fireEvent.click(reviewToggle);
+    }
+
+    expect(screen.getAllByText("Logic Question").length).toBeGreaterThan(0);
+    expect(screen.queryByText(/id q1/i)).toBeNull();
   });
 
   test("auto-expands requested ?attemptId mock analysis and wires Review in Exam View + Practice Missed", async () => {
@@ -409,9 +415,14 @@ describe("InsightsPage", () => {
       </MemoryRouter>
     );
 
-    expect(await screen.findByText("Structured Performance Diagnostic")).toBeTruthy();
-    expect(screen.getByTestId("mock-outcome-breakdown")).toBeTruthy();
-    expect(screen.getAllByText(/Operating Systems - Deadlocks/).length).toBeGreaterThan(0);
+    const breakdown = await screen.findByTestId("mock-outcome-breakdown");
+    expect(breakdown).toBeTruthy();
+    expect(screen.queryByText("Key Improvements")).toBeNull();
+    const reviewToggle = screen.queryByRole("button", { name: /Question-by-Question Review/i });
+    if (reviewToggle && reviewToggle.getAttribute("aria-expanded") === "false") {
+      fireEvent.click(reviewToggle);
+    }
+    expect(screen.getAllByText(/Deadlocks/).length).toBeGreaterThan(0);
 
     fireEvent.click(screen.getByTestId("history-review-exam-custom-attempt-9"));
     expect(screen.getByTestId("insights-nav-probe").textContent).toBe(

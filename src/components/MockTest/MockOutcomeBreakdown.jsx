@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useInRouterContext } from "react-router-dom";
 import {
   FiAlertCircle,
@@ -11,7 +11,7 @@ import {
   FiMinusCircle,
   FiXCircle,
 } from "react-icons/fi";
-import { MathContent } from "../Math/MathRuntime";
+import { MathContent, MathRuntimeProvider } from "../Math/MathRuntime";
 import DetailedSolutionView from "../QuestionDetail/DetailedSolutionView";
 import { AnswerService } from "../../services/AnswerService";
 import { AptitudeQuestionService } from "../../services/AptitudeQuestionService";
@@ -71,6 +71,11 @@ const stripHtmlToPlainText = (html = "") => (
   String(html || "")
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;/gi, " ")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0*39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&amp;/gi, "&")
     .replace(/\s+/g, " ")
     .trim()
 );
@@ -238,45 +243,109 @@ const PracticeLink = ({ uid, className, children }) => {
   );
 };
 
-const OutcomeQuestionRow = ({ item, showQuestionUid = false }) => {
+const formatDisplayOutcomeLabel = (label = "", fallbackIndex = 0) => {
+  const match = String(label || "").match(/^([A-Z]+)-(\d+)$/);
+  if (match && Number(match[2]) >= 100000) {
+    return `Q${fallbackIndex + 1}`;
+  }
+  return label || `Q${fallbackIndex + 1}`;
+};
+
+const hasRecordedResponse = (response) => {
+  if (response === undefined || response === null) return false;
+  if (Array.isArray(response)) return response.some((v) => String(v ?? "").trim() !== "");
+  return String(response).trim() !== "";
+};
+
+const OutcomeQuestionRow = ({ item, displayLabel = "", showQuestionUid = false, focusSeq = null }) => {
   const [expanded, setExpanded] = useState(false);
+  const [highlighted, setHighlighted] = useState(false);
   const [hydratedQuestion, setHydratedQuestion] = useState(() => item.question || resolveQuestionByUidSync(item.questionUid));
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [detailError, setDetailError] = useState("");
+  const rowRef = useRef(null);
+  const attemptedHydrateRef = useRef(false);
 
   useEffect(() => {
     setHydratedQuestion(item.question || resolveQuestionByUidSync(item.questionUid));
+    attemptedHydrateRef.current = false;
   }, [item.question, item.questionUid]);
 
   const effectiveQuestion = hydratedQuestion || item.question || null;
   const effectiveAnswerRecord = useMemo(() => {
-    if (item.answerRecord) return item.answerRecord;
-    if (effectiveQuestion) return AnswerService.getAnswerForQuestion(effectiveQuestion);
-    return AnswerService.getAnswerForQuestion({ question_uid: item.questionUid });
-  }, [effectiveQuestion, item.answerRecord, item.questionUid]);
+    const hasAnswer = (rec) => {
+      if (!rec) return false;
+      const ans = rec.answer;
+      if (Array.isArray(ans)) return ans.length > 0;
+      return ans !== undefined && ans !== null && String(ans).trim() !== "";
+    };
+    if (hasAnswer(item.answerRecord)) return item.answerRecord;
+    const fromService = effectiveQuestion
+      ? AnswerService.getAnswerForQuestion(effectiveQuestion)
+      : AnswerService.getAnswerForQuestion({ question_uid: item.questionUid });
+    if (hasAnswer(fromService)) return fromService;
+    if (effectiveQuestion?.answer !== undefined && effectiveQuestion?.answer !== null && String(effectiveQuestion.answer).trim() !== "") {
+      return {
+        type: String(effectiveQuestion.type || item.type || "MCQ").trim().toUpperCase(),
+        answer: effectiveQuestion.answer,
+      };
+    }
+    return item.answerRecord || fromService || null;
+  }, [effectiveQuestion, item.answerRecord, item.questionUid, item.type]);
 
-  const handleToggleExpand = useCallback(async () => {
-    const nextExpanded = !expanded;
-    setExpanded(nextExpanded);
-    if (!nextExpanded || loadingDetail) return;
-
+  useEffect(() => {
+    if (!expanded || attemptedHydrateRef.current) return;
     const hasStem = Boolean(String(effectiveQuestion?.question || "").trim());
     const hasSolution = Boolean(effectiveQuestion?.detailed_solution);
     if (hasStem && hasSolution) return;
 
+    attemptedHydrateRef.current = true;
+    let cancelled = false;
     setLoadingDetail(true);
     setDetailError("");
-    try {
-      const detail = await hydrateQuestionDetailForUid(effectiveQuestion, item.questionUid);
-      if (detail) {
-        setHydratedQuestion(detail);
-      }
-    } catch (err) {
-      setDetailError(err?.message || "Unable to load full question details.");
-    } finally {
-      setLoadingDetail(false);
+    hydrateQuestionDetailForUid(effectiveQuestion, item.questionUid)
+      .then((detail) => {
+        if (!cancelled && detail) {
+          setHydratedQuestion(detail);
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setDetailError(err?.message || "Unable to load full question details.");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoadingDetail(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [effectiveQuestion, expanded, item.questionUid]);
+
+  useEffect(() => {
+    if (!focusSeq) return;
+    setExpanded(true);
+    setHighlighted(true);
+    const node = rowRef.current;
+    if (node && typeof node.scrollIntoView === "function") {
+      const prefersReduced = typeof window !== "undefined"
+        && typeof window.matchMedia === "function"
+        && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      node.scrollIntoView({
+        behavior: prefersReduced ? "auto" : "smooth",
+        block: "center",
+      });
     }
-  }, [effectiveQuestion, expanded, item.questionUid, loadingDetail]);
+    const timer = setTimeout(() => setHighlighted(false), 1600);
+    return () => clearTimeout(timer);
+  }, [focusSeq]);
+
+  const handleToggleExpand = useCallback(() => {
+    setExpanded((prev) => !prev);
+  }, []);
 
   const statusKey = STATUS_META[item.status] ? item.status : "unanswered";
   const statusMeta = STATUS_META[statusKey];
@@ -287,15 +356,39 @@ const OutcomeQuestionRow = ({ item, showQuestionUid = false }) => {
 
   const userResponseText = item.status === "bonus"
     ? "Not required"
-    : formatDisplayAnswer(item.userResponse, typeUpper, isTrueFalse);
-  const expectedAnswerText = formatDisplayExpected(effectiveAnswerRecord, isTrueFalse);
+    : ((statusKey === "correct" || statusKey === "incorrect") && !hasRecordedResponse(item.userResponse))
+      ? "Not recorded"
+      : formatDisplayAnswer(item.userResponse, typeUpper, isTrueFalse);
+  const rawExpectedText = formatDisplayExpected(effectiveAnswerRecord, isTrueFalse);
+  const hasEmbeddedAptAnswer = (meta) => (
+    meta && meta.answer !== undefined && meta.answer !== null && String(meta.answer).trim() !== ""
+  );
+  const isDeferredAptitudeUnloaded = rawExpectedText === "Unavailable"
+    && String(item.questionUid || "").startsWith("APT-")
+    && !hasEmbeddedAptAnswer(effectiveQuestion?.answerMeta)
+    && !hasEmbeddedAptAnswer(effectiveQuestion?.answer_meta);
+  const expectedAnswerText = isDeferredAptitudeUnloaded
+    ? (loadingDetail ? "Loading…" : "View to load")
+    : rawExpectedText;
+
+  const displayOptions = useMemo(
+    () => (effectiveQuestion ? getMockQuestionOptions(effectiveQuestion) : []),
+    [effectiveQuestion]
+  );
 
   const previewText = useMemo(() => {
-    const directPreview = stripHtmlToPlainText(effectiveQuestion?.question || effectiveQuestion?.preview || "");
+    const rawHtml = String(effectiveQuestion?.question || effectiveQuestion?.preview || "");
+    const shouldStrip = displayOptions.length > 0 && typeUpper !== "NAT" && typeUpper !== "MULTI_NAT" && typeUpper !== "MULTI_BLANK_NAT";
+    const cleaned = cleanLatexHtml(shouldStrip ? stripEmbeddedOptions(rawHtml) : rawHtml);
+    const directPreview = stripHtmlToPlainText(cleaned)
+      .replace(/\$\$\s*\\begin\{(?:array|tabular|matrix|bmatrix|pmatrix|vmatrix|cases|align\*?)\}[\s\S]*?\\end\{(?:array|tabular|matrix|bmatrix|pmatrix|vmatrix|cases|align\*?)\}\s*\$\$/gi, " [Table] ")
+      .replace(/\\begin\{(?:array|tabular|matrix|bmatrix|pmatrix|vmatrix|cases|align\*?)\}[\s\S]*?\\end\{(?:array|tabular|matrix|bmatrix|pmatrix|vmatrix|cases|align\*?)\}/gi, " [Table] ")
+      .replace(/\s+/g, " ")
+      .trim();
     if (directPreview) return directPreview;
     const candidateTitle = String(item.title || effectiveQuestion?.title || "").trim();
     return candidateTitle && candidateTitle !== String(item.label || "").trim() ? candidateTitle : "";
-  }, [effectiveQuestion?.preview, effectiveQuestion?.question, effectiveQuestion?.title, item.label, item.title]);
+  }, [displayOptions.length, effectiveQuestion?.preview, effectiveQuestion?.question, effectiveQuestion?.title, item.label, item.title, typeUpper]);
 
   const subjectDisplay = item.subjectLabel
     || effectiveQuestion?.subjectLabel
@@ -305,10 +398,6 @@ const OutcomeQuestionRow = ({ item, showQuestionUid = false }) => {
     || effectiveQuestion?.subtopics?.[0]?.label
     || "";
 
-  const displayOptions = useMemo(
-    () => (effectiveQuestion ? getMockQuestionOptions(effectiveQuestion) : []),
-    [effectiveQuestion]
-  );
   const correctOptionSet = useMemo(
     () => buildCorrectOptionSet(effectiveAnswerRecord),
     [effectiveAnswerRecord]
@@ -347,14 +436,20 @@ const OutcomeQuestionRow = ({ item, showQuestionUid = false }) => {
 
   return (
     <article
+      ref={rowRef}
       data-testid={`outcome-row-${item.questionUid}`}
-      className="rounded-lg border border-[#d6e0ea] bg-white p-3 transition-colors dark:border-slate-800 dark:bg-slate-900"
+      data-highlighted={highlighted ? "true" : undefined}
+      className={`scroll-mt-24 rounded-lg border bg-white p-3 transition-colors duration-150 motion-reduce:transition-none dark:bg-slate-900 ${
+        highlighted
+          ? "border-[#125B9A] ring-2 ring-[#125B9A]/40 dark:border-sky-500 dark:ring-sky-500/40"
+          : "border-[#d6e0ea] dark:border-slate-800"
+      }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs font-extrabold text-[#125B9A] tabular-nums dark:text-sky-400">
-              {item.label}
+              {displayLabel || item.label}
             </span>
             {showQuestionUid && item.questionUid ? (
               <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
@@ -369,16 +464,20 @@ const OutcomeQuestionRow = ({ item, showQuestionUid = false }) => {
               {typeUpper}
             </span>
             {subjectDisplay ? (
-              <span className="truncate max-w-[240px] text-xs font-medium text-slate-600 dark:text-slate-400">
+              <span className="min-w-0 break-words text-xs font-medium text-slate-600 dark:text-slate-400">
                 {subjectDisplay}{subtopicDisplay ? ` · ${subtopicDisplay}` : ""}
               </span>
             ) : null}
           </div>
 
           {previewText ? (
-            <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-700 text-pretty dark:text-slate-300">
+            <MathContent
+              as="p"
+              dynamic
+              className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-700 text-pretty dark:text-slate-300"
+            >
               {previewText}
-            </p>
+            </MathContent>
           ) : null}
         </div>
 
@@ -410,8 +509,14 @@ const OutcomeQuestionRow = ({ item, showQuestionUid = false }) => {
             </span>
           </div>
           <div>
-            <span className="font-semibold text-slate-500 dark:text-slate-400">Expected: </span>
-            <span className="font-bold text-emerald-700 dark:text-emerald-300">
+            <span className="font-semibold text-slate-500 dark:text-slate-400">Correct Answer: </span>
+            <span className={`font-bold ${
+              expectedAnswerText === "Unavailable"
+                ? "text-slate-500 dark:text-slate-400"
+                : isDeferredAptitudeUnloaded
+                  ? "text-[#125B9A] dark:text-sky-400"
+                  : "text-emerald-700 dark:text-emerald-300"
+            }`}>
               {expectedAnswerText}
             </span>
           </div>
@@ -523,7 +628,12 @@ const OutcomeQuestionRow = ({ item, showQuestionUid = false }) => {
   );
 };
 
-const MockOutcomeBreakdown = ({ items = [], title = "Question-by-Question Review", showQuestionUid = false }) => {
+const MockOutcomeBreakdown = ({
+  items = [],
+  title = "Question-by-Question Review",
+  showQuestionUid = false,
+  focusedTarget = null,
+}) => {
   const counts = useMemo(() => {
     const next = { all: items.length, incorrect: 0, unanswered: 0, correct: 0, bonus: 0 };
     items.forEach((item) => {
@@ -542,10 +652,21 @@ const MockOutcomeBreakdown = ({ items = [], title = "Question-by-Question Review
       : "all";
 
   const [activeTab, setActiveTab] = useState(defaultTab);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
     setActiveTab(defaultTab);
   }, [defaultTab]);
+
+  useEffect(() => {
+    if (!focusedTarget?.questionUid) return;
+    setIsExpanded(true);
+    const targetItem = items.find((item) => item.questionUid === focusedTarget.questionUid);
+    const desiredStatus = targetItem?.status || focusedTarget.status || "all";
+    const allowedTabs = new Set(["incorrect", "unanswered", "correct"]);
+    if (counts.bonus > 0) allowedTabs.add("bonus");
+    setActiveTab(allowedTabs.has(desiredStatus) ? desiredStatus : "all");
+  }, [counts.bonus, focusedTarget, items]);
 
   const tabs = useMemo(() => {
     const list = [
@@ -572,66 +693,106 @@ const MockOutcomeBreakdown = ({ items = [], title = "Question-by-Question Review
   return (
     <section
       data-testid="mock-outcome-breakdown"
-      className="mt-4 rounded-lg border border-[#d6e0ea] bg-[#f8fbff] p-3.5 dark:border-slate-800 dark:bg-slate-950/40"
+      className="mt-3 rounded-lg border border-[#d6e0ea] bg-white px-3.5 py-3 dark:border-slate-700/80 dark:bg-slate-900/60"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#dbe5ef] pb-2.5 dark:border-slate-800">
-        <div>
-          <h3 className="text-sm font-extrabold uppercase tracking-wide text-[#1f2f40] dark:text-slate-100">
-            {title}
-          </h3>
-          <p className="mt-0.5 text-xs text-[#61758a] text-pretty dark:text-slate-400">
-            Inspect what you answered, the expected key, and full solutions directly below without re-entering the test.
-          </p>
+      <div className={`flex flex-wrap items-center justify-between gap-2.5 ${isExpanded ? "border-b border-[#e6edf5] pb-2.5 dark:border-slate-800" : ""}`}>
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1">
+          <button
+            type="button"
+            aria-expanded={isExpanded}
+            aria-label={`${isExpanded ? "Collapse" : "Expand"} ${title}`}
+            title={`${isExpanded ? "Collapse" : "Expand"} ${title}`}
+            onClick={() => setIsExpanded((prev) => !prev)}
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#61758a] transition-colors duration-150 hover:bg-[#f0f5f9] hover:text-[#1f2f40] dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#125B9A] dark:focus-visible:ring-sky-500"
+          >
+            <FiChevronDown
+              aria-hidden="true"
+              className={`h-4 w-4 transition-transform duration-150 motion-reduce:transition-none ${isExpanded ? "" : "-rotate-90"}`}
+            />
+          </button>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+              <h3 className="text-xs font-bold uppercase tracking-[0.06em] text-[#1f2f40] dark:text-slate-100">
+                {title}
+              </h3>
+              {!isExpanded ? (
+                <span className="text-xs text-[#61758a] dark:text-slate-400 tabular-nums">
+                  {counts.correct} correct · {counts.incorrect} incorrect · {counts.unanswered} skipped
+                  {counts.bonus > 0 ? ` · ${counts.bonus} bonus` : ""}
+                </span>
+              ) : null}
+            </div>
+            {isExpanded ? (
+              <p className="mt-0.5 text-xs text-[#61758a] text-pretty dark:text-slate-400">
+                Inspect your answer, the correct answer, and full solutions below.
+              </p>
+            ) : null}
+          </div>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Filter reviewed questions by outcome"
-          className="flex flex-wrap items-center gap-1.5"
-        >
-          {tabs.map((tab) => {
-            const isSelected = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                data-testid={`outcome-tab-${tab.id}`}
-                onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold tabular-nums transition ${
-                  isSelected
-                    ? "border-[#125B9A] bg-[#125B9A] text-white shadow-sm dark:border-sky-500 dark:bg-sky-600"
-                    : "border-[#cfdbe7] bg-white text-[#41576c] hover:bg-[#eef4fa] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-                }`}
-              >
-                <span>{tab.label}</span>
-                <span
-                  className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none ${
+        {isExpanded ? (
+          <div
+            role="tablist"
+            aria-label="Filter reviewed questions by outcome"
+            className="flex max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible"
+          >
+            {tabs.map((tab) => {
+              const isSelected = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  data-testid={`outcome-tab-${tab.id}`}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold tabular-nums transition ${
                     isSelected
-                      ? "bg-white/20 text-white"
-                      : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                      ? "border-[#125B9A] bg-[#125B9A] text-white shadow-sm dark:border-sky-500 dark:bg-sky-600"
+                      : "border-[#cfdbe7] bg-white text-[#41576c] hover:bg-[#eef4fa] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
                   }`}
                 >
-                  {tab.count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                  <span>{tab.label}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none ${
+                      isSelected
+                        ? "bg-white/20 text-white"
+                        : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
       </div>
 
-      {filteredItems.length === 0 ? (
-        <div className="mt-3 rounded-lg border border-dashed border-[#cfdbe7] bg-white px-4 py-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-          No questions in the <span className="font-bold">{activeTab}</span> category for this attempt.
-        </div>
-      ) : (
-        <div className="mt-3 max-h-[540px] space-y-2.5 overflow-y-auto pr-1">
-          {filteredItems.map((item) => (
-            <OutcomeQuestionRow key={`${item.questionUid}-${item.label}`} item={item} showQuestionUid={showQuestionUid} />
-          ))}
-        </div>
-      )}
+      {isExpanded ? (
+        <MathRuntimeProvider>
+          {filteredItems.length === 0 ? (
+            <div className="mt-3 rounded-lg border border-dashed border-[#cfdbe7] bg-white px-4 py-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+              No questions in the <span className="font-bold">{activeTab}</span> category for this attempt.
+            </div>
+          ) : (
+            <div className="mt-3 max-h-[540px] space-y-2.5 overflow-y-auto pr-1">
+              {filteredItems.map((item) => {
+                const globalIndex = items.indexOf(item);
+                return (
+                  <OutcomeQuestionRow
+                    key={`${item.questionUid}-${item.label}`}
+                    item={item}
+                    displayLabel={formatDisplayOutcomeLabel(item.label, globalIndex >= 0 ? globalIndex : 0)}
+                    showQuestionUid={showQuestionUid}
+                    focusSeq={focusedTarget?.questionUid === item.questionUid ? focusedTarget.seq : null}
+                  />
+                );
+              })}
+            </div>
+          )}
+        </MathRuntimeProvider>
+      ) : null}
     </section>
   );
 };

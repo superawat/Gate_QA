@@ -2921,14 +2921,9 @@ const InsightsPage = ({
 
           {/* Bottom row: Title & Description on left, Track Switcher on right */}
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pt-2 sm:pt-3 border-t border-[color:var(--color-border)]/50">
-            <div className="min-w-0">
-              <h1 className="text-lg sm:text-2xl font-bold font-display tracking-tight text-[color:var(--color-text)] text-balance">
-                Performance &amp; Practice Analytics
-              </h1>
-              <p className="text-xs sm:text-sm text-[color:var(--color-text-muted)] mt-0.5 text-pretty line-clamp-2 sm:line-clamp-none">
-                Syllabus coverage, accuracy diagnostics, spaced repetition &amp; attempt trends
-              </p>
-            </div>
+            <h1 className="min-w-0 text-lg sm:text-2xl font-bold font-display tracking-tight text-[color:var(--color-text)] text-balance">
+              Performance &amp; Practice Analytics
+            </h1>
 
             {/* Track Switcher */}
             <div className="w-full md:w-auto shrink-0 overflow-x-auto scrollbar-none">

@@ -98,4 +98,10 @@ export class QuestionService {
   static getStructuredTags = taxonomy.getStructuredTags;
   static getMinMaxYears = loader.getMinMaxYears;
   static getCount = loader.getCount;
+
+  static getQuestionByUid(uid: string): QuestionRow | null {
+    const cleanUid = String(uid || "").trim();
+    if (!cleanUid) return null;
+    return this.detailCache.get(cleanUid) || this.questionsByUid.get(cleanUid) || null;
+  }
 }

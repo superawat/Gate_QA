@@ -91,18 +91,26 @@ describe("MockHistoryPanel", () => {
     expect(screen.getByTestId("mock-accuracy-trend-chart")).toBeTruthy();
     expect(screen.getByText("Accuracy Trend")).toBeTruthy();
 
-    // Collapsed attempt header displays formatted Score, Accuracy, and Negative
-    expect(screen.getByText("33.3%")).toBeTruthy();
+    // Collapsed attempt header + Accuracy Trend chart header both display 33.3%
+    expect(screen.getAllByText("33.3%").length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText("-0.67")).toBeTruthy();
     expect(screen.getByText("100%")).toBeTruthy();
 
-    // Expand latest attempt and verify pills + type breakdown table
+    // Expand latest attempt and verify non-repetitive summary + collapsible type breakdown table + TopicPerformanceMap
     fireEvent.click(screen.getByText("Past Papers - GATE CSE 2024"));
     expect(screen.getByTestId("mock-type-breakdown")).toBeTruthy();
+    expect(screen.queryByTestId("type-breakdown-row-MCQ")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Expand Performance by Question Type" }));
     expect(screen.getByTestId("type-breakdown-row-MCQ").textContent).toContain("-0.67");
     expect(screen.getByTestId("type-breakdown-row-MSQ").textContent).toContain("0%");
-    expect(screen.getByText("Earned")).toBeTruthy();
-    expect(screen.getAllByText("+2").length).toBeGreaterThan(0);
+    expect(screen.getByText("+2 earned")).toBeTruthy();
+    expect(screen.getByTestId("topic-performance-map")).toBeTruthy();
+
+    // Subject cards start collapsed by default; expand General Aptitude then click GA-1 (correct) pill
+    expect(screen.queryByTestId("topic-pill-ga:1")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Expand General Aptitude" }));
+    fireEvent.click(screen.getByTestId("topic-pill-ga:1"));
+    expect(screen.getByTestId("outcome-row-ga:1")).toBeTruthy();
   });
 });
 

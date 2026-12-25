@@ -1276,3 +1276,30 @@
     height: 64px;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PHASE 2 — TOPIC PERFORMANCE MAP (scoped, light-locked in .mocktest-root)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root[data-theme="dark"] .mocktest-root .mock-topic-map {
+  background-color: #f8fbff !important;
+  border-color: #d6e0ea !important;
+  color: #1f2f40 !important;
+}
+
+.mock-topic-map {
+  overflow-wrap: anywhere;
+}
+
+.mock-topic-map button:focus-visible {
+  outline: 2px solid #125b9a;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mock-topic-map,
+  .mock-topic-map * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

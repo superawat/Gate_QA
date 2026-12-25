@@ -5,6 +5,7 @@ import { describe, expect, test } from "vitest";
 import {
   buildMockQuestionResult,
   buildMockResultSummary,
+  buildMockTopicBreakdown,
   buildMockTypeBreakdown,
   computeMockMetricsFromAttempt,
   filterMockQuestionsByScope,
@@ -1132,6 +1133,61 @@ describe("mockTest utilities", () => {
       negativeQuestionCount: 1,
       positiveMarks: 12.3333,
     });
+  });
+
+  test("buildMockTopicBreakdown groups subject-first with nested subtopics, status pills, isTopFocus, sorting, and empty-label fallbacks", () => {
+    const questions = [
+      { question_uid: "ga:1", subjectLabel: "General Aptitude", subtopics: [{ label: "Verbal" }] },
+      { question_uid: "cs:1", subjectLabel: "Computer Networks", subtopics: [{ label: "TCP" }] },
+      { question_uid: "cs:2", subjectLabel: "Computer Networks", subtopics: [{ label: "TCP" }] },
+      { question_uid: "cs:3", subjectLabel: "Computer Networks", subtopics: [{ label: "Routing" }] },
+      { question_uid: "cs:4", subjectLabel: "Computer Networks", subtopics: [{ label: "IP Packet" }] },
+      { question_uid: "cs:5", subjectLabel: "", subtopics: [] },
+    ];
+    const perQuestionResult = {
+      "ga:1": { section: "GA", orderIndex: 1, type: "MCQ", status: "correct", answered: true, correct: true, marks: 1, scoreDelta: 1 },
+      "cs:1": { section: "CS", orderIndex: 1, type: "MCQ", status: "incorrect", answered: true, correct: false, marks: 2, scoreDelta: -0.6667 },
+      "cs:2": { section: "CS", orderIndex: 2, type: "MCQ", status: "incorrect", answered: true, correct: false, marks: 1, scoreDelta: -0.3333 },
+      "cs:3": { section: "CS", orderIndex: 3, type: "NAT", status: "unanswered", answered: false, correct: false, marks: 2, scoreDelta: 0 },
+      "cs:4": { section: "CS", orderIndex: 4, type: "MCQ", status: "correct", answered: true, correct: true, marks: 2, scoreDelta: 2 },
+      "cs:5": { section: "CS", orderIndex: 5, type: "MCQ", status: "bonus", answered: false, correct: false, marks: 1, scoreDelta: 1 },
+    };
+
+    const byPriority = buildMockTopicBreakdown({ questions, perQuestionResult, sortBy: "priority" });
+    expect(byPriority.totalSubjects).toBe(3);
+    expect(byPriority.totalSubtopics).toBe(5);
+    // Weakest subject first: Computer Networks (needs_review/low_attempt) before GA (strong) and Other (bonus_only)
+    expect(byPriority.subjects[0].subject).toBe("Computer Networks");
+    expect(byPriority.subjects[0].subtopics[0].subtopic).toBe("TCP");
+    expect(byPriority.subjects[0].subtopics[0].isTopFocus).toBe(true);
+    expect(byPriority.subjects[0].subtopics[0]).toMatchObject({
+      status: "needs_review",
+      incorrect: 2,
+      negativeMarks: 1,
+      accuracy: 0,
+      missedUids: ["cs:1", "cs:2"],
+    });
+    expect(byPriority.subjects[0].subtopics[1]).toMatchObject({
+      subtopic: "Routing",
+      status: "unattempted",
+      unanswered: 1,
+      missedUids: ["cs:3"],
+    });
+    expect(byPriority.subjects[0].subtopics[2]).toMatchObject({
+      subtopic: "IP Packet",
+      status: "strong",
+      correct: 1,
+      accuracy: 100,
+    });
+    expect(byPriority.subjects.find((s) => s.subject === "Other")?.subtopics[0]).toMatchObject({
+      subtopic: "General Concept",
+      status: "bonus_only",
+    });
+
+    const byPaper = buildMockTopicBreakdown({ questions, perQuestionResult, sortBy: "paper" });
+    expect(byPaper.subjects[0].subject).toBe("General Aptitude");
+    expect(byPaper.subjects[1].subject).toBe("Computer Networks");
+    expect(byPaper.subjects[1].subtopics.map((st) => st.subtopic)).toEqual(["TCP", "Routing", "IP Packet"]);
   });
 });
 

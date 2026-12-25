@@ -1200,6 +1200,217 @@ export const buildMockResultSummary = ({
   };
 };
 
+const TOPIC_STATUS_PRIORITY = Object.freeze({
+  needs_review: 0,
+  unattempted: 1,
+  low_attempt: 2,
+  on_track: 3,
+  strong: 4,
+  bonus_only: 5,
+  excluded: 6,
+});
+
+const resolveTopicStatus = (metrics = {}) => {
+  const attempted = Number(metrics.attempted || 0);
+  const unanswered = Number(metrics.unanswered || 0);
+  const bonus = Number(metrics.bonus || 0);
+  const accuracy = metrics.accuracy === null || metrics.accuracy === undefined ? null : Number(metrics.accuracy);
+  const attemptRate = metrics.attemptRate === null || metrics.attemptRate === undefined ? 0 : Number(metrics.attemptRate);
+
+  if (attempted > 0) {
+    if (accuracy !== null && accuracy < 60) return "needs_review";
+    if (attemptRate < 50) return "low_attempt";
+    if (accuracy !== null && accuracy >= 80) return "strong";
+    return "on_track";
+  }
+  if (unanswered > 0) return "unattempted";
+  if (bonus > 0) return "bonus_only";
+  return "excluded";
+};
+
+const resolveQuestionPillStatus = (result = {}) => {
+  if (result.status === "excluded" || Boolean(result.excluded)) return "excluded";
+  if (result.status === "bonus") return "bonus";
+  if (result.status === "correct" || Boolean(result.correct)) return "correct";
+  if (result.status === "incorrect" || result.status === "missing_answer" || Boolean(result.answered)) {
+    return "incorrect";
+  }
+  return "unanswered";
+};
+
+const computeQuestionOrderKey = (result = {}, fallbackIndex = 0) => {
+  const section = String(result.section || "").trim().toUpperCase();
+  const sectionBase = section === "GA" ? 0 : 100000;
+  const orderIndex = Number.parseInt(String(result.orderIndex || ""), 10);
+  if (Number.isFinite(orderIndex) && orderIndex > 0) {
+    return sectionBase + orderIndex;
+  }
+  return sectionBase + 50000 + fallbackIndex;
+};
+
+const formatTopicPillLabel = (result = {}, fallbackIndex = 0) => {
+  if (result.label) {
+    return String(result.label).trim();
+  }
+  const section = String(result.section || "").trim().toUpperCase();
+  const orderIndex = Number.parseInt(String(result.orderIndex || ""), 10);
+  if ((section === "GA" || section === "CS") && Number.isFinite(orderIndex) && orderIndex > 0) {
+    return `${section}-${orderIndex}`;
+  }
+  return `Q${fallbackIndex + 1}`;
+};
+
+const compareTopicItems = (left, right, sortBy = "priority") => {
+  if (sortBy === "paper") {
+    return (left.firstOrderKey - right.firstOrderKey)
+      || String(left.title || "").localeCompare(String(right.title || ""));
+  }
+  const leftPriority = TOPIC_STATUS_PRIORITY[left.status] ?? 99;
+  const rightPriority = TOPIC_STATUS_PRIORITY[right.status] ?? 99;
+  if (leftPriority !== rightPriority) return leftPriority - rightPriority;
+  if (right.negativeMarks !== left.negativeMarks) return right.negativeMarks - left.negativeMarks;
+  if (right.incorrect !== left.incorrect) return right.incorrect - left.incorrect;
+  if (right.unanswered !== left.unanswered) return right.unanswered - left.unanswered;
+  const leftAcc = left.accuracy === null ? 101 : left.accuracy;
+  const rightAcc = right.accuracy === null ? 101 : right.accuracy;
+  if (leftAcc !== rightAcc) return leftAcc - rightAcc;
+  return (left.firstOrderKey - right.firstOrderKey)
+    || String(left.title || "").localeCompare(String(right.title || ""));
+};
+
+export const buildMockTopicBreakdown = ({
+  questions = [],
+  perQuestionResult = {},
+  sortBy = "priority",
+} = {}) => {
+  const subjectMap = new Map();
+  const normalizedSort = sortBy === "paper" ? "paper" : "priority";
+
+  (Array.isArray(questions) ? questions : []).forEach((question, index) => {
+    const questionUid = String(question?.question_uid || "").trim();
+    if (!questionUid) return;
+
+    const result = perQuestionResult?.[questionUid];
+    if (!result || typeof result !== "object") return;
+
+    const isGaSection = String(result.section || "").trim().toUpperCase() === "GA";
+    const rawSubject = String(question?.subjectLabel || question?.subject || "").trim();
+    const subjectName = isGaSection ? "General Aptitude" : (rawSubject || "Other");
+    const subjectKey = isGaSection ? "general-aptitude" : (slugifyMockFilterToken(subjectName) || "other");
+
+    const rawSubtopic = String(question?.subtopics?.[0]?.label || question?.subtopic || "").trim();
+    const subtopicName = rawSubtopic || "General Concept";
+    const subtopicKey = `${subjectKey}::${slugifyMockFilterToken(subtopicName) || "general-concept"}`;
+
+    if (!subjectMap.has(subjectKey)) {
+      subjectMap.set(subjectKey, {
+        key: subjectKey,
+        subject: subjectName,
+        bucket: createEmptyMockMetricsBucket(),
+        subtopicMap: new Map(),
+        firstOrderKey: Number.POSITIVE_INFINITY,
+        missedUids: [],
+      });
+    }
+
+    const subjectEntry = subjectMap.get(subjectKey);
+    if (!subjectEntry.subtopicMap.has(subtopicKey)) {
+      subjectEntry.subtopicMap.set(subtopicKey, {
+        key: subtopicKey,
+        subtopic: subtopicName,
+        subject: subjectName,
+        bucket: createEmptyMockMetricsBucket(),
+        questions: [],
+        firstOrderKey: Number.POSITIVE_INFINITY,
+        missedUids: [],
+      });
+    }
+
+    const subtopicEntry = subjectEntry.subtopicMap.get(subtopicKey);
+    const pillStatus = resolveQuestionPillStatus(result);
+    const orderKey = computeQuestionOrderKey(result, index);
+    const label = formatTopicPillLabel(result, index);
+
+    applyResultToMockMetricsBucket(subjectEntry.bucket, result);
+    applyResultToMockMetricsBucket(subtopicEntry.bucket, result);
+
+    subjectEntry.firstOrderKey = Math.min(subjectEntry.firstOrderKey, orderKey);
+    subtopicEntry.firstOrderKey = Math.min(subtopicEntry.firstOrderKey, orderKey);
+
+    if (pillStatus === "incorrect" || pillStatus === "unanswered") {
+      subjectEntry.missedUids.push(questionUid);
+      subtopicEntry.missedUids.push(questionUid);
+    }
+
+    subtopicEntry.questions.push({
+      questionUid,
+      label,
+      status: pillStatus,
+      scoreDelta: Number.isFinite(Number(result.scoreDelta)) ? Number(result.scoreDelta) : 0,
+      marks: Number.isFinite(Number(result.marks)) ? Number(result.marks) : 0,
+      type: String(result.type || question?.type || "MCQ").trim().toUpperCase(),
+      timeSpentSeconds: normalizeMockTimeSpentSeconds(result.timeSpentSeconds),
+      orderKey,
+    });
+  });
+
+  const allSubtopicsFlat = [];
+  const subjects = Array.from(subjectMap.values()).map((subjectEntry) => {
+    const subjectMetrics = finalizeMockMetricsBucket(subjectEntry.bucket);
+    const subjectStatus = resolveTopicStatus(subjectMetrics);
+
+    const subtopics = Array.from(subjectEntry.subtopicMap.values()).map((subtopicEntry) => {
+      const subtopicMetrics = finalizeMockMetricsBucket(subtopicEntry.bucket);
+      const subtopicStatus = resolveTopicStatus(subtopicMetrics);
+      const sortedQuestions = [...subtopicEntry.questions].sort((a, b) => (
+        (a.orderKey - b.orderKey) || a.label.localeCompare(b.label)
+      ));
+      const row = {
+        key: subtopicEntry.key,
+        title: subtopicEntry.subtopic,
+        subtopic: subtopicEntry.subtopic,
+        subject: subtopicEntry.subject,
+        ...subtopicMetrics,
+        status: subtopicStatus,
+        isTopFocus: false,
+        firstOrderKey: Number.isFinite(subtopicEntry.firstOrderKey) ? subtopicEntry.firstOrderKey : Number.MAX_SAFE_INTEGER,
+        missedUids: subtopicEntry.missedUids,
+        questions: sortedQuestions,
+      };
+      allSubtopicsFlat.push(row);
+      return row;
+    });
+
+    subtopics.sort((left, right) => compareTopicItems(left, right, normalizedSort));
+
+    return {
+      key: subjectEntry.key,
+      title: subjectEntry.subject,
+      subject: subjectEntry.subject,
+      ...subjectMetrics,
+      status: subjectStatus,
+      firstOrderKey: Number.isFinite(subjectEntry.firstOrderKey) ? subjectEntry.firstOrderKey : Number.MAX_SAFE_INTEGER,
+      missedUids: subjectEntry.missedUids,
+      subtopics,
+    };
+  });
+
+  // Flag the single highest-priority subtopic that has incorrect or skipped items.
+  const weakCandidates = allSubtopicsFlat.filter((row) => row.incorrect > 0 || row.unanswered > 0);
+  if (weakCandidates.length > 0) {
+    weakCandidates.sort((left, right) => compareTopicItems(left, right, "priority"));
+    weakCandidates[0].isTopFocus = true;
+  }
+
+  subjects.sort((left, right) => compareTopicItems(left, right, normalizedSort));
+
+  return {
+    totalSubjects: subjects.length,
+    totalSubtopics: allSubtopicsFlat.length,
+    subjects,
+  };
+};
+
 export const BRANCH_SECTION_INFO = Object.freeze({
   ec: {
     name: "GATE EC",
