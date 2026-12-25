@@ -324,7 +324,7 @@ describe("MockTest smoke flow", () => {
 
     await waitFor(() => {
       expect(screen.getByText("Exam Submitted Successfully")).toBeTruthy();
-      expect(screen.getByText("Structured Performance Diagnostic")).toBeTruthy();
+      expect(screen.getByTestId("topic-performance-map")).toBeTruthy();
     });
 
     expect(screen.queryByText(/Something went wrong/i)).toBeNull();
