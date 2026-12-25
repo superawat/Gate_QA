@@ -39,6 +39,7 @@ export const LOCAL_STORAGE_KEYS = {
   aptitudeBookmarkRemovals: "gateqa-apt-bookmark-removals",
   notes: "gate_qa_user_notes",
   mockHistory: "gateqa_mock_history_v1",
+  mockHistoryRemovals: "gateqa_mock_history_removals_v1",
   progress: "gateqa_progress_v1",
   aptitudeProgress: "gateqa_apt_progress_v1",
   daSolved: "gate_qa_da_solved_questions",
@@ -284,6 +285,7 @@ function createPreMergeSnapshot() {
       aptitudeBookmarkRemovals: localStorage.getItem(LOCAL_STORAGE_KEYS.aptitudeBookmarkRemovals),
       notes: localStorage.getItem(LOCAL_STORAGE_KEYS.notes),
       mockHistory: localStorage.getItem(LOCAL_STORAGE_KEYS.mockHistory),
+      mockHistoryRemovals: localStorage.getItem(LOCAL_STORAGE_KEYS.mockHistoryRemovals),
       progress: localStorage.getItem(LOCAL_STORAGE_KEYS.progress),
       aptitudeProgress: localStorage.getItem(LOCAL_STORAGE_KEYS.aptitudeProgress),
       daSolved: localStorage.getItem(LOCAL_STORAGE_KEYS.daSolved),
@@ -336,6 +338,7 @@ function readLocalData() {
   let aptitudeBookmarkRemovals = [];
   let notes = {};
   let mockHistory = [];
+  let mockHistoryRemovals = [];
   let progress = {};
   let aptitudeProgress = {};
   let daSolved = [];
@@ -463,6 +466,11 @@ function readLocalData() {
   }
 
   try {
+    const rawMockRemovals = localStorage.getItem(LOCAL_STORAGE_KEYS.mockHistoryRemovals);
+    mockHistoryRemovals = rawMockRemovals ? JSON.parse(rawMockRemovals) : [];
+  } catch {}
+
+  try {
     const rawProgress = localStorage.getItem(LOCAL_STORAGE_KEYS.progress);
     progress = rawProgress ? JSON.parse(rawProgress) : {};
   } catch {}
@@ -490,6 +498,7 @@ function readLocalData() {
     aptitudeBookmarkRemovals,
     notes,
     mockHistory,
+    mockHistoryRemovals,
     progress,
     aptitudeProgress,
     daSolved,
@@ -762,11 +771,25 @@ export function getMockAttemptIdentityKey(item) {
 /**
  * Merges mock test history (deduplicates by attempt identity and sorts chronologically).
  */
-export function mergeMockHistory(localHistory = [], cloudHistory = []) {
+export function mergeMockHistory(localHistory = [], cloudHistory = [], removals = []) {
+  const removalSet = new Set(extractQuestionIdArray(removals));
   const map = new Map();
+
+  const isRemoved = (item) => {
+    if (removalSet.size === 0) return false;
+    const key = getMockAttemptIdentityKey(item);
+    const id = String(item?.id || "").trim();
+    const testId = String(item?.testId || "").trim();
+    return Boolean(
+      (key && removalSet.has(key))
+      || (id && removalSet.has(id))
+      || (testId && removalSet.has(testId))
+    );
+  };
 
   const addTest = (item) => {
     if (!item || typeof item !== "object") return;
+    if (isRemoved(item)) return;
     const key = getMockAttemptIdentityKey(item);
     if (!key) return;
 
@@ -1000,9 +1023,15 @@ export function unionMergeData(localData, cloudData) {
     ...extractQuestionIdArray(cloudAptitudeBookmarkIds),
   ])).filter(id => !aptitudeBookmarkRemovalSet.has(id));
 
+  const mergedMockHistoryRemovals = Array.from(new Set([
+    ...extractQuestionIdArray(localData.mockHistoryRemovals),
+    ...extractQuestionIdArray(cloudData.mock_history_removals || cloudData.progress_records?.mock_history_removals),
+  ])).sort().slice(-1000);
+
   const mergedMockHistory = mergeMockHistory(
     localData.mockHistory,
-    cloudData.mock_history
+    cloudData.mock_history,
+    mergedMockHistoryRemovals
   );
   const mergedProgress = mergeProgressRecords(localData.progress, cloudProgress.standard);
   const mergedAptitudeProgress = mergeProgressRecords(
@@ -1142,6 +1171,7 @@ export function unionMergeData(localData, cloudData) {
     ugcnet_bookmarks: mergedUgcnetBookmarks,
     ugcnet_bookmark_removals: mergedUgcnetBookmarkRemovals,
     mock_history: mergedMockHistory,
+    mock_history_removals: mergedMockHistoryRemovals,
     progress_records: progressRecords,
     streakFreeze: mergedStreakFreeze,
   };
@@ -1242,6 +1272,7 @@ export async function syncUserData(userId, options = {}) {
         ugcnet_bookmarks: [],
         ugcnet_bookmark_removals: [],
         mock_history: [],
+        mock_history_removals: [],
         progress_records: { standard: {}, aptitude: {}, da: {}, isro: {}, ugcnet: {} },
       };
 
@@ -1286,6 +1317,7 @@ export async function syncUserData(userId, options = {}) {
           ugcnet_bookmarks: merged.ugcnet_bookmarks,
           ugcnet_bookmark_removals: merged.ugcnet_bookmark_removals,
           mock_history: merged.mock_history,
+          mock_history_removals: merged.mock_history_removals,
           progress_records: merged.progress_records,
           data_version: 1,
           last_synced_at: new Date().toISOString(),
@@ -1327,6 +1359,7 @@ export async function syncUserData(userId, options = {}) {
               ugcnet_solved_timestamps: merged.ugcnet_solved_timestamps,
               ugcnet_bookmarks: merged.ugcnet_bookmarks,
               ugcnet_bookmark_removals: merged.ugcnet_bookmark_removals,
+              mock_history_removals: merged.mock_history_removals,
             },
             data_version: 1,
             last_synced_at: new Date().toISOString(),
@@ -1367,6 +1400,7 @@ export async function syncUserData(userId, options = {}) {
                 ugcnet_solved_timestamps: merged.ugcnet_solved_timestamps,
                 ugcnet_bookmarks: merged.ugcnet_bookmarks,
                 ugcnet_bookmark_removals: merged.ugcnet_bookmark_removals,
+                mock_history_removals: merged.mock_history_removals,
               },
               data_version: 1,
               last_synced_at: new Date().toISOString(),
@@ -1480,6 +1514,10 @@ export async function syncUserData(userId, options = {}) {
       localStorage.setItem(
         LOCAL_STORAGE_KEYS.mockHistory,
         JSON.stringify(merged.mock_history)
+      );
+      localStorage.setItem(
+        LOCAL_STORAGE_KEYS.mockHistoryRemovals,
+        JSON.stringify(merged.mock_history_removals || [])
       );
       localStorage.setItem(
         LOCAL_STORAGE_KEYS.progress,

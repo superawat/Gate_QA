@@ -2020,15 +2020,17 @@ describe("cloudSyncManager - Prototype-Key Guards (LOW / INFO-2)", () => {
       "20261201000000_bound_jsonb_and_prune_sync_log.sql",
       "20261201000200_harden_handle_new_auth_user.sql",
       "20261208000000_add_ugcnet_progress_sync.sql",
+      "20261225000000_add_mock_history_removals.sql",
     ]);
 
-    // 2. Smoke test: solve EC GA, ME GA, and DA GA -> sync -> verify 31-column user_progress contract
+    // 2. Smoke test: solve EC GA, ME GA, and DA GA -> sync -> verify 32-column user_progress contract
     const ALLOWED_USER_PROGRESS_COLUMNS = new Set([
       "user_id",
       "bookmarks",
       "notes",
       "solved_questions",
       "mock_history",
+      "mock_history_removals",
       "data_version",
       "last_synced_at",
       "progress_records",
@@ -2056,7 +2058,7 @@ describe("cloudSyncManager - Prototype-Key Guards (LOW / INFO-2)", () => {
       "ugcnet_bookmarks",
       "ugcnet_bookmark_removals",
     ]);
-    expect(ALLOWED_USER_PROGRESS_COLUMNS.size).toBe(31);
+    expect(ALLOWED_USER_PROGRESS_COLUMNS.size).toBe(32);
 
     localStorage.setItem("gate_qa_solved_questions", JSON.stringify(["ec:2024:s1:ga:q1", "me:2011:ga:q2"]));
     localStorage.setItem("gate_qa_solved_timestamps", JSON.stringify({ "ec:2024:s1:ga:q1": 1100, "me:2011:ga:q2": 1200 }));
@@ -2139,6 +2141,61 @@ describe("cloudSyncManager - Prototype-Key Guards (LOW / INFO-2)", () => {
     expect(merged.ugcnet_bookmarks).not.toContain("ugcnet:60751");
     expect(merged.progress_records.ugcnet).toHaveProperty("ugcnet:544429");
     expect(merged.progress_records.ugcnet).toHaveProperty("ugcnet:60751");
+  });
+
+  test("subtracts mock_history_removals tombstones across both local and cloud mock history", () => {
+    const keep = {
+      id: "2026-12-23T20:06:44.325Z:custom:61",
+      submittedAt: "2026-12-23T20:06:44.325Z",
+      kindTitle: "Custom Builder",
+      score: 51,
+    };
+    const deletedLocal = {
+      id: "2026-12-22T17:37:22.258Z:custom:61",
+      submittedAt: "2026-12-22T17:37:22.258Z",
+      kindTitle: "Custom Builder",
+      score: 0,
+    };
+    const deletedCloud = {
+      id: "2026-12-20T10:00:00.000Z:custom:10",
+      submittedAt: "2026-12-20T10:00:00.000Z",
+      kindTitle: "Custom Builder",
+      score: 5,
+    };
+
+    const merged = unionMergeData(
+      {
+        solved: [],
+        bookmarks: [],
+        mockHistory: [keep, deletedCloud],
+        mockHistoryRemovals: [deletedLocal.id],
+      },
+      {
+        mock_history: [keep, deletedLocal],
+        mock_history_removals: [deletedCloud.id],
+      }
+    );
+
+    expect(merged.mock_history_removals).toEqual([deletedCloud.id, deletedLocal.id]);
+    expect(merged.mock_history.map((m) => m.id)).toEqual([keep.id]);
+
+    // Also respects embedded Tier 2/3 fallback inside progress_records
+    const fallbackMerged = unionMergeData(
+      {
+        solved: [],
+        bookmarks: [],
+        mockHistory: [keep, deletedLocal],
+        mockHistoryRemovals: [],
+      },
+      {
+        mock_history: [deletedLocal],
+        progress_records: {
+          mock_history_removals: [deletedLocal.id],
+        },
+      }
+    );
+    expect(fallbackMerged.mock_history_removals).toEqual([deletedLocal.id]);
+    expect(fallbackMerged.mock_history.map((m) => m.id)).toEqual([keep.id]);
   });
 });
 

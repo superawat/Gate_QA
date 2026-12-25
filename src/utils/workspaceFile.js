@@ -10,7 +10,7 @@ import {
   ALL_GATE_GA_ENABLED_STORAGE_KEY,
 } from "./allGateGaPreference";
 import { LAST_SESSION_STORAGE_KEY, sanitizeLastSession } from "./lastSession";
-import { MOCK_TEST_HISTORY_STORAGE_KEY } from "./mockTestHistory";
+import { MOCK_TEST_HISTORY_REMOVALS_STORAGE_KEY, MOCK_TEST_HISTORY_STORAGE_KEY } from "./mockTestHistory";
 import { isPlainRecord, safeObjectEntries, toSafeRecord } from "./safeObjectKeys";
 
 export const WORKSPACE_SCHEMA_VERSION = "1.0.0";
@@ -141,6 +141,7 @@ export const buildWorkspaceSnapshot = (storage = getDefaultStorage()) => ({
       scratchpadNotes: readStorageJson(USER_NOTES_STORAGE_KEY, {}, storage),
     },
     mockHistory: readStorageJson(MOCK_TEST_HISTORY_STORAGE_KEY, [], storage),
+    mockHistoryRemovals: compactStringArray(readStorageJson(MOCK_TEST_HISTORY_REMOVALS_STORAGE_KEY, [], storage)),
     preferences: {
       theme: readRaw(storage, THEME_STORAGE_KEY, ""),
       aptitudeEnabled: readRaw(storage, APTITUDE_ENABLED_STORAGE_KEY, ""),
@@ -191,8 +192,16 @@ export const importWorkspaceSnapshot = (payload, storage = getDefaultStorage()) 
   const ugcnet = isPlainRecord(data.ugcnet) ? data.ugcnet : null;
   const sessions = isPlainRecord(data.sessions) ? data.sessions : {};
   const preferences = isPlainRecord(data.preferences) ? data.preferences : {};
+  const mockHistoryRemovals = compactStringArray(data.mockHistoryRemovals);
+  const mockHistoryRemovalSet = new Set(mockHistoryRemovals);
   const mockHistory = Array.isArray(data.mockHistory)
-    ? data.mockHistory.filter(isPlainRecord).map((entry) => toSafeRecord(entry))
+    ? data.mockHistory
+        .filter(isPlainRecord)
+        .map((entry) => toSafeRecord(entry))
+        .filter((entry) => {
+          const entryId = String(entry.id || entry.testId || entry.submittedAt || "").trim();
+          return !entryId || !mockHistoryRemovalSet.has(entryId);
+        })
     : [];
   const safeMockAttempt = isPlainRecord(sessions.mockAttempt)
     ? toSafeRecord(sessions.mockAttempt)
@@ -235,6 +244,7 @@ export const importWorkspaceSnapshot = (payload, storage = getDefaultStorage()) 
     writeWorkspaceJson(storage, APTITUDE_USER_STATE_STORAGE_KEYS.progress, toSafeRecord(aptitude.progress)),
     writeWorkspaceJson(storage, USER_NOTES_STORAGE_KEY, toSafeRecord(sessions.scratchpadNotes)),
     writeWorkspaceJson(storage, MOCK_TEST_HISTORY_STORAGE_KEY, mockHistory),
+    writeWorkspaceJson(storage, MOCK_TEST_HISTORY_REMOVALS_STORAGE_KEY, mockHistoryRemovals),
     writeWorkspaceJson(storage, LAST_SESSION_STORAGE_KEY, sanitizeLastSession(sessions.lastSession)),
     writeWorkspaceJson(storage, MOCK_ATTEMPT_STORAGE_KEY, safeMockAttempt),
     writeWorkspaceJson(storage, STREAK_FREEZE_STORAGE_KEY, toSafeRecord(preferences.streakFreeze)),

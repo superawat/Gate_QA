@@ -8,9 +8,12 @@ import {
   appendMockTestHistoryEntry,
   buildMockAttemptHistoryEntry,
   clearMockTestHistory,
+  deleteMockTestHistoryEntry,
   MAX_MOCK_HISTORY_BYTES,
+  MOCK_TEST_HISTORY_REMOVALS_STORAGE_KEY,
   MOCK_TEST_HISTORY_STORAGE_KEY,
   readMockTestHistory,
+  readMockTestHistoryRemovals,
   reconstructMockAttemptReviewData,
   recoverMockHistoryFromBackups,
   trimMockHistoryToByteBudget,
@@ -396,5 +399,71 @@ describe("mockTestHistory", () => {
       expect.objectContaining({ type: "MCQ", negativeMarks: 0.6667, accuracy: 50 }),
       expect.objectContaining({ type: "MSQ", negativeMarks: 0, accuracy: 0 }),
     ]);
+  });
+
+  test("deleteMockTestHistoryEntry writes tombstone, scrubs backup snapshots, and blocks resurrection", () => {
+    const keep = {
+      id: "attempt-keep",
+      submittedAt: "2026-12-23T20:06:44.325Z",
+      kindId: "custom",
+      kindTitle: "Custom Builder",
+      score: 51,
+      maxScore: 94,
+    };
+    const drop = {
+      id: "attempt-drop",
+      submittedAt: "2026-12-22T17:37:22.258Z",
+      kindId: "custom",
+      kindTitle: "Custom Builder",
+      score: 0,
+      maxScore: 96,
+    };
+
+    appendMockTestHistoryEntry(keep, window.localStorage);
+    appendMockTestHistoryEntry(drop, window.localStorage);
+    window.localStorage.setItem(
+      "gate_qa_backup_1798000000000",
+      JSON.stringify({
+        timestamp: "2026-12-23T20:10:00.000Z",
+        mockHistory: JSON.stringify([keep, drop]),
+      })
+    );
+
+    const result = deleteMockTestHistoryEntry("attempt-drop", window.localStorage);
+    expect(result.deleted).toBe(true);
+    expect(result.history.map((h) => h.id)).toEqual(["attempt-keep"]);
+    expect(readMockTestHistoryRemovals(window.localStorage)).toEqual(["attempt-drop"]);
+    expect(JSON.parse(window.localStorage.getItem(MOCK_TEST_HISTORY_REMOVALS_STORAGE_KEY))).toEqual(["attempt-drop"]);
+
+    // Backup snapshot is scrubbed immediately
+    const scrubbedBackup = JSON.parse(window.localStorage.getItem("gate_qa_backup_1798000000000"));
+    expect(JSON.parse(scrubbedBackup.mockHistory).map((h) => h.id)).toEqual(["attempt-keep"]);
+
+    // Even if a stale backup still holds attempt-drop, tombstone prevents resurrection
+    window.localStorage.setItem(
+      "gate_qa_backup_1798000000001",
+      JSON.stringify({
+        timestamp: "2026-12-23T20:11:00.000Z",
+        mockHistory: JSON.stringify([drop]),
+      })
+    );
+    expect(recoverMockHistoryFromBackups(window.localStorage).map((h) => h.id)).toEqual(["attempt-keep"]);
+    expect(readMockTestHistory(window.localStorage).map((h) => h.id)).toEqual(["attempt-keep"]);
+  });
+
+  test("readMockTestHistory strips entries already listed in removals tombstone key", () => {
+    window.localStorage.setItem(
+      MOCK_TEST_HISTORY_STORAGE_KEY,
+      JSON.stringify([
+        { id: "attempt-a", submittedAt: "2026-12-22T10:00:00.000Z", kindTitle: "Mock A" },
+      ])
+    );
+    window.localStorage.setItem(
+      MOCK_TEST_HISTORY_REMOVALS_STORAGE_KEY,
+      JSON.stringify(["attempt-a"])
+    );
+
+    expect(readMockTestHistory(window.localStorage)).toEqual([]);
+    expect(JSON.parse(window.localStorage.getItem(MOCK_TEST_HISTORY_STORAGE_KEY))).toEqual([]);
   });
 });

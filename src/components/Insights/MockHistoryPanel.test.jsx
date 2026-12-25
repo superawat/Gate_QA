@@ -6,9 +6,16 @@ import { describe, expect, test, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 
 const mockReadHistory = vi.fn(() => []);
+const mockDeleteHistoryEntry = vi.fn();
+const mockEnqueueChange = vi.fn();
 
 vi.mock("../../utils/mockTestHistory", () => ({
   readMockTestHistory: () => mockReadHistory(),
+  deleteMockTestHistoryEntry: (...args) => mockDeleteHistoryEntry(...args),
+}));
+
+vi.mock("../../utils/syncQueue", () => ({
+  enqueueChange: (...args) => mockEnqueueChange(...args),
 }));
 
 vi.mock("recharts", () => {
@@ -33,6 +40,8 @@ import MockHistoryPanel from "./MockHistoryPanel";
 describe("MockHistoryPanel", () => {
   beforeEach(() => {
     mockReadHistory.mockReset();
+    mockDeleteHistoryEntry.mockReset();
+    mockEnqueueChange.mockReset();
   });
 
   test("renders Accuracy, Negative Marks, expanded metrics, type breakdown, and Accuracy Trend chart", () => {
@@ -111,6 +120,92 @@ describe("MockHistoryPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Expand General Aptitude" }));
     fireEvent.click(screen.getByTestId("topic-pill-ga:1"));
     expect(screen.getByTestId("outcome-row-ga:1")).toBeTruthy();
+  });
+
+  test("shows warning confirmation dialog before deleting an attempt and enqueues cloud sync on confirm", () => {
+    const attemptKeep = {
+      id: "attempt-keep",
+      submittedAt: "2026-12-23T20:06:44.325Z",
+      kindId: "custom",
+      kindTitle: "Custom Builder",
+      durationMinutes: 60,
+      score: 51,
+      maxScore: 94,
+      attempted: 56,
+      correct: 37,
+      incorrect: 19,
+      unanswered: 5,
+      bonus: 0,
+      correctQuestions: [],
+      incorrectQuestions: [],
+      unansweredQuestions: [],
+      bonusQuestions: [],
+    };
+    const attemptDrop = {
+      id: "attempt-drop",
+      submittedAt: "2026-12-22T17:37:22.258Z",
+      kindId: "custom",
+      kindTitle: "Custom Builder",
+      durationMinutes: 60,
+      score: 0,
+      maxScore: 96,
+      attempted: 0,
+      correct: 0,
+      incorrect: 0,
+      unanswered: 61,
+      bonus: 0,
+      correctQuestions: [],
+      incorrectQuestions: [],
+      unansweredQuestions: [],
+      bonusQuestions: [],
+    };
+
+    mockReadHistory.mockReturnValue([attemptKeep, attemptDrop]);
+    mockDeleteHistoryEntry.mockImplementation(() => {
+      mockReadHistory.mockReturnValue([attemptKeep]);
+      return {
+        deleted: true,
+        history: [attemptKeep],
+        removals: ["attempt-drop"],
+      };
+    });
+
+    const eventListener = vi.fn();
+    window.addEventListener("gateqa:mock-history-updated", eventListener);
+
+    try {
+      render(<MockHistoryPanel onStartMockTest={vi.fn()} />);
+
+      // Open dialog via delete button on attempt-drop (should NOT expand the card)
+      fireEvent.click(screen.getByTestId("history-delete-attempt-drop"));
+      expect(screen.getByTestId("delete-mock-confirm-dialog")).toBeTruthy();
+      expect(screen.getByText(/This action cannot be undone/i)).toBeTruthy();
+      expect(mockDeleteHistoryEntry).not.toHaveBeenCalled();
+
+      // Cancel closes dialog without deleting
+      fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+      expect(screen.queryByTestId("delete-mock-confirm-dialog")).toBeNull();
+      expect(mockDeleteHistoryEntry).not.toHaveBeenCalled();
+
+      // Re-open and Escape closes dialog
+      fireEvent.click(screen.getByTestId("history-delete-attempt-drop"));
+      expect(screen.getByTestId("delete-mock-confirm-dialog")).toBeTruthy();
+      fireEvent.keyDown(window, { key: "Escape" });
+      expect(screen.queryByTestId("delete-mock-confirm-dialog")).toBeNull();
+
+      // Re-open and confirm permanent deletion
+      fireEvent.click(screen.getByTestId("history-delete-attempt-drop"));
+      fireEvent.click(screen.getByTestId("confirm-delete-mock-btn"));
+
+      expect(mockDeleteHistoryEntry).toHaveBeenCalledWith("attempt-drop");
+      expect(mockEnqueueChange).toHaveBeenCalledWith("MOCK_DELETE", { id: "attempt-drop" });
+      expect(eventListener).toHaveBeenCalledTimes(1);
+      expect(screen.queryByTestId("delete-mock-confirm-dialog")).toBeNull();
+      expect(screen.queryByTestId("history-delete-attempt-drop")).toBeNull();
+      expect(screen.getByTestId("history-delete-attempt-keep")).toBeTruthy();
+    } finally {
+      window.removeEventListener("gateqa:mock-history-updated", eventListener);
+    }
   });
 });
 

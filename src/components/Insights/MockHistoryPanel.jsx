@@ -2,11 +2,13 @@ import React from "react";
 import {
   FaCheckCircle,
   FaChevronDown,
+  FaExclamationTriangle,
   FaExternalLinkAlt,
   FaPlay,
   FaQuestionCircle,
   FaRegClock,
   FaTimesCircle,
+  FaTrashAlt,
 } from "react-icons/fa";
 import { useInRouterContext, useNavigate } from "react-router-dom";
 
@@ -33,7 +35,8 @@ import {
   getBranchSectionInfo,
   resolveCoreSectionTrack,
 } from "../../utils/mockTest";
-import { readMockTestHistory } from "../../utils/mockTestHistory";
+import { deleteMockTestHistoryEntry, readMockTestHistory } from "../../utils/mockTestHistory";
+import { enqueueChange } from "../../utils/syncQueue";
 import { buildSolvePath, MOCK_ROUTE } from "../../utils/routes";
 import MockOutcomeBreakdown from "../MockTest/MockOutcomeBreakdown";
 import TopicPerformanceMap from "../MockTest/TopicPerformanceMap";
@@ -640,8 +643,123 @@ const MockAnalyticsCharts = ({ history = [] }) => {
   );
 };
 
+const DeleteMockConfirmDialog = ({ attempt, onCancel, onConfirm, errorMessage = "" }) => {
+  const cancelButtonRef = React.useRef(null);
+
+  React.useEffect(() => {
+    if (!attempt) return undefined;
+    cancelButtonRef.current?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCancel();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [attempt, onCancel]);
+
+  if (!attempt) return null;
+
+  const attemptTitle = attempt.selectedPaperLabel
+    ? `${attempt.kindTitle} - ${attempt.selectedPaperLabel}`
+    : attempt.kindTitle;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-[1px]"
+      role="presentation"
+      onClick={onCancel}
+    >
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="delete-mock-dialog-title"
+        aria-describedby="delete-mock-dialog-desc"
+        data-testid="delete-mock-confirm-dialog"
+        className="w-full max-w-md rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-5 shadow-xl"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="flex items-start gap-3">
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-400">
+            <FaExclamationTriangle className="text-sm" aria-hidden="true" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <h3
+              id="delete-mock-dialog-title"
+              className="text-base font-bold leading-snug text-[color:var(--color-text)] text-balance"
+            >
+              Delete mock test attempt?
+            </h3>
+            <p className="mt-1 text-xs font-medium text-[color:var(--color-text-muted)] break-words">
+              {attemptTitle}
+              {formatAttemptDate(attempt.submittedAt) ? ` · ${formatAttemptDate(attempt.submittedAt)}` : ""}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300 tabular-nums">
+          <span>
+            Score: <strong className="text-slate-900 dark:text-slate-100">{formatMockMarks(attempt.score)} / {formatMockMarks(attempt.maxScore)}</strong>
+          </span>
+          <span>
+            Attempted: <strong className="text-slate-900 dark:text-slate-100">{attempt.attempted ?? 0}</strong>
+          </span>
+        </div>
+
+        <div
+          id="delete-mock-dialog-desc"
+          className="mt-3 rounded-lg border border-rose-200 bg-rose-50/80 px-3 py-2.5 text-xs leading-relaxed text-rose-900 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-200 text-pretty"
+        >
+          <p className="font-semibold">This action cannot be undone.</p>
+          <p className="mt-1">
+            This attempt will be permanently deleted from your browser storage, local backup snapshots, and synced cloud account so it will not return on future syncs.
+          </p>
+        </div>
+
+        <p className="mt-2.5 text-xs leading-relaxed text-[color:var(--color-text-muted)] text-pretty">
+          Your individual practice progress and solved questions are not affected.
+        </p>
+
+        {errorMessage ? (
+          <p
+            role="alert"
+            className="mt-2.5 rounded-lg border border-rose-300 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200"
+          >
+            {errorMessage}
+          </p>
+        ) : null}
+
+        <div className="mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <button
+            ref={cancelButtonRef}
+            type="button"
+            onClick={onCancel}
+            className="inline-flex min-h-[40px] items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            data-testid="confirm-delete-mock-btn"
+            onClick={onConfirm}
+            className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-rose-700 bg-rose-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+          >
+            <FaTrashAlt className="text-[11px]" aria-hidden="true" />
+            <span>Delete permanently</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
   const [mockAttemptHistory, setMockAttemptHistory] = React.useState(() => readMockTestHistory());
+  const [pendingDeleteAttempt, setPendingDeleteAttempt] = React.useState(null);
+  const [deleteError, setDeleteError] = React.useState("");
   const [openAttemptId, setOpenAttemptId] = React.useState(() => {
     const cleanId = String(initialOpenAttemptId || "").trim();
     if (!cleanId) return null;
@@ -679,6 +797,38 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
   const toggleAttempt = React.useCallback((attemptId) => {
     setOpenAttemptId((current) => (current === attemptId ? null : attemptId));
   }, []);
+
+  const handleRequestDelete = React.useCallback((event, attempt) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setDeleteError("");
+    setPendingDeleteAttempt(attempt);
+  }, []);
+
+  const handleCancelDelete = React.useCallback(() => {
+    setDeleteError("");
+    setPendingDeleteAttempt(null);
+  }, []);
+
+  const handleConfirmDelete = React.useCallback(() => {
+    if (!pendingDeleteAttempt?.id) return;
+    const targetId = pendingDeleteAttempt.id;
+    try {
+      const result = deleteMockTestHistoryEntry(targetId);
+      setMockAttemptHistory(Array.isArray(result?.history) ? result.history : readMockTestHistory());
+      setOpenAttemptId((current) => (current === targetId ? null : current));
+      enqueueChange("MOCK_DELETE", { id: targetId });
+      if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+        window.dispatchEvent(new CustomEvent("gateqa:mock-history-updated", {
+          detail: { deletedId: targetId, history: result?.history || [] },
+        }));
+      }
+      setDeleteError("");
+      setPendingDeleteAttempt(null);
+    } catch {
+      setDeleteError("Could not delete this attempt from local storage. Please try again.");
+    }
+  }, [pendingDeleteAttempt]);
 
   if (!mockAttemptHistory.length) {
     return (
@@ -778,6 +928,16 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
                         {attempt.durationMinutes} <span className="text-xs text-slate-400 font-normal">min</span>
                       </p>
                     </div>
+                    <button
+                      type="button"
+                      data-testid={`history-delete-${attempt.id}`}
+                      aria-label={`Delete ${attemptTitle}`}
+                      title="Delete mock test"
+                      onClick={(event) => handleRequestDelete(event, attempt)}
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-rose-900/60 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
+                    >
+                      <FaTrashAlt className="text-xs" aria-hidden="true" />
+                    </button>
                     <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-white transition-transform duration-300">
                       <FaChevronDown className={`text-xs transition-transform ${isOpen ? "rotate-180" : ""}`} />
                     </span>
@@ -790,6 +950,13 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
           );
         })}
       </div>
+
+      <DeleteMockConfirmDialog
+        attempt={pendingDeleteAttempt}
+        onCancel={handleCancelDelete}
+        onConfirm={handleConfirmDelete}
+        errorMessage={deleteError}
+      />
     </div>
   );
 };

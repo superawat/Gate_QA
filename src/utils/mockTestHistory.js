@@ -8,7 +8,9 @@ import { reconstructMockAttemptReviewData } from "./mockHistoryReview";
 export { reconstructMockAttemptReviewData };
 
 export const MOCK_TEST_HISTORY_STORAGE_KEY = "gateqa_mock_history_v1";
+export const MOCK_TEST_HISTORY_REMOVALS_STORAGE_KEY = "gateqa_mock_history_removals_v1";
 const MAX_MOCK_TEST_HISTORY_ENTRIES = 50;
+const MAX_MOCK_HISTORY_REMOVALS = 1000;
 export const MAX_MOCK_HISTORY_BYTES = 480 * 1024;
 const ALLOWED_TRACKS = new Set(["cse", "da", "ec", "ee", "me", "ce"]);
 
@@ -275,26 +277,100 @@ const normalizeAttemptEntry = (entry = {}) => {
   return normalized;
 };
 
+const getMockAttemptEntryId = (entry) => (
+  String(entry?.id || entry?.testId || entry?.submittedAt || "").trim()
+);
+
+const normalizeRemovalsList = (raw = []) => {
+  const items = Array.isArray(raw) ? raw : [];
+  return Array.from(
+    new Set(items.map((item) => String(item || "").trim()).filter(Boolean))
+  )
+    .sort()
+    .slice(-MAX_MOCK_HISTORY_REMOVALS);
+};
+
+export const readMockTestHistoryRemovals = (storage = getDefaultStorage()) => {
+  if (!storage || typeof storage.getItem !== "function") {
+    return [];
+  }
+  try {
+    const raw = storage.getItem(MOCK_TEST_HISTORY_REMOVALS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return normalizeRemovalsList(parsed);
+  } catch {
+    return [];
+  }
+};
+
+export const writeMockTestHistoryRemovals = (removals = [], storage = getDefaultStorage()) => {
+  const normalized = normalizeRemovalsList(removals);
+  if (!storage || typeof storage.setItem !== "function") {
+    return normalized;
+  }
+  try {
+    storage.setItem(MOCK_TEST_HISTORY_REMOVALS_STORAGE_KEY, JSON.stringify(normalized));
+  } catch {
+    // Ignore storage write errors so local UI updates remain non-fatal.
+  }
+  return normalized;
+};
+
+const listBackupKeys = (storage) => {
+  const keys = [];
+  if (typeof storage.length === "number" && typeof storage.key === "function") {
+    for (let i = 0; i < storage.length; i += 1) {
+      const key = storage.key(i);
+      if (key && key.startsWith("gate_qa_backup_")) {
+        keys.push(key);
+      }
+    }
+  } else if (typeof Object.keys === "function") {
+    keys.push(...Object.keys(storage).filter((k) => k.startsWith("gate_qa_backup_")));
+  }
+  return keys.sort((a, b) => b.localeCompare(a));
+};
+
+const scrubAttemptFromBackupSnapshots = (attemptId, storage = getDefaultStorage()) => {
+  if (!attemptId || !storage || typeof storage.getItem !== "function" || typeof storage.setItem !== "function") {
+    return;
+  }
+  try {
+    const keys = listBackupKeys(storage);
+    for (const key of keys) {
+      try {
+        const raw = storage.getItem(key);
+        if (!raw) continue;
+        const snapshot = JSON.parse(raw);
+        if (!snapshot || typeof snapshot !== "object" || !snapshot.mockHistory) continue;
+        const parsedMock = typeof snapshot.mockHistory === "string"
+          ? JSON.parse(snapshot.mockHistory)
+          : snapshot.mockHistory;
+        if (!Array.isArray(parsedMock)) continue;
+        const filtered = parsedMock.filter((entry) => getMockAttemptEntryId(entry) !== attemptId);
+        if (filtered.length !== parsedMock.length) {
+          snapshot.mockHistory = JSON.stringify(filtered);
+          storage.setItem(key, JSON.stringify(snapshot));
+        }
+      } catch {
+        // Ignore malformed backup snapshots and continue scrubbing others.
+      }
+    }
+  } catch {
+    // Non-fatal backup cleanup failure.
+  }
+};
+
 export const recoverMockHistoryFromBackups = (storage = getDefaultStorage()) => {
   if (!storage || typeof storage.getItem !== "function") {
     return [];
   }
 
   try {
+    const removedSet = new Set(readMockTestHistoryRemovals(storage));
     const recovered = [];
-    const keys = [];
-    if (typeof storage.length === "number" && typeof storage.key === "function") {
-      for (let i = 0; i < storage.length; i += 1) {
-        const key = storage.key(i);
-        if (key && key.startsWith("gate_qa_backup_")) {
-          keys.push(key);
-        }
-      }
-    } else if (typeof Object.keys === "function") {
-      keys.push(...Object.keys(storage).filter((k) => k.startsWith("gate_qa_backup_")));
-    }
-
-    keys.sort((a, b) => b.localeCompare(a));
+    const keys = listBackupKeys(storage);
 
     for (const key of keys) {
       try {
@@ -307,6 +383,10 @@ export const recoverMockHistoryFromBackups = (storage = getDefaultStorage()) => 
         if (Array.isArray(parsedMock)) {
           for (const entry of parsedMock) {
             if (entry && typeof entry === "object") {
+              const entryKey = getMockAttemptEntryId(entry);
+              if (entryKey && removedSet.has(entryKey)) {
+                continue;
+              }
               recovered.push(entry);
             }
           }
@@ -327,12 +407,21 @@ export const readMockTestHistory = (storage = getDefaultStorage()) => {
   }
 
   try {
+    const removedSet = new Set(readMockTestHistoryRemovals(storage));
     let currentEntries = [];
+    let hadRemovedEntries = false;
     const raw = storage.getItem(MOCK_TEST_HISTORY_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        currentEntries = parsed;
+        currentEntries = parsed.filter((entry) => {
+          const entryKey = getMockAttemptEntryId(entry);
+          if (entryKey && removedSet.has(entryKey)) {
+            hadRemovedEntries = true;
+            return false;
+          }
+          return true;
+        });
       }
     }
 
@@ -340,14 +429,14 @@ export const readMockTestHistory = (storage = getDefaultStorage()) => {
     const backupEntries = recoverMockHistoryFromBackups(storage);
     const existingKeys = new Set(
       currentEntries
-        .map((entry) => String(entry?.id || entry?.testId || entry?.submittedAt || "").trim())
+        .map((entry) => getMockAttemptEntryId(entry))
         .filter(Boolean)
     );
 
     let hadRecovered = false;
     for (const backupEntry of backupEntries) {
-      const entryKey = String(backupEntry?.id || backupEntry?.testId || backupEntry?.submittedAt || "").trim();
-      if (entryKey && !existingKeys.has(entryKey)) {
+      const entryKey = getMockAttemptEntryId(backupEntry);
+      if (entryKey && !removedSet.has(entryKey) && !existingKeys.has(entryKey)) {
         currentEntries.push(backupEntry);
         existingKeys.add(entryKey);
         hadRecovered = true;
@@ -356,12 +445,16 @@ export const readMockTestHistory = (storage = getDefaultStorage()) => {
 
     const normalized = currentEntries
       .map((entry) => normalizeAttemptEntry(entry))
-      .filter(Boolean)
+      .filter((entry) => entry && !removedSet.has(entry.id))
       .sort((left, right) => String(right.submittedAt).localeCompare(String(left.submittedAt)))
       .slice(0, MAX_MOCK_TEST_HISTORY_ENTRIES);
 
-    if (hadRecovered && storage && typeof storage.setItem === "function") {
-      writeMockTestHistory(normalized, storage);
+    if ((hadRecovered || hadRemovedEntries) && storage && typeof storage.setItem === "function") {
+      if (normalized.length > 0) {
+        writeMockTestHistory(normalized, storage);
+      } else {
+        storage.setItem(MOCK_TEST_HISTORY_STORAGE_KEY, JSON.stringify([]));
+      }
     }
 
     return normalized;
@@ -413,6 +506,60 @@ export const appendMockTestHistoryEntry = (entry, storage = getDefaultStorage())
   );
 
   return writeMockTestHistory(next, storage);
+};
+
+export const deleteMockTestHistoryEntry = (attemptId, storage = getDefaultStorage()) => {
+  const targetId = String(attemptId || "").trim();
+  if (!targetId || !storage) {
+    return {
+      deleted: false,
+      history: readMockTestHistory(storage),
+      removals: readMockTestHistoryRemovals(storage),
+    };
+  }
+
+  const currentRemovals = readMockTestHistoryRemovals(storage);
+  const nextRemovals = writeMockTestHistoryRemovals([...currentRemovals, targetId], storage);
+
+  let currentEntries = [];
+  try {
+    const raw = storage.getItem(MOCK_TEST_HISTORY_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        currentEntries = parsed;
+      }
+    }
+  } catch {
+    currentEntries = [];
+  }
+
+  const removedSet = new Set(nextRemovals);
+  const remaining = currentEntries
+    .map((entry) => normalizeAttemptEntry(entry))
+    .filter((entry) => entry && !removedSet.has(entry.id) && entry.id !== targetId)
+    .sort((left, right) => String(right.submittedAt).localeCompare(String(left.submittedAt)))
+    .slice(0, MAX_MOCK_TEST_HISTORY_ENTRIES);
+
+  const deleted = remaining.length < currentEntries.length;
+
+  try {
+    if (remaining.length > 0) {
+      writeMockTestHistory(remaining, storage);
+    } else if (typeof storage.setItem === "function") {
+      storage.setItem(MOCK_TEST_HISTORY_STORAGE_KEY, JSON.stringify([]));
+    }
+  } catch {
+    // Keep non-fatal if storage quota is temporarily full.
+  }
+
+  scrubAttemptFromBackupSnapshots(targetId, storage);
+
+  return {
+    deleted,
+    history: remaining,
+    removals: nextRemovals,
+  };
 };
 
 export const clearMockTestHistory = (storage = getDefaultStorage()) => {
