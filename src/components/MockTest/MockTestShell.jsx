@@ -697,6 +697,8 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
     const exitInProgressRef = useRef(false);
     const [isStartingExam, setIsStartingExam] = useState(false);
     const [setupState, setSetupState] = useState(() => buildDefaultSetupState(2000, 2025, "", "", readBranchPreferences().selectedBranches));
+    const setupStateRef = useRef(setupState);
+    setupStateRef.current = setupState;
 
     useEffect(() => {
         setSetupState((prev) => {
@@ -1666,7 +1668,13 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
     }, [combinedStructuredTags?.structuredSubtopics]);
 
     const toggleSelection = useCallback((field, value) => {
-        let shouldLoadSpecialApt = false;
+        const currentSnapshot = setupStateRef.current;
+        const shouldLoadSpecialApt = field === "selectedSubjects"
+            && SPECIAL_APTITUDE_SLUGS.has(normalizeMockSubjectKey(value))
+            && !(Array.isArray(currentSnapshot?.selectedSubjects)
+                && currentSnapshot.selectedSubjects.some(
+                    (entry) => normalizeMockSubjectKey(entry) === normalizeMockSubjectKey(value)
+                ));
         setSetupState((prev) => {
             const current = Array.isArray(prev[field]) ? prev[field] : [];
             let nextValues;
@@ -1683,7 +1691,6 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
 
                 if (!exists && SPECIAL_APTITUDE_SLUGS.has(normValue)) {
                     nextIncludeSpecial = true;
-                    shouldLoadSpecialApt = true;
                 }
 
                 nextSubtopics = pruneOrphanedSubtopics(
@@ -1838,14 +1845,15 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
     }, []);
 
     const toggleSpecialAptitude = useCallback((forceVal) => {
-        let shouldLoad = false;
+        const nextIncludeSpecial = typeof forceVal === "boolean"
+            ? forceVal
+            : !setupStateRef.current?.includeSpecialAptitude;
         setSetupState((prev) => {
-            const nextIncludeSpecial = typeof forceVal === "boolean"
+            const resolvedInclude = typeof forceVal === "boolean"
                 ? forceVal
                 : !prev.includeSpecialAptitude;
             let nextSubjects = Array.isArray(prev.selectedSubjects) ? [...prev.selectedSubjects] : [];
-            if (nextIncludeSpecial) {
-                shouldLoad = true;
+            if (resolvedInclude) {
                 const hasAnySpecialSelected = nextSubjects.some((s) =>
                     SPECIAL_APTITUDE_SLUGS.has(normalizeMockSubjectKey(s))
                 );
@@ -1870,7 +1878,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
                 selectedSubjects: nextSubjects,
             };
         });
-        if (shouldLoad && typeof loadAptitudeQuestions === "function" && !AptitudeQuestionService.loaded) {
+        if (nextIncludeSpecial && typeof loadAptitudeQuestions === "function" && !AptitudeQuestionService.loaded) {
             void loadAptitudeQuestions();
         }
     }, [loadAptitudeQuestions]);
