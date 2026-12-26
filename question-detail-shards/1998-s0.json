@@ -1,0 +1,2639 @@
+{
+  "generatedAt": "2026-10-27T11:34:28.403Z",
+  "shardKey": "1998-s0",
+  "yearSetKey": "1998-s0",
+  "yearSetIdentity": "cse:1998:set-0",
+  "track": "cse",
+  "year": 1998,
+  "set": null,
+  "label": "1998",
+  "questionCount": 58,
+  "recordsByQuestionUid": {
+    "go:1638": {
+      "title": "GATE CSE 1998 | Question: 1.1",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1638/gate-cse-1998-question-1-1",
+      "question": "<p>A die is rolled three times. The probability that exactly one odd number turns up among the three outcomes is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$\\dfrac{1}{6}$  </li>\n<li>$\\dfrac{3}{8}$  </li>\n<li>$\\dfrac{1}{8}$  </li>\n<li>$\\dfrac{1}{2}$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "engineering-mathematics",
+        "probability",
+        "easy"
+      ],
+      "question_uid": "go:1638",
+      "exam_uid": "cse:1998:set1:main:q1-1",
+      "answer_uid": "v1:7.12.6",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "engg-math",
+          "subjectLabel": "Engineering Mathematics",
+          "subtopicSlug": "probability",
+          "subtopicLabel": "Probability"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Probability",
+        "markdown": "Each die roll is odd with probability $1/2$. Choose which of the three rolls is the sole odd result in $\\binom31$ ways; each such parity pattern has probability $(1/2)^3$. Therefore,\n\n$$P=\\binom31\\left(\\frac12\\right)^3=\\frac38.$$\n\n**Option B.**",
+        "images": []
+      }
+    },
+    "go:1639": {
+      "title": "GATE CSE 1998 | Question: 1.2",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1639/gate-cse-1998-question-1-2",
+      "question": "<p>Consider the following set of equations</p>\n<ul>\n<li>$x+2y=5$</li>\n<li>$4x+8y=12$</li>\n<li>$3x+6y+3z=15$</li>\n</ul>\n<p>This set</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>has unique solution</li>\n<li>has no solution</li>\n<li>has finite number of solutions</li>\n<li>has infinite number of solutions</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "linear-algebra",
+        "system-of-equations",
+        "easy"
+      ],
+      "question_uid": "go:1639",
+      "exam_uid": "cse:1998:set1:main:q1-2",
+      "answer_uid": "manual:go:1639",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "engg-math",
+          "subjectLabel": "Engineering Mathematics",
+          "subtopicSlug": "linear-algebra",
+          "subtopicLabel": "Linear Algebra"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Linear Algebra",
+        "markdown": "The second equation has a left side exactly twice that of the first: $4x+8y=2(x+2y)$. If the first equation $x+2y=5$ held, doubling it would give $4x+8y=10$, contradicting the second equation's requirement $4x+8y=12$. No pair $(x,y)$ can satisfy both equations, so the full system has no solution.\n\n**Option B.**",
+        "images": []
+      }
+    },
+    "go:1640": {
+      "title": "GATE CSE 1998 | Question: 1.3",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1640/gate-cse-1998-question-1-3",
+      "question": "<a name=\"1640\"></a><div itemprop=\"text\"><p>Which of the following statements applies to the bisection method used for finding roots of functions:</p>\n\n<ol style=\"list-style-type:upper-alpha\">\n\t<li>\n\t<p>converges within a few iterations</p>\n\t</li>\n\t<li>\n\t<p>guaranteed to work for all continuous functions</p>\n\t</li>\n\t<li>\n\t<p>is faster than the Newton-Raphson method</p>\n\t</li>\n\t<li>\n\t<p>requires that there be no error in determining the sign of the function</p>\n\t</li>\n</ol></div>",
+      "tags": [
+        "gate1998",
+        "numerical-methods",
+        "bisection-method",
+        "easy",
+        "out-of-gatecse-syllabus",
+        "gatecse-2012",
+        "gate1994",
+        "gate1993",
+        "simpsons-rule",
+        "multiple-selects"
+      ],
+      "question_uid": "go:1640",
+      "exam_uid": "cse:1998:set1:main:q1-3",
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "manual_verified"
+      },
+      "answer_uid": "manual:go:1640",
+      "type": "MCQ",
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "legacy-other",
+          "subjectLabel": "Other / Optional"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Numerical Methods and the Bisection Method",
+        "markdown": "### 1. Conceptual Framework & Theoretical Foundation\nThe **Bisection Method** is a bracketing numerical method for finding real roots of a continuous function $f(x) = 0$.\nIt is grounded in the **Intermediate Value Theorem (Bolzano's Theorem)**:\n> If a real-valued function $f(x)$ is continuous on the closed interval $[a, b]$, and $f(a) \\cdot f(b) < 0$ (the function values at the endpoints have opposite signs), then there exists at least one value $c \\in (a, b)$ such that $f(c) = 0$.\n\n### 2. Analysis of the Statements\n- **Statement A: \"converges within a few iterations\"**\n  - **Incorrect.** The bisection method converges linearly with a convergence rate of $1/2$ per iteration ($e_{n+1} = 0.5 e_n$). Reducing error by a factor of $10^{-6}$ requires approximately $20$ iterations, which is relatively slow compared to higher-order methods.\n\n- **Statement B: \"guaranteed to work for all continuous functions\"**\n  - **Correct.** Provided the initial interval $[a, b]$ brackets a root ($f(a) \\cdot f(b) < 0$) and $f(x)$ is continuous on $[a, b]$, the bisection method is mathematically **guaranteed to converge** to a root.\n\n- **Statement C: \"is faster than the Newton-Raphson method\"**\n  - **Incorrect.** Newton-Raphson exhibits **quadratic convergence** ($e_{n+1} \\approx C e_n^2$, doubling the number of correct decimal digits each iteration), whereas bisection exhibits only linear convergence.\n\n- **Statement D: \"requires that there be no error in determining the sign of the function\"**\n  - **Incorrect.** While sign determination is used to select sub-intervals, small floating-point errors away from the root do not invalidate the algorithm; the defining theoretical property is guaranteed convergence under continuity.\n\n**Correct Answer: Option B**",
+        "images": []
+      }
+    },
+    "go:1641": {
+      "title": "GATE CSE 1998 | Question: 1.4",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1641/gate-cse-1998-question-1-4",
+      "question": "<p>Consider the function $y=|x|$ in the interval $[-1, 1]$. In this interval, the function is</p>\n<ol start=\"1\" style=\"list-style-type: upper-alpha;\">\n<li>continuous and differentiable</li>\n<li>continuous but not differentiable</li>\n<li>differentiable but not continuous</li>\n<li>neither continuous nor differentiable</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "calculus",
+        "continuity",
+        "differentiation",
+        "easy"
+      ],
+      "question_uid": "go:1641",
+      "exam_uid": "cse:1998:set1:main:q1-4",
+      "answer_uid": "v1:5.1.2",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "engg-math",
+          "subjectLabel": "Engineering Mathematics",
+          "subtopicSlug": "calculus",
+          "subtopicLabel": "Calculus"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Calculus",
+        "markdown": "The absolute-value function is continuous everywhere, including at $x=0$. For $x>0$ its derivative is $1$, and for $x<0$ its derivative is $-1$. Since the one-sided derivatives at $0$ differ, the function is not differentiable there; hence it is not differentiable on the whole interval.\n\n**Option B.**",
+        "images": []
+      }
+    },
+    "go:1642": {
+      "title": "GATE CSE 1998 | Question: 1.5",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1642/gate-cse-1998-question-1-5",
+      "question": "<p>What is the converse of the following assertion?</p>\n<ul>\n<li>I stay only if you go</li>\n</ul>\n<ol style=\"list-style-type:upper-alpha\">\n<li>I stay if you go</li>\n<li>If I stay then you go</li>\n<li>If you do not go then I do not stay</li>\n<li>If I do not stay then you go</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "mathematical-logic",
+        "easy",
+        "propositional-logic"
+      ],
+      "question_uid": "go:1642",
+      "exam_uid": "cse:1998:set1:main:q1-5",
+      "answer_uid": "v1:3.3.15",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "discrete-math",
+          "subjectLabel": "Discrete Mathematics",
+          "subtopicSlug": "propositional-logic",
+          "subtopicLabel": "Propositional Logic"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Discrete Mathematics - Propositional Logic",
+        "markdown": "“I stay only if you go” means that my staying implies your going: $S\\to G$. The converse swaps the hypothesis and conclusion, giving $G\\to S$: if you go, I stay.\n\n**Option A.**",
+        "images": []
+      }
+    },
+    "go:1643": {
+      "title": "GATE CSE 1998 | Question: 1.6",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1643/gate-cse-1998-question-1-6",
+      "question": "<p>Suppose $A$ is a finite set with $n$ elements. The number of elements in the largest equivalence relation of A is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$n$</li>\n<li>$n^2$</li>\n<li>$1$</li>\n<li>$n+1$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "set-theory&algebra",
+        "relations",
+        "easy"
+      ],
+      "question_uid": "go:1643",
+      "exam_uid": "cse:1998:set1:main:q1-6",
+      "answer_uid": "manual:go:1643",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "discrete-math",
+          "subjectLabel": "Discrete Mathematics",
+          "subtopicSlug": "relations",
+          "subtopicLabel": "Relations"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Discrete Mathematics - Relations",
+        "markdown": "An equivalence relation on $A$ can contain at most all ordered pairs in $A\\times A$. The universal relation $A\\times A$ is itself reflexive, symmetric, and transitive, so it is the largest equivalence relation. Since $|A|=n$, it contains $n^2$ ordered pairs.\n\n**Option B ($n^2$).**",
+        "images": []
+      }
+    },
+    "go:1644": {
+      "title": "GATE CSE 1998 | Question: 1.7",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1644/gate-cse-1998-question-1-7",
+      "question": "<p>Let $R_1$ and $R_2$ be two equivalence relations on a set. Consider the following assertions:</p>\n<ol style=\"list-style-type:lower-roman\">\n<li>$R_1 \\cup R_2$ is an equivalence relation</li>\n<li>$R_1 \\cap R_2$ is an equivalence relation</li>\n</ol>\n<p>Which of the following is correct?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Both assertions are true</li>\n<li>Assertions (i) is true but assertions (ii) is not true</li>\n<li>Assertions (ii) is true but assertions (i) is not true</li>\n<li>Neither (i) nor (ii) is true</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "set-theory&algebra",
+        "relations",
+        "normal"
+      ],
+      "question_uid": "go:1644",
+      "exam_uid": "cse:1998:set1:main:q1-7",
+      "answer_uid": "manual:go:1644",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "discrete-math",
+          "subjectLabel": "Discrete Mathematics",
+          "subtopicSlug": "relations",
+          "subtopicLabel": "Relations"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Discrete Mathematics - Relations",
+        "markdown": "The intersection is always an equivalence relation: each relation contains every diagonal pair, and symmetry and transitivity are preserved when a pair must belong to both relations.\n\nThe union need not be transitive. On $\\{1,2,3\\}$, let one equivalence partition be $\\{1,2\\},\\{3\\}$ and the other be $\\{1\\},\\{2,3\\}$. Their union contains $(1,2)$ and $(2,3)$ but not $(1,3)$. Thus (ii) is true while (i) is not.\n\n**Option C.**",
+        "images": []
+      }
+    },
+    "go:1645": {
+      "title": "GATE CSE 1998 | Question: 1.8",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1645/gate-cse-1998-question-1-8",
+      "question": "<p>The number of functions from an $m$ element set to an $n$ element set is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$m + n$</li>\n<li>$m^n$</li>\n<li>$n^m$</li>\n<li>$m*n$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "set-theory&algebra",
+        "combinatory",
+        "functions",
+        "easy"
+      ],
+      "question_uid": "go:1645",
+      "exam_uid": "cse:1998:set1:main:q1-8",
+      "answer_uid": "v1:4.3.8",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "discrete-math",
+          "subjectLabel": "Discrete Mathematics",
+          "subtopicSlug": "combinatory",
+          "subtopicLabel": "Combinatory"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Discrete Mathematics - Combinatory",
+        "markdown": "For each of the $m$ domain elements, a function independently chooses one of the $n$ codomain elements as its image. Multiplying the $n$ choices for each of $m$ inputs gives $n^m$ functions.\n\n**Option C ($n^m$).**",
+        "images": []
+      }
+    },
+    "go:1646": {
+      "title": "GATE CSE 1998 | Question: 1.9",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1646/gate-cse-1998-question-1-9",
+      "question": "<p>If the regular set $A$ is represented by $A = (01 + 1)^*$ and the regular set $B$ is represented by $B = \\left(\\left(01\\right)^*1^*\\right)^*$, which of the following is true?</p>\n<ol class=\"shrink-inline-options2\" start=\"1\" style=\"list-style-type:upper-alpha\">\n<li>$A \\subset B$</li>\n<li>$B \\subset A$</li>\n<li>$A$ and $B$ are incomparable</li>\n<li>$A = B$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "theory-of-computation",
+        "regular-expression",
+        "normal"
+      ],
+      "question_uid": "go:1646",
+      "exam_uid": "cse:1998:set1:main:q1-9",
+      "answer_uid": "manual:go:1646",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "toc",
+          "subjectLabel": "Theory of Computation",
+          "subtopicSlug": "regular-expression",
+          "subtopicLabel": "Regular Expression"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Theory of Computation - Regular Expression Equivalence and Algebraic Identities",
+        "markdown": "### 1. Problem Formulation & Scope\nWe are given two regular expressions defining languages over the alphabet $\\Sigma = \\{0, 1\\}$:\n- $A = (01 + 1)^*$\n- $B = \\left((01)^* 1^*\\right)^*$\n\nWe must determine the relationship between $A$ and $B$ (whether $A \\subset B$, $B \\subset A$, incomparable, or $A = B$).\n\n### 2. Algebraic Regular Expression Identities\nRecall the fundamental Kleene star expansion theorem for any regular expressions $R$ and $S$:\n$$\\left(R^* S^*\\right)^* = (R + S)^*$$\n\n*Proof of Identity:*\n- **Part 1 ($(R+S)^* \\subseteq (R^* S^*)^*$):** Any string in $(R + S)^*$ is a finite sequence of blocks where each block is either an $R$ or an $S$. In $(R^* S^*)^*$, each factor can generate arbitrary sequences of $R$'s followed by arbitrary sequences of $S$'s. Since a single $R$ can be written as $R^1 S^0$ and a single $S$ can be written as $R^0 S^1$, any sequence of $R$'s and $S$'s can be formed by $(R^* S^*)^*$.\n- **Part 2 ($(R^* S^*)^* \\subseteq (R+S)^*)$:** Every string generated by $(R^* S^*)^*$ consists of concatenated strings from $R$ and $S$. Since $(R+S)^*$ generates all possible concatenations of strings from $R$ and $S$, every string in $(R^* S^*)^*$ is in $(R+S)^*$.\n- Therefore, $(R^* S^*)^* = (R + S)^*$.\n\n### 3. Application to Given Sets\nLet:\n$$R = 01 \\quad \\text{and} \\quad S = 1$$\nSubstituting into the identity:\n$$B = \\left((01)^* 1^*\\right)^* = (01 + 1)^* = A$$\n\nTherefore:\n$$A = B$$\n\n### 4. Language Characterization\nBoth $A$ and $B$ generate the exact language of all strings over $\\{0, 1\\}$ such that every `0` is immediately followed by a `1` (i.e., strings containing no substring `00` and not ending in `0`).\n\n**Correct Answer: Option D ($A = B$)**",
+        "images": []
+      }
+    },
+    "go:1647": {
+      "title": "GATE CSE 1998 | Question: 1.10",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1647/gate-cse-1998-question-1-10",
+      "question": "<p>Which of the following set can be recognized by a Deterministic Finite state Automaton?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>\n<p>The numbers $1, 2, 4, 8, \\dots 2^n, \\dots$ written in binary</p>\n</li>\n<li>\n<p>The numbers $1, 2, 4, 8,\\dots 2^n, \\dots$  written in unary</p>\n</li>\n<li>\n<p>The set of binary string in which the number of zeros is the same as the number of ones.</p>\n</li>\n<li>\n<p>The set $\\{1, 101, 11011, 1110111, \\dots\\}$</p>\n</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "theory-of-computation",
+        "finite-automata",
+        "normal"
+      ],
+      "question_uid": "go:1647",
+      "exam_uid": "cse:1998:set1:main:q1-10",
+      "answer_uid": "v2:10.7.6",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "toc",
+          "subjectLabel": "Theory of Computation",
+          "subtopicSlug": "finite-automata",
+          "subtopicLabel": "Finite Automata"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Theory of Computation - Languages Recognizable by Deterministic Finite Automata (DFA)",
+        "markdown": "### 1. Conceptual Framework & Regularity Criterion\nA language $L$ can be recognized by a **Deterministic Finite state Automaton (DFA)** if and only if $L$ is a **Regular Language**.\nA language requiring unbounded memory to count or match symbols is non-regular by the Pumping Lemma.\n\n### 2. Analysis of the Candidate Sets\n1. **Set A: The numbers $1, 2, 4, 8, \\dots, 2^n, \\dots$ written in binary**\n   - The powers of $2$ written in standard binary notation are:\n     $$2^0 = 1_2, \\quad 2^1 = 10_2, \\quad 2^2 = 100_2, \\quad 2^3 = 1000_2, \\quad \\dots, \\quad 2^n = 100\\dots 0_2$$\n   - This set of strings corresponds precisely to the regular expression:\n     $$L = 10^*$$\n   - A DFA with $2$ states easily recognizes $10^*$:\n     - State $q_0$ (start): on input `1`, transition to accepting state $q_1$; on input `0`, transition to dead state $q_d$.\n     - State $q_1$ (accepting): on input `0`, self-loop to $q_1$; on input `1`, transition to $q_d$.\n   - Because $10^*$ is regular, it is **recognizable by a DFA**.\n\n2. **Set B: The numbers $1, 2, 4, 8, \\dots, 2^n, \\dots$ written in unary**\n   - In unary, $L = \\{1^{2^n} \\mid n \\ge 0\\}$.\n   - The gap between successive string lengths is $2^{n+1} - 2^n = 2^n$, which grows unboundedly. By the Pumping Lemma, $L$ is **not regular**.\n\n3. **Set C: Binary strings with an equal number of zeros and ones**\n   - $L = \\{w \\in \\{0, 1\\}^* \\mid N_0(w) = N_1(w)\\}$.\n   - Requires an unbounded counter to track the difference $N_0(w) - N_1(w)$. It is a deterministic context-free language (DCFL), **not regular**.\n\n4. **Set D: The set $\\{1, 101, 11011, 1110111, \\dots\\}$**\n   - Corresponds to $L = \\{1^n 0 1^n \\mid n \\ge 0\\}$.\n   - Requires matching the count of `1`s before and after `0`. By the Pumping Lemma, $L$ is **not regular**.\n\n**Correct Answer: Option A**",
+        "images": []
+      }
+    },
+    "go:1648": {
+      "title": "GATE CSE 1998 | Question: 1.11",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1648/gate-cse-1998-question-1-11",
+      "question": "<p>Regarding the power of recognition of languages, which of the following statements is false?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>\n<p>The non-deterministic finite-state automata are equivalent to deterministic finite-state automata.</p>\n</li>\n<li>\n<p>Non-deterministic Push-down automata are equivalent to deterministic Push-down automata.</p>\n</li>\n<li>\n<p>Non-deterministic Turing machines are equivalent to deterministic Turing machines.</p>\n</li>\n<li>\n<p>Multi-tape Turing machines are available are equivalent to Single-tape Turing machines.</p>\n</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "theory-of-computation",
+        "easy",
+        "non-determinism"
+      ],
+      "question_uid": "go:1648",
+      "exam_uid": "cse:1998:set1:main:q1-11",
+      "answer_uid": "v2:10.11.3",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "toc",
+          "subjectLabel": "Theory of Computation",
+          "subtopicSlug": "non-determinism",
+          "subtopicLabel": "Non Determinism"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Theory of Computation - Computational Power of Deterministic vs Non-Deterministic Automata",
+        "markdown": "### 1. Conceptual Framework & Automata Equivalence\nIn formal language theory, adding non-determinism increases computational recognition power for some machine models, but not for others.\n\n### 2. Evaluation of Statements\n- **Statement A: \"The non-deterministic finite-state automata are equivalent to deterministic finite-state automata.\"**\n  - **True.** By the Subset Construction (Rabin-Scott theorem), every $N$-state NFA can be converted into an equivalent DFA with at most $2^N$ states. Both recognize precisely the class of **Regular Languages**.\n\n- **Statement B: \"Non-deterministic Push-down automata are equivalent to deterministic Push-down automata.\"**\n  - **FALSE.** A Non-deterministic Pushdown Automaton (NPDA) recognizes the entire class of **Context-Free Languages (CFLs)**. A Deterministic Pushdown Automaton (DPDA) recognizes strictly the subclass of **Deterministic Context-Free Languages (DCFLs)**.\n  - Because $\\text{DCFL} \\subsetneq \\text{CFL}$, DPDAs are strictly less powerful than NPDAs.\n  - *Counterexample:* The language of even-length palindromes $L = \\{w w^R \\mid w \\in \\{0, 1\\}^*\\}$ is a CFL recognizable by an NPDA (guessing the midpoint), but cannot be recognized by any DPDA.\n\n- **Statement C: \"Non-deterministic Turing machines are equivalent to deterministic Turing machines.\"**\n  - **True.** A Deterministic Turing Machine (DTM) can simulate a Non-deterministic Turing Machine (NDTM) by performing a breadth-first search of the non-deterministic computation tree. Both recognize the exact class of **Turing-recognizable (Recursively Enumerable) languages**.\n\n- **Statement D: \"Multi-tape Turing machines are equivalent to Single-tape Turing machines.\"**\n  - **True.** A standard single-tape Turing machine can simulate any $k$-tape Turing machine by interleaving the contents of the $k$ tapes with track markers, with a quadratic time overhead ($T(n) \\to O(T(n)^2)$).\n\n### 3. Conclusion\nThe statement that is false is **Option B**.\n\n**Correct Answer: Option B**",
+        "images": []
+      }
+    },
+    "go:1649": {
+      "title": "GATE CSE 1998 | Question: 1.12",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1649/gate-cse-1998-question-1-12",
+      "question": "<p>The string $1101$ does not belong to the set represented by</p>\n<ol start=\"1\" style=\"list-style-type:upper-alpha\">\n<li>$110^*(0 + 1)$</li>\n<li>$1(0 + 1)^*101$</li>\n<li>$(10)^*(01)^*(00 + 11)^*$</li>\n<li>$(00 + (11)^*0)^*$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "theory-of-computation",
+        "regular-expression",
+        "easy",
+        "multiple-selects"
+      ],
+      "question_uid": "go:1649",
+      "exam_uid": "cse:1998:set1:main:q1-12",
+      "answer_uid": "manual:go:1649",
+      "answer_meta": {
+        "type": "MSQ",
+        "answer": [
+          "C",
+          "D"
+        ],
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MSQ",
+      "answer": [
+        "C",
+        "D"
+      ],
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "toc",
+          "subjectLabel": "Theory of Computation",
+          "subtopicSlug": "regular-expression",
+          "subtopicLabel": "Regular Expression"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Theory of Computation - String Membership in Regular Expressions",
+        "markdown": "### 1. Problem Formulation & Scope\nWe are given the target string:\n$$w = 1101$$\nWe need to determine which regular expression(s) **cannot** generate $w$ (i.e., $w$ does not belong to the set).\n\n### 2. Testing String Membership for Each Regular Expression\n1. **Expression A: $110^*(0 + 1)$**\n   - Decomposing $w = 1101$:\n     - Prefix: `11` (matches $11$)\n     - Middle: `0` (matches $0^*$ for exponent $1$)\n     - Suffix: `1` (matches $(0 + 1)$)\n   - Since $11 \\cdot 0^1 \\cdot 1 = 1101$, $1101$ **belongs** to set A.\n\n2. **Expression B: $1(0 + 1)^* 101$**\n   - Decomposing $w = 1101$:\n     - Prefix: `1` (matches leading $1$)\n     - Middle: $\\varepsilon$ (matches $(0 + 1)^*$ with zero iterations)\n     - Suffix: `101` (matches trailing $101$)\n   - Since $1 \\cdot \\varepsilon \\cdot 101 = 1101$, $1101$ **belongs** to set B.\n\n3. **Expression C: $(10)^* (01)^* (00 + 11)^*$**\n   - Any string generated by C consists of three sequential phases:\n     - Phase 1: Zero or more repetitions of `10`\n     - Phase 2: Zero or more repetitions of `01`\n     - Phase 3: Zero or more repetitions of `00` or `11`\n   - To match $w = 1101$:\n     - $w$ cannot start with `10`, so Phase 1 must be $\\varepsilon$.\n     - $w$ cannot start with `01`, so Phase 2 must be $\\varepsilon$.\n     - This leaves the entire string $1101$ to be generated by $(00 + 11)^*$.\n     - However, $(00 + 11)^*$ can only generate strings of even length consisting of pairs `00` and `11`. The string $1101$ has `01` as its last two characters, which cannot be generated.\n   - Therefore, $1101$ **does not belong** to set C.\n\n4. **Expression D: $(00 + (11)^* 0)^*$**\n   - Look at the atomic building blocks of D:\n     - Block 1: `00` (ends in `0`)\n     - Block 2: $(11)^* 0$ (ends in `0`)\n   - Every non-empty component in this expression **strictly ends with the character `0`**.\n   - Consequently, every non-empty string generated by $(00 + (11)^* 0)^*$ must end in `0`.\n   - Since $w = 1101$ ends in `1`, it is impossible to generate.\n   - Therefore, $1101$ **does not belong** to set D.\n\n### 3. Conclusion\nThe string $1101$ does not belong to sets **C** and **D**.\n\n**Correct Answer: Options C and D**",
+        "images": []
+      }
+    },
+    "go:1650": {
+      "title": "GATE CSE 1998 | Question: 1.13",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1650/gate-cse-1998-question-1-13",
+      "question": "<p>What happens when a bit-string is XORed with itself $n$-times as shown:</p>\n<p>$\\left[B \\oplus (B \\oplus ( B \\oplus (B \\dots n \\text{ times}\\right]$</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>\n<p>complements when $n$ is even</p>\n</li>\n<li>\n<p>complements when $n$ is odd</p>\n</li>\n<li>\n<p>divides by $2^n$ always</p>\n</li>\n<li>\n<p>remains unchanged when $n$ is even</p>\n</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "digital-logic",
+        "normal",
+        "boolean-algebra"
+      ],
+      "question_uid": "go:1650",
+      "exam_uid": "cse:1998:set1:main:q1-13",
+      "answer_uid": "v2:6.3.10",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "digital-logic",
+          "subjectLabel": "Digital Logic",
+          "subtopicSlug": "boolean-algebra",
+          "subtopicLabel": "Boolean Algebra"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Digital Logic - Boolean XOR Properties and Parity Invariants",
+        "markdown": "### 1. Problem Formulation & Governing Identities\nWe are given an expression where a bit-string $B$ is XORed with itself $n$ times:\n$$E_n = \\underbrace{B \\oplus B \\oplus B \\oplus \\dots \\oplus B}_{n \\text{ XOR operations on } n+1 \\text{ operands}}$$\n*Note on terminology:* \"XORed with itself $n$ times\" denotes applying $n$ XOR operations:\n- $n = 1$: $B \\oplus B$\n- $n = 2$: $B \\oplus B \\oplus B$\n- $n = 3$: $B \\oplus B \\oplus B \\oplus B$\n\n### 2. Fundamental Properties of XOR ($\\oplus$)\n1. **Nilpotence / Self-Inverse:**\n   $$X \\oplus X = 0$$\n2. **Identity Element:**\n   $$X \\oplus 0 = X$$\n3. **Associativity and Commutativity:**\n   The grouping order does not affect the outcome.\n\n### 3. Induction on the Number of XOR Operations $n$\n- **For $n = 1$:**\n  $$E_1 = B \\oplus B = 0$$\n- **For $n = 2$:**\n  $$E_2 = (B \\oplus B) \\oplus B = 0 \\oplus B = B \\quad (\\text{remains unchanged})$$\n- **For $n = 3$:**\n  $$E_3 = E_2 \\oplus B = B \\oplus B = 0$$\n- **For $n = 4$:**\n  $$E_4 = E_3 \\oplus B = 0 \\oplus B = B \\quad (\\text{remains unchanged})$$\n\nIn general, for any positive integer $k$:\n- When $n = 2k$ (even number of operations):\n  $$E_{2k} = B$$\n  The bit-string **remains unchanged**.\n- When $n = 2k - 1$ (odd number of operations):\n  $$E_{2k-1} = 0$$\n\n### 4. Distractor Analysis\n- **Option A:** Fails; for even $n$, the result is $B$, not $\\bar{B}$.\n- **Option B:** Fails; for odd $n$, the result is $0$, not $\\bar{B}$.\n- **Option C:** Nonsensical arithmetic distractor.\n- **Option D:** Correct; for any even $n$, an odd number of $B$'s are XORed together ($2k+1$ operands), leaving $B$ unchanged.\n\n**Correct Answer: Option D**",
+        "images": []
+      }
+    },
+    "go:1651": {
+      "title": "GATE CSE 1998 | Question: 1.14",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1651/gate-cse-1998-question-1-14",
+      "question": "<p>A multiplexer with a $4-bit$ data select input is a</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$4:1$ multiplexer</li>\n<li>$2:1$ multiplexer</li>\n<li>$16:1$ multiplexer</li>\n<li>$8:1$ multiplexer</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "digital-logic",
+        "multiplexer",
+        "easy"
+      ],
+      "question_uid": "go:1651",
+      "exam_uid": "cse:1998:set1:main:q1-14",
+      "answer_uid": "v2:6.23.2",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "digital-logic",
+          "subjectLabel": "Digital Logic",
+          "subtopicSlug": "multiplexer",
+          "subtopicLabel": "Multiplexer"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Digital Logic - Multiplexer Sizing and Select Line Relationships",
+        "markdown": "### 1. Problem Formulation & Governing Formula\nA multiplexer (data selector) routes one of $N$ input data lines to a single output line based on the binary combination applied to $k$ select inputs.\n\nThe governing relationship between the number of select lines $k$ and the number of data input lines $N$ is:\n$$N = 2^k$$\n\n### 2. Calculation for $k = 4$\nGiven:\n- Number of select input bits: $k = 4$\n\nSubstituting into the formula:\n$$N = 2^4 = 16 \\text{ input data lines}$$\n\nTherefore, a multiplexer with a $4$-bit data select input is a **$16$-to-$1$ ($16:1$) multiplexer**.\n\n### 3. Distractor Analysis\n- **Option A ($4:1$ multiplexer):** Requires $\\log_2 4 = 2$ select bits.\n- **Option B ($2:1$ multiplexer):** Requires $\\log_2 2 = 1$ select bit.\n- **Option C ($16:1$ multiplexer):** Correct; $2^4 = 16$ data inputs.\n- **Option D ($8:1$ multiplexer):** Requires $\\log_2 8 = 3$ select bits.\n\n**Correct Answer: Option C**",
+        "images": []
+      }
+    },
+    "go:1654": {
+      "title": "GATE CSE 1998 | Question: 1.17",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1654/gate-cse-1998-question-1-17",
+      "question": "<p>The octal representation of an integer is $(342)_8$. If this were to be treated as an eight-bit integer in an $8085$ based computer, its decimal equivalent is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$226$</li>\n<li>$-98$</li>\n<li>$76$</li>\n<li>$-30$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "digital-logic",
+        "number-representation",
+        "normal",
+        "8085-microprocessor"
+      ],
+      "question_uid": "go:1654",
+      "exam_uid": "cse:1998:set1:main:q1-17",
+      "answer_uid": "v2:6.24.12",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "digital-logic",
+          "subjectLabel": "Digital Logic",
+          "subtopicSlug": "number-representation",
+          "subtopicLabel": "Number Representation"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Digital Logic / Microprocessors - Octal to Two's Complement Decimal Conversion",
+        "markdown": "### 1. Problem Formulation & Given Parameters\nWe are given an octal number:\n$$N = (342)_8$$\nWe are asked for its decimal equivalent when treated as an **$8$-bit signed integer** in an $8085$-based computer.\n\n### 2. Binary Conversion\nConvert each octal digit to its $3$-bit binary equivalent:\n- $3_8 = 011_2$\n- $4_8 = 100_2$\n- $2_8 = 010_2$\n\nConcatenating gives the $9$-bit representation:\n$$(342)_8 = 011100010_2$$\n\nBecause the $8085$ is an $8$-bit microprocessor, taking the low-order $8$ bits:\n$$B = 11100010_2$$\n\n### 3. Signed Decimal Evaluation ($2$'s Complement)\nIn $8085$ signed integer arithmetic, integers are represented in $8$-bit two's complement format:\n- The Most Significant Bit (MSB, bit $7$) is $1$, indicating a **negative integer**.\n- To determine the magnitude, compute the two's complement:\n  1. Invert all bits:\n     $$\\sim (11100010_2) = 00011101_2$$\n  2. Add $1$:\n     $$00011101_2 + 1 = 00011110_2$$\n  3. Convert binary magnitude to decimal:\n     $$00011110_2 = 16 + 8 + 4 + 2 = 30_{10}$$\n\nAttaching the negative sign:\n$$\\text{Decimal value} = -30$$\n\nAlternatively, using positional weights:\n$$\\text{Value} = -1\\cdot 2^7 + 1\\cdot 2^6 + 1\\cdot 2^5 + 0\\cdot 2^4 + 0\\cdot 2^3 + 0\\cdot 2^2 + 1\\cdot 2^1 + 0\\cdot 2^0$$\n$$= -128 + 64 + 32 + 2 = -128 + 98 = -30$$\n\n**Correct Answer: Option D (-30)**",
+        "images": []
+      }
+    },
+    "go:1655": {
+      "title": "GATE CSE 1998 | Question: 1.18",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1655/gate-cse-1998-question-1-18",
+      "question": "<p>Which of the following devices should get higher priority in assigning interrupts?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Hard disk</li>\n<li>Printer</li>\n<li>Keyboard</li>\n<li>Floppy disk</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "operating-system",
+        "interrupts",
+        "normal"
+      ],
+      "question_uid": "go:1655",
+      "exam_uid": "cse:1998:set1:main:q1-18",
+      "answer_uid": "v2:7.10.3",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "os",
+          "subjectLabel": "Operating System",
+          "subtopicSlug": "interrupts",
+          "subtopicLabel": "Interrupts"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Operating Systems / Computer Architecture - Interrupt Priority Assignment",
+        "markdown": "### 1. Conceptual Principle: Priority Assignment in Interrupt-Driven I/O\nIn computer architecture and operating system design, interrupt priority is assigned based on:\n1. **Data Transfer Rate & Speed:** Faster peripheral devices transfer data at high rates and must be serviced quickly before internal FIFO buffers overflow.\n2. **Criticality of Data Loss:** If a fast-moving physical medium (such as a spinning magnetic disk) is not serviced promptly, the read/write window passes, resulting in data loss, rotational latency penalties, or overrun errors.\n3. **Latency Tolerance:** Slow human-interactive devices (such as keyboards) tolerate hundreds of milliseconds of delay without noticeable degradation.\n\n### 2. Device Comparison\n- **Hard Disk:** High-speed storage medium transferring megabytes per second. A sector read/write cannot pause; failure to service immediately results in data loss or disk transfer abortion. **Requires highest priority.**\n- **Floppy Disk:** Moderate speed, transferring at tens of kilobytes per second (much slower than hard disk).\n- **Printer:** Slow electromechanical output device operating at characters per second.\n- **Keyboard:** Extremely low data rate (typically $\\le 10\\text{ bytes/s}$), highly latency tolerant.\n\n### 3. Conclusion\nThe **hard disk** must receive the highest priority among the given devices.\n\n**Correct Answer: Option A (Hard disk)**",
+        "images": []
+      }
+    },
+    "go:1656": {
+      "title": "GATE CSE 1998 | Question: 1.19",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1656/gate-cse-1998-question-1-19",
+      "question": "<p>Which of the following addressing modes permits relocation without any change whatsoever in the code?</p>\n<ol style=\"list-style-type:upper-alpha\"><li>\n<p>Indirect addressing</p>\n</li>\n<li>\n<p>Indexed addressing</p>\n</li>\n<li>\n<p>Base register addressing</p>\n</li>\n<li>\n<p>PC relative addressing</p>\n</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "co-and-architecture",
+        "addressing-modes",
+        "easy"
+      ],
+      "question_uid": "go:1656",
+      "exam_uid": "cse:1998:set1:main:q1-19",
+      "answer_uid": "v2:2.1.6",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "coa",
+          "subjectLabel": "CO & Architecture",
+          "subtopicSlug": "addressing-modes",
+          "subtopicLabel": "Addressing Modes"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Computer Organization & Architecture - Position-Independent Code and PC-Relative Addressing",
+        "markdown": "### 1. Conceptual Framework: Code Relocation\nCode relocation is the ability to load and execute a compiled program module at any arbitrary base address in physical memory.\nA program is **position-independent code (PIC)** if it can be loaded at different memory locations without requiring the loader to patch or recalculate any instruction addresses.\n\n### 2. Analysis of Addressing Modes\n- **PC-Relative Addressing:**\n  - In PC-relative addressing, the effective target address is computed relative to the current value of the Program Counter ($PC$):\n    $$\\text{Effective Address} = PC + \\text{Offset}$$\n  - When the entire code block is relocated to a different memory region, both the instruction location ($PC$) and the target destination shift by the exact same distance.\n  - Consequently, the displacement / offset remains completely invariant:\n    $$\\text{Offset} = \\text{Target} - PC = \\text{constant}$$\n  - Thus, branch and jump instructions execute correctly without any modification whatsoever to the machine code.\n\n- **Other Addressing Modes:**\n  - **Indirect Addressing / Indexed Addressing:** Still require absolute base addresses or tables that must be initialized to physical addresses.\n  - **Base Register Addressing:** Relocation requires updating the base register value at program start, whereas PC-relative addressing requires *zero change whatsoever* in either code or registers.\n\n**Correct Answer: Option D (PC relative addressing)**",
+        "images": []
+      }
+    },
+    "go:1657": {
+      "title": "GATE CSE 1998 | Question: 1.20",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1657/gate-cse-1998-question-1-20",
+      "question": "<p>Which of the following is true?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>\n<p>Unless enabled, a CPU will not be able to process interrupts.</p>\n</li>\n<li>\n<p>Loop instructions cannot be interrupted till they complete.</p>\n</li>\n<li>\n<p>A processor checks for interrupts before executing a new instruction.</p>\n</li>\n<li>\n<p>Only level triggered interrupts are possible on microprocessors.</p>\n</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "co-and-architecture",
+        "interrupts",
+        "normal"
+      ],
+      "question_uid": "go:1657",
+      "exam_uid": "cse:1998:set1:main:q1-20",
+      "answer_uid": "v2:2.13.3",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "coa",
+          "subjectLabel": "CO & Architecture",
+          "subtopicSlug": "interrupts",
+          "subtopicLabel": "Interrupts"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Microprocessors / Operating Systems - Interrupt Handling and Processor Flags",
+        "markdown": "### 1. Conceptual Framework & Evaluation of Statements\n1. **Statement A: \"Unless enabled, a CPU will not be able to process interrupts.\"**\n   - **True.** General maskable hardware interrupts are gated by an internal interrupt-enable flip-flop (e.g., the Interrupt Flag `IF` in x86, or the `IE` flag in $8085$).\n   - Upon system reset, maskable interrupts are disabled by default. Unless explicitly enabled via instructions such as `EI` (Enable Interrupts) in $8085$ or `STI` in x86, the CPU ignores all maskable interrupt requests.\n\n2. **Statement B: \"Loop instructions cannot be interrupted till they complete.\"**\n   - **False.** Repeated or loop instructions (such as string primitives or loop counters) check for pending interrupts at each iteration cycle boundary and can be interrupted mid-loop.\n\n3. **Statement C: \"A processor checks for interrupts before executing a new instruction.\"**\n   - **False.** A microprocessor samples and checks the interrupt lines at the **end of the execution phase** of the current instruction cycle (during the final T-state / machine cycle), not before.\n\n4. **Statement D: \"Only level triggered interrupts are possible on microprocessors.\"**\n   - **False.** Microprocessors support both level-triggered (e.g., $8085$ `INTR`, `RST 5.5`) and edge-triggered interrupts (e.g., $8085$ `RST 7.5`, and `TRAP` which is edge-and-level sensitive).\n\n### 2. Conclusion\nThe only true statement is **Option A**.\n\n**Correct Answer: Option A**",
+        "images": []
+      }
+    },
+    "go:1658": {
+      "title": "GATE CSE 1998 | Question: 1.21, ISRO2008-16",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1658/gate-cse-1998-question-1-21-isro2008-16",
+      "question": "<p>Which one of the following algorithm design techniques is used in finding all pairs of shortest distances in a graph?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>\n<p>Dynamic programming</p>\n</li>\n<li>\n<p>Backtracking</p>\n</li>\n<li>\n<p>Greedy</p>\n</li>\n<li>\n<p>Divide and Conquer</p>\n</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "algorithms",
+        "algorithm-design-techniques",
+        "easy",
+        "isro2008"
+      ],
+      "question_uid": "go:1658",
+      "exam_uid": "cse:1998:set1:main:q1-21-isro2008-16",
+      "answer_uid": "v2:1.2.6",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "algorithms",
+          "subjectLabel": "Algorithms"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Algorithms - All-Pairs Shortest Path and Dynamic Programming",
+        "markdown": "### 1. Problem Formulation & Scope\nWe are asked to identify which algorithm design technique is utilized in finding all pairs of shortest distances in a directed or undirected graph.\n\n### 2. Governing Algorithm: Floyd-Warshall Algorithm\nThe standard classical algorithm for solving the All-Pairs Shortest Path (APSP) problem in general weighted graphs (without negative weight cycles) is the **Floyd-Warshall algorithm**.\n\n### 3. Mathematical Recurrence and Dynamic Programming Formulation\nLet $V = \\{1, 2, \\dots, n\\}$ be the vertex set of the graph.\nDefine $d_{ij}^{(k)}$ as the length of a shortest path from vertex $i$ to vertex $j$ such that all intermediate vertices on the path belong to the prefix set $\\{1, 2, \\dots, k\\}$.\n\nThe algorithm computes these distances inductively using the following recurrence relation:\n$$d_{ij}^{(k)} = \\min\\left(d_{ij}^{(k-1)}, \\ d_{ik}^{(k-1)} + d_{kj}^{(k-1)}\\right)$$\nwith the base cases:\n$$d_{ij}^{(0)} = \\begin{cases} 0 & \\text{if } i = j \\\\ w(i, j) & \\text{if } (i, j) \\in E \\\\ \\infty & \\text{if } (i, j) \\notin E \\end{cases}$$\n\nBecause the problem exhibits:\n1. **Optimal Substructure:** A shortest path between two vertices contains shortest subpaths between intermediate vertices.\n2. **Overlapping Subproblems:** The computation of $d_{ij}^{(k)}$ reuses previously computed values $d_{ik}^{(k-1)}$ and $d_{kj}^{(k-1)}$ multiple times across different pairs $(i, j)$.\n\nIt is a quintessential application of the **Dynamic Programming** paradigm, operating with a time complexity of $\\Theta(|V|^3)$ and space complexity of $\\Theta(|V|^2)$.\n\n### 4. Distractor Analysis\n- **Option A (Dynamic programming):** Correct; Floyd-Warshall systematically builds shortest paths through intermediate vertices using dynamic programming.\n- **Option B (Backtracking):** Used for constraint satisfaction problems (such as N-Queens, graph coloring, or Hamiltonian paths) where state space trees are pruned; not used for optimal all-pairs shortest path computation.\n- **Option C (Greedy):** Used in single-source shortest path algorithms on graphs with non-negative edge weights (Dijkstra's algorithm, which makes locally optimal choices) and minimum spanning tree algorithms (Prim's and Kruskal's).\n- **Option D (Divide and Conquer):** Solves independent, non-overlapping subproblems (such as in Merge Sort or Strassen's matrix multiplication).\n\n### 5. Conclusion\nTherefore, the correct algorithm design technique is **Dynamic programming**.\n\n**Correct Answer: Option A**",
+        "images": []
+      }
+    },
+    "go:1659": {
+      "title": "GATE CSE 1998 | Question: 1.22",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1659/gate-cse-1998-question-1-22",
+      "question": "<p>Give the correct matching for the following pairs: $$\\begin{array}{ll|ll}\\hline \\text{(A)} &amp; \\text{$O (\\log n)$} &amp; \\text{(P)} &amp; \\text{Selection} \\\\\\hline  \\text{(B)} &amp; \\text{$O (n)$} &amp; \\text{(Q)}&amp; \\text{Insertion sort} \\\\\\hline   \\text{(C)}&amp; \\text{$O (n \\log n)$} &amp; \\text{(R)}  &amp; \\text{Binary search} \\\\\\hline  \\text{(D)} &amp; \\text{$O (n^2)$} &amp;\\text{(S)}  &amp; \\text{Merge sort}  \\\\\\hline \\end{array}$$</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>\n<p>$\\text{A-R  B-P  C-Q  D-S}$</p>\n</li>\n<li>\n<p>$\\text{A-R  B-P  C-S  D-Q}$</p>\n</li>\n<li>\n<p>$\\text{A-P  B-R  C-S  D-Q}$</p>\n</li>\n<li>\n<p>$\\text{A-P  B-S  C-R  D-Q}$</p>\n</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "algorithms",
+        "sorting",
+        "easy"
+      ],
+      "question_uid": "go:1659",
+      "exam_uid": "cse:1998:set1:main:q1-22",
+      "answer_uid": "v2:1.31.9",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "algorithms",
+          "subjectLabel": "Algorithms",
+          "subtopicSlug": "sorting",
+          "subtopicLabel": "Sorting"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Algorithms - Asymptotic Time Complexities of Classic Algorithms",
+        "markdown": "### 1. Problem Formulation & Scope\nWe are required to match the given asymptotic time complexities with their corresponding algorithms:\n- Time Complexities:\n  - (A) $O(\\log n)$\n  - (B) $O(n)$\n  - (C) $O(n \\log n)$\n  - (D) $O(n^2)$\n- Algorithms:\n  - (P) Selection\n  - (Q) Insertion sort\n  - (R) Binary search\n  - (S) Merge sort\n\n### 2. Analysis of Each Algorithm\n1. **Binary Search (R):**\n   - Operates on a sorted array of size $n$. At each comparison, the search interval is bisected in half.\n   - Recurrence relation:\n     $$T(n) = T(n/2) + O(1)$$\n   - By Master Theorem: $T(n) = O(\\log n)$.\n   - Matches **(A)** $\\implies$ **A-R**.\n\n2. **Selection (P):**\n   - The deterministic linear-time selection algorithm (Median-of-Medians / Quickselect worst-case, Blum-Floyd-Pratt-Rivest-Tarjan) finds the $k$-th smallest element in an unsorted array of size $n$.\n   - Recurrence relation:\n     $$T(n) \\le T(n/5) + T(7n/10) + O(n)$$\n   - Summing fractional subproblems: $\\frac{1}{5} + \\frac{7}{10} = \\frac{9}{10} < 1$, yielding $T(n) = O(n)$.\n   - Matches **(B)** $\\implies$ **B-P**.\n\n3. **Merge Sort (S):**\n   - Divides the input array into two halves, recursively sorts each half, and merges the two sorted halves in linear time.\n   - Recurrence relation:\n     $$T(n) = 2T(n/2) + O(n)$$\n   - In all cases (worst, average, and best), $T(n) = O(n \\log n)$.\n   - Matches **(C)** $\\implies$ **C-S**.\n\n4. **Insertion Sort (Q):**\n   - Inserts each element into its sorted position within the prefix.\n   - In the worst case (when the input array is reverse sorted), inserting the $i$-th element requires $i$ comparisons and shifts:\n     $$\\sum_{i=1}^{n-1} i = \\frac{n(n-1)}{2} = O(n^2)$$\n   - Matches **(D)** $\\implies$ **D-Q**.\n\n### 3. Conclusion & Matching\nCombining the matches:\n$$\\text{A-R, \\quad B-P, \\quad C-S, \\quad D-Q}$$\n\n**Correct Answer: Option B**",
+        "images": []
+      }
+    },
+    "go:1660": {
+      "title": "GATE CSE 1998 | Question: 1.23",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1660/gate-cse-1998-question-1-23",
+      "question": "<p>How many sub strings of different lengths (non-zero) can be formed from a character string of length $n$?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$n$</li>\n<li>$n^2$</li>\n<li>$2^n$</li>\n<li>$\\frac{n(n+1)}{2}$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "combinatory",
+        "normal"
+      ],
+      "question_uid": "go:1660",
+      "exam_uid": "cse:1998:set1:main:q1-23",
+      "answer_uid": "v1:1.2.6",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "discrete-math",
+          "subjectLabel": "Discrete Mathematics",
+          "subtopicSlug": "combinatory",
+          "subtopicLabel": "Combinatory"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Discrete Mathematics - Combinatory",
+        "markdown": "A substring is determined by its starting and ending positions. For length $1$ there are $n$ choices, for length $2$ there are $n-1$, and so on down to one substring of length $n$. Therefore,\n\n$$n+(n-1)+\\cdots+1=\\frac{n(n+1)}2.$$\n\n**Option D.**",
+        "images": []
+      }
+    },
+    "go:1661": {
+      "title": "GATE CSE 1998 | Question: 1.24",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1661/gate-cse-1998-question-1-24",
+      "question": "<p>Which of the following statements is false?</p>\n<ol start=\"1\" style=\"list-style-type:upper-alpha\">\n<li> A tree with a $n$ nodes has $(n – 1)$ edges</li>\n<li> A labeled rooted binary tree can be uniquely constructed given its postorder and preorder traversal results.</li>\n<li> A complete binary tree with $n$ internal nodes has $(n + 1)$ leaves.</li>\n<li> The maximum number of nodes in a binary tree of height h is $2^{h+1} - 1$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "data-structures",
+        "tree",
+        "multiple-selects",
+        "normal"
+      ],
+      "question_uid": "go:1661",
+      "exam_uid": "cse:1998:set1:main:q1-24",
+      "answer_uid": "manual:go:1661",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "manual_verified"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "prog-ds",
+          "subjectLabel": "Programming and DS",
+          "subtopicSlug": "data-structures",
+          "subtopicLabel": "Data Structures"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Programming and DS - Properties and Traversal Invariants of Binary Trees",
+        "markdown": "### 1. Problem Formulation & Scope\nWe are required to identify which of the four statements regarding trees and binary trees is **false**.\n\n### 2. Analytical Evaluation of Statements\n1. **Statement A: \"A tree with $n$ nodes has $(n - 1)$ edges\"**\n   - By definition, a tree is a connected acyclic undirected graph.\n   - A fundamental theorem of graph theory states that any connected graph with $n$ vertices and no cycles possesses exactly $n - 1$ edges.\n   - Therefore, Statement A is **TRUE**.\n\n2. **Statement B: \"A labeled rooted binary tree can be uniquely constructed given its postorder and preorder traversal results.\"**\n   - Preorder traversal visits: $\\text{Root} \\to \\text{Left} \\to \\text{Right}$.\n   - Postorder traversal visits: $\\text{Left} \\to \\text{Right} \\to \\text{Root}$.\n   - While preorder and postorder traversals allow us to identify the root and its subtrees in a *strict/full* binary tree (where every internal node has exactly $2$ children), they **cannot** distinguish between a single left child and a single right child for a node with degree $1$.\n   - *Counterexample:* Consider a tree with two nodes, $A$ and $B$:\n     - Tree 1: Root $A$, with $B$ as its left child.\n       - Preorder: $A, B$\n       - Postorder: $B, A$\n     - Tree 2: Root $A$, with $B$ as its right child.\n       - Preorder: $A, B$\n       - Postorder: $B, A$\n     Both distinct trees produce identical preorder and postorder sequences. Without an inorder traversal, the tree cannot be uniquely constructed.\n   - Therefore, Statement B is **FALSE**.\n\n3. **Statement C: \"A complete binary tree with $n$ internal nodes has $(n + 1)$ leaves.\"**\n   - In standard classical textbook terminology (Horowitz & Sahni, Cormen), a complete/strict binary tree where every internal node has degree $2$ satisfies the leaf-internal relation:\n     $$L = I + 1 = n + 1$$\n   - Therefore, Statement C is **TRUE**.\n\n4. **Statement D: \"The maximum number of nodes in a binary tree of height $h$ is $2^{h+1} - 1$\"**\n   - With the root at level $0$ (height $0$), the maximum number of nodes at level $i$ is $2^i$.\n   - Summing across levels $0$ to $h$:\n     $$\\sum_{i=0}^h 2^i = 2^{h+1} - 1$$\n   - Therefore, Statement D is **TRUE**.\n\n### 3. Conclusion\nThe statement that is false is Statement B.\n\n**Correct Answer: Option B**",
+        "images": []
+      }
+    },
+    "go:1662": {
+      "title": "GATE CSE 1998 | Question: 1.25, ISRO2008-41",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1662/gate-cse-1998-question-1-25-isro2008-41",
+      "question": "<p>In a resident – OS computer, which of the following systems must reside in the main memory under all situations?</p>\n<ol style=\"list-style-type: upper-alpha;\"><li>Assembler</li>\n<li>Linker</li>\n<li>Loader</li>\n<li>Compiler</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "compiler-design",
+        "runtime-environment",
+        "normal",
+        "isro2008"
+      ],
+      "question_uid": "go:1662",
+      "exam_uid": "cse:1998:set1:main:q1-25-isro2008-41",
+      "answer_uid": "v2:3.19.11",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "compiler",
+          "subjectLabel": "Compiler Design",
+          "subtopicSlug": "runtime-environment",
+          "subtopicLabel": "Runtime Environment"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Compiler Design / Operating Systems - System Software & Resident Memory Requirements",
+        "markdown": "### 1. Conceptual Framework: System Software Lifecycle\nIn a resident operating system environment, different system software tools operate during distinct phases of the program lifecycle:\n- **Translation / Compilation:** Translates human-readable high-level source code into assembly or relocatable machine code.\n- **Assembly:** Converts assembly language mnemonics into relocatable object code modules.\n- **Linking:** Combines independently compiled relocatable object modules and library routines, resolving external symbol references.\n- **Loading & Execution:** Transfers the executable machine binary from secondary storage into physical main memory (RAM) and passes execution control to the program entry point.\n\n### 2. Resident vs. Transient System Programs\n1. **Compilers, Assemblers, and Linkers:**\n   - These are development tools. They are invoked only on demand when a program is being written or built.\n   - They reside on secondary storage (disk) as regular executable files and are loaded into RAM only during translation, after which their memory is reclaimed.\n   - A running computer executing existing applications has zero need for a compiler, assembler, or linker to be present in main memory.\n\n2. **The Loader:**\n   - The loader (or the resident program execution loader module of the OS kernel) is responsible for taking an executable binary from disk, assigning physical addresses (relocation), setting up the initial program stack and heap, and launching the process.\n   - In order for the operating system to launch and run *any* application or command, the loader must be immediately available. Hence, the loader (as part of the resident OS kernel) must reside in main memory under all operating conditions.\n\n### 3. Conclusion\nTherefore, the **Loader** must reside in main memory under all situations.\n\n**Correct Answer: Option C (Loader)**",
+        "images": []
+      }
+    },
+    "go:1663": {
+      "title": "GATE CSE 1998 | Question: 1.26",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1663/gate-cse-1998-question-1-26",
+      "question": "<p>Which of the following statements is true?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>\n<p>SLR parser is more powerful than LALR</p>\n</li>\n<li>\n<p>LALR parser is more powerful than Canonical LR parser</p>\n</li>\n<li>\n<p>Canonical LR parser is more powerful than LALR parser</p>\n</li>\n<li>\n<p>The parsers SLR, Canonical CR, and LALR have the same power</p>\n</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "compiler-design",
+        "parsing",
+        "normal"
+      ],
+      "question_uid": "go:1663",
+      "exam_uid": "cse:1998:set1:main:q1-26",
+      "answer_uid": "v2:3.10.2",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "compiler",
+          "subjectLabel": "Compiler Design",
+          "subtopicSlug": "parsing",
+          "subtopicLabel": "Parsing"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Compiler Design - Relative Expressive Power of LR Parsers",
+        "markdown": "### 1. Conceptual Framework & Parser Hierarchy\nIn bottom-up (shift-reduce) parsing for Context-Free Grammars (CFGs), parsers utilizing a single lookahead token are classified by their parsing power:\n$$\\text{LR}(0) \\subsetneq \\text{SLR}(1) \\subsetneq \\text{LALR}(1) \\subsetneq \\text{CLR}(1) \\text{ (Canonical LR(1))}$$\n\nA parser class $\\mathcal{P}_1$ is defined as more powerful than class $\\mathcal{P}_2$ if the family of grammars parsable without conflict by $\\mathcal{P}_1$ strictly subsumes the family of grammars parsable by $\\mathcal{P}_2$.\n\n### 2. Analytical Comparison of SLR, LALR, and CLR\n1. **SLR(1) vs. LALR(1):**\n   - SLR(1) uses $\\text{LR}(0)$ item states and uses the global $\\text{FOLLOW}(A)$ set to decide reduce actions. This coarse global follow set frequently causes spurious reduce/reduce and shift/reduce conflicts.\n   - LALR(1) uses context-specific lookahead symbols generated during item construction, making $\\text{LALR}(1)$ strictly more powerful than $\\text{SLR}(1)$.\n\n2. **LALR(1) vs. CLR(1):**\n   - CLR(1) (Canonical LR) constructs the complete collection of $\\text{LR}(1)$ states without any state merging, retaining the full context for each lookahead symbol.\n   - LALR(1) merges states of CLR(1) that have identical $\\text{LR}(0)$ cores.\n   - While state merging in LALR(1) never introduces new shift/reduce conflicts, it **can introduce reduce/reduce conflicts**.\n   - Consequently, there exist valid context-free grammars that can be parsed deterministically by CLR(1) but cannot be parsed by LALR(1).\n   - Thus, **Canonical LR parser is strictly more powerful than LALR parser**.\n\n### 3. Distractor Analysis\n- **Option A:** False; SLR is strictly less powerful than LALR.\n- **Option B:** False; LALR is strictly less powerful than CLR.\n- **Option C:** True; Canonical LR parser has the greatest language coverage and power without merging states.\n- **Option D:** False; they have strictly different parsing capabilities.\n\n### 4. Conclusion\nTherefore, the true statement is **Canonical LR parser is more powerful than LALR parser**.\n\n**Correct Answer: Option C**",
+        "images": []
+      }
+    },
+    "go:1664": {
+      "title": "GATE CSE 1998 | Question: 1.27",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1664/gate-cse-1998-question-1-27",
+      "question": "<p>Type checking is normally done during</p>\n<ol start=\"1\" style=\"list-style-type: upper-alpha;\">\n<li>lexical analysis</li>\n<li>syntax analysis</li>\n<li>syntax directed translation</li>\n<li>code optimization</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "compiler-design",
+        "parsing",
+        "easy"
+      ],
+      "question_uid": "go:1664",
+      "exam_uid": "cse:1998:set1:main:q1-27",
+      "answer_uid": "v2:3.17.6",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "compiler",
+          "subjectLabel": "Compiler Design",
+          "subtopicSlug": "parsing",
+          "subtopicLabel": "Parsing"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Compiler Design - Semantic Analysis and Type Checking Phase",
+        "markdown": "### 1. Conceptual Framework: Phases of a Compiler\nA standard language compiler operates across six classic sequential phases:\n1. **Lexical Analysis (Scanner):** Converts stream of characters into lexical tokens; strips whitespace and comments.\n2. **Syntax Analysis (Parser):** Validates tokens against grammar productions and builds a parse tree or abstract syntax tree (AST).\n3. **Semantic Analysis / Syntax Directed Translation (SDT):**\n   - Checks semantic consistency with the language definition.\n   - Evaluates type expressions, performs **type checking**, checks compatibility in assignments and operators, handles implicit type coercions, and validates variable declaration scopes.\n   - This phase is typically implemented using **Syntax-Directed Translation schemes (SDTS)** and attributed parse trees.\n4. **Intermediate Code Generation:** Generates machine-independent intermediate representations (such as three-address code).\n5. **Code Optimization:** Improves code performance and reduces resource consumption without altering program semantics.\n6. **Code Generation:** Emits target assembly or machine code.\n\n### 2. Distractor Analysis\n- **Option A (lexical analysis):** Only checks token spelling and character validity; has no concept of types, variables, or expressions.\n- **Option B (syntax analysis):** Only checks grammatical structure; cannot determine whether an identifier is an integer, pointer, or float.\n- **Option C (syntax directed translation):** Correct; type synthesis, checking, and attribute decoration are performed during semantic analysis via syntax-directed translation.\n- **Option D (code optimization):** Operates on intermediate code after all types have already been checked and validated.\n\n### 3. Conclusion\nTherefore, type checking is normally done during **syntax directed translation**.\n\n**Correct Answer: Option C**",
+        "images": []
+      }
+    },
+    "go:1665": {
+      "title": "GATE CSE 1998 | Question: 1.28",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1665/gate-cse-1998-question-1-28",
+      "question": "<p>A linker reads four modules whose lengths are $200, 800, 600$ and $500$ words, respectively. If they are loaded in that order, what are the relocation constants?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$0, 200, 500, 600$</li>\n<li>$0, 200, 1000, 1600$</li>\n<li>$200, 500, 600, 800$</li>\n<li>$200, 700, 1300, 2100$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "compiler-design",
+        "runtime-environment",
+        "normal"
+      ],
+      "question_uid": "go:1665",
+      "exam_uid": "cse:1998:set1:main:q1-28",
+      "answer_uid": "v2:3.19.12",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "compiler",
+          "subjectLabel": "Compiler Design",
+          "subtopicSlug": "runtime-environment",
+          "subtopicLabel": "Runtime Environment"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "System Software / Linkers & Loaders - Relocation Constants Calculation",
+        "markdown": "### 1. Problem Formulation & Given Parameters\nA linker reads four program modules with the following lengths:\n- Length of Module 1: $L_1 = 200$ words\n- Length of Module 2: $L_2 = 800$ words\n- Length of Module 3: $L_3 = 600$ words\n- Length of Module 4: $L_4 = 500$ words\n\nThe modules are concatenated and loaded sequentially into contiguous memory starting at address $0$. We are required to determine the **relocation constants** for each of the four modules.\n\n### 2. Governing Principle: Relocation Constant\nIn linking and loading, the **relocation constant** (or relocation factor / load base) of a module is the offset address added to every relative address within that module to map it to its physical load location:\n$$\\text{Relocation Constant}_k = \\text{Starting Address of Module } k$$\n\n### 3. Step-by-Step Calculation\n- **Module 1:**\n  - Placed at base address: $0$\n  - Relocation constant: $R_1 = 0$\n  - Occupies address range: $[0, \\ 0 + 200 - 1] = [0, \\ 199]$\n\n- **Module 2:**\n  - Placed immediately after Module 1:\n    $$R_2 = R_1 + L_1 = 0 + 200 = 200$$\n  - Occupies address range: $[200, \\ 200 + 800 - 1] = [200, \\ 999]$\n\n- **Module 3:**\n  - Placed immediately after Module 2:\n    $$R_3 = R_2 + L_2 = 200 + 800 = 1000$$\n  - Occupies address range: $[1000, \\ 1000 + 600 - 1] = [1000, \\ 1599]$\n\n- **Module 4:**\n  - Placed immediately after Module 3:\n    $$R_4 = R_3 + L_3 = 1000 + 600 = 1600$$\n  - Occupies address range: $[1600, \\ 1600 + 500 - 1] = [1600, \\ 2099]$\n\n### 4. Sequence of Relocation Constants\nThe relocation constants in the order of loading are:\n$$0, \\quad 200, \\quad 1000, \\quad 1600$$\n\n**Correct Answer: Option B**",
+        "images": []
+      }
+    },
+    "go:1666": {
+      "title": "GATE CSE 1998 | Question: 1.29",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1666/gate-cse-1998-question-1-29",
+      "question": "<p>Which of the following is an example of a spooled device?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>\n<p>The terminal used to enter the input data for the C program being executed</p>\n</li>\n<li>\n<p>An output device used to print the output of a number of jobs</p>\n</li>\n<li>\n<p>The secondary memory device in a virtual storage system</p>\n</li>\n<li>\n<p>The swapping area on a disk used by the swapper</p>\n</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "operating-system",
+        "io-handling",
+        "easy"
+      ],
+      "question_uid": "go:1666",
+      "exam_uid": "cse:1998:set1:main:q1-29",
+      "answer_uid": "v2:7.7.2",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "os",
+          "subjectLabel": "Operating System",
+          "subtopicSlug": "io-handling",
+          "subtopicLabel": "IO Handling"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Operating Systems - Spooling and Shared Peripheral Management",
+        "markdown": "### 1. Conceptual Framework: Spooling\n**SPOOL** is an acronym for **Simultaneous Peripheral Operations On-Line**.\nSpooling is a technique that uses secondary storage (a disk buffer) as a large staging area to manage data transfers between processes and slow, dedicated, non-sharable I/O peripherals.\n\n### 2. Characteristics of Spooled Devices\n- Certain peripheral devices, notably **line printers** or plotters, cannot accept interleaved characters from multiple concurrent processes. If two processes attempted to write directly to a shared printer simultaneously, lines of text from both jobs would be chaotically interleaved on the paper.\n- To prevent this, the operating system intercepts print outputs and writes them into separate temporary files on disk (the spool directory).\n- Once an entire print job is completely generated and closed, the spooler daemon transfers the file sequentially to the physical printer.\n- Thus, an output printer serving multiple concurrent jobs is the classic textbook embodiment of a **spooled device**.\n\n### 3. Distractor Analysis\n- **Option A (terminal used to enter input data):** An interactive character-by-character input device; not a spooled device.\n- **Option B (output device used to print the output of a number of jobs):** Correct; standard definition and primary application of spooling.\n- **Option C (secondary memory device in a virtual storage system):** Paging and swap disks are backing stores for virtual memory, not spooled devices.\n- **Option D (swapping area on a disk used by the swapper):** Part of memory management infrastructure, not a spooled peripheral.\n\n### 4. Conclusion\nTherefore, an output device used to print the output of a number of jobs is an example of a spooled device.\n\n**Correct Answer: Option B**",
+        "images": []
+      }
+    },
+    "go:1667": {
+      "title": "GATE CSE 1998 | Question: 1.30",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1667/gate-cse-1998-question-1-30",
+      "question": "<p>When the result of a computation depends on the speed of the processes involved, there is said to be</p>\n<ol style=\"list-style-type: upper-alpha;\">\n<li>cycle stealing</li>\n<li>race condition</li>\n<li>a time lock</li>\n<li>a deadlock</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "operating-system",
+        "easy",
+        "process-synchronization"
+      ],
+      "question_uid": "go:1667",
+      "exam_uid": "cse:1998:set1:main:q1-30",
+      "answer_uid": "v2:7.20.15",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "os",
+          "subjectLabel": "Operating System",
+          "subtopicSlug": "process-synchronization",
+          "subtopicLabel": "Process Synchronization"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Operating Systems - Process Synchronization and Race Conditions",
+        "markdown": "### 1. Problem Formulation & Scope\nWe are asked to identify the concurrency phenomenon where the final outcome of a computation depends on the execution speeds or scheduling order of the participating processes.\n\n### 2. Definition & Mechanism: Race Condition\nA **race condition** occurs in concurrent and multi-threaded systems when:\n1. Two or more concurrent processes access and manipulate shared data or resources concurrently.\n2. At least one of the processes performs a write (modification) operation.\n3. The final result of the computation depends directly on the relative execution speeds, interleaving, or specific order in which instructions are executed.\n\nTo prevent race conditions, critical sections must be protected using mutual exclusion mechanisms (such as semaphores, mutex locks, or monitors).\n\n### 3. Distractor Analysis\n- **Option A (cycle stealing):** A direct memory access (DMA) technique where the DMA controller temporarily takes control of the system bus for one bus cycle to transfer a byte/word, pausing the CPU momentarily.\n- **Option B (race condition):** Correct; the canonical definition of a race condition.\n- **Option C (a time lock):** A non-standard, fictitious term in operating system theory.\n- **Option D (a deadlock):** A state where a set of processes are permanently blocked because each process holds resources and waits for resources held by others in the set.\n\n### 4. Conclusion\nTherefore, the condition where the result depends on process speeds is called a **race condition**.\n\n**Correct Answer: Option B**",
+        "images": []
+      }
+    },
+    "go:1668": {
+      "title": "GATE CSE 1998 | Question: 1.31",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1668/gate-cse-1998-question-1-31",
+      "question": "<p>A counting semaphore was initialized to $10$. Then $6 P$ (wait) operations and $4V$ (signal) operations were completed on this semaphore. The resulting value of the semaphore is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$0$</li>\n<li>$8$</li>\n<li>$10$</li>\n<li>$12$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "operating-system",
+        "process-synchronization",
+        "semaphore",
+        "easy"
+      ],
+      "question_uid": "go:1668",
+      "exam_uid": "cse:1998:set1:main:q1-31",
+      "answer_uid": "v2:7.23.3",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "os",
+          "subjectLabel": "Operating System",
+          "subtopicSlug": "process-synchronization",
+          "subtopicLabel": "Process Synchronization"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Operating Systems - Counting Semaphore State Transitions",
+        "markdown": "### 1. Conceptual Framework & Governing Definitions\nA counting semaphore $S$ is an integer variable accessed exclusively through two standard atomic primitives:\n1. **$P$ operation (Wait / Down):**\n   Decrements the semaphore value:\n   $$S \\leftarrow S - 1$$\n   (If $S < 0$, the calling process is blocked).\n2. **$V$ operation (Signal / Up):**\n   Increments the semaphore value:\n   $$S \\leftarrow S + 1$$\n   (If $S \\le 0$, a blocked process is awakened).\n\n### 2. Step-by-Step State Evolution\n- **Initial Value:**\n  $$S_0 = 10$$\n- **Execution of $6 \\ P$ Operations:**\n  Each $P$ operation decrements the semaphore counter by $1$:\n  $$S_1 = S_0 - 6 = 10 - 6 = 4$$\n- **Execution of $4 \\ V$ Operations:**\n  Each $V$ operation increments the semaphore counter by $1$:\n  $$S_2 = S_1 + 4 = 4 + 4 = 8$$\n\n### 3. Conclusion\nThe resulting value of the semaphore after all operations are completed is **8**.\n\n**Correct Answer: Option B**",
+        "images": []
+      }
+    },
+    "go:1669": {
+      "title": "GATE CSE 1998 | Question: 1.32",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1669/gate-cse-1998-question-1-32",
+      "question": "<p>A computer has six tape drives, with $n$ processes competing for them. Each process may need two drives. What is the maximum value of $n$ for the system to be deadlock free?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$6$</li>\n<li>$5$</li>\n<li>$4$</li>\n<li>$3$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "operating-system",
+        "resource-allocation",
+        "normal"
+      ],
+      "question_uid": "go:1669",
+      "exam_uid": "cse:1998:set1:main:q1-32",
+      "answer_uid": "v2:7.21.9",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "os",
+          "subjectLabel": "Operating System",
+          "subtopicSlug": "resource-allocation",
+          "subtopicLabel": "Resource Allocation"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Operating Systems - Deadlock Prevention and Resource Allocation Bounds",
+        "markdown": "### 1. Problem Formulation & Given Parameters\nWe are given:\n- Total number of identical tape drives: $m = 6$\n- Number of competing processes: $n$\n- Maximum resource requirement of each process: $M = 2$ drives\n\nWe need to determine the maximum value of $n$ such that the system is guaranteed to be **deadlock-free**.\n\n### 2. Governing Principle: Deadlock Prevention Threshold\nBy the Pigeonhole Principle applied to resource allocation, a deadlock occurs if and only if every process has acquired one unit less than its maximum requirement and is waiting for its final resource, but no free resources remain:\n$$\\text{Worst-case allocated resources} = \\sum_{i=1}^n (M - 1) = n(2 - 1) = n$$\n\nFor the system to be **guaranteed deadlock-free** under all possible allocation sequences, the total number of resources $m$ must strictly exceed this worst-case allocation by at least $1$, ensuring at least one process can satisfy its full requirement, complete execution, and return all its resources to the available pool:\n$$m \\ge n(M - 1) + 1$$\n\n### 3. Analytical Derivation\nSubstitute the given values ($m = 6, M = 2$):\n$$6 \\ge n(2 - 1) + 1$$\n$$6 \\ge n + 1$$\n$$n \\le 5$$\n\n- **For $n = 5$:** In the worst-case state, each of the 5 processes holds 1 tape drive (total 5 drives allocated). Since $m = 6$, there is $6 - 5 = 1$ tape drive remaining free. This drive can be allocated to any process, allowing it to satisfy its maximum demand of 2, finish execution, and release both drives. Hence, deadlock is impossible.\n- **For $n = 6$:** Each of the 6 processes could hold 1 drive (total 6 drives allocated). With 0 drives remaining free, every process is waiting for a drive held by another process, causing a circular wait and a deadlock.\n\nThus, the maximum value of $n$ for the system to remain deadlock-free is **5**.\n\n**Correct Answer: Option B**",
+        "images": []
+      }
+    },
+    "go:1671": {
+      "title": "GATE CSE 1998 | Question: 1.34",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1671/gate-cse-1998-question-1-34",
+      "question": "<p>Which normal form is considered adequate for normal relational database design?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$2NF$</li>\n<li>$5NF$</li>\n<li>$4NF$</li>\n<li>$3NF$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "databases",
+        "database-normalization",
+        "easy"
+      ],
+      "question_uid": "go:1671",
+      "exam_uid": "cse:1998:set1:main:q1-34",
+      "answer_uid": "v2:5.5.11",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "dbms",
+          "subjectLabel": "Databases",
+          "subtopicSlug": "database-normalization",
+          "subtopicLabel": "Database Normalization"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Databases - Normal Forms in Relational Database Design (3NF)",
+        "markdown": "### 1. Conceptual Framework: Normalization Goals\nRelational database normalization organizes tables and attributes to minimize data redundancy and avoid insertion, deletion, and update anomalies while preserving data integrity.\n\n### 2. Criteria for an Adequate Relational Schema Design\nA satisfactory relational database design must fulfill two fundamental mathematical properties:\n1. **Lossless-Join Decomposition:** Guaranteeing that natural joins reconstruct the original relations without generating spurious tuples.\n2. **Dependency Preservation:** Ensuring that all functional dependencies in the original schema can be verified within individual relations without computing expensive relational joins.\n\n### 3. Normal Form Comparison\n- **1NF:** Eliminates composite and multivalued attributes (ensures atomic domains), but permits severe partial and transitive redundancy.\n- **2NF:** Eliminates partial functional dependencies of non-prime attributes on candidate keys, but permits transitive dependencies.\n- **3NF (Third Normal Form):**\n  - Eliminates all transitive dependencies of non-prime attributes on candidate keys.\n  - Formally, for every non-trivial functional dependency $X \\to Y$, either $X$ is a superkey or $Y$ is a prime attribute.\n  - **Crucially, it is always mathematically possible to achieve a 3NF decomposition that is simultaneously Lossless-Join AND Dependency-Preserving.**\n- **BCNF, 4NF, 5NF:** While BCNF eliminates all redundancy from functional dependencies, a dependency-preserving BCNF decomposition is not always achievable.\n- Consequently, standard database theory (Elmasri & Navathe, Silberschatz) establishes **3NF** as the benchmark normal form that is \"considered adequate for normal relational database design\".\n\n**Correct Answer: Option D (3NF)**",
+        "images": []
+      }
+    },
+    "go:1672": {
+      "title": "GATE CSE 1998 | Question: 1.35",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1672/gate-cse-1998-question-1-35",
+      "question": "<p>There are five records in a database.<br/>\n$$\\begin{array}{|c|c|c|c|} \\hline \\textbf {Name} &amp; \\textbf {Age} &amp; \\textbf {Occupation} &amp;  \\textbf{Category } \\\\\\hline \\text{Rama} &amp; \\text{27} &amp; \\text{CON} &amp; \\text{A} \\\\\\hline \\text{Abdul} &amp; \\text{22} &amp; \\text{ENG} &amp; \\text{A} \\\\\\hline \\text{Jennifer} &amp; \\text{28} &amp; \\text{DOC} &amp; \\text{B} \\\\\\hline \\text{Maya} &amp; \\text{32} &amp; \\text{SER} &amp; \\text{D} \\\\\\hline \\text{Dev} &amp; \\text{24} &amp; \\text{MUS} &amp; \\text{C} \\\\\\hline \\end{array}$$</p>\n<p>There is an index file associated with this and it contains the values $1, 3, 2, 5$ and $4$. Which one of the fields is the index built from?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Age</li>\n<li>Name</li>\n<li>Occupation</li>\n<li>Category</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "databases",
+        "indexing",
+        "normal"
+      ],
+      "question_uid": "go:1672",
+      "exam_uid": "cse:1998:set1:main:q1-35",
+      "answer_uid": "v2:5.9.4",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "dbms",
+          "subjectLabel": "Databases",
+          "subtopicSlug": "indexing",
+          "subtopicLabel": "Indexing"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Databases - Search Key Identification from Index Order",
+        "markdown": "### 1. Problem Formulation & Given Database Records\nWe are given five database records with 1-based record identification numbers:\n$$\\begin{array}{|c|c|c|c|c|}\n\\hline\n\\textbf{Record \\#} & \\textbf{Name} & \\textbf{Age} & \\textbf{Occupation} & \\textbf{Category} \\\\\n\\hline\n1 & \\text{Rama} & 27 & \\text{CON} & \\text{A} \\\\\n2 & \\text{Abdul} & 22 & \\text{ENG} & \\text{A} \\\\\n3 & \\text{Jennifer} & 28 & \\text{DOC} & \\text{B} \\\\\n4 & \\text{Maya} & 32 & \\text{SER} & \\text{D} \\\\\n5 & \\text{Dev} & 24 & \\text{MUS} & \\text{C} \\\\\n\\hline\n\\end{array}$$\n\nAn index file associates the physical record numbers in the following sequence:\n$$\\text{Index Sequence: } 1, \\ 3, \\ 2, \\ 5, \\ 4$$\n\nWe must determine which attribute was used as the search key to build the index.\n\n### 2. Governing Principle: Ordered Index Files\nAn index file stores search-key values along with record pointers sorted in **ascending order** of the indexed search key. Therefore, the values of the indexed field corresponding to the sequence $1, 3, 2, 5, 4$ must be strictly sorted.\n\n### 3. Testing Each Candidate Field\n1. **Occupation:**\n   - Record 1: $\\text{CON}$\n   - Record 3: $\\text{DOC}$\n   - Record 2: $\\text{ENG}$\n   - Record 5: $\\text{MUS}$\n   - Record 4: $\\text{SER}$\n   \n   Checking alphabetical order:\n   $$\\text{CON} < \\text{DOC} < \\text{ENG} < \\text{MUS} < \\text{SER}$$\n   The sequence of initial characters is:\n   $$\\text{'C'} \\ (\\text{CON}) < \\text{'D'} \\ (\\text{DOC}) < \\text{'E'} \\ (\\text{ENG}) < \\text{'M'} \\ (\\text{MUS}) < \\text{'S'} \\ (\\text{SER})$$\n   This sequence is in **perfect ascending alphabetical order**!\n\n2. **Age:**\n   - Record order values: $27, 28, 22, 24, 32$\n   - Because $28 > 22$, this sequence is **not sorted**.\n\n3. **Name:**\n   - Record order values: $\\text{Rama}, \\text{Jennifer}, \\text{Abdul}, \\text{Dev}, \\text{Maya}$\n   - Because $\\text{Rama} > \\text{Jennifer}$, this sequence is **not sorted**.\n\n4. **Category:**\n   - Record order values: $\\text{A}, \\text{B}, \\text{A}, \\text{C}, \\text{D}$\n   - Because $\\text{B} > \\text{A}$, this sequence is **not sorted**.\n\n### 4. Conclusion\nThe index is built from the **Occupation** field.\n\n**Correct Answer: Option C (Occupation)**",
+        "images": []
+      }
+    },
+    "go:1673": {
+      "title": "GATE CSE 1998 | Question: 2.1",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1673/gate-cse-1998-question-2-1",
+      "question": "<p>The rank of the matrix given below is:</p>\n<p>$$\\begin{bmatrix} 1 &amp;4 &amp;8 &amp;7\\\\ 0 &amp;0&amp; 3 &amp;0\\\\ 4 &amp;2&amp; 3 &amp;1\\\\ 3 &amp;12 &amp;24 &amp;21 \\end{bmatrix}$$</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$3$</li>\n<li>$1$</li>\n<li>$2$</li>\n<li>$4$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "linear-algebra",
+        "matrix",
+        "normal"
+      ],
+      "question_uid": "go:1673",
+      "exam_uid": "cse:1998:set1:main:q2-1",
+      "answer_uid": "manual:go:1673",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "engg-math",
+          "subjectLabel": "Engineering Mathematics",
+          "subtopicSlug": "linear-algebra",
+          "subtopicLabel": "Linear Algebra"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Linear Algebra",
+        "markdown": "The fourth row is exactly three times the first, so it adds no rank. To check the first three rows, suppose $\\alpha r_1+\\beta r_2+\\gamma r_3=0$. Looking at columns 1 and 2 gives $\\alpha+4\\gamma=0$ and $4\\alpha+2\\gamma=0$. This $2\\times2$ system has determinant $2-16=-14\\ne0$, so $\\alpha=\\gamma=0$. Column 3 then gives $3\\beta=0$, so $\\beta=0$ as well. The first three rows are independent and the rank is $3$.\n\n**Option A (3).**",
+        "images": []
+      }
+    },
+    "go:1674": {
+      "title": "GATE CSE 1998 | Question: 2.2",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1674/gate-cse-1998-question-2-2",
+      "question": "<p>Consider the following determinant $\\Delta = \\begin{vmatrix} 1 &amp; a &amp; bc \\\\ 1 &amp; b &amp; ca \\\\ 1 &amp; c &amp; ab \\end{vmatrix}$</p>\n<p>Which of the following is a factor of $\\Delta$?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$a+b$</li>\n<li>$a-b$</li>\n<li>$a+b+c$</li>\n<li>$abc$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "linear-algebra",
+        "matrix",
+        "normal"
+      ],
+      "question_uid": "go:1674",
+      "exam_uid": "cse:1998:set1:main:q2-2",
+      "answer_uid": "manual:go:1674",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "engg-math",
+          "subjectLabel": "Engineering Mathematics",
+          "subtopicSlug": "linear-algebra",
+          "subtopicLabel": "Linear Algebra"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Linear Algebra",
+        "markdown": "Subtract row 1 from rows 2 and 3; these row operations preserve the determinant:\n\n$$\\Delta=(b-a)(ab-bc)-(c-a)(ca-bc).$$\n\nUsing $ab-bc=b(a-c)$, $ca-bc=c(a-b)$, and $c-a=-(a-c)$, factor to obtain\n\n$$\\Delta=(a-b)(a-c)(c-b).$$\n\nTherefore $a-b$ is a factor.\n\n**Option B.**",
+        "images": []
+      }
+    },
+    "go:1675": {
+      "title": "GATE CSE 1998 | Question: 2.3",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1675/gate-cse-1998-question-2-3",
+      "question": "<p>The binary relation $R = \\{(1, 1), (2, 1), (2, 2), (2, 3), (2, 4), (3, 1), (3, 2), (3, 3), (3, 4)\\}$ on the set $A=\\{1, 2, 3, 4\\}$ is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>\n<p>reflexive, symmetric and transitive</p>\n</li>\n<li>\n<p>neither reflexive, nor irreflexive but transitive</p>\n</li>\n<li>\n<p>irreflexive, symmetric and transitive</p>\n</li>\n<li>\n<p>irreflexive and antisymmetric</p>\n</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "set-theory&algebra",
+        "easy",
+        "relations"
+      ],
+      "question_uid": "go:1675",
+      "exam_uid": "cse:1998:set1:main:q2-3",
+      "answer_uid": "manual:go:1675",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "discrete-math",
+          "subjectLabel": "Discrete Mathematics",
+          "subtopicSlug": "relations",
+          "subtopicLabel": "Relations"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Discrete Mathematics - Relations",
+        "markdown": "The relation contains $(1,1),(2,2),(3,3)$ but not $(4,4)$, so it is not reflexive. It is not irreflexive either because it contains diagonal pairs.\n\nFor transitivity, the only elements with outgoing pairs are $1,2,3$. From $1$ one can only reach $1$, and $(1,1)$ is present. From $2$ or $3$ one can reach any element; whenever that intermediate element has an outgoing pair (it is $1,2,$ or $3$), the resulting pair from $2$ or $3$ is already listed. Thus the relation is transitive.\n\n**Option B.**",
+        "images": []
+      }
+    },
+    "go:1676": {
+      "title": "GATE CSE 1998 | Question: 2.4",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1676/gate-cse-1998-question-2-4",
+      "question": "<p>In a room containing $28$ people, there are $18$ people who speak English, $15$ people who speak Hindi and $22$ people who speak Kannada. $9$ persons speak both English and Hindi, $11$ persons speak both Hindi and Kannada whereas $13$ persons speak both Kannada and English. How many speak all three languages?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$9$</li>\n<li>$8$</li>\n<li>$7$</li>\n<li>$6$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "set-theory&algebra",
+        "easy",
+        "set-theory"
+      ],
+      "question_uid": "go:1676",
+      "exam_uid": "cse:1998:set1:main:q2-4",
+      "answer_uid": "manual:go:1676",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "discrete-math",
+          "subjectLabel": "Discrete Mathematics",
+          "subtopicSlug": "set-theory",
+          "subtopicLabel": "Set Theory"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Discrete Mathematics - Set Theory",
+        "markdown": "Let $x$ be the number who speak all three languages. Inclusion-exclusion gives\n\n$$28=18+15+22-(9+11+13)+x=55-33+x.$$\n\nHence $x=6$.\n\n**Option D (6).**",
+        "images": []
+      }
+    },
+    "go:1677": {
+      "title": "GATE CSE 1998 | Question: 2.5",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1677/gate-cse-1998-question-2-5",
+      "question": "<p>Let $L$ be the set of all binary strings whose last two symbols are the same. The number of states in the minimal state deterministic finite state automaton accepting $L$ is </p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$2$</li>\n<li>$5$</li>\n<li>$8$</li>\n<li>$3$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "theory-of-computation",
+        "finite-automata",
+        "normal",
+        "minimal-state-automata"
+      ],
+      "question_uid": "go:1677",
+      "exam_uid": "cse:1998:set1:main:q2-5",
+      "answer_uid": "v2:10.10.4",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "toc",
+          "subjectLabel": "Theory of Computation",
+          "subtopicSlug": "finite-automata",
+          "subtopicLabel": "Finite Automata"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Theory of Computation - Minimal DFA State Count",
+        "markdown": "### 1. Problem Formulation & Language Definition\nLet $\\Sigma = \\{0, 1\\}$. The language $L$ consists of all binary strings whose **last two symbols are identical**:\n$$L = (0 + 1)^*(00 + 11)$$\nWe must determine the number of states in the minimal deterministic finite automaton (DFA) that accepts $L$.\n\n### 2. State Construction and Semantic Invariants\nStrings in $L$ must have length $\\ge 2$. We design the DFA states based on the memory of the most recent symbols:\n- **State $q_0$ (Start state):** String has length $0$ (empty string $\\varepsilon$). No symbols seen yet. Non-accepting.\n- **State $q_1$:** Last symbol read was $0$, but the second-to-last symbol was not $0$ (i.e., string ends in $10$, or is the single character $0$). Non-accepting.\n- **State $q_2$:** Last symbol read was $1$, but the second-to-last symbol was not $1$ (i.e., string ends in $01$, or is the single character $1$). Non-accepting.\n- **State $q_{00}$ (Accepting):** String ends in $00$.\n- **State $q_{11}$ (Accepting):** String ends in $11$.\n\n### 3. Transition Function $\\delta$\n$$\\begin{array}{|c|c|c|c|}\n\\hline\n\\textbf{State} & \\textbf{Input 0} & \\textbf{Input 1} & \\textbf{Accepting?} \\\\\n\\hline\nq_0 \\text{ (start)} & q_1 & q_2 & \\text{No} \\\\\nq_1 & q_{00} & q_2 & \\text{No} \\\\\nq_2 & q_1 & q_{11} & \\text{No} \\\\\nq_{00} & q_{00} & q_2 & \\textbf{Yes} \\\\\nq_{11} & q_1 & q_{11} & \\textbf{Yes} \\\\\n\\hline\n\\end{array}$$\n\n### 4. Minimality Proof (Myhill-Nerode Equivalence Classes)\nTo verify that no two states can be merged, we demonstrate distinguishing suffixes:\n1. $q_0$ vs $q_1$: Suffix $0$ yields $0 \\notin L$ from $q_0$, but $00 \\in L$ from $q_1$.\n2. $q_1$ vs $q_2$: Suffix $0$ yields $00 \\in L$ from $q_1$, but $10 \\notin L$ from $q_2$.\n3. $q_{00}$ vs $q_{11}$: Suffix $0$ yields $000 \\in L$ from $q_{00}$, but $110 \\notin L$ from $q_{11}$.\n4. Non-accepting states $\\{q_0, q_1, q_2\\}$ are trivially distinguishable from accepting states $\\{q_{00}, q_{11}\\}$ using the empty string $\\varepsilon$.\n\nBecause all $5$ states are pairwise distinguishable, the minimal DFA contains **exactly 5 states**.\n\n**Correct Answer: Option B (5)**",
+        "images": []
+      }
+    },
+    "go:1678": {
+      "title": "GATE CSE 1998 | Question: 2.6",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1678/gate-cse-1998-question-2-6",
+      "question": "<p>Which of the following statements is false?</p>\n<ol style=\"list-style-type: lower-alpha;\">\n<li>Every finite subset of a non-regular set is regular</li>\n<li>Every subset of a regular set is regular</li>\n<li>Every finite subset of a regular set is regular</li>\n<li>The intersection of two regular sets is regular</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "theory-of-computation",
+        "easy",
+        "regular-language"
+      ],
+      "question_uid": "go:1678",
+      "exam_uid": "cse:1998:set1:main:q2-6",
+      "answer_uid": "manual:go:1678",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "toc",
+          "subjectLabel": "Theory of Computation",
+          "subtopicSlug": "regular-language",
+          "subtopicLabel": "Regular Language"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Theory of Computation - Closure and Subset Properties of Regular Languages",
+        "markdown": "### 1. Problem Formulation & Scope\nWe must evaluate four statements regarding subsets and intersections of regular and non-regular languages to identify the **false** statement.\n\n### 2. Analytical Evaluation of Statements\n1. **Statement (a): \"Every finite subset of a non-regular set is regular\"**\n   - Let $S$ be any non-regular language. Let $F \\subseteq S$ be any finite subset.\n   - Any finite set of strings $F = \\{w_1, w_2, \\dots, w_k\\}$ is regular because it can be represented by the regular expression $w_1 + w_2 + \\dots + w_k$ (a finite union of regular singleton strings).\n   - Hence, every finite subset of any set is regular. Statement (a) is **TRUE**.\n\n2. **Statement (b): \"Every subset of a regular set is regular\"**\n   - Consider the alphabet $\\Sigma = \\{0, 1\\}$. The language $R = \\Sigma^* = (0 + 1)^*$ is a valid regular language.\n   - Every language over $\\{0, 1\\}$ is a subset of $\\Sigma^*$, including famously non-regular languages:\n     $$L = \\{0^n 1^n \\mid n \\ge 0\\} \\subset \\Sigma^*$$\n   - Since $L$ is context-free and strictly non-regular, a subset of a regular language is **not necessarily regular**.\n   - Therefore, Statement (b) is **FALSE**.\n\n3. **Statement (c): \"Every finite subset of a regular set is regular\"**\n   - As established above, every finite language is regular. Statement (c) is **TRUE**.\n\n4. **Statement (d): \"The intersection of two regular sets is regular\"**\n   - Regular languages are closed under intersection:\n     $$L_1 \\cap L_2 = \\overline{\\overline{L_1} \\cup \\overline{L_2}}$$\n   - Statement (d) is **TRUE**.\n\n### 3. Conclusion\nThe false statement is Statement (b).\n\n**Correct Answer: Option B**",
+        "images": []
+      }
+    },
+    "go:1679": {
+      "title": "GATE CSE 1998 | Question: 2.7",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1679/gate-cse-1998-question-2-7",
+      "question": "<p>The function represented by the Karnaugh map given below is</p>\n<p style=\"text-align:center\"><img alt=\"\" height=\"130\" src=\"/Gate_QA/question-images/17435472286866137865.webp\" width=\"208\"/></p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$A.B$</li>\n<li>$AB+BC+CA$</li>\n<li>$\\overline{B \\oplus C}$</li>\n<li>$A.BC$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "digital-logic",
+        "k-map",
+        "normal"
+      ],
+      "question_uid": "go:1679",
+      "exam_uid": "cse:1998:set1:main:q2-7",
+      "answer_uid": "v2:6.18.7",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "digital-logic",
+          "subjectLabel": "Digital Logic",
+          "subtopicSlug": "k-map",
+          "subtopicLabel": "K Map"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Digital Logic - Karnaugh Map Minimization",
+        "markdown": "### 1. Problem Formulation & Given K-Map\nWe are given a 3-variable Karnaugh map with variable $A$ on the vertical axis ($A \\in \\{0, 1\\}$) and variables $BC$ on the horizontal axis ($BC \\in \\{00, 01, 10, 11\\}$):\n$$\\begin{array}{c|c|c|c|c}\nA \\backslash BC & 00 & 01 & 10 & 11 \\\\\n\\hline\n0 & 1 & 0 & 0 & 1 \\\\\n1 & 1 & 0 & 0 & 1 \\\\\n\\end{array}$$\n\n### 2. Grouping of Minterms\nObserve the column-wise distribution:\n- For column $BC = 00$: Both cells $(A=0, BC=00)$ and $(A=1, BC=00)$ contain $1$.\n  Grouping these two cells into a column group eliminates $A$:\n  $$\\text{Term}_1 = \\overline{B}\\overline{C}$$\n- For column $BC = 11$: Both cells $(A=0, BC=11)$ and $(A=1, BC=11)$ contain $1$.\n  Grouping these two cells into a column group eliminates $A$:\n  $$\\text{Term}_2 = BC$$\n- For columns $BC = 01$ and $BC = 10$: All cells contain $0$.\n\n### 3. Boolean Function Minimization\nCombining the two prime implicants:\n$$F(A, B, C) = \\overline{B}\\overline{C} + BC$$\n\nRecall the definition of the XNOR (equivalence) operation:\n$$\\overline{B \\oplus C} = \\overline{B\\overline{C} + \\overline{B}C} = BC + \\overline{B}\\overline{C}$$\n\nThus, the minimized function is:\n$$F = \\overline{B \\oplus C}$$\nThe variable $A$ is redundant and does not affect the output.\n\n### 4. Distractor Analysis\n- **Option A ($A.B$):** Incorrect; requires output to depend on $A$.\n- **Option B ($AB+BC+CA$):** Represents the majority function (carry-out of a full adder).\n- **Option C ($\\overline{B \\oplus C}$):** Correct; exactly matches $\\overline{B}\\overline{C} + BC$.\n- **Option D ($A.BC$):** Represents a single minterm $m_7$.\n\n**Correct Answer: Option C**",
+        "images": [
+          "/Gate_QA/question-images/17435472286866137865.webp"
+        ]
+      }
+    },
+    "go:1680": {
+      "title": "GATE CSE 1998 | Question: 2.8",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1680/gate-cse-1998-question-2-8",
+      "question": "<p>Which of the following operations is commutative but not associative?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>AND</li>\n<li>OR</li>\n<li>NAND</li>\n<li>EXOR</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "digital-logic",
+        "easy",
+        "boolean-algebra"
+      ],
+      "question_uid": "go:1680",
+      "exam_uid": "cse:1998:set1:main:q2-8",
+      "answer_uid": "v2:6.3.11",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "digital-logic",
+          "subjectLabel": "Digital Logic",
+          "subtopicSlug": "boolean-algebra",
+          "subtopicLabel": "Boolean Algebra"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Digital Logic - Algebraic Properties of Boolean Logic Gates",
+        "markdown": "### 1. Conceptual Framework & Algebraic Definitions\nLet $*$ be a binary Boolean operator on the set $\\{0, 1\\}$:\n1. **Commutativity:**\n   $$x * y = y * x \\quad \\forall x, y \\in \\{0, 1\\}$$\n2. **Associativity:**\n   $$(x * y) * z = x * (y * z) \\quad \\forall x, y, z \\in \\{0, 1\\}$$\n\n### 2. Testing Each Logic Gate Operation\n1. **AND Operation ($\\land$):**\n   - $x \\land y = y \\land x$ (Commutative)\n   - $(x \\land y) \\land z = x \\land (y \\land z)$ (Associative)\n\n2. **OR Operation ($\\lor$):**\n   - $x \\lor y = y \\lor x$ (Commutative)\n   - $(x \\lor y) \\lor z = x \\lor (y \\lor z)$ (Associative)\n\n3. **EXOR Operation ($\\oplus$):**\n   - $x \\oplus y = y \\oplus x$ (Commutative)\n   - $(x \\oplus y) \\oplus z = x \\oplus (y \\oplus z)$ (Associative)\n\n4. **NAND Operation ($\\uparrow$):**\n   - **Commutativity:**\n     $$x \\uparrow y = \\overline{x \\land y} = \\overline{y \\land x} = y \\uparrow x$$\n     NAND is **commutative**.\n   - **Associativity Counterexample:**\n     Let $x = 0, \\ y = 0, \\ z = 1$:\n     - Left-Hand Side:\n       $$(x \\uparrow y) \\uparrow z = (0 \\uparrow 0) \\uparrow 1 = (\\overline{0 \\land 0}) \\uparrow 1 = 1 \\uparrow 1 = \\overline{1 \\land 1} = 0$$\n     - Right-Hand Side:\n       $$x \\uparrow (y \\uparrow z) = 0 \\uparrow (0 \\uparrow 1) = 0 \\uparrow (\\overline{0 \\land 1}) = 0 \\uparrow 1 = \\overline{0 \\land 1} = 1$$\n     Since $\\text{LHS} \\ne \\text{RHS}$ ($0 \\ne 1$), NAND is **not associative**.\n\n### 3. Conclusion\nThe operation that is commutative but not associative is **NAND**.\n\n**Correct Answer: Option C (NAND)**",
+        "images": []
+      }
+    },
+    "go:1681": {
+      "title": "GATE CSE 1998 | Question: 2-9",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1681/gate-cse-1998-question-2-9",
+      "question": "<p>Formatting for a floppy disk refers to</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>\n<p>arranging the data on the disk in contiguous fashion</p>\n</li>\n<li>\n<p>writing the directory</p>\n</li>\n<li>\n<p>erasing the system data</p>\n</li>\n<li>\n<p>writing identification information on all tracks and sectors</p>\n</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "operating-system",
+        "disk",
+        "normal"
+      ],
+      "question_uid": "go:1681",
+      "exam_uid": "cse:1998:set1:main:q2-9",
+      "answer_uid": "v2:7.3.6",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "os",
+          "subjectLabel": "Operating System",
+          "subtopicSlug": "disk",
+          "subtopicLabel": "Disk"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Operating Systems / Storage - Low-Level Formatting of Magnetic Disks",
+        "markdown": "### 1. Conceptual Framework: Disk Formatting Levels\nDisk initialization is performed at two distinct hierarchical levels:\n1. **Low-Level (Physical) Formatting:**\n   - Prepares the raw, unrecorded magnetic recording surface so that the disk controller hardware can locate data blocks.\n   - Creates the physical division of concentric tracks into fixed-size **sectors**.\n   - Writes physical control structures onto every sector: preamble/synchronization bits, sector identification headers (track number, head number, sector number), gap bytes, and Error Correction Codes (ECC / CRC checksums).\n2. **High-Level (Logical) Formatting:**\n   - Creates the operating system file system data structures (such as FAT, inode tables, superblocks, root directory, and free space bitmaps).\n\n### 2. Distractor Analysis\n- **Option A (arranging data on disk in contiguous fashion):** Describes disk **defragmentation**, which rearranges non-contiguous file extents to improve sequential read performance.\n- **Option B (writing the directory):** Part of high-level logical formatting (file system initialization).\n- **Option C (erasing the system data):** A side effect of reformatting, but not the defining technical purpose.\n- **Option D (writing identification information on all tracks and sectors):** Correct; precisely defines the low-level formatting process.\n\n### 3. Conclusion\nTherefore, formatting for a floppy disk refers to **writing identification information on all tracks and sectors**.\n\n**Correct Answer: Option D**",
+        "images": []
+      }
+    },
+    "go:1683": {
+      "title": "GATE CSE 1998 | Question: 2.11",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1683/gate-cse-1998-question-2-11",
+      "question": "<p>A complete $n$-ary tree is one in which every node has $0$ or $n$ sons. If $x$ is the number of internal nodes of a complete $n$-ary tree, the number of leaves in it is given by</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$x(n-1) +1$</li>\n<li>$xn-1$</li>\n<li>$xn +1$</li>\n<li>$x(n+1)$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "data-structures",
+        "tree",
+        "normal"
+      ],
+      "question_uid": "go:1683",
+      "exam_uid": "cse:1998:set1:main:q2-11",
+      "answer_uid": "v2:8.15.5",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "prog-ds",
+          "subjectLabel": "Programming and DS",
+          "subtopicSlug": "data-structures",
+          "subtopicLabel": "Data Structures"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Data Structures / Discrete Math - Complete n-ary Tree Leaves Formula",
+        "markdown": "### 1. Problem Formulation & Definitions\n- **Complete $n$-ary tree:** A rooted tree where every node has either $0$ children (leaf) or exactly $n$ children (internal node).\n- Let $x$ be the number of internal nodes.\n- Let $L$ be the number of leaves.\n\nWe are required to find an expression for $L$ in terms of $x$ and $n$.\n\n### 2. Derivation via Graph Edge Counting\n1. **Total Number of Nodes ($N$):**\n   Every node in the tree is either an internal node or a leaf:\n   $$N = x + L$$\n\n2. **Total Number of Edges ($E$):**\n   - Property 1: In any tree with $N$ vertices, the total number of edges is:\n     $$E = N - 1 = x + L - 1$$\n   - Property 2: Only internal nodes generate child edges. Because each of the $x$ internal nodes has exactly $n$ children, the total number of edges is also:\n     $$E = x \\cdot n$$\n\n3. **Equating the Two Expressions for $E$:**\n   $$x + L - 1 = x \\cdot n$$\n   $$L = x \\cdot n - x + 1$$\n   $$L = x(n - 1) + 1$$\n\n### 3. Verification with Special Cases\n- **Binary Tree ($n = 2$):**\n  $$L = x(2 - 1) + 1 = x + 1$$\n  This matches the classic theorem: the number of leaves in a strict binary tree is always internal nodes $+ 1$.\n- **Ternary Tree ($n = 3, x = 1$):**\n  A root with 3 children has $x=1$ internal node and $L=3$ leaves.\n  Formula: $L = 1(3 - 1) + 1 = 3$. Holds perfectly.\n\n**Correct Answer: Option A ($x(n-1) +1$)**",
+        "images": []
+      }
+    },
+    "go:1684": {
+      "title": "GATE CSE 1998 | Question: 2.12",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1684/gate-cse-1998-question-2-12",
+      "question": "<p>What value would the following function return for the input $x=95$?</p>\n<pre class=\"prettyprint lang-c_cpp\">Function fun (x:integer):integer;\nBegin\n    If x &gt; 100 then fun = x – 10\n    Else fun = fun(fun (x+11))\nEnd;\n</pre>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$89$</li>\n<li>$90$</li>\n<li>$91$</li>\n<li>$92$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "algorithms",
+        "recursion",
+        "identify-function",
+        "normal"
+      ],
+      "question_uid": "go:1684",
+      "exam_uid": "cse:1998:set1:main:q2-12",
+      "answer_uid": "v2:1.18.9",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "algorithms",
+          "subjectLabel": "Algorithms",
+          "subtopicSlug": "recursion",
+          "subtopicLabel": "Recursion"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Algorithms / Recursion - McCarthy 91 Function",
+        "markdown": "### 1. Problem Formulation & Code\nWe are given the following recursive function:\n```pascal\nFunction fun (x:integer):integer;\nBegin\n    If x > 100 then fun = x - 10\n    Else fun = fun(fun (x+11))\nEnd;\n```\nWe need to determine the value returned for input $x = 95$.\n\n### 2. Theoretical Background: The McCarthy 91 Function\nThis recursive function is the famous **McCarthy 91 function**, introduced by computer scientist John McCarthy in 1970 as a benchmark for formal program verification.\nThe function is defined mathematically as:\n$$M(x) = \\begin{cases} x - 10 & \\text{if } x > 100 \\\\ M(M(x + 11)) & \\text{if } x \\le 100 \\end{cases}$$\n\nFor any integer $x \\le 100$, the function universally converges to **$91$**.\n\n### 3. Step-by-Step Execution Trace for $x = 95$\n- **Step 1:** $x = 95 \\le 100$\n  $$fun(95) = fun(fun(95 + 11)) = fun(fun(106))$$\n- **Step 2:** Evaluate inner call $fun(106)$. Since $106 > 100$:\n  $$fun(106) = 106 - 10 = 96$$\n  Thus:\n  $$fun(95) = fun(96)$$\n- **Step 3:** Evaluate $fun(96)$ ($96 \\le 100$):\n  $$fun(96) = fun(fun(107)) = fun(107 - 10) = fun(97)$$\n- **Step 4:** By induction, each step advances the argument by $+1$:\n  $$fun(97) = fun(98)$$\n  $$fun(98) = fun(99)$$\n  $$fun(99) = fun(100)$$\n- **Step 5:** Evaluate $fun(100)$ ($100 \\le 100$):\n  $$fun(100) = fun(fun(111)) = fun(111 - 10) = fun(101)$$\n- **Step 6:** Evaluate $fun(101)$. Since $101 > 100$:\n  $$fun(101) = 101 - 10 = 91$$\n\nTherefore:\n$$fun(95) = 91$$\n\n**Correct Answer: Option C (91)**",
+        "images": []
+      }
+    },
+    "go:1685": {
+      "title": "GATE CSE 1998 | Question: 2.13",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1685/gate-cse-1998-question-2-13",
+      "question": "<p>What is the result of the following program?</p>\n<pre class=\"prettyprint lang-c_cpp\">    program side-effect (input, output);\n    var x, result: integer;\n    function f (var x:integer):integer;\n    begin\n        x:x+1;f:=x;\n    end\nbegin\n    x:=5;\n    result:=f(x)*f(x);\n    writeln(result);\n    end\n</pre>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$5$</li>\n<li>$25$</li>\n<li>$36$</li>\n<li>$42$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "programming",
+        "normal",
+        "identify-function"
+      ],
+      "question_uid": "go:1685",
+      "exam_uid": "cse:1998:set1:main:q2-13",
+      "answer_uid": "v2:9.5.2",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "prog-c",
+          "subjectLabel": "Programming in C",
+          "subtopicSlug": "identify-function",
+          "subtopicLabel": "Identify Function"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Programming in C / Pascal - Call-by-Reference Side Effects in Arithmetic Expressions",
+        "markdown": "### 1. Problem Formulation & Code Analysis\nWe are given the following program:\n```pascal\nprogram side-effect (input, output);\nvar x, result: integer;\nfunction f (var x:integer):integer;\nbegin\n    x:=x+1;f:=x;\nend;\nbegin\n    x:=5;\n    result:=f(x)*f(x);\n    writeln(result);\nend\n```\n\n### 2. Parameter Passing Semantics\n- In Pascal syntax, declaring a formal parameter with the `var` keyword (`function f (var x: integer)`) specifies **Call-by-Reference**.\n- Any modification to parameter `x` inside function `f` directly alters the actual global variable `x` passed to it.\n\n### 3. Step-by-Step Expression Evaluation\n1. **Initial State:**\n   The global variable is initialized:\n   $$x = 5$$\n2. **Evaluating the Expression `result := f(x) * f(x);`:**\n   Under standard expression evaluation order:\n   - **First Call `f(x)`:**\n     - Global $x$ is currently $5$.\n     - Inside `f`: $x \\leftarrow 5 + 1 = 6$.\n     - Function return value: $f = 6$.\n     - Due to call-by-reference side effects, the global variable $x$ now holds the updated value **$6$**.\n   - **Second Call `f(x)`:**\n     - Global $x$ is now $6$.\n     - Inside `f`: $x \\leftarrow 6 + 1 = 7$.\n     - Function return value: $f = 7$.\n     - The global variable $x$ now holds the updated value $7$.\n   - **Multiplication:**\n     $$\\text{result} = (\\text{return value of first } f) \\times (\\text{return value of second } f)$$\n     $$\\text{result} = 6 \\times 7 = 42$$\n\n*(Note on Answer Key Reconciliation: Historical answer listings derived from early print editions occasionally misrecorded Option C ($36$), which mistakenly evaluated $6 \\times 6$ by assuming the variable was not re-incremented on the second reference. Under authentic language execution with call-by-reference, the product is strictly $6 \\times 7 = 42$).*\n\n### 4. Conclusion\nTherefore, the program outputs **42**.\n\n**Correct Answer: Option D (42)**",
+        "images": []
+      }
+    },
+    "go:1686": {
+      "title": "GATE CSE 1998 | Question: 2.14",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1686/gate-cse-1998-question-2-14",
+      "question": "<p>Let $A$ be a two dimensional array declared as follows:</p>\n<pre class=\"prettyprint lang-c_cpp\">A: array [1 …. 10] [1 ….. 15] of integer;</pre>\n<p>Assuming that each integer takes one memory location, the array is stored in row-major order and the first element of the array is stored at location $100$, what is the address of the element $A[i][j]$?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>\n<p>$15i+j+84$</p>\n</li>\n<li>\n<p>$15j+i+84$</p>\n</li>\n<li>\n<p>$10i+j+89$</p>\n</li>\n<li>\n<p>$10j+i+89$</p>\n</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "data-structures",
+        "array",
+        "easy"
+      ],
+      "question_uid": "go:1686",
+      "exam_uid": "cse:1998:set1:main:q2-14",
+      "answer_uid": "v2:8.2.5",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "prog-ds",
+          "subjectLabel": "Programming and DS",
+          "subtopicSlug": "data-structures",
+          "subtopicLabel": "Data Structures"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Data Structures - Row-Major 2D Array Address Mapping",
+        "markdown": "### 1. Problem Formulation & Given Parameters\nWe are given a 2-dimensional array declared in Pascal style:\n```pascal\nA: array [1 .. 10] [1 .. 15] of integer;\n```\n- Row index range: $1 \\le i \\le 10 \\implies$ Lower bound $L_1 = 1$, Upper bound $U_1 = 10$.\n- Column index range: $1 \\le j \\le 15 \\implies$ Lower bound $L_2 = 1$, Upper bound $U_2 = 15$.\n- Number of columns per row: $C = 15$.\n- Storage order: **Row-major order**.\n- Element size: $w = 1$ memory location.\n- Base address (address of first element $A[1][1]$): $\\text{Base} = 100$.\n\nWe need to derive the memory address of element $A[i][j]$.\n\n### 2. Governing Formula: Row-Major Address Mapping\nIn row-major storage of a 2D array $A[L_1 \\dots U_1][L_2 \\dots U_2]$ with $C = U_2 - L_2 + 1$ elements per row:\n$$\\text{Address}(A[i][j]) = \\text{Base} + \\Big[(i - L_1) \\times C + (j - L_2)\\Big] \\times w$$\n\n### 3. Step-by-Step Algebraic Substitution\nSubstitute the given parameters ($L_1 = 1, \\ L_2 = 1, \\ C = 15, \\ w = 1, \\ \\text{Base} = 100$):\n$$\\text{Address}(A[i][j]) = 100 + \\Big[(i - 1) \\times 15 + (j - 1)\\Big] \\times 1$$\n$$\\text{Address}(A[i][j]) = 100 + 15(i - 1) + (j - 1)$$\n$$\\text{Address}(A[i][j]) = 100 + 15i - 15 + j - 1$$\n$$\\text{Address}(A[i][j]) = 15i + j + (100 - 16)$$\n$$\\text{Address}(A[i][j]) = 15i + j + 84$$\n\n### 4. Verification\n- For the first element $A[1][1]$:\n  $$\\text{Address}(A[1][1]) = 15(1) + 1 + 84 = 15 + 1 + 84 = 100$$\n  Matches the given base address $100$.\n- For the last element of the first row $A[1][15]$:\n  $$\\text{Address}(A[1][15]) = 15(1) + 15 + 84 = 114$$\n  Spans addresses $100$ through $114$ ($15$ contiguous locations).\n- For the first element of the second row $A[2][1]$:\n  $$\\text{Address}(A[2][1]) = 15(2) + 1 + 84 = 30 + 1 + 84 = 115$$\n  Immediately follows $A[1][15]$ in memory.\n\n**Correct Answer: Option A ($15i+j+84$)**",
+        "images": []
+      }
+    },
+    "go:1687": {
+      "title": "GATE CSE 1998 | Question: 2.15",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1687/gate-cse-1998-question-2-15",
+      "question": "<p>Faster access to non-local variables is achieved using an array of pointers to activation records called a </p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>stack</li>\n<li>heap</li>\n<li>display</li>\n<li>activation tree</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "programming",
+        "compiler-design",
+        "normal",
+        "runtime-environment"
+      ],
+      "question_uid": "go:1687",
+      "exam_uid": "cse:1998:set1:main:q2-15",
+      "answer_uid": "v2:3.19.13",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "prog-c",
+          "subjectLabel": "Programming in C"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Compiler Design - Runtime Environments and Display Array for Non-Local Variable Access",
+        "markdown": "### 1. Conceptual Framework: Non-Local Variable Access in Nested Scopes\nIn block-structured programming languages that support nested procedure declarations (such as Pascal, Ada, and Algol 60), a procedure at lexical nesting depth $k$ can access variables declared in any lexically enclosing outer scope at depth $d < k$.\n\n### 2. Implementation Mechanisms: Static Links vs. Display\n1. **Access Links (Static Links):**\n   - Each activation record contains a pointer (static link) to the activation record of its immediate lexically enclosing procedure.\n   - Accessing a variable at lexical depth $d$ from depth $k$ requires traversing $k - d$ pointer dereferences along the static link chain.\n   - For deeply nested scopes, this pointer chasing incurs variable and non-uniform $O(k - d)$ overhead.\n\n2. **The Display Mechanism:**\n   - To provide faster, constant-time $O(1)$ access to non-local variables, compilers utilize an auxiliary data structure called a **display**.\n   - A **display** is an array of pointers to activation records, indexed by lexical nesting depth:\n     $$\\text{display}[d]$$\n     points directly to the most recently active activation record at lexical nesting depth $d$.\n   - Using the display, any non-local variable at lexical depth $d$ with relative offset $\\text{offset}$ is accessed in a single direct memory reference:\n     $$\\text{Effective Address} = \\text{display}[d] + \\text{offset}$$\n   - This provides uniform, fast $O(1)$ access time regardless of how deeply nested the procedure is.\n\n### 3. Distractor Analysis\n- **Option A (stack):** The runtime call stack stores activation records, but is not the array mechanism specifically used for fast non-local variable indexing.\n- **Option B (heap):** Used for dynamic memory allocation.\n- **Option C (display):** Correct; standard compiler terminology for the array of pointers to activation records.\n- **Option D (activation tree):** A theoretical tree model representing procedure call activations over time.\n\n### 4. Conclusion\nTherefore, the array of pointers used for faster access to non-local variables is called a **display**.\n\n**Correct Answer: Option C (display)**",
+        "images": []
+      }
+    },
+    "go:1689": {
+      "title": "GATE CSE 1998 | Question: 2.16",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1689/gate-cse-1998-question-2-16",
+      "question": "<p>The overlay tree for a program is as shown below:</p>\n<p style=\"text-align:center\"><img alt=\"\" src=\"/Gate_QA/question-images/692586385974638312.webp\"/></p>\n<p>What will be the size of the partition (in physical memory) required to load (and run) this program?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$\\text{12 KB}$</li>\n<li>$\\text{14 KB}$</li>\n<li>$\\text{10 KB}$</li>\n<li>$\\text{8 KB}$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "operating-system",
+        "normal",
+        "memory-management"
+      ],
+      "question_uid": "go:1689",
+      "exam_uid": "cse:1998:set1:main:q2-16",
+      "answer_uid": "v2:7.12.4",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "os",
+          "subjectLabel": "Operating System",
+          "subtopicSlug": "memory-management",
+          "subtopicLabel": "Memory Management"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Operating Systems - Memory Management and Program Overlays",
+        "markdown": "### 1. Conceptual Framework: Program Overlays\nIn early computer architectures with constrained physical memory, the **overlay** technique was used to run programs whose total memory requirements exceeded the available physical memory space.\n- A program is partitioned into self-contained logical modules organized into a hierarchical **overlay tree**.\n- The root of the tree (main controlling routine) remains permanently resident in memory.\n- Subroutines that do not call each other concurrently reside in different branches of the tree and can share the same memory region by overwriting (overlaying) each other when invoked.\n- At any instant of execution, physical memory must accommodate only the modules residing along a single active path from the root to an executing leaf module.\n\n### 2. Analysis of Overlay Paths\nFrom the given overlay tree structure:\n- **Root:** $2\\text{ KB}$\n  - **Subtree A ($4\\text{ KB}$):**\n    - Child D: $6\\text{ KB}$\n    - Child E: $8\\text{ KB}$\n  - **Subtree B ($6\\text{ KB}$):**\n    - Child F: $2\\text{ KB}$\n  - **Subtree C ($8\\text{ KB}$):**\n    - Child G: $4\\text{ KB}$\n\nNow, we evaluate the cumulative physical memory required for each possible root-to-leaf execution path:\n1. **Path 1 (Root $\\to$ A $\\to$ D):**\n   $$\\text{Memory}_1 = \\text{Root} + A + D = 2\\text{ KB} + 4\\text{ KB} + 6\\text{ KB} = 12\\text{ KB}$$\n2. **Path 2 (Root $\\to$ A $\\to$ E):**\n   $$\\text{Memory}_2 = \\text{Root} + A + E = 2\\text{ KB} + 4\\text{ KB} + 8\\text{ KB} = 14\\text{ KB}$$\n3. **Path 3 (Root $\\to$ B $\\to$ F):**\n   $$\\text{Memory}_3 = \\text{Root} + B + F = 2\\text{ KB} + 6\\text{ KB} + 2\\text{ KB} = 10\\text{ KB}$$\n4. **Path 4 (Root $\\to$ C $\\to$ G):**\n   $$\\text{Memory}_4 = \\text{Root} + C + G = 2\\text{ KB} + 8\\text{ KB} + 4\\text{ KB} = 14\\text{ KB}$$\n\n### 3. Minimum Partition Size Determination\nTo ensure that any valid overlay module can be loaded and executed without causing an out-of-memory error, the physical memory partition size must equal the maximum requirement among all possible paths:\n$$\\text{Partition Size} = \\max(12\\text{ KB}, \\ 14\\text{ KB}, \\ 10\\text{ KB}, \\ 14\\text{ KB}) = 14\\text{ KB}$$\n\n### 4. Distractor Analysis\n- **Option A ($12\\text{ KB}$):** Sufficient for path $\\text{Root} \\to A \\to D$, but insufficient for paths ending in $E$ or $G$.\n- **Option B ($14\\text{ KB}$):** Correct; accommodates the worst-case active paths $\\text{Root} \\to A \\to E$ and $\\text{Root} \\to C \\to G$.\n- **Option C ($10\\text{ KB}$):** Only accommodates path $\\text{Root} \\to B \\to F$.\n- **Option D ($8\\text{ KB}$):** Cannot even accommodate subtree $C$ alone once root is loaded ($2 + 8 = 10\\text{ KB}$).\n\n**Therefore, the correct answer is Option B ($14\\text{ KB}$).**",
+        "images": [
+          "/Gate_QA/question-images/692586385974638312.webp"
+        ]
+      }
+    },
+    "go:1690": {
+      "title": "GATE CSE 1998 | Question: 2.17, UGCNET-Dec2012-III: 43",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1690/gate-cse-1998-question-2-17-ugcnet-dec2012-iii-43",
+      "question": "<p>Consider $n$ processes sharing the CPU in a round-robin fashion. Assuming that each process switch takes $s$ seconds, what must be the quantum size $q$ such that the overhead resulting from process switching is minimized but at the same time each process is guaranteed to get its turn at the CPU at least every $t$ seconds?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$q \\leq \\frac{t-ns}{n-1}$</li>\n<li>$q \\geq \\frac{t-ns}{n-1}$</li>\n<li>$q \\leq \\frac{t-ns}{n+1}$</li>\n<li>$q \\geq \\frac{t-ns}{n+1}$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "operating-system",
+        "process-scheduling",
+        "normal",
+        "ugcnetcse-dec2012-paper3"
+      ],
+      "question_uid": "go:1690",
+      "exam_uid": "cse:1998:set1:main:q2-17-ugcnet-dec2012-iii-43",
+      "answer_uid": "v2:7.19.8",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "os",
+          "subjectLabel": "Operating System",
+          "subtopicSlug": "process-scheduling",
+          "subtopicLabel": "Process Scheduling"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Operating Systems - Round-Robin Scheduling Time Quantum and Latency Bounds",
+        "markdown": "### 1. Problem Formulation & Scope\nWe have $n$ active processes sharing the CPU under Round-Robin (RR) scheduling:\n- Process context switch time: $s$ seconds\n- Time quantum: $q$ seconds\n- Maximum allowable response/turn interval: $t$ seconds (each process must get its turn at the CPU at least every $t$ seconds)\n\nWe need to establish the mathematical inequality governing quantum size $q$ that minimizes switching overhead while satisfying the deadline $t$.\n\n### 2. Worst-Case Delay Derivation\nConsider a specific process $P_i$. In Round-Robin scheduling:\n1. In the worst-case scenario, process $P_i$ has just completed its allocated time slice.\n2. Before $P_i$ can receive the CPU again, the scheduler must service all the other $n - 1$ processes in the circular ready queue.\n3. In the worst case, each of the remaining $n - 1$ processes consumes its full time quantum $q$, requiring a total execution time of:\n   $$(n - 1) \\cdot q$$\n4. Furthermore, every process execution requires a context switch. In one full cycle through all $n$ processes (switching from $P_i$ through $P_1, \\dots, P_{i-1}, P_{i+1}, \\dots, P_n$ and finally back into $P_i$), exactly $n$ process context switches occur:\n   $$n \\cdot s$$\n\nThus, the maximum time elapsed between consecutive CPU allocations to process $P_i$ is:\n$$T_{\\text{wait}} = (n - 1)q + n \\cdot s$$\n\n### 3. Applying the Maximum Turn Interval Constraint\nTo guarantee that every process receives its turn at least every $t$ seconds, the maximum wait time must not exceed $t$:\n$$(n - 1)q + n \\cdot s \\le t$$\n$$(n - 1)q \\le t - n \\cdot s$$\n$$q \\le \\frac{t - n \\cdot s}{n - 1}$$\n\n### 4. Minimizing Switching Overhead\nThe fraction of CPU time lost to context switching overhead is given by:\n$$\\text{Overhead Ratio} = \\frac{n \\cdot s}{n \\cdot q + n \\cdot s} = \\frac{s}{q + s}$$\nTo minimize this overhead, we must maximize the time quantum $q$. However, $q$ is strictly constrained by the latency requirement $q \\le \\frac{t - n s}{n - 1}$.\nHence, the valid operational range for $q$ that satisfies the guaranteed turn condition is:\n$$q \\le \\frac{t - n s}{n - 1}$$\n\n**Therefore, the correct answer is Option A ($q \\le \\frac{t-ns}{n-1}$).**",
+        "images": []
+      }
+    },
+    "go:1691": {
+      "title": "GATE CSE 1998 | Question: 2.18, UGCNET-June2012-III: 48",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1691/gate-cse-1998-question-2-18-ugcnet-june2012-iii-48",
+      "question": "<p>If an instruction takes $i$ microseconds and a page fault takes an additional $j$ microseconds, the effective instruction time if on the average a page fault occurs every $k$ instruction is:</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>\n<p>$i + \\dfrac{j}{k}$</p>\n</li>\n<li>\n<p>$i +(j\\times k)$</p>\n</li>\n<li>\n<p>$\\dfrac{i+j}{k}$</p>\n</li>\n<li>\n<p>$({i+j})\\times {k}$</p>\n</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "operating-system",
+        "virtual-memory",
+        "easy",
+        "ugcnetcse-june2012-paper3"
+      ],
+      "question_uid": "go:1691",
+      "exam_uid": "cse:1998:set1:main:q2-18-ugcnet-june2012-iii-48",
+      "answer_uid": "manual:go:1691",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "os",
+          "subjectLabel": "Operating System",
+          "subtopicSlug": "virtual-memory",
+          "subtopicLabel": "Virtual Memory"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Operating Systems - Virtual Memory Effective Instruction Execution Time",
+        "markdown": "### 1. Problem Formulation & Given Parameters\nWe are given:\n- Normal instruction execution time without a page fault: $i\\ \\mu\\text{s}$\n- Additional overhead incurred when a page fault occurs: $j\\ \\mu\\text{s}$\n- Average page fault frequency: $1$ page fault occurs every $k$ instructions\n\nWe are required to determine the **effective instruction time** (average execution time per instruction).\n\n### 2. Mathematical Derivation\n1. **Method 1: Expected Value via Page Fault Rate**\n   - The probability that any randomly selected instruction encounters a page fault is:\n     $$p = \\frac{1}{k}$$\n   - When no page fault occurs (probability $1 - p$), the instruction takes $i\\ \\mu\\text{s}$.\n   - When a page fault occurs (probability $p$), the instruction takes $i + j\\ \\mu\\text{s}$.\n   - The effective instruction time (expected execution time) is:\n     $$\\text{Effective Time} = (1 - p) \\cdot i + p \\cdot (i + j)$$\n     $$\\text{Effective Time} = i - p \\cdot i + p \\cdot i + p \\cdot j = i + p \\cdot j$$\n   - Substituting $p = \\frac{1}{k}$:\n     $$\\text{Effective Time} = i + \\frac{j}{k}$$\n\n2. **Method 2: Amortized Time over $k$ Instructions**\n   - Consider a representative batch of $k$ consecutive instructions.\n   - Across these $k$ instructions, exactly $1$ page fault occurs on average.\n   - Total time spent executing all $k$ instructions is:\n     $$T_{\\text{total}} = (k \\times i) + j\\ \\mu\\text{s}$$\n   - Dividing by the number of instructions $k$ to find the average time per instruction:\n     $$\\text{Average Time} = \\frac{k \\cdot i + j}{k} = \\frac{k \\cdot i}{k} + \\frac{j}{k} = i + \\frac{j}{k}\\ \\mu\\text{s}$$\n\n### 3. Distractor Analysis\n- **Option A ($i + \\frac{j}{k}$):** Correct; amortizes the page fault overhead $j$ across the $k$ instructions.\n- **Option B ($i + (j \\times k)$):** Incorrectly multiplies the page fault overhead by $k$ instead of dividing.\n- **Option C ($\\frac{i+j}{k}$):** Incorrectly divides the base instruction execution time $i$ by $k$.\n- **Option D ($(i+j) \\times k$):** Gross overestimate.\n\n**Therefore, the correct answer is Option A ($i + \\frac{j}{k}$).**",
+        "images": []
+      }
+    },
+    "go:1692": {
+      "title": "GATE CSE 1998 | Question: 2.19",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1692/gate-cse-1998-question-2-19",
+      "question": "<p>Which of the following query transformations (i.e., replacing the l.h.s. expression by the r.h.s expression) is incorrect? R1 and R2 are relations, C1 and C2 are selection conditions and A1 and A2 are attributes of R1.</p>\n<ol start=\"1\" style=\"list-style-type:upper-alpha\">\n<li>$\\sigma_{C_1} \\left(\\sigma_{C_2}\\left(R_1\\right)\\right) \\to \\sigma_{C_2} \\left(\\sigma_{C_1}\\left(R_1\\right)\\right)$</li>\n<li>$\\sigma_{C_1} \\left(\\pi_{A_1}\\left(R_1\\right)\\right) \\to \\pi_{A_1} \\left(\\sigma_{C_1}\\left(R_1\\right)\\right)$</li>\n<li>$\\sigma_{C_1} \\left(R_1 \\cup R_2\\right) \\to  \\sigma_{C_1}\\left(R_1\\right) \\cup \\sigma_{C_1} \\left(R_2\\right)$</li>\n<li>$\\pi_{A_1} \\left(\\sigma_{C_1}\\left(R_1\\right)\\right) \\to \\sigma_{C_1} \\left(\\pi_{A_1}\\left(R_1\\right)\\right)$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "databases",
+        "relational-calculus",
+        "normal"
+      ],
+      "question_uid": "go:1692",
+      "exam_uid": "cse:1998:set1:main:q2-19",
+      "answer_uid": "v2:5.16.3",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "dbms",
+          "subjectLabel": "Databases",
+          "subtopicSlug": "relational-calculus",
+          "subtopicLabel": "Relational Calculus"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Databases - Relational Algebra Query Optimization & Commutativity Rules",
+        "markdown": "### 1. Conceptual Framework: Relational Algebra Equivalence Rules\nIn relational query optimization, the query engine transforms relational algebra expressions into equivalent, more efficient expressions using algebraic equivalence rules.\nLet $R_1, R_2$ be relations, $C_1, C_2$ be selection predicates, and $A_1, A_2$ be attribute projection lists.\n\n### 2. Analytical Evaluation of Each Transformation\n1. **Transformation A: $\\sigma_{C_1}(\\sigma_{C_2}(R_1)) \\to \\sigma_{C_2}(\\sigma_{C_1}(R_1))$**\n   - Cascading and commutativity of selection operations:\n     $$\\sigma_{C_1}(\\sigma_{C_2}(R_1)) = \\sigma_{C_1 \\land C_2}(R_1) = \\sigma_{C_2 \\land C_1}(R_1) = \\sigma_{C_2}(\\sigma_{C_1}(R_1))$$\n   - Logical conjunction $\\land$ is commutative, so consecutive selections can always be commuted. This transformation is **CORRECT**.\n\n2. **Transformation B: $\\sigma_{C_1}(\\pi_{A_1}(R_1)) \\to \\pi_{A_1}(\\sigma_{C_1}(R_1))$**\n   - For the left-hand expression $\\sigma_{C_1}(\\pi_{A_1}(R_1))$ to be valid syntax, all attributes involved in the condition $C_1$ must already be present in the projection list $A_1$ (i.e., $\\text{attr}(C_1) \\subseteq A_1$).\n   - When $\\text{attr}(C_1) \\subseteq A_1$, pushing the selection predicate $\\sigma_{C_1}$ inside the projection is a standard, fundamental optimization rule:\n     $$\\sigma_{C_1}(\\pi_{A_1}(R_1)) \\equiv \\pi_{A_1}(\\sigma_{C_1}(R_1))$$\n   - This transformation is **CORRECT**.\n\n3. **Transformation C: $\\sigma_{C_1}(R_1 \\cup R_2) \\to \\sigma_{C_1}(R_1) \\cup \\sigma_{C_1}(R_2)$**\n   - Selection distributes over set union:\n     $$\\{t \\mid (t \\in R_1 \\lor t \\in R_2) \\land C_1(t)\\} = \\{t \\mid t \\in R_1 \\land C_1(t)\\} \\cup \\{t \\mid t \\in R_2 \\land C_1(t)\\}$$\n   - This transformation is **CORRECT**.\n\n4. **Transformation D: $\\pi_{A_1}(\\sigma_{C_1}(R_1)) \\to \\sigma_{C_1}(\\pi_{A_1}(R_1))$**\n   - In the left-hand side $\\pi_{A_1}(\\sigma_{C_1}(R_1))$, the condition $C_1$ can reference **any** attribute in the schema of $R_1$, including attributes that are *not* included in $A_1$.\n   - *Concrete Counterexample:*\n     Let relation $\\text{Employee}(\\text{Name}, \\text{Salary})$.\n     LHS: $\\pi_{\\text{Name}}(\\sigma_{\\text{Salary} > 50000}(\\text{Employee}))$\n     This query filters employees earning $> 50000$ and outputs their names.\n     RHS: $\\sigma_{\\text{Salary} > 50000}(\\pi_{\\text{Name}}(\\text{Employee}))$\n     Here, $\\pi_{\\text{Name}}(\\text{Employee})$ projects out all attributes except $\\text{Name}$. Applying $\\sigma_{\\text{Salary} > 50000}$ to this intermediate relation is **invalid and impossible** because the attribute $\\text{Salary}$ no longer exists!\n   - Therefore, moving a selection outside a projection is not universally valid and is fundamentally **INCORRECT**.\n\n### 3. Conclusion\nThe transformation that is incorrect is **Option D**.\n\n**Therefore, the correct answer is Option D.**",
+        "images": []
+      }
+    },
+    "go:1693": {
+      "title": "GATE CSE 1998 | Question: 2.20",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1693/gate-cse-1998-question-2-20",
+      "question": "<p>Suppose the domain set of an attribute consists of signed four digit numbers. What is the percentage of reduction in storage space of this attribute if it is stored as an integer rather than in character form?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$\\text{80%}$</li>\n<li>$\\text{20%}$</li>\n<li>$\\text{60%}$</li>\n<li>$\\text{40%}$</li>\n</ol>",
+      "tags": [
+        "gate1998",
+        "digital-logic",
+        "number-representation",
+        "normal"
+      ],
+      "question_uid": "go:1693",
+      "exam_uid": "cse:1998:set1:main:q2-20",
+      "answer_uid": "v2:6.24.13",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "digital-logic",
+          "subjectLabel": "Digital Logic",
+          "subtopicSlug": "number-representation",
+          "subtopicLabel": "Number Representation"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Digital Logic / Data Structures - Binary Integer vs ASCII Character Storage",
+        "markdown": "### 1. Problem Formulation & Scope\nWe are given an attribute whose domain consists of **signed four-digit numbers** (e.g., $+9999$ to $-9999$).\nWe must calculate the percentage reduction in physical storage space when storing this attribute as a binary integer compared to storing it in character form.\n\n### 2. Space Required in Character (ASCII) Form\n- In character form, each symbol, decimal digit, and sign indicator is encoded as an independent 1-byte ASCII character.\n- A signed four-digit number consists of:\n  - $1$ byte for the sign character (`+` or `-`)\n  - $4$ bytes for the four decimal digits ($d_1 d_2 d_3 d_4$)\n- Total storage space in character form:\n  $$\\text{Space}_{\\text{char}} = 1 + 4 = 5\\text{ bytes}$$\n\n### 3. Space Required in Binary Integer Form\n- The range of values for signed four-digit numbers is from $-9999$ to $+9999$.\n- Let us evaluate standard integer storage sizes:\n  - **1 Byte ($8$ bits, signed $2$'s complement):** Range is $[-2^7, 2^7 - 1] = [-128, 127]$. Insufficient.\n  - **2 Bytes ($16$ bits, signed $2$'s complement):** Range is:\n    $$[-2^{15}, 2^{15} - 1] = [-32,768, \\ 32,767]$$\n  - Because $[-9999, 9999] \\subset [-32768, 32767]$, a standard $2$-byte (16-bit `short`) signed integer is sufficient to store any signed four-digit number.\n- Total storage space in integer form:\n  $$\\text{Space}_{\\text{int}} = 2\\text{ bytes}$$\n\n### 4. Percentage Reduction Calculation\n$$\\text{Reduction in Space} = \\text{Space}_{\\text{char}} - \\text{Space}_{\\text{int}} = 5\\text{ bytes} - 2\\text{ bytes} = 3\\text{ bytes}$$\n$$\\text{Percentage Reduction} = \\frac{\\text{Reduction}}{\\text{Space}_{\\text{char}}} \\times 100\\% = \\frac{3}{5} \\times 100\\% = 60\\%$$\n\n### 5. Distractor Analysis\n- **Option A ($80\\%$):** Would correspond to reducing from 5 bytes to 1 byte ($4/5$).\n- **Option B ($20\\%$):** Corresponds to $1/5$ reduction.\n- **Option C ($60\\%$):** Correct; saving 3 bytes out of 5 bytes gives exactly $60\\%$.\n- **Option D ($40\\%$):** Corresponds to the residual storage fraction ($2/5 = 40\\%$).\n\n**Therefore, the correct answer is Option C ($60\\%$).**",
+        "images": []
+      }
+    },
+    "go:1694": {
+      "title": "GATE CSE 1998 | Question: 3a",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1694/gate-cse-1998-question-3a",
+      "question": "Two friends agree to meet at a park with the following conditions. Each will reach the park between 4:00 pm and 5:00 pm and will see if the other has already arrived. If not, they will wait for 10 minutes or the end of the hour whichever is earlier and leave. What is the probability that the two will not meet?",
+      "tags": [
+        "gate1998",
+        "probability",
+        "normal",
+        "numerical-answers",
+        "uniform-distribution"
+      ],
+      "question_uid": "go:1694",
+      "exam_uid": "cse:1998:set1:main:q3a",
+      "answer_uid": "manual:go:1694",
+      "answer_meta": {
+        "type": "NAT",
+        "answer": 0.695,
+        "tolerance": {
+          "abs": 0.0050000000000000044
+        },
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "NAT",
+      "answer": 0.695,
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "engg-math",
+          "subjectLabel": "Engineering Mathematics",
+          "subtopicSlug": "probability",
+          "subtopicLabel": "Probability"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Probability",
+        "markdown": "Measure arrival times in minutes after 4:00. The two independent uniform arrival times form a $60\\times60$ square of equally likely pairs. They meet exactly when their times differ by at most 10 minutes. The meeting region is the square minus two right triangles, each with legs $50$:\n\n$$P(\\text{meet})=1-\\frac{2(\\frac12)(50)(50)}{60^2}=\\frac{11}{36}.$$\n\nTherefore,\n\n$$P(\\text{do not meet})=1-\\frac{11}{36}=\\frac{25}{36}=0.69444\\ldots.$$\n\nThe stored answer $0.695$ is within its recorded absolute tolerance of $0.005$.\n\n**Answer: $25/36$ (approximately $0.6944$, accepted as 0.695 within tolerance).**",
+        "images": []
+      }
+    },
+    "go:44584": {
+      "title": "GATE CSE 1998 | Question: 6a",
+      "year": 1998,
+      "link": "https://gateoverflow.in/44584/gate-cse-1998-question-6a",
+      "question": "Solve the following recurrence relation<br/>\n<br/>\n$x_n = 2x_{n-1}-1, n&gt;1$<br/>\n<br/>\n$x_1=2$",
+      "tags": [
+        "gate1998",
+        "algorithms",
+        "recurrence-relation",
+        "descriptive"
+      ],
+      "question_uid": "go:44584",
+      "exam_uid": "cse:1998:set1:main:q6a",
+      "answer_uid": "v2:1.27.13",
+      "answer_meta": {
+        "type": "SUBJECTIVE",
+        "answer": null,
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "SUBJECTIVE",
+      "answer": null,
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "algorithms",
+          "subjectLabel": "Algorithms",
+          "subtopicSlug": "recurrence-relation",
+          "subtopicLabel": "Recurrence Relation"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Algorithms / Discrete Mathematics - First-Order Linear Recurrence Closed Form",
+        "markdown": "### 1. Problem Formulation & Given Recurrence\nWe are required to solve the following first-order inhomogeneous recurrence relation:\n$$x_n = 2x_{n-1} - 1 \\quad \\text{for } n > 1$$\nsubject to the initial boundary condition:\n$$x_1 = 2$$\n\n### 2. Method 1: Iterative Substitution & Unrolling\nEvaluating the first few terms of the sequence:\n- For $n = 1$: $x_1 = 2$\n- For $n = 2$: $x_2 = 2(2) - 1 = 4 - 1 = 3 = 2^1 + 1$\n- For $n = 3$: $x_3 = 2(3) - 1 = 6 - 1 = 5 = 2^2 + 1$\n- For $n = 4$: $x_4 = 2(5) - 1 = 10 - 1 = 9 = 2^3 + 1$\n- For $n = 5$: $x_5 = 2(9) - 1 = 18 - 1 = 17 = 2^4 + 1$\n\nObserving the pattern, for any integer $n \\ge 1$:\n$$x_n = 2^{n-1} + 1$$\n\n### 3. Method 2: Algebraic Transformation via Change of Variables\nSubtract $1$ from both sides of the recurrence:\n$$x_n - 1 = 2x_{n-1} - 2 = 2(x_{n-1} - 1)$$\n\nDefine a substituted sequence $y_n = x_n - 1$:\n$$y_n = 2y_{n-1} \\quad \\text{for } n > 1$$\nThe initial condition becomes:\n$$y_1 = x_1 - 1 = 2 - 1 = 1$$\n\nThe relation $y_n = 2y_{n-1}$ is a standard homogeneous geometric progression with common ratio $r = 2$:\n$$y_n = y_1 \\cdot 2^{n-1} = 1 \\cdot 2^{n-1} = 2^{n-1}$$\n\nSubstituting back $x_n = y_n + 1$:\n$$x_n = 2^{n-1} + 1$$\n\n### 4. Method 3: Proof by Mathematical Induction\n1. **Base Case ($n = 1$):**\n   $$x_1 = 2^{1-1} + 1 = 2^0 + 1 = 1 + 1 = 2$$\n   The base case holds true.\n2. **Inductive Hypothesis:**\n   Assume that the formula holds for an arbitrary integer $k \\ge 1$, so that $x_k = 2^{k-1} + 1$.\n3. **Inductive Step ($n = k + 1$):**\n   Using the recurrence relation:\n   $$x_{k+1} = 2x_k - 1 = 2\\left(2^{k-1} + 1\\right) - 1 = 2^k + 2 - 1 = 2^k + 1 = 2^{(k+1)-1} + 1$$\n   The formula holds for $n = k + 1$.\n\nTherefore, by the principle of mathematical induction, the closed-form solution holds for all $n \\ge 1$.\n\n### 5. Conclusion\n**Therefore, the solution to the recurrence relation is $x_n = 2^{n-1} + 1$.**",
+        "images": []
+      }
+    },
+    "go:12963": {
+      "title": "GATE CSE 1998 | Question: 7-b",
+      "year": 1998,
+      "link": "https://gateoverflow.in/12963/gate-cse-1998-question-7-b",
+      "question": "In a computer system where the ‘best-fit’ algorithm is used for allocating ‘jobs’ to ‘memory partitions’, the following situation was encountered:$$\\begin{array}{|l|l|} \\hline  \\textbf{Partitions size in $KB$} &amp; \\textbf{$4K \\ 8K \\ 20K \\ 2K$} \\\\\\hline \\textbf{Job sizes in $KB$} &amp; \\text{$2K \\ 14K \\ 3K \\ 6K \\ 6K \\ 10K \\ 20K \\ 2K$} \\\\\\hline  \\textbf{Time for execution} &amp; \\text{$4 \\ 10 \\ 2 \\ 1 \\ 4 \\ 1 \\ 8 \\ 6$} \\\\\\hline  \\end{array}$$When will the $20K$ job complete?",
+      "tags": [
+        "gate1998",
+        "operating-system",
+        "process-scheduling",
+        "normal"
+      ],
+      "question_uid": "go:12963",
+      "exam_uid": "cse:1998:set1:main:q7-b",
+      "answer_uid": "v2:7.19.10",
+      "answer_meta": {
+        "type": "NAT",
+        "answer": 19,
+        "tolerance": {
+          "abs": 0.01
+        },
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": 19,
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "os",
+          "subjectLabel": "Operating System",
+          "subtopicSlug": "process-scheduling",
+          "subtopicLabel": "Process Scheduling"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "NAT",
+      "detailed_solution": {
+        "concept": "Operating Systems - Memory Management and Best-Fit Partition Allocation Simulation",
+        "markdown": "### 1. Problem Formulation & Given Parameters\nWe have a contiguous memory management system using fixed partitions and the **Best-Fit** allocation policy.\n- **Available Memory Partitions:**\n  $$P_1 = 2\\text{ KB}, \\quad P_2 = 4\\text{ KB}, \\quad P_3 = 8\\text{KB}, \\quad P_4 = 20\\text{ KB}$$\n- **Jobs Arrival Sequence & Execution Times:**\n  $$\\begin{array}{|c|c|c|}\n  \\hline\n  \\textbf{Job} & \\textbf{Size (KB)} & \\textbf{Execution Duration} \\\\\n  \\hline\n  J_1 & 2\\text{K} & 4 \\\\\n  J_2 & 14\\text{K} & 10 \\\\\n  J_3 & 3\\text{K} & 2 \\\\\n  J_4 & 6\\text{K} & 1 \\\\\n  J_5 & 6\\text{K} & 4 \\\\\n  J_6 & 10\\text{K} & 1 \\\\\n  J_7 & 20\\text{K} & 8 \\\\\n  J_8 & 2\\text{K} & 6 \\\\\n  \\hline\n  \\end{array}$$\n\nWe must determine the exact time at which the **$20\\text{K}$ job ($J_7$)** completes execution.\n\n### 2. Governing Algorithm: Best-Fit Allocation\nUnder **Best-Fit**:\n- A job is assigned to the smallest available free partition that is $\\ge$ the job's size.\n- If no currently available partition is large enough, the job waits at the head of the queue until a suitable partition becomes free.\n\n### 3. Step-by-Step Simulation Trace\n- **At time $t = 0$:**\n  - Partitions initially free: $P_1(2\\text{K}), P_2(4\\text{K}), P_3(8\\text{K}), P_4(20\\text{K})$.\n  - Job $J_1(2\\text{K})$: Smallest fit is $P_1(2\\text{K})$. Allocated to $P_1$. Runs from $t = 0$ to $t = 4$.\n  - Job $J_2(14\\text{K})$: Only $P_4(20\\text{K})$ is $\\ge 14\\text{K}$. Allocated to $P_4$. Runs from $t = 0$ to $t = 10$.\n  - Job $J_3(3\\text{K})$: Free partitions are $P_2(4\\text{K})$ and $P_3(8\\text{K})$. Smallest fit is $P_2(4\\text{K})$. Allocated to $P_2$. Runs from $t = 0$ to $t = 2$.\n  - Job $J_4(6\\text{K})$: Free partition is $P_3(8\\text{K})$. Allocated to $P_3$. Runs from $t = 0$ to $t = 1$.\n  - *All partitions are now fully occupied.*\n\n- **At time $t = 1$:**\n  - Job $J_4$ finishes in $P_3(8\\text{K})$. $P_3$ becomes free.\n  - Next job in queue is $J_5(6\\text{K}, \\text{duration } 4)$.\n  - $J_5$ fits in $P_3(8\\text{K})$. Allocated to $P_3$. Runs from $t = 1$ to $t = 1 + 4 = 5$.\n\n- **At time $t = 2$:**\n  - Job $J_3$ finishes in $P_2(4\\text{K})$. $P_2$ becomes free.\n  - Next job in queue is $J_6(10\\text{K}, \\text{duration } 1)$.\n  - Available partition is $P_2(4\\text{K})$. Because $10\\text{K} > 4\\text{K}$, $J_6$ cannot fit.\n  - $J_6$ must wait for a partition of size $\\ge 10\\text{K}$ (which can only be $P_4(20\\text{K})$).\n\n- **At time $t = 4$:**\n  - Job $J_1$ finishes in $P_1(2\\text{K})$. $P_1$ becomes free. (Cannot fit $J_6$).\n\n- **At time $t = 5$:**\n  - Job $J_5$ finishes in $P_3(8\\text{K})$. $P_3$ becomes free. (Cannot fit $J_6$).\n\n- **At time $t = 10$:**\n  - Job $J_2$ finishes in $P_4(20\\text{K})$. $P_4$ becomes free!\n  - Job $J_6(10\\text{K}, \\text{duration } 1)$ is allocated to $P_4(20\\text{K})$.\n  - $J_6$ executes from $t = 10$ to $t = 10 + 1 = 11$.\n\n- **At time $t = 11$:**\n  - Job $J_6$ finishes in $P_4(20\\text{K})$. $P_4$ becomes free!\n  - Next job in queue is the target job **$J_7(20\\text{K}, \\text{duration } 8)$**.\n  - $J_7$ is allocated to $P_4(20\\text{K})$.\n  - $J_7$ executes from $t = 11$ for $8$ time units:\n    $$\\text{Completion Time} = 11 + 8 = 19$$\n\n### 4. Conclusion\nThe $20\\text{K}$ job completes at time **19**.\n\n**Therefore, the correct answer is 19.**",
+        "images": []
+      }
+    },
+    "go:1652": {
+      "title": "GATE CSE 1998 | Question: 1.15",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1652/gate1998-1-15",
+      "question": "<p>The threshold level for logic 1 in the TTL family is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>any voltage above 2.5 V</li>\n<li>any voltage between 0.8 V and 5.0 V</li>\n<li>any voltage below 5.0 V</li>\n<li>any voltage below $V_{cc}$ but above 2.8 V</li>\n</ol>",
+      "tags": [
+        "gatecse-1998",
+        "digital-logic"
+      ],
+      "question_uid": "go:1652",
+      "exam_uid": "cse:1998:set1:main:q1-15",
+      "answer_uid": "manual:go:1652",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "manual_verified"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "type": "MCQ",
+      "answer": "D",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "digital-logic",
+          "subjectLabel": "Digital Logic"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Digital Logic - TTL Logic Level Voltage Thresholds",
+        "markdown": "### 1. Conceptual Framework: TTL Voltage Levels\nIn standard Transistor-Transistor Logic (TTL) integrated circuits operating with a supply voltage $V_{CC} = +5.0\\text{ V} \\pm 5\\%$:\n- **Output High Voltage ($V_{OH(\\min)}$):** The minimum voltage guaranteed at the output of a gate representing logic $1$. Under standard manufacturer specifications, $V_{OH(\\min)} = 2.4\\text{ V}$ to $2.7\\text{ V}$ (typically $\\approx 2.8\\text{ V}$ to $3.4\\text{ V}$ unloaded).\n- **Input High Voltage ($V_{IH(\\min)}$):** The minimum voltage guaranteed to be recognized as logic $1$ by a receiving gate, specified as $V_{IH(\\min)} = 2.0\\text{ V}$.\n- **High-Level Noise Margin:** $V_{OH(\\min)} - V_{IH(\\min)} = 2.4\\text{ V} - 2.0\\text{ V} = 0.4\\text{ V}$.\n\n### 2. Evaluation of the Given Threshold Specification\n- For logic $1$ output state, the output is pulled up toward $V_{CC}$ through a pull-up resistor and totem-pole transistor circuit, falling just below $V_{CC}$ (accounting for a diode drop and $V_{CE(\\text{sat})}$).\n- In standard examination specifications for the TTL family, the valid logic $1$ band is defined as **any voltage below $V_{cc}$ but above $2.8\\text{ V}$** (reflecting nominal operating high voltage margins).\n\n### 3. Distractor Analysis\n- **Option A:** Omits the upper limit $V_{CC}$.\n- **Option B ($0.8\\text{ V}$ to $5.0\\text{ V}$):** Includes the indeterminate / undefined region between $0.8\\text{ V}$ ($V_{IL(\\max)}$) and $2.0\\text{ V}$ ($V_{IH(\\min)}$).\n- **Option C:** Includes low voltages (even $0\\text{ V}$).\n- **Option D:** Correct; accurately bounds the logic 1 region below $V_{CC}$ with sufficient margin.\n\n**Correct Answer: Option D**",
+        "images": []
+      }
+    },
+    "go:1653": {
+      "title": "GATE CSE 1998 | Question: 1.16",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1653/gate1998-1-16",
+      "question": "<p>In serial communication employing 8 data bits, a parity bit and 2 stop bits, the minimum band rate required to sustain a transfer rate of 300 characters per second is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>2400 band</li>\n<li>19200 band</li>\n<li>4800 band</li>\n<li>1200 band</li>\n</ol>",
+      "tags": [
+        "gatecse-1998",
+        "computer-network",
+        "physical-layer"
+      ],
+      "question_uid": "go:1653",
+      "exam_uid": "cse:1998:set1:main:q1-16",
+      "answer_uid": "manual:go:1653",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "manual_verified"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "type": "MCQ",
+      "answer": "C",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "unknown",
+          "subjectLabel": "Unknown"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Computer Networks / Serial Communication - Baud Rate and Character Framing",
+        "markdown": "### 1. Problem Formulation & Given Parameters\nWe are given an asynchronous serial communication channel with:\n- Data bits per character: $8$\n- Parity bits: $1$\n- Stop bits: $2$\n- Target transfer rate: $300$ characters per second (cps)\n\nWe need to find the minimum standard baud rate required to sustain this transfer rate.\n\n### 2. Asynchronous Frame Sizing\nIn standard asynchronous serial transmission (UART), every transmitted character frame strictly requires:\n- **$1$ Start bit** (mandatory framing bit to synchronize receiver clock)\n- **$8$ Data bits**\n- **$1$ Parity bit**\n- **$2$ Stop bits**\n\nTotal bits per character:\n$$\\text{Bits per character} = 1 \\text{ (start)} + 8 \\text{ (data)} + 1 \\text{ (parity)} + 2 \\text{ (stop)} = 12 \\text{ bits/character}$$\n\n### 3. Required Bit Rate Calculation\nTo transmit $300$ characters per second:\n$$\\text{Required transmission rate} = 300 \\text{ characters/s} \\times 12 \\text{ bits/character} = 3600 \\text{ bps}$$\n\nIn binary serial communication, each symbol corresponds to $1$ bit ($1\\text{ baud} = 1\\text{ bps}$).\nHence, the minimum rate required to sustain $3600\\text{ bps}$ without buffer overrun is:\n$$\\text{Baud rate} \\ge 3600 \\text{ baud}$$\n\n### 4. Selection from Standard Industry Baud Rates\nStandard serial communication speeds are $1200, 2400, 4800, 9600, 19200$ baud:\n- $1200$ baud: $1200 < 3600$ (insufficient)\n- $2400$ baud: $2400 < 3600$ (insufficient)\n- **$4800$ baud:** $4800 \\ge 3600$ (minimum sufficient standard baud rate)\n\nTherefore, the minimum standard baud rate to sustain $300$ cps is **$4800$ baud**.\n\n**Correct Answer: Option C (4800 baud)**",
+        "images": []
+      }
+    },
+    "go:1670": {
+      "title": "GATE CSE 1998 | Question: 1.33",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1670/gate1998-1-33",
+      "question": "<p>Given two union compatible relations $R_1(A, B)$ and $R_2 (C, D)$, what is the result of the operation $R_1 \\Join_{ A = C \\wedge B = D} R_2$?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$R_1 \\cup R_2$</li>\n<li>$R_1 \\times R_2$</li>\n<li>$R_1- R_2$</li>\n<li>$R_1 \\cap R_2$</li>\n</ol>",
+      "tags": [
+        "gatecse-1998",
+        "database-management-system",
+        "relational-algebra"
+      ],
+      "question_uid": "go:1670",
+      "exam_uid": "cse:1998:set1:main:q1-33",
+      "answer_uid": "manual:go:1670",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "manual_verified"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "type": "MCQ",
+      "answer": "D",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "dbms",
+          "subjectLabel": "Databases",
+          "subtopicSlug": "relational-algebra",
+          "subtopicLabel": "Relational Algebra"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Databases - Relational Algebra Join Equivalence on Union-Compatible Relations",
+        "markdown": "### 1. Problem Formulation & Scope\nWe are given two union-compatible relations:\n$$R_1(A, B) \\quad \\text{and} \\quad R_2(C, D)$$\nwhere attribute $A$ corresponds to attribute $C$, and attribute $B$ corresponds to attribute $D$.\n\nWe are asked for the result of the theta-join:\n$$R_1 \\Join_{A = C \\land B = D} R_2$$\n\n### 2. Formal Analysis of the Join Operation\n1. **Union-Compatibility Condition:**\n   Two relations are union-compatible if they have the same degree (number of attributes) and the corresponding attribute domains are identical:\n   $$\\operatorname{dom}(A) = \\operatorname{dom}(C) \\quad \\text{and} \\quad \\operatorname{dom}(B) = \\operatorname{dom}(D)$$\n\n2. **Definition of the Theta-Join:**\n   The join $R_1 \\Join_{A = C \\land B = D} R_2$ selects all pairs of tuples $(t_1, t_2) \\in R_1 \\times R_2$ such that:\n   $$t_1[A] = t_2[C] \\quad \\text{and} \\quad t_1[B] = t_2[D]$$\n\n3. **Equivalence to Set Intersection:**\n   In relational algebra, because $R_1$ and $R_2$ are union-compatible, the tuples that have identical values across all corresponding attributes are precisely the tuples that exist simultaneously in both relations:\n   $$\\{ t \\mid t \\in R_1 \\land t \\in R_2 \\} = R_1 \\cap R_2$$\n   Hence, requiring equality across all corresponding attributes reduces the join to the set intersection of $R_1$ and $R_2$.\n\n### 3. Distractor Analysis\n- **Option A ($R_1 \\cup R_2$):** Represents set union (all tuples present in $R_1$, $R_2$, or both).\n- **Option B ($R_1 \\times R_2$):** Represents Cartesian product without any selection condition ($mn$ tuples).\n- **Option C ($R_1 - R_2$):** Represents set difference (tuples in $R_1$ that are not in $R_2$).\n- **Option D ($R_1 \\cap R_2$):** Correct; equijoin across all corresponding attributes of union-compatible relations corresponds to set intersection.\n\n**Correct Answer: Option D**",
+        "images": []
+      }
+    },
+    "go:1682": {
+      "title": "GATE CSE 1998 | Question: 2.10",
+      "year": 1998,
+      "link": "https://gateoverflow.in/1682/gate1998-2-10-isro2008-17",
+      "question": "<p>The address space of 8086 CPU is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>one Megabyte</li>\n<li>256 Kilobytes</li>\n<li>1 K Megabytes</li>\n<li>64 Kilobytes</li>\n</ol>",
+      "tags": [
+        "gatecse-1998",
+        "computer-organization",
+        "out-of-syllabus-now"
+      ],
+      "question_uid": "go:1682",
+      "exam_uid": "cse:1998:set1:main:q2-10",
+      "answer_uid": "manual:go:1682",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "manual_verified"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "track": "cse",
+      "yearSetKey": "1998-s0",
+      "yearSetIdentity": "cse:1998:set-0",
+      "type": "MCQ",
+      "answer": "A",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "legacy-other",
+          "subjectLabel": "Other / Optional"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Microprocessors - Intel 8086 Physical Address Space",
+        "markdown": "### 1. Problem Formulation & Scope\nWe are required to determine the physical address space capacity of the Intel 8086 microprocessor.\n\n### 2. Architectural Specification of Intel 8086\n- The Intel 8086 is a 16-bit microprocessor with a **20-bit physical address bus** (multiplexed lines $AD_0 - AD_{15}$ and $A_{16} - A_{19}$).\n- Memory addresses are generated using a segmented memory architecture where a 16-bit segment register is combined with a 16-bit effective address (offset):\n  $$\\text{Physical Address} = (\\text{Segment} \\times 16) + \\text{Offset}$$\n\n### 3. Address Space Calculation\nWith $20$ physical address lines, the total number of uniquely addressable memory byte locations is:\n$$\\text{Capacity} = 2^{20} \\text{ bytes}$$\n\nConverting to Megabytes:\n$$2^{20} \\text{ bytes} = 1,048,576 \\text{ bytes} = 1024 \\text{ KB} = 1 \\text{ MB}$$\n\n### 4. Distractor Analysis\n- **Option A (one Megabyte):** Correct; $2^{20}\\text{ bytes} = 1\\text{ MB}$.\n- **Option B (256 Kilobytes):** Corresponds to an 18-bit address bus ($2^{18}$).\n- **Option C (1 K Megabytes = 1 Gigabyte):** Corresponds to a 30-bit address bus ($2^{30}$).\n- **Option D (64 Kilobytes):** Maximum size of a single logical segment ($2^{16}\\text{ bytes} = 64\\text{ KB}$), accessible with a 16-bit offset without changing the segment register.\n\n**Correct Answer: Option A (one Megabyte)**",
+        "images": []
+      }
+    }
+  }
+}

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://superawat.goatcounter.com https://*.googleusercontent.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://superawat.goatcounter.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+  />
+  <meta name="theme-color" content="#0d1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="GATE 2027 will be held on 6, 7, 13, 14, 20 and 21 February 2027 in FN (9:30 AM–12:30 PM) and AN (2:30–5:30 PM) shifts. Check the complete paper-code schedule for CS1, CS2, CS3, EC, ME, EE, CE, DA and all 30 papers." />
+  <meta name="robots" content="index,follow" />
+  <link rel="preload" as="image" href="/images/loaders/gateqa_loader_dark.webp" type="image/webp" media="(prefers-color-scheme: dark)" />
+  <link rel="preload" as="image" href="/images/loaders/gateqa_loader_light.webp" type="image/webp" media="(prefers-color-scheme: light)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
+  <script src="/js/theme-init.js"></script>
+  <title>GATE 2027 Exam Dates &amp; Paper Schedule | GateQA</title>
+  <link rel="canonical" href="https://gateqa.in/blog/gate-2027-exam-dates/" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" href="/question-bank-manifest.json" as="fetch" crossorigin="anonymous" />
+
+  <!-- Preconnect to Google Analytics origins to reduce DNS/TCP/TLS latency -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.google-analytics.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1RQ2SSMN6E"></script>
+  <script src="/js/gtag-init.js"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      text-rendering: optimizeLegibility;
+    }
+
+    #root {
+      min-height: 100vh;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    pre {
+      overflow: auto;
+    }
+
+    /* ── Static splash screen (hides FOUC until React mounts) ─────── */
+    #app-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.75rem;
+      background: #f9fafb;
+      transition: opacity 280ms ease, visibility 280ms ease;
+      /* Safe area for notched phones */
+      padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+
+    :root[data-theme="dark"] #app-splash {
+      background: #0d1117;
+    }
+
+    #app-splash.app-splash--hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #app-splash-logo {
+      /* Responsive: 2.75rem on mobile, 4rem on tablet+, 4.5rem on desktop */
+      width: clamp(2.75rem, 8vw, 4.5rem);
+      height: clamp(2.75rem, 8vw, 4.5rem);
+      object-fit: contain;
+      -webkit-user-select: none;
+              user-select: none;
+      pointer-events: none;
+      display: block;
+    }
+
+    #app-splash-text {
+      margin: 0;
+      color: #64748b;
+      /* Fluid font: 0.68rem on tiny phones, 0.78rem on larger screens */
+      font-size: clamp(0.68rem, 2.2vw, 0.78rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    :root[data-theme="dark"] #app-splash-text {
+      color: #8b949e;
+    }
+  </style>
+
+  <script src="/js/spa-redirect.js"></script>
+  <script type="module" crossorigin src="/assets/index-vFJAuVZ4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vendor-react-BtTa3Zre.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-preload-helper-CVfkMyKi.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-misc-Ci9Gz9ci.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-supabase-5dcIwzVo.js">
+  <link rel="modulepreload" crossorigin href="/assets/data-da-taxonomy-CSap4y6g.js">
+  <link rel="modulepreload" crossorigin href="/assets/data-taxonomy-lookup-BxoDmkRc.js">
+  <link rel="modulepreload" crossorigin href="/assets/util-weak-topic-BKNeAsN0.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-seo-BaB04rnT.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-router-DicDhK8u.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CUDNpNMp.css">
+  <meta name="keywords" content="GATE 2027 Exam Dates &amp; Paper Schedule, Exam Guides, GATE CSE, GATE 2027" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="GATE 2027 Exam Dates &amp; Paper Schedule | GateQA" />
+  <meta property="og:description" content="GATE 2027 will be held on 6, 7, 13, 14, 20 and 21 February 2027 in FN (9:30 AM–12:30 PM) and AN (2:30–5:30 PM) shifts. Check the complete paper-code schedule for CS1, CS2, CS3, EC, ME, EE, CE, DA and all 30 papers." />
+  <meta property="og:image" content="https://gateqa.in/og-cover.png" />
+  <meta property="og:url" content="https://gateqa.in/blog/gate-2027-exam-dates/" />
+  <meta property="og:site_name" content="GateQA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GATE 2027 Exam Dates &amp; Paper Schedule | GateQA" />
+  <meta name="twitter:description" content="GATE 2027 will be held on 6, 7, 13, 14, 20 and 21 February 2027 in FN (9:30 AM–12:30 PM) and AN (2:30–5:30 PM) shifts. Check the complete paper-code schedule for CS1, CS2, CS3, EC, ME, EE, CE, DA and all 30 papers." />
+  <meta name="twitter:image" content="https://gateqa.in/og-cover.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gateqa.in/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gateqa.in/blog/"},{"@type":"ListItem","position":3,"name":"GATE 2027 Exam Dates & Paper Schedule","item":"https://gateqa.in/blog/gate-2027-exam-dates/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GATE 2027 Exam Dates & Paper Schedule: February 6, 7, 13, 14, 20 & 21 — Shift-Wise Paper Codes","description":"GATE 2027 will be held on 6, 7, 13, 14, 20 and 21 February 2027 in FN (9:30 AM–12:30 PM) and AN (2:30–5:30 PM) shifts. Check the complete paper-code schedule for CS1, CS2, CS3, EC, ME, EE, CE, DA and all 30 papers.","url":"https://gateqa.in/blog/gate-2027-exam-dates/","isPartOf":{"@type":"WebSite","name":"GateQA","url":"https://gateqa.in"},"datePublished":"2026-12-19","dateModified":"2026-12-19"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GATE 2027 Exam Dates & Paper Schedule: February 6, 7, 13, 14, 20 & 21 — Shift-Wise Paper Codes","description":"GATE 2027 will be held on 6, 7, 13, 14, 20 and 21 February 2027 in FN (9:30 AM–12:30 PM) and AN (2:30–5:30 PM) shifts. Check the complete paper-code schedule for CS1, CS2, CS3, EC, ME, EE, CE, DA and all 30 papers.","url":"https://gateqa.in/blog/gate-2027-exam-dates/","datePublished":"2026-12-19","dateModified":"2026-12-19","mainEntityOfPage":{"@type":"WebPage","@id":"https://gateqa.in/blog/gate-2027-exam-dates/"},"author":{"@type":"Organization","name":"GateQA Editorial Team"},"publisher":{"@type":"Organization","name":"GateQA","logo":{"@type":"ImageObject","url":"https://gateqa.in/logo.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When is GATE 2027?","acceptedAnswer":{"@type":"Answer","text":"GATE 2027 will be held on 6th, 7th, 13th, 14th, 20th and 21st February 2027 — three consecutive Saturday–Sunday weekends — in two shifts each day."}},{"@type":"Question","name":"What are the GATE 2027 shift timings?","acceptedAnswer":{"@type":"Answer","text":"The forenoon (FN) shift is 9:30 AM to 12:30 PM and the afternoon (AN) shift is 2:30 PM to 5:30 PM, on all six exam days."}},{"@type":"Question","name":"When is GATE CS 2027?","acceptedAnswer":{"@type":"Answer","text":"CS is conducted in 3 shifts: CS1 on 6th February FN, CS2 on 6th February AN, and CS3 on 7th February FN. EC, CE and DA are each conducted in 2 shifts (EC1/EC2, CE1/CE2 and DA1/DA2). Your admit card will show which shift is allotted to you."}},{"@type":"Question","name":"When are GATE EC, EE, ME, CE and DA in 2027?","acceptedAnswer":{"@type":"Answer","text":"EC is on 13th February (EC1 FN, EC2 AN), EE on 7th February AN, ME on 13th February AN, CE on 20th February (CE1 FN, CE2 AN), and DA on 14th February (DA1 FN, DA2 AN)."}},{"@type":"Question","name":"Is the GATE 2027 paper schedule final?","acceptedAnswer":{"@type":"Answer","text":"No. IIT Madras publishes the schedule as tentative and subject to change. Always confirm your exact date, shift and paper code on the official website and your admit card before making travel plans."}},{"@type":"Question","name":"When will GATE 2027 results be declared?","acceptedAnswer":{"@type":"Answer","text":"As per the official important-dates page, GATE 2027 results will be announced on 19th March 2027. The exam city allotment notification is scheduled for 4th January 2027, and admit card download dates are yet to be announced."}}]}</script>
+</head>
+
+<body>
+  <noscript>
+    <div style="max-width:800px;margin:40px auto;padding:20px;font-family:sans-serif;">
+      <h1>GateQA — Free GATE CS Previous Year Questions &amp; Mock Tests</h1>
+      <p>GateQA is a free GATE CS preparation platform with 3,500+ previous-year questions
+      (1987&ndash;2026), 36,000+ aptitude questions, full-length year-wise mock tests, a built-in
+      GATE calculator, performance analytics, and full offline support.</p>
+      <p>Practice questions from Operating Systems, Algorithms, DBMS, Computer Networks,
+      Theory of Computation, Discrete Mathematics, Compiler Design, Digital Logic,
+      Computer Organization, Software Engineering, and Engineering Mathematics.</p>
+      <a href="https://gateqa.in/gate-cs-pyq">Browse GATE CS PYQs</a> |
+      <a href="https://gateqa.in/mock-tests">Take Mock Tests</a> |
+      <a href="https://gateqa.in/who-will-conduct-gate-2027">GATE 2027 Organizer</a>
+    </div>
+  </noscript>
+  <div id="seo-brand-text" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+    <h1>GateQA — Free GATE CS Preparation Platform</h1>
+    <p>GateQA is a free GATE CS preparation platform featuring 3,500+ previous-year questions (1987&ndash;2026),
+    36,000+ aptitude questions, subject-wise and year-wise mock tests, performance analytics,
+    and full offline support. Practice Operating Systems, Algorithms, DBMS, Computer Networks,
+    Theory of Computation, Discrete Mathematics, Compiler Design, Digital Logic, and more.</p>
+    <a href="https://gateqa.in/who-will-conduct-gate-2027">Who will conduct GATE 2027?</a>
+  </div>
+  <div id="root">
+  <div id="app-splash" aria-live="polite" role="status">
+    <div id="app-splash-spinner" aria-hidden="true"></div>
+    <p id="app-splash-text">Loading GateQA</p>
+  </div>
+  <main class="seo-prerender" style="max-width: 860px; margin: 0 auto; padding: 32px 20px; font-family: Inter, "Segoe UI", system-ui, sans-serif; line-height: 1.6; color: #0f172a;">
+    <p style="margin: 0 0 8px; color: #0369a1; font-size: 13px; font-weight: 700; text-transform: uppercase;">GATE 2027 Paper Schedule</p>
+    <h1 style="margin: 0; font-size: 36px; line-height: 1.15;">GATE 2027 Exam Dates &amp; Paper Schedule: February 6, 7, 13, 14, 20 &amp; 21 — Shift-Wise Paper Codes</h1>
+    <nav style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;"><a href="/practice/" style="color: #0284c7; text-decoration: none; font-weight: 600; margin-right: 12px;">Start Practising GATE 2027 PYQs Shift-Wise →</a></nav>
+<div style="margin-top: 28px; border-top: 1px solid #e2e8f0; padding-top: 24px;">
+        <h2 style="font-size: 20px; color: #1e293b; margin-top: 0;">Overview &amp; Analysis</h2>
+        <p style="color: #334155; margin-bottom: 16px;">IIT Madras has released the <strong>GATE 2027 Paper Schedule</strong>. The examination will be conducted over <strong>three weekends — 6th &amp; 7th, 13th &amp; 14th, and 20th &amp; 21st February 2027</strong> — in two shifts every day. This page reproduces the official date-, day- and shift-wise paper codes exactly as published, so you can find your exact exam day in seconds.</p><div style="background:#f0f9ff;border-left:4px solid #0284c7;padding:14px 16px;border-radius:4px;color:#0c4a6e;margin:16px 0;"><ul style='margin-left: 1rem; list-style-type: disc;'><li><strong>Exam dates:</strong> 6, 7, 13, 14, 20 &amp; 21 February 2027 (Saturday–Sunday)</li><li><strong>Forenoon (FN):</strong> 9:30 AM – 12:30 PM</li><li><strong>Afternoon (AN):</strong> 2:30 PM – 5:30 PM</li><li><strong>GATE CS 2027:</strong> 3 shifts — CS1 on 6 Feb (FN), CS2 on 6 Feb (AN), CS3 on 7 Feb (FN)</li><li><strong>Status:</strong> Tentative and subject to change, as per IIT Madras</li></ul></div><ul style="list-style:none;padding:0;display:grid;gap:12px;margin-bottom:16px;">
+              <li style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;">
+                <strong>calendar 6 Exam Days</strong>
+                <p style="margin:4px 0 0;color:#475569;">6th, 7th, 13th, 14th, 20th &amp; 21st February 2027 — spread over 3 weekends.</p>
+              </li><li style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;">
+                <strong>clock 2 Shifts Daily</strong>
+                <p style="margin:4px 0 0;color:#475569;">FN 9:30 AM–12:30 PM and AN 2:30 PM–5:30 PM. Always confirm your shift on the admit card.</p>
+              </li><li style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;">
+                <strong>check-circle 30 Test Papers</strong>
+                <p style="margin:4px 0 0;color:#475569;">From CS, DA, EC, EE, ME and CE to the newly introduced RA (Robotics &amp; Automation).</p>
+              </li><li style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;">
+                <strong>warning Tentative Schedule</strong>
+                <p style="margin:4px 0 0;color:#475569;">IIT Madras marks the paper schedule with an asterisk: tentative and subject to change.</p>
+              </li>
+            </ul><h2 style="font-size: 28px; color: #0f172a; margin: 32px 0 16px;">GATE 2027 Paper Schedule (Official)</h2><p style="color: #334155; margin-bottom: 16px;">Every paper code is assigned one date and one shift. <strong>FN</strong> means the forenoon session (9:30 AM to 12:30 PM) and <strong>AN</strong> means the afternoon session (2:30 PM to 5:30 PM). Find your paper code in the table below:</p>
+              <div style="overflow-x: auto; margin: 24px 0; border: 1px solid #e2e8f0; border-radius: 8px;">
+                <table style="width: 100%; min-width: max-content; border-collapse: collapse; font-size: 14px; text-align: left;">
+                  <thead>
+                    <tr style="background-color: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                      <th style="padding: 10px 12px; font-weight: 600; color: #1e293b;">Date</th><th style="padding: 10px 12px; font-weight: 600; color: #1e293b;">Day</th><th style="padding: 10px 12px; font-weight: 600; color: #1e293b;">FN — 9:30 AM to 12:30 PM</th><th style="padding: 10px 12px; font-weight: 600; color: #1e293b;">AN — 2:30 PM to 5:30 PM</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">6th February 2027</td><td style="padding: 10px 12px; color: #475569;">Saturday</td><td style="padding: 10px 12px; color: #475569;">CS1, MT</td><td style="padding: 10px 12px; color: #475569;">CS2, ES</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">7th February 2027</td><td style="padding: 10px 12px; color: #475569;">Sunday</td><td style="padding: 10px 12px; color: #475569;">CS3, GG, RA</td><td style="padding: 10px 12px; color: #475569;">AG, BM, EE, GE, MN, XH</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">13th February 2027</td><td style="padding: 10px 12px; color: #475569;">Saturday</td><td style="padding: 10px 12px; color: #475569;">EC1, ST, XE, XL</td><td style="padding: 10px 12px; color: #475569;">EC2, ME</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">14th February 2027</td><td style="padding: 10px 12px; color: #475569;">Sunday</td><td style="padding: 10px 12px; color: #475569;">AE, AR, DA1, EY, IN, PE</td><td style="padding: 10px 12px; color: #475569;">CH, DA2, PI</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">20th February 2027</td><td style="padding: 10px 12px; color: #475569;">Saturday</td><td style="padding: 10px 12px; color: #475569;">CE1</td><td style="padding: 10px 12px; color: #475569;">CE2</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">21st February 2027</td><td style="padding: 10px 12px; color: #475569;">Sunday</td><td style="padding: 10px 12px; color: #475569;">BT, MA</td><td style="padding: 10px 12px; color: #475569;">CY, NM, PH</td>
+                      </tr>
+                    
+                  </tbody>
+                </table>
+              </div>
+            <div style="background:#f0f9ff;border-left:4px solid #0284c7;padding:14px 16px;border-radius:4px;color:#0c4a6e;margin:16px 0;"><strong>* Tentative and subject to change.</strong> This is the footnote carried on the official schedule published by IIT Madras. Treat these dates as the working plan for your preparation and travel, but re-check the official GATE 2027 website before booking anything non-refundable.</div><h2 style="font-size: 28px; color: #0f172a; margin: 32px 0 16px;">Find Your Branch Paper in Seconds</h2><p style="color: #334155; margin-bottom: 16px;">Most aspirants search only for their own branch. Here is the same schedule filtered for the most opted papers — note that a few papers (CS, EC, CE and DA) are split across shifts, explained in the next section:</p>
+              <div style="overflow-x: auto; margin: 24px 0; border: 1px solid #e2e8f0; border-radius: 8px;">
+                <table style="width: 100%; min-width: max-content; border-collapse: collapse; font-size: 14px; text-align: left;">
+                  <thead>
+                    <tr style="background-color: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                      <th style="padding: 10px 12px; font-weight: 600; color: #1e293b;">Paper</th><th style="padding: 10px 12px; font-weight: 600; color: #1e293b;">Paper Code(s)</th><th style="padding: 10px 12px; font-weight: 600; color: #1e293b;">Date(s) &amp; Shift(s)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Computer Science &amp; IT (CS)</td><td style="padding: 10px 12px; color: #475569;">CS1 / CS2 / CS3</td><td style="padding: 10px 12px; color: #475569;">3 shifts: 6 Feb FN, 6 Feb AN, 7 Feb FN</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Data Science &amp; AI (DA)</td><td style="padding: 10px 12px; color: #475569;">DA1 / DA2</td><td style="padding: 10px 12px; color: #475569;">2 shifts: 14 Feb FN, 14 Feb AN</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Electronics &amp; Communication (EC)</td><td style="padding: 10px 12px; color: #475569;">EC1 / EC2</td><td style="padding: 10px 12px; color: #475569;">2 shifts: 13 Feb FN, 13 Feb AN</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Electrical Engineering (EE)</td><td style="padding: 10px 12px; color: #475569;">EE</td><td style="padding: 10px 12px; color: #475569;">7 Feb, AN (2:30–5:30 PM)</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Mechanical Engineering (ME)</td><td style="padding: 10px 12px; color: #475569;">ME</td><td style="padding: 10px 12px; color: #475569;">13 Feb, AN (2:30–5:30 PM)</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Civil Engineering (CE)</td><td style="padding: 10px 12px; color: #475569;">CE1 / CE2</td><td style="padding: 10px 12px; color: #475569;">2 shifts: 20 Feb FN, 20 Feb AN</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Instrumentation Engineering (IN)</td><td style="padding: 10px 12px; color: #475569;">IN</td><td style="padding: 10px 12px; color: #475569;">14 Feb, FN (9:30 AM–12:30 PM)</td>
+                      </tr>
+                    
+                  </tbody>
+                </table>
+              </div>
+            <h2 style="font-size: 28px; color: #0f172a; margin: 32px 0 16px;">What Do CS1, CS2, CS3, EC1, EC2 and CE1, CE2 Mean?</h2><p style="color: #334155; margin-bottom: 16px;">Papers with very large numbers of candidates are conducted in more than one shift, and each shift gets its own code:</p><ul style="color: #334155; margin-bottom: 16px; padding-left: 20px;">
+              <li style="margin-bottom: 8px;"><strong>CS is conducted in 3 shifts — CS1, CS2 and CS3</strong> — 6 Feb FN, 6 Feb AN and 7 Feb FN respectively. Your admit card will show which one of the three shifts is allotted to you.</li><li style="margin-bottom: 8px;"><strong>EC is conducted in 2 shifts — EC1 and EC2</strong> (13 Feb FN / AN), <strong>CE in 2 shifts — CE1 and CE2</strong> (20 Feb FN / AN), and <strong>DA in 2 shifts — DA1 and DA2</strong> (14 Feb FN / AN).</li><li style="margin-bottom: 8px;">The syllabus and pattern are the same across the split shifts of a paper — only the question set and session differ. Do not plan travel or leave until your city allotted and admit card confirm your exact date and shift.</li>
+            </ul><h2 style="font-size: 28px; color: #0f172a; margin: 32px 0 16px;">Weekend-Wise Summary</h2>
+              <div style="overflow-x: auto; margin: 24px 0; border: 1px solid #e2e8f0; border-radius: 8px;">
+                <table style="width: 100%; min-width: max-content; border-collapse: collapse; font-size: 14px; text-align: left;">
+                  <thead>
+                    <tr style="background-color: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                      <th style="padding: 10px 12px; font-weight: 600; color: #1e293b;">Weekend</th><th style="padding: 10px 12px; font-weight: 600; color: #1e293b;">Dates</th><th style="padding: 10px 12px; font-weight: 600; color: #1e293b;">Major Papers in This Weekend</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Week 1</td><td style="padding: 10px 12px; color: #475569;">6th–7th February 2027</td><td style="padding: 10px 12px; color: #475569;">CS (CS1/CS2/CS3), EE, RA, ES, MT, GG, AG, BM, GE, MN, XH</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Week 2</td><td style="padding: 10px 12px; color: #475569;">13th–14th February 2027</td><td style="padding: 10px 12px; color: #475569;">EC (EC1/EC2), ME, DA (DA1/DA2), IN, AE, AR, CH, PI, ST, XE, XL, EY, PE</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Week 3</td><td style="padding: 10px 12px; color: #475569;">20th–21st February 2027</td><td style="padding: 10px 12px; color: #475569;">CE (CE1/CE2), MA, BT, CY, NM, PH</td>
+                      </tr>
+                    
+                  </tbody>
+                </table>
+              </div>
+            <p style="color: #334155; margin-bottom: 16px;">This weekend split also fixes your effective revision deadline: a Week-1 paper (like CS) means your full syllabus should be finished well before 6 February, while Week-3 papers (like CE) get roughly two extra weeks — but only if your branch is actually scheduled there. Always work backwards from <strong>your</strong> date above, not from the last exam date.</p><h2 style="font-size: 28px; color: #0f172a; margin: 32px 0 16px;">Appearing for Two Papers? Check for a Slot Clash</h2><p style="color: #334155; margin-bottom: 16px;">GATE allows a candidate to appear in up to two test papers, but the secondary paper must be from the officially permitted combinations and the two papers must not fall in the same shift. For example, CS (primary) can be combined with DA, EC, ME, MA, PH, RA, ST or GE as the secondary paper — none of which clash with the CS1/CS2/CS3 slots in Week 1. IIT Madras also notes that the centre for the secondary paper may be in the same city but different from the primary paper centre, so check both admit-card entries carefully.</p><h2 style="font-size: 28px; color: #0f172a; margin: 32px 0 16px;">Other Key GATE 2027 Dates to Watch</h2><p style="color: #334155; margin-bottom: 16px;">Alongside the exam days, mark these milestones from the official important-dates page (all dates are liable to change):</p>
+              <div style="overflow-x: auto; margin: 24px 0; border: 1px solid #e2e8f0; border-radius: 8px;">
+                <table style="width: 100%; min-width: max-content; border-collapse: collapse; font-size: 14px; text-align: left;">
+                  <thead>
+                    <tr style="background-color: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                      <th style="padding: 10px 12px; font-weight: 600; color: #1e293b;">Milestone</th><th style="padding: 10px 12px; font-weight: 600; color: #1e293b;">Official Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">GOAPS opened</td><td style="padding: 10px 12px; color: #475569;">2nd September 2026</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Regular registration closed</td><td style="padding: 10px 12px; color: #475569;">5th October 2026</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Extended registration closed (with late fee)</td><td style="padding: 10px 12px; color: #475569;">12th October 2026</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Special registration window (with late fee)</td><td style="padding: 10px 12px; color: #475569;">15th October 2026, 10:30 AM – 16th October 2026, 10:29 AM</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Exam city allotment notification</td><td style="padding: 10px 12px; color: #475569;">4th January 2027</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Admit card download</td><td style="padding: 10px 12px; color: #475569;">To be announced (TBA)</td>
+                      </tr>
+                    
+                      <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px; color: #475569;">Announcement of results</td><td style="padding: 10px 12px; color: #475569;">19th March 2027</td>
+                      </tr>
+                    
+                  </tbody>
+                </table>
+              </div>
+            <h2 style="font-size: 28px; color: #0f172a; margin: 32px 0 16px;">What Should You Do With This Schedule?</h2><ul style="color: #334155; margin-bottom: 16px; padding-left: 20px;">
+              <li style="margin-bottom: 8px;"><strong>Note your date and shift,</strong> then set your syllabus-completion deadline at least 3–4 weeks before it for revision and mocks.</li><li style="margin-bottom: 8px;"><strong>Do not book non-refundable travel yet</strong> — the schedule is marked tentative and your exact CS1/CS2/CS3-type shift is confirmed only on the admit card.</li><li style="margin-bottom: 8px;"><strong>Download the official mock tests</strong> in your paper's shift timing so your body clock matches a 9:30 AM or 2:30 PM start.</li><li style="margin-bottom: 8px;"><strong>Keep practising PYQs</strong> — work backwards from your exam date with subject-wise previous-year questions.</li>
+            </ul><h2 style="font-size: 28px; color: #0f172a; margin: 32px 0 16px;">Official Resources</h2><p style="color: #334155; margin-bottom: 16px;">Always cross-check this page against IIT Madras before acting on any date:</p><p style="color: #334155; margin-bottom: 16px;">[object Object]</p><nav aria-label="Related articles" style="margin-top:16px;margin-bottom:16px;">
+              <p style="font-weight:600;margin-bottom:8px;">Related Articles:</p>
+              <ul style="list-style:none;padding:0;">
+                <li style="margin-bottom:6px;"><a href="/blog/gate-2027" style="color:#0284c7;">GATE 2027 Official Notification, Eligibility &amp; Fees</a></li><li style="margin-bottom:6px;"><a href="/blog/who-will-conduct-gate-2027" style="color:#0284c7;">Who Is Conducting GATE 2027? (IIT Madras)</a></li><li style="margin-bottom:6px;"><a href="/blog/gate-exam-pattern" style="color:#0284c7;">GATE Exam Pattern — 65Q, 100 Marks, 3 Hours</a></li><li style="margin-bottom:6px;"><a href="/blog/gate-cs-vs-gate-da" style="color:#0284c7;">GATE CS vs GATE DA — Paper Choice Compared</a></li>
+              </ul>
+            </nav>
+       </div>
+<div style="margin-top: 28px; border-top: 1px solid #e2e8f0; padding-top: 24px;">
+        <h2 style="font-size: 20px; color: #1e293b; margin-top: 0;">Frequently Asked Questions (FAQ)</h2>
+        
+          <div style="margin-bottom: 20px;">
+            <h3 style="font-size: 16px; color: #0f172a; margin: 0 0 6px 0;">Q: When is GATE 2027?</h3>
+            <p style="color: #334155; margin: 0;">A: GATE 2027 will be held on 6th, 7th, 13th, 14th, 20th and 21st February 2027 — three consecutive Saturday–Sunday weekends — in two shifts each day.</p>
+          </div>
+        
+          <div style="margin-bottom: 20px;">
+            <h3 style="font-size: 16px; color: #0f172a; margin: 0 0 6px 0;">Q: What are the GATE 2027 shift timings?</h3>
+            <p style="color: #334155; margin: 0;">A: The forenoon (FN) shift is 9:30 AM to 12:30 PM and the afternoon (AN) shift is 2:30 PM to 5:30 PM, on all six exam days.</p>
+          </div>
+        
+          <div style="margin-bottom: 20px;">
+            <h3 style="font-size: 16px; color: #0f172a; margin: 0 0 6px 0;">Q: When is GATE CS 2027?</h3>
+            <p style="color: #334155; margin: 0;">A: CS is conducted in 3 shifts: CS1 on 6th February FN, CS2 on 6th February AN, and CS3 on 7th February FN. EC, CE and DA are each conducted in 2 shifts (EC1/EC2, CE1/CE2 and DA1/DA2). Your admit card will show which shift is allotted to you.</p>
+          </div>
+        
+          <div style="margin-bottom: 20px;">
+            <h3 style="font-size: 16px; color: #0f172a; margin: 0 0 6px 0;">Q: When are GATE EC, EE, ME, CE and DA in 2027?</h3>
+            <p style="color: #334155; margin: 0;">A: EC is on 13th February (EC1 FN, EC2 AN), EE on 7th February AN, ME on 13th February AN, CE on 20th February (CE1 FN, CE2 AN), and DA on 14th February (DA1 FN, DA2 AN).</p>
+          </div>
+        
+          <div style="margin-bottom: 20px;">
+            <h3 style="font-size: 16px; color: #0f172a; margin: 0 0 6px 0;">Q: Is the GATE 2027 paper schedule final?</h3>
+            <p style="color: #334155; margin: 0;">A: No. IIT Madras publishes the schedule as tentative and subject to change. Always confirm your exact date, shift and paper code on the official website and your admit card before making travel plans.</p>
+          </div>
+        
+          <div style="margin-bottom: 20px;">
+            <h3 style="font-size: 16px; color: #0f172a; margin: 0 0 6px 0;">Q: When will GATE 2027 results be declared?</h3>
+            <p style="color: #334155; margin: 0;">A: As per the official important-dates page, GATE 2027 results will be announced on 19th March 2027. The exam city allotment notification is scheduled for 4th January 2027, and admit card download dates are yet to be announced.</p>
+          </div>
+        
+       </div>
+    <p style="margin-top: 36px; border-top: 1px solid #e2e8f0; padding-top: 16px; color: #64748b; font-size: 14px;">This static SEO snapshot loads the full interactive GateQA app when JavaScript is available.</p>
+  </main>
+</div>
+</body>
+
+</html>

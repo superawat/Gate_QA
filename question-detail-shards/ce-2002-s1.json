@@ -1,0 +1,2278 @@
+{
+  "generatedAt": "2026-12-07T10:33:14.707Z",
+  "shardKey": "ce-2002-s1",
+  "yearSetKey": "ce-2002-s1",
+  "yearSetIdentity": "ce:2002:set-1",
+  "track": "ce",
+  "year": 2002,
+  "set": 1,
+  "label": "2002 Set 1",
+  "questionCount": 50,
+  "recordsByQuestionUid": {
+    "ce:2002:q1": {
+      "question_uid": "ce:2002:q1",
+      "legacy_uid": "pp:ce:2002:q1",
+      "exam_uid": "ce:2002:set1:main:q1",
+      "title": "GATE CE 2002 | Set 1 | Question: 1",
+      "section": "main",
+      "question_number": 1,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Eigen values of the following matrix are: <br>$$\\begin{bmatrix} -1 &4 \\\\ 4&-1 \\end{bmatrix}$$",
+      "options": [
+        "3 and -5",
+        "-3 and 5",
+        "-3 and -5",
+        "3 and 5"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "linear-algebra",
+          "subtopicLabel": "Linear Algebra"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "linear-algebra"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Linear Algebra — Eigenvalues of a $2 \\times 2$ Matrix",
+        "markdown": "### Concept & Governing Principle\nThe eigenvalues $\\lambda$ of a square matrix $A$ are the roots of its characteristic equation:\n$$|A - \\lambda I| = 0$$\n\n### Given Data\n$$A = \\begin{bmatrix} -1 & 4 \\\\ 4 & -1 \\end{bmatrix}$$\n\n### Step-by-Step Derivation\nSet up the characteristic determinant:\n$$\\begin{vmatrix} -1 - \\lambda & 4 \\\\ 4 & -1 - \\lambda \\end{vmatrix} = 0$$\n\nExpanding the determinant:\n$$(-1 - \\lambda)^2 - (4)(4) = 0$$\n$$(\\lambda + 1)^2 = 16$$\n$$\\lambda + 1 = \\pm 4$$\n\nSolving for $\\lambda$:\n- $\\lambda_1 = 4 - 1 = 3$\n- $\\lambda_2 = -4 - 1 = -5$\n\n**Verification:**\n- Sum of eigenvalues $= 3 + (-5) = -2 = \\text{tr}(A) = -1 + (-1)$.\n- Product of eigenvalues $= 3 \\times (-5) = -15 = \\det(A) = (-1)(-1) - 16$.\n\n### Option Evaluation\nThe eigenvalues are **3 and -5**, which matches **Option A**.\n\nTherefore, the correct answer is **Option A (3 and -5)**.",
+        "images": []
+      }
+    },
+    "ce:2002:q2": {
+      "question_uid": "ce:2002:q2",
+      "legacy_uid": "pp:ce:2002:q2",
+      "exam_uid": "ce:2002:set1:main:q2",
+      "title": "GATE CE 2002 | Set 1 | Question: 2",
+      "section": "main",
+      "question_number": 2,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The value of the following definite integral is: <br>$\\int_{\\frac{-\\pi }{2}}^{\\frac{\\pi }{2}}\\frac{sin2x}{1+cosx}dx$",
+      "options": [
+        "-2 ln2",
+        "2",
+        "0",
+        "$(ln 2)^{2}$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "calculus",
+          "subtopicLabel": "Calculus"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "calculus"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Calculus",
+        "markdown": "Since the givem function is odd function therefore in the given limits the integral will be zero.\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2002:q3": {
+      "question_uid": "ce:2002:q3",
+      "legacy_uid": "pp:ce:2002:q3",
+      "exam_uid": "ce:2002:set1:main:q3",
+      "title": "GATE CE 2002 | Set 1 | Question: 3",
+      "section": "main",
+      "question_number": 3,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The following function has a local minima at which value of $x$? <br>$f(x)=x\\sqrt{5-x^{2}}$",
+      "options": [
+        "$-\\frac{\\sqrt{5}}{2}$",
+        "$\\sqrt{5}$",
+        "$\\sqrt{\\frac{5}{2}}$",
+        "$-\\sqrt{\\frac{5}{2}}$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "calculus",
+          "subtopicLabel": "Calculus"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "calculus"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Calculus",
+        "markdown": "$$\\begin{aligned} f\\left ( x \\right )&=x\\sqrt{5-x^{2}} \\\\ {f}'\\left ( x \\right )&=\\sqrt{5-x^{2}}+\\frac{x\\times -2x}{2\\sqrt{5-x^{2}}} \\\\ 5-x^{2}&=x^{2} \\\\ 2x^{2}&=5 \\\\ x&=\\pm \\sqrt{\\frac{5}{2}}\\end{aligned}$$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2002:q4": {
+      "question_uid": "ce:2002:q4",
+      "legacy_uid": "pp:ce:2002:q4",
+      "exam_uid": "ce:2002:set1:main:q4",
+      "title": "GATE CE 2002 | Set 1 | Question: 4",
+      "section": "main",
+      "question_number": 4,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "For the loading given in the figure below, two statements (I and II) are made. <br> <img src=\"/question-images/ce/2002/ce-2002-949a256acb.webp\"/><br> I. Member AB Carries shear force and bending moment.<br>\nII. Member BC carries axial load and shear force.<br><br>\nWhich of the following is true?",
+      "options": [
+        "Statement I is true but II is false",
+        "Statement I is false but II is true",
+        "Both statements I and II are true",
+        "Both statements I and II are false"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-solid-mechanics",
+          "subjectLabel": "Solid Mechanics",
+          "subtopicSlug": "shear-force-and-bending-moment",
+          "subtopicLabel": "Shear Force and Bending Moment"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-solid-mechanics",
+          "shear-force-and-bending-moment"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Solid Mechanics - Shear Force and Bending Moment",
+        "markdown": "<img src=\"/question-images/ce/2002/ce-2002-5104ce74d1.webp\" />\n\nMember AB carries shear force and bending\n\nmoment both. Hence statement-I is true\n\n<img src=\"/question-images/ce/2002/ce-2002-84e4ca80e7.webp\" />\n\nMember BC carries axial load and bending\n\nmoment only. Hence statement-II is false.\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "ce:2002:q5": {
+      "question_uid": "ce:2002:q5",
+      "legacy_uid": "pp:ce:2002:q5",
+      "exam_uid": "ce:2002:set1:main:q5",
+      "title": "GATE CE 2002 | Set 1 | Question: 5",
+      "section": "main",
+      "question_number": 5,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Read the following two statements<br><br>\nI. Maximum strain in concrete at the outermost compression fibre is taken to\nbe 0.0035 in bending<br>\nII. The maximum compressive strain in concrete in axial compression is taken\nas 0.002.<br><br>\nKeeping the provisions of IS 456-2000 on limit state design in mind, which of the\nfollowing is true?",
+      "options": [
+        "Statement I is true but II is false",
+        "Statement I is false but II is true",
+        "Both statement I and II are true",
+        "Both statements I and II are false"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-rcc-structures",
+          "subjectLabel": "RCC Structures",
+          "subtopicSlug": "working-stress-and-limit-state-method",
+          "subtopicLabel": "Working Stress and Limit State Method"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-rcc-structures",
+          "working-stress-and-limit-state-method"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Limit State Design of RCC — Maximum Concrete Strains (IS 456:2000)",
+        "markdown": "### Concept & Governing Principle\nIS 456:2000 specifies limiting compressive strains in concrete under the Limit State of Collapse for different loading conditions.\n\n### Step-by-Step Evaluation\n1. **Statement I:** *Maximum strain in concrete at the outermost compression fibre is taken to be $0.0035$ in bending.*\n   - Per **IS 456:2000, Clause 38.1(b)** (Limit State of Collapse: Flexure), the maximum strain in concrete at the outermost compression fibre is taken as **$0.0035$** in bending.\n   - Therefore, **Statement I is true**.\n\n2. **Statement II:** *The maximum compressive strain in concrete in axial compression is taken as $0.002$.*\n   - Per **IS 456:2000, Clause 39.1(a)** (Limit State of Collapse: Compression), the maximum compressive strain in concrete in axial compression is taken as **$0.002$**.\n   - Therefore, **Statement II is true**.\n\n*(Note: When a section is subjected to combined axial compression and bending with no tension on the section, Clause 39.1(b) specifies a maximum strain at the highly compressed extreme fibre of $0.0035 - 0.75\\varepsilon_{\\min}$, where $\\varepsilon_{\\min}$ is the strain at the least compressed fibre.)*\n\n### Option Evaluation\nSince both Statement I and Statement II are true as per IS 456:2000, **Option C** is correct.\n\nTherefore, the correct answer is **Option C (Both statement I and II are true)**.",
+        "images": []
+      }
+    },
+    "ce:2002:q6": {
+      "question_uid": "ce:2002:q6",
+      "legacy_uid": "pp:ce:2002:q6",
+      "exam_uid": "ce:2002:set1:main:q6",
+      "title": "GATE CE 2002 | Set 1 | Question: 6",
+      "section": "main",
+      "question_number": 6,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "As per the provisions of IS 456-2000, the (short term) modulus of elesticity of\nM25 grade concrete (in $N/mm^2$) can be assumed to be",
+      "options": [
+        "25000",
+        "28500",
+        "30000",
+        "36000"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-rcc-structures",
+          "subjectLabel": "RCC Structures",
+          "subtopicSlug": "working-stress-and-limit-state-method",
+          "subtopicLabel": "Working Stress and Limit State Method"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-rcc-structures",
+          "working-stress-and-limit-state-method"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "RCC Structures - Working Stress and Limit State Method",
+        "markdown": "$$\\begin{aligned} E &=5000 \\sqrt{f_{c k}}=5000 \\sqrt{25} \\\\ &=5000 \\times 5=25000 \\mathrm{N} / \\mathrm{mm}^{2} \\end{aligned}$$\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "ce:2002:q7": {
+      "question_uid": "ce:2002:q7",
+      "legacy_uid": "pp:ce:2002:q7",
+      "exam_uid": "ce:2002:set1:main:q7",
+      "title": "GATE CE 2002 | Set 1 | Question: 7",
+      "section": "main",
+      "question_number": 7,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The shear modulus (G), modulus of elasticity (E) and the Poisson's ratio (v) of\na material are related as,",
+      "options": [
+        "$G=\\frac{E}{2(1+v)}$",
+        "$E=\\frac{G}{2(1+v)}$",
+        "$G=\\frac{E}{2(1-v)}$",
+        "$E=\\frac{G}{2(1-v)}$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-solid-mechanics",
+          "subjectLabel": "Solid Mechanics",
+          "subtopicSlug": "properties-of-metals-stress-and-strain",
+          "subtopicLabel": "Properties of Metals, Stress and Strain"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-solid-mechanics",
+          "properties-of-metals-stress-and-strain"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Elastic Constants Relation for Isotropic Materials",
+        "markdown": "### Concept / Governing Principle\nFor a homogeneous, isotropic, linearly elastic material, the three elastic constants—modulus of elasticity ($E$), shear modulus ($G$), and Poisson's ratio ($\\nu$)—are interrelated through Hooke's law and strain transformation.\n\n### Step-by-Step Derivation\nConsider a square element subjected to pure shear stress $\\tau$. Pure shear is statically equivalent to equal and opposite principal normal stresses on planes oriented at $45^\\circ$:\n$$\\sigma_1 = +\\tau, \\qquad \\sigma_2 = -\\tau$$\n\nBy generalized Hooke's law, the principal normal strain along direction $1$ is:\n$$\\varepsilon_1 = \\frac{\\sigma_1}{E} - \\nu \\frac{\\sigma_2}{E} = \\frac{\\tau}{E} - \\nu\\left(\\frac{-\\tau}{E}\\right) = \\frac{\\tau}{E}(1 + \\nu)$$\n\nFrom small-strain geometry of pure shear, the shear strain $\\gamma$ is twice the principal normal strain:\n$$\\gamma = 2\\varepsilon_1 = \\frac{2\\tau(1 + \\nu)}{E}$$\n\nBy Hooke's law in shear, $\\gamma = \\frac{\\tau}{G}$. Equating the two expressions for $\\gamma$:\n$$\\frac{\\tau}{G} = \\frac{2\\tau(1 + \\nu)}{E} \\implies E = 2G(1 + \\nu) \\implies G = \\frac{E}{2(1 + \\nu)}$$\n\n### Option Evaluation\n- **Option A**: $G = \\frac{E}{2(1+\\nu)}$ — Correct.\n- **Options B, C, D**: Incorrect algebraic forms or signs.\n\nTherefore, the correct answer is **Option A ($G=\\frac{E}{2(1+v)}$)**.",
+        "images": []
+      }
+    },
+    "ce:2002:q8": {
+      "question_uid": "ce:2002:q8",
+      "legacy_uid": "pp:ce:2002:q8",
+      "exam_uid": "ce:2002:set1:main:q8",
+      "title": "GATE CE 2002 | Set 1 | Question: 8",
+      "section": "main",
+      "question_number": 8,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "When designing steel structures, one must ensure that local buckling in webs\ndoes not take place. This check may not be very critical when using rolled steel\nsections because.",
+      "options": [
+        "Quality control at the time of manufacture of rolled sections is very good",
+        "Web depths available are small",
+        "Web stiffeners are in-built in rolled sections",
+        "Depth to thickness ratios (of the web) are appropriately adjusted"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-design-of-steel-structures",
+          "subjectLabel": "Design of Steel Structures",
+          "subtopicSlug": "beams",
+          "subtopicLabel": "Beams"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-design-of-steel-structures",
+          "beams"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Local Web Buckling in Rolled Steel Sections",
+        "markdown": "### Concept / Governing Principle\nLocal buckling of a plate element (such as the web of an I-section) under bending compression or shear is governed primarily by its slenderness—specifically, the clear depth-to-thickness ratio ($d/t_w$) of the web.\n\n### Step-by-Step Analysis\n1. **Governing Parameter**: According to steel design codes (IS 800), local buckling of an unstiffened web is avoided when $d/t_w$ remains below the codal limiting ratio (e.g., $d/t_w \\le 67\\varepsilon$ for shear buckling).\n2. **Rolled Sections vs. Built-up Plate Girders**: Standard hot-rolled steel I-sections (such as ISMB, ISLB, ISWB) are proportioned with relatively stocky webs whose $d/t_w$ ratios are already kept sufficiently low so that local web buckling is not critical under normal design loads. In contrast, built-up plate girders use deep, thin webs where $d/t_w$ is large and web stiffeners/buckling checks are essential.\n\n### Option Evaluation\n- **Option A**: Quality control affects material uniformity and tolerances, not geometric plate buckling resistance.\n- **Option B**: Rolled sections can have substantial web depths (e.g., ISMB 600); it is the *ratio* $d/t_w$, not absolute depth alone, that governs buckling.\n- **Option C**: Standard rolled sections do not have built-in web stiffeners.\n- **Option D**: Depth-to-thickness ratios ($d/t_w$) of rolled sections are appropriately proportioned so local web buckling is not critical — Correct.\n\nTherefore, the correct answer is **Option D (Depth to thickness ratios (of the web) are appropriately adjusted)**.",
+        "images": []
+      }
+    },
+    "ce:2002:q9": {
+      "question_uid": "ce:2002:q9",
+      "legacy_uid": "pp:ce:2002:q9",
+      "exam_uid": "ce:2002:set1:main:q9",
+      "title": "GATE CE 2002 | Set 1 | Question: 9",
+      "section": "main",
+      "question_number": 9,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "An ISMB 500 is used as a beam in a multi-storey construction. From the viewpoint\nof structural design, it can be considered to be 'laterally restrained' when,",
+      "options": [
+        "The tension flange is 'laterally restrained'",
+        "the compression flange is 'laterally restrained'",
+        "the web is adequately stiffened",
+        "the conditions in (A) and (C) are met"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-design-of-steel-structures",
+          "subjectLabel": "Design of Steel Structures",
+          "subtopicSlug": "beams",
+          "subtopicLabel": "Beams"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-design-of-steel-structures",
+          "beams"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Lateral-Torsional Buckling and Lateral Restraint of Steel Beams",
+        "markdown": "### Concept / Governing Principle\nLateral-torsional buckling (LTB) of an unrestrained flexural member occurs when the flange subjected to compressive bending stresses buckles laterally out of the plane of bending, accompanied by twisting of the cross-section.\n\n### Step-by-Step Analysis\n1. **Role of the Compression Flange**: Under bending, one flange is in tension and the other is in compression. The tension flange is inherently stabilized by tensile stresses, whereas the compression flange behaves like an axially loaded column that tends to buckle sideways.\n2. **Codal Criterion (IS 800)**: A beam (such as ISMB 500) is considered *laterally restrained* (laterally supported) if its **compression flange** is prevented from moving laterally (for instance, by being embedded in or connected to a concrete floor slab, or braced at sufficiently close intervals).\n\n### Option Evaluation\n- **Option A**: Restraining only the tension flange does not prevent the compression flange from buckling laterally.\n- **Option B**: Restraining the compression flange prevents lateral-torsional buckling — Correct.\n- **Option C**: Web stiffeners prevent local web buckling/crippling, not global lateral-torsional buckling.\n- **Option D**: Incorrect since (A) and (C) do not restrain the compression flange.\n\nTherefore, the correct answer is **Option B (the compression flange is 'laterally restrained')**.",
+        "images": []
+      }
+    },
+    "ce:2002:q10": {
+      "question_uid": "ce:2002:q10",
+      "legacy_uid": "pp:ce:2002:q10",
+      "exam_uid": "ce:2002:set1:main:q10",
+      "title": "GATE CE 2002 | Set 1 | Question: 10",
+      "section": "main",
+      "question_number": 10,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Data from a sieve analysis conducted on a given sample of soil showed that 67%\nof the particles passed through 75 micron IS sieve. The liquid limit and plastic\nlimit of the finer fraction was found to be 45 and 33 percents respectively. The\ngroup symbol of the given soil as per IS:1498-1970 is",
+      "options": [
+        "SC",
+        "MI",
+        "CH",
+        "MH"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "classification-of-soils-and-clay-minerals",
+          "subtopicLabel": "Classification of Soils and Clay Minerals"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "classification-of-soils-and-clay-minerals"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Classification of Soils and Clay Minerals",
+        "markdown": "% passing $75 \\mu$ sieve $\\gt 50 \\%$\n\nSo the soil might be, silt (M) or clay (C)\n\n$$\\begin{aligned} I_{p} \\text { of soil } &=w_{L}-w_{p} \\\\ &=45-33=12 \\end{aligned}$$\n\nEquation of A line is given by\n\n$$\\begin{aligned} I_{p} &=0.73\\left(w_{L}-20\\right) \\\\ &=0.73(45-20)=18.25 \\end{aligned}$$\n\n$\\because \\mathrm{I}_{\\mathrm{p}}\\text{ of soil } \\lt \\mathrm{I}_{\\mathrm{p}}\\text{ of A-line}$\n\n<img src=\"/question-images/ce/2002/ce-2002-5c07a4d4e7.webp\" />\n\n$\\therefore$ It will lie below A-line and also $35 \\lt w_{L} \\lt 50$\n\nSo it is MI.\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2002:q11": {
+      "question_uid": "ce:2002:q11",
+      "legacy_uid": "pp:ce:2002:q11",
+      "exam_uid": "ce:2002:set1:main:q11",
+      "title": "GATE CE 2002 | Set 1 | Question: 11",
+      "section": "main",
+      "question_number": 11,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The void ratios at the densest, loosest and the natural states of a sand deposit\nare 0.2, 0.6 and 0.4, respectively. The relative density of the deposit is",
+      "options": [
+        "100%",
+        "75%",
+        "50%",
+        "25%"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "properties-of-soils",
+          "subtopicLabel": "Properties of Soils"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "properties-of-soils"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Properties of Soils",
+        "markdown": "Relative density\n\n$$\\begin{aligned} &=\\frac{e_{\\max }-e_{\\text {natuat }}}{e_{\\max }-e_{\\min }} \\times 100 \\\\ &=\\frac{0.6-0.4}{0.6-0.2} \\times 100=50 \\% \\end{aligned}$$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2002:q12": {
+      "question_uid": "ce:2002:q12",
+      "legacy_uid": "pp:ce:2002:q12",
+      "exam_uid": "ce:2002:set1:main:q12",
+      "title": "GATE CE 2002 | Set 1 | Question: 12",
+      "section": "main",
+      "question_number": 12,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The following data were obtained from a liquid limit test conducted on a soil sample. <br> <img src=\"/question-images/ce/2002/ce-2002-1e7de189ee.webp\"/><br> The liquid limit of the soli is",
+      "options": [
+        "63.10%",
+        "62.80%",
+        "61.90%",
+        "60.60%"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "properties-of-soils",
+          "subtopicLabel": "Properties of Soils"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "properties-of-soils"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Properties of Soils",
+        "markdown": "The liquid limit is the water content corresponding\n\nto 25 number of blows\n\n$\\therefore w_{L}=61.9\\%$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2002:q13": {
+      "question_uid": "ce:2002:q13",
+      "legacy_uid": "pp:ce:2002:q13",
+      "exam_uid": "ce:2002:set1:main:q13",
+      "title": "GATE CE 2002 | Set 1 | Question: 13",
+      "section": "main",
+      "question_number": 13,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The specific gravity and insitu void ratio of a soil deposit are 2.71 and 0.85\nrespectively. The value of the critical hydraulic gradient is",
+      "options": [
+        "0.82",
+        "0.85",
+        "0.92",
+        "0.95"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "seepage-analysis",
+          "subtopicLabel": "Seepage Analysis"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "seepage-analysis"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Seepage Analysis",
+        "markdown": "$$\\begin{aligned} i_{c} &=\\frac{G-1}{1+e}=\\frac{2.71-1}{0.85+1} \\\\ &=\\frac{1.71}{0.85}=0.924 \\end{aligned}$$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2002:q14": {
+      "question_uid": "ce:2002:q14",
+      "legacy_uid": "pp:ce:2002:q14",
+      "exam_uid": "ce:2002:set1:main:q14",
+      "title": "GATE CE 2002 | Set 1 | Question: 14",
+      "section": "main",
+      "question_number": 14,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The observed value of the standard penetration number (N) at 10 m depth of a\nsilty sand deposit is 13. The unit weight of the soil is 16 $kN/m^3$. The N value after\ncorrecting for the presence of fines will be",
+      "options": [
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "shallow-foundation-and-bearing-capacity",
+          "subtopicLabel": "Shallow Foundation and Bearing Capacity"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "shallow-foundation-and-bearing-capacity"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Shallow Foundation and Bearing Capacity",
+        "markdown": "Given SPT number $N=13(\\lt 15)$\n\nCorrection of fines is not required as N is not\n\ngreater than 15\n\n$N_{\\text {corrected }}=13$\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2002:q15": {
+      "question_uid": "ce:2002:q15",
+      "legacy_uid": "pp:ce:2002:q15",
+      "exam_uid": "ce:2002:set1:main:q15",
+      "title": "GATE CE 2002 | Set 1 | Question: 15",
+      "section": "main",
+      "question_number": 15,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The force 'F' required at equilibrium on the semi-cylindrical gate shown below is <br> <img src=\"/question-images/ce/2002/ce-2002-81037d62a3.webp\"/>",
+      "options": [
+        "9.81kN",
+        "0kN",
+        "19.62kN",
+        "none of the above"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-fluid-mechanics-and-hydraulics",
+          "subjectLabel": "Fluid Mechanics and Hydraulics",
+          "subtopicSlug": "hydrostatic-forces",
+          "subtopicLabel": "Hydrostatic Forces"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-fluid-mechanics-and-hydraulics",
+          "hydrostatic-forces"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Fluid Mechanics and Hydraulics - Hydrostatic Forces",
+        "markdown": "Depth of water (H)=2 m\n\nConsider unit width, of cylinder,\n\n$$\\begin{aligned} F_{H} &=\\rho g \\bar{h} A_{h} \\\\ &=1000 \\times 9.81 \\times\\left(\\frac{2}{2}\\right) \\times(2 \\times 1) \\\\ &=19.62 \\mathrm{kN} / \\mathrm{m} \\text { width } \\end{aligned}$$\n\nVertical component,\n\n$$\\begin{aligned} F_{v}&=\\rho g(\\text { volume })\\\\ &=1000 \\times 9.81\\left(\\frac{\\pi R^{2}}{2} \\times 1\\right) \\\\ &=15.41 \\mathrm{kN} / \\mathrm{m} \\text { width } \\end{aligned}$$\n\nlocation of center of pressure of $F_{h}$\n\n$h^{*}=\\frac{2}{3} H=\\frac{4}{3} m$\n\nlocation of center of pressure of $F_{v}$\n\n$\\therefore \\quad \\bar{x}=\\frac{4 R}{3 \\pi}=\\frac{4 \\times 1}{3 \\pi}=0.424 \\mathrm{m}$\n\nMoment about hinge,\n\n$$\\begin{aligned} \\therefore \\quad F_{H} \\times\\left(h^{*}-\\bar{h}\\right)&=F_{V} \\times \\bar{x}+F \\times 1 \\\\ \\therefore 19.62 \\times\\left(\\frac{4}{3}-1\\right)&=15.41 \\times 0.424+F \\times 1 \\\\ \\therefore \\quad F&=0 \\mathrm{kN} \\end{aligned}$$\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2002:q16": {
+      "question_uid": "ce:2002:q16",
+      "legacy_uid": "pp:ce:2002:q16",
+      "exam_uid": "ce:2002:set1:main:q16",
+      "title": "GATE CE 2002 | Set 1 | Question: 16",
+      "section": "main",
+      "question_number": 16,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Velocity distribution in a boundary layer flow over a plate is given by <br>$(u/u_{m})=1.5 \\eta$ <br> where, $\\eta =y/\\delta$; y is the distance measured normal to the plate; $\\delta$ is the boundary layer thickness; and $u_m$ is the maximum velocity at $y =\\delta$. If the shear stress $\\tau$, acting on the plate is given by <br>$\\tau =K(\\mu u_{m})\\delta$ <br>where, $\\mu$ is the dynamic viscosity of the fluid, K takes the value of",
+      "options": [
+        "0",
+        "1",
+        "1.5",
+        "none of the above"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-fluid-mechanics-and-hydraulics",
+          "subjectLabel": "Fluid Mechanics and Hydraulics",
+          "subtopicSlug": "boundary-layer-theory-drag-and-lift",
+          "subtopicLabel": "Boundary Layer Theory, Drag and Lift"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-fluid-mechanics-and-hydraulics",
+          "boundary-layer-theory-drag-and-lift"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Fluid Mechanics and Hydraulics - Boundary Layer Theory, Drag and Lift",
+        "markdown": "$$\\begin{aligned} \\text { Given, } \\frac{u}{u_{m}}=1.5 \\eta ; \\; \\; &\\;\\eta=\\frac{y}{\\delta} \\\\ \\therefore \\quad u &=1.5 u_{m} \\times \\frac{y}{\\delta} \\\\ \\frac{d u}{d y} &=1.5 \\frac{u_{m}}{\\delta} \\\\ \\text { Now, }\\quad \\tau&=\\mu \\frac{d u}{d y}=1.5 \\mu \\frac{u_{m}}{\\delta} \\\\ \\therefore \\quad k &=1.5 \\end{aligned}$$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2002:q17": {
+      "question_uid": "ce:2002:q17",
+      "legacy_uid": "pp:ce:2002:q17",
+      "exam_uid": "ce:2002:set1:main:q17",
+      "title": "GATE CE 2002 | Set 1 | Question: 17",
+      "section": "main",
+      "question_number": 17,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A 6-hour Unit Hydrograph (UH) of a catchment is triangular in shape with a\ntotal time base of 36 hours and a peak discharge of 18 $m^3/s$. The area of the\ncatchment (in sq. km) is",
+      "options": [
+        "233",
+        "117",
+        "1.2",
+        "Sufficient information not available"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-engineering-hydrology",
+          "subjectLabel": "Engineering Hydrology",
+          "subtopicSlug": "infiltration-runoff-and-hydrographs",
+          "subtopicLabel": "Infiltration, Runoff and Hydrographs"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-engineering-hydrology",
+          "infiltration-runoff-and-hydrographs"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Hydrology - Infiltration, Runoff and Hydrographs",
+        "markdown": "$\\frac{1}{2}\\times 36\\times 3600\\times 18=\\frac{A\\times 1}{100}$\n\n$3.6\\times 3.6\\times 9\\times 10^{6}=A$\n\n$A=116.64 km^{2}\\simeq 117 km^{2}$\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2002:q18": {
+      "question_uid": "ce:2002:q18",
+      "legacy_uid": "pp:ce:2002:q18",
+      "exam_uid": "ce:2002:set1:main:q18",
+      "title": "GATE CE 2002 | Set 1 | Question: 18",
+      "section": "main",
+      "question_number": 18,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "When there is an increase in the atmospheric pressure, the water level in a well\npenetrating in a confined aquifer",
+      "options": [
+        "increases",
+        "decreases",
+        "may increase or decrease depending on the nature of the aquifer",
+        "does not undergo any change"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-environmental-engineering",
+          "subjectLabel": "Environmental Engineering",
+          "subtopicSlug": "source-of-water-supply-distribution-system-and-well-hydraulics",
+          "subtopicLabel": "Source of Water Supply, Distribution System and Well Hydraulics"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-environmental-engineering",
+          "source-of-water-supply-distribution-system-and-well-hydraulics"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Hydrogeology — Barometric Efficiency of Confined Aquifers",
+        "markdown": "### Concept & Governing Principle\nThe water level in an open observation well penetrating a **confined aquifer** responds inversely to changes in atmospheric pressure, governed by the aquifer's **barometric efficiency ($B_e$)** (Jacob, 1940):\n$$B_e = -\\gamma_w \\frac{\\Delta h}{\\Delta P_a} \\in (0, 1)$$\nwhere $\\Delta P_a$ is the change in atmospheric pressure, $\\Delta h$ is the change in well water level, and $\\gamma_w$ is the unit weight of water.\n\n### Step-by-Step Physical Explanation\n1. When atmospheric pressure increases by $\\Delta P_a$, the full increase $\\Delta P_a$ acts directly downward on the free water surface inside the open well casing.\n2. Over the confined aquifer, the total overburden stress increases by $\\Delta P_a$, which is shared between the **granular skeleton** (effective stress $\\Delta \\sigma'$) and the **pore water** (pore pressure $\\Delta u < \\Delta P_a$), because the aquifer skeleton has finite compressibility.\n3. Because the pressure increase inside the open well ($\\Delta P_a$) exceeds the pore-water pressure rise in the confined aquifer ($\\Delta u$), water is pushed out of the well into the aquifer until equilibrium is restored.\n4. Consequently, the water level in the well **decreases** when atmospheric pressure increases.\n\nTherefore, the correct answer is **Option B (decreases)**.",
+        "images": []
+      }
+    },
+    "ce:2002:q19": {
+      "question_uid": "ce:2002:q19",
+      "legacy_uid": "pp:ce:2002:q19",
+      "exam_uid": "ce:2002:set1:main:q19",
+      "title": "GATE CE 2002 | Set 1 | Question: 19",
+      "section": "main",
+      "question_number": 19,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In a domestic wastewater sample, COD and BOD were measured. Generally\nwhich of the following statement is true for their relative magnitude?",
+      "options": [
+        "COD = BOD",
+        "COD $\\gt$ BOD",
+        "COD $\\lt$ BOD",
+        "Nothing can be said"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-environmental-engineering",
+          "subjectLabel": "Environmental Engineering",
+          "subtopicSlug": "quality-and-characteristics-of-waste-water",
+          "subtopicLabel": "Quality and Characteristics of Waste Water"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-environmental-engineering",
+          "quality-and-characteristics-of-waste-water"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Chemical Oxygen Demand (COD) vs. Biochemical Oxygen Demand (BOD)",
+        "markdown": "### Concept / Governing Principle\nBoth COD and BOD quantify the oxygen demand of organic matter in wastewater, but they differ in the fraction of organic matter oxidized.\n\n### Step-by-Step Analysis\n1. **COD (Chemical Oxygen Demand)**: Uses a strong chemical oxidizing agent (potassium dichromate, $\\text{K}_2\\text{Cr}_2\\text{O}_7$, in acidic medium) to oxidize virtually **all** organic matter—both biodegradable and non-biodegradable.\n2. **BOD (Biochemical Oxygen Demand)**: Measures only the oxygen consumed by aerobic microorganisms to decompose **biodegradable** organic matter (typically over $5\\text{ days}$ at $20^\\circ\\text{C}$, $\\text{BOD}_5$).\n3. **Comparison**: Since domestic wastewater always contains some non-biodegradable (refractory) organic matter in addition to biodegradable organics, and $\\text{BOD}_5$ represents only a fraction of ultimate biodegradable demand, the total chemically oxidizable demand exceeds the biochemical demand:\n$$\\text{COD} > \\text{BOD}$$\n\n### Option Evaluation\n- **Option A ($\\text{COD} = \\text{BOD}$)**: Only theoretically possible if 100% of organics were completely biodegradable and ultimate BOD matched COD.\n- **Option B ($\\text{COD} > \\text{BOD}$)**: Always true for domestic wastewater — Correct.\n- **Option C ($\\text{COD} < \\text{BOD}$)**: Physically impossible for normal domestic wastewater.\n- **Option D**: Incorrect because the relative magnitude is well-established.\n\nTherefore, the correct answer is **Option B (COD > BOD)**.",
+        "images": []
+      }
+    },
+    "ce:2002:q20": {
+      "question_uid": "ce:2002:q20",
+      "legacy_uid": "pp:ce:2002:q20",
+      "exam_uid": "ce:2002:set1:main:q20",
+      "title": "GATE CE 2002 | Set 1 | Question: 20",
+      "section": "main",
+      "question_number": 20,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In disinfection, which of the following forms of chlorine is most effective in killing\nthe pathogenic bacteria?",
+      "options": [
+        "Cl",
+        "OCI",
+        "$NH_2CI$",
+        "HOCl"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-environmental-engineering",
+          "subjectLabel": "Environmental Engineering",
+          "subtopicSlug": "water-treatment",
+          "subtopicLabel": "Water Treatment"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-environmental-engineering",
+          "water-treatment"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Chlorination Chemistry and Disinfection Efficiency",
+        "markdown": "### Concept / Governing Principle\nWhen chlorine is added to water for disinfection, it forms free chlorine species ($\\text{HOCl}$ and $\\text{OCl}^-$) and, in the presence of ammonia, combined chlorine species (chloramines such as $\\text{NH}_2\\text{Cl}$). Their germicidal efficiencies differ significantly.\n\n### Step-by-Step Analysis\n1. **Hydrolysis of Chlorine**:\n$$\\text{Cl}_2 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HOCl} + \\text{H}^+ + \\text{Cl}^-$$\n2. **Dissociation of Hypochlorous Acid**:\n$$\\text{HOCl} \\rightleftharpoons \\text{H}^+ + \\text{OCl}^-$$\n3. **Relative Germicidal Power**:\n   - **Hypochlorous acid ($\\text{HOCl}$)** is electrically neutral and low in molecular weight, allowing it to diffuse rapidly across the negatively charged cell walls of pathogenic bacteria and disrupt essential enzymes. It is roughly $80$ to $100$ times more effective than $\\text{OCl}^-$.\n   - **Hypochlorite ion ($\\text{OCl}^-$)** is negatively charged and repelled by bacterial cell surfaces, making it much weaker.\n   - **Monochloramine ($\\text{NH}_2\\text{Cl}$)** is a combined chlorine form and is far less potent than free chlorine.\n\n### Option Evaluation\n- **Option A ($\\text{Cl}$)**, **Option B ($\\text{OCl}$)**, **Option C ($\\text{NH}_2\\text{Cl}$)**: Less effective than $\\text{HOCl}$.\n- **Option D ($\\text{HOCl}$)**: Most effective disinfecting form of chlorine — Correct.\n\nTherefore, the correct answer is **Option D (HOCl)**.",
+        "images": []
+      }
+    },
+    "ce:2002:q21": {
+      "question_uid": "ce:2002:q21",
+      "legacy_uid": "pp:ce:2002:q21",
+      "exam_uid": "ce:2002:set1:main:q21",
+      "title": "GATE CE 2002 | Set 1 | Question: 21",
+      "section": "main",
+      "question_number": 21,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A Trickling filter is designed to remove",
+      "options": [
+        "Settleable Solids",
+        "Colloidal Solids",
+        "Dissolved Organic Matter",
+        "None of the above"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-environmental-engineering",
+          "subjectLabel": "Environmental Engineering",
+          "subtopicSlug": "treatment-of-waste-water",
+          "subtopicLabel": "Treatment of Waste Water"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-environmental-engineering",
+          "treatment-of-waste-water"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Secondary Biological Wastewater Treatment — Trickling Filter",
+        "markdown": "### Concept / Governing Principle\nA trickling filter is an attached-growth aerobic biological reactor used in secondary wastewater treatment, following primary sedimentation.\n\n### Step-by-Step Analysis\n1. **Role in Treatment Train**: Large **settleable solids** are already removed prior to the trickling filter in the primary sedimentation tank (clarifier).\n2. **Mechanism**: Wastewater is distributed over a bed of coarse media (stones or plastic packing) coated with a biological slime layer (biofilm). As the liquid trickles downward, microorganisms in the biofilm adsorb and aerobically oxidize **dissolved organic matter** (soluble BOD) into $\\text{CO}_2$, $\\text{H}_2\\text{O}$, and new cellular biomass, which eventually sloughs off and is settled in the secondary clarifier.\n\n### Option Evaluation\n- **Option A (Settleable Solids)**: Removed in primary sedimentation, not designed for trickling filters (which would clog).\n- **Option B (Colloidal Solids)**: Some fine colloids are adsorbed, but the primary design target of biological secondary treatment is dissolved organic matter.\n- **Option C (Dissolved Organic Matter)**: Primary target removed by aerobic biological oxidation in a trickling filter — Correct.\n- **Option D**: Incorrect.\n\nTherefore, the correct answer is **Option C (Dissolved Organic Matter)**.",
+        "images": []
+      }
+    },
+    "ce:2002:q22": {
+      "question_uid": "ce:2002:q22",
+      "legacy_uid": "pp:ce:2002:q22",
+      "exam_uid": "ce:2002:set1:main:q22",
+      "title": "GATE CE 2002 | Set 1 | Question: 22",
+      "section": "main",
+      "question_number": 22,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In natural water, hardness is mainly caused by",
+      "options": [
+        "$Ca^{++} \\; and \\;  Mn^{++}$",
+        "$Ca^{++} \\; and \\;  Fe^{++}$",
+        "$Na^{+} \\; and \\;  K^{+}$",
+        "$Ca^{++} \\; and \\;  Mg^{++}$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-environmental-engineering",
+          "subjectLabel": "Environmental Engineering",
+          "subtopicSlug": "quality-characteristics-of-water",
+          "subtopicLabel": "Quality Characteristics of Water"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-environmental-engineering",
+          "quality-characteristics-of-water"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Environmental Engineering - Quality Characteristics of Water",
+        "markdown": "Hardness in water is due to multivalent metallic cations and is mainly due to $Ca^{++}$ and $mg^{++}$ because these are most commonly present in water.\n\nTherefore, the correct answer is **D**."
+      }
+    },
+    "ce:2002:q23": {
+      "question_uid": "ce:2002:q23",
+      "legacy_uid": "pp:ce:2002:q23",
+      "exam_uid": "ce:2002:set1:main:q23",
+      "title": "GATE CE 2002 | Set 1 | Question: 23",
+      "section": "main",
+      "question_number": 23,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Bitumen is derived from",
+      "options": [
+        "destructive distillation of coal tar",
+        "destructive distillation of petroleum",
+        "fractional distillation of petroleum",
+        "naturally occurring ores"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-transportation-engineering",
+          "subjectLabel": "Transportation Engineering",
+          "subtopicSlug": "highway-materials",
+          "subtopicLabel": "Highway Materials"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-transportation-engineering",
+          "highway-materials"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Transportation Engineering - Highway Materials",
+        "markdown": "Fractional distillation of petroleum,\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2002:q24": {
+      "question_uid": "ce:2002:q24",
+      "legacy_uid": "pp:ce:2002:q24",
+      "exam_uid": "ce:2002:set1:main:q24",
+      "title": "GATE CE 2002 | Set 1 | Question: 24",
+      "section": "main",
+      "question_number": 24,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Dowel bars in concrete pavement are placed",
+      "options": [
+        "along the direction of traffic",
+        "perpendicular to the direction of traffic",
+        "along  45$^{\\circ}$ to the direction of traffic",
+        "can be placed along any direction"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-transportation-engineering",
+          "subjectLabel": "Transportation Engineering",
+          "subtopicSlug": "pavement-design",
+          "subtopicLabel": "Pavement Design"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-transportation-engineering",
+          "pavement-design"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Joints and Reinforcement in Rigid (Concrete) Pavements",
+        "markdown": "### Concept / Governing Principle\nDowel bars are load-transfer devices provided across transverse expansion and contraction joints in cement concrete pavements.\n\n### Step-by-Step Analysis\n1. **Orientation of Transverse Joints**: Transverse joints run across the width of the pavement, perpendicular to the direction of traffic.\n2. **Placement of Dowel Bars**: To bridge the transverse joint and transfer wheel loads from one slab to the adjacent slab while permitting longitudinal expansion and contraction, smooth round dowel bars are placed perpendicular to the transverse joint—that is, **along (parallel to) the direction of traffic**.\n3. *(Contrast with Tie Bars)*: Tie bars are placed across longitudinal joints and are therefore oriented perpendicular to the direction of traffic.\n\n### Option Evaluation\n- **Option A**: Along the direction of traffic — Correct.\n- **Option B**: Perpendicular to traffic (this applies to tie bars at longitudinal joints).\n- **Options C, D**: Incorrect.\n\nTherefore, the correct answer is **Option A (along the direction of traffic)**.",
+        "images": []
+      }
+    },
+    "ce:2002:q25": {
+      "question_uid": "ce:2002:q25",
+      "legacy_uid": "pp:ce:2002:q25",
+      "exam_uid": "ce:2002:set1:main:q25",
+      "title": "GATE CE 2002 | Set 1 | Question: 25",
+      "section": "main",
+      "question_number": 25,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Stopping sight distance and frictional co-efficients are",
+      "options": [
+        "directly proportional to each other",
+        "inversely proportional to each other",
+        "unrelated",
+        "either directly or inversely proportional to each other depending on the\nnature of pavement"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-transportation-engineering",
+          "subjectLabel": "Transportation Engineering",
+          "subtopicSlug": "geometric-design-of-highway-and-planning",
+          "subtopicLabel": "Geometric Design of Highway and Planning"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-transportation-engineering",
+          "geometric-design-of-highway-and-planning"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Stopping Sight Distance (SSD) and Longitudinal Friction",
+        "markdown": "### Concept / Governing Principle\nStopping Sight Distance (SSD) is the minimum sight distance required on a highway for a driver travelling at design speed to stop safely without colliding with an obstruction.\n\n### Method / Equation\nFor a level road, SSD is the sum of lag distance and braking distance:\n$$\\text{SSD} = v t + \\frac{v^2}{2 g f}$$\nwhere:\n- $v$ = design speed ($\\text{m/s}$)\n- $t$ = driver reaction time ($\\text{s}$)\n- $g$ = acceleration due to gravity ($\\text{m/s}^2$)\n- $f$ = longitudinal coefficient of friction between tyre and pavement\n\n### Step-by-Step Analysis\nIn the braking distance term $\\frac{v^2}{2gf}$, the coefficient of friction $f$ appears in the denominator. Higher friction $f$ produces greater decelerating force, reducing the braking distance and hence reducing SSD; lower friction $f$ increases the required braking distance and SSD. Thus, SSD and frictional coefficient are inversely related.\n\n### Option Evaluation\n- **Option A**: Incorrect; higher friction reduces stopping distance.\n- **Option B**: Inversely proportional to each other — Correct.\n- **Options C, D**: Incorrect.\n\nTherefore, the correct answer is **Option B (inversely proportional to each other)**.",
+        "images": []
+      }
+    },
+    "ce:2002:q26": {
+      "question_uid": "ce:2002:q26",
+      "legacy_uid": "pp:ce:2002:q26",
+      "exam_uid": "ce:2002:set1:main:q26",
+      "title": "GATE CE 2002 | Set 1 | Question: 26",
+      "section": "main",
+      "question_number": 26,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The value of the following improper integral is <br> $\\int_{0}^{1}xlnx$",
+      "options": [
+        "$1/4$",
+        "0",
+        "$-1/4$",
+        "1"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "calculus",
+          "subtopicLabel": "Calculus"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "calculus"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Calculus",
+        "markdown": "$$\\begin{aligned} \\int_{0}^{1}x\\log xdx&=\\log x\\int_{0}^{1}xdx-\\int_{0}^{1}\\left ( \\frac{1}{x}\\int xdx \\right )dx \\\\   &=\\frac{x^{2}}{2}\\log x-\\int_{0}^{1}\\frac{1}{x}\\frac{x^{2}}{2}dx \\\\   &=\\left [ \\frac{x^{2}}{2}\\log x-\\frac{x^{2}}{4} \\right ]^{1}_{0} \\\\   &=\\left ( 0-\\frac{1}{4} \\right )-\\left ( 0-0 \\right )=-\\frac{1}{4}\\end{aligned}$$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2002:q27": {
+      "question_uid": "ce:2002:q27",
+      "legacy_uid": "pp:ce:2002:q27",
+      "exam_uid": "ce:2002:set1:main:q27",
+      "title": "GATE CE 2002 | Set 1 | Question: 27",
+      "section": "main",
+      "question_number": 27,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The directional derivative of the following function at (1,2) in the direction of $(4i+3j)$ is<br> $f(x,y)=x^{2}+y^{2}$",
+      "options": [
+        "$4/5$",
+        "4",
+        "$2/5$",
+        "1"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "calculus",
+          "subtopicLabel": "Calculus"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "calculus"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Calculus",
+        "markdown": "$$\\begin{aligned} f\\left (x,y \\right )&=x^{2}+y^{2} \\\\ \\triangledown f&=2xi+2yi \\\\ \\triangledown f&=2i+4j \\\\ e&=\\frac{4i+3j}{5}\\\\ D\\cdot D&=\\triangledown f\\cdot e\\\\ D\\cdot D&=\\frac{8+12}{5}=4 \\end{aligned}$$\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2002:q28": {
+      "question_uid": "ce:2002:q28",
+      "legacy_uid": "pp:ce:2002:q28",
+      "exam_uid": "ce:2002:set1:main:q28",
+      "title": "GATE CE 2002 | Set 1 | Question: 28",
+      "section": "main",
+      "question_number": 28,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The Laplace Transform of the following function is<br> $$f(t)=\\left\\{\\begin{matrix} sint & \\; for \\; 0\\leq t\\leq \\pi \\\\ 0& \\; for\\; t>\\pi \\end{matrix}\\right.$$",
+      "options": [
+        "$\\frac{1}{1+s^{2}}$ for all $s\\gt 0$",
+        "$\\frac{1}{1+s^{2}}$ for all $s\\lt \\pi$",
+        "$\\frac{1+e^{-\\pi s}}{1+s^{2}}$ for all $s\\gt 0$",
+        "$\\frac{e^{-\\pi s}}{1+s^{2}}$ for all $s\\gt 0$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "partial-differential-equation",
+          "subtopicLabel": "Partial Differential Equation"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "partial-differential-equation"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Laplace Transform of a Piecewise Function",
+        "markdown": "### Concept / Governing Principle\nThe Laplace transform of a function $f(t)$ defined for $t \\ge 0$ is given by:\n$$\\mathcal{L}\\{f(t)\\} = \\int_0^\\infty e^{-st} f(t)\\,dt$$\n\n### Given Data\n$$f(t) = \\begin{cases} \\sin t, & 0 \\le t \\le \\pi \\\\ 0, & t > \\pi \\end{cases}$$\n\n### Step-by-Step Derivation\nSince $f(t) = 0$ for $t > \\pi$, the improper integral reduces to a definite integral over $[0, \\pi]$:\n$$\\mathcal{L}\\{f(t)\\} = \\int_0^\\pi e^{-st} \\sin t\\,dt$$\n\nUsing the standard integration formula $\\int e^{at}\\sin(bt)\\,dt = \\frac{e^{at}}{a^2+b^2}(a\\sin bt - b\\cos bt)$ with $a = -s$ and $b = 1$:\n$$\\mathcal{L}\\{f(t)\\} = \\left[ \\frac{e^{-st}}{s^2 + 1}(-s\\sin t - \\cos t) \\right]_0^\\pi$$\n\nEvaluating at the upper and lower limits (for $s > 0$):\n- At $t = \\pi$: $\\frac{e^{-\\pi s}}{1+s^2}(-s\\sin\\pi - \\cos\\pi) = \\frac{e^{-\\pi s}}{1+s^2}(0 - (-1)) = \\frac{e^{-\\pi s}}{1+s^2}$\n- At $t = 0$: $\\frac{e^{0}}{1+s^2}(-s\\sin 0 - \\cos 0) = \\frac{-1}{1+s^2}$\n\nSubtracting the lower limit from the upper limit:\n$$\\mathcal{L}\\{f(t)\\} = \\frac{e^{-\\pi s}}{1+s^2} - \\left(-\\frac{1}{1+s^2}\\right) = \\frac{1 + e^{-\\pi s}}{1 + s^2} \\quad \\text{for all } s > 0$$\n\n### Option Evaluation\n- **Options A, B, D**: Miss the boundary contribution at $t=\\pi$ or $t=0$.\n- **Option C**: Matches the derived expression $\\frac{1+e^{-\\pi s}}{1+s^2}$ for all $s > 0$ — Correct.\n\nTherefore, the correct answer is **Option C ($\\frac{1+e^{-\\pi s}}{1+s^{2}}$ for all $s\\gt 0$)**.",
+        "images": []
+      }
+    },
+    "ce:2002:q29": {
+      "question_uid": "ce:2002:q29",
+      "legacy_uid": "pp:ce:2002:q29",
+      "exam_uid": "ce:2002:set1:main:q29",
+      "title": "GATE CE 2002 | Set 1 | Question: 29",
+      "section": "main",
+      "question_number": 29,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The limit of the following sequence as n $\\rightarrow \\infty$ is <br>$x_n=n^{1/n}$",
+      "options": [
+        "0",
+        "1",
+        "$\\infty$",
+        "$-\\infty$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "calculus",
+          "subtopicLabel": "Calculus"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "calculus"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Calculus",
+        "markdown": "$$\\begin{aligned} l&=\\lim_{n\\rightarrow \\infty }n^{1/n} \\\\ \\log l&=\\lim_{n\\rightarrow \\infty }\\log n^{1/n} \\\\  &=\\lim_{n\\rightarrow \\infty }\\frac{1}{n}\\log n&=\\frac{\\infty }{\\infty }\\\\ &\\text{by L-Hospital's rules,}\\\\ \\lim_{n\\rightarrow \\infty }\\frac{1/n}{1}&=\\frac{1}{\\infty }=0 \\\\ \\log l&=0 \\\\ l&=e^{0}=1\\end{aligned}$$\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2002:q30": {
+      "question_uid": "ce:2002:q30",
+      "legacy_uid": "pp:ce:2002:q30",
+      "exam_uid": "ce:2002:set1:main:q30",
+      "title": "GATE CE 2002 | Set 1 | Question: 30",
+      "section": "main",
+      "question_number": 30,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A steel beam (with a constant El , and span L) is fixed at both ends and carries a\nuniformly distributed load (w kN/m), which is gradually increased till the beam\nreaches the stage of plastic collapse (refer to the following figure). Assuming 'B'\nto be at mid-span, which of he following is true, <br> <img src=\"/question-images/ce/2002/ce-2002-d1ef019ae4.webp\"/>",
+      "options": [
+        "Hinges are formed at A, B and C together",
+        "Hinges are formed at B and then at A and C together",
+        "Hinges are formed at A and C together and then at B",
+        "Hinges are formed at A and C only"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-design-of-steel-structures",
+          "subjectLabel": "Design of Steel Structures",
+          "subtopicSlug": "plastic-analysis",
+          "subtopicLabel": "Plastic Analysis"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-design-of-steel-structures",
+          "plastic-analysis"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Design of Steel Structures - Plastic Analysis",
+        "markdown": "Initially when load is increased maximum -ve BM occurs at end $\\frac{Wl^{2}}{12}$ and plastic hinges are formed at ends and when load is further increased it behaves like simply supported bean and third hinge is formed at mid span when load increases to\n\n<img src=\"/question-images/ce/2002/ce-2002-44cab3a18a.webp\" />\n\n$W_{u}=\\frac{16M_{p}}{l^{2}}$\n\n1st two hinges are formed at (A) and (c) togather at load,\n\n$W_{u}=\\frac{12M_{p}}{l^{2}}$\n\nand then third hinge is formed at load,\n\n$W_{u}=\\frac{16M_{p}}{l^{2}}$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2002:q31": {
+      "question_uid": "ce:2002:q31",
+      "legacy_uid": "pp:ce:2002:q31",
+      "exam_uid": "ce:2002:set1:main:q31",
+      "title": "GATE CE 2002 | Set 1 | Question: 31",
+      "section": "main",
+      "question_number": 31,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "As per the provisions of IS 456-2000, in the limit state method for design of\nbeams, the limiting value of the depth of neutral axis in a reinforced concrete\nbeam of effective depth 'd' is given as",
+      "options": [
+        "0.53d",
+        "0.48d",
+        "0.46d",
+        "any of the above depending on the different grades of steel"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-rcc-structures",
+          "subjectLabel": "RCC Structures",
+          "subtopicSlug": "footing-columns-beams-and-slabs",
+          "subtopicLabel": "Footing, Columns, Beams and Slabs"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-rcc-structures",
+          "footing-columns-beams-and-slabs"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Limiting Depth of Neutral Axis (IS 456:2000)",
+        "markdown": "### Concept / Governing Principle\nIn the Limit State Method of design for flexure (IS 456:2000, Clause 38.1), the limiting (maximum) depth of the neutral axis $x_{u,\\max}$ corresponds to the balanced section where concrete reaches its ultimate compressive strain $\\varepsilon_{cu} = 0.0035$ simultaneously as tension steel reaches its yield design strain $\\varepsilon_{st} = \\frac{0.87 f_y}{E_s} + 0.002$.\n\n### Method / Equations\nFrom linear strain compatibility across the beam depth $d$:\n$$\\frac{x_{u,\\max}}{d} = \\frac{0.0035}{0.0035 + 0.002 + \\frac{0.87 f_y}{E_s}} = \\frac{0.0035}{0.0055 + \\frac{0.87 f_y}{2 \\times 10^5}}$$\n\n### Step-by-Step Evaluation by Steel Grade\n1. **Fe 250 ($f_y = 250\\text{ MPa}$)**:\n   $$\\frac{x_{u,\\max}}{d} = \\frac{0.0035}{0.0055 + \\frac{0.87 \\times 250}{2 \\times 10^5}} \\approx 0.53 \\implies x_{u,\\max} = 0.53d$$\n2. **Fe 415 ($f_y = 415\\text{ MPa}$)**:\n   $$\\frac{x_{u,\\max}}{d} = \\frac{0.0035}{0.0055 + \\frac{0.87 \\times 415}{2 \\times 10^5}} \\approx 0.48 \\implies x_{u,\\max} = 0.48d$$\n3. **Fe 500 ($f_y = 500\\text{ MPa}$)**:\n   $$\\frac{x_{u,\\max}}{d} = \\frac{0.0035}{0.0055 + \\frac{0.87 \\times 500}{2 \\times 10^5}} \\approx 0.46 \\implies x_{u,\\max} = 0.46d$$\n\n### Option Evaluation\n- **Options A, B, C**: Each corresponds to only one specific grade of steel (Fe 250, Fe 415, or Fe 500).\n- **Option D**: Accounts for the dependence on the grade of steel — Correct.\n\nTherefore, the correct answer is **Option D (any of the above depending on the different grades of steel)**.",
+        "images": []
+      }
+    },
+    "ce:2002:q32": {
+      "question_uid": "ce:2002:q32",
+      "legacy_uid": "pp:ce:2002:q32",
+      "exam_uid": "ce:2002:set1:main:q32",
+      "title": "GATE CE 2002 | Set 1 | Question: 32",
+      "section": "main",
+      "question_number": 32,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "ISA 100x100x10 mm (Cross sectional area = 1908 $mm^{2}$) serves as tensile\r\nmember. This angle is welded to a gusset plate along A and B appropriately\r\nas shown. Assuming the yield strength of the steel to be 260 $N/mm^{2}$. The tensile strength of this member can be taken to be approximately, <br> <img src=\"/question-images/ce/2002/ce-2002-beed45873d.webp\"/>",
+      "options": [
+        "500kN",
+        "300kN",
+        "225kN",
+        "375kN"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-design-of-steel-structures",
+          "subjectLabel": "Design of Steel Structures",
+          "subtopicSlug": "tension-member",
+          "subtopicLabel": "Tension Member"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-design-of-steel-structures",
+          "tension-member"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Design of Steel Structures - Tension Member",
+        "markdown": "<img src=\"/question-images/ce/2002/ce-2002-5ad7f8be9d.webp\" />\n\n$$\\begin{aligned}  A_{1} &= 1000 \\\\  A_{2} &= 1000 \\\\ \\therefore \\; \\;  k&=\\frac{3A_{1}}{3A_{1}+A_{2}}=0.75 \\\\  A&=A_{1}+kA_{2} \\\\   &=1750 mm^{2} \\end{aligned}$$\n\nTensile strength of member\n\n$=0.6\\times f_{y}\\times A   =0.6\\times 280\\times 1750=273 kN$\n\nSo, tensile strength can be taken as 225 kN.\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2002:q33": {
+      "question_uid": "ce:2002:q33",
+      "legacy_uid": "pp:ce:2002:q33",
+      "exam_uid": "ce:2002:set1:main:q33",
+      "title": "GATE CE 2002 | Set 1 | Question: 33",
+      "section": "main",
+      "question_number": 33,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "ISA 100x100x10 mm (Cross sectional area = 1908 m$m^{2}$) is welded along A\nand B (as shown in figure), such that the lengths of the weld along,\nA and B are l1 and l2, respectively. Which of the following is a possibly acceptable\ncombination of l1 and l2<br> <img src=\"/question-images/ce/2002/ce-2002-beed45873d.webp\"/>",
+      "options": [
+        "l1 = 60 mm and l2 = 150 mm",
+        "l1 = 150 mm and l2 = 60 mm",
+        "l1 = 150 mm and l2 = 150 mm",
+        "Any of the above, depending on the size of the weld"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-design-of-steel-structures",
+          "subjectLabel": "Design of Steel Structures",
+          "subtopicSlug": "structural-fasteners",
+          "subtopicLabel": "Structural Fasteners"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-design-of-steel-structures",
+          "structural-fasteners"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Design of Steel Structures - Structural Fasteners",
+        "markdown": "<img src=\"/question-images/ce/2002/ce-2002-9d92ba8a73.webp\" />\n\nCG of angle from A will be,\n\n$$\\begin{aligned} \\bar{h}&=\\frac{\\left ( 100\\times 10 \\right )50+90\\times 10\\times \\left ( 90+5 \\right )}{100\\times 10+90\\times 100} \\\\ &= 71.31 \\text{ mm joint A} \\end{aligned}$$\n\nLet $P_{1}$ and $P_{2}$ force is resisted by weld at A and B respectively then by taking moment about CG\n\n$$\\begin{aligned} P_{1}\\times 71.33&=P_{2}\\times \\left ( 100-71.33 \\right ) \\\\   P_{1}&=0.4P_{2} \\end{aligned}$$\n\n<img src=\"/question-images/ce/2002/ce-2002-715bc78423.webp\" />\n\nAs $P_{2} \\gt P_{1}$ (about 2.5 times) weld required on 'B' side will be more than A by 2.5 times.\n\nIf $I_{1}=$ length of weld at $A =60 mm$\n\n$I_{2} =$ length of weld at $B=60\\times 2.5 =150 mm$\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "ce:2002:q34": {
+      "question_uid": "ce:2002:q34",
+      "legacy_uid": "pp:ce:2002:q34",
+      "exam_uid": "ce:2002:set1:main:q34",
+      "title": "GATE CE 2002 | Set 1 | Question: 34",
+      "section": "main",
+      "question_number": 34,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In the propped cantilever beam carrying a uniformly distributed load of w N/m,\nshown in the following figure, the reaction at the support B is <br> <img src=\"/question-images/ce/2002/ce-2002-5c14de5818.webp\"/>",
+      "options": [
+        "$\\frac{5}{8}wL$",
+        "$\\frac{3}{8}wL$",
+        "$\\frac{1}{2}wL$",
+        "$\\frac{3}{4}wL$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-solid-mechanics",
+          "subjectLabel": "Solid Mechanics",
+          "subtopicSlug": "deflection-of-beams",
+          "subtopicLabel": "Deflection of Beams"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-solid-mechanics",
+          "deflection-of-beams"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Solid Mechanics - Deflection of Beams",
+        "markdown": "Deflection at proped end =0\n\n$$\\begin{aligned} \\frac{w \\times L^{4}}{8 E \\mid}-\\frac{R_{B} \\times L^{3}}{3 E I} &=0 \\\\ \\Rightarrow \\quad R_{B} &=\\frac{3}{8} w L \\end{aligned}$$\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2002:q35": {
+      "question_uid": "ce:2002:q35",
+      "legacy_uid": "pp:ce:2002:q35",
+      "exam_uid": "ce:2002:set1:main:q35",
+      "title": "GATE CE 2002 | Set 1 | Question: 35",
+      "section": "main",
+      "question_number": 35,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "An infinite slope is to be constructed in a soil. The effective stress strength\r\nparameters of the soil are c'=0 and ${\\phi}' =30^{\\circ}$. The saturated unit weight of the\r\nslope is 20 $kN/m^{3}$ and the unit weight of water is 10 $kN/m^{3}$. Assuming that seepage is occurring parallel to the slope, the maximum slope angle for a factor\r\nof safety of 1.5 would be",
+      "options": [
+        "10.89$^{\\circ}$",
+        "11.30$^{\\circ}$",
+        "12.48$^{\\circ}$",
+        "14.73$^{\\circ}$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "stability-analysis-of-slopes",
+          "subtopicLabel": "Stability Analysis of Slopes"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "stability-analysis-of-slopes"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Stability Analysis of Slopes",
+        "markdown": "$$\\begin{aligned} \\tan \\phi_{\\mathrm{w}} &=\\frac{\\gamma^{\\prime}}{\\gamma_{\\mathrm{sat}}}\\left(\\frac{1}{\\mathrm{F}_{\\mathrm{d}}} \\tan \\phi^{\\prime}\\right) \\\\ &=\\frac{10}{20}\\left(\\frac{1}{1.5} \\tan 30^{\\circ}\\right) \\text { or } \\phi_{\\mathrm{w}}=10.89 \\end{aligned}$$\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "ce:2002:q36": {
+      "question_uid": "ce:2002:q36",
+      "legacy_uid": "pp:ce:2002:q36",
+      "exam_uid": "ce:2002:set1:main:q36",
+      "title": "GATE CE 2002 | Set 1 | Question: 36",
+      "section": "main",
+      "question_number": 36,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "If the effective stress strength parameters of a soil are c'=10 kPa and ${\\phi}' =30^{\\circ}$, the shear strength on a plane within the saturated soil mass at a point where the total normal stress is 300 kPa and pore water pressure is 150 kPa will be",
+      "options": [
+        "90.5kPa",
+        "96.6kPa",
+        "101.5kPa",
+        "105.5kPa"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "shear-strength-of-soil",
+          "subtopicLabel": "Shear Strength of Soil"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "shear-strength-of-soil"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Shear Strength of Soil",
+        "markdown": "$$\\begin{aligned} \\tau &=c+\\bar{\\sigma}_{s} \\tan \\phi^{\\prime} \\\\ &=10+(150) \\tan 30^{\\circ} \\\\ &=96.6 \\mathrm{kPa} \\end{aligned}$$\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2002:q37": {
+      "question_uid": "ce:2002:q37",
+      "legacy_uid": "pp:ce:2002:q37",
+      "exam_uid": "ce:2002:set1:main:q37",
+      "title": "GATE CE 2002 | Set 1 | Question: 37",
+      "section": "main",
+      "question_number": 37,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The time for a clay layer to achieve 85% consolidation is 10 years. If the layer was\nhalf as thick, 10 times more permeable and 4 times more compressible then the\ntime that would be required to achieve the same degree of consolidation is",
+      "options": [
+        "1 years",
+        "5 years",
+        "12 year",
+        "16 years"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "consolidation-of-soils",
+          "subtopicLabel": "Consolidation of Soils"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "consolidation-of-soils"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Consolidation of Soils",
+        "markdown": "$$\\begin{aligned} k &=C_{v} m_{v} \\gamma_{w} \\\\ T_{v} &=\\frac{C_{v} t}{h^{2}} \\\\ \\therefore \\quad \\text { and } \\quad t_{1} &=\\frac{h_{1}^{2} T_{v}}{k_{1}} m_{v} \\gamma_{w} \\\\ \\therefore \\quad & t_{2}=\\frac{h_{2}^{2} T_{v}}{k_{2}} m_{v} \\gamma_{w} \\\\ & \\frac{t_{1}}{t_{2}}=\\left(\\frac{h_{1}}{h_{2}}\\right)^{2} \\times \\frac{T_{v}}{T_{v}} \\times \\frac{k_{2}}{k_{1}} \\times \\frac{m_{v 1}}{m_{v 2}}\\\\ \\frac{t_{2}}{t_{1}} &=\\left(\\frac{h_{2}}{h_{1}}\\right)^{2} \\times \\frac{k_{1}}{k_{2}} \\times \\frac{m_{v 2}}{m_{v 1}} \\\\ &=\\frac{1}{4} \\times 1 \\times \\frac{1}{10} \\times 4=\\frac{1}{10} \\\\ t_{2} &=\\frac{t_{1}}{10}=\\frac{10}{10}=1 \\text { year } \\end{aligned}$$\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "ce:2002:q38": {
+      "question_uid": "ce:2002:q38",
+      "legacy_uid": "pp:ce:2002:q38",
+      "exam_uid": "ce:2002:set1:main:q38",
+      "title": "GATE CE 2002 | Set 1 | Question: 38",
+      "section": "main",
+      "question_number": 38,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In a triaxial test carried out on a cohesionless soil sample with a cell pressure of\n20 kPa, the observed value of applied stress at the point of failure was 40 kPa.\nThe angle of internal friction of the soil is",
+      "options": [
+        "10$^{\\circ}$",
+        "15$^{\\circ}$",
+        "25$^{\\circ}$",
+        "30$^{\\circ}$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "shear-strength-of-soil",
+          "subtopicLabel": "Shear Strength of Soil"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "shear-strength-of-soil"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Shear Strength of Soil",
+        "markdown": "$$\\begin{aligned} \\text{Given,}\\quad \\sigma_{1} &=\\sigma_{a}+\\sigma_{3} \\\\ &=40+20=60 \\mathrm{kPa} \\\\ \\text{Now,}\\quad \\sigma_{1} &=\\sigma_{3} N_{0}+2 \\mathrm{c} \\sqrt{\\mathrm{N}_{2}}\\\\ \\text{Where }\\quad c&=0\\\\ \\frac{\\sigma_{1}}{\\sigma_{3}} &=N_{0}=\\frac{60}{20}=3 \\\\ &=\\tan ^{2}\\left(45^{\\circ}+\\frac{\\phi}{2}\\right)\\\\ \\tan \\left(45^{\\circ}+\\frac{\\phi}{2}\\right)&=\\sqrt{3}=1.732 \\\\ 45^{\\circ}+\\frac{\\phi}{2}&=60^{\\circ} \\\\ \\text{or }\\quad \\frac{\\phi}{2}&=60^{\\circ}-45^{\\circ} \\\\ \\phi&=30^{\\circ} \\end{aligned}\\\\$$\n\nTherefore, the correct answer is **D**."
+      }
+    },
+    "ce:2002:q39": {
+      "question_uid": "ce:2002:q39",
+      "legacy_uid": "pp:ce:2002:q39",
+      "exam_uid": "ce:2002:set1:main:q39",
+      "title": "GATE CE 2002 | Set 1 | Question: 39",
+      "section": "main",
+      "question_number": 39,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In a falling head permeability test the initial head of 1.0 m dropped to 0.35 m\nin 3 hours, the diameter of the stand pipe being 5 mm. The soil specimen was\n200 mm long and of 100 mm diameter. The coefficient of permeability of the soil is:",
+      "options": [
+        "$4.86 \\times 10^{-5}cm/s$",
+        "$4.86 \\times 10^{-6}cm/s$",
+        "$4.86 \\times 10^{-7}cm/s$",
+        "$4.86 \\times 10^{-8}cm/s$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-core",
+          "subjectLabel": "CE Core Engineering",
+          "subtopicSlug": "general",
+          "subtopicLabel": "CE Core Engineering"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-core",
+          "general"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Falling Head Permeability Test",
+        "markdown": "### Concept / Governing Principle\nIn a falling head permeability test (used for fine-grained soils), the coefficient of permeability $k$ is determined from Darcy's law integrated over the time interval $t$ during which the head drops from $h_1$ to $h_2$:\n$$k = \\frac{a L}{A t} \\ln\\left(\\frac{h_1}{h_2}\\right)$$\n\n### Given Data\n- Initial head, $h_1 = 1.0\\text{ m}$\n- Final head, $h_2 = 0.35\\text{ m}$\n- Time elapsed, $t = 3\\text{ hours} = 3 \\times 3600\\text{ s} = 10800\\text{ s}$\n- Standpipe diameter, $d = 5\\text{ mm} \\implies a = \\frac{\\pi}{4}d^2$\n- Soil specimen diameter, $D = 100\\text{ mm} \\implies A = \\frac{\\pi}{4}D^2$\n- Soil specimen length, $L = 200\\text{ mm} = 20\\text{ cm}$\n\n### Step-by-Step Calculation\nFirst, compute the area ratio:\n$$\\frac{a}{A} = \\left(\\frac{d}{D}\\right)^2 = \\left(\\frac{5\\text{ mm}}{100\\text{ mm}}\\right)^2 = (0.05)^2 = 0.0025$$\n\nSubstitute all values into the permeability equation:\n$$k = (0.0025) \\times \\frac{20\\text{ cm}}{10800\\text{ s}} \\times \\ln\\left(\\frac{1.0}{0.35}\\right)$$\n$$k = \\frac{0.05}{10800} \\times \\ln(2.8571) \\approx (4.6296 \\times 10^{-6}) \\times 1.0498\\text{ cm/s}$$\n$$k \\approx 4.86 \\times 10^{-6}\\text{ cm/s}$$\n\n### Option Evaluation\n- **Option A**: $4.86 \\times 10^{-5}\\text{ cm/s}$ — Off by one order of magnitude.\n- **Option B**: $4.86 \\times 10^{-6}\\text{ cm/s}$ — Matches our calculated value.\n- **Options C, D**: Off by orders of magnitude.\n\nTherefore, the correct answer is **Option B ($4.86 \\times 10^{-6}cm/s$)**.",
+        "images": []
+      }
+    },
+    "ce:2002:q40": {
+      "question_uid": "ce:2002:q40",
+      "legacy_uid": "pp:ce:2002:q40",
+      "exam_uid": "ce:2002:set1:main:q40",
+      "title": "GATE CE 2002 | Set 1 | Question: 40",
+      "section": "main",
+      "question_number": 40,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In a lined rectangular canal, the Froude number of incoming flow is 3. A\nhydraulic jump forms when it meets the pool of water. The depth of flow after\nthe jump formation is 1.51 m. Froude number of flow after the hydraulic jump is",
+      "options": [
+        "0.3",
+        "0.71",
+        "0.41",
+        "none of these"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-fluid-mechanics-and-hydraulics",
+          "subjectLabel": "Fluid Mechanics and Hydraulics",
+          "subtopicSlug": "open-channel-flow",
+          "subtopicLabel": "Open Channel Flow"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-fluid-mechanics-and-hydraulics",
+          "open-channel-flow"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Fluid Mechanics and Hydraulics - Open Channel Flow",
+        "markdown": "$$\\begin{array}{l} \\frac{y_{2}}{y_{1}}=\\frac{1}{2}\\left[-1+\\sqrt{1+8 F_{1}^{2}}\\right]=3.77 \\\\ \\frac{y_{1}}{y_{2}}=\\frac{1}{2}\\left[-1+\\sqrt{1+8 F_{2}^{2}}\\right]=\\frac{1}{3.77} \\\\ F_{2}=0.41 \\end{array}$$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2002:q41": {
+      "question_uid": "ce:2002:q41",
+      "legacy_uid": "pp:ce:2002:q41",
+      "exam_uid": "ce:2002:set1:main:q41",
+      "title": "GATE CE 2002 | Set 1 | Question: 41",
+      "section": "main",
+      "question_number": 41,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A pump can lift water at a discharge of 0.15$m^{3}/s$ to a head of 25 m. The critical cavitation number ($\\sigma _{c}$) for the pump is found to be 0.144. The pump is to be installed at a location where the barometric pressure is 9.8 m of water and the\r\nvapour pressure of water is 0.30 of water. The intake pipe friction loss is 0.40 m.\r\nUsing the minimum value of NPSH (Net Positive Suction Head), the maximum\r\nallowable elevation above the sump water surface at which the pump can be\r\nlocated is",
+      "options": [
+        "9.8m",
+        "6.2m",
+        "5.5m",
+        "none of these"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-fluid-mechanics-and-hydraulics",
+          "subjectLabel": "Fluid Mechanics and Hydraulics",
+          "subtopicSlug": "hydraulic-pumps",
+          "subtopicLabel": "Hydraulic Pumps"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-fluid-mechanics-and-hydraulics",
+          "hydraulic-pumps"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Fluid Mechanics and Hydraulics - Hydraulic Pumps",
+        "markdown": "$$\\begin{aligned} \\sigma_{c} &=\\text { NPSH/H } \\\\ \\therefore \\quad 0.144 &=\\frac{\\text { NPSH }}{25} \\\\ \\therefore \\quad \\text { NPSH } &=3.6 \\mathrm{m} \\\\ \\text { NPSH } &=H_{\\text {atm }}-H_{v}-h_{s}-h_{L} \\\\ 3.6 &=9.8-0.3-h_{s}-0.4 \\\\ \\therefore \\quad h_{s} &=5.5 \\mathrm{m} \\end{aligned}$$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2002:q42": {
+      "question_uid": "ce:2002:q42",
+      "legacy_uid": "pp:ce:2002:q42",
+      "exam_uid": "ce:2002:set1:main:q42",
+      "title": "GATE CE 2002 | Set 1 | Question: 42",
+      "section": "main",
+      "question_number": 42,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "During a 6-hour storm, the rainfall intensity was 0.8 cm/hour on a catchment\nof area 8.6 k$m^{2}$. The measured runoff volume during this period was 256000 $m^{3}$. The total rainfall was lost due to infiltration, evaporation, and transpiration (in cm/hour) is",
+      "options": [
+        "0.8",
+        "0.304",
+        "0.496",
+        "sufficient information not available"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-engineering-hydrology",
+          "subjectLabel": "Engineering Hydrology",
+          "subtopicSlug": "infiltration-runoff-and-hydrographs",
+          "subtopicLabel": "Infiltration, Runoff and Hydrographs"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-engineering-hydrology",
+          "infiltration-runoff-and-hydrographs"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Hydrology - Infiltration, Runoff and Hydrographs",
+        "markdown": "Infiltration (per 6 hr)=Rainfall- Runoff\n\n$=0.8\\times 6-\\frac{25600}{8.6\\times 10^{6}}\\times 100$\n\n$$=1.823 cm\n\n$\\therefore$ Infiltration (per hr)\n\n$=\\frac{1.823}{6}=0.304 cm/hr$\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2002:q43": {
+      "question_uid": "ce:2002:q43",
+      "legacy_uid": "pp:ce:2002:q43",
+      "exam_uid": "ce:2002:set1:main:q43",
+      "title": "GATE CE 2002 | Set 1 | Question: 43",
+      "section": "main",
+      "question_number": 43,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The rainfall on five successive days in a catchment were measured as 3, 8, 12, 6,\nand 2 cms. If the total runoff at the outlet from the catchment was 15 cm, the\nvalue of the $\\phi$-index (in mm/hour) is",
+      "options": [
+        "0",
+        "1.04",
+        "1.53",
+        "sufficient information not available"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-engineering-hydrology",
+          "subjectLabel": "Engineering Hydrology",
+          "subtopicSlug": "infiltration-runoff-and-hydrographs",
+          "subtopicLabel": "Infiltration, Runoff and Hydrographs"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-engineering-hydrology",
+          "infiltration-runoff-and-hydrographs"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Hydrology - Infiltration, Runoff and Hydrographs",
+        "markdown": "W-index $=\\frac{P-Q}{t}=\\frac{\\left ( 3+8+12+6+2 \\right )-15}{5} =3.2 cm/day$\n\nNow, as $\\phi$-index $\\geq$ w-Index\n\n$\\therefore$ The rainfall of magnitude 3 cm and 2 cm will not participate in rainfall excess depth (i.e., these will completely infiltrate)\n\n$\\therefore$ $$\\begin{aligned} \\phi-index&= \\frac{\\text{Infiltration during rainfall excess depth}}{\\text{Time period of rainfall excess}} \\\\   &=\\frac{\\left ( 8+12+6 \\right )-15}{3}=3.67cm/day\\\\ \\text{i.e., } &=\\frac{3.67\\times 10}{24} mm/hr=1.525 mm/hr \\end{aligned}$$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2002:q44": {
+      "question_uid": "ce:2002:q44",
+      "legacy_uid": "pp:ce:2002:q44",
+      "exam_uid": "ce:2002:set1:main:q44",
+      "title": "GATE CE 2002 | Set 1 | Question: 44",
+      "section": "main",
+      "question_number": 44,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A canal was designed to supply the irrigation needs of 1200 hectares to land\ngrowing rice of 140 days base period having a Delta of 134 cms. If this canal water\nis used to irriagate wheat of base period 120 days having a Delta of 52 cm, the\narea (in Hectares) that can be irrigtated is",
+      "options": [
+        "2650",
+        "3608",
+        "543",
+        "none of the above"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-irrigation-engineering",
+          "subjectLabel": "Irrigation Engineering",
+          "subtopicSlug": "crop-water-requirements",
+          "subtopicLabel": "Crop Water Requirements"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-irrigation-engineering",
+          "crop-water-requirements"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Irrigation Engineering - Crop Water Requirements",
+        "markdown": "$$\\begin{aligned} Q&=\\frac{1200 \\times 10^{4} \\times 134}{100 \\times 140}\\\\ &=\\frac{\\text { Area }}{120} \\times \\frac{52}{100} \\\\ \\text { Area } &=2650 \\mathrm{ha} \\end{aligned}$$\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "ce:2002:q45": {
+      "question_uid": "ce:2002:q45",
+      "legacy_uid": "pp:ce:2002:q45",
+      "exam_uid": "ce:2002:set1:main:q45",
+      "title": "GATE CE 2002 | Set 1 | Question: 45",
+      "section": "main",
+      "question_number": 45,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "For a water treatment plant having a flow rate of 432$m^{3}/hr$, what is the required plan area of a Type I setting tank to remove 90% of the particles having a settling\r\nvelocity of 0.12 cm/sec is",
+      "options": [
+        "120$m^{2}$",
+        "111$m^{2}$",
+        "90$m^{2}$",
+        "100$m^{2}$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-environmental-engineering",
+          "subjectLabel": "Environmental Engineering",
+          "subtopicSlug": "water-treatment",
+          "subtopicLabel": "Water Treatment"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-environmental-engineering",
+          "water-treatment"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Environmental Engineering - Water Treatment",
+        "markdown": "$$\\begin{aligned} Q &=432\\; m^{3}/hr \\\\ V_{s} &=0.12\\; cm/s \\\\ &=0.0012\\; m/s \\\\ \\text{Area} &=\\frac{432/3600}{0.0012}...\\text{to remove 100\\% particles} \\\\ &=100\\; m^{2} \\end{aligned}$$\n\n$\\therefore$ To remove 90% of particles\n\n$$\\begin{aligned} \\text{Area} &=100\\times 0.9 \\\\ &=90\\; m^{2} \\end{aligned}$$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2002:q46": {
+      "question_uid": "ce:2002:q46",
+      "legacy_uid": "pp:ce:2002:q46",
+      "exam_uid": "ce:2002:set1:main:q46",
+      "title": "GATE CE 2002 | Set 1 | Question: 46",
+      "section": "main",
+      "question_number": 46,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The theoretical oxygen demand of a 0.001 mol/L glucose solution is",
+      "options": [
+        "180mg/L",
+        "192mg/L",
+        "90mg/L",
+        "96mg/L"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-environmental-engineering",
+          "subjectLabel": "Environmental Engineering",
+          "subtopicSlug": "quality-and-characteristics-of-waste-water",
+          "subtopicLabel": "Quality and Characteristics of Waste Water"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-environmental-engineering",
+          "quality-and-characteristics-of-waste-water"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Environmental Engineering - Quality and Characteristics of Waste Water",
+        "markdown": "$1\\: mol\\: of\\: glucose\\rightarrow 6\\: moles\\: of\\: O_{2}$\n\n$0.001\\: \\frac{mol}{l}\\: of\\: glucose\\rightarrow 0.006\\: \\frac{mol}{l}\\: of\\: O_{2}$\n\nNow, number of moles\n\n$$\\begin{aligned} &=\\frac{Wt\\left ( g \\right )}{Molecular\\: Wt\\left ( g \\right )} \\\\ \\therefore \\; \\; \\text{Wt} &=0.006\\times 32 \\\\ &=0.192\\: g/l \\\\ &=192\\; mg/l \\end{aligned}$$\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2002:q47": {
+      "question_uid": "ce:2002:q47",
+      "legacy_uid": "pp:ce:2002:q47",
+      "exam_uid": "ce:2002:set1:main:q47",
+      "title": "GATE CE 2002 | Set 1 | Question: 47",
+      "section": "main",
+      "question_number": 47,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A wastewater sample has an initial BOD of 222 mg/L. The first order BOD decay\ncoefficient is 0.4/day. The BOD consumed (in mg/L) in 5 days is",
+      "options": [
+        "150",
+        "192",
+        "30",
+        "50"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-environmental-engineering",
+          "subjectLabel": "Environmental Engineering",
+          "subtopicSlug": "quality-and-characteristics-of-waste-water",
+          "subtopicLabel": "Quality and Characteristics of Waste Water"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-environmental-engineering",
+          "quality-and-characteristics-of-waste-water"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Environmental Engineering - Quality and Characteristics of Waste Water",
+        "markdown": "BOD consumed\n\n$$\\begin{aligned} &=BOD_{u}\\left [ 1-e^{kt} \\right ] \\\\ &=222\\left [ 1-e^{-0.4\\times 5} \\right ] \\\\ &= 191.95\\; mg/l\\simeq 192\\: mg/l \\end{aligned}$$\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2002:q48": {
+      "question_uid": "ce:2002:q48",
+      "legacy_uid": "pp:ce:2002:q48",
+      "exam_uid": "ce:2002:set1:main:q48",
+      "title": "GATE CE 2002 | Set 1 | Question: 48",
+      "section": "main",
+      "question_number": 48,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A car is moving at a speed of 72 km/hr on a road having 2% upward gradient.\nThe driver applies brakes when he sees an obstruction. If his reaction time is 1.5\nseconds, assuming that the co-efficient of friction between the pavement and tyre\nas 0.15, calculate the distance traversed before the car finally stops.",
+      "options": [
+        "24m",
+        "150m",
+        "1056m",
+        "324m"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-transportation-engineering",
+          "subjectLabel": "Transportation Engineering",
+          "subtopicSlug": "geometric-design-of-highway-and-planning",
+          "subtopicLabel": "Geometric Design of Highway and Planning"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-transportation-engineering",
+          "geometric-design-of-highway-and-planning"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Transportation Engineering - Geometric Design of Highway and Planning",
+        "markdown": "$$\\begin{aligned} S &=V t+\\frac{V^{2}}{2 g(f+0.02)} \\\\ &=30+\\frac{20^{2}}{2 \\times 9.81(0.15+0.02)} \\\\ &=150 \\mathrm{m} \\end{aligned}$$\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2002:q49": {
+      "question_uid": "ce:2002:q49",
+      "legacy_uid": "pp:ce:2002:q49",
+      "exam_uid": "ce:2002:set1:main:q49",
+      "title": "GATE CE 2002 | Set 1 | Question: 49",
+      "section": "main",
+      "question_number": 49,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The average daily traffic on a stretch of road is 300 commercial vehicles per lane\nper day. Design traffic repetitions for 10 years when vehicle damage factor is 2.5\nand traffic growth rate is 7%, is",
+      "options": [
+        "3.8msa",
+        "23.5msa",
+        "45.4msa",
+        "16msa"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-transportation-engineering",
+          "subjectLabel": "Transportation Engineering",
+          "subtopicSlug": "pavement-design",
+          "subtopicLabel": "Pavement Design"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-transportation-engineering",
+          "pavement-design"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Transportation Engineering - Pavement Design",
+        "markdown": "$$\\begin{aligned} N_{\\mathrm{s}}&=365 A\\left[\\frac{(1+r)^{n}-1}{r}\\right] \\times F\\\\ &=365 \\times 300\\left[\\frac{(1+0.07)^{10}-1}{0.07}\\right] \\times 2.5 \\\\ &=3.8 \\mathrm{msa} \\end{aligned}$$\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "ce:2002:q50": {
+      "question_uid": "ce:2002:q50",
+      "legacy_uid": "pp:ce:2002:q50",
+      "exam_uid": "ce:2002:set1:main:q50",
+      "title": "GATE CE 2002 | Set 1 | Question: 50",
+      "section": "main",
+      "question_number": 50,
+      "solution_link": null,
+      "year": "gatece-2002-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In a concrete pavement <br><br>\r\n(A) Temperature stress is tensile at bottom during day time<br>\r\n(B) Load stress is compressive at bottom",
+      "options": [
+        "Both the statement (A) and (B) are correct",
+        "Statement (A) is correct and (B) is wrong",
+        "Statement (A) is wrong and (B) is correct",
+        "Both statement (A) and (B) are incorrect"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2002-s1",
+      "yearSetIdentity": "ce:2002:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-transportation-engineering",
+          "subjectLabel": "Transportation Engineering",
+          "subtopicSlug": "pavement-design",
+          "subtopicLabel": "Pavement Design"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-transportation-engineering",
+          "pavement-design"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Temperature Warping Stress and Wheel Load Stress in Concrete Pavements",
+        "markdown": "### Concept / Governing Principle\nRigid (cement concrete) pavements experience two primary flexural stresses: **temperature (warping) stresses** due to a thermal gradient across the slab thickness, and **wheel load stresses** due to traffic bending.\n\n### Step-by-Step Analysis\n1. **Statement (A) — Temperature Stress During Daytime**:\n   During the day, the top surface of the concrete slab is heated by solar radiation and becomes warmer than the bottom ($T_{\\text{top}} > T_{\\text{bottom}}$). The top tries to expand more than the bottom, causing the slab to tend to curl convexly upward (edges tending to lift/curl down relative to center). The self-weight of the slab restrains this curling, inducing **compressive** stress at the top fibre and **tensile** stress at the bottom fibre. Thus, Statement (A) is **correct**.\n\n2. **Statement (B) — Load Stress at Bottom**:\n   When a wheel load acts on the pavement (at the interior or edge), the slab deflects downward directly under the load (sagging bending). This induces **compressive** stress at the top fibre and **tensile** stress at the bottom fibre. Therefore, claiming that load stress is compressive at the bottom is **wrong**.\n\n### Option Evaluation\n- **Option A**: Incorrect because Statement (B) is false.\n- **Option B**: Statement (A) is correct and (B) is wrong — Correct.\n- **Options C, D**: Incorrect.\n\nTherefore, the correct answer is **Option B (Statement (A) is correct and (B) is wrong)**.",
+        "images": []
+      }
+    }
+  }
+}
