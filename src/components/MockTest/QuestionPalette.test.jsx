@@ -490,3 +490,76 @@ describe("Subjective question exclusion logic", () => {
     expect(filtered.map((q) => q.question_uid)).toEqual(["q1", "q3", "q5"]);
   });
 });
+
+describe("QuestionPalette re-attempt mode", () => {
+  test("hides Correct/Incorrect/Bonus spoilers and reflects only reattemptResponses", () => {
+    const status = {
+      NOT_VISITED: "not_visited",
+      NOT_ANSWERED: "not_answered",
+      ANSWERED: "answered",
+      MARKED_FOR_REVIEW: "review",
+      ANSWERED_AND_MARKED_FOR_REVIEW: "review_answered",
+    };
+
+    mockContextValue = {
+      questions: [
+        { question_uid: "ga:1" },
+        { question_uid: "ga:2" },
+        { question_uid: "ga:3" },
+      ],
+      sectionQuestions: {
+        GA: [
+          { question_uid: "ga:1" },
+          { question_uid: "ga:2" },
+          { question_uid: "ga:3" },
+        ],
+        CS: [],
+      },
+      currentSection: "GA",
+      currentSectionIndex: 0,
+      goToQuestion: vi.fn(),
+      questionStates: {},
+      resultSummary: {
+        perQuestionResult: {
+          "ga:1": { status: "correct", answered: true, correct: true, timeExceededThreshold: true, timeSpentSeconds: 240 },
+          "ga:2": { status: "incorrect", answered: true, correct: false },
+          "ga:3": { status: "bonus", autoAwarded: true },
+        },
+      },
+      STATUS: status,
+    };
+
+    const { rerender } = render(
+      <QuestionPalette
+        isCollapsed={false}
+        isReviewPhase={true}
+        isReattemptMode={true}
+        reattemptResponses={{ "ga:2": "C" }}
+        onToggleCollapsed={() => {}}
+      />
+    );
+
+    expect(screen.queryByTestId("legend-status-correct")).toBeNull();
+    expect(screen.queryByTestId("legend-status-incorrect")).toBeNull();
+    expect(screen.queryByTestId("legend-status-bonus")).toBeNull();
+    expect(screen.getByTestId("legend-status-reattempt-attempted").textContent).toBe("1");
+    expect(screen.getByTestId("legend-status-reattempt-unattempted").textContent).toBe("2");
+    expect(screen.getByTestId("tile-status-reattempt-attempted").getAttribute("aria-label")).toBe("Question 2 — Attempted");
+    expect(screen.getByTestId("tile-status-reattempt-attempted").getAttribute("data-time-warning")).toBeNull();
+    expect(screen.getAllByTestId("tile-status-not-visited")[0].getAttribute("aria-label")).toBe("Question 1 — Not Attempted");
+
+    rerender(
+      <QuestionPalette
+        isCollapsed={false}
+        isReviewPhase={true}
+        isReattemptMode={false}
+        reattemptResponses={{ "ga:2": "C" }}
+        onToggleCollapsed={() => {}}
+      />
+    );
+
+    expect(screen.getByTestId("legend-status-correct").textContent).toBe("1");
+    expect(screen.getByTestId("legend-status-incorrect").textContent).toBe("1");
+    expect(screen.getByTestId("legend-status-bonus").textContent).toBe("1");
+  });
+});

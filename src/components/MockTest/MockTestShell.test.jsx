@@ -980,6 +980,138 @@ describe("MockTestShell", () => {
     expect(onStageChange).toHaveBeenCalledWith("review", "hist-exam-review-1");
   });
 
+  test("opening /mock?stage=review&historyId=... finishes loading even when openHistoryReview identity changes mid-flight", async () => {
+    window.localStorage.setItem("gateqa_mock_history_v1", JSON.stringify([
+      {
+        id: "hist-exam-review-race",
+        submittedAt: "2026-12-03T12:00:00.000Z",
+        kindId: "custom",
+        kindTitle: "Custom Builder",
+        score: 2,
+        maxScore: 2,
+      },
+    ]));
+
+    let resolveReview;
+    const firstOpenHistoryReview = vi.fn(() => new Promise((resolve) => {
+      resolveReview = resolve;
+    }));
+    const secondOpenHistoryReview = vi.fn(async () => true);
+
+    mockMockTestContext = {
+      ...mockMockTestContext,
+      openHistoryReview: firstOpenHistoryReview,
+      testActive: false,
+      testSubmitted: true,
+      questions: [{ question_uid: "go:111", subject: "General Aptitude", subjectSlug: "ga" }],
+      resultSummary: {
+        attempted: 1,
+        correct: 1,
+        incorrect: 0,
+        unanswered: 0,
+        bonus: 0,
+        score: 2,
+        maxScore: 2,
+        timeAnalysis: { totalSeconds: 10, averageSeconds: 10, slowQuestionCount: 0, slowThresholdSeconds: 180 },
+        sectionSummary: {
+          GA: { total: 1, attempted: 1, correct: 1, incorrect: 0, unanswered: 0, bonus: 0, score: 2, maxScore: 2 },
+          CS: { total: 0, attempted: 0, correct: 0, incorrect: 0, unanswered: 0, bonus: 0, score: 0, maxScore: 0 },
+        },
+        perQuestionResult: {
+          "go:111": { status: "correct", correct: true, answered: true, scoreDelta: 2, timeSpentSeconds: 10 },
+        },
+      },
+    };
+
+    const onStageChange = vi.fn();
+    const { rerender } = render(
+      <MemoryRouter initialEntries={["/mock?stage=review&historyId=hist-exam-review-race"]}>
+        <MockTestShell onExit={vi.fn()} initialStage="review" historyId="hist-exam-review-race" onStageChange={onStageChange} />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText("Loading saved mock review...")).toBeTruthy();
+    expect(firstOpenHistoryReview).toHaveBeenCalledTimes(1);
+
+    mockMockTestContext = {
+      ...mockMockTestContext,
+      openHistoryReview: secondOpenHistoryReview,
+    };
+    rerender(
+      <MemoryRouter initialEntries={["/mock?stage=review&historyId=hist-exam-review-race"]}>
+        <MockTestShell onExit={vi.fn()} initialStage="review" historyId="hist-exam-review-race" onStageChange={onStageChange} />
+      </MemoryRouter>
+    );
+
+    resolveReview(true);
+
+    await waitFor(() => {
+      expect(screen.queryByText("Loading saved mock review...")).toBeNull();
+      expect(screen.getByTestId("mock-question-content")).toBeTruthy();
+    });
+    expect(secondOpenHistoryReview).not.toHaveBeenCalled();
+  });
+
+  test("opening /mock?stage=review&historyId=... recovers under React StrictMode double-mount", async () => {
+    window.localStorage.setItem("gateqa_mock_history_v1", JSON.stringify([
+      {
+        id: "hist-exam-review-strict",
+        submittedAt: "2026-12-03T12:00:00.000Z",
+        kindId: "custom",
+        kindTitle: "Custom Builder",
+        score: 2,
+        maxScore: 2,
+      },
+    ]));
+
+    const pendingResolvers = [];
+    const openHistoryReview = vi.fn(() => new Promise((resolve) => {
+      pendingResolvers.push(resolve);
+    }));
+
+    mockMockTestContext = {
+      ...mockMockTestContext,
+      openHistoryReview,
+      testActive: false,
+      testSubmitted: true,
+      questions: [{ question_uid: "go:111", subject: "General Aptitude", subjectSlug: "ga" }],
+      resultSummary: {
+        attempted: 1,
+        correct: 1,
+        incorrect: 0,
+        unanswered: 0,
+        bonus: 0,
+        score: 2,
+        maxScore: 2,
+        timeAnalysis: { totalSeconds: 10, averageSeconds: 10, slowQuestionCount: 0, slowThresholdSeconds: 180 },
+        sectionSummary: {
+          GA: { total: 1, attempted: 1, correct: 1, incorrect: 0, unanswered: 0, bonus: 0, score: 2, maxScore: 2 },
+          CS: { total: 0, attempted: 0, correct: 0, incorrect: 0, unanswered: 0, bonus: 0, score: 0, maxScore: 0 },
+        },
+        perQuestionResult: {
+          "go:111": { status: "correct", correct: true, answered: true, scoreDelta: 2, timeSpentSeconds: 10 },
+        },
+      },
+    };
+
+    render(
+      <React.StrictMode>
+        <MemoryRouter initialEntries={["/mock?stage=review&historyId=hist-exam-review-strict"]}>
+          <MockTestShell onExit={vi.fn()} initialStage="review" historyId="hist-exam-review-strict" onStageChange={vi.fn()} />
+        </MemoryRouter>
+      </React.StrictMode>
+    );
+
+    expect(screen.getByText("Loading saved mock review...")).toBeTruthy();
+
+    pendingResolvers.forEach((resolve) => resolve(true));
+
+    await waitFor(() => {
+      expect(screen.queryByText("Loading saved mock review...")).toBeNull();
+      expect(screen.getByTestId("mock-question-content")).toBeTruthy();
+    });
+  });
+
   test("multi-branch toggleTrack and Reset to All preserve enabled track selections and clear only target track", () => {
     window.localStorage.setItem("gateqa_selected_branches", JSON.stringify(["cse", "me"]));
     window.localStorage.setItem("gateqa_active_branch", "cse");

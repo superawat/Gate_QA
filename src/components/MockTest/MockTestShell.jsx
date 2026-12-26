@@ -665,10 +665,33 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
     }, [branchPreferences]);
 
     const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
+    const [isReattemptMode, setIsReattemptMode] = useState(false);
+    const [reattemptResponses, setReattemptResponses] = useState({});
     const [isPaletteCollapsed, setIsPaletteCollapsed] = useState(() => {
         if (typeof window === "undefined") return false;
         return window.localStorage.getItem(PALETTE_COLLAPSE_STORAGE_KEY) === "1";
     });
+
+    useEffect(() => {
+        if (step !== "review") {
+            setIsReattemptMode(false);
+            setReattemptResponses({});
+        }
+    }, [step]);
+
+    useEffect(() => {
+        setIsReattemptMode(false);
+        setReattemptResponses({});
+    }, [resolvedHistoryId]);
+
+    const handleReattemptResponseChange = useCallback((questionUid, nextValue) => {
+        const cleanUid = String(questionUid || "").trim();
+        if (!cleanUid) return;
+        setReattemptResponses((prev) => ({
+            ...prev,
+            [cleanUid]: nextValue,
+        }));
+    }, []);
     const navigate = useNavigate();
     const calculatorButtonRef = useRef(null);
     const exitInProgressRef = useRef(false);
@@ -799,6 +822,9 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
         };
     }, []);
 
+    const openHistoryReviewRef = useRef(openHistoryReview);
+    openHistoryReviewRef.current = openHistoryReview;
+
     useEffect(() => {
         if (!resolvedHistoryId) {
             loadedHistoryReviewIdRef.current = "";
@@ -811,6 +837,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
         }
 
         let cancelled = false;
+        let completed = false;
         loadedHistoryReviewIdRef.current = resolvedHistoryId;
         setHistoryReviewError("");
         setHistoryReviewLoading(true);
@@ -825,8 +852,9 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
                     }
                     return;
                 }
-                const ok = typeof openHistoryReview === "function"
-                    ? await openHistoryReview(targetEntry)
+                const loadFn = openHistoryReviewRef.current;
+                const ok = typeof loadFn === "function"
+                    ? await loadFn(targetEntry)
                     : false;
                 if (!cancelled) {
                     if (ok) {
@@ -842,6 +870,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
                     setStep("portal");
                 }
             } finally {
+                completed = true;
                 if (!cancelled) {
                     setHistoryReviewLoading(false);
                 }
@@ -850,8 +879,11 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
 
         return () => {
             cancelled = true;
+            if (!completed && loadedHistoryReviewIdRef.current === resolvedHistoryId) {
+                loadedHistoryReviewIdRef.current = "";
+            }
         };
-    }, [openHistoryReview, resolvedHistoryId]);
+    }, [resolvedHistoryId]);
 
     useEffect(() => {
         if (exitInProgressRef.current || historyReviewLoading) {
@@ -2138,6 +2170,8 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
         exitInProgressRef.current = true;
         clearAttemptError();
         setIsCalculatorOpen(false);
+        setIsReattemptMode(false);
+        setReattemptResponses({});
         if (testActive || testSubmitted) {
             endMockTest();
             setSelectedKindId(DEFAULT_MOCK_KIND_ID);
@@ -2150,6 +2184,8 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
         exitInProgressRef.current = true;
         clearAttemptError();
         setIsCalculatorOpen(false);
+        setIsReattemptMode(false);
+        setReattemptResponses({});
         if (testActive || testSubmitted || questions.length > 0) {
             endMockTest();
             setSelectedKindId(DEFAULT_MOCK_KIND_ID);
@@ -2261,7 +2297,12 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
                             </div>
                         )}
                     >
-                        <MockTestQuestion isReviewPhase={isReviewPhase} />
+                        <MockTestQuestion
+                            isReviewPhase={isReviewPhase}
+                            isReattemptMode={isReviewPhase && isReattemptMode}
+                            reattemptResponses={reattemptResponses}
+                            onReattemptResponseChange={handleReattemptResponseChange}
+                        />
                     </ErrorBoundary>
                 </div>
 
@@ -2275,6 +2316,8 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
                         <QuestionPalette
                             isCollapsed={isPaletteCollapsed}
                             isReviewPhase={isReviewPhase}
+                            isReattemptMode={isReviewPhase && isReattemptMode}
+                            reattemptResponses={reattemptResponses}
                             onToggleCollapsed={() => setIsPaletteCollapsed((prev) => !prev)}
                         />
                     </ErrorBoundary>
@@ -2284,6 +2327,8 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
             <ErrorBoundary>
                 <MockTestActionBar
                     isReviewPhase={isReviewPhase}
+                    isReattemptMode={isReviewPhase && isReattemptMode}
+                    onToggleReattemptMode={isReviewPhase ? () => setIsReattemptMode((prev) => !prev) : undefined}
                     onBackToResults={isReviewPhase ? () => setStep("result") : undefined}
                     isPaletteCollapsed={isPaletteCollapsed}
                     onExitAttempt={!isReviewPhase ? handleExitToLanding : undefined}

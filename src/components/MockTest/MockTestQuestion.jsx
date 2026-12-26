@@ -16,6 +16,92 @@ import { formatCodeSnippets, formatInlineCode } from "../../utils/codeSnippet";
 import { MTA_EXPLANATION_TEXT } from "../../utils/questionType";
 import { resolveQuestionType } from "../../utils/questionTypeResolution.js";
 import { sanitizeQuestionHtml } from "../../utils/htmlSanitizer";
+import { hydrateQuestionDetailForUid } from "../../utils/hydrateQuestionDetail";
+import DetailedSolutionView from "../QuestionDetail/DetailedSolutionView";
+
+const hasSolutionData = (question = null) => {
+    const sol = question?.detailed_solution;
+    if (!sol) return false;
+    if (typeof sol === "string") return sol.trim().length > 0;
+    if (typeof sol === "object") {
+        return Boolean(
+            (typeof sol.markdown === "string" && sol.markdown.trim().length > 0)
+            || (typeof sol.concept === "string" && sol.concept.trim().length > 0)
+            || (Array.isArray(sol.images) && sol.images.length > 0)
+        );
+    }
+    return false;
+};
+
+const ReviewSolutionPanel = ({ question }) => {
+    const questionUid = String(question?.question_uid || "").trim();
+    const [resolvedQuestion, setResolvedQuestion] = useState(question);
+    const [isLoading, setIsLoading] = useState(false);
+    const attemptedUidsRef = useRef(new Set());
+
+    useEffect(() => {
+        setResolvedQuestion((prev) => {
+            if (hasSolutionData(question)) {
+                return question;
+            }
+            if (prev?.question_uid === questionUid && hasSolutionData(prev)) {
+                return prev;
+            }
+            return question;
+        });
+    }, [question, questionUid]);
+
+    useEffect(() => {
+        if (!questionUid || hasSolutionData(question) || attemptedUidsRef.current.has(questionUid)) {
+            setIsLoading(false);
+            return undefined;
+        }
+        attemptedUidsRef.current.add(questionUid);
+        let cancelled = false;
+        setIsLoading(true);
+        hydrateQuestionDetailForUid(question, questionUid)
+            .then((detail) => {
+                if (!cancelled && detail) {
+                    setResolvedQuestion(detail);
+                }
+            })
+            .catch(() => {
+                // Non-fatal: DetailedSolutionView renders its polite fallback with discussion & report links.
+            })
+            .finally(() => {
+                if (!cancelled) {
+                    setIsLoading(false);
+                }
+            });
+        return () => {
+            cancelled = true;
+        };
+    }, [question, questionUid]);
+
+    const effectiveQuestion = resolvedQuestion || question;
+
+    if (isLoading && !hasSolutionData(effectiveQuestion)) {
+        return (
+            <div
+                data-testid="mock-review-solution-loading"
+                className="w-full mt-6 rounded-xl border border-[#d7e3ee] bg-[#f6f9fc] px-5 py-4 text-sm font-medium text-[#41576c]"
+            >
+                Loading explanation...
+            </div>
+        );
+    }
+
+    return (
+        <div data-testid="mock-review-solution-panel">
+            <DetailedSolutionView
+                key={questionUid}
+                solution={effectiveQuestion?.detailed_solution || null}
+                question={effectiveQuestion}
+                isVisible={true}
+            />
+        </div>
+    );
+};
 
 const OPTION_LABELS = QuestionService.OPTION_LABELS;
 
@@ -133,7 +219,13 @@ const isTrueFalseMockQuestion = (question = {}, rawType = "", answerRecord = nul
     return TRUE_FALSE_PROMPT_RE.test(promptText);
 };
 
-const MockTestQuestion = ({ isReviewPhase = false }) => {
+const MockTestQuestion = ({
+    isReviewPhase = false,
+    isReattemptMode = false,
+    reattemptResponse,
+    reattemptResponses = null,
+    onReattemptResponseChange,
+}) => {
     const {
         currentQuestion,
         currentQuestionMeta,
@@ -150,7 +242,10 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
         return null;
     }
 
-    const reviewResult = isReviewPhase ? currentQuestionResult : null;
+    const activeReattempt = Boolean(isReviewPhase && isReattemptMode);
+    const showReviewSpoilers = Boolean(isReviewPhase && !activeReattempt);
+    const isReadOnly = showReviewSpoilers;
+    const reviewResult = showReviewSpoilers ? currentQuestionResult : null;
 
     const normalizedOptions = useMemo(
         () => QuestionService.getNormalizedOptions(currentQuestion),
@@ -238,7 +333,18 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
             : (effectiveType === "SUBJECTIVE"
                 ? "This legacy subjective prompt is awarded automatically. No response is required."
                 : `${MTA_EXPLANATION_TEXT} No response is required.`);
-    const currentResponse = responses[questionUid];
+    const currentResponse = activeReattempt
+        ? (reattemptResponses && typeof reattemptResponses === "object"
+            ? reattemptResponses[questionUid]
+            : reattemptResponse)
+        : responses[questionUid];
+    const writeResponse = (nextValue) => {
+        if (activeReattempt) {
+            onReattemptResponseChange?.(questionUid, nextValue);
+            return;
+        }
+        saveResponse(questionUid, nextValue);
+    };
     const verdictCopy = getVerdictCopy(reviewResult);
     const correctOptionSet = useMemo(
         () => buildCorrectOptionSet(reviewResult?.answerRecord),
@@ -330,7 +436,7 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
             : "";
 
     const handleOptionSelect = (optionValue) => {
-        if (isReviewPhase) {
+        if (isReadOnly) {
             return;
         }
 
@@ -339,35 +445,35 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
             const newSelected = currentSelected.includes(optionValue)
                 ? currentSelected.filter((value) => value !== optionValue)
                 : [...currentSelected, optionValue];
-            saveResponse(questionUid, newSelected);
+            writeResponse(newSelected);
             return;
         }
 
-        saveResponse(questionUid, optionValue);
+        writeResponse(optionValue);
     };
 
     const NAT_REGEX = /^-?\d*\.?\d*$/;
 
     const handleNatChange = (event) => {
-        if (isReviewPhase) {
+        if (isReadOnly) {
             return;
         }
         const val = event.target.value;
         if (val === "" || NAT_REGEX.test(val)) {
-            saveResponse(questionUid, val);
+            writeResponse(val);
         }
     };
 
     const natInputRef = useRef(null);
 
     const handleNatInsert = (char) => {
-        if (isReviewPhase) return;
+        if (isReadOnly) return;
         const input = natInputRef.current;
         const currentStr = currentResponse !== null && currentResponse !== undefined ? String(currentResponse) : "";
         if (!input) {
             const nextCandidate = currentStr + char;
             if (nextCandidate === "" || NAT_REGEX.test(nextCandidate)) {
-                saveResponse(questionUid, nextCandidate);
+                writeResponse(nextCandidate);
             }
             return;
         }
@@ -376,7 +482,7 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
         const val = currentStr;
         const newVal = val.slice(0, start) + char + val.slice(end);
         if (newVal === "" || NAT_REGEX.test(newVal)) {
-            saveResponse(questionUid, newVal);
+            writeResponse(newVal);
             setTimeout(() => {
                 if (natInputRef.current) {
                     natInputRef.current.setSelectionRange(start + char.length, start + char.length);
@@ -387,7 +493,7 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
     };
 
     const handleNatBackspace = () => {
-        if (isReviewPhase) return;
+        if (isReadOnly) return;
         const input = natInputRef.current;
         if (!input) return;
         const start = input.selectionStart || 0;
@@ -395,7 +501,7 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
         const val = currentResponse !== null && currentResponse !== undefined ? String(currentResponse) : "";
         if (start === end && start > 0) {
             const newVal = val.slice(0, start - 1) + val.slice(end);
-            saveResponse(questionUid, newVal);
+            writeResponse(newVal);
             setTimeout(() => {
                 if (natInputRef.current) {
                     natInputRef.current.setSelectionRange(start - 1, start - 1);
@@ -404,7 +510,7 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
             }, 0);
         } else if (start !== end) {
             const newVal = val.slice(0, start) + val.slice(end);
-            saveResponse(questionUid, newVal);
+            writeResponse(newVal);
             setTimeout(() => {
                 if (natInputRef.current) {
                     natInputRef.current.setSelectionRange(start, start);
@@ -415,7 +521,7 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
     };
 
     const handleNatArrow = (dir) => {
-        if (isReviewPhase) return;
+        if (isReadOnly) return;
         const input = natInputRef.current;
         if (!input) return;
         const val = currentResponse !== null && currentResponse !== undefined ? String(currentResponse) : "";
@@ -444,7 +550,7 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
                         <h2 className="text-[18px] font-bold text-black">Question No. {sectionPosition}</h2>
                     </div>
 
-                    {isReviewPhase ? (
+                    {showReviewSpoilers ? (
                         <div 
                             role="alert" 
                             aria-live="assertive" 
@@ -557,10 +663,10 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
                                                     { label: "FALSE", value: "0" }
                                                 ].map((option) => {
                                                     const isChecked = String(currentResponse ?? "") === option.value;
-                                                    const isCorrect = isReviewPhase && String(reviewExpectedAnswer).trim() === option.label;
-                                                    const isIncorrectSelection = isReviewPhase && isChecked && !isCorrect;
+                                                    const isCorrect = showReviewSpoilers && String(reviewExpectedAnswer).trim() === option.label;
+                                                    const isIncorrectSelection = showReviewSpoilers && isChecked && !isCorrect;
 
-                                                    const rowClass = isReviewPhase
+                                                    const rowClass = showReviewSpoilers
                                                         ? (isCorrect
                                                             ? "border border-[#1e8f3f] bg-[#eef9f1] text-[#0f6f2f]"
                                                             : isIncorrectSelection
@@ -573,7 +679,7 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
                                                     return (
                                                         <label
                                                             key={option.value}
-                                                            className={`mock-option-selector flex items-center justify-center gap-2 rounded-md border px-4 py-3 min-w-[100px] ${isReviewPhase ? "cursor-default" : "cursor-pointer hover:bg-gray-50 transition-colors"} ${rowClass}`}
+                                                            className={`mock-option-selector flex items-center justify-center gap-2 rounded-md border px-4 py-3 min-w-[100px] ${isReadOnly ? "cursor-default" : "cursor-pointer hover:bg-gray-50 transition-colors"} ${rowClass}`}
                                                             data-testid={`mock-nat-tf-${option.label}`}
                                                         >
                                                             <input
@@ -582,11 +688,11 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
                                                                 value={option.value}
                                                                 checked={isChecked}
                                                                 onChange={() => {
-                                                                    if (!isReviewPhase) {
-                                                                        saveResponse(questionUid, option.value);
+                                                                    if (!isReadOnly) {
+                                                                        writeResponse(option.value);
                                                                     }
                                                                 }}
-                                                                disabled={isReviewPhase}
+                                                                disabled={isReadOnly}
                                                                 className="h-[18px] w-[18px] flex-shrink-0 cursor-pointer accent-[#0e76a8] focus:ring-0"
                                                             />
                                                             <span className="mock-option-label text-[16px] font-bold">
@@ -606,10 +712,10 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
                                                 data-testid="mock-nat-input"
                                                 value={currentResponse !== null && currentResponse !== undefined ? String(currentResponse) : ""}
                                                 onChange={handleNatChange}
-                                                readOnly={isReviewPhase}
+                                                readOnly={isReadOnly}
                                                 className="h-8 w-full mb-2 border-[2px] border-black bg-white px-2 text-[15px] font-bold focus:outline-none"
                                             />
-                                            {!isReviewPhase ? (
+                                            {!isReadOnly ? (
                                                 <>
                                                     <button
                                                         type="button"
@@ -649,7 +755,7 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
                                                     <button
                                                         type="button"
                                                         className="w-full h-8 rounded border border-gray-400 bg-[#e0dfe5] text-[14px] font-bold shadow-sm hover:bg-[#d0cfd5] active:bg-[#c0bfc5]"
-                                                        onClick={() => saveResponse(questionUid, "")}
+                                                        onClick={() => writeResponse("")}
                                                     >
                                                         Clear All
                                                     </button>
@@ -676,23 +782,24 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
                                                         inputMode="text"
                                                         value={String(val)}
                                                         onChange={(e) => {
+                                                            if (isReadOnly) return;
                                                             const next = [...responseArr];
                                                             while (next.length <= idx) next.push("");
                                                             next[idx] = e.target.value;
-                                                            saveResponse(questionUid, next);
+                                                            writeResponse(next);
                                                         }}
-                                                        readOnly={isReviewPhase}
+                                                        readOnly={isReadOnly}
                                                         className="h-9 w-full border-[2px] border-black bg-white px-2 text-[15px] font-bold focus:outline-none"
                                                     />
                                                 </div>
                                             );
                                         })}
                                     </div>
-                                    {!isReviewPhase ? (
+                                    {!isReadOnly ? (
                                         <button
                                             type="button"
                                             className="w-32 h-8 rounded border border-gray-400 bg-[#e0dfe5] text-[14px] font-bold shadow-sm hover:bg-[#d0cfd5] active:bg-[#c0bfc5]"
-                                            onClick={() => saveResponse(questionUid, [])}
+                                            onClick={() => writeResponse([])}
                                         >
                                             Clear All
                                         </button>
@@ -736,9 +843,9 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
                                                     const isChecked = isMSQ
                                                         ? Array.isArray(currentResponse) && currentResponse.includes(optionValue)
                                                         : currentResponse === optionValue;
-                                                    const isCorrect = isReviewPhase && correctOptionSet.has(optionValue);
-                                                    const isIncorrectSelection = isReviewPhase && isChecked && !isCorrect && reviewResult?.status !== "excluded";
-                                                    const rowClass = isReviewPhase
+                                                    const isCorrect = showReviewSpoilers && correctOptionSet.has(optionValue);
+                                                    const isIncorrectSelection = showReviewSpoilers && isChecked && !isCorrect && reviewResult?.status !== "excluded";
+                                                    const rowClass = showReviewSpoilers
                                                         ? (isCorrect
                                                             ? "border border-[#1e8f3f] bg-[#eef9f1] text-[#0f6f2f]"
                                                             : reviewResult?.status === "excluded" && isChecked
@@ -751,7 +858,7 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
                                                     return (
                                                         <label
                                                             key={optionValue}
-                                                            className={`mock-option-selector flex items-center justify-center gap-2 rounded-md border px-4 py-3 min-w-[70px] ${isReviewPhase ? "cursor-default" : "cursor-pointer hover:bg-gray-50 transition-colors"} ${rowClass}`}
+                                                            className={`mock-option-selector flex items-center justify-center gap-2 rounded-md border px-4 py-3 min-w-[70px] ${isReadOnly ? "cursor-default" : "cursor-pointer hover:bg-gray-50 transition-colors"} ${rowClass}`}
                                                             data-testid={`mock-option-selector-${OPTION_LABELS[index] ?? optionValue}`}
                                                         >
                                                             <input
@@ -760,7 +867,7 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
                                                                 value={optionValue}
                                                                 checked={isChecked}
                                                                 onChange={() => handleOptionSelect(optionValue)}
-                                                                disabled={isReviewPhase}
+                                                                disabled={isReadOnly}
                                                                 className={`h-[18px] w-[18px] flex-shrink-0 cursor-pointer accent-[#0e76a8] focus:ring-0 ${isMSQ ? "rounded-sm" : ""}`}
                                                             />
                                                             <span className="mock-option-label text-[16px] font-bold">
@@ -776,6 +883,10 @@ const MockTestQuestion = ({ isReviewPhase = false }) => {
                             )}
                         </div>
                     </div>
+
+                    {showReviewSpoilers ? (
+                        <ReviewSolutionPanel question={currentQuestion} />
+                    ) : null}
                 </div>
             </div>
         </div>

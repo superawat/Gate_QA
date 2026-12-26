@@ -402,6 +402,20 @@ export async function loadDetailShard(this: IQuestionService, shardKey: string =
   return shardPromise;
 }
 
+function hasDetailedSolution(question: any = null): boolean {
+  const sol = question?.detailed_solution;
+  if (!sol) return false;
+  if (typeof sol === "string") return sol.trim().length > 0;
+  if (typeof sol === "object") {
+    return Boolean(
+      (typeof sol.markdown === "string" && sol.markdown.trim().length > 0)
+      || (typeof sol.concept === "string" && sol.concept.trim().length > 0)
+      || (Array.isArray(sol.images) && sol.images.length > 0)
+    );
+  }
+  return false;
+}
+
 export async function ensureQuestionDetail(this: IQuestionService, questionOrUid: any = null): Promise<QuestionRow | null> {
   const questionUid =
     typeof questionOrUid === "string"
@@ -411,20 +425,44 @@ export async function ensureQuestionDetail(this: IQuestionService, questionOrUid
     return null;
   }
 
-  if (this.detailCache.has(questionUid)) {
-    return this.detailCache.get(questionUid) || null;
+  const cached = this.detailCache.get(questionUid) || null;
+  if (cached && (this.loadMode !== "full" || hasDetailedSolution(cached))) {
+    return cached;
   }
 
   const indexedQuestion =
     typeof questionOrUid === "object" && questionOrUid
       ? questionOrUid
       : this.questionsByUid.get(questionUid) || null;
-  if (!indexedQuestion) {
+  if (!indexedQuestion && !cached) {
     return null;
   }
 
   if (this.loadMode === "full") {
-    return this.questionsByUid.get(questionUid) || null;
+    const fallbackQuestion = cached || this.questionsByUid.get(questionUid) || indexedQuestion;
+    const shardKey = this.getDetailShardKey(fallbackQuestion || indexedQuestion);
+    if (!shardKey || shardKey === "unknown") {
+      return fallbackQuestion || null;
+    }
+    try {
+      const recordsByQuestionUid = await this.loadDetailShard(shardKey);
+      const rawQuestion = recordsByQuestionUid?.[questionUid];
+      if (!rawQuestion || !hasDetailedSolution(rawQuestion)) {
+        return fallbackQuestion || null;
+      }
+      const detailedQuestion = this.buildDetailedQuestion(rawQuestion, fallbackQuestion || indexedQuestion);
+      const mergedQuestion: QuestionRow = {
+        ...fallbackQuestion,
+        ...detailedQuestion,
+        detailed_solution: detailedQuestion.detailed_solution || rawQuestion.detailed_solution,
+        ...(fallbackQuestion?.answer_meta && !detailedQuestion.answer_meta ? { answer_meta: fallbackQuestion.answer_meta } : {}),
+        ...(fallbackQuestion?.answerMeta && !detailedQuestion.answerMeta ? { answerMeta: fallbackQuestion.answerMeta } : {}),
+      };
+      this.detailCache.set(questionUid, mergedQuestion);
+      return mergedQuestion;
+    } catch {
+      return fallbackQuestion || null;
+    }
   }
 
   const shardKey = this.getDetailShardKey(indexedQuestion);

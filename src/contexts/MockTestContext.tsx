@@ -1947,12 +1947,17 @@ export const MockTestProvider = ({ children }) => {
     }
   }, [clearAttemptStorage, markQuestionsSolved]);
 
+  const mockQuestionPoolRef = useRef([]);
+  mockQuestionPoolRef.current = mockQuestionPool;
+  const questionMetaByUidRef = useRef({});
+  questionMetaByUidRef.current = questionMetaByUid;
+
   const openHistoryReview = useCallback(async (historyEntry) => {
     if (!historyEntry || typeof historyEntry !== "object") {
       return false;
     }
 
-    const poolMap = new Map(mockQuestionPool.map((q) => [q.question_uid, q]));
+    const poolMap = new Map(mockQuestionPoolRef.current.map((q) => [q.question_uid, q]));
     const resolveSyncQuestion = (uid) => (
       poolMap.get(uid)
       || (uid.startsWith("APT-") ? AptitudeQuestionService.getQuestionByUid?.(uid) : null)
@@ -2115,7 +2120,7 @@ export const MockTestProvider = ({ children }) => {
       responses: reviewBundle.responses,
       questionTimeSpent: reviewBundle.questionTimeSpent,
       questionMetaByUid: {
-        ...questionMetaByUid,
+        ...questionMetaByUidRef.current,
         ...reviewBundle.questionMetaByUid,
       },
       attemptMeta: reviewBundle.attemptMeta,
@@ -2134,7 +2139,7 @@ export const MockTestProvider = ({ children }) => {
     setTestActive(false);
     setTestSubmitted(true);
     return true;
-  }, [mockQuestionPool, questionMetaByUid]);
+  }, []);
 
   const syncTimer = useCallback(() => {
     const now = Date.now();

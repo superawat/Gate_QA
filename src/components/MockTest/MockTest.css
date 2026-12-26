@@ -7,6 +7,7 @@
   --color-surface-muted: #f1f5f9 !important;
   --color-border: #e2e8f0 !important;
   --color-text: #0f172a !important;
+  --color-text-secondary: #334155 !important;
   --color-text-muted: #475569 !important;
   --color-primary: #0369a1 !important;
   --color-primary-text: #0369a1 !important;
@@ -51,6 +52,7 @@
   --color-surface-muted: #f1f5f9 !important;
   --color-border: #e2e8f0 !important;
   --color-text: #0f172a !important;
+  --color-text-secondary: #334155 !important;
   --color-text-muted: #475569 !important;
   --color-primary: #0369a1 !important;
   --color-primary-text: #0369a1 !important;
@@ -813,6 +815,15 @@
   clip-path: none;
 }
 
+/* Re-attempt mode: neutral blue attempted state (distinct from Correct/Incorrect) */
+.mocktest-root .gate-status--reattempt-attempted {
+  background: linear-gradient(180deg, #1d8cc4 0%, #0e76a8 88%);
+  border-color: #0b5e86;
+  color: #ffffff;
+  clip-path: none;
+  border-radius: 4px;
+}
+
 .mocktest-root .gate-status-check,
 .mocktest-root .review-check {
   position: absolute;
@@ -930,7 +941,8 @@
 .mocktest-root .gate-tile--not-visited,
 .mocktest-root .gate-tile--correct,
 .mocktest-root .gate-tile--incorrect,
-.mocktest-root .gate-tile--bonus {
+.mocktest-root .gate-tile--bonus,
+.mocktest-root .gate-tile--reattempt-attempted {
   transform: none;
 }
 

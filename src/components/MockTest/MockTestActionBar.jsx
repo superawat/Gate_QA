@@ -12,6 +12,8 @@ const MockTestActionBar = ({
     onBackToResults,
     isPaletteCollapsed = false,
     onExitAttempt,
+    isReattemptMode = false,
+    onToggleReattemptMode,
 }) => {
     const {
         saveAndNext,
@@ -29,7 +31,46 @@ const MockTestActionBar = ({
     if (isReviewPhase) {
         return (
             <div className="mocktest-action-bar relative z-10 flex w-full items-center justify-between border-t border-[#b8c6d5] bg-[#f2f6fa] px-4 py-2 shadow-[0_-1px_3px_rgba(0,0,0,0.08)]">
-                <div className="text-[12px] font-semibold text-[#32495f]">Review Mode</div>
+                <div className="flex items-center gap-3">
+                    <div className="text-[12px] font-semibold text-[#32495f]">Review Mode</div>
+                    {typeof onToggleReattemptMode === "function" ? (
+                        <div className="flex items-center gap-2 border-l border-[#cbd6e2] pl-3">
+                            <button
+                                type="button"
+                                role="switch"
+                                aria-checked={isReattemptMode}
+                                aria-label="Re-attempt Questions"
+                                data-testid="mock-reattempt-toggle"
+                                onClick={onToggleReattemptMode}
+                                className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded text-[12px] font-semibold text-[#1c2a3a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76a8] focus-visible:ring-offset-1"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    className={`relative inline-flex h-[18px] w-[34px] shrink-0 items-center rounded-full border transition-colors duration-150 ${
+                                        isReattemptMode
+                                            ? "border-[#0d6ea1] bg-[#0e76a8]"
+                                            : "border-[#9fb0c1] bg-[#cfd9e3]"
+                                    }`}
+                                >
+                                    <span
+                                        className={`inline-block h-[12px] w-[12px] rounded-full bg-white shadow-sm transition-transform duration-150 ${
+                                            isReattemptMode ? "translate-x-[17px]" : "translate-x-[2px]"
+                                        }`}
+                                    />
+                                </span>
+                                <span>Re-attempt Questions</span>
+                            </button>
+                            {isReattemptMode ? (
+                                <span
+                                    data-testid="mock-reattempt-badge"
+                                    className="rounded border border-[#b9d9ea] bg-[#e8f4fa] px-2 py-0.5 text-[11px] font-semibold text-[#0b5e86]"
+                                >
+                                    Answers hidden
+                                </span>
+                            ) : null}
+                        </div>
+                    ) : null}
+                </div>
                 <div className="mocktest-action-zone flex items-center gap-2">
                     <button
                         type="button"

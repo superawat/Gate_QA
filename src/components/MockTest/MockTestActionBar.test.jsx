@@ -97,4 +97,43 @@ describe("MockTest footer submit ownership", () => {
 
         expect(onExitAttempt).toHaveBeenCalledTimes(1);
     });
+
+    test("renders Re-attempt Questions toggle only in review mode and toggles state", () => {
+        const onToggleReattemptMode = vi.fn();
+        const onBackToResults = vi.fn();
+
+        const { rerender } = render(
+            <MockTestActionBar
+                isReviewPhase={false}
+                isPaletteCollapsed={false}
+                onToggleReattemptMode={onToggleReattemptMode}
+            />
+        );
+        expect(screen.queryByTestId("mock-reattempt-toggle")).toBeNull();
+
+        rerender(
+            <MockTestActionBar
+                isReviewPhase={true}
+                isReattemptMode={false}
+                onToggleReattemptMode={onToggleReattemptMode}
+                onBackToResults={onBackToResults}
+            />
+        );
+        const toggle = screen.getByTestId("mock-reattempt-toggle");
+        expect(toggle.getAttribute("aria-checked")).toBe("false");
+        expect(screen.queryByTestId("mock-reattempt-badge")).toBeNull();
+        fireEvent.click(toggle);
+        expect(onToggleReattemptMode).toHaveBeenCalledTimes(1);
+
+        rerender(
+            <MockTestActionBar
+                isReviewPhase={true}
+                isReattemptMode={true}
+                onToggleReattemptMode={onToggleReattemptMode}
+                onBackToResults={onBackToResults}
+            />
+        );
+        expect(screen.getByTestId("mock-reattempt-toggle").getAttribute("aria-checked")).toBe("true");
+        expect(screen.getByTestId("mock-reattempt-badge").textContent).toContain("Answers hidden");
+    });
 });

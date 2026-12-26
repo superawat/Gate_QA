@@ -1212,6 +1212,75 @@ D. $\\dfrac{80}{81}\\left ( 10^{n}-1 \\right )-\\dfrac{8}{9}n$</div>`,
           paperScope: "additional_ga",
         });
       });
+
+      test("ensureQuestionDetail fetches detail shard when fullBank cache entry lacks detailed_solution", async () => {
+        const fullBankRow = QuestionService.normalizeQuestion({
+          question_uid: "go:118371",
+          title: "GATE CSE 2017 Set 2 | Question: 29",
+          year: "gatecse-2017-set2",
+          question: "<p>AMAT question stem</p>",
+          options: ["0.111 and 0.056", "0.056 and 0.111", "0.0892 and 0.1784", "0.1784 and 0.0892"],
+          link: "https://gateoverflow.in/118371/gate-cse-2017-set-2-question-29",
+          tags: ["gatecse-2017-set2", "co-and-architecture", "cache-memory"],
+          answer_meta: { type: "MCQ", answer: "A" },
+        });
+        QuestionService.questions = [fullBankRow];
+        QuestionService.loaded = true;
+        QuestionService.loadMode = "full";
+        QuestionService.buildIndexes();
+        QuestionService.detailCache = new Map([["go:118371", fullBankRow]]);
+
+        global.fetch = vi.fn().mockResolvedValue({
+          ok: true,
+          json: async () => ({
+            recordsByQuestionUid: {
+              "go:118371": {
+                ...fullBankRow,
+                detailed_solution: {
+                  concept: "CO & Architecture - Cache Memory",
+                  markdown: "AMAT derivation step by step.",
+                  images: [],
+                },
+              },
+            },
+          }),
+        });
+
+        const first = await QuestionService.ensureQuestionDetail(fullBankRow);
+        expect(global.fetch).toHaveBeenCalledTimes(1);
+        expect(global.fetch.mock.calls[0][0]).toContain("question-detail-shards/2017-s2.json");
+        expect(first.detailed_solution?.concept).toBe("CO & Architecture - Cache Memory");
+        expect(first.detailed_solution?.markdown).toContain("AMAT derivation");
+        expect(first.answer_meta).toEqual({ type: "MCQ", answer: "A" });
+
+        // Subsequent call hits updated detailCache without another fetch
+        const second = await QuestionService.ensureQuestionDetail("go:118371");
+        expect(global.fetch).toHaveBeenCalledTimes(1);
+        expect(second.detailed_solution?.concept).toBe("CO & Architecture - Cache Memory");
+      });
+
+      test("ensureQuestionDetail falls back cleanly to fullBank row when shard fetch fails", async () => {
+        const fullBankRow = QuestionService.normalizeQuestion({
+          question_uid: "go:118372",
+          title: "GATE CSE 2017 Set 2 | Question: 30",
+          year: "gatecse-2017-set2",
+          question: "<p>Offline stem</p>",
+          options: ["A", "B", "C", "D"],
+          link: "https://gateoverflow.in/118372/sample",
+          tags: ["gatecse-2017-set2"],
+        });
+        QuestionService.questions = [fullBankRow];
+        QuestionService.loaded = true;
+        QuestionService.loadMode = "full";
+        QuestionService.buildIndexes();
+        QuestionService.detailCache = new Map([["go:118372", fullBankRow]]);
+
+        global.fetch = vi.fn().mockRejectedValue(new Error("offline"));
+
+        const result = await QuestionService.ensureQuestionDetail(fullBankRow);
+        expect(result.question_uid).toBe("go:118372");
+        expect(result.question).toContain("Offline stem");
+      });
     });
   });
 });

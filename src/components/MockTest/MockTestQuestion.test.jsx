@@ -2,9 +2,10 @@
  * @vitest-environment jsdom
  */
 import React from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import MockTestQuestion from "./MockTestQuestion";
+import * as hydrateHelper from "../../utils/hydrateQuestionDetail";
 
 let mockContextValue = null;
 
@@ -584,6 +585,174 @@ describe("MockTestQuestion", () => {
     rerender(<MockTestQuestion isReviewPhase={false} />);
     expect(screen.getByTestId("mock-unavailable-stem")).toBeTruthy();
     expect(screen.getByTestId("mock-bonus-banner").textContent).toContain("could not be loaded");
+  });
+
+  test("renders inline DetailedSolutionView and GateOverflow discussion link in review mode without extra fetches when solution is present", () => {
+    const hydrateSpy = vi.spyOn(hydrateHelper, "hydrateQuestionDetailForUid");
+    mockContextValue.currentQuestion = {
+      ...baseMcqQuestion,
+      question_uid: "go:777",
+      reference_link: "https://gateoverflow.in/777/sample-question",
+      detailed_solution: {
+        concept: "NAT Header Fields",
+        markdown: "### Step 1\nSource IP and Header Checksum are modified.",
+      },
+    };
+    mockContextValue.currentQuestionMeta = {
+      questionUid: "go:777",
+      section: "CS",
+      type: "MCQ",
+      marks: 1,
+      negativeMarks: 0.3333333333,
+    };
+    mockContextValue.currentQuestionResult = {
+      status: "incorrect",
+      scoreDelta: -0.33,
+      response: "B",
+      answerRecord: { type: "MCQ", answer: "A" },
+    };
+    mockContextValue.responses = { "go:777": "B" };
+
+    render(<MockTestQuestion isReviewPhase={true} />);
+
+    expect(screen.getByTestId("mock-review-solution-panel")).toBeTruthy();
+    expect(screen.getByText(/NAT Header Fields/i)).toBeTruthy();
+    expect(screen.getByText(/Source IP and Header Checksum are modified/i)).toBeTruthy();
+    const discussionLink = screen.getByRole("link", { name: /discussion/i });
+    expect(discussionLink.getAttribute("href")).toBe("https://gateoverflow.in/777/sample-question");
+    expect(hydrateSpy).not.toHaveBeenCalled();
+    hydrateSpy.mockRestore();
+  });
+
+  test("lazily hydrates missing detailed_solution once per UID in review mode", async () => {
+    const hydrateSpy = vi
+      .spyOn(hydrateHelper, "hydrateQuestionDetailForUid")
+      .mockResolvedValue({
+        ...baseMcqQuestion,
+        question_uid: "go:888",
+        detailed_solution: {
+          concept: "Lazy Loaded Concept",
+          markdown: "Recovered step-by-step derivation.",
+        },
+      });
+    mockContextValue.currentQuestion = {
+      ...baseMcqQuestion,
+      question_uid: "go:888",
+    };
+    mockContextValue.currentQuestionMeta = {
+      questionUid: "go:888",
+      section: "CS",
+      type: "MCQ",
+      marks: 1,
+      negativeMarks: 0.3333333333,
+    };
+    mockContextValue.currentQuestionResult = {
+      status: "correct",
+      scoreDelta: 1,
+      response: "A",
+      answerRecord: { type: "MCQ", answer: "A" },
+    };
+
+    render(<MockTestQuestion isReviewPhase={true} />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/Lazy Loaded Concept/i)).toBeTruthy();
+    });
+    expect(screen.getByText(/Recovered step-by-step derivation/i)).toBeTruthy();
+    expect(hydrateSpy).toHaveBeenCalledTimes(1);
+    hydrateSpy.mockRestore();
+  });
+
+  test("hides verdict, answer highlights, and solution in re-attempt mode and writes only to re-attempt handler", () => {
+    const onReattemptResponseChange = vi.fn();
+    mockContextValue.currentQuestion = {
+      ...baseMcqQuestion,
+      question_uid: "go:999",
+      detailed_solution: {
+        concept: "Hidden Concept",
+        markdown: "Secret explanation.",
+      },
+    };
+    mockContextValue.currentQuestionMeta = {
+      questionUid: "go:999",
+      section: "CS",
+      type: "MCQ",
+      marks: 1,
+      negativeMarks: 0.3333333333,
+    };
+    mockContextValue.currentQuestionResult = {
+      status: "incorrect",
+      scoreDelta: -0.33,
+      response: "B",
+      answerRecord: { type: "MCQ", answer: "A" },
+    };
+    mockContextValue.responses = { "go:999": "B" };
+
+    const { rerender } = render(
+      <MockTestQuestion
+        isReviewPhase={true}
+        isReattemptMode={true}
+        reattemptResponse={undefined}
+        onReattemptResponseChange={onReattemptResponseChange}
+      />
+    );
+
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.queryByTestId("mock-review-solution-panel")).toBeNull();
+    expect(screen.getByTestId("mock-option-selector-A").className).not.toContain("bg-[#eef9f1]");
+    expect(screen.getByTestId("mock-option-selector-B").className).not.toContain("bg-[#fff1f1]");
+
+    fireEvent.click(screen.getByTestId("mock-option-selector-C").querySelector("input"));
+    expect(onReattemptResponseChange).toHaveBeenCalledWith("go:999", "C");
+    expect(mockContextValue.saveResponse).not.toHaveBeenCalled();
+
+    rerender(
+      <MockTestQuestion
+        isReviewPhase={true}
+        isReattemptMode={false}
+        reattemptResponse="C"
+        onReattemptResponseChange={onReattemptResponseChange}
+      />
+    );
+    expect(screen.getByRole("alert").textContent).toContain("Incorrect");
+    expect(screen.getByTestId("mock-review-solution-panel")).toBeTruthy();
+    expect(screen.getByTestId("mock-option-selector-A").className).toContain("bg-[#eef9f1]");
+    expect(screen.getByTestId("mock-option-selector-B").className).toContain("bg-[#fff1f1]");
+  });
+
+  test("makes NAT keypad interactive in re-attempt mode and writes via re-attempt handler", () => {
+    const onReattemptResponseChange = vi.fn();
+    mockContextValue.currentQuestion = { ...baseNatQuestion, question_uid: "go:nat-re" };
+    mockContextValue.currentQuestionMeta = {
+      questionUid: "go:nat-re",
+      section: "CS",
+      type: "NAT",
+      marks: 2,
+      negativeMarks: 0,
+    };
+    mockContextValue.currentQuestionResult = {
+      status: "incorrect",
+      scoreDelta: 0,
+      response: "5",
+      answerRecord: { type: "NAT", answer: "42" },
+    };
+    mockContextValue.responses = { "go:nat-re": "5" };
+
+    render(
+      <MockTestQuestion
+        isReviewPhase={true}
+        isReattemptMode={true}
+        reattemptResponse="4"
+        onReattemptResponseChange={onReattemptResponseChange}
+      />
+    );
+
+    const input = screen.getByTestId("mock-nat-input");
+    expect(input.readOnly).toBe(false);
+    expect(input.value).toBe("4");
+    fireEvent.change(input, { target: { value: "42" } });
+    expect(onReattemptResponseChange).toHaveBeenCalledWith("go:nat-re", "42");
+    expect(mockContextValue.saveResponse).not.toHaveBeenCalled();
   });
 });
 
