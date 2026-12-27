@@ -49,6 +49,10 @@ describe("MathRuntime self-hosting & CSP hygiene", () => {
     expect(capturedProps[0]).toMatchObject({
       src: "/mathjax/tex-mml-chtml.js",
       config: expect.objectContaining({
+        startup: expect.objectContaining({
+          typeset: false,
+          ready: expect.any(Function),
+        }),
         chtml: expect.objectContaining({
           fontURL: "/mathjax/output/chtml/fonts/woff-v2",
         }),

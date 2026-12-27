@@ -16,9 +16,32 @@ const MATHJAX_CONFIG = {
     ],
     processEscapes: true,
   },
+  startup: {
+    // All math blocks are rendered inside <MathContent> / <MathJax> components.
+    // Disabling global startup typesetting prevents racing with React mounts (CI flake: 4 -> 8 mjx-containers).
+    typeset: false,
+    ready() {
+      const mj = typeof window !== "undefined" ? window.MathJax : null;
+      if (!mj?.startup?.defaultReady) {
+        return;
+      }
+      mj.startup.defaultReady();
+      // MathJax 3.2.2 FindMathML ignores options.skipHtmlTags and matches <math>
+      // inside <mjx-assistive-mml>, causing nested/duplicate mjx-container trees (4 -> 8 -> 12).
+      const mmlJax = mj.startup.document?.inputJax?.find((jax) => jax?.name === "MathML");
+      if (mmlJax?.findMath && !mmlJax.__gateqaSkipAssistivePatched) {
+        const originalFindMath = mmlJax.findMath.bind(mmlJax);
+        mmlJax.findMath = (node) =>
+          originalFindMath(node).filter((item) => {
+            const startNode = item?.start?.node;
+            return !startNode?.closest?.("mjx-container, mjx-assistive-mml");
+          });
+        mmlJax.__gateqaSkipAssistivePatched = true;
+      }
+    },
+  },
   options: {
-    // Prevent MathJax 3 from re-typesetting <math> inside <mjx-assistive-mml>
-    // when typesetClear() + typesetPromise() runs across React re-renders.
+    // Prevent MathJax 3 TeX input jax from re-scanning inside existing math containers.
     skipHtmlTags: [
       "script",
       "noscript",
@@ -55,6 +78,10 @@ function ensureMathJaxConfig() {
     tex: {
       ...(window.MathJax?.tex || {}),
       ...MATHJAX_CONFIG.tex,
+    },
+    startup: {
+      ...(window.MathJax?.startup || {}),
+      ...MATHJAX_CONFIG.startup,
     },
     options: {
       ...(window.MathJax?.options || {}),
