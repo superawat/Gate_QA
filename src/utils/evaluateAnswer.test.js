@@ -4650,6 +4650,29 @@ describe("evaluateAnswer", () => {
           expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: false });
           expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
         });
+
+        test("evaluates go:3346 (GATE IT 2008 Q36) finite automata equivalence as MSQ Options A and C (DEC-471)", () => {
+          // Both M1 (DFA) and M2 (NFA) accept (0+1)*11(0+1)*, so L1 = L2.
+          // Option A (L1 = L2) and Option C (L1 ∩ L2^C = ∅) are both true;
+          // Option B (strict subset) and Option D (L1 ∪ L2 ≠ L1) are false.
+          const record = { type: "MSQ", answer: ["A", "C"], tolerance: null };
+          expect(evaluateAnswer(record, ["A", "C"])).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, ["C", "A"])).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, ["A"])).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, ["C"])).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, ["A", "B", "C"])).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, ["B", "D"])).toEqual({ status: "evaluated", correct: false });
+        });
+
+        test("evaluates me:2019:q42-s2 (brakes-and-clutches) and me:2020:q31-s2 (springs) unchanged after re-tagging (DEC-471)", () => {
+          const brakeRecord = { type: "NAT", answer: "20", tolerance: { lower: 19, upper: 21 } };
+          expect(evaluateAnswer(brakeRecord, 20.35)).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(brakeRecord, 18.5)).toEqual({ status: "evaluated", correct: false });
+
+          const springRecord = { type: "MCQ", answer: "B", tolerance: null };
+          expect(evaluateAnswer(springRecord, "B")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(springRecord, "C")).toEqual({ status: "evaluated", correct: false });
+        });
       });
     });
   });

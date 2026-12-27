@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-31T18:36:03.214Z",
+  "generatedAt": "2026-12-27T15:03:46.196Z",
   "shardKey": "it-2008-s0",
   "yearSetKey": "it-2008-s0",
   "yearSetIdentity": "it:2008:set-0",
@@ -1394,10 +1394,13 @@
       "question_uid": "go:3346",
       "answer_uid": "v2:10.7.42",
       "answer_meta": {
-        "type": "MCQ",
-        "answer": "A",
+        "type": "MSQ",
+        "answer": [
+          "A",
+          "C"
+        ],
         "tolerance": null,
-        "source": "question_uid"
+        "source": "manual_patch"
       },
       "paper_scope": "official_it",
       "source_branch": "IT",
@@ -1405,7 +1408,11 @@
       "source_session": null,
       "branch": "IT",
       "paper": "IT",
-      "answer": "A",
+      "answer": [
+        "A",
+        "C"
+      ],
+      "type": "MSQ",
       "track": "cse",
       "yearSetKey": "it-2008-s0",
       "yearSetIdentity": "it:2008:set-0",
@@ -1419,10 +1426,9 @@
         "secondary": [],
         "conceptTags": []
       },
-      "type": "MCQ",
       "detailed_solution": {
         "concept": "Theory of Computation - Finite Automata",
-        "markdown": "- **Concept / Theoretical Foundation**:\n  - We compare automata $M_1$ and $M_2$ accepting languages $L_1$ and $L_2$.\n- **Automata Equivalence**:\n  - Minimizing both machines yields identical minimal transition graphs.\n  - Thus $L_1 = L_2$.\n  - Matches **Option A**.\n\nTherefore, the correct answer is **Option A (L_1 = L_2)**.",
+        "markdown": "### 1. Analyze Automaton $M_1$ (DFA)\nLet the three states of $M_1$ be $q_0$ (start), $q_1$, and $q_2$ (accepting):\n- $\\delta_1(q_0, 0) = q_0$, $\\delta_1(q_0, 1) = q_1$\n- $\\delta_1(q_1, 0) = q_0$, $\\delta_1(q_1, 1) = q_2$\n- $\\delta_1(q_2, 0) = q_2$, $\\delta_1(q_2, 1) = q_2$\n\n$M_1$ remains in $q_0$ until it sees a $1$, moves to $q_1$ on a single $1$, resets to $q_0$ on $0$, and enters the accepting trap state $q_2$ as soon as it sees $11$. Therefore:\n$$L_1 = (0 + 1)^*\\,11\\,(0 + 1)^*$$\n\n### 2. Analyze Automaton $M_2$ (NFA)\nLet the three states of $M_2$ be $p_0$ (start), $p_1$, and $p_2$ (accepting):\n- $\\delta_2(p_0, 0) = \\{p_0\\}$, $\\delta_2(p_0, 1) = \\{p_0, p_1\\}$\n- $\\delta_2(p_1, 1) = \\{p_2\\}$ (no transition on $0$)\n- $\\delta_2(p_2, 0) = \\{p_2\\}$, $\\delta_2(p_2, 1) = \\{p_2\\}$\n\n$M_2$ stays in $p_0$ on any prefix over $\\{0,1\\}$, nondeterministically traverses $p_0 \\xrightarrow{1} p_1 \\xrightarrow{1} p_2$ on an occurrence of $11$, and loops in accepting state $p_2$ on any suffix over $\\{0,1\\}$. By subset construction, both accepting subsets $\\{p_0, p_1, p_2\\}$ and $\\{p_0, p_2\\}$ are closed under $\\{0,1\\}$ and merge into one accepting trap state, yielding the exact same minimal 3-state DFA as $M_1$. Therefore:\n$$L_2 = (0 + 1)^*\\,11\\,(0 + 1)^*$$\n\nHence **$L_1 = L_2$**.\n\n### 3. Option-by-Option Evaluation\n- **Option A ($L_1 = L_2$) — TRUE:** Both $M_1$ and $M_2$ accept the set of all binary strings containing $11$ as a substring.\n- **Option B ($L_1 \\subset L_2$) — FALSE:** Here $\\subset$ denotes a strict (proper) subset; since $L_1 = L_2$, $L_1$ is not strictly contained in $L_2$.\n- **Option C ($L_1 \\cap L_2^C = \\varnothing$) — TRUE:** Equivalently, $L_1 \\cap L_2^C = L_1 \\setminus L_2 = \\varnothing \\iff L_1 \\subseteq L_2$. Since $L_1 = L_2$, $L_1 \\cap L_1^C = \\varnothing$ holds.\n- **Option D ($L_1 \\cup L_2 \\neq L_1$) — FALSE:** Since $L_1 = L_2$, $L_1 \\cup L_2 = L_1 \\cup L_1 = L_1$.\n\n*(Note: Although GATE IT 2008 was originally conducted in single-choice MCQ format, both A and C are mathematically true; GateOverflow and GateQA therefore treat this item as an MSQ with answer A, C.)*\n\nTherefore, the correct answer is **Options A and C**.",
         "images": []
       }
     },

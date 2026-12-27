@@ -3759,6 +3759,26 @@ describe("GATE CSE 2011 Answer Key Audit - AnswerService Integration (DEC-080)",
                 answer: "D",
               });
             });
+
+            test("resolves go:3346 (GATE IT 2008 Q36) as MSQ Options A and C (DEC-471)", () => {
+              AnswerService.answersByQuestionUid = {
+                "go:3346": {
+                  answer_uid: "v2:10.7.42",
+                  type: "MSQ",
+                  answer: ["A", "C"],
+                  tolerance: null,
+                },
+              };
+              const answer = AnswerService.getAnswerForQuestion({
+                question_uid: "go:3346",
+                link: "https://gateoverflow.in/3346/gate-it-2008-question-36",
+                title: "GATE IT 2008 | Question: 36",
+              });
+              expect(answer).toMatchObject({
+                type: "MSQ",
+                answer: ["A", "C"],
+              });
+            });
           });
         });
       });

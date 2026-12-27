@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T18:50:27.399Z",
+  "generatedAt": "2026-12-27T15:03:45.654Z",
   "shardKey": "me-2019-s2",
   "yearSetKey": "me-2019-s2",
   "yearSetIdentity": "me:2019:set-2",
@@ -1859,17 +1859,17 @@
         "primary": {
           "subjectSlug": "me-machine-design",
           "subjectLabel": "Machine Design",
-          "subtopicSlug": "bearings-shafts-and-keys",
-          "subtopicLabel": "Bearings, Shafts and keys"
+          "subtopicSlug": "brakes-and-clutches",
+          "subtopicLabel": "Brakes and Clutches"
         },
         "secondary": [],
         "conceptTags": [
           "me-machine-design",
-          "bearings-shafts-and-keys"
+          "brakes-and-clutches"
         ]
       },
       "detailed_solution": {
-        "concept": "Machine Design - Bearings, Shafts and keys",
+        "concept": "Machine Design - Brakes and Clutches",
         "markdown": "W.r.t FBD of link\n\n$\\mathrm{F}_{\\mathrm{s}}=\\mu_{\\mathrm{s}} \\mathrm{N}=0.35 \\times \\mathrm{N}$\n\n<img src=\"/question-images/me/2019/me-2019-d296aa4ed9.webp\" />\n\nTaking summation of moment about O = zero\n\n$$\\begin{array}{l} \\Sigma M_{0}=0 \\\\ N \\times 500-F_{s} \\times 200-F \\times 1000=0 \\\\ N \\times 500-0.35 \\times N \\times 200-100 \\times 1000=D \\\\ N=\\frac{100 \\times 1000}{(500-70)}=232.558 \\mathrm{N} \\end{array}$$\n\nWith respect to FBD of drum\n\n$\\text { Braking torque } \\mathrm{M}=\\mathrm{F}_{\\mathrm{s}} \\times \\mathrm{r}=\\frac{0.35 \\times 232.558 \\times 500}{2 \\times 1000}$\n\n$\\mathrm{M}=20.35 \\mathrm{N}-\\mathrm{m}$\n\nTherefore, the correct answer is **20** (acceptable range: [19, 21])."
       }
     },

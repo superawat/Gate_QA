@@ -412,6 +412,36 @@ When programs are compiled separately into independent **object modules** (reloc
 
 Therefore, the correct answer is **Option D (Absolute addresses of internal symbols)**.`;
 
+const GO3346_SOLUTION = String.raw`### 1. Analyze Automaton $M_1$ (DFA)
+Let the three states of $M_1$ be $q_0$ (start), $q_1$, and $q_2$ (accepting):
+- $\delta_1(q_0, 0) = q_0$, $\delta_1(q_0, 1) = q_1$
+- $\delta_1(q_1, 0) = q_0$, $\delta_1(q_1, 1) = q_2$
+- $\delta_1(q_2, 0) = q_2$, $\delta_1(q_2, 1) = q_2$
+
+$M_1$ remains in $q_0$ until it sees a $1$, moves to $q_1$ on a single $1$, resets to $q_0$ on $0$, and enters the accepting trap state $q_2$ as soon as it sees $11$. Therefore:
+$$L_1 = (0 + 1)^*\,11\,(0 + 1)^*$$
+
+### 2. Analyze Automaton $M_2$ (NFA)
+Let the three states of $M_2$ be $p_0$ (start), $p_1$, and $p_2$ (accepting):
+- $\delta_2(p_0, 0) = \{p_0\}$, $\delta_2(p_0, 1) = \{p_0, p_1\}$
+- $\delta_2(p_1, 1) = \{p_2\}$ (no transition on $0$)
+- $\delta_2(p_2, 0) = \{p_2\}$, $\delta_2(p_2, 1) = \{p_2\}$
+
+$M_2$ stays in $p_0$ on any prefix over $\{0,1\}$, nondeterministically traverses $p_0 \xrightarrow{1} p_1 \xrightarrow{1} p_2$ on an occurrence of $11$, and loops in accepting state $p_2$ on any suffix over $\{0,1\}$. By subset construction, both accepting subsets $\{p_0, p_1, p_2\}$ and $\{p_0, p_2\}$ are closed under $\{0,1\}$ and merge into one accepting trap state, yielding the exact same minimal 3-state DFA as $M_1$. Therefore:
+$$L_2 = (0 + 1)^*\,11\,(0 + 1)^*$$
+
+Hence **$L_1 = L_2$**.
+
+### 3. Option-by-Option Evaluation
+- **Option A ($L_1 = L_2$) — TRUE:** Both $M_1$ and $M_2$ accept the set of all binary strings containing $11$ as a substring.
+- **Option B ($L_1 \subset L_2$) — FALSE:** Here $\subset$ denotes a strict (proper) subset; since $L_1 = L_2$, $L_1$ is not strictly contained in $L_2$.
+- **Option C ($L_1 \cap L_2^C = \varnothing$) — TRUE:** Equivalently, $L_1 \cap L_2^C = L_1 \setminus L_2 = \varnothing \iff L_1 \subseteq L_2$. Since $L_1 = L_2$, $L_1 \cap L_1^C = \varnothing$ holds.
+- **Option D ($L_1 \cup L_2 \neq L_1$) — FALSE:** Since $L_1 = L_2$, $L_1 \cup L_2 = L_1 \cup L_1 = L_1$.
+
+*(Note: Although GATE IT 2008 was originally conducted in single-choice MCQ format, both A and C are mathematically true; GateOverflow and GateQA therefore treat this item as an MSQ with answer A, C.)*
+
+Therefore, the correct answer is **Options A and C**.`;
+
 export const AUTHENTIC_PATCHES = {
   "go:1050": {
     concept: "computer-networks: ethernet-binary-exponential-backoff-probability",
@@ -6169,6 +6199,11 @@ All side effects (such as post-increment \`j++\`) in a statement are fully appli
   "go:2601": {
     concept: "Compiler Design - Runtime Environment (Linkers & Object Modules)",
     markdown: GO2601_SOLUTION,
+    images: [],
+  },
+  "go:3346": {
+    concept: "Theory of Computation - Finite Automata",
+    markdown: GO3346_SOLUTION,
     images: [],
   }
 };
