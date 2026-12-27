@@ -31,6 +31,19 @@ const SYNC_DEBOUNCE_MS = 750;
 const MIN_SYNC_INTERVAL_MS = 120_000; // 2 minutes (Option 2)
 export const MIN_VISIBILITY_SYNC_INTERVAL_MS = 60_000; // 1 minute minimum cooldown for visibilitychange
 
+const NON_RETRYABLE_SYNC_ERROR_CODES = new Set([
+  "23514", // CHECK constraint violation
+  "42501", // insufficient_privilege / RLS permission denied
+  "22P02", // invalid_text_representation
+  "23505", // unique_violation
+  "42703", // undefined_column
+]);
+
+export function isNonRetryableSyncError(error) {
+  const code = error?.code ? String(error.code) : "";
+  return NON_RETRYABLE_SYNC_ERROR_CODES.has(code);
+}
+
 const DEFAULT_AUTH_CONTEXT = {
   user: null,
   session: null,
@@ -54,6 +67,8 @@ export function AuthProvider({ children }) {
   const syncInFlightRef = useRef(null);
   const syncTimerRef = useRef(null);
   const retryAttemptRef = useRef(0);
+  const blockedSyncRef = useRef(null);
+  const initialMountSyncUserRef = useRef(null);
   const triggerSyncRef = useRef(null);
   const lastSuccessfulSyncRef = useRef({ userId: null, timestamp: 0 });
   const channelRef = useRef(null);
@@ -90,6 +105,14 @@ export function AuthProvider({ children }) {
       return;
     }
 
+    // Do not repeatedly hammer Supabase after a non-retryable error (e.g. 23514/42501)
+    // until either a forced/manual sync runs or local data changes.
+    const blocked = blockedSyncRef.current;
+    const currentLocalStamp = `${meta.lastLocalProgressUpdate || ""}|${meta.lastLocalTrackerUpdate || ""}`;
+    if (!force && blocked && blocked.userId === targetId && blocked.localStamp === currentLocalStamp) {
+      return;
+    }
+
     syncInFlightRef.current = targetId;
     setIsSyncing(true);
 
@@ -104,6 +127,7 @@ export function AuthProvider({ children }) {
         const res = await syncUserData(targetId, force ? { force: true, ...(forcePush ? { forcePush: true } : {}) } : {});
         if (res.success) {
           retryAttemptRef.current = 0;
+          blockedSyncRef.current = null;
           const now = Date.now();
           lastSuccessfulSyncRef.current = {
             userId: targetId,
@@ -116,6 +140,16 @@ export function AuthProvider({ children }) {
               channelRef.current.postMessage({ type: "sync-completed", userId: targetId, timestamp: now });
             } catch {}
           }
+        } else if (isNonRetryableSyncError(res.error)) {
+          retryAttemptRef.current = 0;
+          blockedSyncRef.current = {
+            userId: targetId,
+            code: String(res.error?.code || ""),
+            localStamp: currentLocalStamp,
+          };
+          console.warn(
+            `[AuthContext] Cloud sync stopped after non-retryable error (${res.error?.code}). Waiting for manual sync or local update.`
+          );
         } else if (typeof window !== "undefined" && window.navigator.onLine) {
           const attempt = retryAttemptRef.current;
           if (attempt < 4) {
@@ -243,6 +277,7 @@ export function AuthProvider({ children }) {
       setLoading(false);
 
       if (currentUser) {
+        initialMountSyncUserRef.current = currentUser.id;
         triggerSync(currentUser.id, { force: true });
       }
     });
@@ -260,6 +295,15 @@ export function AuthProvider({ children }) {
         if (typeof window !== "undefined") {
           window.dispatchEvent(new CustomEvent("gateqa:auth-signed-in", { detail: newUser }));
         }
+        // Supabase JS v2 may emit SIGNED_IN right after getSession() on mount/tab restore;
+        // avoid a duplicate forced full-row pull during the same session startup or cooldown.
+        const lastSync = lastSuccessfulSyncRef.current;
+        const alreadyMountedForUser = initialMountSyncUserRef.current === newUser.id;
+        const recentlySynced = lastSync.userId === newUser.id && (Date.now() - lastSync.timestamp) < MIN_SYNC_INTERVAL_MS;
+        if (syncInFlightRef.current === newUser.id || (alreadyMountedForUser && recentlySynced)) {
+          return;
+        }
+        initialMountSyncUserRef.current = newUser.id;
         triggerSync(newUser.id, { force: true });
       }
     });
@@ -308,6 +352,8 @@ export function AuthProvider({ children }) {
     if (error) {
       console.error("[GateQA Auth] Sign-out error:", error.message);
     }
+    blockedSyncRef.current = null;
+    initialMountSyncUserRef.current = null;
     setLastSyncedAt(null);
   }, []);
 

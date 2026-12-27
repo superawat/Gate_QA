@@ -79,6 +79,10 @@ export function getSyncMeta() {
         lastLocalTrackerUpdate: null,
         lastSuccessfulProgressSync: null,
         lastSuccessfulTrackerSync: null,
+        lastKnownRemoteProgressSyncedAt: null,
+        lastKnownRemoteProgressUserId: null,
+        lastKnownRemoteTrackerSyncedAt: null,
+        lastKnownRemoteTrackerUserId: null,
       };
     }
     const parsed = JSON.parse(raw);
@@ -87,6 +91,10 @@ export function getSyncMeta() {
       lastLocalTrackerUpdate: parsed?.lastLocalTrackerUpdate || null,
       lastSuccessfulProgressSync: parsed?.lastSuccessfulProgressSync || null,
       lastSuccessfulTrackerSync: parsed?.lastSuccessfulTrackerSync || null,
+      lastKnownRemoteProgressSyncedAt: parsed?.lastKnownRemoteProgressSyncedAt || null,
+      lastKnownRemoteProgressUserId: parsed?.lastKnownRemoteProgressUserId || null,
+      lastKnownRemoteTrackerSyncedAt: parsed?.lastKnownRemoteTrackerSyncedAt || null,
+      lastKnownRemoteTrackerUserId: parsed?.lastKnownRemoteTrackerUserId || null,
     };
   } catch {
     return {
@@ -94,6 +102,10 @@ export function getSyncMeta() {
       lastLocalTrackerUpdate: null,
       lastSuccessfulProgressSync: null,
       lastSuccessfulTrackerSync: null,
+      lastKnownRemoteProgressSyncedAt: null,
+      lastKnownRemoteProgressUserId: null,
+      lastKnownRemoteTrackerSyncedAt: null,
+      lastKnownRemoteTrackerUserId: null,
     };
   }
 }
@@ -125,12 +137,52 @@ export function markLocalTrackerUpdated(timestamp = new Date().toISOString()) {
   return setSyncMeta({ lastLocalTrackerUpdate: timestamp });
 }
 
-export function markProgressSyncSuccess(timestamp = new Date().toISOString()) {
-  return setSyncMeta({ lastSuccessfulProgressSync: timestamp });
+export function markProgressSyncSuccess(timestamp = new Date().toISOString(), remoteMeta = null) {
+  const patch = { lastSuccessfulProgressSync: timestamp };
+  if (remoteMeta && remoteMeta.userId && remoteMeta.lastSyncedAt) {
+    patch.lastKnownRemoteProgressUserId = remoteMeta.userId;
+    patch.lastKnownRemoteProgressSyncedAt = remoteMeta.lastSyncedAt;
+  }
+  return setSyncMeta(patch);
 }
 
-export function markTrackerSyncSuccess(timestamp = new Date().toISOString()) {
-  return setSyncMeta({ lastSuccessfulTrackerSync: timestamp });
+export function markTrackerSyncSuccess(timestamp = new Date().toISOString(), remoteMeta = null) {
+  const patch = { lastSuccessfulTrackerSync: timestamp };
+  if (remoteMeta && remoteMeta.userId && remoteMeta.lastSyncedAt) {
+    patch.lastKnownRemoteTrackerUserId = remoteMeta.userId;
+    patch.lastKnownRemoteTrackerSyncedAt = remoteMeta.lastSyncedAt;
+  }
+  return setSyncMeta(patch);
+}
+
+function timestampsMatch(a, b) {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const msA = Date.parse(a);
+  const msB = Date.parse(b);
+  return Number.isFinite(msA) && Number.isFinite(msB) && msA === msB;
+}
+
+async function probeRemoteLastSyncedAt(table, userId) {
+  try {
+    const query = supabase
+      .from(table)
+      .select("last_synced_at")
+      .eq("user_id", userId);
+    const { data, error } = typeof query.maybeSingle === "function"
+      ? await query.maybeSingle()
+      : await query.single();
+    if (error) {
+      return { ok: false, row: null, lastSyncedAt: null };
+    }
+    return {
+      ok: true,
+      row: data || null,
+      lastSyncedAt: data?.last_synced_at || null,
+    };
+  } catch {
+    return { ok: false, row: null, lastSyncedAt: null };
+  }
 }
 
 export function isTimestampNewer(updateTs, syncTs) {
@@ -1209,9 +1261,29 @@ export async function syncUserData(userId, options = {}) {
   }
 
   let merged = null;
+  let progressSkipped = !progressDirty;
 
   if (progressDirty) {
     try {
+      const isLocalProgressDirty = isProgressDirty(meta);
+      const canProbeProgress =
+        !isLocalProgressDirty &&
+        !forcePush &&
+        meta.lastKnownRemoteProgressUserId === userId &&
+        Boolean(meta.lastKnownRemoteProgressSyncedAt);
+
+      if (canProbeProgress) {
+        const probe = await probeRemoteLastSyncedAt("user_progress", userId);
+        if (probe.ok && probe.lastSyncedAt && timestampsMatch(probe.lastSyncedAt, meta.lastKnownRemoteProgressSyncedAt)) {
+          progressSkipped = true;
+          markProgressSyncSuccess(new Date().toISOString(), {
+            userId,
+            lastSyncedAt: probe.lastSyncedAt,
+          });
+        }
+      }
+
+      if (!progressSkipped) {
       // 1. Take a local pre-merge backup snapshot first
       createPreMergeSnapshot();
 
@@ -1283,8 +1355,8 @@ export async function syncUserData(userId, options = {}) {
       // Phase 1 (Task 1.2): Read-Only Pull Optimization
       // If cloudRow exists and local progress is clean, skip the upsert (POST).
       // The cloud already has all our data; local storage only needed to pull new items from other devices!
-      const isLocalProgressDirty = isProgressDirty(meta);
       const shouldUpsertProgress = !cloudRow || isLocalProgressDirty || Boolean(forcePush);
+      const nextProgressSyncedAt = new Date().toISOString();
 
       if (shouldUpsertProgress) {
         // Tier 1: Full payload matching live supabase/db-schema contract (including solved & bookmark removals)
@@ -1320,7 +1392,7 @@ export async function syncUserData(userId, options = {}) {
           mock_history_removals: merged.mock_history_removals,
           progress_records: merged.progress_records,
           data_version: 1,
-          last_synced_at: new Date().toISOString(),
+          last_synced_at: nextProgressSyncedAt,
         };
 
         let { error: upsertErr } = await supabase.from("user_progress").upsert(upsertPayload);
@@ -1429,7 +1501,10 @@ export async function syncUserData(userId, options = {}) {
         }
 
         // Progress sync succeeded: update lastSuccessfulProgressSync
-        markProgressSyncSuccess();
+        markProgressSyncSuccess(new Date().toISOString(), {
+          userId,
+          lastSyncedAt: nextProgressSyncedAt,
+        });
 
         // 6. Record audit log in `sync_log` table
         // First login merge: ALWAYS insert (100%)
@@ -1462,7 +1537,9 @@ export async function syncUserData(userId, options = {}) {
         }
       } else {
         // Read-only pull succeeded: update lastSuccessfulProgressSync without writing to DB
-        markProgressSyncSuccess();
+        markProgressSyncSuccess(new Date().toISOString(), cloudRow?.last_synced_at
+          ? { userId, lastSyncedAt: cloudRow.last_synced_at }
+          : null);
       }
 
 
@@ -1556,6 +1633,7 @@ export async function syncUserData(userId, options = {}) {
 
       // 8. Flush offline queue
       clearSyncQueue();
+      } // end if (!progressSkipped)
     } catch (err) {
       console.error("[CloudSync] Unexpected error during sync:", err);
       return { success: false, error: err };
@@ -1576,8 +1654,8 @@ export async function syncUserData(userId, options = {}) {
   return {
     success: trackerSuccess,
     data: merged,
-    progressSkipped: !progressDirty,
-    trackerSkipped: !trackerDirty,
+    progressSkipped,
+    trackerSkipped: !trackerDirty || Boolean(trackerResult?.skipped),
     trackerResult,
   };
 }
@@ -1712,8 +1790,25 @@ export async function syncTrackerData(userId, options = {}) {
   }
 
   const { forcePush = false } = options;
+  const syncMeta = getSyncMeta();
+  const isLocalTrackerDirty = isTrackerDirty(syncMeta);
 
   try {
+    if (
+      !isLocalTrackerDirty &&
+      !forcePush &&
+      syncMeta.lastKnownRemoteTrackerUserId === userId &&
+      Boolean(syncMeta.lastKnownRemoteTrackerSyncedAt)
+    ) {
+      const probe = await probeRemoteLastSyncedAt("user_tracker", userId);
+      if (probe.ok && probe.lastSyncedAt && timestampsMatch(probe.lastSyncedAt, syncMeta.lastKnownRemoteTrackerSyncedAt)) {
+        markTrackerSyncSuccess(new Date().toISOString(), {
+          userId,
+          lastSyncedAt: probe.lastSyncedAt,
+        });
+        return { success: true, skipped: true };
+      }
+    }
     let localCse = { theory: {}, revisions: {}, notes: {}, dataVersion: 1, updatedAt: new Date().toISOString() };
     let localDa = { theory: {}, revisions: {}, notes: {}, dataVersion: 1, updatedAt: new Date().toISOString() };
     let localPrefs = {
@@ -1806,8 +1901,8 @@ export async function syncTrackerData(userId, options = {}) {
 
     // Upsert merged summary back to Supabase
     // Phase 1 (Task 1.2 & 1.3): Read-Only Pull Optimization for Tracker
-    const isLocalTrackerDirty = isTrackerDirty(getSyncMeta());
     const shouldUpsertTracker = !cloudRow || isLocalTrackerDirty || Boolean(forcePush);
+    const nextTrackerSyncedAt = new Date().toISOString();
 
     let upsertErr = null;
     let trackerUpsertPayload = cloudData;
@@ -1823,7 +1918,7 @@ export async function syncTrackerData(userId, options = {}) {
         da_revisions: mergedDaRevisionsSummary,
         da_notes: mergedDaNotes,
         data_version: 1,
-        last_synced_at: new Date().toISOString(),
+        last_synced_at: nextTrackerSyncedAt,
       };
 
       const res = await supabase.from("user_tracker").upsert(trackerUpsertPayload);
@@ -1831,11 +1926,16 @@ export async function syncTrackerData(userId, options = {}) {
       if (upsertErr) {
         console.warn("[CloudSync] user_tracker upsert warning:", upsertErr);
       } else {
-        markTrackerSyncSuccess();
+        markTrackerSyncSuccess(new Date().toISOString(), {
+          userId,
+          lastSyncedAt: nextTrackerSyncedAt,
+        });
       }
     } else {
       // Read-only pull: remote tracker row already ingested into localStorage
-      markTrackerSyncSuccess();
+      markTrackerSyncSuccess(new Date().toISOString(), cloudRow?.last_synced_at
+        ? { userId, lastSyncedAt: cloudRow.last_synced_at }
+        : null);
     }
 
     return { success: !upsertErr, data: shouldUpsertTracker ? trackerUpsertPayload : cloudData };

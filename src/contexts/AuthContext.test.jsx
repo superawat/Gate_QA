@@ -10,7 +10,7 @@
 import React from "react";
 import { render, screen, act, waitFor } from "@testing-library/react";
 import { describe, test, expect, beforeEach, vi } from "vitest";
-import { AuthProvider, useAuth } from "./AuthContext";
+import { AuthProvider, useAuth, isNonRetryableSyncError } from "./AuthContext";
 import * as supabaseService from "../services/supabase";
 import * as cloudSyncManager from "../utils/cloudSyncManager";
 
@@ -467,5 +467,87 @@ describe("AuthContext", () => {
 
     vi.useRealTimers();
     delete window.BroadcastChannel;
+  });
+
+  test("DEC-466: deduplicates SIGNED_IN event fired right after getSession on mount", async () => {
+    const mockUser = { id: "user-dedupe", email: "student@gateqa.in" };
+    const mockSession = { user: mockUser, access_token: "fake-jwt" };
+    let authCallback = null;
+
+    const mockSyncUserData = vi.spyOn(cloudSyncManager, "syncUserData").mockResolvedValue({
+      success: true,
+    });
+    vi.spyOn(supabaseService, "supabase", "get").mockReturnValue({
+      auth: {
+        getSession: vi.fn().mockResolvedValue({ data: { session: mockSession } }),
+        onAuthStateChange: vi.fn((cb) => {
+          authCallback = cb;
+          return { data: { subscription: { unsubscribe: vi.fn() } } };
+        }),
+      },
+    });
+
+    render(
+      <AuthProvider>
+        <TestConsumer />
+      </AuthProvider>
+    );
+
+    await waitFor(() => expect(mockSyncUserData).toHaveBeenCalledTimes(1));
+
+    await act(async () => {
+      authCallback?.("SIGNED_IN", mockSession);
+    });
+
+    expect(mockSyncUserData).toHaveBeenCalledTimes(1);
+  });
+
+  test("DEC-466: does not retry or loop after non-retryable sync errors (23514/42501)", async () => {
+    vi.useFakeTimers();
+    expect(isNonRetryableSyncError({ code: "23514" })).toBe(true);
+    expect(isNonRetryableSyncError({ code: "42501" })).toBe(true);
+    expect(isNonRetryableSyncError({ code: "PGRST303" })).toBe(false);
+    expect(isNonRetryableSyncError(new TypeError("Failed to fetch"))).toBe(false);
+
+    const mockUser = { id: "user-23514", email: "power@gateqa.in" };
+    const mockSession = { user: mockUser, access_token: "fake-jwt" };
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const mockSyncUserData = vi.spyOn(cloudSyncManager, "syncUserData").mockResolvedValue({
+      success: false,
+      error: { code: "23514", message: "check constraint violated" },
+    });
+    vi.spyOn(cloudSyncManager, "isProgressDirty").mockReturnValue(true);
+
+    vi.spyOn(supabaseService, "supabase", "get").mockReturnValue({
+      auth: {
+        getSession: vi.fn().mockResolvedValue({ data: { session: mockSession } }),
+        onAuthStateChange: vi.fn().mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } }),
+      },
+    });
+
+    render(
+      <AuthProvider>
+        <TestConsumer />
+      </AuthProvider>
+    );
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(mockSyncUserData).toHaveBeenCalledTimes(1);
+
+    // Wait through full exponential retry window (2s+4s+8s+16s) and fire sync-request
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(60_000);
+    });
+    window.dispatchEvent(new CustomEvent("gateqa:sync-request"));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(125_000);
+    });
+
+    expect(mockSyncUserData).toHaveBeenCalledTimes(1);
+    expect(warnSpy).toHaveBeenCalled();
+
+    vi.useRealTimers();
   });
 });

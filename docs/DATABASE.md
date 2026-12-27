@@ -111,12 +111,12 @@ One row per user containing the cloud backup (`32` columns, `1,277` rows live). 
 | ---: | :--- | :--- | :---: | :--- | ---: | :--- |
 | 1 | `user_id` | `uuid` | **No** | null | — | Primary Key; references `public.profiles(id) ON DELETE CASCADE` |
 | 2 | `bookmarks` | `jsonb` | Yes | `'[]'::jsonb` | `<= 262,144 B` (256 KB) | Saved GATE CSE question IDs array |
-| 3 | `notes` | `jsonb` | Yes | `'{}'::jsonb` | `<= 262,144 B` (256 KB) | User study notes keyed by question ID |
+| 3 | `notes` | `jsonb` | Yes | `'{}'::jsonb` | `<= 1,048,576 B` (1 MB) | User study notes keyed by question ID (raised in DEC-466) |
 | 4 | `solved_questions` | `jsonb` | Yes | `'[]'::jsonb` | `<= 524,288 B` (512 KB) | Canonical GATE CSE solved question IDs array |
-| 5 | `mock_history` | `jsonb` | Yes | `'[]'::jsonb` | `<= 524,288 B` (512 KB) | Completed mock test attempts history |
+| 5 | `mock_history` | `jsonb` | Yes | `'[]'::jsonb` | `<= 4,194,304 B` (4 MB) | Completed mock test attempts history (raised in DEC-466) |
 | 6 | `data_version` | `integer` | Yes | `1` | — | Payload format version for schema migrations |
 | 7 | `last_synced_at` | `timestamptz` | Yes | `now()` | — | Timestamp of last successful cloud write |
-| 8 | `progress_records` | `jsonb` | **No** | `'{"aptitude": {}, "standard": {}}'::jsonb` | `<= 1,048,576 B` (1 MB) | Namespaced practice-attempt timelines and fallback bags (see live keys below) |
+| 8 | `progress_records` | `jsonb` | **No** | `'{"aptitude": {}, "standard": {}}'::jsonb` | `<= 8,388,608 B` (8 MB) | Namespaced practice-attempt timelines and fallback bags (raised in DEC-466; see live keys below) |
 | 9 | `aptitude_solved` | `jsonb` | **No** | `'[]'::jsonb` | `<= 1,048,576 B` (1 MB) | Canonical Aptitude solved question IDs array |
 | 10 | `aptitude_bookmarks` | `jsonb` | **No** | `'[]'::jsonb` | `<= 524,288 B` (512 KB) | Canonical Aptitude bookmarked question IDs array |
 | 11 | `da_solved` | `jsonb` | **No** | `'[]'::jsonb` | `<= 262,144 B` (256 KB) | Canonical GATE DA solved question IDs array |
@@ -149,7 +149,7 @@ Distinct top-level keys observed live in `progress_records` (`2026-12-25`):
 - Active namespaces & state: `standard`, `aptitude`, `da`, `isro`, `ugcnet`, `streak_freeze`
 - Legacy/Tier-2/3 fallback keys retained from older clients or fallback upserts: `da_solved`, `da_bookmarks`, `da_bookmark_removals`, `da_solved_removals`, `da_solved_timestamps`
 
-All 12 repository migrations under `supabase/migrations/` are reflected in the live schema, including `20261123091644_add_isro_progress_sync.sql`, `20261201000000_bound_jsonb_and_prune_sync_log.sql`, `20261201000200_harden_handle_new_auth_user.sql`, `20261208000000_add_ugcnet_progress_sync.sql`, and `20261225000000_add_mock_history_removals.sql`. The application calls `upsert()` for this table, so the `authenticated` role needs `SELECT`, `INSERT`, and `UPDATE` access for rows it owns.
+All **13** local SQL migrations under `supabase/migrations/` are reflected in the live schema, including `20261123091644_add_isro_progress_sync.sql`, `20261201000000_bound_jsonb_and_prune_sync_log.sql`, `20261201000200_harden_handle_new_auth_user.sql`, `20261208000000_add_ugcnet_progress_sync.sql`, `20261225000000_add_mock_history_removals.sql`, and `20261227000000_raise_user_progress_jsonb_bounds.sql` (DEC-466). The application calls `upsert()` for this table, so the `authenticated` role needs `SELECT`, `INSERT`, and `UPDATE` access for rows it owns.
 
 ### `public.sync_log`
 

@@ -1528,6 +1528,10 @@ describe("cloudSyncManager - Snapshot & Full Sync Integration", () => {
         lastLocalTrackerUpdate: t2,
         lastSuccessfulProgressSync: t3,
         lastSuccessfulTrackerSync: t4,
+        lastKnownRemoteProgressSyncedAt: null,
+        lastKnownRemoteProgressUserId: null,
+        lastKnownRemoteTrackerSyncedAt: null,
+        lastKnownRemoteTrackerUserId: null,
       });
 
       // Verify derived dirty state: t1 <= t3 (clean), t2 <= t4 (clean)
@@ -2021,6 +2025,7 @@ describe("cloudSyncManager - Prototype-Key Guards (LOW / INFO-2)", () => {
       "20261201000200_harden_handle_new_auth_user.sql",
       "20261208000000_add_ugcnet_progress_sync.sql",
       "20261225000000_add_mock_history_removals.sql",
+      "20261227000000_raise_user_progress_jsonb_bounds.sql",
     ]);
 
     // 2. Smoke test: solve EC GA, ME GA, and DA GA -> sync -> verify 32-column user_progress contract
@@ -2196,6 +2201,101 @@ describe("cloudSyncManager - Prototype-Key Guards (LOW / INFO-2)", () => {
     );
     expect(fallbackMerged.mock_history_removals).toEqual([deletedLocal.id]);
     expect(fallbackMerged.mock_history.map((m) => m.id)).toEqual([keep.id]);
+  });
+
+  test("DEC-466: last_synced_at probe skips full select(*) when remote timestamp is unchanged", async () => {
+    const remoteTsIso = "2026-12-27T08:00:00.123Z";
+    const remoteTsPg = "2026-12-27T08:00:00.123+00:00";
+
+    setSyncMeta({
+      lastLocalProgressUpdate: "2026-12-27T07:59:00.000Z",
+      lastSuccessfulProgressSync: "2026-12-27T08:00:01.000Z",
+      lastKnownRemoteProgressUserId: "user-probe",
+      lastKnownRemoteProgressSyncedAt: remoteTsIso,
+      lastLocalTrackerUpdate: "2026-12-27T07:59:00.000Z",
+      lastSuccessfulTrackerSync: "2026-12-27T08:00:01.000Z",
+      lastKnownRemoteTrackerUserId: "user-probe",
+      lastKnownRemoteTrackerSyncedAt: remoteTsIso,
+    });
+
+    const selectCalls = [];
+    const mockUpsert = vi.fn().mockResolvedValue({ error: null });
+    const createTableMock = (table) => ({
+      select: vi.fn((cols) => {
+        selectCalls.push({ table, cols });
+        return {
+          eq: vi.fn().mockReturnValue({
+            maybeSingle: vi.fn().mockResolvedValue({
+              data: { last_synced_at: remoteTsPg },
+              error: null,
+            }),
+          }),
+        };
+      }),
+      upsert: mockUpsert,
+    });
+
+    vi.spyOn(supabaseService, "supabase", "get").mockReturnValue({
+      from: vi.fn((table) => createTableMock(table)),
+    });
+
+    const result = await syncUserData("user-probe", { force: true });
+    expect(result.success).toBe(true);
+    expect(result.progressSkipped).toBe(true);
+    expect(result.trackerSkipped).toBe(true);
+    expect(selectCalls).toEqual([
+      { table: "user_progress", cols: "last_synced_at" },
+      { table: "user_tracker", cols: "last_synced_at" },
+    ]);
+    expect(mockUpsert).not.toHaveBeenCalled();
+  });
+
+  test("DEC-466: last_synced_at probe falls through to select(*) when another device synced newer data", async () => {
+    setSyncMeta({
+      lastLocalProgressUpdate: "2026-12-27T07:59:00.000Z",
+      lastSuccessfulProgressSync: "2026-12-27T08:00:01.000Z",
+      lastKnownRemoteProgressUserId: "user-probe-2",
+      lastKnownRemoteProgressSyncedAt: "2026-12-27T08:00:00.000Z",
+      lastLocalTrackerUpdate: "2026-12-27T07:59:00.000Z",
+      lastSuccessfulTrackerSync: "2026-12-27T08:00:01.000Z",
+      lastKnownRemoteTrackerUserId: "user-probe-2",
+      lastKnownRemoteTrackerSyncedAt: "2026-12-27T08:00:00.000Z",
+    });
+
+    const selectCalls = [];
+    const mockUpsert = vi.fn().mockResolvedValue({ error: null });
+    const newerTs = "2026-12-27T08:10:00.000+00:00";
+
+    vi.spyOn(supabaseService, "supabase", "get").mockReturnValue({
+      from: vi.fn((table) => ({
+        select: vi.fn((cols) => {
+          selectCalls.push({ table, cols });
+          const payload =
+            cols === "last_synced_at"
+              ? { last_synced_at: table === "user_progress" ? newerTs : "2026-12-27T08:00:00.000+00:00" }
+              : { user_id: "user-probe-2", solved_questions: ["go:999"], progress_records: {}, last_synced_at: newerTs };
+          return {
+            eq: vi.fn().mockReturnValue({
+              maybeSingle: vi.fn().mockResolvedValue({ data: payload, error: null }),
+            }),
+          };
+        }),
+        upsert: mockUpsert,
+      })),
+    });
+
+    const result = await syncUserData("user-probe-2", { force: true });
+    expect(result.success).toBe(true);
+    expect(result.progressSkipped).toBe(false);
+    expect(result.trackerSkipped).toBe(true);
+    expect(selectCalls).toEqual([
+      { table: "user_progress", cols: "last_synced_at" },
+      { table: "user_progress", cols: "*" },
+      { table: "user_tracker", cols: "last_synced_at" },
+    ]);
+    expect(mockUpsert).not.toHaveBeenCalled();
+    expect(getSyncMeta().lastKnownRemoteProgressSyncedAt).toBe(newerTs);
+    expect(JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.solved) || "[]")).toContain("go:999");
   });
 });
 
