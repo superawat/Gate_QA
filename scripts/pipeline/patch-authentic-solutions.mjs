@@ -412,6 +412,27 @@ When programs are compiled separately into independent **object modules** (reloc
 
 Therefore, the correct answer is **Option D (Absolute addresses of internal symbols)**.`;
 
+const GO411799_SOLUTION = String.raw`### Step-by-Step Derivation
+
+1. **Determine the number of days in February:**
+   - In a **non-leap year**, February has $28 = 4 \times 7$ days, so every day of the week occurs **exactly $4$ times**.
+   - Because the person was born on the **fifth Monday** of February, that year **must be a leap year** with $29 = 4 \times 7 + 1$ days.
+
+2. **Identify the dates of all five Mondays:**
+   - In a $29$-day month, only the weekday falling on the **$1^{\text{st}}$** repeats $5$ times (on the $1^{\text{st}}, 8^{\text{th}}, 15^{\text{th}}, 22^{\text{nd}},$ and $29^{\text{th}}$).
+   - Therefore, **$1^{\text{st}}$ February is a Monday**.
+   - Monday dates: **$1, 8, 15, 22, 29$**.
+   - Tuesday dates: **$2, 9, 16, 23$**.
+   - Sunday dates: **$7, 14, 21, 28$** (only $4$ Sundays).
+
+3. **Evaluate each option:**
+   - **(A) The $2^{\text{nd}}$ February of that year is a Tuesday — True.** Since $1^{\text{st}}$ February is a Monday, $2^{\text{nd}}$ February is immediately a Tuesday.
+   - **(B) There will be five Sundays in the month of February in that year — False.** Only Monday occurs $5$ times; Sundays occur only $4$ times ($7, 14, 21, 28$).
+   - **(C) The $1^{\text{st}}$ February of that year is a Sunday — False.** $1^{\text{st}}$ February must be a Monday.
+   - **(D) All Mondays of February in that year have even dates — False.** Mondays fall on $1, 8, 15, 22, 29$, which include odd dates ($1, 15, 29$).
+
+Therefore, the correct answer is **Option A**.`;
+
 const GO3346_SOLUTION = String.raw`### 1. Analyze Automaton $M_1$ (DFA)
 Let the three states of $M_1$ be $q_0$ (start), $q_1$, and $q_2$ (accepting):
 - $\delta_1(q_0, 0) = q_0$, $\delta_1(q_0, 1) = q_1$
@@ -6204,6 +6225,16 @@ All side effects (such as post-increment \`j++\`) in a statement are fully appli
   "go:3346": {
     concept: "Theory of Computation - Finite Automata",
     markdown: GO3346_SOLUTION,
+    images: [],
+  },
+  "go:411799": {
+    concept: "General Aptitude - Quantitative Aptitude (Calendar)",
+    markdown: GO411799_SOLUTION,
+    images: [],
+  },
+  "me:2022:ga:q4-s2": {
+    concept: "General Aptitude - Quantitative Aptitude (Calendar)",
+    markdown: GO411799_SOLUTION,
     images: [],
   }
 };

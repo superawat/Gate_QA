@@ -4673,6 +4673,17 @@ describe("evaluateAnswer", () => {
           expect(evaluateAnswer(springRecord, "B")).toEqual({ status: "evaluated", correct: true });
           expect(evaluateAnswer(springRecord, "C")).toEqual({ status: "evaluated", correct: false });
         });
+
+        test("evaluates go:411799 / me:2022:ga:q4-s2 (GATE ME 2022 Set 2 GA Q4, calendar) as MCQ Option A (DEC-473)", () => {
+          // Fifth Monday in February implies a 29-day leap year with Mondays on 1, 8, 15, 22, 29.
+          // Thus 2nd February is Tuesday (Option A); B (5 Sundays), C (1st Sunday), D (all even dates) are false.
+          const record = { type: "MCQ", answer: "A", tolerance: null };
+          expect(evaluateAnswer(record, "A")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "a")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, "B")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: false });
+        });
       });
     });
   });
