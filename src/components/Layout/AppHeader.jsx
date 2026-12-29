@@ -19,6 +19,7 @@ import {
   saveWorkspaceFile,
   saveWorkspaceCsv,
 } from "../../utils/workspaceFile";
+import { getWorkspaceErrorMessage } from "../../utils/storageQuota";
 import { useAuth } from "../../contexts/AuthContext";
 
 const AuthModal = lazy(() => import("../Auth/AuthModal"));
@@ -285,7 +286,7 @@ const AppHeader = ({ onHomeNavigate = null }) => {
 
   const handleWorkspaceImportResult = useCallback((result) => {
     if (!result?.ok) {
-      setDrawerStatus("Workspace could not be opened.");
+      setDrawerStatus(getWorkspaceErrorMessage(result?.reason, result?.error));
       trackEvent("workspace_open_failed", {
         reason: result?.reason || "unknown",
       });
@@ -354,10 +355,14 @@ const AppHeader = ({ onHomeNavigate = null }) => {
         const result = await openWorkspaceFile();
         handleWorkspaceImportResult(result);
       } catch (error) {
-        setDrawerStatus(error?.name === "AbortError" ? "Open cancelled." : "Workspace could not be opened.");
+        setDrawerStatus(
+          error?.name === "AbortError"
+            ? "Open cancelled."
+            : getWorkspaceErrorMessage(error?.code, error)
+        );
         if (error?.name !== "AbortError") {
           trackEvent("workspace_open_failed", {
-            reason: error?.message || "unknown",
+            reason: error?.code || error?.message || "unknown",
           });
         }
       }
@@ -379,9 +384,9 @@ const AppHeader = ({ onHomeNavigate = null }) => {
       const workspace = await readWorkspaceFile(file);
       handleWorkspaceImportResult(importWorkspaceSnapshot(workspace));
     } catch (error) {
-      setDrawerStatus("Workspace could not be opened.");
+      setDrawerStatus(getWorkspaceErrorMessage(error?.code, error));
       trackEvent("workspace_open_failed", {
-        reason: error?.message || "unknown",
+        reason: error?.code || error?.message || "unknown",
       });
     }
   }, [handleWorkspaceImportResult]);
@@ -450,9 +455,9 @@ const AppHeader = ({ onHomeNavigate = null }) => {
         const workspace = await readWorkspaceFile(file);
         handleWorkspaceImportResult(importWorkspaceSnapshot(workspace));
       } catch (error) {
-        setDrawerStatus("Workspace could not be opened.");
+        setDrawerStatus(getWorkspaceErrorMessage(error?.code, error));
         trackEvent("workspace_open_failed", {
-          reason: error?.message || "unknown",
+          reason: error?.code || error?.message || "unknown",
         });
       }
     });

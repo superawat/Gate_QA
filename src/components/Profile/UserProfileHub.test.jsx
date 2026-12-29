@@ -104,4 +104,47 @@ describe("UserProfileHub", () => {
     expect(gaSwitch.getAttribute("aria-checked")).toBe("true");
     expect(readBranchPreferences().selectedBranches).toEqual(["me"]);
   });
+
+  test("restores both canonical v1 workspace backups and legacy flat dumps via Restore", async () => {
+    writeBranchPreferences(["cse"], "cse");
+    const { container } = render(
+      <BrowserRouter>
+        <UserProfileHub />
+      </BrowserRouter>
+    );
+
+    const fileInput = container.querySelector('input[type="file"]');
+
+    const flatDump = {
+      gate_qa_solved_questions: JSON.stringify(["go:1", "go:2"]),
+      gateqa_selected_branches: JSON.stringify(["cse", "da"]),
+      gateqa_active_branch: "da",
+    };
+    fireEvent.change(fileInput, {
+      target: {
+        files: [new File([JSON.stringify(flatDump)], "flat.json", { type: "application/json" })],
+      },
+    });
+
+    await screen.findByText(/Restored 2 solved questions/i);
+    expect(readBranchPreferences().selectedBranches).toEqual(["cse", "da"]);
+    expect(readBranchPreferences().activeBranch).toBe("da");
+
+    const v1Workspace = {
+      version: "1.0.0",
+      data: {
+        gate: { solvedQuestions: ["go:9", "go:10"] },
+        da: { solvedQuestions: ["da:1"] },
+      },
+    };
+    fireEvent.change(fileInput, {
+      target: {
+        files: [new File([JSON.stringify(v1Workspace)], "v1.json", { type: "application/json" })],
+      },
+    });
+
+    await screen.findByText(/Restored 3 solved questions/i);
+    expect(JSON.parse(localStorage.getItem("gate_qa_solved_questions"))).toEqual(["go:9", "go:10"]);
+    expect(JSON.parse(localStorage.getItem("gate_qa_da_solved_questions"))).toEqual(["da:1"]);
+  });
 });

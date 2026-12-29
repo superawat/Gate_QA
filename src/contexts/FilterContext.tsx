@@ -21,6 +21,9 @@ import {
 import { APTITUDE_USER_STATE_STORAGE_KEYS } from '../utils/localStorageState';
 import { enqueueChange } from '../utils/syncQueue';
 import { extractQuestionIdArray } from '../utils/cloudSyncManager';
+import { writeItemWithQuotaRecovery } from '../utils/storageQuota';
+
+const WORKSPACE_IMPORTED_EVENT = 'gateqa:workspace-imported';
 import {
     buildTrackYearSetKey,
     getQuestionTrack,
@@ -2791,46 +2794,53 @@ export const FilterProvider = ({
             return;
         }
 
-        try {
-            window.localStorage.setItem(storageKeys.solved, JSON.stringify(solvedQuestionIds));
-            window.localStorage.setItem(storageKeys.solvedRemovals, JSON.stringify(solvedRemovalMap));
-            window.localStorage.setItem(storageKeys.solvedTimestamps, JSON.stringify(solvedTimestampMap));
-            window.localStorage.setItem(storageKeys.bookmarked, JSON.stringify(bookmarkedQuestionIds));
-            window.localStorage.setItem(storageKeys.bookmarkRemovals, JSON.stringify(bookmarkRemovalIds));
-            window.localStorage.setItem(storageKeys.metadata, JSON.stringify({
+        const entries = [
+            [storageKeys.solved, solvedQuestionIds],
+            [storageKeys.solvedRemovals, solvedRemovalMap],
+            [storageKeys.solvedTimestamps, solvedTimestampMap],
+            [storageKeys.bookmarked, bookmarkedQuestionIds],
+            [storageKeys.bookmarkRemovals, bookmarkRemovalIds],
+            [storageKeys.metadata, {
                 lastUpdated: new Date().toISOString(),
                 solvedCount: solvedQuestionIds.length,
                 bookmarkedCount: bookmarkedQuestionIds.length
-            }));
-            if (canMergeAptitude) {
-                window.localStorage.setItem(APTITUDE_USER_STATE_STORAGE_KEYS.solved, JSON.stringify(aptitudeSolvedQuestionIds));
-                window.localStorage.setItem(APTITUDE_SOLVED_REMOVALS_KEY, JSON.stringify(aptitudeSolvedRemovalMap));
-                window.localStorage.setItem(APTITUDE_SOLVED_TIMESTAMPS_KEY, JSON.stringify(aptitudeSolvedTimestampMap));
-                window.localStorage.setItem(APTITUDE_USER_STATE_STORAGE_KEYS.bookmarked, JSON.stringify(aptitudeBookmarkedQuestionIds));
-                window.localStorage.setItem(APTITUDE_BOOKMARK_REMOVALS_KEY, JSON.stringify(aptitudeBookmarkRemovalIds));
-                window.localStorage.setItem(APTITUDE_USER_STATE_STORAGE_KEYS.metadata, JSON.stringify({
+            }],
+            ...(canMergeAptitude ? [
+                [APTITUDE_USER_STATE_STORAGE_KEYS.solved, aptitudeSolvedQuestionIds],
+                [APTITUDE_SOLVED_REMOVALS_KEY, aptitudeSolvedRemovalMap],
+                [APTITUDE_SOLVED_TIMESTAMPS_KEY, aptitudeSolvedTimestampMap],
+                [APTITUDE_USER_STATE_STORAGE_KEYS.bookmarked, aptitudeBookmarkedQuestionIds],
+                [APTITUDE_BOOKMARK_REMOVALS_KEY, aptitudeBookmarkRemovalIds],
+                [APTITUDE_USER_STATE_STORAGE_KEYS.metadata, {
                     lastUpdated: new Date().toISOString(),
                     solvedCount: aptitudeSolvedQuestionIds.length,
                     bookmarkedCount: aptitudeBookmarkedQuestionIds.length
-                }));
+                }],
+            ] : []),
+            [DA_STORAGE_KEYS.solved, daSolvedQuestionIds],
+            [DA_STORAGE_KEYS.solvedRemovals, daSolvedRemovalMap],
+            [DA_STORAGE_KEYS.solvedTimestamps, daSolvedTimestampMap],
+            [DA_STORAGE_KEYS.bookmarked, daBookmarkedQuestionIds],
+            [DA_STORAGE_KEYS.bookmarkRemovals, daBookmarkRemovalIds],
+            [ISRO_STORAGE_KEYS.solved, isroSolvedQuestionIds],
+            [ISRO_STORAGE_KEYS.solvedRemovals, isroSolvedRemovalMap],
+            [ISRO_STORAGE_KEYS.solvedTimestamps, isroSolvedTimestampMap],
+            [ISRO_STORAGE_KEYS.bookmarked, isroBookmarkedQuestionIds],
+            [ISRO_STORAGE_KEYS.bookmarkRemovals, isroBookmarkRemovalIds],
+            [UGCNET_STORAGE_KEYS.solved, ugcnetSolvedQuestionIds],
+            [UGCNET_STORAGE_KEYS.solvedRemovals, ugcnetSolvedRemovalMap],
+            [UGCNET_STORAGE_KEYS.solvedTimestamps, ugcnetSolvedTimestampMap],
+            [UGCNET_STORAGE_KEYS.bookmarked, ugcnetBookmarkedQuestionIds],
+            [UGCNET_STORAGE_KEYS.bookmarkRemovals, ugcnetBookmarkRemovalIds],
+        ];
+
+        for (const [key, value] of entries) {
+            const writeResult = writeItemWithQuotaRecovery(window.localStorage, key, JSON.stringify(value));
+            if (!writeResult.ok) {
+                console.warn(`[FilterContext] Failed to persist ${key}:`, writeResult.reason || writeResult.error);
+                setIsProgressStorageAvailable(false);
+                break;
             }
-            window.localStorage.setItem(DA_STORAGE_KEYS.solved, JSON.stringify(daSolvedQuestionIds));
-            window.localStorage.setItem(DA_STORAGE_KEYS.solvedRemovals, JSON.stringify(daSolvedRemovalMap));
-            window.localStorage.setItem(DA_STORAGE_KEYS.solvedTimestamps, JSON.stringify(daSolvedTimestampMap));
-            window.localStorage.setItem(DA_STORAGE_KEYS.bookmarked, JSON.stringify(daBookmarkedQuestionIds));
-            window.localStorage.setItem(DA_STORAGE_KEYS.bookmarkRemovals, JSON.stringify(daBookmarkRemovalIds));
-            window.localStorage.setItem(ISRO_STORAGE_KEYS.solved, JSON.stringify(isroSolvedQuestionIds));
-            window.localStorage.setItem(ISRO_STORAGE_KEYS.solvedRemovals, JSON.stringify(isroSolvedRemovalMap));
-            window.localStorage.setItem(ISRO_STORAGE_KEYS.solvedTimestamps, JSON.stringify(isroSolvedTimestampMap));
-            window.localStorage.setItem(ISRO_STORAGE_KEYS.bookmarked, JSON.stringify(isroBookmarkedQuestionIds));
-            window.localStorage.setItem(ISRO_STORAGE_KEYS.bookmarkRemovals, JSON.stringify(isroBookmarkRemovalIds));
-            window.localStorage.setItem(UGCNET_STORAGE_KEYS.solved, JSON.stringify(ugcnetSolvedQuestionIds));
-            window.localStorage.setItem(UGCNET_STORAGE_KEYS.solvedRemovals, JSON.stringify(ugcnetSolvedRemovalMap));
-            window.localStorage.setItem(UGCNET_STORAGE_KEYS.solvedTimestamps, JSON.stringify(ugcnetSolvedTimestampMap));
-            window.localStorage.setItem(UGCNET_STORAGE_KEYS.bookmarked, JSON.stringify(ugcnetBookmarkedQuestionIds));
-            window.localStorage.setItem(UGCNET_STORAGE_KEYS.bookmarkRemovals, JSON.stringify(ugcnetBookmarkRemovalIds));
-        } catch (error) {
-            setIsProgressStorageAvailable(false);
         }
     }, [
         aptitudeBookmarkedQuestionIds,
@@ -3543,13 +3553,19 @@ export const FilterProvider = ({
     useEffect(() => {
         const handleSyncComplete = () => refreshProgressState();
         const handleAuthSignedIn = () => refreshProgressState();
+        const handleWorkspaceImported = () => {
+            setIsProgressStorageAvailable(canUseBrowserStorage());
+            refreshProgressState();
+        };
 
         window.addEventListener('gateqa:sync-complete', handleSyncComplete);
         window.addEventListener('gateqa:auth-signed-in', handleAuthSignedIn);
+        window.addEventListener(WORKSPACE_IMPORTED_EVENT, handleWorkspaceImported);
 
         return () => {
             window.removeEventListener('gateqa:sync-complete', handleSyncComplete);
             window.removeEventListener('gateqa:auth-signed-in', handleAuthSignedIn);
+            window.removeEventListener(WORKSPACE_IMPORTED_EVENT, handleWorkspaceImported);
         };
     }, [refreshProgressState]);
 

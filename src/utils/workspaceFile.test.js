@@ -16,6 +16,8 @@ import {
   WORKSPACE_SCHEMA_VERSION,
   MAX_WORKSPACE_FILE_BYTES,
   buildWorkspaceSnapshot,
+  detectWorkspaceFormat,
+  getWorkspaceSummaryCounts,
   importWorkspaceSnapshot,
   readWorkspaceFile,
   saveWorkspaceCsv,
@@ -300,5 +302,140 @@ describe("workspaceFile", () => {
     expect(targetStorage.getItem(ALL_GATE_GA_ENABLED_STORAGE_KEY)).toBe("true");
     expect(targetStorage.getItem(APTITUDE_ENABLED_STORAGE_KEY)).toBe("false");
     expect(events).toEqual([{ enabled: true }]);
+  });
+
+  test("round-trips DA, ISRO, tracker, and branchPreferences without losing data", () => {
+    const sourceStorage = createMemoryStorage();
+    writeJson(sourceStorage, "gate_qa_da_solved_questions", ["da:2024:q1"]);
+    writeJson(sourceStorage, "gate_qa_da_bookmarked_questions", ["da:2024:q2"]);
+    writeJson(sourceStorage, "gateqa_da_progress_v1", { "da:2024:q1": { attempts: 1 } });
+    writeJson(sourceStorage, "gate_qa_isro_solved_questions", ["isro:cs:2020:q1"]);
+    writeJson(sourceStorage, "gate_qa_tracker_cse_v1", { theory: { os: { completed: true } } });
+    writeJson(sourceStorage, "gateqa_selected_branches", ["cse", "da"]);
+    sourceStorage.setItem("gateqa_active_branch", "da");
+    sourceStorage.setItem("gateqa_branch_onboarding_completed", "true");
+
+    const snapshot = buildWorkspaceSnapshot(sourceStorage);
+    expect(snapshot.data.da.solvedQuestions).toEqual(["da:2024:q1"]);
+    expect(snapshot.data.isro.solvedQuestions).toEqual(["isro:cs:2020:q1"]);
+    expect(snapshot.data.tracker.cse).toEqual({ theory: { os: { completed: true } } });
+    expect(snapshot.data.preferences.branchPreferences).toEqual({
+      selectedBranches: ["cse", "da"],
+      activeBranch: "da",
+      hasCompletedOnboarding: true,
+    });
+
+    const targetStorage = createMemoryStorage();
+    const result = importWorkspaceSnapshot(snapshot, targetStorage);
+
+    expect(result.ok).toBe(true);
+    expect(JSON.parse(targetStorage.getItem("gate_qa_da_solved_questions"))).toEqual(["da:2024:q1"]);
+    expect(JSON.parse(targetStorage.getItem("gate_qa_isro_solved_questions"))).toEqual(["isro:cs:2020:q1"]);
+    expect(JSON.parse(targetStorage.getItem("gate_qa_tracker_cse_v1"))).toEqual({ theory: { os: { completed: true } } });
+    expect(JSON.parse(targetStorage.getItem("gateqa_selected_branches"))).toEqual(["cse", "da"]);
+    expect(targetStorage.getItem("gateqa_active_branch")).toBe("da");
+    expect(targetStorage.getItem("gateqa_branch_onboarding_completed")).toBe("true");
+    const syncMeta = JSON.parse(targetStorage.getItem("gateqa_sync_meta"));
+    expect(syncMeta.lastLocalProgressUpdate).toBeTruthy();
+    expect(syncMeta.lastLocalTrackerUpdate).toBeTruthy();
+  });
+
+  test("converts legacy flat UserProfileHub backups safely and blocks forbidden keys", () => {
+    const rawFlat = [
+      "{",
+      '"__proto__":{"polluted":true},',
+      '"gate_qa_solved_questions":"[\\"go:1\\"]",',
+      '"gate_qa_da_solved_questions":"[\\"da:1\\"]",',
+      '"gateqa_progress_v1":"{\\"go:1\\":{\\"attempts\\":2}}",',
+      '"gateqa_sync_meta":"{\\"lastSuccessfulProgressSync\\":\\"2026-01-01T00:00:00Z\\"}",',
+      '"gate_qa_backup_123":"{\\"shouldSkip\\":true}",',
+      '"sb-auth-token":"secret-token",',
+      '"gateqa_unknown_key":"skip-me"',
+      "}",
+    ].join("");
+
+    const parsed = JSON.parse(rawFlat);
+    expect(detectWorkspaceFormat(parsed)).toBe("legacy_flat_backup");
+    expect(getWorkspaceSummaryCounts(parsed)).toEqual({ solved: 2, bookmarked: 0 });
+
+    const targetStorage = createMemoryStorage();
+    const result = importWorkspaceSnapshot(rawFlat, targetStorage);
+
+    expect(result.ok).toBe(true);
+    expect(JSON.parse(targetStorage.getItem(USER_STATE_STORAGE_KEYS.solved))).toEqual(["go:1"]);
+    expect(JSON.parse(targetStorage.getItem("gate_qa_da_solved_questions"))).toEqual(["da:1"]);
+    expect(JSON.parse(targetStorage.getItem(USER_STATE_STORAGE_KEYS.progress))).toEqual({ "go:1": { attempts: 2 } });
+    expect(targetStorage.getItem("gate_qa_backup_123")).toBeNull();
+    expect(targetStorage.getItem("sb-auth-token")).toBeNull();
+    expect(targetStorage.getItem("gateqa_unknown_key")).toBeNull();
+    const syncMeta = JSON.parse(targetStorage.getItem("gateqa_sync_meta"));
+    expect(syncMeta.lastSuccessfulProgressSync).toBeUndefined();
+    expect(syncMeta.lastLocalProgressUpdate).toBeTruthy();
+    expect(({}).polluted).toBeUndefined();
+  });
+
+  test("preserves existing DA/ISRO/tracker keys when importing an older v1 snapshot", () => {
+    const targetStorage = createMemoryStorage();
+    writeJson(targetStorage, "gate_qa_da_solved_questions", ["da:keep"]);
+    writeJson(targetStorage, "gate_qa_isro_solved_questions", ["isro:keep"]);
+    writeJson(targetStorage, "gate_qa_tracker_cse_v1", { theory: { db: { completed: true } } });
+
+    const olderSnapshot = {
+      version: WORKSPACE_SCHEMA_VERSION,
+      data: {
+        gate: { solvedQuestions: ["go:1"] },
+        aptitude: { solvedQuestions: [] },
+      },
+    };
+
+    const result = importWorkspaceSnapshot(olderSnapshot, targetStorage);
+    expect(result.ok).toBe(true);
+    expect(JSON.parse(targetStorage.getItem("gate_qa_da_solved_questions"))).toEqual(["da:keep"]);
+    expect(JSON.parse(targetStorage.getItem("gate_qa_isro_solved_questions"))).toEqual(["isro:keep"]);
+    expect(JSON.parse(targetStorage.getItem("gate_qa_tracker_cse_v1"))).toEqual({ theory: { db: { completed: true } } });
+  });
+
+  test("recovers from QuotaExceededError during import by pruning old sync backups", () => {
+    const store = new Map([
+      ["gate_qa_backup_100", "old-snapshot-1"],
+      ["gate_qa_backup_200", "old-snapshot-2"],
+      ["gateqa_index_cache_v13", "disposable-cache"],
+    ]);
+    let failedOnce = false;
+    const storage = {
+      get length() {
+        return store.size;
+      },
+      key: (idx) => Array.from(store.keys())[idx] ?? null,
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      removeItem: (k) => {
+        store.delete(k);
+      },
+      setItem: (k, v) => {
+        if (k === USER_STATE_STORAGE_KEYS.progress && !failedOnce) {
+          failedOnce = true;
+          const err = new Error("Quota exceeded");
+          err.name = "QuotaExceededError";
+          err.code = 22;
+          throw err;
+        }
+        store.set(k, String(v));
+      },
+    };
+
+    const result = importWorkspaceSnapshot({
+      version: WORKSPACE_SCHEMA_VERSION,
+      data: {
+        gate: {
+          solvedQuestions: ["go:1"],
+          progress: { "go:1": { attempts: 1 } },
+        },
+      },
+    }, storage);
+
+    expect(result.ok).toBe(true);
+    expect(store.get("gateqa_index_cache_v13")).toBeUndefined();
+    expect(store.get("gate_qa_backup_100")).toBeUndefined();
+    expect(JSON.parse(store.get(USER_STATE_STORAGE_KEYS.progress))).toEqual({ "go:1": { attempts: 1 } });
   });
 });

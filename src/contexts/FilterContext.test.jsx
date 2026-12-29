@@ -709,7 +709,7 @@ describe('FilterContext', () => {
         expect(normalizeStoredIds({ '0': 'go:1', '1': 'go:2' })).toEqual(['go:1', 'go:2']);
     });
 
-    test.each(['gateqa:sync-complete', 'gateqa:auth-signed-in'])('refreshes progress after %s', async (eventName) => {
+    test.each(['gateqa:sync-complete', 'gateqa:auth-signed-in', 'gateqa:workspace-imported'])('refreshes progress after %s', async (eventName) => {
         const { getByTestId } = renderWithRouter(
             <FilterProvider>
                 <TestComponent />

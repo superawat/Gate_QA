@@ -2297,5 +2297,136 @@ describe("cloudSyncManager - Prototype-Key Guards (LOW / INFO-2)", () => {
     expect(getSyncMeta().lastKnownRemoteProgressSyncedAt).toBe(newerTs);
     expect(JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.solved) || "[]")).toContain("go:999");
   });
+
+  test("Issue 1: createPreMergeSnapshot caps retention to 1 backup and skips empty local storage", async () => {
+    localStorage.clear();
+    localStorage.setItem("gate_qa_backup_1700000000100", JSON.stringify({ timestamp: "2026-01-01", bookmarks: "[]" }));
+    localStorage.setItem("gate_qa_backup_1700000000200", JSON.stringify({ timestamp: "2026-01-02", bookmarks: "[]" }));
+    localStorage.setItem("gate_qa_backup_1700000000300", JSON.stringify({ timestamp: "2026-01-03", bookmarks: "[]" }));
+
+    const mockUpsert = vi.fn().mockResolvedValue({ error: null });
+    vi.spyOn(supabaseService, "supabase", "get").mockReturnValue({
+      from: vi.fn(() => ({
+        select: vi.fn(() => ({
+          eq: vi.fn(() => ({
+            maybeSingle: vi.fn().mockResolvedValue({ data: { solved_questions: ["go:1"], progress_records: {} }, error: null }),
+          })),
+        })),
+        upsert: mockUpsert,
+      })),
+    });
+
+    // Empty local storage: should NOT create a new empty snapshot
+    await syncUserData("user-empty-snap", { force: true });
+    expect(Object.keys(localStorage).filter((k) => k.startsWith("gate_qa_backup_"))).toHaveLength(3);
+
+    // Populated local storage: writes 1 new snapshot and prunes older ones down to 1 total
+    localStorage.setItem(LOCAL_STORAGE_KEYS.solved, JSON.stringify(["go:1"]));
+    markLocalProgressUpdated();
+    await syncUserData("user-empty-snap", { force: true });
+    const remaining = Object.keys(localStorage).filter((k) => k.startsWith("gate_qa_backup_"));
+    expect(remaining).toHaveLength(1);
+    expect(remaining[0]).not.toBe("gate_qa_backup_1700000000100");
+    expect(remaining[0]).not.toBe("gate_qa_backup_1700000000200");
+    expect(remaining[0]).not.toBe("gate_qa_backup_1700000000300");
+  });
+
+  test("Issue 1: hydrates merged cloud data into localStorage even when upsert fails with 23514", async () => {
+    localStorage.clear();
+    const syncEvents = [];
+    const onSyncComplete = (event) => syncEvents.push(event.detail);
+    window.addEventListener("gateqa:sync-complete", onSyncComplete);
+
+    const mockInsert = vi.fn().mockResolvedValue({ error: null });
+    const mockUpsert = vi.fn().mockResolvedValue({
+      error: { code: "23514", message: 'violates check constraint "user_progress_progress_records_size_check"' },
+    });
+
+    vi.spyOn(supabaseService, "supabase", "get").mockReturnValue({
+      from: vi.fn((table) => {
+        if (table === "sync_log") {
+          return { insert: mockInsert };
+        }
+        return {
+          select: vi.fn(() => ({
+            eq: vi.fn(() => ({
+              maybeSingle: vi.fn().mockResolvedValue({
+                data: {
+                  user_id: "user-23514-hydrate",
+                  solved_questions: ["go:100", "go:200"],
+                  solved_timestamps: { "go:100": 1000, "go:200": 2000 },
+                  bookmarks: ["go:100"],
+                  progress_records: { standard: { "go:100": { attempts: 1 } } },
+                },
+                error: null,
+              }),
+            })),
+          })),
+          upsert: mockUpsert,
+        };
+      }),
+    });
+
+    const result = await syncUserData("user-23514-hydrate");
+    window.removeEventListener("gateqa:sync-complete", onSyncComplete);
+
+    expect(result.success).toBe(false);
+    expect(result.error.code).toBe("23514");
+    expect(result.hydratedLocally).toBe(true);
+    expect(JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.solved) || "[]")).toEqual(["go:100", "go:200"]);
+    expect(JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.bookmarks) || "[]")).toEqual(["go:100"]);
+    expect(getSyncMeta().lastSuccessfulProgressSync).toBeNull();
+    expect(syncEvents).toHaveLength(1);
+    expect(mockInsert).toHaveBeenCalledWith(expect.objectContaining({ action: "sync_failed" }));
+  });
+
+  test("Issue 1: persists critical solved IDs and dispatches sync-complete when large progress blob hits persistent quota", async () => {
+    localStorage.clear();
+    const syncEvents = [];
+    const onSyncComplete = (event) => syncEvents.push(event.detail);
+    window.addEventListener("gateqa:sync-complete", onSyncComplete);
+
+    const originalSetItem = Storage.prototype.setItem;
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(function (key, value) {
+      if (key === LOCAL_STORAGE_KEYS.progress) {
+        const err = new Error("Quota exceeded");
+        err.name = "QuotaExceededError";
+        err.code = 22;
+        throw err;
+      }
+      return originalSetItem.call(this, key, value);
+    });
+
+    vi.spyOn(supabaseService, "supabase", "get").mockReturnValue({
+      from: vi.fn((table) => ({
+        select: vi.fn(() => ({
+          eq: vi.fn(() => ({
+            maybeSingle: vi.fn().mockResolvedValue({
+              data: table === "user_progress"
+                ? {
+                    user_id: "user-partial-quota",
+                    solved_questions: ["go:777"],
+                    progress_records: { standard: { "go:777": { attempts: 1 } } },
+                  }
+                : null,
+              error: null,
+            }),
+          })),
+        })),
+        upsert: vi.fn().mockResolvedValue({ error: null }),
+        insert: vi.fn().mockResolvedValue({ error: null }),
+      })),
+    });
+
+    const result = await syncUserData("user-partial-quota");
+    window.removeEventListener("gateqa:sync-complete", onSyncComplete);
+
+    expect(result.success).toBe(false);
+    expect(result.reason).toBe("quota_exceeded");
+    expect(result.partialWrite).toBe(true);
+    expect(JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.solved) || "[]")).toEqual(["go:777"]);
+    expect(syncEvents).toHaveLength(1);
+    vi.restoreAllMocks();
+  });
 });
 

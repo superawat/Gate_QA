@@ -33,6 +33,12 @@ import { DISCIPLINES } from "../Branch/BranchSelectionWall";
 import GaAllBranchesToggle from "../Filters/GaAllBranchesToggle";
 import { useAuth } from "../../contexts/AuthContext";
 import { manualSyncWithCloud } from "../../utils/cloudSyncManager";
+import {
+  importWorkspaceSnapshot,
+  readWorkspaceFile,
+  saveWorkspaceFile,
+} from "../../utils/workspaceFile";
+import { getWorkspaceErrorMessage } from "../../utils/storageQuota";
 
 function getLocalProgressStats() {
   if (typeof window === "undefined") {
@@ -170,60 +176,48 @@ export default function UserProfileHub() {
     }
   };
 
-  const handleExportBackup = () => {
+  const handleExportBackup = async () => {
     try {
-      const dump = {};
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && (k.startsWith("gate_qa_") || k.startsWith("gateqa_") || k.startsWith("gateqa-"))) {
-          dump[k] = localStorage.getItem(k);
-        }
-      }
-      const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `gateqa_backup_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+      const result = await saveWorkspaceFile();
+      setSyncStatus(result?.method === "native" ? "Backup saved!" : "Backup downloaded!");
+      setTimeout(() => setSyncStatus("Ready"), 3000);
     } catch (err) {
-      alert("Failed to export backup: " + err.message);
+      if (err?.name === "AbortError") {
+        setSyncStatus("Export cancelled.");
+      } else {
+        setSyncStatus("Export failed: " + (err?.message || "Could not create backup"));
+      }
+      setTimeout(() => setSyncStatus("Ready"), 4000);
     }
   };
 
-  const handleImportBackup = (e) => {
+  const handleImportBackup = async (e) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
 
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      try {
-        const parsed = JSON.parse(event.target.result);
-        if (typeof parsed !== "object" || parsed === null) {
-          throw new Error("Invalid backup format");
-        }
-        let restoredCount = 0;
-        for (const [k, v] of Object.entries(parsed)) {
-          if (
-            k.startsWith("gate_qa_") ||
-            k.startsWith("gateqa_") ||
-            k.startsWith("gateqa-")
-          ) {
-            localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
-            restoredCount++;
-          }
-        }
-        setPref(readBranchPreferences());
-        window.dispatchEvent(new Event(BRANCH_PREFERENCE_EVENT));
-        setStats(getLocalProgressStats());
-        setSyncStatus(`Restored ${restoredCount} backup items!`);
-        setTimeout(() => setSyncStatus("Ready"), 4000);
-      } catch (err) {
-        alert("Failed to restore backup: " + (err?.message || "Invalid JSON file"));
+    try {
+      const workspace = await readWorkspaceFile(file);
+      const result = importWorkspaceSnapshot(workspace);
+      if (!result?.ok) {
+        setSyncStatus("Restore failed: " + getWorkspaceErrorMessage(result?.reason, result?.error));
+        setTimeout(() => setSyncStatus("Ready"), 5000);
+        return;
       }
-    };
-    reader.readAsText(file);
-    e.target.value = "";
+
+      setPref(readBranchPreferences());
+      setStats(getLocalProgressStats());
+      const solvedTotal = (result.summary?.gateSolved || 0)
+        + (result.summary?.aptitudeSolved || 0)
+        + (result.summary?.daSolved || 0)
+        + (result.summary?.isroSolved || 0)
+        + (result.summary?.ugcnetSolved || 0);
+      setSyncStatus(`Restored ${solvedTotal} solved questions!`);
+      setTimeout(() => setSyncStatus("Ready"), 4000);
+    } catch (err) {
+      setSyncStatus("Restore failed: " + getWorkspaceErrorMessage(err?.code, err));
+      setTimeout(() => setSyncStatus("Ready"), 5000);
+    }
   };
 
   return (

@@ -7,14 +7,17 @@ import {
     USER_STATE_STORAGE_KEYS,
 } from "../../utils/localStorageState";
 import {
+    MAX_WORKSPACE_FILE_BYTES,
+    detectWorkspaceFormat,
+    getWorkspaceSummaryCounts,
     importWorkspaceSnapshot,
     saveWorkspaceFile,
 } from "../../utils/workspaceFile";
+import { getWorkspaceErrorMessage } from "../../utils/storageQuota";
 import Toast from "../Toast/Toast";
 import ImportConfirmationModal from "./ImportConfirmationModal";
 
 const CURRENT_SCHEMA_VERSION = 1;
-const MAX_IMPORT_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB for full workspace backups
 
 /**
  * Build a YYYY-MM-DD date string for filenames.
@@ -64,11 +67,9 @@ function dedupeStringArray(arr) {
 function getImportedCounts(payload) {
     if (!payload) return { solved: 0, bookmarked: 0 };
 
-    if (payload.entities?.userState?.records) {
-        const recs = payload.entities.userState.records;
-        const solved = recs.filter((r) => r.isSolved).length;
-        const bookmarked = recs.filter((r) => r.isBookmarked).length;
-        return { solved, bookmarked };
+    const detected = detectWorkspaceFormat(payload);
+    if (detected !== "unknown") {
+        return getWorkspaceSummaryCounts(payload);
     }
 
     if (payload.userState?.questions) {
@@ -92,17 +93,7 @@ function getImportedCounts(payload) {
         return { solved, bookmarked };
     }
 
-    if (payload.gate_qa_solved_questions || payload.gate_qa_bookmarked_questions) {
-        return {
-            solved: dedupeStringArray(payload.gate_qa_solved_questions).length,
-            bookmarked: dedupeStringArray(payload.gate_qa_bookmarked_questions).length,
-        };
-    }
-
-    return {
-        solved: dedupeStringArray(payload?.solvedQuestions).length,
-        bookmarked: dedupeStringArray(payload?.bookmarkedQuestions).length,
-    };
+    return { solved: 0, bookmarked: 0 };
 }
 
 export default function ProgressManager() {
@@ -233,7 +224,7 @@ export default function ProgressManager() {
             if (!file) return;
 
             // Size guard
-            if (file.size > MAX_IMPORT_SIZE_BYTES) {
+            if (file.size > MAX_WORKSPACE_FILE_BYTES) {
                 showToast("File too large - max 10 MB for a workspace backup.");
                 return;
             }
@@ -249,24 +240,21 @@ export default function ProgressManager() {
                     return;
                 }
 
-                if (!parsed || typeof parsed !== "object") {
+                if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
                     showToast("Invalid file: Expected a JSON object.");
                     return;
                 }
 
+                const format = detectWorkspaceFormat(parsed);
                 const counts = getImportedCounts(parsed);
-                const isLegacy =
-                    Array.isArray(parsed.solvedQuestions) ||
-                    Array.isArray(parsed.bookmarkedQuestions) ||
-                    Array.isArray(parsed.gate_qa_solved_questions) ||
-                    Array.isArray(parsed.gate_qa_bookmarked_questions);
+                const isFullWorkspace = (
+                    format === "v1_workspace"
+                    || format === "legacy_flat_backup"
+                    || format === "legacy_entities"
+                );
+                const isLegacyProgress = format === "legacy_progress";
 
-                const isV1Workspace =
-                    parsed.schemaVersion === 1 ||
-                    parsed.app === "gateqa" ||
-                    (parsed.entities && typeof parsed.entities === "object");
-
-                if (!isLegacy && !isV1Workspace && counts.solved === 0 && counts.bookmarked === 0) {
+                if (!isFullWorkspace && !isLegacyProgress && counts.solved === 0 && counts.bookmarked === 0) {
                     showToast(
                         "Unrecognised format: Expected a GATE QA workspace backup or progress JSON."
                     );
@@ -278,12 +266,13 @@ export default function ProgressManager() {
                     schemaWarning = `This file was created by a newer version of GATE QA (schema v${parsed.schemaVersion}). Some fields may not be supported.`;
                 }
 
-                const mergeDisabled = Boolean(isV1Workspace && parsed.entities);
+                const mergeDisabled = isFullWorkspace;
 
                 setModalData({
                     parsed,
-                    isV1Workspace,
-                    isLegacy,
+                    format,
+                    isV1Workspace: isFullWorkspace,
+                    isLegacy: isLegacyProgress,
                     schemaWarning,
                     mergeDisabled,
                 });
@@ -298,12 +287,18 @@ export default function ProgressManager() {
         (strategy) => {
             if (!modalData?.parsed) return;
 
-            const { parsed, isV1Workspace } = modalData;
+            const { parsed, format } = modalData;
 
-            if (isV1Workspace && parsed.entities) {
+            if (format === "legacy_entities") {
+                showToast(getWorkspaceErrorMessage("unsupported_format"));
+                setModalData(null);
+                return;
+            }
+
+            if (format === "v1_workspace" || format === "legacy_flat_backup") {
                 const result = importWorkspaceSnapshot(parsed);
-                if (!result.success) {
-                    showToast(result.error || "Failed to restore workspace backup.");
+                if (!result?.ok) {
+                    showToast(getWorkspaceErrorMessage(result?.reason, result?.error));
                     setModalData(null);
                     return;
                 }

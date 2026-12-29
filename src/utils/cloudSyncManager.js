@@ -23,6 +23,9 @@ import { clearSyncQueue } from "./syncQueue";
 import { mergeSyncedRevisionSummary, summarizeRevisionEvents } from "./trackerRevisionSummary";
 import { readMockTestHistory } from "./mockTestHistory";
 import { isSafeObjectKey, safeObjectEntries, safeObjectKeys, setSafeProperty } from "./safeObjectKeys";
+import { pruneSyncBackups, writeItemWithQuotaRecovery } from "./storageQuota";
+
+const MAX_SYNC_BACKUPS = 1;
 
 export const SYNC_META_KEY = "gateqa_sync_meta";
 
@@ -318,6 +321,16 @@ function normalizeTrackerScalarPrefs(prefs = {}) {
   };
 }
 
+function hasLocalStudyData(snapshot) {
+  return Object.entries(snapshot).some(([key, value]) => {
+    if (key === "timestamp" || key === "syncMeta" || value == null) {
+      return false;
+    }
+    const trimmed = String(value).trim();
+    return Boolean(trimmed && trimmed !== "[]" && trimmed !== "{}");
+  });
+}
+
 /**
  * Creates a timestamped local snapshot backup in localStorage before syncing.
  */
@@ -352,10 +365,21 @@ function createPreMergeSnapshot() {
       streakFreeze: localStorage.getItem(LOCAL_STORAGE_KEYS.streakFreeze),
       syncMeta: localStorage.getItem(LOCAL_STORAGE_KEYS.syncMeta),
     };
-    const backupKey = `gate_qa_backup_${Date.now()}`;
-    localStorage.setItem(backupKey, JSON.stringify(snapshot));
+    if (!hasLocalStudyData(snapshot)) {
+      return;
+    }
 
-    // Keep only the 5 most recent snapshots to prevent quota inflation
+    const serialized = JSON.stringify(snapshot);
+    const backupKey = `gate_qa_backup_${Date.now()}`;
+    // Keep at most 1 pre-merge snapshot so power users (~1.6 MB live) never exhaust 5 MB localStorage quotas.
+    const writeResult = writeItemWithQuotaRecovery(localStorage, backupKey, serialized, {
+      allowDropAllBackups: serialized.length <= 2_500_000,
+    });
+    if (!writeResult.ok) {
+      console.warn("[CloudSync] Pre-merge snapshot skipped:", writeResult.reason || writeResult.error);
+      return;
+    }
+
     cleanOldSnapshots();
   } catch (err) {
     console.warn("[CloudSync] Pre-merge snapshot warning:", err);
@@ -364,14 +388,95 @@ function createPreMergeSnapshot() {
 
 function cleanOldSnapshots() {
   try {
-    const keys = Object.keys(localStorage)
-      .filter((k) => k.startsWith("gate_qa_backup_"))
-      .sort();
-    while (keys.length > 5) {
-      const oldestKey = keys.shift();
-      localStorage.removeItem(oldestKey);
-    }
+    pruneSyncBackups(localStorage, MAX_SYNC_BACKUPS);
   } catch {}
+}
+
+/**
+ * Persists merged cloud/local progress to localStorage safely.
+ * Small critical ID/tombstone/timestamp keys are written before large blobs
+ * so solved/bookmark state recovers even when a browser hits tight storage quotas.
+ */
+function persistMergedProgressLocally(merged) {
+  const criticalEntries = [
+    [LOCAL_STORAGE_KEYS.solved, merged.solved_questions],
+    [LOCAL_STORAGE_KEYS.solvedRemovals, merged.solved_removals || {}],
+    [LOCAL_STORAGE_KEYS.solvedTimestamps, merged.solved_timestamps || {}],
+    [LOCAL_STORAGE_KEYS.bookmarks, merged.bookmarks],
+    [LOCAL_STORAGE_KEYS.bookmarkRemovals, merged.bookmark_removals || []],
+    [LOCAL_STORAGE_KEYS.aptitudeSolved, merged.aptitude_solved],
+    [LOCAL_STORAGE_KEYS.aptitudeSolvedRemovals, merged.aptitude_solved_removals || {}],
+    [LOCAL_STORAGE_KEYS.aptitudeSolvedTimestamps, merged.aptitude_solved_timestamps || {}],
+    [LOCAL_STORAGE_KEYS.aptitudeBookmarks, merged.aptitude_bookmarks],
+    [LOCAL_STORAGE_KEYS.aptitudeBookmarkRemovals, merged.aptitude_bookmark_removals || []],
+    [LOCAL_STORAGE_KEYS.daSolved, merged.da_solved],
+    [LOCAL_STORAGE_KEYS.daSolvedRemovals, merged.da_solved_removals || {}],
+    [LOCAL_STORAGE_KEYS.daSolvedTimestamps, merged.da_solved_timestamps || {}],
+    [LOCAL_STORAGE_KEYS.daBookmarks, merged.da_bookmarks],
+    [LOCAL_STORAGE_KEYS.daBookmarkRemovals, merged.da_bookmark_removals || []],
+    [LOCAL_STORAGE_KEYS.isroSolved, merged.isro_solved],
+    [LOCAL_STORAGE_KEYS.isroSolvedRemovals, merged.isro_solved_removals || {}],
+    [LOCAL_STORAGE_KEYS.isroSolvedTimestamps, merged.isro_solved_timestamps || {}],
+    [LOCAL_STORAGE_KEYS.isroBookmarks, merged.isro_bookmarks],
+    [LOCAL_STORAGE_KEYS.isroBookmarkRemovals, merged.isro_bookmark_removals || []],
+    [LOCAL_STORAGE_KEYS.ugcnetSolved, merged.ugcnet_solved],
+    [LOCAL_STORAGE_KEYS.ugcnetSolvedRemovals, merged.ugcnet_solved_removals || {}],
+    [LOCAL_STORAGE_KEYS.ugcnetSolvedTimestamps, merged.ugcnet_solved_timestamps || {}],
+    [LOCAL_STORAGE_KEYS.ugcnetBookmarks, merged.ugcnet_bookmarks],
+    [LOCAL_STORAGE_KEYS.ugcnetBookmarkRemovals, merged.ugcnet_bookmark_removals || []],
+    [LOCAL_STORAGE_KEYS.mockHistoryRemovals, merged.mock_history_removals || []],
+  ];
+
+  const secondaryEntries = [
+    [LOCAL_STORAGE_KEYS.notes, merged.notes],
+    ...(merged.streakFreeze ? [[LOCAL_STORAGE_KEYS.streakFreeze, merged.streakFreeze]] : []),
+    [LOCAL_STORAGE_KEYS.mockHistory, merged.mock_history],
+    [LOCAL_STORAGE_KEYS.progress, merged.progress_records.standard],
+    [LOCAL_STORAGE_KEYS.aptitudeProgress, merged.progress_records.aptitude],
+    [LOCAL_STORAGE_KEYS.daProgress, merged.progress_records.da || {}],
+    [LOCAL_STORAGE_KEYS.isroProgress, merged.progress_records.isro || {}],
+    [LOCAL_STORAGE_KEYS.ugcnetProgress, merged.progress_records.ugcnet || {}],
+  ];
+
+  let criticalOk = true;
+  let firstFailure = null;
+  let mockHistoryWritten = false;
+
+  for (const [key, value] of criticalEntries) {
+    const result = writeItemWithQuotaRecovery(localStorage, key, JSON.stringify(value));
+    if (!result.ok) {
+      criticalOk = false;
+      if (!firstFailure) {
+        firstFailure = { key, ...result };
+      }
+    }
+  }
+
+  for (const [key, value] of secondaryEntries) {
+    const result = writeItemWithQuotaRecovery(localStorage, key, JSON.stringify(value));
+    if (result.ok) {
+      if (key === LOCAL_STORAGE_KEYS.mockHistory) {
+        mockHistoryWritten = true;
+      }
+    } else if (!firstFailure) {
+      firstFailure = { key, ...result };
+    }
+  }
+
+  if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+    if (criticalOk) {
+      window.dispatchEvent(new CustomEvent("gateqa:sync-complete", { detail: merged }));
+    }
+    if (mockHistoryWritten) {
+      window.dispatchEvent(new CustomEvent("gateqa:mock-history-updated", { detail: { history: merged.mock_history } }));
+    }
+  }
+
+  return {
+    ok: !firstFailure,
+    partialWrite: Boolean(firstFailure && criticalOk),
+    firstFailure,
+  };
 }
 
 /**
@@ -1497,7 +1602,26 @@ export async function syncUserData(userId, options = {}) {
               })
             );
           } catch {}
-          return { success: false, error: upsertErr };
+
+          // Still hydrate localStorage with the additive/LWW merged cloud data when a remote row exists,
+          // so cleared browsers recover immediately even if the cloud writeback is blocked (e.g. 23514 or offline).
+          // Do NOT mark sync success or clear the offline queue.
+          let hydratedLocally = false;
+          let partialWrite = false;
+          if (cloudRow) {
+            const hydrateResult = persistMergedProgressLocally(merged);
+            hydratedLocally = hydrateResult.ok || hydrateResult.partialWrite;
+            partialWrite = hydrateResult.partialWrite;
+            if (!hydrateResult.ok) {
+              console.warn("[CloudSync] Local hydration after upsert error was incomplete:", hydrateResult.firstFailure);
+            }
+          }
+          return {
+            success: false,
+            error: upsertErr,
+            hydratedLocally,
+            ...(partialWrite ? { partialWrite: true } : {}),
+          };
         }
 
         // Progress sync succeeded: update lastSuccessfulProgressSync
@@ -1543,92 +1667,16 @@ export async function syncUserData(userId, options = {}) {
       }
 
 
-      // 7. Update local localStorage with merged data (solved + bookmarks + removals + timestamps)
-      localStorage.setItem(
-        LOCAL_STORAGE_KEYS.solved,
-        JSON.stringify(merged.solved_questions)
-      );
-      localStorage.setItem(
-        LOCAL_STORAGE_KEYS.solvedRemovals,
-        JSON.stringify(merged.solved_removals || {})
-      );
-      localStorage.setItem(
-        LOCAL_STORAGE_KEYS.solvedTimestamps,
-        JSON.stringify(merged.solved_timestamps || {})
-      );
-      localStorage.setItem(
-        LOCAL_STORAGE_KEYS.aptitudeSolved,
-        JSON.stringify(merged.aptitude_solved)
-      );
-      localStorage.setItem(
-        LOCAL_STORAGE_KEYS.aptitudeSolvedRemovals,
-        JSON.stringify(merged.aptitude_solved_removals || {})
-      );
-      localStorage.setItem(
-        LOCAL_STORAGE_KEYS.aptitudeSolvedTimestamps,
-        JSON.stringify(merged.aptitude_solved_timestamps || {})
-      );
-      localStorage.setItem(
-        LOCAL_STORAGE_KEYS.aptitudeBookmarks,
-        JSON.stringify(merged.aptitude_bookmarks)
-      );
-      localStorage.setItem(
-        LOCAL_STORAGE_KEYS.aptitudeBookmarkRemovals,
-        JSON.stringify(merged.aptitude_bookmark_removals || [])
-      );
-      localStorage.setItem(
-        LOCAL_STORAGE_KEYS.bookmarks,
-        JSON.stringify(merged.bookmarks)
-      );
-      localStorage.setItem(
-        LOCAL_STORAGE_KEYS.bookmarkRemovals,
-        JSON.stringify(merged.bookmark_removals || [])
-      );
-      localStorage.setItem(
-        LOCAL_STORAGE_KEYS.notes,
-        JSON.stringify(merged.notes)
-      );
-      localStorage.setItem(
-        LOCAL_STORAGE_KEYS.mockHistory,
-        JSON.stringify(merged.mock_history)
-      );
-      localStorage.setItem(
-        LOCAL_STORAGE_KEYS.mockHistoryRemovals,
-        JSON.stringify(merged.mock_history_removals || [])
-      );
-      localStorage.setItem(
-        LOCAL_STORAGE_KEYS.progress,
-        JSON.stringify(merged.progress_records.standard)
-      );
-      localStorage.setItem(
-        LOCAL_STORAGE_KEYS.aptitudeProgress,
-        JSON.stringify(merged.progress_records.aptitude)
-      );
-      localStorage.setItem(LOCAL_STORAGE_KEYS.daSolved, JSON.stringify(merged.da_solved));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.daSolvedRemovals, JSON.stringify(merged.da_solved_removals || {}));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.daSolvedTimestamps, JSON.stringify(merged.da_solved_timestamps || {}));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.daBookmarks, JSON.stringify(merged.da_bookmarks));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.daBookmarkRemovals, JSON.stringify(merged.da_bookmark_removals || []));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.daProgress, JSON.stringify(merged.progress_records.da || {}));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.isroSolved, JSON.stringify(merged.isro_solved));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.isroSolvedRemovals, JSON.stringify(merged.isro_solved_removals || {}));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.isroSolvedTimestamps, JSON.stringify(merged.isro_solved_timestamps || {}));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.isroBookmarks, JSON.stringify(merged.isro_bookmarks));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.isroBookmarkRemovals, JSON.stringify(merged.isro_bookmark_removals || []));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.isroProgress, JSON.stringify(merged.progress_records.isro || {}));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.ugcnetSolved, JSON.stringify(merged.ugcnet_solved));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.ugcnetSolvedRemovals, JSON.stringify(merged.ugcnet_solved_removals || {}));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.ugcnetSolvedTimestamps, JSON.stringify(merged.ugcnet_solved_timestamps || {}));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.ugcnetBookmarks, JSON.stringify(merged.ugcnet_bookmarks));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.ugcnetBookmarkRemovals, JSON.stringify(merged.ugcnet_bookmark_removals || []));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.ugcnetProgress, JSON.stringify(merged.progress_records.ugcnet || {}));
-      if (merged.streakFreeze) {
-        localStorage.setItem(LOCAL_STORAGE_KEYS.streakFreeze, JSON.stringify(merged.streakFreeze));
-      }
-
-      if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
-        window.dispatchEvent(new CustomEvent("gateqa:sync-complete", { detail: merged }));
-        window.dispatchEvent(new CustomEvent("gateqa:mock-history-updated", { detail: { history: merged.mock_history } }));
+      // 7. Update local localStorage with merged data (critical IDs first, quota-safe recovery)
+      const persistResult = persistMergedProgressLocally(merged);
+      if (!persistResult.ok) {
+        console.warn("[CloudSync] Failed to persist merged progress locally:", persistResult.firstFailure);
+        return {
+          success: false,
+          error: persistResult.firstFailure?.error || new Error("Failed to save synced progress locally."),
+          reason: persistResult.firstFailure?.reason || "write_failed",
+          partialWrite: persistResult.partialWrite,
+        };
       }
 
       // 8. Flush offline queue

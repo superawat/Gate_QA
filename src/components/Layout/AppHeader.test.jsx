@@ -150,4 +150,24 @@ describe("AppHeader", () => {
 
     expect(screen.queryByRole("link", { name: /open gate preparation & syllabus tracker/i })).toBeNull();
   });
+
+  test("shows a specific error message instead of generic text when workspace import fails", async () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={["/practice"]}>
+        <AppHeader />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /open navigation/i }));
+    const fileInput = container.querySelector('input[type="file"]');
+    const badFile = new File([JSON.stringify({ hello: "world" })], "wrong.json", {
+      type: "application/json",
+    });
+
+    fireEvent.change(fileInput, { target: { files: [badFile] } });
+
+    await waitFor(() => {
+      expect(screen.getByText(/Unrecognised backup format/i)).toBeTruthy();
+    });
+  });
 });
