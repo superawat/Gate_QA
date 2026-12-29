@@ -4684,6 +4684,18 @@ describe("evaluateAnswer", () => {
           expect(evaluateAnswer(record, "C")).toEqual({ status: "evaluated", correct: false });
           expect(evaluateAnswer(record, "D")).toEqual({ status: "evaluated", correct: false });
         });
+
+        test("evaluates go:523037 (GATE CSE 2026 Set 1 Q43, SDD1/SDD2) as 4-option MSQ A, B, D (DEC-482)", () => {
+          // G1 and G2 both generate (int|float) id+ (A true); SDD2 uses only synthesized attributes (B true);
+          // SDD1 has synthesized D.type/T.type and inherited V.type, so not "only" inherited (C false);
+          // both populate identical symbol table entries (D true). Duplicate image/options removed (no E option).
+          const record = { type: "MSQ", answer: ["A", "B", "D"], tolerance: null };
+          expect(evaluateAnswer(record, ["A", "B", "D"])).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, ["d", "a", "b"])).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(record, ["A", "B"])).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, ["A", "B", "C", "D"])).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(record, ["A", "B", "E"])).toEqual({ status: "evaluated", correct: false });
+        });
       });
     });
   });

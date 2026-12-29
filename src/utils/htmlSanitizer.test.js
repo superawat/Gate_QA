@@ -1,6 +1,8 @@
 /**
  * @vitest-environment jsdom
  */
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, test } from "vitest";
 import {
   sanitizeInlineStyle,
@@ -77,6 +79,19 @@ describe("htmlSanitizer", () => {
       expect(clean).toContain('style="list-style-type: upper-alpha; margin-top: 1rem"');
       expect(clean).toContain('style="margin: 0.4rem 0"');
       expect(clean).toContain('data-lang="c"');
+    });
+
+    test("preserves side-by-side HTML tables and colspan for go:523037 (DEC-482)", () => {
+      const shardPath = path.resolve(process.cwd(), "public/question-detail-shards/2026-s1.json");
+      const shard = JSON.parse(fs.readFileSync(shardPath, "utf8"));
+      const clean = sanitizeQuestionHtml(shard.recordsByQuestionUid["go:523037"].question);
+
+      expect(clean).not.toMatch(/<img\b/i);
+      expect(clean).toContain('class="gateqa-side-by-side-tables"');
+      expect(clean.match(/<table\b/gi)).toHaveLength(2);
+      expect(clean).toContain('colspan="2"');
+      expect(clean).toContain("SDD1");
+      expect(clean).toContain("SDD2");
     });
   });
 

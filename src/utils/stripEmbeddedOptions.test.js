@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, test } from "vitest";
 
 import { countStructuredEmbeddedOptions, extractEmbeddedOptions, stripEmbeddedOptions } from "./stripEmbeddedOptions";
@@ -214,6 +216,29 @@ D. $\\dfrac{80}{81}\\left ( 10^{n}-1 \\right )-\\dfrac{8}{9}n$</div>`;
     expect(cleaned).toContain("The sum of the first");
     expect(cleaned).not.toContain("A. $\\dfrac{81}{80}");
     expect(cleaned).not.toContain("D. $\\dfrac{80}{81}");
+  });
+
+  test("extracts exactly 4 options A-D and keeps side-by-side HTML tables for go:523037 (DEC-482)", () => {
+    const shardPath = path.resolve(process.cwd(), "public/question-detail-shards/2026-s1.json");
+    const shard = JSON.parse(fs.readFileSync(shardPath, "utf8"));
+    const questionHtml = shard.recordsByQuestionUid["go:523037"].question;
+
+    expect(questionHtml).not.toMatch(/<img\b/i);
+    expect(questionHtml).toContain('class="gateqa-side-by-side-tables"');
+    expect(questionHtml.match(/<table\b/gi)).toHaveLength(2);
+    expect(countStructuredEmbeddedOptions(questionHtml)).toBe(4);
+
+    const options = extractEmbeddedOptions(questionHtml);
+    expect(options.map((option) => option.label)).toEqual(["A", "B", "C", "D"]);
+    expect(options[0].text).toContain("same");
+    expect(options[3].text).toContain("symbol table");
+
+    const cleaned = stripEmbeddedOptions(questionHtml);
+    expect(cleaned).toContain('class="gateqa-side-by-side-tables"');
+    expect(cleaned.match(/<table\b/gi)).toHaveLength(2);
+    expect(cleaned).toContain("SDD1");
+    expect(cleaned).toContain("SDD2");
+    expect(cleaned).toContain('colspan="2"');
   });
 });
 
