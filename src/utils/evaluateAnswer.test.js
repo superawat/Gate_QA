@@ -4696,6 +4696,27 @@ describe("evaluateAnswer", () => {
           expect(evaluateAnswer(record, ["A", "B", "C", "D"])).toEqual({ status: "evaluated", correct: false });
           expect(evaluateAnswer(record, ["A", "B", "E"])).toEqual({ status: "evaluated", correct: false });
         });
+
+        test("evaluates go:608 (GATE CSE 1993 Q2.4, RK2) NAT 0.005, da:2026:set1:main:q8 MCQ D, and go:3407 (GATE IT 2008 Q83) MCQ C (DEC-486)", () => {
+          // go:608: image-only stem transcribed to text; y' = x - y, y(0)=0, h=0.1 -> RK2 gives y(0.1) = 0.005.
+          const rk2Record = { type: "NAT", answer: 0.005, tolerance: { abs: 0.001 } };
+          expect(evaluateAnswer(rk2Record, 0.005)).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(rk2Record, 0.004)).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(rk2Record, 0.006)).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(rk2Record, 0.01)).toEqual({ status: "evaluated", correct: false });
+
+          // da:2026:set1:main:q8: Rishi beats Swathi (G1) & Pavan (G2), Tanvi beats Rishi (G3) -> Tanvi (D) undefeated.
+          const daQ8Record = { type: "MCQ", answer: "D", tolerance: null };
+          expect(evaluateAnswer(daQ8Record, "D")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(daQ8Record, "B")).toEqual({ status: "evaluated", correct: false });
+
+          // go:3407: P1 prints binary MSB-to-LSB like f(173); P2 reverses digits -> Option C (P1 only).
+          const go3407Record = { type: "MCQ", answer: "C", tolerance: null };
+          expect(evaluateAnswer(go3407Record, "C")).toEqual({ status: "evaluated", correct: true });
+          expect(evaluateAnswer(go3407Record, "A")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(go3407Record, "B")).toEqual({ status: "evaluated", correct: false });
+          expect(evaluateAnswer(go3407Record, "D")).toEqual({ status: "evaluated", correct: false });
+        });
       });
     });
   });

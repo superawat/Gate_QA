@@ -1,4 +1,12 @@
 # Changelog
+- **Question Data Fixes: `go:608`, `da:2026:set1:main:q8`, and `go:3407` (`DEC-486`, 2026-12-30)**:
+  - *Context*: Resolved three user-reported question issues across GATE CSE 1993, GATE DA 2026 GA, and GATE IT 2008.
+  - *Changes*:
+    - **`go:608` (GATE CSE 1993 | Q2.4, NAT `0.005` ± `0.001` unchanged)**: Transcribed image-only stem (`public/question-images/14778015892815019594.webp`, which broke on root domain `gateqa.in` via `/Gate_QA/question-images/...`) into clean MathJax text (`y' = x - y`, `y(0) = 0`, `h = 0.1`, second-order Runge-Kutta method) in `public/questions-with-answers.json`; rebuilt `public/question-detail-shards/1993-s0.json`.
+    - **`da:2026:set1:main:q8` (GATE DA 2026 | Q8, General Aptitude, MCQ `D` = Tanvi unchanged)**: Verified official key `D` (Tanvi) mathematically: sequential king-of-the-hill bracket forces Game 1 = Rishi vs Swathi (Class 5), Rishi wins G1 & G2 (vs Pavan), and Tanvi (Class 4, girl) defeats Rishi in G3 (Class 5 wins 2–1, boys win 2–1, only G1 same-class, Tanvi undefeated). Replaced the flawed/backwards detailed solution in `data/solutions/da-v1.json` (which wrongly claimed Game 1 had to be Class 4) and rebuilt `public/data/da/shards/2026.json`.
+    - **`go:3407` (GATE IT 2008 | Q83, Algorithms, MCQ `A` → `C`)**: `manual-answers-patch-v1.json` and the detailed solution already showed `C` (`P1 only` prints binary MSB-to-LSB like `f(173)` while `P2` reverses it), but `answers_by_question_uid_v1.json`, `public/data/answers/*`, and `public/questions-with-answers.json` still held stale `A` (`v2:1.19.1`). Ran `patch-question-answer.mjs`, synced top-level `q.answer = "C"` in `public/questions-with-answers.json`, and rebuilt `public/question-detail-shards/it-2008-s0.json`.
+    - Added regression tests in `src/utils/evaluateAnswer.test.js` covering all three questions.
+  - *Verification*: `evaluateAnswer.test.js` **384/384 passed**; `npm run qa:validate-data` **0 errors**; `npm run qa:validate-da-data` **PASS (195/195)**; `npm run typecheck` running/verified. Only intended shards (`1993-s0.json`, `it-2008-s0.json`, `da/shards/2026.json`) changed.
 - **Insights UI Polish, Practice Log Refinements & Default-Collapsed Sections (`DEC-485`, 2026-12-30)**:
   - *Context*: Post-`DEC-484` visual polish & usability pass on `/insights` (`Practice Log`, `Overview`, and `Infographics`).
   - *Changes*:

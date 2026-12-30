@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T15:03:46.196Z",
+  "generatedAt": "2026-12-30T17:25:18.713Z",
   "shardKey": "it-2008-s0",
   "yearSetKey": "it-2008-s0",
   "yearSetIdentity": "it:2008:set-0",
@@ -3390,9 +3390,9 @@
       "answer_uid": "v2:1.19.1",
       "answer_meta": {
         "type": "MCQ",
-        "answer": "A",
+        "answer": "C",
         "tolerance": null,
-        "source": "question_uid"
+        "source": "manual_patch"
       },
       "paper_scope": "official_it",
       "source_branch": "IT",
@@ -3400,7 +3400,8 @@
       "source_session": null,
       "branch": "IT",
       "paper": "IT",
-      "answer": "A",
+      "answer": "C",
+      "type": "MCQ",
       "track": "cse",
       "yearSetKey": "it-2008-s0",
       "yearSetIdentity": "it:2008:set-0",
@@ -3414,7 +3415,6 @@
         "secondary": [],
         "conceptTags": []
       },
-      "type": "MCQ",
       "detailed_solution": {
         "concept": "Algorithms - Recursion",
         "markdown": "- **Concept / Theoretical Foundation**:\n  - The original function $f(n)$ recursively computes and prints the binary representation of $n$ in MSB-to-LSB order:\n    ```c\n    void f (int n) {\n        if (n <= 1) printf (\"%d\", n);\n        else { f (n / 2); printf (\"%d\", n % 2); }\n    }\n    ```\n- **Analysis of Implementations**:\n  1. **Implementation P1**:\n     ```c\n     void f (int n) {\n         if (n / 2) f(n / 2);\n         printf(\"%d\", n % 2);\n     }\n     ```\n     - For $n \\ge 2$, $n / 2 > 0$ (true), so it calls $f(n / 2)$ first before printing $n \\% 2$.\n     - When $n = 1$, $1 / 2 = 0$ (false), the recursive call is skipped, and it executes `printf(\"%d\", 1 % 2)` which prints `1`.\n     - Upon unwinding, it prints each remainder $n \\% 2$ in identical MSB-to-LSB order.\n     - Thus, **P1 produces the exact same output for $f(173)$**.\n  2. **Implementation P2**:\n     ```c\n     void f (int n) {\n         if (n <= 1) printf (\"%d\", n);\n         else { printf (\"%d\", n % 2); f(n / 2); }\n     }\n     ```\n     - P2 prints $n \\% 2$ *before* the recursive call, which prints the binary digits in reverse (LSB-to-MSB) order.\n     - Thus, P2 does not produce the same output.\n- **Conclusion**:\n  - Only P1 produces the same output.\n\nTherefore, the correct answer is **Option C (P1 only)**.",
