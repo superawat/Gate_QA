@@ -164,4 +164,35 @@ describe("practiceProgress", () => {
 
     window.removeEventListener("gateqa:progress-updated", listener);
   });
+
+  test("preserves optional source on mock attempts while omitting it for solo practice", () => {
+    const solo = buildUpdatedProgressEntry({}, {
+      correct: true,
+      type: "MCQ",
+      submittedAt: "2026-09-01T10:00:00.000Z",
+      durationMs: 12_000,
+    });
+    expect(solo.history[0]).toEqual({
+      submittedAt: "2026-09-01T10:00:00.000Z",
+      correct: true,
+      durationMs: 12_000,
+      type: "MCQ",
+    });
+    expect("source" in solo.history[0]).toBe(false);
+
+    const mock = buildUpdatedProgressEntry(solo, {
+      correct: false,
+      type: "MCQ",
+      submittedAt: "2026-09-02T10:00:00.000Z",
+      durationMs: 45_000,
+      source: "mock",
+    });
+    expect(mock.history[1]).toEqual({
+      submittedAt: "2026-09-02T10:00:00.000Z",
+      correct: false,
+      durationMs: 45_000,
+      type: "MCQ",
+      source: "mock",
+    });
+  });
 });

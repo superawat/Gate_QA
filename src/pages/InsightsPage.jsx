@@ -2556,6 +2556,68 @@ const TRACK_ICONS = {
   all: FaLayerGroup,
 };
 
+const buildTrackScopedTimeline = (events = []) => {
+  const perQuestionDay = new Map();
+  events.forEach((event) => {
+    const storageKey = String(event?.storageKey || "").trim();
+    const dateKey = String(event?.dateKey || "").trim();
+    if (!storageKey || !dateKey) {
+      return;
+    }
+    const compoundKey = `${storageKey}::${dateKey}`;
+    const existing = perQuestionDay.get(compoundKey);
+    const durationMs = Math.max(0, Math.round(Number(event?.durationMs) || 0));
+    if (!existing) {
+      perQuestionDay.set(compoundKey, {
+        dateKey,
+        correct: event?.correct === true,
+        durationMs,
+      });
+    } else {
+      existing.correct = existing.correct || event?.correct === true;
+      existing.durationMs += durationMs;
+    }
+  });
+
+  const dayMap = new Map();
+  perQuestionDay.forEach((entry) => {
+    let dayBucket = dayMap.get(entry.dateKey);
+    if (!dayBucket) {
+      dayBucket = {
+        date: entry.dateKey,
+        attempts: 0,
+        correct: 0,
+        incorrect: 0,
+        totalDurationMs: 0,
+        timedAttempts: 0,
+      };
+      dayMap.set(entry.dateKey, dayBucket);
+    }
+    dayBucket.attempts += 1;
+    if (entry.correct) {
+      dayBucket.correct += 1;
+    } else {
+      dayBucket.incorrect += 1;
+    }
+    if (entry.durationMs > 0) {
+      dayBucket.totalDurationMs += entry.durationMs;
+      dayBucket.timedAttempts += 1;
+    }
+  });
+
+  return Array.from(dayMap.values())
+    .sort((left, right) => left.date.localeCompare(right.date))
+    .map((bucket) => ({
+      ...bucket,
+      accuracyRate: bucket.attempts > 0
+        ? Number((bucket.correct / bucket.attempts).toFixed(4))
+        : 0,
+      averageDurationMs: bucket.timedAttempts > 0
+        ? Math.round(bucket.totalDurationMs / bucket.timedAttempts)
+        : 0,
+    }));
+};
+
 const isSubjectInTrack = (subjectSlugOrKeyOrQuestion = "", track = "all", selectedBranches = ["cse"]) => {
   return isItemEligibleForTrack(subjectSlugOrKeyOrQuestion, track, selectedBranches);
 };
@@ -2781,6 +2843,13 @@ const InsightsPage = ({
     const filteredSubtopics = subtopics.filter((st) => isSubjectInTrack(st?.subjectSlug || st?.key || st, selectedTrack, selectedBranches));
     const filteredWrong = wrongQuestions.filter((q) => isSubjectInTrack(q, selectedTrack, selectedBranches));
     const filteredReview = reviewQueue.filter((q) => isSubjectInTrack(q, selectedTrack, selectedBranches));
+    const hasPracticeEvents = Array.isArray(safeInsights.practiceEvents);
+    const filteredPracticeEvents = hasPracticeEvents
+      ? safeInsights.practiceEvents.filter((event) => isSubjectInTrack(event, selectedTrack, selectedBranches))
+      : undefined;
+    const scopedAttemptTimeline = hasPracticeEvents
+      ? buildTrackScopedTimeline(filteredPracticeEvents)
+      : (Array.isArray(safeInsights.attemptTimeline) ? safeInsights.attemptTimeline : []);
     const scopedAttemptedCount = filteredSubjects.reduce((sum, s) => sum + Number(s.attemptedCount || 0), 0);
     const rawAttemptedCount = Number(safeInsights.attemptedQuestionCount || 0);
 
@@ -2801,6 +2870,8 @@ const InsightsPage = ({
       subtopics: filteredSubtopics,
       wrongQuestions: filteredWrong,
       reviewQueue: filteredReview,
+      attemptTimeline: scopedAttemptTimeline,
+      ...(hasPracticeEvents ? { practiceEvents: filteredPracticeEvents } : {}),
       allBranchGaSummary: selectedTrack === "aptitude" ? null : (safeInsights.allBranchGaSummary || null),
       attemptedQuestionCount,
     };

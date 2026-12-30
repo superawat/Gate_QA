@@ -1317,6 +1317,64 @@ describe("InsightsPage", () => {
     expect(screen.queryByText("All-Branch GATE GA")).toBeNull();
     expect(screen.getByText("English")).toBeTruthy();
   });
+
+  test("scopes attemptTimeline in Infographics by selectedTrack when practiceEvents are available", async () => {
+    mocks.loadWeakTopicInsights.mockResolvedValueOnce({
+      attemptedQuestionCount: 3,
+      subjects: [
+        { key: "os", label: "Operating Systems", accuracyRate: 1, attemptedCount: 1, correctAttempts: 1, incorrectAttempts: 0, availableQuestions: 20 },
+        { key: "da:ml", label: "Machine Learning", accuracyRate: 0, attemptedCount: 1, correctAttempts: 0, incorrectAttempts: 1, availableQuestions: 20 },
+        { key: "english", label: "English", accuracyRate: 1, attemptedCount: 1, correctAttempts: 1, incorrectAttempts: 0, availableQuestions: 20 },
+      ],
+      subtopics: [],
+      wrongQuestions: [],
+      reviewQueue: [],
+      attemptTimeline: [
+        { date: "2026-06-01", attempts: 1, correct: 1, incorrect: 0, accuracyRate: 1, averageDurationMs: 20000 },
+        { date: "2026-06-02", attempts: 1, correct: 0, incorrect: 1, accuracyRate: 0, averageDurationMs: 30000 },
+      ],
+      practiceEvents: [
+        {
+          storageKey: "go:100",
+          subjectSlug: "os",
+          subjectLabel: "Operating Systems",
+          dateKey: "2026-06-01",
+          submittedAt: "2026-06-01T10:00:00.000Z",
+          correct: true,
+          durationMs: 20000,
+          source: "practice",
+        },
+        {
+          storageKey: "da:2024:q1",
+          subjectSlug: "da:ml",
+          subjectLabel: "Machine Learning",
+          dateKey: "2026-06-02",
+          submittedAt: "2026-06-02T10:00:00.000Z",
+          correct: false,
+          durationMs: 30000,
+          source: "practice",
+        },
+      ],
+    });
+
+    render(
+      <MemoryRouter initialEntries={["/insights?tab=infographics"]}>
+        <InsightsPage hasResumeRoute={false} onResumePractice={vi.fn()} />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText("Practice Trend")).toBeTruthy();
+
+    // Switching to APTITUDE (which has zero practiceEvents) scopes attemptTimeline to empty
+    fireEvent.click(screen.getByRole("button", { name: /^aptitude$/i }));
+    expect(await screen.findByText(/timed attempt trends will appear/i)).toBeTruthy();
+
+    // Switching to CS restores the chart cleanly (empty message disappears)
+    fireEvent.click(screen.getByRole("button", { name: /^cs$/i }));
+    await waitFor(() => {
+      expect(screen.queryByText(/timed attempt trends will appear/i)).toBeNull();
+    });
+  });
 });
 
 

@@ -7,8 +7,16 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { MockTestProvider, useMockTest, useMockTimer, isValidStoredAttempt } from "./MockTestContext";
 import { MockCatalogService } from "../services/MockCatalogService";
 import { AnswerService } from "../services/AnswerService";
+import { IsroQuestionService } from "../services/IsroQuestionService";
+import { UgcnetQuestionService } from "../services/UgcnetQuestionService";
 import { readMockTestHistory } from "../utils/mockTestHistory";
-import { APTITUDE_PROGRESS_STORAGE_KEY } from "../utils/practiceProgress";
+import {
+  APTITUDE_PROGRESS_STORAGE_KEY,
+  ISRO_PROGRESS_STORAGE_KEY,
+  PRACTICE_PROGRESS_STORAGE_KEY,
+  UGCNET_PROGRESS_STORAGE_KEY,
+} from "../utils/practiceProgress";
+import { mergeMockHistoryIntoProgress } from "../utils/weakTopicAnalyzer";
 
 const aptitudeMock = vi.hoisted(() => ({
   loaded: true,
@@ -2301,5 +2309,127 @@ describe("MockTestContext", () => {
       bonusReason: "unavailable",
       scoreDelta: 2,
     });
+  });
+
+  test("mock submission stamps source=mock, durationMs, routes ISRO/UGCNET progress stores, and avoids double counting on merge", async () => {
+    const csQ = buildQuestion("go:1001", "Operating System", "2024-s1", 2024);
+    const isroQ = {
+      ...buildQuestion("isro:cs:2020:q1", "Operating System", "isro-2020-s1", 2020),
+      track: "isro",
+    };
+    const ugcnetQ = {
+      ...buildQuestion("ugcnet:551100", "Operating System", "ugcnet-2024-p2", 2024),
+      track: "ugcnet",
+    };
+    IsroQuestionService.answersByQuestionUid["isro:cs:2020:q1"] = {
+      answer_uid: "isro:cs:2020:q1",
+      question_uid: "isro:cs:2020:q1",
+      type: "MCQ",
+      answer: "A",
+    };
+    UgcnetQuestionService.answersByQuestionUid["ugcnet:551100"] = {
+      answer_uid: "ugcnet:551100",
+      question_uid: "ugcnet:551100",
+      type: "MCQ",
+      answer: "A",
+    };
+    mockAllQuestions = [csQ, isroQ, ugcnetQ];
+
+    try {
+      MockCatalogService.catalog = MockCatalogService.normalizeCatalog({
+        papers: [],
+        byQuestionUid: {
+          "go:1001": { questionUid: "go:1001", section: "CS", type: "MCQ", marks: 1, negativeMarks: 0.3333333333, yearSetKey: "2024-s1", orderIndex: 1, scorable: true },
+          "isro:cs:2020:q1": { questionUid: "isro:cs:2020:q1", section: "CS", type: "MCQ", marks: 1, negativeMarks: 0.3333333333, yearSetKey: "isro-2020-s1", orderIndex: 2, scorable: true },
+          "ugcnet:551100": { questionUid: "ugcnet:551100", section: "CS", type: "MCQ", marks: 1, negativeMarks: 0, yearSetKey: "ugcnet-2024-p2", orderIndex: 3, scorable: true },
+        },
+        scorableQuestionUids: ["go:1001", "isro:cs:2020:q1", "ugcnet:551100"],
+      });
+      MockCatalogService.loaded = true;
+
+      let latest = null;
+      const Probe = () => {
+        latest = useMockTest();
+        return null;
+      };
+
+      render(
+        <MockTestProvider>
+          <Probe />
+        </MockTestProvider>
+      );
+
+      await waitFor(() => {
+        expect(latest.catalogLoading).toBe(false);
+      });
+
+      act(() => {
+        const started = latest.startTest({
+          csQuestions: [csQ, isroQ, ugcnetQ],
+          meta: { kindId: "custom" },
+        });
+        expect(started).toBe(true);
+      });
+
+      await waitFor(() => {
+        expect(latest.testActive).toBe(true);
+      });
+
+      act(() => {
+        vi.advanceTimersByTime(5000);
+        latest.saveResponse("go:1001", "A");
+        latest.saveResponse("isro:cs:2020:q1", "B");
+        latest.saveResponse("ugcnet:551100", "A");
+        latest.submitTest();
+      });
+
+      await waitFor(() => {
+        expect(latest.testSubmitted).toBe(true);
+      });
+
+      const history = readMockTestHistory();
+      expect(history).toHaveLength(1);
+      const submittedAt = history[0].submittedAt;
+
+      const cseStore = JSON.parse(window.localStorage.getItem(PRACTICE_PROGRESS_STORAGE_KEY) || "{}");
+      const isroStore = JSON.parse(window.localStorage.getItem(ISRO_PROGRESS_STORAGE_KEY) || "{}");
+      const ugcnetStore = JSON.parse(window.localStorage.getItem(UGCNET_PROGRESS_STORAGE_KEY) || "{}");
+
+      expect(cseStore["go:1001"].attempts).toBe(1);
+      expect(cseStore["go:1001"].history[0]).toMatchObject({
+        submittedAt,
+        correct: true,
+        durationMs: 5000,
+        source: "mock",
+      });
+
+      expect(isroStore["isro:cs:2020:q1"].attempts).toBe(1);
+      expect(isroStore["isro:cs:2020:q1"].history[0]).toMatchObject({
+        submittedAt,
+        correct: false,
+        source: "mock",
+      });
+      expect(cseStore["isro:cs:2020:q1"]).toBeUndefined();
+
+      expect(ugcnetStore["ugcnet:551100"].attempts).toBe(1);
+      expect(ugcnetStore["ugcnet:551100"].history[0]).toMatchObject({
+        submittedAt,
+        correct: true,
+        source: "mock",
+      });
+      expect(cseStore["ugcnet:551100"]).toBeUndefined();
+
+      const combinedProgress = { ...cseStore, ...isroStore, ...ugcnetStore };
+      const merged = mergeMockHistoryIntoProgress(combinedProgress, [], window.localStorage);
+      expect(merged.progressRecords["go:1001"].attempts).toBe(1);
+      expect(merged.progressRecords["go:1001"].correctAttempts).toBe(1);
+      expect(merged.progressRecords["go:1001"].history).toHaveLength(1);
+      expect(merged.progressRecords["isro:cs:2020:q1"].attempts).toBe(1);
+      expect(merged.progressRecords["isro:cs:2020:q1"].incorrectAttempts).toBe(1);
+      expect(merged.progressRecords["ugcnet:551100"].attempts).toBe(1);
+    } finally {
+      delete IsroQuestionService.answersByQuestionUid["isro:cs:2020:q1"];
+      delete UgcnetQuestionService.answersByQuestionUid["ugcnet:551100"];
+    }
   });
 });

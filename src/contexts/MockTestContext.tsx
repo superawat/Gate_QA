@@ -26,7 +26,14 @@ import { resolveQuestionType } from "../utils/questionTypeResolution.js";
 import { countStructuredEmbeddedOptions } from "../utils/stripEmbeddedOptions";
 import { appendMockTestHistoryEntry, buildMockAttemptHistoryEntry } from "../utils/mockTestHistory";
 import { reconstructMockAttemptReviewData } from "../utils/mockHistoryReview";
-import { APTITUDE_PROGRESS_STORAGE_KEY, DA_PROGRESS_STORAGE_KEY, PRACTICE_PROGRESS_STORAGE_KEY, recordPracticeAttempt } from "../utils/practiceProgress";
+import {
+  APTITUDE_PROGRESS_STORAGE_KEY,
+  DA_PROGRESS_STORAGE_KEY,
+  ISRO_PROGRESS_STORAGE_KEY,
+  PRACTICE_PROGRESS_STORAGE_KEY,
+  UGCNET_PROGRESS_STORAGE_KEY,
+  recordPracticeAttempt,
+} from "../utils/practiceProgress";
 import { enqueueChange } from "../utils/syncQueue";
 import { readBranchPreferences, BRANCH_PREFERENCE_EVENT } from "../utils/branchPreference";
 import { readAptitudeEnabled, APTITUDE_ENABLED_CHANGE_EVENT } from "../utils/aptitudePreference";
@@ -1898,6 +1905,8 @@ export const MockTestProvider = ({ children }) => {
 
         const isApt = isAptitudeQuestionUid(questionUid);
         const isDa = isDaQuestion(question) || String(questionUid).startsWith("da:");
+        const isIsro = isIsroQuestion(question) || String(questionUid).startsWith("isro:");
+        const isUgcnet = isUgcnetQuestion(question) || String(questionUid).startsWith("ugcnet:");
         const storageKey = isApt
           ? questionUid
           : (AnswerService.getStorageKeyForQuestion(question) || questionUid);
@@ -1906,12 +1915,26 @@ export const MockTestProvider = ({ children }) => {
           return;
         }
 
+        const targetProgressKey = isApt
+          ? APTITUDE_PROGRESS_STORAGE_KEY
+          : isDa
+            ? DA_PROGRESS_STORAGE_KEY
+            : isIsro
+              ? ISRO_PROGRESS_STORAGE_KEY
+              : isUgcnet
+                ? UGCNET_PROGRESS_STORAGE_KEY
+                : PRACTICE_PROGRESS_STORAGE_KEY;
+        const timeSpentSeconds = normalizeMockTimeSpentSeconds(liveQuestionTimeSpent?.[questionUid]);
+
         recordPracticeAttempt({
           storageKey,
           correct: questionResult.correct === true,
           type: liveMeta[questionUid]?.type || question?.answerMeta?.type || question?.type || "",
           input: liveResponses[questionUid] ?? null,
-          progressStorageKey: isApt ? APTITUDE_PROGRESS_STORAGE_KEY : (isDa ? DA_PROGRESS_STORAGE_KEY : PRACTICE_PROGRESS_STORAGE_KEY),
+          submittedAt: submittedAtIso,
+          durationMs: timeSpentSeconds * 1000,
+          source: "mock",
+          progressStorageKey: targetProgressKey,
         });
       } catch (practiceAttemptErr) {
         console.warn("[MockTest] recordPracticeAttempt warning:", practiceAttemptErr);

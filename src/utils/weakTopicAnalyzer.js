@@ -1,11 +1,13 @@
 import { AnswerService } from "../services/AnswerService";
 import { QuestionService } from "../services/QuestionService";
 import { AptitudeQuestionService } from "../services/AptitudeQuestionService";
+import { BranchQuestionService } from "../services/BranchQuestionService";
 import { DaQuestionService } from "../services/DaQuestionService";
 import { IsroQuestionService } from "../services/IsroQuestionService";
 import { UgcnetQuestionService } from "../services/UgcnetQuestionService";
 import { GaOverlayService } from "../services/GaOverlayService";
 import { readAllGateGaEnabled } from "./allGateGaPreference";
+import { readBranchPreferences } from "./branchPreference";
 import { collectQuestionAliasUids } from "./gaProgressAlias";
 import { isAptitudeQuestion, isBranchGaQuestion } from "./examTrack";
 import {
@@ -24,6 +26,7 @@ export const STREAK_FREEZE_INTERVAL_DAYS = 3;
 export const MAX_STREAK_FREEZE_RESERVE = 1;
 export const STREAK_FREEZE_COOLDOWN_DAYS = 7;
 const HARD_QUESTION_XP_BONUS = 20;
+const MOCK_DEDUP_WINDOW_MS = 10_000;
 const NON_ATTEMPT_STATUSES = new Set([
   "watched",
   "watching",
@@ -391,6 +394,38 @@ const normalizeAttemptHistory = (entry = {}, normalizedEntry = {}) => {
   });
 
   return Array.from(dailyGroups.values());
+};
+
+const normalizeRawAttemptEvents = (entry = {}, normalizedEntry = {}) => {
+  const rawHistory = Array.isArray(entry.history)
+    ? entry.history
+      .map((item) => ({
+        submittedAt: String(item?.submittedAt || "").trim(),
+        correct: item?.correct === true,
+        durationMs: Math.max(0, Math.round(parseNumber(item?.durationMs, 0))),
+        type: String(item?.type || entry.type || "").trim(),
+        source: item?.source === "mock" ? "mock" : "practice",
+      }))
+      .filter((item) => item.submittedAt)
+    : [];
+
+  if (rawHistory.length > 0) {
+    return rawHistory.sort((left, right) => (
+      String(left.submittedAt).localeCompare(String(right.submittedAt))
+    ));
+  }
+
+  if (normalizedEntry.lastSubmittedAt) {
+    return [{
+      submittedAt: normalizedEntry.lastSubmittedAt,
+      correct: normalizedEntry.lastCorrect,
+      durationMs: normalizedEntry.lastDurationMs || 0,
+      type: String(entry.type || "").trim(),
+      source: entry.source === "mock" ? "mock" : "practice",
+    }];
+  }
+
+  return [];
 };
 
 const getDistinctProgressDateKey = (entry = {}, normalizedEntry = {}) => {
@@ -1029,6 +1064,7 @@ export const buildWeakTopicInsights = ({
   });
 
   const wrongQuestions = [];
+  const practiceEvents = [];
   const distinctProgressDateSet = new Set();
   const attemptedQuestionKeySet = new Set();
 
@@ -1089,15 +1125,25 @@ export const buildWeakTopicInsights = ({
       const daQ = !cseQ && !isroQ && !ugcnetQ && !aptQ && typeof DaQuestionService?.questionsByUid?.get === "function"
         ? DaQuestionService.questionsByUid.get(trimmedKey)
         : null;
-        const fallbackQ = cseQ || isroQ || ugcnetQ || aptQ || daQ;
+      const branchQ = !cseQ && !isroQ && !ugcnetQ && !aptQ && !daQ && typeof BranchQuestionService?.getQuestionByUid === "function"
+        ? BranchQuestionService.getQuestionByUid(trimmedKey)
+        : null;
+      const fallbackQ = cseQ || isroQ || ugcnetQ || aptQ || daQ || branchQ;
       if (fallbackQ) {
+        const preserveDirectSubject = Boolean(daQ || aptQ || branchQ);
         const rawSubject = fallbackQ.subjectSlug || fallbackQ.subject || "";
-        const subjectSlug = (typeof QuestionService?.normalizeSubjectSlug === "function"
+        const cseNormalizedSlug = !preserveDirectSubject && typeof QuestionService?.normalizeSubjectSlug === "function"
           ? QuestionService.normalizeSubjectSlug(rawSubject)
-          : null) || String(fallbackQ.subjectSlug || "").trim() || "unknown";
+          : null;
+        const subjectSlug = cseNormalizedSlug || String(fallbackQ.subjectSlug || "").trim() || "unknown";
+        const cseLabel = typeof QuestionService?.getSubjectLabelBySlug === "function"
+          ? QuestionService.getSubjectLabelBySlug(subjectSlug)
+          : "";
+        const resolvedCseLabel = cseLabel && cseLabel !== "Unknown" ? cseLabel : "";
         const subjectLabel = String(
-          (typeof QuestionService?.getSubjectLabelBySlug === "function" ? QuestionService.getSubjectLabelBySlug(subjectSlug) : "")
-          || fallbackQ.subjectLabel
+          preserveDirectSubject
+            ? (fallbackQ.subjectLabel || resolvedCseLabel || fallbackQ.subject || "")
+            : (resolvedCseLabel || fallbackQ.subjectLabel || fallbackQ.subject || "")
         ).trim() || "Unknown";
         const subtopics = Array.isArray(fallbackQ.subtopics) ? fallbackQ.subtopics : [];
         const year = fallbackQ.exam?.year || fallbackQ.year || null;
@@ -1120,6 +1166,26 @@ export const buildWeakTopicInsights = ({
     const resolvedSubjectLabel = meta?.subjectLabel || "General";
     const resolvedSubtopics = meta?.subtopics || [];
     const resolvedTitle = meta?.title || String(entry.title || "").trim() || null;
+
+    normalizeRawAttemptEvents(entry, normalizedEntry).forEach((attemptEvent) => {
+      const dateKey = toDateKey(attemptEvent.submittedAt);
+      if (!dateKey) {
+        return;
+      }
+      practiceEvents.push({
+        storageKey: trimmedKey,
+        title: resolvedTitle,
+        subjectSlug: resolvedSubjectSlug,
+        subjectLabel: resolvedSubjectLabel,
+        subtopics: (Array.isArray(resolvedSubtopics) ? resolvedSubtopics : []).slice(0, 3),
+        type: attemptEvent.type || String(entry.type || "").trim() || null,
+        submittedAt: attemptEvent.submittedAt,
+        dateKey,
+        correct: attemptEvent.correct === true,
+        durationMs: attemptEvent.durationMs,
+        source: attemptEvent.source,
+      });
+    });
 
     const difficultyMeta = {
       difficultyScore: normalizedEntry.difficultyScore,
@@ -1300,6 +1366,7 @@ export const buildWeakTopicInsights = ({
     wrongQuestions,
     reviewQueue,
     attemptTimeline,
+    practiceEvents,
     streakActivityDates,
     studyActivity: buildStudyActivity(attemptTimeline, now, {
       streakDateKeys: streakActivityDates,
@@ -1423,7 +1490,14 @@ export const mergeMockHistoryIntoProgress = (progressRecords, solvedQuestionIds,
           history: []
         };
       } else {
-        mergedProgress[storageKey] = { ...mergedProgress[storageKey] };
+        mergedProgress[storageKey] = {
+          ...mergedProgress[storageKey],
+          history: Array.isArray(mergedProgress[storageKey].history)
+            ? mergedProgress[storageKey].history.map((item) => (
+              item && typeof item === "object" ? { ...item } : item
+            ))
+            : [],
+        };
       }
 
       const entry = mergedProgress[storageKey];
@@ -1444,6 +1518,62 @@ export const mergeMockHistoryIntoProgress = (progressRecords, solvedQuestionIds,
           existingTotalDurationMs > 0 || parseNumber(entry.lastDurationMs, 0) > 0 ? 1 : 0
         ))
       );
+
+      const sessionMs = Date.parse(submittedAt);
+      const matchedHistoryIndex = Array.isArray(entry.history)
+        ? entry.history.findIndex((histItem) => {
+          if (!histItem || typeof histItem !== "object" || !histItem.submittedAt) return false;
+          if (Boolean(histItem.correct) !== Boolean(isCorrect)) return false;
+          const histMs = Date.parse(histItem.submittedAt);
+          const withinWindow = Number.isFinite(sessionMs) && Number.isFinite(histMs)
+            ? Math.abs(histMs - sessionMs) <= MOCK_DEDUP_WINDOW_MS
+            : histItem.submittedAt === submittedAt;
+          if (!withinWindow) return false;
+          if (histItem.source === "mock") return true;
+          return !histItem.source && Number(histItem.durationMs || 0) === 0;
+        })
+        : -1;
+
+      const lastSubmittedMs = Date.parse(entry.lastSubmittedAt || "");
+      const matchesEmptyHistoryMock = matchedHistoryIndex === -1
+        && (!Array.isArray(entry.history) || entry.history.length === 0)
+        && existingAttempts >= 1
+        && Boolean(entry.correct) === Boolean(isCorrect)
+        && existingTotalDurationMs === 0
+        && Number.isFinite(sessionMs)
+        && Number.isFinite(lastSubmittedMs)
+        && Math.abs(lastSubmittedMs - sessionMs) <= MOCK_DEDUP_WINDOW_MS;
+
+      if (matchedHistoryIndex !== -1) {
+        const targetHist = entry.history[matchedHistoryIndex];
+        const prevDur = Math.max(0, Math.round(parseNumber(targetHist.durationMs, 0)));
+        targetHist.source = "mock";
+        if (prevDur === 0 && durationMs > 0) {
+          targetHist.durationMs = durationMs;
+          entry.totalDurationMs = existingTotalDurationMs + durationMs;
+          entry.timedAttemptCount = existingTimedAttemptCount + 1;
+          const lastMs = Date.parse(entry.lastSubmittedAt || "");
+          if (!entry.lastSubmittedAt || (Number.isFinite(lastMs) && Number.isFinite(sessionMs) && Math.abs(lastMs - sessionMs) <= MOCK_DEDUP_WINDOW_MS)) {
+            entry.lastDurationMs = durationMs;
+          }
+        }
+        return;
+      }
+
+      if (matchesEmptyHistoryMock) {
+        if (durationMs > 0) {
+          entry.totalDurationMs = existingTotalDurationMs + durationMs;
+          entry.timedAttemptCount = existingTimedAttemptCount + 1;
+          entry.lastDurationMs = durationMs;
+        }
+        entry.history = [{
+          submittedAt,
+          correct: isCorrect,
+          durationMs,
+          source: "mock",
+        }];
+        return;
+      }
 
       entry.attempts = existingAttempts + 1;
       if (isCorrect) {
@@ -1559,13 +1689,17 @@ export const loadWeakTopicInsights = async ({
   const todayKey = toDateKey(now);
   const rawMockHistory = storage?.getItem?.("gateqa_mock_history_v1") || "";
   const mockHistoryStamp = rawMockHistory.length;
+  const totalProgressAttempts = Object.values(rawProgressRecords).reduce(
+    (sum, entry) => sum + Math.max(0, Math.round(parseNumber(entry?.attempts, 0))),
+    0
+  );
   const inputQuestionsCount = Array.isArray(passedQuestions || providedQuestions)
     ? (passedQuestions || providedQuestions).length
     : 0;
   const loadedOverlayCount = typeof GaOverlayService?.isLoaded === "function" && GaOverlayService.isLoaded()
     ? GaOverlayService.questions.length
     : 0;
-  const cacheKey = `${Object.keys(rawProgressRecords).length}_${rawSolvedQuestionIds.length}_${mockHistoryStamp}_${inputQuestionsCount}_${allGateGaEnabled ? 1 : 0}_${loadedOverlayCount}_${todayKey}`;
+  const cacheKey = `${Object.keys(rawProgressRecords).length}_${totalProgressAttempts}_${rawSolvedQuestionIds.length}_${mockHistoryStamp}_${inputQuestionsCount}_${allGateGaEnabled ? 1 : 0}_${loadedOverlayCount}_${todayKey}`;
 
   if (cachedInsights && cachedInsightsKey === cacheKey) {
     return cachedInsights;
@@ -1753,6 +1887,48 @@ export const loadWeakTopicInsights = async ({
     }
   }
 
+  // 7b. Enrich with enrolled branch questions (EC/EE/ME/CE) if missing from provided list
+  const enrolledBranches = (() => {
+    try {
+      const prefs = readBranchPreferences();
+      return Array.isArray(prefs?.selectedBranches) ? prefs.selectedBranches : [];
+    } catch {
+      return [];
+    }
+  })();
+  const branchTracksToInclude = ["ec", "ee", "me", "ce"].filter((branchId) => {
+    if (enrolledBranches.includes(branchId) || options?.track === branchId) {
+      return true;
+    }
+    const prefixRe = new RegExp(`^(?:pp:)?${branchId}:`, "i");
+    return Object.keys(rawProgressRecords || {}).some((uid) => prefixRe.test(String(uid || "").trim()))
+      || (Array.isArray(rawSolvedQuestionIds) && rawSolvedQuestionIds.some((uid) => prefixRe.test(String(uid || "").trim())));
+  });
+
+  for (const branchId of branchTracksToInclude) {
+    const appendBranch = (branchQuestions) => {
+      if (!Array.isArray(branchQuestions)) return;
+      for (const q of branchQuestions) {
+        const uid = String(q?.question_uid || q?.uid || "");
+        if (uid && !seenUids.has(uid)) {
+          seenUids.add(uid);
+          questions.push(q);
+        }
+      }
+    };
+
+    if (typeof BranchQuestionService?.isLoaded === "function" && BranchQuestionService.isLoaded(branchId)) {
+      appendBranch(BranchQuestionService.getQuestions(branchId));
+    } else if (typeof BranchQuestionService?.init === "function" && enrolledBranches.includes(branchId)) {
+      try {
+        const loadedBranch = await BranchQuestionService.init(branchId);
+        appendBranch(loadedBranch);
+      } catch (branchErr) {
+        console.warn(`[WeakTopicAnalyzer] ${branchId.toUpperCase()} init warning:`, branchErr?.message);
+      }
+    }
+  }
+
   let gaOverlayQuestions = Array.isArray(options?.gaOverlayQuestions) ? options.gaOverlayQuestions : null;
   if (!gaOverlayQuestions && (allGateGaEnabled || hasCrossBranchGaActivity || Boolean(options?.includeGaOverlay))) {
     if (typeof GaOverlayService?.isLoaded === "function" && GaOverlayService.isLoaded() && Array.isArray(GaOverlayService.questions)) {
@@ -1836,7 +2012,9 @@ export const loadStudyActivityFast = ({
   const gateProgress = parseJson(storage.getItem(PROGRESS_STORAGE_KEY), {});
   const aptProgress = parseJson(storage.getItem("gateqa_apt_progress_v1"), {});
   const daProgress = parseJson(storage.getItem("gateqa_da_progress_v1"), {});
-  const rawProgressRecords = { ...gateProgress, ...aptProgress, ...daProgress };
+  const isroProgress = parseJson(storage.getItem("gateqa_isro_progress_v1"), {});
+  const ugcnetProgress = parseJson(storage.getItem("gateqa_ugcnet_progress_v1"), {});
+  const rawProgressRecords = { ...gateProgress, ...aptProgress, ...daProgress, ...isroProgress, ...ugcnetProgress };
 
   const { progressRecords } = mergeMockHistoryIntoProgress(rawProgressRecords, [], storage);
 

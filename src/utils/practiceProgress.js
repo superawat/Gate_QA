@@ -200,6 +200,7 @@ export const buildUpdatedProgressEntry = (currentEntry = {}, {
   input = null,
   submittedAt = new Date().toISOString(),
   durationMs = 0,
+  source = "",
 } = {}) => {
   const safeDurationMs = normalizeAttemptDurationMs(durationMs);
   const attempts = Math.max(0, Math.round(parseNumber(currentEntry.attempts, 0))) + 1;
@@ -216,11 +217,13 @@ export const buildUpdatedProgressEntry = (currentEntry = {}, {
     lastCorrect: correct,
   });
   const previousHistory = Array.isArray(currentEntry.history) ? currentEntry.history : [];
+  const cleanSource = String(source || "").trim();
   const historyEntry = {
     submittedAt,
     correct: Boolean(correct),
     durationMs: safeDurationMs,
     type: String(type || "").trim(),
+    ...(cleanSource ? { source: cleanSource } : {}),
   };
   const history = [...previousHistory, historyEntry]
     .filter((entry) => entry && entry.submittedAt)
@@ -289,6 +292,7 @@ export const recordPracticeAttempt = ({
   input = null,
   submittedAt = new Date().toISOString(),
   durationMs = 0,
+  source = "",
   storage = typeof window !== "undefined" ? window.localStorage : null,
   progressStorageKey = PRACTICE_PROGRESS_STORAGE_KEY,
 } = {}) => {
@@ -322,6 +326,7 @@ export const recordPracticeAttempt = ({
     input,
     submittedAt,
     durationMs,
+    source,
   });
   progress[key] = nextEntry;
   writePracticeProgress(progress, storage, progressStorageKey);

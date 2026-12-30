@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 
 import { buildWeakTopicInsights, loadStudyActivityFast, mergeMockHistoryIntoProgress } from "./weakTopicAnalyzer";
+import { BranchQuestionService } from "../services/BranchQuestionService";
+import { QuestionService } from "../services/QuestionService";
 
 describe("buildWeakTopicInsights", () => {
   test("builds subject and subtopic accuracy summaries from local progress", () => {
@@ -938,5 +940,147 @@ describe("buildWeakTopicInsights", () => {
       incorrectAttempts: 1,
     });
     expect(insights.allBranchGaSummary.branchesCovered).toEqual(["cse", "da", "ec", "ee"]);
+  });
+
+  test("deduplicates legacy and source-tagged mock entries in mergeMockHistoryIntoProgress and emits practiceEvents", () => {
+    const storage = {
+      getItem: (key) => {
+        if (key !== "gateqa_mock_history_v1") {
+          return null;
+        }
+        return JSON.stringify([
+          {
+            id: "mock-legacy",
+            submittedAt: "2026-06-01T10:00:00.000Z",
+            correctQuestions: [{ questionUid: "go:701", timeSpentSeconds: 40 }],
+            incorrectQuestions: [{ questionUid: "go:702", timeSpentSeconds: 25 }],
+          },
+          {
+            id: "mock-tagged",
+            submittedAt: "2026-06-02T10:00:00.000Z",
+            correctQuestions: [{ questionUid: "go:701", timeSpentSeconds: 30 }],
+            incorrectQuestions: [],
+          },
+        ]);
+      },
+    };
+
+    const merged = mergeMockHistoryIntoProgress({
+      // Legacy record: recordPracticeAttempt ran 12ms after mock_history.submittedAt with durationMs=0 and no source
+      "go:701": {
+        attempts: 2,
+        correctAttempts: 2,
+        incorrectAttempts: 0,
+        correct: true,
+        status: "correct",
+        lastSubmittedAt: "2026-06-02T10:00:00.000Z",
+        totalDurationMs: 30000,
+        timedAttemptCount: 1,
+        history: [
+          { submittedAt: "2026-06-01T10:00:00.012Z", correct: true, durationMs: 0 },
+          { submittedAt: "2026-06-02T10:00:00.000Z", correct: true, durationMs: 30000, source: "mock" },
+        ],
+      },
+      // Solo attempt on June 1 + legacy mock sibling on June 1
+      "go:702": {
+        attempts: 2,
+        correctAttempts: 1,
+        incorrectAttempts: 1,
+        correct: false,
+        status: "incorrect",
+        lastSubmittedAt: "2026-06-01T10:00:00.015Z",
+        totalDurationMs: 15000,
+        timedAttemptCount: 1,
+        history: [
+          { submittedAt: "2026-06-01T08:00:00.000Z", correct: true, durationMs: 15000 },
+          { submittedAt: "2026-06-01T10:00:00.015Z", correct: false, durationMs: 0 },
+        ],
+      },
+    }, ["go:701"], storage);
+
+    expect(merged.progressRecords["go:701"].attempts).toBe(2);
+    expect(merged.progressRecords["go:701"].correctAttempts).toBe(2);
+    expect(merged.progressRecords["go:701"].totalDurationMs).toBe(70000);
+    expect(merged.progressRecords["go:701"].history).toHaveLength(2);
+    expect(merged.progressRecords["go:701"].history[0]).toMatchObject({
+      source: "mock",
+      durationMs: 40000,
+    });
+
+    expect(merged.progressRecords["go:702"].attempts).toBe(2);
+    expect(merged.progressRecords["go:702"].correctAttempts).toBe(1);
+    expect(merged.progressRecords["go:702"].incorrectAttempts).toBe(1);
+    expect(merged.progressRecords["go:702"].history).toHaveLength(2);
+    expect(merged.progressRecords["go:702"].history[1]).toMatchObject({
+      source: "mock",
+      durationMs: 25000,
+    });
+
+    const insights = buildWeakTopicInsights({
+      questions: [
+        { question_uid: "go:701", subjectSlug: "os", subjectLabel: "Operating Systems", type: "MCQ" },
+        { question_uid: "go:702", subjectSlug: "os", subjectLabel: "Operating Systems", type: "MCQ" },
+      ],
+      progressRecords: merged.progressRecords,
+      solvedQuestionIds: merged.solvedQuestionIds,
+      now: new Date("2026-06-03T12:00:00.000Z"),
+    });
+
+    expect(insights.practiceEvents).toHaveLength(4);
+    expect(insights.practiceEvents.filter((ev) => ev.source === "mock")).toHaveLength(3);
+    expect(insights.practiceEvents.filter((ev) => ev.source === "practice")).toHaveLength(1);
+  });
+
+  test("resolves BranchQuestionService metadata fallback without overwriting labels with Unknown", () => {
+    const originalBranchLookup = BranchQuestionService.getQuestionByUid;
+    const originalCseLookup = QuestionService.getQuestionByUid;
+    const originalCseLabel = QuestionService.getSubjectLabelBySlug;
+
+    BranchQuestionService.getQuestionByUid = (uid) => (
+      uid === "ec:2024:q5"
+        ? {
+            question_uid: "ec:2024:q5",
+            title: "GATE EC 2024 | Question: 5",
+            subjectSlug: "ec-network-theory",
+            subjectLabel: "Network Theory",
+            subtopics: [{ slug: "two-port-networks", label: "Two-Port Networks" }],
+            year: 2024,
+          }
+        : null
+    );
+    QuestionService.getQuestionByUid = () => null;
+    QuestionService.getSubjectLabelBySlug = () => "Unknown";
+
+    try {
+      const insights = buildWeakTopicInsights({
+        questions: [],
+        progressRecords: {
+          "ec:2024:q5": {
+            attempts: 1,
+            correctAttempts: 1,
+            incorrectAttempts: 0,
+            correct: true,
+            lastSubmittedAt: "2026-07-01T09:30:00.000Z",
+          },
+        },
+        solvedQuestionIds: ["ec:2024:q5"],
+      });
+
+      expect(insights.subjects).toHaveLength(1);
+      expect(insights.subjects[0]).toMatchObject({
+        key: "ec-network-theory",
+        label: "Network Theory",
+        attemptedCount: 1,
+      });
+      expect(insights.practiceEvents[0]).toMatchObject({
+        storageKey: "ec:2024:q5",
+        subjectSlug: "ec-network-theory",
+        subjectLabel: "Network Theory",
+      });
+    } finally {
+      BranchQuestionService.getQuestionByUid = originalBranchLookup;
+      QuestionService.getQuestionByUid = originalCseLookup;
+      QuestionService.getSubjectLabelBySlug = originalCseLabel;
+    }
   });
 });
