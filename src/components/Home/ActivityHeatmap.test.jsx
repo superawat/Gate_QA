@@ -167,6 +167,14 @@ describe("ActivityHeatmap", () => {
 
     const activeCell = container.querySelector(".home-activity-intensity--2");
     expect(activeCell).toBeTruthy();
+    expect(activeCell.tagName).toBe("BUTTON");
+
+    // Empty (zero-attempt) cells stay non-interactive role="img" divs so mobile target-size audits stay clean
+    const emptyCell = container.querySelector(".home-activity-grid .home-activity-intensity--0");
+    expect(emptyCell).toBeTruthy();
+    expect(emptyCell.tagName).toBe("DIV");
+    expect(emptyCell.getAttribute("role")).toBe("img");
+
     fireEvent.click(activeCell);
     expect(screen.getByTestId("location").textContent).toBe("/insights?tab=practice-log&period=day&date=2026-08-16");
   });

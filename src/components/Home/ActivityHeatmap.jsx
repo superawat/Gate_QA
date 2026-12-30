@@ -23,9 +23,9 @@ const getMonthShortName = (monthIndex) => (
   ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][monthIndex]
 );
 
-const HeatmapDayLink = ({ dateKey, className, title, ariaLabel, inRouter }) => {
+const HeatmapDayLink = ({ dateKey, className, title, ariaLabel, inRouter, isInteractive }) => {
   const navigate = inRouter ? useNavigate() : null;
-  if (!inRouter || !navigate) {
+  if (!inRouter || !navigate || !isInteractive) {
     return (
       <div
         role="img"
@@ -213,6 +213,7 @@ export const ActivityHeatmap = ({
                       title={cellTitle}
                       ariaLabel={cellAria}
                       inRouter={inRouter}
+                      isInteractive={day.attempts > 0}
                     />
                   );
                 })}
