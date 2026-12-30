@@ -292,6 +292,121 @@ const formatSectionRequirement = (gaCount, csCount, questionCount = null) => {
 const APTITUDE_SUBJECT_SLUGS = new Set(["english", "quant", "mathematics", "reasoning", "general-aptitude", "ga"]);
 const SPECIAL_APTITUDE_SLUGS = new Set(["english", "quant", "reasoning"]);
 const LEGACY_SUBJECT_SLUG = "legacy-other";
+const VALID_MOCK_SOLVED_FILTERS = new Set([
+    "unsolved",
+    "all",
+    "solved_only",
+    "incorrect_only",
+    "bookmarked_only",
+]);
+
+const parseCustomMockPresetFromSearch = (search = "", selectedBranches = ["cse"]) => {
+    const params = new URLSearchParams(String(search || ""));
+    const rawStage = String(params.get("stage") || "").trim().toLowerCase();
+    const rawMode = String(params.get("mode") || "").trim().toLowerCase();
+    const rawSubjects = String(params.get("subjects") || "").trim();
+    const rawSubtopics = String(params.get("subtopics") || "").trim();
+    const rawSolvedFilter = String(params.get("solvedFilter") || "").trim().toLowerCase();
+    const rawCount = String(params.get("count") || "").trim();
+    const rawGa = String(params.get("ga") || "").trim();
+    const rawHistoryId = String(params.get("historyId") || "").trim();
+
+    if (rawStage === "exam" || rawStage === "review" || rawHistoryId) {
+        return null;
+    }
+
+    const hasPreset = rawMode === "custom"
+        || Boolean(rawSubjects)
+        || Boolean(rawSubtopics)
+        || Boolean(rawSolvedFilter)
+        || Boolean(rawCount);
+
+    if (!hasPreset) {
+        return null;
+    }
+
+    const parsedSubjects = rawSubjects
+        ? Array.from(new Set(
+            rawSubjects
+                .split(",")
+                .map((s) => normalizeMockSubjectKey(s))
+                .filter(Boolean)
+        ))
+        : [];
+
+    const hasGaSlug = parsedSubjects.some(
+        (s) => s === "ga" || s === "general-aptitude" || s === "da:general-aptitude"
+    );
+    const hasSpecialAptitudeSlug = parsedSubjects.some((s) => SPECIAL_APTITUDE_SLUGS.has(s));
+
+    let includeGeneralAptitude = parsedSubjects.length === 0 ? true : (hasGaSlug || hasSpecialAptitudeSlug);
+    if (rawGa === "1") includeGeneralAptitude = true;
+    else if (rawGa === "0") includeGeneralAptitude = false;
+
+    const includeSpecialAptitude = hasSpecialAptitudeSlug;
+
+    const safeSelectedBranches = Array.isArray(selectedBranches) && selectedBranches.length > 0
+        ? selectedBranches
+        : ["cse"];
+    const requestedTracks = new Set();
+    parsedSubjects.forEach((slug) => {
+        if (APTITUDE_SUBJECT_SLUGS.has(slug) || slug === "ga" || slug === "general-aptitude") {
+            return;
+        }
+        const slugTrack = getTrackForSubjectSlug(slug);
+        const normalizedTrack = slugTrack === "cs" ? "cse" : slugTrack;
+        if (normalizedTrack && safeSelectedBranches.includes(normalizedTrack)) {
+            requestedTracks.add(normalizedTrack);
+        }
+    });
+    const hasOnlyAptitudeSubjects = parsedSubjects.length > 0 && parsedSubjects.every(
+        (slug) => APTITUDE_SUBJECT_SLUGS.has(slug) || slug === "ga" || slug === "general-aptitude" || slug === "da:general-aptitude"
+    );
+    const enabledTracks = hasOnlyAptitudeSubjects
+        ? []
+        : (requestedTracks.size > 0
+            ? Array.from(requestedTracks)
+            : [...safeSelectedBranches]);
+
+    const selectedSubjects = parsedSubjects.length > 0
+        ? (includeGeneralAptitude && rawGa === "1" && !hasGaSlug && !hasSpecialAptitudeSlug
+            ? [...parsedSubjects, "ga"]
+            : parsedSubjects)
+        : ["ga"];
+
+    const parsedSubtopics = rawSubtopics
+        ? Array.from(new Set(rawSubtopics.split(",").map((s) => s.trim()).filter(Boolean)))
+        : [];
+    const scopedSubtopics = parsedSubtopics.map((st) => {
+        if (st.includes("::")) return st;
+        if (parsedSubjects.length === 1 && !APTITUDE_SUBJECT_SLUGS.has(parsedSubjects[0])) {
+            return `${parsedSubjects[0]}::${st}`;
+        }
+        return st;
+    });
+
+    const solvedFilter = VALID_MOCK_SOLVED_FILTERS.has(rawSolvedFilter) ? rawSolvedFilter : "unsolved";
+    const parsedCount = Number.parseInt(rawCount, 10);
+    const customCount = Number.isFinite(parsedCount) && parsedCount >= 1 && parsedCount <= 65
+        ? parsedCount
+        : 25;
+
+    const firstExpandableSubject = selectedSubjects.find((s) => s !== "ga" && s !== "general-aptitude") || null;
+
+    return {
+        searchKey: String(search || ""),
+        kindId: "custom",
+        enabledTracks,
+        includeGeneralAptitude,
+        includeSpecialAptitude,
+        selectedSubjects,
+        selectedSubtopics: scopedSubtopics,
+        expandedSubjectSlug: firstExpandableSubject,
+        solvedFilter,
+        customCount,
+        requiresAptitudeLoad: includeSpecialAptitude,
+    };
+};
 
 const resolveMockQuestionYear = (question = {}, questionMeta = null) => {
     const candidates = [question?.exam?.year, question?.year, questionMeta?.year];
@@ -636,10 +751,19 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
         if (typeof window === "undefined") return true;
         return window.innerWidth >= 1024;
     });
+    const initialPreset = useMemo(() => {
+        if (resolvedHistoryId && initialStage === "review") return null;
+        if (testSubmitted || hasActiveAttemptInStorage() || (initialStage === "exam" && testActive)) return null;
+        return parseCustomMockPresetFromSearch(location?.search || "", readBranchPreferences().selectedBranches);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+    const appliedPresetSearchRef = useRef(initialPreset ? initialPreset.searchKey : "");
+
     const [step, setStep] = useState(() => {
         if (resolvedHistoryId && initialStage === "review") return "review";
         if (testSubmitted) return "result";
-        return hasActiveAttemptInStorage() || (initialStage === "exam" && testActive) ? "exam" : "portal";
+        if (hasActiveAttemptInStorage() || (initialStage === "exam" && testActive)) return "exam";
+        return initialPreset ? "setup" : "portal";
     });
     const [historyReviewLoading, setHistoryReviewLoading] = useState(() => Boolean(resolvedHistoryId && initialStage === "review"));
     const [historyReviewError, setHistoryReviewError] = useState("");
@@ -647,7 +771,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
     const [progressRevision, setProgressRevision] = useState(0);
     const [historyCount, setHistoryCount] = useState(() => readMockTestHistory().length);
     const loadedHistoryReviewIdRef = useRef("");
-    const [selectedKindId, setSelectedKindId] = useState(DEFAULT_MOCK_KIND_ID);
+    const [selectedKindId, setSelectedKindId] = useState(() => (initialPreset ? "custom" : DEFAULT_MOCK_KIND_ID));
     const [branchPreferences, setBranchPreferences] = useState(() => readBranchPreferences());
 
     useEffect(() => {
@@ -696,15 +820,71 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
     const calculatorButtonRef = useRef(null);
     const exitInProgressRef = useRef(false);
     const [isStartingExam, setIsStartingExam] = useState(false);
-    const [setupState, setSetupState] = useState(() => buildDefaultSetupState(2000, 2025, "", "", readBranchPreferences().selectedBranches));
+    const [setupState, setSetupState] = useState(() => {
+        const defaults = buildDefaultSetupState(2000, 2025, "", "", readBranchPreferences().selectedBranches);
+        if (!initialPreset) return defaults;
+        return {
+            ...defaults,
+            enabledTracks: initialPreset.enabledTracks,
+            includeGeneralAptitude: initialPreset.includeGeneralAptitude,
+            includeSpecialAptitude: initialPreset.includeSpecialAptitude,
+            selectedSubjects: initialPreset.selectedSubjects,
+            selectedSubtopics: initialPreset.selectedSubtopics,
+            expandedSubjectSlug: initialPreset.expandedSubjectSlug,
+            solvedFilter: initialPreset.solvedFilter,
+            customCount: initialPreset.customCount,
+        };
+    });
     const setupStateRef = useRef(setupState);
     setupStateRef.current = setupState;
+
+    // Load special aptitude pool if initial URL preset requested English / Quant / Reasoning
+    useEffect(() => {
+        if (initialPreset?.requiresAptitudeLoad && typeof loadAptitudeQuestions === "function") {
+            void loadAptitudeQuestions();
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    // Apply custom preset when navigating to a new /mock?stage=setup&mode=custom&... URL while mounted
+    useEffect(() => {
+        if (resolvedHistoryId || testActive || testSubmitted || hasActiveAttemptInStorage()) {
+            return;
+        }
+        const currentSearch = String(location?.search || "");
+        if (!currentSearch || currentSearch === appliedPresetSearchRef.current) {
+            return;
+        }
+        const nextPreset = parseCustomMockPresetFromSearch(currentSearch, selectedBranches);
+        if (!nextPreset) {
+            return;
+        }
+        appliedPresetSearchRef.current = currentSearch;
+        setSelectedKindId("custom");
+        setStep("setup");
+        setSetupState((prev) => ({
+            ...prev,
+            enabledTracks: nextPreset.enabledTracks,
+            includeGeneralAptitude: nextPreset.includeGeneralAptitude,
+            includeSpecialAptitude: nextPreset.includeSpecialAptitude,
+            selectedSubjects: nextPreset.selectedSubjects,
+            selectedSubtopics: nextPreset.selectedSubtopics,
+            expandedSubjectSlug: nextPreset.expandedSubjectSlug,
+            solvedFilter: nextPreset.solvedFilter,
+            customCount: nextPreset.customCount,
+        }));
+        if (nextPreset.requiresAptitudeLoad && typeof loadAptitudeQuestions === "function") {
+            void loadAptitudeQuestions();
+        }
+    }, [loadAptitudeQuestions, location?.search, resolvedHistoryId, selectedBranches, testActive, testSubmitted]);
 
     useEffect(() => {
         setSetupState((prev) => {
             const currentEnabled = Array.isArray(prev.enabledTracks) ? prev.enabledTracks : ["cse"];
             const nextEnabled = currentEnabled.filter((t) => selectedBranches.includes(t));
-            const safeEnabled = nextEnabled.length > 0 ? nextEnabled : [...selectedBranches];
+            const safeEnabled = currentEnabled.length === 0
+                ? []
+                : (nextEnabled.length > 0 ? nextEnabled : [...selectedBranches]);
 
             const currentSubjects = Array.isArray(prev.selectedSubjects) ? prev.selectedSubjects : [];
             const safeSubjects = currentSubjects.filter((s) => {

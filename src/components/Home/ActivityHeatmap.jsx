@@ -1,5 +1,7 @@
 import React, { useMemo, useState, useEffect, useRef } from "react";
+import { useInRouterContext, useNavigate } from "react-router-dom";
 import { toDateKey, parseDateKey, addDaysToDateKey } from "../../utils/practiceProgress";
+import { INSIGHTS_ROUTE } from "../../utils/routes";
 
 const getIntensityClass = (attempts) => {
   if (attempts === 0) return "home-activity-intensity--0";
@@ -21,12 +23,37 @@ const getMonthShortName = (monthIndex) => (
   ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][monthIndex]
 );
 
+const HeatmapDayLink = ({ dateKey, className, title, ariaLabel, inRouter }) => {
+  const navigate = inRouter ? useNavigate() : null;
+  if (!inRouter || !navigate) {
+    return (
+      <div
+        role="img"
+        aria-label={ariaLabel}
+        className={className}
+        title={title}
+      />
+    );
+  }
+  const targetUrl = `${INSIGHTS_ROUTE}?tab=practice-log&period=day&date=${encodeURIComponent(dateKey)}`;
+  return (
+    <button
+      type="button"
+      aria-label={ariaLabel}
+      className={`${className} cursor-pointer border-0 p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--color-primary)]`}
+      title={title}
+      onClick={() => navigate(targetUrl)}
+    />
+  );
+};
+
 export const ActivityHeatmap = ({
   attemptTimeline = [],
   now = new Date(),
   streakDateKeys = [],
   streakFreezeDates = [],
 }) => {
+  const inRouter = useInRouterContext();
   const streakDateSet = useMemo(() => new Set(streakDateKeys), [streakDateKeys]);
   const streakFreezeSet = useMemo(() => new Set(streakFreezeDates), [streakFreezeDates]);
   const [isMobile, setIsMobile] = useState(false);
@@ -179,12 +206,13 @@ export const ActivityHeatmap = ({
                   }
 
                   return (
-                    <div
+                    <HeatmapDayLink
                       key={day.dateKey}
-                      role="img"
-                      aria-label={cellAria}
+                      dateKey={day.dateKey}
                       className={cellClass}
                       title={cellTitle}
+                      ariaLabel={cellAria}
+                      inRouter={inRouter}
                     />
                   );
                 })}

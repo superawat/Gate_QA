@@ -135,6 +135,17 @@ const MockBranch = React.memo(({ loadQuestions, questionBankManifest, questionDa
       );
       return;
     }
+    if (nextStage === "setup") {
+      const currentParams = new URLSearchParams(location.search);
+      const hasCustomPreset = currentParams.get("mode") === "custom"
+        || Boolean(currentParams.get("subjects"))
+        || Boolean(currentParams.get("subtopics"))
+        || Boolean(currentParams.get("solvedFilter"))
+        || Boolean(currentParams.get("count"));
+      if (hasCustomPreset && currentParams.get("stage") === "setup") {
+        return;
+      }
+    }
     navigate(
       {
         pathname: MOCK_ROUTE,
@@ -142,7 +153,7 @@ const MockBranch = React.memo(({ loadQuestions, questionBankManifest, questionDa
       },
       { replace: true }
     );
-  }, [navigate]);
+  }, [location.search, navigate]);
 
   if (!MOCK_TEST_MODE_ENABLED) {
     return <Navigate to={HOME_ROUTE} replace />;

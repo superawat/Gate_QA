@@ -4,6 +4,7 @@
 import React from "react";
 import { describe, expect, test } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter, useLocation } from "react-router-dom";
 import { ActivityHeatmap } from "./ActivityHeatmap";
 
 describe("ActivityHeatmap", () => {
@@ -137,5 +138,36 @@ describe("ActivityHeatmap", () => {
     expect(activeCell.getAttribute("aria-label")).toContain("8 attempts, 75% accuracy");
     expect(activeCell.getAttribute("title")).toContain("Time spent: 1h 2m");
     expect(activeCell.getAttribute("title")).toContain("Current streak day 🔥");
+  });
+
+  test("navigates to Practice Log for clicked day when rendered inside a Router", () => {
+    const LocationDisplay = () => {
+      const loc = useLocation();
+      return <div data-testid="location">{`${loc.pathname}${loc.search}`}</div>;
+    };
+
+    const { container } = render(
+      <MemoryRouter initialEntries={["/"]}>
+        <ActivityHeatmap
+          attemptTimeline={[
+            {
+              date: "2026-08-16",
+              attempts: 5,
+              accuracyRate: 0.8,
+              totalDurationMs: 120000,
+              correct: 4,
+            },
+          ]}
+          now={new Date(2026, 7, 17, 10, 0, 0)}
+          streakDateKeys={["2026-08-16"]}
+        />
+        <LocationDisplay />
+      </MemoryRouter>
+    );
+
+    const activeCell = container.querySelector(".home-activity-intensity--2");
+    expect(activeCell).toBeTruthy();
+    fireEvent.click(activeCell);
+    expect(screen.getByTestId("location").textContent).toBe("/insights?tab=practice-log&period=day&date=2026-08-16");
   });
 });

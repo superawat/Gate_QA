@@ -303,7 +303,7 @@ describe("InsightsPage", () => {
     renderInsightsPage();
 
     expect(await screen.findByText(/due review/i)).toBeTruthy();
-    expect(screen.getByText("1m")).toBeTruthy();
+    expect(screen.getByText("1m 15s")).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: /review queue/i }));
 
@@ -696,7 +696,7 @@ describe("InsightsPage", () => {
     });
 
     renderInsightsPage();
-    await screen.findByText("Subject Progress");
+    fireEvent.click(await screen.findByText("Subject Progress"));
 
     // Default sort is Coverage — High to Low (coverage_desc)
     expect(screen.getByText("Coverage ↓")).toBeTruthy();
@@ -746,7 +746,7 @@ describe("InsightsPage", () => {
     });
 
     renderInsightsPage();
-    await screen.findByText("Subject Progress");
+    fireEvent.click(await screen.findByText("Subject Progress"));
 
     // Restores Accuracy ↑
     expect(screen.getByText("Accuracy ↑")).toBeTruthy();
@@ -775,21 +775,22 @@ describe("InsightsPage", () => {
     const section = heading.closest("section");
     expect(section).toBeTruthy();
 
-    expect(within(section).getByText("Algorithms")).toBeTruthy();
-
-    // Click collapse chevron button inside Subject Progress section
-    const collapseBtn = within(section).getByRole("button", { name: /collapse section/i });
-    fireEvent.click(collapseBtn);
-
-    // Subject rings should be collapsed
+    // Collapsed by default
     expect(within(section).queryByText("Algorithms")).toBeNull();
 
     // Click expand chevron button inside Subject Progress section
     const expandBtn = within(section).getByRole("button", { name: /expand section/i });
     fireEvent.click(expandBtn);
 
-    // Subject rings restored
+    // Subject rings are expanded
     expect(within(section).getByText("Algorithms")).toBeTruthy();
+
+    // Click collapse chevron button inside Subject Progress section
+    const collapseBtn = within(section).getByRole("button", { name: /collapse section/i });
+    fireEvent.click(collapseBtn);
+
+    // Subject rings collapsed again
+    expect(within(section).queryByText("Algorithms")).toBeNull();
   });
 
   test("clicking Start Review in Spaced Repetition banner initializes review session with all due questions", async () => {
@@ -868,7 +869,7 @@ describe("InsightsPage", () => {
     });
 
     renderInsightsPage();
-    await screen.findByText("Subject Progress");
+    fireEvent.click(await screen.findByText("Subject Progress"));
 
     // Initially "all" (Combined) -> all 3 subjects visible
     expect(screen.getByText("Algorithms")).toBeTruthy();
@@ -980,7 +981,7 @@ describe("InsightsPage", () => {
     });
 
     renderInsightsPage();
-    await screen.findByText("Subject Progress");
+    fireEvent.click(await screen.findByText("Subject Progress"));
 
     // Initially COMBINED (all 3 visible)
     expect(screen.getByText("Operating Systems")).toBeTruthy();
@@ -1047,26 +1048,32 @@ describe("InsightsPage", () => {
     const infographicsTabBtn = screen.getByRole("button", { name: /infographics/i });
     expect(infographicsTabBtn).toBeTruthy();
 
-    // Verify tab order: Overview, Review Queue, Infographics, Wrong Answers, Mock History
+    // Verify tab order: Overview, Practice Log, Review Queue, Infographics, Wrong Answers, Mock History
     const tabButtons = screen.getAllByRole("button").filter((btn) =>
-      ["Overview", "Review Queue", "Infographics", "Wrong Answers", "Mock History"].includes(btn.getAttribute("aria-label"))
+      ["Overview", "Practice Log", "Review Queue", "Infographics", "Wrong Answers", "Mock History"].includes(btn.getAttribute("aria-label"))
     );
     const tabLabels = tabButtons.map((btn) => btn.getAttribute("aria-label"));
     expect(tabLabels).toEqual([
       "Overview",
+      "Practice Log",
       "Review Queue",
       "Infographics",
       "Wrong Answers",
       "Mock History",
     ]);
 
-    // 5. Click Infographics tab -> now Skill Radar, Practice Trend, and Exam Year Coverage are rendered
+    // 5. Click Infographics tab -> Skill Radar, Practice Trend, and Exam Year Coverage start collapsed by default
     fireEvent.click(infographicsTabBtn);
 
     expect(await screen.findByText("Skill Radar")).toBeTruthy();
     expect(screen.getByText("Practice Trend")).toBeTruthy();
     expect(screen.getByText("Exam Year Coverage")).toBeTruthy();
-    expect(screen.getByText("Decade & Year Breakdown")).toBeTruthy();
+    expect(screen.queryByText("Decade & Year Breakdown")).toBeNull();
+    expect(screen.queryByText("Year-wise Accuracy Trend")).toBeNull();
+
+    // Expanding Exam Year Coverage reveals Decade & Year Breakdown and Year-wise Accuracy Trend
+    fireEvent.click(screen.getByText("Exam Year Coverage"));
+    expect(await screen.findByText("Decade & Year Breakdown")).toBeTruthy();
     expect(screen.getByText("Year-wise Accuracy Trend")).toBeTruthy();
   });
 
@@ -1180,6 +1187,15 @@ describe("InsightsPage", () => {
     const recoveredFilterBtn = screen.getByRole("button", { name: /^recovered \(/i });
     expect(stillWrongFilterBtn).toBeTruthy();
     expect(recoveredFilterBtn).toBeTruthy();
+
+    // Defaults to Still Wrong first (q-wrong-1 shown, recovered q-wrong-2 hidden)
+    expect(screen.getByText("q-wrong-1")).toBeTruthy();
+    expect(screen.queryByText("q-wrong-2")).toBeNull();
+
+    // Filter to All shows both
+    fireEvent.click(screen.getByRole("button", { name: /^all \(/i }));
+    expect(screen.getByText("q-wrong-1")).toBeTruthy();
+    expect(screen.getByText("q-wrong-2")).toBeTruthy();
 
     // Filter to Still Wrong only
     fireEvent.click(stillWrongFilterBtn);
@@ -1309,13 +1325,19 @@ describe("InsightsPage", () => {
 
     renderInsightsPage();
     expect(await screen.findByText("All-Branch GATE GA")).toBeTruthy();
-    expect(screen.getByText(/10 \/ 993 distinct solved/i)).toBeTruthy();
-    expect(screen.getByText(/CSE, DA, ME/i)).toBeTruthy();
+    expect(screen.getByText((_, node) => (
+      node?.tagName === "SPAN" && /10 \/ 993 distinct solved/i.test(node.textContent || "")
+    ))).toBeTruthy();
+    // Collapsed by default; expands on click to reveal branch breakdown
+    expect(screen.queryByText(/CSE, DA, ME/i)).toBeNull();
+    fireEvent.click(screen.getByText("All-Branch GATE GA"));
+    expect(await screen.findByText(/CSE, DA, ME/i)).toBeTruthy();
 
     // Switch to APTITUDE (Special Aptitude) tab -> All-Branch GATE GA card must stay excluded
     fireEvent.click(screen.getByRole("button", { name: /^aptitude$/i }));
     expect(screen.queryByText("All-Branch GATE GA")).toBeNull();
-    expect(screen.getByText("English")).toBeTruthy();
+    fireEvent.click(screen.getByText("Subject Progress"));
+    expect(await screen.findByText("English")).toBeTruthy();
   });
 
   test("scopes attemptTimeline in Infographics by selectedTrack when practiceEvents are available", async () => {
@@ -1364,6 +1386,8 @@ describe("InsightsPage", () => {
     );
 
     expect(await screen.findByText("Practice Trend")).toBeTruthy();
+    // Expand Practice Trend (collapsed by default)
+    fireEvent.click(screen.getByText("Practice Trend"));
 
     // Switching to APTITUDE (which has zero practiceEvents) scopes attemptTimeline to empty
     fireEvent.click(screen.getByRole("button", { name: /^aptitude$/i }));
@@ -1374,6 +1398,216 @@ describe("InsightsPage", () => {
     await waitFor(() => {
       expect(screen.queryByText(/timed attempt trends will appear/i)).toBeNull();
     });
+  });
+
+  test("renders Practice Log tab with day/week/30d/all, source filter, subject row filter, and recovery badge", async () => {
+    mocks.loadWeakTopicInsights.mockResolvedValueOnce({
+      attemptedQuestionCount: 3,
+      subjects: [
+        { key: "os", label: "Operating System", accuracyRate: 1, attemptedCount: 2, correctAttempts: 2, incorrectAttempts: 1, availableQuestions: 20 },
+        { key: "dbms", label: "Databases", accuracyRate: 0, attemptedCount: 1, correctAttempts: 0, incorrectAttempts: 1, availableQuestions: 20 },
+      ],
+      subtopics: [],
+      wrongQuestions: [],
+      reviewQueue: [],
+      attemptTimeline: [],
+      practiceEvents: [
+        {
+          storageKey: "go:101",
+          title: "GATE CSE 2022 | Q1",
+          subjectSlug: "os",
+          subjectLabel: "Operating System",
+          type: "MCQ",
+          dateKey: "2026-12-30",
+          submittedAt: "2026-12-30T08:00:00.000Z",
+          correct: false,
+          durationMs: 40000,
+          source: "practice",
+        },
+        {
+          storageKey: "go:101",
+          title: "GATE CSE 2022 | Q1",
+          subjectSlug: "os",
+          subjectLabel: "Operating System",
+          type: "MCQ",
+          dateKey: "2026-12-30",
+          submittedAt: "2026-12-30T09:00:00.000Z",
+          correct: true,
+          durationMs: 30000,
+          source: "practice",
+        },
+        {
+          storageKey: "go:202",
+          title: "GATE CSE 2021 | Q5",
+          subjectSlug: "dbms",
+          subjectLabel: "Databases",
+          type: "NAT",
+          dateKey: "2026-12-30",
+          submittedAt: "2026-12-30T11:00:00.000Z",
+          correct: false,
+          durationMs: 90000,
+          source: "mock",
+        },
+      ],
+    });
+
+    render(
+      <MemoryRouter initialEntries={["/insights?tab=practice-log&period=day&date=2026-12-30"]}>
+        <InsightsPage hasResumeRoute={false} onResumePractice={vi.fn()} />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText("2 practiced")).toBeTruthy();
+    const practiceLogTab = screen.getByRole("button", { name: "Practice Log" });
+    expect(practiceLogTab.textContent).toContain("New");
+    expect(screen.getByText("1 right")).toBeTruthy();
+    expect(screen.getByText("1 wrong")).toBeTruthy();
+    expect(screen.getByText(/0% 1st try/i)).toBeTruthy();
+    expect(screen.getByText("Recovered")).toBeTruthy();
+    expect(screen.getByText("Mock")).toBeTruthy();
+    expect(screen.getByText("GATE CSE 2022 | Q1")).toBeTruthy();
+    expect(screen.getByText("GATE CSE 2021 | Q5")).toBeTruthy();
+
+    // Subjects breakdown starts collapsed by default
+    const subjectsToggle = screen.getByRole("button", { name: /subjects \(2\)/i });
+    expect(subjectsToggle.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(subjectsToggle);
+    expect(subjectsToggle.getAttribute("aria-expanded")).toBe("true");
+
+    // Filter by subject row click
+    fireEvent.click(screen.getByRole("button", { name: /operating system/i, pressed: false }));
+    expect(screen.getByText("GATE CSE 2022 | Q1")).toBeTruthy();
+    expect(screen.queryByText("GATE CSE 2021 | Q5")).toBeNull();
+
+    // Clear filter and switch Source to Mock Tests
+    fireEvent.click(screen.getByRole("button", { name: /clear filter/i }));
+    fireEvent.change(screen.getByLabelText("Filter by source"), { target: { value: "mock" } });
+    expect(screen.getByText("GATE CSE 2021 | Q5")).toBeTruthy();
+    expect(screen.queryByText("GATE CSE 2022 | Q1")).toBeNull();
+  });
+
+  test("shows Jump to latest active day on empty day in Practice Log", async () => {
+    mocks.loadWeakTopicInsights.mockResolvedValueOnce({
+      attemptedQuestionCount: 1,
+      subjects: [
+        { key: "os", label: "Operating System", accuracyRate: 1, attemptedCount: 1, correctAttempts: 1, incorrectAttempts: 0, availableQuestions: 20 },
+      ],
+      subtopics: [],
+      wrongQuestions: [],
+      reviewQueue: [],
+      attemptTimeline: [],
+      practiceEvents: [
+        {
+          storageKey: "go:303",
+          title: "GATE CSE 2023 | Q9",
+          subjectSlug: "os",
+          subjectLabel: "Operating System",
+          type: "MCQ",
+          dateKey: "2026-12-20",
+          submittedAt: "2026-12-20T09:00:00.000Z",
+          correct: true,
+          durationMs: 30000,
+          source: "practice",
+        },
+      ],
+    });
+
+    render(
+      <MemoryRouter initialEntries={["/insights?tab=practice-log&period=day&date=2026-12-25"]}>
+        <InsightsPage hasResumeRoute={false} onResumePractice={vi.fn()} />
+      </MemoryRouter>
+    );
+
+    const jumpBtn = await screen.findByRole("button", { name: /jump to dec 20/i });
+    fireEvent.click(jumpBtn);
+    expect(await screen.findByText("GATE CSE 2023 | Q9")).toBeTruthy();
+  });
+
+  test("toggles Branch, Subject, and Topic filters inside Practice Log question list", async () => {
+    mocks.loadWeakTopicInsights.mockResolvedValueOnce({
+      attemptedQuestionCount: 3,
+      subjects: [
+        { key: "ga", label: "General Aptitude", accuracyRate: 1, attemptedCount: 2, correctAttempts: 2, incorrectAttempts: 0, availableQuestions: 20 },
+        { key: "os", label: "Operating System", accuracyRate: 1, attemptedCount: 1, correctAttempts: 1, incorrectAttempts: 0, availableQuestions: 20 },
+      ],
+      subtopics: [],
+      wrongQuestions: [],
+      reviewQueue: [],
+      attemptTimeline: [],
+      practiceEvents: [
+        {
+          storageKey: "go:1",
+          title: "GATE CSE 2024 | Question: 10",
+          subjectSlug: "os",
+          subjectLabel: "Operating System",
+          subtopics: [{ slug: "scheduling", label: "CPU Scheduling" }],
+          type: "MCQ",
+          dateKey: "2026-12-30",
+          submittedAt: "2026-12-30T09:00:00.000Z",
+          correct: true,
+          durationMs: 30000,
+          source: "practice",
+        },
+        {
+          storageKey: "pp:ce:2022:q1-s1",
+          title: "GATE Civil 2022 Set 1 | General Aptitude Question: 1",
+          subjectSlug: "ga",
+          subjectLabel: "General Aptitude",
+          subtopics: [{ slug: "verbal", label: "Verbal Ability" }],
+          type: "MCQ",
+          dateKey: "2026-12-30",
+          submittedAt: "2026-12-30T10:00:00.000Z",
+          correct: true,
+          durationMs: 20000,
+          source: "practice",
+        },
+        {
+          storageKey: "go:2",
+          title: "GATE CH 2023 | General Aptitude Question: 6",
+          subjectSlug: "ga",
+          subjectLabel: "General Aptitude",
+          subtopics: [{ slug: "quant", label: "Quantitative Aptitude" }],
+          type: "MCQ",
+          dateKey: "2026-12-30",
+          submittedAt: "2026-12-30T11:00:00.000Z",
+          correct: true,
+          durationMs: 25000,
+          source: "practice",
+        },
+      ],
+    });
+
+    render(
+      <MemoryRouter initialEntries={["/insights?tab=practice-log&period=day&date=2026-12-30"]}>
+        <InsightsPage hasResumeRoute={false} onResumePractice={vi.fn()} />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText("GATE Civil 2022 Set 1 | General Aptitude Question: 1")).toBeTruthy();
+
+    // Collapsed by default
+    expect(screen.queryByLabelText("Filter by branch")).toBeNull();
+
+    // Toggle filter drawer open
+    const toggleBtn = screen.getByRole("button", { name: /toggle branch, subject, and topic filters/i });
+    fireEvent.click(toggleBtn);
+
+    const branchSelect = screen.getByLabelText("Filter by branch");
+    const topicSelect = screen.getByLabelText("Filter by topic");
+    expect(branchSelect).toBeTruthy();
+    expect(topicSelect).toBeTruthy();
+
+    // Filter by branch GATE CE
+    fireEvent.change(branchSelect, { target: { value: "ce" } });
+    expect(screen.getByText("GATE Civil 2022 Set 1 | General Aptitude Question: 1")).toBeTruthy();
+    expect(screen.queryByText("GATE CSE 2024 | Question: 10")).toBeNull();
+    expect(screen.queryByText("GATE CH 2023 | General Aptitude Question: 6")).toBeNull();
+
+    // Clear filters and filter by topic Quantitative Aptitude
+    fireEvent.click(screen.getByRole("button", { name: /clear filters/i }));
+    fireEvent.change(screen.getByLabelText("Filter by topic"), { target: { value: "quant" } });
+    expect(screen.getByText("GATE CH 2023 | General Aptitude Question: 6")).toBeTruthy();
+    expect(screen.queryByText("GATE Civil 2022 Set 1 | General Aptitude Question: 1")).toBeNull();
   });
 });
 

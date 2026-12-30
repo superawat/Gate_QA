@@ -1455,5 +1455,77 @@ describe("MockTestShell", () => {
       marks: 1,
     });
   });
+
+  test("skips Portal and initializes Custom Builder from ?stage=setup&mode=custom&subjects=os with GA excluded", async () => {
+    const sampleOptions = [{ label: "A", html: "A" }, { label: "B", html: "B" }];
+    const qOs = { question_uid: "cs:os-1", subject: "Operating System", subjectSlug: "os", question: "<p>OS</p>", options: sampleOptions, exam: { year: 2024 } };
+    const qGa = { question_uid: "ga:2024-1", subject: "General Aptitude", subjectSlug: "ga", question: "<p>GA</p>", options: sampleOptions, exam: { year: 2024 } };
+
+    mockMockTestContext.mockQuestionPool = [qOs, qGa];
+    mockMockTestContext.questionMetaByUid = {
+      "cs:os-1": { questionUid: "cs:os-1", section: "CS", type: "MCQ", marks: 1, scorable: true },
+      "ga:2024-1": { questionUid: "ga:2024-1", section: "GA", type: "MCQ", marks: 1, scorable: true },
+    };
+    mockFilterContext = {
+      allQuestions: [qOs, qGa],
+      structuredTags: {
+        minYear: 2020,
+        maxYear: 2024,
+        subjects: [
+          { slug: "os", label: "Operating System", count: 1 },
+          { slug: "ga", label: "General Aptitude", count: 1 },
+        ],
+        structuredSubtopics: {},
+      },
+    };
+
+    render(
+      <MemoryRouter initialEntries={["/mock?stage=setup&mode=custom&subjects=os"]}>
+        <MockTestShell onExit={vi.fn()} initialStage="setup" />
+      </MemoryRouter>
+    );
+
+    // Skips Portal and lands directly in Custom Builder setup
+    expect(screen.queryByTestId("mock-portal-continue")).toBeNull();
+    expect(await screen.findByTestId("preview-total")).toBeTruthy();
+    // Only OS question is included; GA is excluded by default for subjectwise preset
+    expect(screen.getByTestId("preview-total").textContent).toBe("1");
+    expect(screen.getByRole("checkbox", { name: /^operating system$/i }).checked).toBe(true);
+  });
+
+  test("enables Special Aptitude and triggers loadAptitudeQuestions when preset subjects include quant", async () => {
+    const sampleOptions = [{ label: "A", html: "A" }, { label: "B", html: "B" }];
+    const qQuant = { question_uid: "APT-QNT-1", subject: "Quant", subjectSlug: "quant", question: "<p>Quant</p>", options: sampleOptions, exam: { year: null } };
+    const qOs = { question_uid: "cs:os-2", subject: "Operating System", subjectSlug: "os", question: "<p>OS</p>", options: sampleOptions, exam: { year: 2024 } };
+
+    mockMockTestContext.mockQuestionPool = [qQuant, qOs];
+    mockMockTestContext.questionMetaByUid = {
+      "APT-QNT-1": { questionUid: "APT-QNT-1", section: "GA", type: "MCQ", marks: 1, scorable: true },
+      "cs:os-2": { questionUid: "cs:os-2", section: "CS", type: "MCQ", marks: 1, scorable: true },
+    };
+    mockFilterContext = {
+      allQuestions: [qQuant, qOs],
+      structuredTags: {
+        minYear: 2020,
+        maxYear: 2024,
+        subjects: [
+          { slug: "quant", label: "Quant", count: 1 },
+          { slug: "os", label: "Operating System", count: 1 },
+        ],
+        structuredSubtopics: {},
+      },
+    };
+
+    render(
+      <MemoryRouter initialEntries={["/mock?stage=setup&mode=custom&subjects=quant"]}>
+        <MockTestShell onExit={vi.fn()} initialStage="setup" />
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(mockMockTestContext.loadAptitudeQuestions).toHaveBeenCalledTimes(1);
+    });
+    expect(screen.getByTestId("preview-total").textContent).toBe("1");
+  });
 });
 
