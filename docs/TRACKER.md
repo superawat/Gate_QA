@@ -583,10 +583,11 @@ export interface UserTrackerRow {
 - [x] Implement bounded revision summarizer (`summarizeRevisionEvents`) preserving complete local revision logs.
 - [x] Implement revision counters (`incrementRevisionCount`) and revised status toggles (`setRevisionStatus`).
 
-### Phase 4: Supabase Backup & Sync (Free-Tier Optimized & Bounded) (Live DB Migration Complete ✅ · Client Hookup In Progress)
-- [x] Run Supabase migration SQL: `supabase/migrations/20260901_user_tracker.sql` on live Supabase instance (`public.user_tracker` table with RLS policies) — **Executed & Verified on live Supabase on 2026-09-02**.
-- [ ] Connect and verify live `cloudSyncManager.js` synchronization with `user_tracker` on Supabase cloud.
-- [ ] Enforce dirty-state batching, pre-merge snapshots, and 30s throttling in production sync queue.
+### Phase 4: Supabase Backup & Sync (Free-Tier Optimized & Bounded) (Live DB & Client Sync Active · 1 Function Drift Noted)
+- [x] Run Supabase migration SQL: `supabase/migrations/20260901_user_tracker.sql` on live Supabase instance (`public.user_tracker` table with RLS policies) — **Verified live (`1,137` rows, `1,344 kB`, 13 validated `CHECK` constraints as of `2026-12-25`)**.
+- [x] Connect `cloudSyncManager.js` synchronization with `public.user_tracker` (conditional dirty-state table sync via `gateqa_sync_meta`, pre-merge snapshots, per-node LWW theory merge with reset tombstones — DEC-346).
+- [x] Enforce dirty-state batching, pre-merge snapshots, `750 ms` debounce, and `120 s` cooldown (`MIN_SYNC_INTERVAL_MS = 120_000`) in `src/contexts/AuthContext.jsx` (DEC-139).
+- [ ] Re-apply hardened `public.handle_user_tracker_updated_at()` (`SET search_path = ''`, `pg_catalog.*`) to clear live Security Advisor `0011_function_search_path_mutable` warning, and optionally revoke non-DML grants (`REFERENCES, TRIGGER, TRUNCATE`) from `authenticated` on `public.user_tracker` (see [`docs/DATABASE.md`](./DATABASE.md)).
 - [ ] Verify multi-device end-to-end cloud sync with live user session.
 
 ### Phase 5: Verification, Header Discoverability & Mobile Polish (Completed ✅)

@@ -23,27 +23,28 @@ Guest Mode is the permanent default for all learners. Progress is always stored 
 
 The primary client-side store contains:
 
-- `gate_qa_solved_questions`: Deduplicated string array of solved GATE CS question UIDs.
-- `gate_qa_bookmarked_questions`: Deduplicated string array of bookmarked GATE CS question UIDs.
-- `gateqa-apt-solved-questions`: Deduplicated string array of solved General Aptitude question UIDs.
-- `gateqa-apt-bookmarked-questions`: Deduplicated string array of bookmarked General Aptitude question UIDs.
-- `gateqa_user_notes_v1`: Key-value map of personal study notes by question storage UID.
-- `gateqa_progress_v1`: Granular practice attempt timestamps and scores.
-- `gate_qa_mock_history_v1`: Past full mock test and custom builder attempt history.
+- `gate_qa_solved_questions`: Deduplicated string array of solved GATE CS question UIDs (with `gate_qa_solved_removals` & `gate_qa_solved_timestamps`).
+- `gate_qa_bookmarked_questions`: Deduplicated string array of bookmarked GATE CS question UIDs (with `gate_qa_bookmark_removals`).
+- `gateqa-apt-solved-questions` / `gateqa-apt-bookmarked-questions`: General Aptitude solved & bookmarked UIDs (with removal/timestamp keys).
+- `gate_qa_da_*` / `gate_qa_isro_*` / `gate_qa_ugcnet_*`: Separate namespaced solved, bookmark, removal, timestamp, and progress keys for GATE DA, ISRO CS, and UGC NET CSE.
+- `gate_qa_user_notes`: Key-value map of personal study notes by question storage UID.
+- `gateqa_progress_v1`: Granular practice attempt timestamps and scores (plus `gateqa_apt_progress_v1`, `gateqa_da_progress_v1`, `gateqa_isro_progress_v1`, `gateqa_ugcnet_progress_v1`, and `gateqa_streak_freeze_v1`).
+- `gateqa_mock_history_v1`: Past full mock test and custom builder attempt history (with `gateqa_mock_history_removals_v1` deletion tombstones).
+- `gate_qa_tracker_cse_v1`, `gate_qa_tracker_da_v1`, `gate_qa_tracker_prefs_v1`: Preparation tracker theory, bounded revision summaries, custom fields, and notes.
 - `gate_qa_backup_*`: Pre-merge local recovery snapshots.
 
 ---
 
 ## 3. What Is Stored in the Cloud (Optional Google Sign-In)
 
-When a user signs in with Google, data is securely stored in Supabase PostgreSQL:
+When a user signs in with Google, data is securely stored in Supabase PostgreSQL (`public` schema):
 
-- **`user_profiles`**: Google email, display name, avatar URL, created/updated timestamps.
-- **`user_progress`**: Additively merged string arrays for CS/Aptitude solved questions, bookmarks, and metadata.
-- **`user_notes`**: Question study notes merged using longest-content-wins conflict resolution.
-- **`user_mock_tests`**: Chronologically deduplicated mock test submission history.
+- **`public.profiles`**: Google email, display name, avatar URL, created/updated timestamps.
+- **`public.user_progress`** (`32` columns): Solved/bookmarked question IDs, tombstones, timestamps, attempt histories (`progress_records`), personal study notes (`notes`), and deduplicated mock test history (`mock_history` + `mock_history_removals`) across GATE CSE, DA, Aptitude, ISRO CS, and UGC NET CSE.
+- **`public.user_tracker`** (`19` columns): Track preferences, theory checkboxes, bounded revision summaries, custom fields, and topic notes for CSE & DA (no raw PYQ attempts duplicated).
+- **`public.sync_log`**: Bounded sync audit metadata (lightweight counts or failure details, auto-pruned to at most `10` rows per user).
 
-*Security & Privacy*: Row Level Security (RLS) policies ensure that each user can only read and write their own data. We never sell or share user study data with third-party advertisers.
+*Security & Privacy*: Row Level Security (RLS) policies ensure that each authenticated user can only read and write their own data; `anon` has zero table grants. We never sell or share user study data with third-party advertisers.
 
 ---
 

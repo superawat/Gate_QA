@@ -1,13 +1,14 @@
 # GateQA Backend & Cloud Architecture Specification
 
 > **Scope**: This document outlines the backend architecture, cloud synchronization engine, Supabase PostgreSQL schema, Row Level Security (RLS) policies, security triggers, and JSONB data contracts for `gateqa.in`.
+> **Last Live DB Verification**: `2026-12-25` (project `gateqa` / `mzulvslowjolwdqfldqo`, region `ap-southeast-1`, PostgreSQL `17.6.1.155`, `ACTIVE_HEALTHY`).
 > **Confidentiality & Privacy**: This specification contains structural metadata, schema contracts, and architectural diagrams only. It contains no API keys, private tokens, credentials, or personal user data.
 
 ---
 
 ## 1. System Overview & Invariants
 
-GateQA is designed around a **Zero-Cost ($0/mo), Local-First, Zero-Data-Loss** architecture.
+GateQA is designed around a **Zero-Cost (\$0/mo), Local-First, Zero-Data-Loss** architecture.
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -17,15 +18,15 @@ GateQA is designed around a **Zero-Cost ($0/mo), Local-First, Zero-Data-Loss** a
 │  │               Primary Fast Layer: Browser localStorage                │  │
 │  │   • 0ms instant reads and writes                                      │  │
 │  │   • 100% full offline problem solving and mock tests                  │  │
-│  │   • Guest mode is the permanent default; no login required           │  │
+│  │   • Guest mode is the permanent default; no login required            │  │
 │  └───────────────────────────────────┬───────────────────────────────────┘  │
 │                                      │ (When user signs in)                 │
 │                                      ▼                                      │
 │  ┌───────────────────────────────────────────────────────────────────────┐  │
 │  │            Additive Union-Merge Cloud Sync Engine                     │  │
 │  │   • Local pre-merge backup snapshot (gate_qa_backup_<timestamp>)      │  │
-│  │   • Additive-only union merge (union arrays, max attempts)            │  │
-│  │   • Debounced & offline queue sync manager (syncQueue.js)             │  │
+│  │   • Tombstone-aware union/LWW merge (cloudSyncManager.js)             │  │
+│  │   • Persistent dirty metadata + offline queue (syncQueue.js)          │  │
 │  └───────────────────────────────────┬───────────────────────────────────┘  │
 └──────────────────────────────────────┼──────────────────────────────────────┘
                                        │ HTTPS / Supabase SDK
@@ -35,21 +36,21 @@ GateQA is designed around a **Zero-Cost ($0/mo), Local-First, Zero-Data-Loss** a
 │                                                                             │
 │  ┌───────────────────────┐   Triggers    ┌───────────────────────────────┐  │
 │  │  auth.users (OAuth)   │ ────────────> │  public.profiles              │  │
-│  └───────────────────────┘               └───────────────┬───────────────┘  │
-│                                                          │                  │
-│                                 ON DELETE CASCADE        │                  │
-│                                 ┌────────────────────────┴───────────────┐  │
-│                                 ▼                                        ▼  │
-│                     ┌───────────────────────┐               ┌────────────┴┐ │
-│                     │ public.user_progress  │               │ sync_log    │ │
-│                     │ (Cloud state backup)  │               │ (Audit trail│ │
-│                     └───────────────────────┘               └─────────────┘ │
+│  └───────────────────────┘               └───────┬──────────┬──────────┬─┘  │
+│                                                  │          │          │    │
+│                                ON DELETE CASCADE │          │          │    │
+│                                                  ▼          ▼          ▼    │
+│                     ┌───────────────────────┐ ┌──────────┐ ┌───────────┐    │
+│                     │ public.user_progress  │ │ user_    │ │ sync_log  │    │
+│                     │ (32 cols, JSONB)      │ │ tracker  │ │ (pruned   │    │
+│                     └───────────────────────┘ │ (19 cols)│ │  <=10/u)  │    │
+│                                               └──────────┘ └───────────┘    │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Core Invariants
 1. **Local-First Precedence**: `localStorage` is ALWAYS the primary read/write store. The UI never blocks on network requests or database queries for everyday practice.
-2. **Zero Data Loss on Cloud Sync**: Cloud synchronization utilizes an **additive-only union-merge algorithm** (`src/utils/cloudSyncManager.js`). Local data is never overwritten by an older or empty cloud state.
+2. **Zero Data Loss on Cloud Sync**: Cloud synchronization uses a tombstone-aware union/LWW merge (`src/utils/cloudSyncManager.js`). Local data is never overwritten by an older or empty cloud state.
 3. **Pre-Merge Snapshots**: A local snapshot (`gate_qa_backup_<timestamp>`) is created immediately before any cloud merge.
 4. **Permanent Guest Mode**: Signing out never clears local user data.
 
@@ -57,9 +58,9 @@ GateQA is designed around a **Zero-Cost ($0/mo), Local-First, Zero-Data-Loss** a
 
 ## 2. Database Schema (PostgreSQL `public`)
 
-The PostgreSQL database runs on Supabase (Free Tier) within the `public` schema.
+Live database footprint (`2026-12-25`): **`88 MB`** (`92,531,859 B`) total of `500 MB` Free Tier (`17.6%`).
 
-### Table: `public.profiles`
+### Table: `public.profiles` (`6` columns, `1,280` rows, `376 kB`)
 Stores user profile information automatically synchronized from Supabase Auth (`auth.users`).
 
 | Column | Type | Nullable | Default | Description |
@@ -71,80 +72,85 @@ Stores user profile information automatically synchronized from Supabase Auth (`
 | `created_at` | `timestamptz` | Yes | `now()` | Timestamp of profile creation |
 | `updated_at` | `timestamptz` | Yes | `now()` | Timestamp of last profile update |
 
-### Table: `public.user_progress`
-Stores comprehensive question practice progress, solved question sets, bookmarks, notes, and mock test histories.
+### Table: `public.user_progress` (`32` columns, `1,277` rows, `21 MB`)
+Stores comprehensive question practice progress, solved question sets, bookmarks, tombstones, timestamps, notes, and mock test histories. See [`docs/DATABASE.md`](./DATABASE.md) for the complete 32-column table with exact ordinal positions and defaults.
 
-| Column | Type | Nullable | Default | Description & Mapping |
-| :--- | :--- | :---: | :--- | :--- |
-| `user_id` | `uuid` | **No** | — | Primary Key; Foreign Key referencing `public.profiles(id) ON DELETE CASCADE` |
-| `solved_questions` | `jsonb` | Yes | `[]::jsonb` | Canonical GATE CSE solved question IDs array |
-| `bookmarks` | `jsonb` | Yes | `[]::jsonb` | GATE CSE bookmarked question IDs array |
-| `notes` | `jsonb` | Yes | `{}` | User study notes keyed by question ID |
-| `aptitude_solved` | `jsonb` | **No** | `[]::jsonb` | Aptitude solved question IDs array |
-| `aptitude_bookmarks`| `jsonb` | **No** | `[]::jsonb` | Aptitude bookmarked question IDs array |
-| `da_solved` | `jsonb` | **No** | `[]::jsonb` | GATE DA (Data Science & AI) solved question IDs array |
-| `da_bookmarks` | `jsonb` | **No** | `[]::jsonb` | GATE DA bookmarked question IDs array |
-| `progress_records` | `jsonb` | **No** | `{"standard": {}, "aptitude": {}, "da": {}}` | Namespaced question attempt histories |
-| `mock_history` | `jsonb` | Yes | `[]::jsonb` | Completed mock exam attempts and performance history |
-| `data_version` | `integer` | Yes | `1` | Payload format version for schema migrations |
-| `last_synced_at` | `timestamptz` | Yes | `now()` | Timestamp of last cloud sync |
+| Group | Columns | `CHECK` Size Bound |
+| :--- | :--- | :--- |
+| **Core** | `user_id` (PK/FK), `bookmarks`, `notes`, `solved_questions`, `mock_history`, `mock_history_removals`, `data_version`, `last_synced_at`, `progress_records` | `bookmarks`/`notes`/`mock_history_removals`: `256 KB`; `solved_questions`/`mock_history`: `512 KB`; `progress_records`: `1 MB` |
+| **GATE CSE LWW** | `bookmark_removals`, `solved_removals`, `solved_timestamps` | `bookmark_removals`: `256 KB`; `solved_*`: `512 KB` |
+| **Aptitude** | `aptitude_solved`, `aptitude_bookmarks`, `aptitude_bookmark_removals`, `aptitude_solved_removals`, `aptitude_solved_timestamps` | `aptitude_solved*`: `1 MB`; `aptitude_bookmark*`: `512 KB` |
+| **GATE DA** | `da_solved`, `da_bookmarks`, `da_bookmark_removals`, `da_solved_removals`, `da_solved_timestamps` | `256 KB` each |
+| **ISRO CS** | `isro_solved`, `isro_solved_removals`, `isro_solved_timestamps`, `isro_bookmarks`, `isro_bookmark_removals` | `256 KB` each |
+| **UGC NET CSE** | `ugcnet_solved`, `ugcnet_solved_removals`, `ugcnet_solved_timestamps`, `ugcnet_bookmarks`, `ugcnet_bookmark_removals` | `512 KB` each |
 
-### Table: `public.sync_log`
-Append-only synchronization audit trail for monitoring sync health and debugging merge issues without storing student content.
+Live distinct top-level keys in `progress_records`: `standard`, `aptitude`, `da`, `isro`, `ugcnet`, `streak_freeze` (plus legacy/fallback `da_solved`, `da_bookmarks`, `da_bookmark_removals`, `da_solved_removals`, `da_solved_timestamps`).
 
-| Column | Type | Nullable | Default | Description |
-| :--- | :--- | :---: | :--- | :--- |
-| `id` | `bigint` | **No** | `nextval('sync_log_id_seq')` | Auto-incrementing log ID |
-| `user_id` | `uuid` | Yes | — | User ID performing the sync (`ON DELETE CASCADE`) |
-| `action` | `text` | **No** | — | Sync action type (e.g. `initial_merge`, `incremental_sync`, `manual_push`) |
-| `payload_snapshot` | `jsonb` | Yes | — | Lightweight metadata summary (counts of solved, bookmarks, etc.) |
-| `device_info` | `text` | Yes | — | Browser user-agent and device platform information |
-| `created_at` | `timestamptz` | Yes | `now()` | Timestamp of audit entry |
+### Table: `public.user_tracker` (`19` columns, `1,137` rows, `1,344 kB`)
+Stores preparation tracker state partitioned by track (`cse_*`, `da_*`). Practice PYQ history is **never** stored here (read-only from `user_progress`).
+
+| Column Group | Columns | `CHECK` Bound |
+| :--- | :--- | :--- |
+| **Identity & Prefs** | `user_id` (PK/FK), `active_track`, `exam_date_cse`, `exam_date_da`, `countdown_display_mode`, `show_countdown_widget`, `visible_columns` | `active_track IN ('cse','da')`; `countdown_display_mode IN ('hero','compact','hidden')`; `exam_date_* <= 32 chars`; `visible_columns <= 8 KB` |
+| **CSE Partition** | `cse_theory`, `cse_revisions`, `cse_custom_fields`, `cse_notes` | `256 KB` each |
+| **DA Partition** | `da_theory`, `da_revisions`, `da_custom_fields`, `da_notes` | `256 KB` each |
+| **Meta** | `data_version`, `created_at`, `updated_at`, `last_synced_at` | — |
+
+### Table: `public.sync_log` (`6` columns, `5,706` rows, `36 MB`)
+Append-only synchronization audit trail (auto-pruned to ≤ 10 rows per user by `trg_prune_user_sync_log`).
+
+| Column | Type | Nullable | Default | `CHECK` Bound | Description |
+| :--- | :--- | :---: | :--- | :--- | :--- |
+| `id` | `bigint` | **No** | `nextval('sync_log_id_seq'::regclass)` | — | Auto-incrementing log ID |
+| `user_id` | `uuid` | Yes | — | — | User ID performing the sync (`ON DELETE CASCADE`) |
+| `action` | `text` | **No** | — | `char_length <= 64` | `first_login_merge`, `incremental_sync`, or `sync_failed` |
+| `payload_snapshot` | `jsonb` | Yes | — | `NULL` or `<= 8,192 B` | Lightweight metadata summary counts or bounded failure error |
+| `device_info` | `text` | Yes | — | `NULL` or `char_length <= 512` | Browser user-agent and device platform information |
+| `created_at` | `timestamptz` | Yes | `now()` | — | Timestamp of audit entry |
+
+Indexes on `public.sync_log`: `sync_log_pkey`, `sync_log_user_id_idx`, `sync_log_user_id_created_at_idx`, `sync_log_created_at_idx` (note: Performance Advisor flags `sync_log_created_at_idx` as unused; `sync_log_user_id_idx` is a prefix of `sync_log_user_id_created_at_idx`).
 
 ---
 
 ## 3. Row Level Security (RLS) & Table Grants
 
-All public user tables have **Row Level Security (RLS) enabled** to enforce strict multi-tenant data isolation at the database level.
+All four public user tables have **Row Level Security enabled (`relrowsecurity = true`, `relforcerowsecurity = false`)** to enforce strict multi-tenant data isolation:
 
 ```sql
--- RLS Activation Status
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.user_progress ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.user_tracker ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.sync_log ENABLE ROW LEVEL SECURITY;
 ```
 
-### Security Policies (`pg_policies`)
+### Security Policies (`pg_policies`, 9 total)
+1. **`public.profiles`**: `SELECT` (`(( SELECT auth.uid() AS uid) = id)`) for `authenticated`.
+2. **`public.user_progress`**: `SELECT`, `INSERT`, `UPDATE` (`USING` + `WITH CHECK` `(( SELECT auth.uid() AS uid) = user_id)`) for `authenticated`.
+3. **`public.user_tracker`**: `SELECT`, `INSERT`, `UPDATE`, `DELETE` (`(( SELECT auth.uid() AS uid) = user_id)`) for `authenticated`.
+4. **`public.sync_log`**: `INSERT` (`WITH CHECK (( SELECT auth.uid() AS uid) = user_id)`) for `authenticated`.
 
-1. **`public.profiles`**:
-   - `SELECT`: `((SELECT auth.uid() AS uid) = id)` for `authenticated` role.
-   - Users can only read their own profile row.
-2. **`public.user_progress`**:
-   - `SELECT`: `((SELECT auth.uid() AS uid) = user_id)` for `authenticated` role.
-   - `INSERT`: `((SELECT auth.uid() AS uid) = user_id)` for `authenticated` role.
-   - `UPDATE`: `((SELECT auth.uid() AS uid) = user_id)` with check `((SELECT auth.uid() AS uid) = user_id)`.
-   - Users can only read, insert, and update their own progress record.
-3. **`public.sync_log`**:
-   - `INSERT`: `((SELECT auth.uid() AS uid) = user_id)` for `authenticated` role.
-   - Users can append audit logs for their own user ID.
-
-### Role Privileges
-- `anon` role has **zero** table grants on `public.profiles`, `public.user_progress`, or `public.sync_log`. Unauthenticated requests cannot read or write data.
-- `authenticated` role is granted `SELECT` on `profiles`, `SELECT, INSERT, UPDATE` on `user_progress`, and `INSERT` on `sync_log`.
+### Live Role Privileges (`2026-12-25`)
+- `anon`: **zero** table grants on all four public tables.
+- `authenticated`:
+  - `profiles`: `SELECT`
+  - `user_progress`: `INSERT, SELECT, UPDATE`
+  - `sync_log`: `INSERT`
+  - `user_tracker`: `DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE` *(candidate to revoke `REFERENCES, TRIGGER, TRUNCATE` for strict least privilege)*
+- `postgres` & `service_role`: full privileges.
 
 ---
 
-## 4. Functions & Triggers
+## 4. Functions & Triggers (`2026-12-25`)
 
-### `public.handle_new_auth_user()`
-Automatically provisions or updates a `public.profiles` record whenever a user is created or updated in `auth.users` via OAuth (`SET search_path = ''`, schema-qualified references, `EXECUTE` revoked from `PUBLIC`/`anon`/`authenticated`; migration `20261201000200_harden_handle_new_auth_user.sql`).
+### 1. `public.handle_new_auth_user()` — Hardened
+Automatically provisions or updates a `public.profiles` record whenever a user is created or updated in `auth.users` via OAuth (`SECURITY DEFINER`, `SET search_path = ''`, schema-qualified references, `EXECUTE` revoked from `PUBLIC`/`anon`/`authenticated`; migration `20261201000200_harden_handle_new_auth_user.sql`).
 
 ```sql
 CREATE OR REPLACE FUNCTION public.handle_new_auth_user()
 RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = ''
+SET search_path TO ''
 AS $function$
 begin
   insert into public.profiles as p (id, email, full_name, avatar_url)
@@ -162,69 +168,65 @@ begin
   return new;
 end;
 $function$;
-
-REVOKE ALL ON FUNCTION public.handle_new_auth_user() FROM PUBLIC, anon, authenticated;
-
--- Trigger Binding:
-CREATE TRIGGER on_auth_user_created
-  AFTER INSERT OR UPDATE OF email, raw_user_meta_data
-  ON auth.users
-  FOR EACH ROW
-  EXECUTE FUNCTION public.handle_new_auth_user();
 ```
+
+Trigger: `on_auth_user_created` on `auth.users` (`AFTER INSERT OR UPDATE OF email, raw_user_meta_data`).
+
+### 2. `public.prune_user_sync_log()` — Hardened
+Fires `AFTER INSERT` on `public.sync_log` (`trg_prune_user_sync_log`) and deletes rows beyond the latest `10` per `user_id` using `sync_log_user_id_created_at_idx`. `SECURITY DEFINER`, `SET search_path = ''`, `EXECUTE` revoked from `PUBLIC`/`anon`/`authenticated` (migration `20261201000000_bound_jsonb_and_prune_sync_log.sql`).
+
+### 3. `public.handle_user_tracker_updated_at()` — Live Drift Flagged
+Trigger: `set_user_tracker_timestamp` on `public.user_tracker` (`BEFORE UPDATE`). `SECURITY INVOKER`.
+- **Live state (`2026-12-25`)**: `proconfig = null` (mutable `search_path`, unqualified `timezone('utc'::text, now())`), flagged `WARN: 0011_function_search_path_mutable` by Supabase Security Advisor. Local `supabase/migrations/20260901_user_tracker.sql` already contains the hardened `SET search_path = ''` + `pg_catalog.*` definition, which should be re-applied to the hosted database.
 
 ---
 
 ## 5. JSONB Contracts & Data Shapes
 
-### Progress Payload Shape (`public.user_progress`)
+### Progress Payload Shape (`public.user_progress`, Tier 1)
 ```json
 {
   "user_id": "00000000-0000-0000-0000-000000000000",
-  "solved_questions": ["go:123", "go:456"],
+  "solved_questions": ["go:123"],
+  "solved_removals": {},
+  "solved_timestamps": {},
   "bookmarks": ["go:123"],
+  "bookmark_removals": [],
   "aptitude_solved": ["APT-001"],
+  "aptitude_solved_removals": {},
+  "aptitude_solved_timestamps": {},
   "aptitude_bookmarks": ["APT-002"],
+  "aptitude_bookmark_removals": [],
   "da_solved": ["da:linear-algebra:q1"],
+  "da_solved_removals": {},
+  "da_solved_timestamps": {},
   "da_bookmarks": ["da:linear-algebra:q2"],
+  "da_bookmark_removals": [],
+  "isro_solved": [],
+  "isro_solved_removals": {},
+  "isro_solved_timestamps": {},
+  "isro_bookmarks": [],
+  "isro_bookmark_removals": [],
+  "ugcnet_solved": [],
+  "ugcnet_solved_removals": {},
+  "ugcnet_solved_timestamps": {},
+  "ugcnet_bookmarks": [],
+  "ugcnet_bookmark_removals": [],
   "notes": {
-    "go:123": {
-      "text": "Review B+ tree split conditions.",
-      "updatedAt": "2026-08-14T10:00:00.000Z"
-    }
+    "go:123": { "text": "Review B+ tree split conditions.", "updatedAt": "2026-08-14T10:00:00.000Z" }
   },
   "progress_records": {
-    "standard": {
-      "go:123": {
-        "attempts": 2,
-        "correctAttempts": 1,
-        "incorrectAttempts": 1,
-        "firstSubmittedAt": "2026-08-14T10:00:00.000Z",
-        "lastSubmittedAt": "2026-08-14T10:05:00.000Z",
-        "history": [
-          {
-            "submittedAt": "2026-08-14T10:05:00.000Z",
-            "correct": true,
-            "durationMs": 45000,
-            "type": "MCQ"
-          }
-        ]
-      }
-    },
+    "standard": {},
     "aptitude": {},
-    "da": {}
+    "da": {},
+    "isro": {},
+    "ugcnet": {},
+    "streak_freeze": {}
   },
-  "mock_history": [
-    {
-      "testId": "mock-full-length-2026-08-14",
-      "startedAt": "2026-08-14T09:00:00.000Z",
-      "submittedAt": "2026-08-14T12:00:00.000Z",
-      "score": 68.5,
-      "totalMarks": 100
-    }
-  ],
+  "mock_history": [],
+  "mock_history_removals": [],
   "data_version": 1,
-  "last_synced_at": "2026-08-15T00:00:00.000Z"
+  "last_synced_at": "2026-12-25T00:00:00.000Z"
 }
 ```
 
@@ -232,17 +234,19 @@ CREATE TRIGGER on_auth_user_created
 
 | Local Storage Key | Supabase Column | Type |
 | :--- | :--- | :--- |
-| `gate_qa_solved_questions` | `solved_questions` | `jsonb` array of strings |
-| `gate_qa_bookmarked_questions` | `bookmarks` | `jsonb` array of strings |
+| `gate_qa_solved_questions` / `*_removals` / `*_timestamps` | `solved_questions` / `solved_removals` / `solved_timestamps` | `jsonb` |
+| `gate_qa_bookmarked_questions` / `gate_qa_bookmark_removals` | `bookmarks` / `bookmark_removals` | `jsonb` |
 | `gate_qa_user_notes` | `notes` | `jsonb` object |
-| `gateqa-apt-solved-questions` | `aptitude_solved` | `jsonb` array of strings |
-| `gateqa-apt-bookmarked-questions` | `aptitude_bookmarks` | `jsonb` array of strings |
-| `gate_qa_da_solved_questions` | `da_solved` | `jsonb` array of strings |
-| `gate_qa_da_bookmarked_questions` | `da_bookmarks` | `jsonb` array of strings |
-| `gateqa_progress_v1` | `progress_records.standard` | `jsonb` map |
-| `gateqa_apt_progress_v1` | `progress_records.aptitude` | `jsonb` map |
-| `gateqa_da_progress_v1` | `progress_records.da` | `jsonb` map |
-| `gateqa_mock_history_v1` | `mock_history` | `jsonb` array |
+| `gateqa-apt-solved-questions` / `*_removals` / `*_timestamps` | `aptitude_solved` / `aptitude_solved_removals` / `aptitude_solved_timestamps` | `jsonb` |
+| `gateqa-apt-bookmarked-questions` / `gateqa-apt-bookmark-removals` | `aptitude_bookmarks` / `aptitude_bookmark_removals` | `jsonb` |
+| `gate_qa_da_solved_questions` / `*_removals` / `*_timestamps` | `da_solved` / `da_solved_removals` / `da_solved_timestamps` | `jsonb` |
+| `gate_qa_da_bookmarked_questions` / `gate_qa_da_bookmark_removals` | `da_bookmarks` / `da_bookmark_removals` | `jsonb` |
+| `gate_qa_isro_*` | `isro_*` (5 columns) | `jsonb` |
+| `gate_qa_ugcnet_*` | `ugcnet_*` (5 columns) | `jsonb` |
+| `gateqa_progress_v1` / `gateqa_apt_progress_v1` / `gateqa_da_progress_v1` / `gateqa_isro_progress_v1` / `gateqa_ugcnet_progress_v1` | `progress_records.{standard,aptitude,da,isro,ugcnet}` | `jsonb` map |
+| `gateqa_streak_freeze_v1` | `progress_records.streak_freeze` | `jsonb` map |
+| `gateqa_mock_history_v1` / `gateqa_mock_history_removals_v1` | `mock_history` / `mock_history_removals` | `jsonb` array |
+| `gate_qa_tracker_cse_v1` / `gate_qa_tracker_da_v1` / `gate_qa_tracker_prefs_v1` | `public.user_tracker` | table row |
 
 ---
 
@@ -250,12 +254,9 @@ CREATE TRIGGER on_auth_user_created
 
 To prevent sync failures during remote schema updates or legacy database setups, the cloud sync engine implements a **3-Tier Graceful Degradation Strategy** (while short-circuiting immediately on PostgreSQL `23514` `check_violation` errors so oversized payloads do not cascade into fallback retries):
 
-1. **Tier 1 (Complete Schema)**:
-   - Upserts all columns: `solved_questions`, `bookmarks`, `notes`, `aptitude_solved`, `aptitude_bookmarks`, `da_solved`, `da_bookmarks`, `progress_records`, `mock_history`.
-2. **Tier 2 (Fallback on missing DA columns — `PGRST204`)**:
-   - If PostgREST reports `da_solved` or `da_bookmarks` column missing, strips DA columns and stores DA progress safely inside `progress_records.da` and `progress_records.da_solved`.
-3. **Tier 3 (Core Baseline Fallback — missing Aptitude & DA columns)**:
-   - If both Aptitude and DA dedicated columns are absent, drops back to core baseline (`solved_questions`, `bookmarks`, `notes`, `mock_history`, `progress_records`). All progress is securely serialized within `progress_records` without dropping data.
+1. **Tier 1 (Complete 32-Column Schema)**: Upserts all native CSE, Aptitude, DA, ISRO, UGC NET, and `mock_history_removals` columns directly.
+2. **Tier 2 (Fallback on missing DA / ISRO / UGC NET / `mock_history_removals` columns)**: Retains CSE + Aptitude top-level columns and safely embeds DA, ISRO, UGC NET, and `mock_history_removals` fields inside `progress_records`.
+3. **Tier 3 (Core Baseline Fallback)**: Drops back to baseline (`solved_questions`, `bookmarks`, `notes`, `mock_history`, `progress_records`) and embeds all stream/tombstone fields inside `progress_records` without dropping data.
 
 ---
 
@@ -265,22 +266,23 @@ To prevent sync failures during remote schema updates or legacy database setups,
 Local Practice Event (Answer solved, Bookmark toggled, Mock submitted)
         │
         ▼
-Write to localStorage immediately (0ms)
+Write to localStorage immediately (0ms) + touch gateqa_sync_meta
         │
         ▼
 Is User Signed In?
    ├── NO  ─> Complete.
-   └── YES ─> Enqueue sync operation in SyncQueue (Debounce: 3000ms)
+   └── YES ─> Debounce 750ms (respecting MIN_SYNC_INTERVAL_MS = 120s cooldown;
+              cross-tab dedup via BroadcastChannel("gateqa_sync_channel"))
                     │
                     ▼
               Network Available?
-                 ├── NO  ─> Retain in queue, sync automatically on 'online' event
-                 └── YES ─> Send upsert payload to Supabase
+                 ├── NO  ─> Retain in gate_qa_sync_queue, flush on 'online'
+                 └── YES ─> Conditional GET -> merge -> upsert (progress &/or tracker)
                                  │
-                                 ├── SUCCESS ─> Record bounded sync_log audit entry (auto-pruned to <= 10/user in DB)
-                                 └── FAILURE ─> Trigger Tier 2/3 fallback (unless 23514 check_violation) or retry with backoff
+                                 ├── SUCCESS ─> Sampled sync_log (~1%; 100% first login), auto-pruned <= 10/user
+                                 └── FAILURE ─> Log sync_failed (100%); Tier 2/3 fallback (unless 23514) or retry
 ```
 
 ### Database Size & Retention Guardrails (DEC-323)
-- Migration `supabase/migrations/20261201000000_bound_jsonb_and_prune_sync_log.sql` adds `CHECK` constraints bounding `pg_column_size(...)` across `user_progress`, `user_tracker`, and `sync_log`, adds composite/timestamp indexes on `sync_log`, and installs `public.prune_user_sync_log()` (`AFTER INSERT` trigger, `SECURITY DEFINER`, `SET search_path = ''`) to keep at most 10 `sync_log` rows per user.
-- Client inserts in `src/utils/cloudSyncManager.js` use `buildBoundedSyncLogEntry()` (`device_info <= 512` chars, `action <= 64` chars, `payload_snapshot <= 8192` bytes) and `normalizeTrackerScalarPrefs()`.
+- Migration `supabase/migrations/20261201000000_bound_jsonb_and_prune_sync_log.sql` (live verified) adds `CHECK` constraints bounding `pg_column_size(...)` / `char_length(...)` across `user_progress`, `user_tracker`, and `sync_log` (`45` total validated `CHECK` constraints including `20261225000000`), adds `sync_log` indexes, and installs `public.prune_user_sync_log()`.
+- Client inserts in `src/utils/cloudSyncManager.js` use `buildBoundedSyncLogEntry()` (`device_info <= 512` chars, `action <= 64` chars, `error <= 500` chars, `payload_snapshot <= 8,192 B`) and `normalizeTrackerScalarPrefs()`.
