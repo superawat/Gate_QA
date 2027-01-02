@@ -12,7 +12,8 @@ Before doing research or writing code:
    - `question-data-pipeline/`: **Mandatory workflow for ANY question discrepancy** (wrong answer key, MCQ/MSQ/NAT/MTA type conversion, broken stem/LaTeX/options/diagrams, mismatched detailed solution, or taxonomy fix across CSE, DA, ISRO, EC/EE/ME/CE, and Special Aptitude).
    - `supabase/`: Guidelines and rules for Supabase SDK, Auth, and Cloud Sync.
    - `supabase-postgres-best-practices/`: SQL performance, indexing, and Row Level Security (RLS) standards.
-   - `baseline-ui/`: Anti-slop UI standards, high information density, tabular numbers, and fast interactions.
+   - `anti-slop-ui/`: **Mandatory GateQA UI design restraint & de-slop skill** — always read before creating, modifying, or polishing any JSX/TSX/CSS UI to eliminate AI slop (gradients, glows, border beams, glassmorphism, bouncy hover-lifts, card clutter, raw hex drift, emoji chrome, mobile bugs) while protecting TCS iON mock exam parity.
+   - `baseline-ui/`: Anti-slop UI standards, high information density, tabular numbers, and fast interactions (note: `anti-slop-ui/` overrides its `cn()` rule since `clsx`/`tailwind-merge` are not installed).
    - `better-typography/`: Line-length measure caps, tabular numerals, semantic scale, and typography hierarchy.
    - `find-skills/`: Community skill discovery helper.
 3. **Keep Docs & Memory in Sync**: Whenever modifying core data contracts, UI shells, or auth flows, update the corresponding `docs/` file and `.llm-memory/` note.
@@ -71,7 +72,17 @@ Before doing research or writing code:
 
 ---
 
-## 5. Question & Answer Maintenance Protocol
+## 5. UI Authoring & Anti-Slop Protocol
+
+Whenever writing new UI, editing existing components/styles, or polishing screens to remove AI slop:
+1. **Load the UI Skills First**: Read [`.agents/skills/anti-slop-ui/SKILL.md`](file:///.agents/skills/anti-slop-ui/SKILL.md) alongside [`.agents/skills/baseline-ui/SKILL.md`](file:///.agents/skills/baseline-ui/SKILL.md) and [`.agents/skills/better-typography/SKILL.md`](file:///.agents/skills/better-typography/SKILL.md) before editing any JSX, TSX, or CSS. For legacy visual notes in `.llm-memory/domain/ui.md` or old changelog entries, treat `anti-slop-ui` as the current visual source of truth while keeping functional contracts intact.
+2. **Design Restraint & Tokens**: Use flat `var(--color-*)` tokens from `src/index.css`, `DM Serif Display` (`--font-display`) strictly for editorial titles/brand headers, `Inter` for body/math/tables, `react-icons` (no emojis), `tabular-nums` for dynamic values, `100dvh` + `safe-area-inset`, `text-base sm:text-sm` inputs, and ≤ `200ms` compositor-only motion respecting `prefers-reduced-motion`. Do **not** import `cn()`/`clsx`/`tailwind-merge` (not installed).
+3. **Protect Exam & Layout Invariants**: Never "de-slop" the frozen 1:1 TCS iON active exam shell (`MockTestShell.jsx` exam stage, `MockTest.css`), `calculator/calculator.html`, or the `AnswerPanel.jsx` / `DetailedSolutionView.jsx` action bar contract.
+4. **Audit & Verify**: Run `npm run qa:audit-ui-slop -- <changed files/dirs>` (documented in `anti-slop-ui/SKILL.md`), make minimal scoped edits preserving `data-testid`/props/aria contracts, verify light + dark + mobile (`360px`) + desktop + reduced-motion, and run affected Vitest tests and `npm run typecheck`.
+
+---
+
+## 6. Question & Answer Maintenance Protocol
 
 Whenever fixing question answers, converting question types (MCQ/MSQ/NAT/MTA), repairing formulas/options, resolving mismatched detailed solutions, or fixing taxonomy/diagram issues (including user reports in `plan/.../*.md`):
 1. **Load the Pipeline Skill First**: Read [`.agents/skills/question-data-pipeline/SKILL.md`](file:///.agents/skills/question-data-pipeline/SKILL.md), [`docs/QUESTION_DATA_CORRECTION_RUNBOOK.md`](file:///docs/QUESTION_DATA_CORRECTION_RUNBOOK.md), and [`docs/QUESTION_JSON_RESOLUTION_PLAN.md`](file:///docs/QUESTION_JSON_RESOLUTION_PLAN.md) before editing any question data.

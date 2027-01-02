@@ -79,6 +79,7 @@
     "qa:validate-aptitude-images": "node scripts/qa/validate-aptitude-images.mjs",
     "qa:validate-question-images": "node scripts/qa/validate-question-images.mjs",
     "qa:recheck-gateoverflow-pyqs": "npm run qa:audit-historical-papers && npm run qa:audit-pre-2010-gateoverflow && node scripts/qa/gateoverflow-answer-coverage.js && node scripts/qa/assert-gateoverflow-recheck.js",
+    "qa:audit-ui-slop": "node scripts/qa/audit-ui-slop.mjs",
     "qa:validate-bundle-budget": "node scripts/qa/validate-bundle-budget.mjs",
     "qa:validate-landing-network": "node scripts/qa/validate-landing-network.mjs",
     "qa:validate-public-parity": "node scripts/qa/validate-public-parity.js",
