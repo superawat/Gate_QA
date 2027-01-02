@@ -1,5 +1,5 @@
 import React from "react";
-import { FaArrowRight, FaCheckCircle, FaRegStar, FaStar } from "react-icons/fa";
+import { FaArrowRight, FaCheckCircle, FaChevronRight, FaRegStar, FaStar } from "react-icons/fa";
 import { preloadSolveExperience } from "../../utils/routePreload";
 import { getDisplayQuestionTypeToken, MTA_EXPLANATION_TEXT } from "../../utils/questionType";
 import { QuestionService } from "../../services/QuestionService";
@@ -81,7 +81,7 @@ const QuestionPickerList = ({
   onOpenQuestion,
   className = "",
 }) => (
-  <section className={`practice-question-list overflow-hidden rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] shadow-[var(--shadow-card)] xl:flex xl:min-h-0 xl:flex-col ${className}`}>
+  <section className={`practice-question-list overflow-hidden rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] md:shadow-[var(--shadow-card)] xl:flex xl:min-h-0 xl:flex-col ${className}`}>
     <div className="practice-question-table-head hidden grid-cols-[88px_minmax(0,1.8fr)_135px_175px_150px] gap-4 border-b border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] px-4 sm:px-5 py-1.5 sm:py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--color-text-muted)] md:grid">
       <span>Index</span>
       <span>Question</span>
@@ -94,6 +94,9 @@ const QuestionPickerList = ({
       {questions.map((question, index) => {
         const sequenceNumber = pageStartIndex + index + 1;
         const typeToken = getDisplayQuestionTypeToken(question);
+        const titleText = question?.title || "Untitled question";
+        const yearSetLabel = question?.yearSetLabel || "Unknown Year";
+        const titleIncludesYear = /\b(?:19|20)\d{2}\b/.test(titleText);
         const subjectLabel = question?.subjectLabel || question?.subject || "Unknown Subject";
         const subtopicLabel = Array.isArray(question?.subtopics) && question.subtopics[0]?.label
           ? question.subtopics[0].label
@@ -112,30 +115,52 @@ const QuestionPickerList = ({
             onPointerEnter={() => prefetchQuestionShard(question)}
             onFocus={() => prefetchQuestionShard(question)}
             onTouchStart={() => prefetchQuestionShard(question)}
-            className="practice-question-row group block w-full px-4 sm:px-5 py-2.5 text-left transition hover:bg-[color:var(--color-surface-muted)] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-sky-500"
+            className="practice-question-row group block w-full px-3 py-2.5 sm:px-5 text-left transition-colors duration-150 hover:bg-[color:var(--color-surface-muted)] active:bg-[color:var(--color-surface-muted)] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-sky-500"
           >
-            <div className="practice-question-row-grid flex flex-col gap-2.5 md:grid md:grid-cols-[88px_minmax(0,1.8fr)_135px_175px_150px] md:items-center md:gap-4">
-              <div className="practice-question-kicker flex items-center justify-between gap-3 md:block">
+            <div className="practice-question-row-grid flex items-center gap-2.5 md:grid md:grid-cols-[88px_minmax(0,1.8fr)_135px_175px_150px] md:items-center md:gap-4">
+              <div className="practice-question-kicker hidden md:block">
                 <span className="text-sm font-semibold tabular-nums text-[color:var(--color-text)]">#{sequenceNumber}</span>
-                {typeToken ? (
-                  <span
-                    title={typeToken === "mta" ? MTA_EXPLANATION_TEXT : undefined}
-                    className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase ring-1 ring-inset md:hidden ${typeStyles[typeToken] || typeStyles.unknown}`}
-                  >
-                    {typeToken === "multi_nat" ? "Multi-NAT" : typeToken}
-                  </span>
-                ) : null}
               </div>
 
-              <div className="min-w-0">
-                <p className="practice-question-title text-sm sm:text-[15px] font-semibold leading-snug text-[color:var(--color-text)] line-clamp-2 md:line-clamp-3">
-                  {question?.title || "Untitled question"}
-                </p>
-                <div className="practice-question-meta mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-[color:var(--color-text-muted)] md:hidden">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start justify-between gap-2 md:block">
+                  <p className="practice-question-title min-w-0 text-[13.5px] sm:text-[15px] font-semibold leading-snug text-[color:var(--color-text)] line-clamp-2 md:line-clamp-3">
+                    <span className="mr-1.5 text-xs font-medium tabular-nums text-[color:var(--color-text-muted)] md:hidden">#{sequenceNumber}</span>
+                    {titleText}
+                  </p>
+                  <div className="flex shrink-0 items-center gap-1 pt-0.5 md:hidden">
+                    {isSolved ? (
+                      <span className="inline-flex items-center" title="Solved">
+                        <FaCheckCircle
+                          className="h-3.5 w-3.5 text-[color:var(--color-success-text)]"
+                          aria-hidden="true"
+                        />
+                        <span className="sr-only">Solved</span>
+                      </span>
+                    ) : isBookmarked ? (
+                      <span className="inline-flex items-center" title="Saved">
+                        <FaStar
+                          className="h-3.5 w-3.5 text-[color:var(--color-warning-text)]"
+                          aria-hidden="true"
+                        />
+                        <span className="sr-only">Saved</span>
+                      </span>
+                    ) : null}
+                    {typeToken ? (
+                      <span
+                        title={typeToken === "mta" ? MTA_EXPLANATION_TEXT : undefined}
+                        className={`inline-flex rounded-md px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-none ring-1 ring-inset ${typeStyles[typeToken] || typeStyles.unknown}`}
+                      >
+                        {typeToken === "multi_nat" ? "Multi-NAT" : typeToken}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+                <div className="practice-question-meta mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs leading-tight text-[color:var(--color-text-muted)] md:hidden">
                   {isIsroQuestionByMetadata(question) ? (
                     <span
                       data-testid="isro-badge-mobile"
-                      className="inline-flex rounded-full border border-amber-400/40 bg-amber-100 dark:bg-amber-950/40 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-amber-800 dark:text-amber-300"
+                      className="inline-flex rounded border border-amber-400/40 bg-amber-100 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide text-amber-800 dark:text-amber-300"
                     >
                       ISRO CS
                     </span>
@@ -143,20 +168,20 @@ const QuestionPickerList = ({
                   {isUgcnetQuestionByMetadata(question) ? (
                     <span
                       data-testid="ugcnet-badge-mobile"
-                      className="inline-flex rounded-full border border-teal-400/40 bg-teal-100 dark:bg-teal-950/40 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-teal-800 dark:text-teal-300"
+                      className="inline-flex rounded border border-teal-400/40 bg-teal-100 dark:bg-teal-950/40 px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide text-teal-800 dark:text-teal-300"
                     >
                       UGC NET
                     </span>
                   ) : null}
                   {["ec", "ee", "me", "ce"].includes(getQuestionTrack(question)) ? (
-                    <span className="inline-flex rounded-full border border-amber-400/40 bg-amber-100 dark:bg-amber-950/40 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-amber-800 dark:text-amber-300">
+                    <span className="inline-flex rounded border border-amber-400/40 bg-amber-100 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide text-amber-800 dark:text-amber-300">
                       GATE {getQuestionTrack(question).toUpperCase() === "EC" ? "EC (ECE)" : getQuestionTrack(question).toUpperCase()}
                     </span>
                   ) : null}
                   {isItQuestion(question) ? (
                     <span
                       data-testid="gate-it-badge-mobile"
-                      className="inline-flex rounded-full border border-cyan-300 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/40 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-cyan-800 dark:text-cyan-300"
+                      className="inline-flex rounded border border-cyan-300 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/40 px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide text-cyan-800 dark:text-cyan-300"
                     >
                       GATE IT
                     </span>
@@ -165,17 +190,21 @@ const QuestionPickerList = ({
                     <span
                       data-testid="ga-papers-badge-mobile"
                       title={`Also asked in: ${otherPapers.map((sp) => sp?.label || "").filter(Boolean).join(" • ")}`}
-                      className="inline-flex rounded-full border border-indigo-300/60 dark:border-indigo-700/60 bg-indigo-50/70 dark:bg-indigo-950/40 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-indigo-700 dark:text-indigo-300 tabular-nums"
+                      className="inline-flex rounded border border-indigo-300/60 dark:border-indigo-700/60 bg-indigo-50/70 dark:bg-indigo-950/40 px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide text-indigo-700 dark:text-indigo-300 tabular-nums"
                     >
                       +{otherPapers.length} {otherPapers.length === 1 ? "paper" : "papers"}
                     </span>
                   ) : null}
-                  <span className="tabular-nums">{question?.yearSetLabel || "Unknown Year"}</span>
-                  <span className="h-1 w-1 rounded-full bg-[color:var(--color-neutral-border)]" />
+                  {!titleIncludesYear ? (
+                    <>
+                      <span className="tabular-nums">{yearSetLabel}</span>
+                      <span className="text-[color:var(--color-neutral-border)]" aria-hidden="true">·</span>
+                    </>
+                  ) : null}
                   <span>{subjectLabel}</span>
                   {subtopicLabel ? (
                     <>
-                      <span className="h-1 w-1 rounded-full bg-[color:var(--color-neutral-border)]" />
+                      <span className="text-[color:var(--color-neutral-border)]" aria-hidden="true">·</span>
                       <span>{subtopicLabel}</span>
                     </>
                   ) : null}
@@ -183,24 +212,16 @@ const QuestionPickerList = ({
                     question.taxonomy.secondary.map((sec, i) => (
                       <span
                         key={`sec-tag-${i}`}
-                        className="rounded-full border border-dashed border-indigo-400/50 bg-indigo-50/60 dark:bg-indigo-950/30 px-2 py-0.5 text-[9px] font-medium text-indigo-700 dark:text-indigo-300"
+                        className="rounded border border-dashed border-indigo-400/50 bg-indigo-50/60 dark:bg-indigo-950/30 px-1.5 py-0.5 text-[10px] font-medium leading-none text-indigo-700 dark:text-indigo-300"
                       >
                         Also: {sec.subtopicLabel || sec.subjectLabel}
                       </span>
                     ))
                   ) : null}
                 </div>
-                <div className="practice-question-mobile-actions mt-2 flex flex-wrap items-center gap-2 md:hidden">
-                  <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${status.className}`}>
-                    <StatusIcon className={status.iconClassName} />
-                    {status.label}
-                  </span>
-                  <span className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[color:var(--color-primary)] px-3 py-1 text-xs font-semibold text-white">
-                    Open
-                    <FaArrowRight className="text-[0.7rem]" />
-                  </span>
-                </div>
               </div>
+
+              <FaChevronRight className="h-3 w-3 shrink-0 text-[color:var(--color-text-muted)]/60 md:hidden" aria-hidden="true" />
 
               <div className="hidden text-sm font-medium text-[color:var(--color-text)] md:flex md:flex-col md:items-start md:gap-0.5">
                 <span className="tabular-nums">{question?.yearSetLabel || "Unknown Year"}</span>

@@ -308,6 +308,22 @@ const ExplorePage = ({
     return `Showing ${rangeStart}-${rangeEnd} of ${activeFilteredQuestions.length} · ${activeTotalQuestions} total questions`;
   }, [activeFilteredQuestions.length, activeTotalQuestions, isInitialized, startIndex]);
 
+  const mobileResultSummary = useMemo(() => {
+    if (!isInitialized) {
+      return "Loading...";
+    }
+    if (activeFilteredQuestions.length === 0) {
+      return "0 matches";
+    }
+    const rangeStart = (startIndex + 1).toLocaleString();
+    const rangeEnd = Math.min(startIndex + PAGE_SIZE, activeFilteredQuestions.length).toLocaleString();
+    const filteredCount = activeFilteredQuestions.length.toLocaleString();
+    if (activeFilteredQuestions.length === activeTotalQuestions) {
+      return `${rangeStart}–${rangeEnd} of ${filteredCount}`;
+    }
+    return `${rangeStart}–${rangeEnd} of ${filteredCount} (${activeTotalQuestions.toLocaleString()} total)`;
+  }, [activeFilteredQuestions.length, activeTotalQuestions, isInitialized, startIndex]);
+
   const activeFilterCount = useMemo(() => {
     const selectedTypes = Array.isArray(filters.selectedTypes) ? filters.selectedTypes : [];
     const availableTypes = Array.isArray(activeStructuredTags?.questionTypes) && activeStructuredTags.questionTypes.length > 0
@@ -476,38 +492,57 @@ const ExplorePage = ({
             </div>
           ) : null}
 
-          <header className="practice-explore-panel rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-[var(--shadow-card)]">
-            <div className="practice-explore-heading flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-              <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <header className="practice-explore-panel rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-2.5 py-2 sm:px-4 sm:py-3 sm:shadow-[var(--shadow-soft)]">
+            <div className="practice-explore-heading flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+              <div className="order-1 flex flex-1 items-center gap-2 sm:gap-2.5 min-w-0">
                 <nav aria-label="Breadcrumb" className="inline-flex items-center gap-1.5 sm:gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={handleBackHome}
-                    className="inline-flex min-h-[34px] sm:min-h-[36px] items-center gap-1.5 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-2.5 sm:px-3 text-xs sm:text-sm font-semibold text-[color:var(--color-text-muted)] transition hover:text-[color:var(--color-text)] hover:bg-[color:var(--color-surface-muted)] focus:outline-none focus:ring-2 focus:ring-sky-500 shrink-0 shadow-[var(--shadow-soft)]"
+                    className="inline-flex h-9 w-9 sm:w-auto sm:min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] sm:px-3 text-xs sm:text-sm font-semibold text-[color:var(--color-text-muted)] transition-colors duration-150 hover:text-[color:var(--color-text)] hover:bg-[color:var(--color-surface-muted)] focus:outline-none focus:ring-2 focus:ring-sky-500 shrink-0"
                     aria-label="Back to Home"
                     title="Home"
                   >
-                    <FiHome className="text-sm sm:text-base shrink-0" />
-                    <span>Home</span>
+                    <FiHome className="text-base shrink-0" aria-hidden="true" />
+                    <span className="hidden sm:inline">Home</span>
                   </button>
-                  <span className="text-[color:var(--color-text-muted)]/60 text-xs sm:text-sm select-none" aria-hidden="true">/</span>
-                  <span className="text-xs sm:text-sm font-semibold text-[color:var(--color-text)] select-none">
+                  <span className="hidden sm:inline text-[color:var(--color-text-muted)]/60 text-xs sm:text-sm select-none" aria-hidden="true">/</span>
+                  <span className="hidden sm:inline text-xs sm:text-sm font-semibold text-[color:var(--color-text)] select-none">
                     Filter
                   </span>
                 </nav>
-                <div className="min-w-0 pl-2 sm:pl-2.5 border-l border-[color:var(--color-border)]/60">
-                  <h1 className="practice-explore-title font-display text-xl sm:text-2xl font-normal tracking-tight text-[color:var(--color-text)] leading-tight">Explore questions</h1>
-                  <p className="practice-result-summary mt-0.5 text-xs sm:text-sm font-medium tabular-nums text-[color:var(--color-text-muted)] leading-tight">{resultSummary}</p>
+                <div className="min-w-0 sm:pl-2.5 sm:border-l sm:border-[color:var(--color-border)]/60">
+                  <h1 className="practice-explore-title font-display text-[1.2rem] sm:text-2xl font-normal tracking-tight text-[color:var(--color-text)] leading-none truncate">Explore questions</h1>
+                  <p className="practice-result-summary mt-0.5 text-xs sm:text-sm font-medium tabular-nums text-[color:var(--color-text-muted)] leading-tight truncate">
+                    <span className="sm:hidden">{mobileResultSummary}</span>
+                    <span className="hidden sm:inline">{resultSummary}</span>
+                  </p>
                 </div>
               </div>
 
-              <div className="practice-filter-actions flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
+              <button
+                type="button"
+                role="switch"
+                onClick={toggleTheme}
+                aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+                aria-checked={isDarkMode}
+                title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+                className="order-2 sm:order-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] text-[color:var(--color-text)] transition-colors duration-150 hover:bg-[color:var(--color-surface-muted)] focus:outline-none focus:ring-2 focus:ring-sky-500 shrink-0"
+              >
+                {isDarkMode ? (
+                  <FiSun className="h-4 w-4 text-amber-400" aria-hidden="true" />
+                ) : (
+                  <FiMoon className="h-4 w-4 text-[color:var(--color-text-muted)]" aria-hidden="true" />
+                )}
+              </button>
+
+              <div className="practice-filter-actions order-3 flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
                 <button
                   type="button"
                   onClick={handleStartFilteredPractice}
                   disabled={!activeFilteredQuestions.length}
                   aria-label={quickStartLabel}
-                  className="inline-flex min-h-[36px] sm:min-h-[36px] flex-1 sm:flex-initial items-center justify-center gap-1.5 sm:gap-2 rounded-xl bg-[color:var(--color-primary)] px-3 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white shadow-[var(--shadow-soft)] transition hover:bg-[color:var(--color-primary-hover)] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:cursor-not-allowed disabled:opacity-50 min-w-0"
+                  className="inline-flex min-h-[38px] sm:min-h-[36px] flex-1 sm:flex-initial items-center justify-center gap-1.5 sm:gap-2 rounded-lg bg-[color:var(--color-primary)] px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white transition-colors duration-150 hover:bg-[color:var(--color-primary-hover)] focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:cursor-not-allowed disabled:opacity-50 min-w-0"
                 >
                   <FaPlay className="text-[10px] sm:text-xs shrink-0" aria-hidden="true" />
                   <span className="truncate hidden sm:inline">{quickStartLabel}</span>
@@ -517,98 +552,85 @@ const ExplorePage = ({
                   type="button"
                   onClick={handleOpenFilters}
                   aria-keyshortcuts="F"
-                  className="practice-filter-trigger inline-flex min-h-[36px] sm:min-h-[36px] flex-1 sm:flex-initial items-center gap-1.5 sm:gap-2 rounded-xl border border-[color:var(--color-primary-border)] bg-[color:var(--color-primary-soft)] px-2.5 sm:px-3 py-1 sm:py-1.5 text-left text-xs sm:text-sm font-semibold text-[color:var(--color-text)] shadow-[var(--shadow-soft)] transition hover:bg-[color:var(--color-primary-soft-hover)] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500 active:scale-[0.98] xl:hidden min-w-0"
+                  className="practice-filter-trigger inline-flex min-h-[38px] sm:min-h-[36px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-lg border border-[color:var(--color-primary-border)] bg-[color:var(--color-primary-soft)] px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold text-[color:var(--color-primary-text)] transition-colors duration-150 hover:bg-[color:var(--color-primary-soft-hover)] focus:outline-none focus:ring-2 focus:ring-sky-500 xl:hidden min-w-0"
                 >
-                  <span className="practice-filter-trigger-icon inline-flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-lg bg-sky-600 text-white shadow-sm">
-                    <FaFilter className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+                  <FaFilter className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  <span className="truncate">Filters</span>
+                  <kbd className="hidden sm:inline rounded border border-[color:var(--color-primary-border)] bg-[color:var(--color-surface)] px-1 py-0.5 text-[10px] font-mono leading-none text-[color:var(--color-text-muted)]">F</kbd>
+                  <span className="shrink-0 rounded-md bg-[color:var(--color-surface)]/80 px-1.5 py-0.5 text-[11px] font-medium leading-none tabular-nums text-[color:var(--color-text-muted)]">
+                    {activeFilterCount > 0 ? (
+                      `${activeFilterCount} active`
+                    ) : (
+                      <>
+                        <span className="sm:hidden">All</span>
+                        <span className="hidden sm:inline">All questions</span>
+                      </>
+                    )}
                   </span>
-                  <span className="flex flex-col min-w-0 leading-tight">
-                    <span className="truncate flex items-center">
-                      <span>Filters</span>
-                      <kbd className="hidden sm:inline ml-1.5 rounded border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] px-1 py-0.5 text-[10px] font-mono leading-none">F</kbd>
-                    </span>
-                    <span className="text-[10px] sm:text-xs font-medium text-[color:var(--color-text-muted)] truncate tabular-nums">
-                      {activeFilterCount > 0 ? `${activeFilterCount} active` : "All questions"}
-                    </span>
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  role="switch"
-                  onClick={toggleTheme}
-                  aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
-                  aria-checked={isDarkMode}
-                  title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
-                  className="inline-flex min-h-[36px] sm:min-h-[36px] min-w-[36px] sm:min-w-[36px] w-[36px] sm:w-[36px] h-[36px] sm:h-[36px] items-center justify-center rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-2 text-[color:var(--color-text)] shadow-[var(--shadow-soft)] transition hover:bg-[color:var(--color-surface-muted)] focus:outline-none focus:ring-2 focus:ring-sky-500 shrink-0"
-                >
-                  {isDarkMode ? (
-                    <FiSun className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
-                  ) : (
-                    <FiMoon className="h-3.5 w-3.5 text-slate-600" aria-hidden="true" />
-                  )}
                 </button>
               </div>
             </div>
 
-            {/* ── Practice mode toggles & Search ───────────────────────────────────────────── */}
-            <div className="practice-mode-and-search mt-2 flex flex-col gap-2 border-t border-[color:var(--color-border)]/60 pt-2 sm:flex-row sm:items-center sm:gap-2.5">
-              <div className="practice-mode-toggles flex flex-wrap shrink-0 items-center gap-1.5 sm:gap-2">
-                <span className="shrink-0 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--color-text-muted)]">
+            {/* ── Search & Practice mode toggle (single row on mobile) ────────────────────── */}
+            <div className="practice-mode-and-search mt-2 flex items-center gap-1.5 sm:gap-2.5 sm:border-t sm:border-[color:var(--color-border)]/60 sm:pt-2">
+              <div className="practice-mode-toggles hidden sm:flex shrink-0 items-center gap-2">
+                <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--color-text-muted)]">
                   Practice mode
                 </span>
-
-                {/* Shuffle toggle */}
-                <button
-                  type="button"
-                  id="practice-shuffle-toggle"
-                  aria-pressed={shufflePractice}
-                  onClick={() => setShufflePractice((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-sky-400 ${
-                    shufflePractice
-                      ? "border-[color:var(--color-primary-border)] bg-[color:var(--color-primary-soft)] text-[color:var(--color-primary-text)]"
-                      : "border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] text-[color:var(--color-text-muted)]"
-                  }`}
-                  title={shufflePractice ? "Questions are shuffled — click to practice in order" : "Questions are in order — click to shuffle"}
-                >
-                  {shufflePractice ? <FaRandom className="text-[10px]" aria-hidden="true" /> : <FaSortAmountDown className="text-[10px]" aria-hidden="true" />}
-                  {shufflePractice ? "Shuffled" : "In Order"}
-                </button>
-
-                {/* Apply-filters toggle — only shown when filters are active */}
-                {activeFilterCount > 0 && (
-                  <button
-                    type="button"
-                    id="practice-apply-filters-toggle"
-                    aria-pressed={applyFiltersToPractice}
-                    onClick={handleToggleApplyFilters}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold tabular-nums transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-sky-400 ${
-                      applyFiltersToPractice
-                        ? "border-[color:var(--color-warning-border)] bg-[color:var(--color-warning-soft)] text-[color:var(--color-warning-text)]"
-                        : "border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] text-[color:var(--color-text-muted)]"
-                    }`}
-                    title={applyFiltersToPractice ? `Practicing ${activeFilteredQuestions.length} filtered questions — click to practice all` : `Practicing all ${activeAllQuestions.length} questions — click to restrict to filters`}
-                  >
-                    <FaFilter className="text-[10px]" aria-hidden="true" />
-                    {applyFiltersToPractice ? `Filters applied (${activeFilteredQuestions.length})` : `All questions (${activeAllQuestions.length})`}
-                  </button>
-                )}
               </div>
 
-              {/* Vertical divider on desktop */}
-              <div className="hidden sm:block h-4 w-px bg-[color:var(--color-border)]/80 shrink-0" aria-hidden="true" />
-
               {/* Search bar filling remaining width */}
-              <div className="practice-search-row min-w-0 flex-1">
+              <div className="practice-search-row min-w-0 flex-1 sm:order-3">
                 <QuestionSearchInput
                   id="explore-search"
                   label="Search questions"
-                  placeholder="Search keywords like dijkstra, paging, or SQL"
+                  placeholder="Search questions, topics..."
                   ariaKeyShortcuts="/"
                   compact
                   hideLabel
                 />
               </div>
+
+              {/* Shuffle toggle inline next to search on mobile */}
+              <button
+                type="button"
+                id="practice-shuffle-toggle"
+                aria-pressed={shufflePractice}
+                onClick={() => setShufflePractice((v) => !v)}
+                className={`inline-flex min-h-[38px] sm:min-h-[32px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-sky-400 sm:order-1 ${
+                  shufflePractice
+                    ? "border-[color:var(--color-primary-border)] bg-[color:var(--color-primary-soft)] text-[color:var(--color-primary-text)]"
+                    : "border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] text-[color:var(--color-text-muted)]"
+                }`}
+                title={shufflePractice ? "Questions are shuffled — click to practice in order" : "Questions are in order — click to shuffle"}
+              >
+                {shufflePractice ? <FaRandom className="text-[11px] shrink-0" aria-hidden="true" /> : <FaSortAmountDown className="text-[11px] shrink-0" aria-hidden="true" />}
+                <span>{shufflePractice ? "Shuffled" : "In Order"}</span>
+              </button>
+
+              {/* Vertical divider on desktop */}
+              <div className="hidden sm:block sm:order-2 h-4 w-px bg-[color:var(--color-border)]/80 shrink-0" aria-hidden="true" />
             </div>
+
+            {activeFilterCount > 0 && (
+              <div className="mt-1.5 flex items-center gap-1.5">
+                <button
+                  type="button"
+                  id="practice-apply-filters-toggle"
+                  aria-pressed={applyFiltersToPractice}
+                  onClick={handleToggleApplyFilters}
+                  className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-semibold tabular-nums transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-sky-400 ${
+                    applyFiltersToPractice
+                      ? "border-[color:var(--color-warning-border)] bg-[color:var(--color-warning-soft)] text-[color:var(--color-warning-text)]"
+                      : "border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] text-[color:var(--color-text-muted)]"
+                  }`}
+                  title={applyFiltersToPractice ? `Practicing ${activeFilteredQuestions.length} filtered questions — click to practice all` : `Practicing all ${activeAllQuestions.length} questions — click to restrict to filters`}
+                >
+                  <FaFilter className="text-[9px]" aria-hidden="true" />
+                  {applyFiltersToPractice ? `Filters applied (${activeFilteredQuestions.length})` : `All questions (${activeAllQuestions.length})`}
+                </button>
+              </div>
+            )}
 
             <div className="practice-active-chips">
               <ActiveFilterChips />

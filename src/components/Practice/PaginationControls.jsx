@@ -42,7 +42,7 @@ const PaginationControls = ({
   return (
     <nav
       aria-label="Question list pagination"
-      className="practice-pagination flex flex-col gap-2 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-3.5 py-1.5 sm:px-4 sm:py-1.5 shadow-[var(--shadow-soft)] sm:flex-row sm:items-center sm:justify-between"
+      className="practice-pagination flex flex-col gap-1.5 sm:gap-2 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-2.5 py-1.5 sm:px-4 sm:py-1.5 sm:shadow-[var(--shadow-soft)] sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="flex items-center justify-between sm:justify-start gap-3 w-full sm:w-auto">
         <p className="text-xs sm:text-sm font-medium tabular-nums text-[color:var(--color-text-muted)]">
