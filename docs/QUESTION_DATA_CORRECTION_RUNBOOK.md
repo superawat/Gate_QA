@@ -371,9 +371,9 @@ npm run qa:validate-aptitude
 
 Whenever modifying question data:
 
-1. **Update `docs/CHANGELOG.md`**: Add an entry under the current date following this exact structure:
+1. **Update Monthly Changelog (`docs/changelog/CHANGELOG_YYYY_MM.md`)**: Add an entry at the top using a monthly **`<MON>-<YY>-<N>`** ID (resets to `1` each month, e.g., `JAN-27-1`) and full date and time (`YYYY-MM-DD HH:MM IST`):
    ```markdown
-   - **Question Data Integrity & Answer Key Correction for `<question_uid>` (DEC-XXX)**:
+   - **Question Data Integrity & Answer Key Correction for `<question_uid>` (`<MON>-<YY>-<N>`, `YYYY-MM-DD HH:MM IST`)**:
      - *Context*: Question `<uid>` (`<exam_title>`, `<subject> - <topic>`) was incorrectly evaluating valid Option X because...
      - *Mathematical & Official Derivation*:
        - Detailed mathematical proof, recurrence expansion, graph analysis, or official GATE key citation.
@@ -386,10 +386,10 @@ Whenever modifying question data:
        - Added automated unit regression tests in `src/utils/evaluateAnswer.test.js` and `src/services/AnswerService.test.js`.
      - *Verification*: Unit tests passing, `npm run qa:validate-data` clean, `npm run typecheck` clean.
    ```
-2. **Update `.llm-memory/decisions.md`**: Record the decision with format:
-   `[YYYY-MM-DD] WHAT: Question Data Integrity & Type/Answer Key Correction for <uid> (DEC-XXX) | WHY: <mathematical and official justification>`
-3. **Update `.llm-memory/progress.md`** & **`.llm-memory/bugs.md`**: Note the resolved item and updated test counts.
-4. **Bump date in `.llm-memory/INDEX.md`**.
+2. **Update `.llm-memory/decisions/decisions_YYYY_MM.md`**: Record the decision with format:
+   `[YYYY-MM-DD HH:MM IST] WHAT: Question Data Integrity & Type/Answer Key Correction for <uid> (<MON>-<YY>-<N>) | WHY: <mathematical and official justification>`
+3. **Update `.llm-memory/progress/progress_YYYY_MM.md`** & **`.llm-memory/bugs/bugs_YYYY_MM.md`**: Note the resolved item and updated test counts with `YYYY-MM-DD HH:MM IST`.
+4. **Bump timestamp in `.llm-memory/INDEX.md`** (keeping row summaries concise).
 5. **Zero-Commit Policy**: Do NOT commit or merge git branches unless explicitly requested by the user.
 
 ---

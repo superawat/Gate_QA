@@ -1,4 +1,4 @@
-﻿# Docs Index
+# Docs Index
 
 This folder is the source of truth for engineering documentation in GateQA.
 
@@ -30,7 +30,7 @@ This folder is the source of truth for engineering documentation in GateQA.
 - `CONTRIBUTING.md`
   - development guardrails and release bump rules
 - `CHANGELOG.md`
-  - versioned release notes
+  - index to monthly changelogs (`docs/changelog/CHANGELOG_YYYY_MM.md`) and pre-2027 archive (`docs/changelog/CHANGELOG_2026_ARCHIVE.md`); entries include `YYYY-MM-DD HH:MM IST` timestamps
 - `KNOWN-LIMITATIONS.md`
   - intentional tradeoffs and known false negatives
 - `DATA-POLICY.md`

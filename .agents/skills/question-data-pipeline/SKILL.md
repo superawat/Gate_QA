@@ -140,9 +140,9 @@ Run **only** the rebuild commands matching the track(s) you modified:
    npm run typecheck
    ```
    (Also run `npm run qa:validate-data` whenever CSE answer registries or `public/questions-with-answers.json` were modified.)
-4. **Update Docs & Memory**:
-   - Log a new `DEC-XXX` entry in `docs/CHANGELOG.md`.
-   - Update `.llm-memory/decisions.md`, `.llm-memory/progress.md`, `.llm-memory/bugs.md`, and bump the date in `.llm-memory/INDEX.md`.
+4. **Update Docs & Memory (Monthly Files, Monthly IDs + Date/Time)**:
+   - Log a new **`<MON>-<YY>-<N>`** entry (e.g., `JAN-27-3`, resetting to `1` each month) in the current month's changelog (`docs/changelog/CHANGELOG_YYYY_MM.md`) with full IST timestamp (`YYYY-MM-DD HH:MM IST`).
+   - Update `.llm-memory/decisions/decisions_YYYY_MM.md`, `.llm-memory/progress/progress_YYYY_MM.md`, `.llm-memory/bugs/bugs_YYYY_MM.md` (with `YYYY-MM-DD HH:MM IST`), and bump the timestamp in `.llm-memory/INDEX.md` (keep rows concise).
    - Update the source issue report file (e.g. `plan/nov_26/...`) with root causes, fixes, and verification results.
 
 ---

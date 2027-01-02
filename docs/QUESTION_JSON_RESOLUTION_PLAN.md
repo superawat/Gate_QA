@@ -383,14 +383,14 @@ Never consider a question fix complete without adding automated regression tests
 
 Every question correction must be permanently recorded:
 
-1. **`docs/CHANGELOG.md`**:
+1. **`docs/changelog/CHANGELOG_YYYY_MM.md`** (indexed in `docs/CHANGELOG.md`):
    Add an entry with format:
-   `- **Question Data Integrity & <Fix Type> for <question_uid> (DEC-XXX)**:`
+   `- **Question Data Integrity & <Fix Type> for <question_uid> (`<MON>-<YY>-<N>`, `YYYY-MM-DD HH:MM IST`)**:`
    Include Context, Mathematical Proof, Resolution, and Verification metrics.
-2. **`.llm-memory/decisions.md`**:
+2. **`.llm-memory/decisions/decisions_YYYY_MM.md`**:
    Add a one-line record:
-   `[YYYY-MM-DD] WHAT: <Description> for <uid> (DEC-XXX) | WHY: <Proof & justification>`
-3. **`.llm-memory/progress.md`**:
-   Record the DEC number and updated test counts.
+   `[YYYY-MM-DD HH:MM IST] WHAT: <Description> for <uid> (<MON>-<YY>-<N>) | WHY: <Proof & justification>`
+3. **`.llm-memory/progress/progress_YYYY_MM.md`**:
+   Record the monthly `<MON>-<YY>-<N>` ID, `YYYY-MM-DD HH:MM IST` timestamp, and updated test counts.
 4. **Zero-Commit Policy**:
    Never commit or merge git branches unless explicitly instructed by the user.
