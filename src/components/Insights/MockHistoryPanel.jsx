@@ -903,12 +903,12 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
 
   return (
     <div className="space-y-3 sm:space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
         <h2 className="text-lg font-bold text-[color:var(--color-text)] sm:text-xl">Recent Mock Attempts</h2>
         <button
           type="button"
           onClick={onStartMockTest}
-          className="inline-flex min-h-[38px] shrink-0 items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-300 dark:hover:bg-emerald-950/50 sm:text-sm"
+          className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border border-[color:var(--color-success-border)] bg-[color:var(--color-success-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--color-success-text)] transition-colors duration-150 hover:opacity-90 sm:text-sm"
         >
           New Mock
         </button>
@@ -916,7 +916,7 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
 
       <MockAnalyticsCharts history={mockAttemptHistory} />
 
-      <div className="space-y-2 sm:space-y-3">
+      <div className="space-y-2.5 sm:space-y-3">
         {mockAttemptHistory.map((attempt) => {
           const attemptTitle = formatMockAttemptTitle(attempt);
           const isOpen = openAttemptId === attempt.id;
@@ -928,7 +928,7 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
             <details
               key={attempt.id}
               open={isOpen}
-              className="rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-2.5 sm:p-3 shadow-[var(--shadow-soft)] overflow-hidden transition-all hover:border-slate-300 dark:hover:border-slate-600 [&[open]]:shadow-lg"
+              className="rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-3 sm:p-3.5 sm:shadow-[var(--shadow-soft)] overflow-hidden transition-colors duration-150 hover:border-[color:var(--color-primary-border)]"
             >
               <summary
                 className="cursor-pointer list-none [&::-webkit-details-marker]:hidden"
@@ -941,14 +941,14 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
                   toggleAttempt(attempt.id);
                 }}
               >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-sky-700 dark:bg-sky-950/40 dark:text-sky-300">
+                <div className="flex flex-wrap items-start justify-between gap-2.5 sm:flex-nowrap sm:items-center sm:gap-3">
+                  <div className="order-1 min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex rounded-md bg-[color:var(--color-primary-soft)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[color:var(--color-primary-text)] border border-[color:var(--color-primary-border)]">
                         {attempt.kindTitle}
                       </span>
                       {attempt.selectedPaperLabel ? (
-                        <span className="inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-600 dark:bg-slate-900 dark:text-slate-300">
+                        <span className="inline-flex rounded-md bg-[color:var(--color-surface-muted)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[color:var(--color-text-muted)] border border-[color:var(--color-border)]">
                           {attempt.selectedPaperLabel}
                         </span>
                       ) : null}
@@ -983,13 +983,13 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
                               handleSaveRename(event, attempt.id);
                             }
                           }}
-                          className="min-w-[10rem] flex-1 max-w-xs rounded-lg border border-sky-400 bg-white px-2.5 py-1 text-base sm:text-sm font-semibold text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30 dark:border-sky-500/70 dark:bg-slate-900 dark:text-slate-100"
+                          className="min-w-[10rem] flex-1 max-w-xs rounded-lg border border-[color:var(--color-primary-border)] bg-[color:var(--color-surface)] px-2.5 py-1 text-base sm:text-sm font-semibold text-[color:var(--color-text)] focus:border-[color:var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-sky-500/30"
                         />
                         <button
                           type="submit"
                           data-testid={`history-rename-save-${attempt.id}`}
                           onClick={(event) => handleSaveRename(event, attempt.id)}
-                          className="inline-flex min-h-[34px] items-center rounded-lg bg-sky-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-sky-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                          className="inline-flex min-h-[34px] items-center rounded-lg bg-[color:var(--color-primary)] px-3 py-1 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[color:var(--color-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                         >
                           Save
                         </button>
@@ -997,47 +997,24 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
                           type="button"
                           data-testid={`history-rename-cancel-${attempt.id}`}
                           onClick={handleCancelRename}
-                          className="inline-flex min-h-[34px] items-center rounded-lg border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                          className="inline-flex min-h-[34px] items-center rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-3 py-1 text-xs font-semibold text-[color:var(--color-text)] transition-colors duration-150 hover:bg-[color:var(--color-surface-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                         >
                           Cancel
                         </button>
                         {renameError ? (
-                          <p role="alert" className="w-full text-xs font-medium text-rose-600 dark:text-rose-400">
+                          <p role="alert" className="w-full text-xs font-medium text-[color:var(--color-danger-text)]">
                             {renameError}
                           </p>
                         ) : null}
                       </form>
                     ) : (
-                      <h3 className="mt-1.5 text-base font-bold text-[color:var(--color-text)] break-words">{attemptTitle}</h3>
+                      <h3 className="mt-1.5 text-base font-bold leading-snug text-[color:var(--color-text)] break-words">{attemptTitle}</h3>
                     )}
-                    <p className="mt-0.5 text-xs text-[color:var(--color-text-muted)] font-medium">{formatAttemptDate(attempt.submittedAt)}</p>
+                    <p className="mt-0.5 text-xs text-[color:var(--color-text-muted)] font-medium tabular-nums">{formatAttemptDate(attempt.submittedAt)}</p>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-end gap-2 tabular-nums">
-                    <div className="rounded-lg bg-slate-50 px-2.5 py-1.5 text-right border border-slate-100 dark:border-slate-800 dark:bg-slate-900/70">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">Score</p>
-                      <p className="mt-0.5 text-base font-bold text-slate-900 leading-none dark:text-slate-100">
-                        {formatMockMarks(attempt.score)} <span className="text-xs text-slate-400 font-normal">/ {formatMockMarks(attempt.maxScore)}</span>
-                      </p>
-                    </div>
-                    <div className="rounded-lg bg-sky-50/70 px-2.5 py-1.5 text-right border border-sky-100 dark:border-sky-900/40 dark:bg-sky-950/30">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-sky-600 dark:text-sky-400">Accuracy</p>
-                      <p className="mt-0.5 text-base font-bold text-sky-900 leading-none dark:text-sky-100">
-                        {formatMockPercent(attemptMetrics.accuracy)}
-                      </p>
-                    </div>
-                    <div className={`rounded-lg px-2.5 py-1.5 text-right border ${attemptMetrics.negativeMarks > 0 ? "bg-rose-50/80 border-rose-100 dark:border-rose-900/40 dark:bg-rose-950/30" : "bg-slate-50 border-slate-100 dark:border-slate-800 dark:bg-slate-900/70"}`}>
-                      <p className={`text-[10px] font-bold uppercase tracking-[0.14em] ${attemptMetrics.negativeMarks > 0 ? "text-rose-600 dark:text-rose-400" : "text-slate-400 dark:text-slate-500"}`}>Negative</p>
-                      <p className={`mt-0.5 text-base font-bold leading-none ${attemptMetrics.negativeMarks > 0 ? "text-rose-800 dark:text-rose-200" : "text-slate-700 dark:text-slate-300"}`}>
-                        {formatMockNegativeMarks(attemptMetrics.negativeMarks)}
-                      </p>
-                    </div>
-                    <div className="rounded-lg bg-slate-50 px-2.5 py-1.5 text-right border border-slate-100 dark:border-slate-800 dark:bg-slate-900/70">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">Limit</p>
-                      <p className="mt-0.5 text-base font-bold text-slate-900 leading-none dark:text-slate-100">
-                        {attempt.durationMinutes} <span className="text-xs text-slate-400 font-normal">min</span>
-                      </p>
-                    </div>
+                  {/* Action buttons (top-right on mobile, far-right on desktop) */}
+                  <div className="order-2 sm:order-3 flex shrink-0 items-center gap-1.5">
                     {isCustomAttempt ? (
                       <button
                         type="button"
@@ -1045,7 +1022,7 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
                         aria-label={`Rename ${attemptTitle}`}
                         title="Rename test"
                         onClick={(event) => handleStartRename(event, attempt)}
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-sky-900/60 dark:hover:bg-sky-950/40 dark:hover:text-sky-300"
+                        className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] sm:bg-[color:var(--color-surface)] text-[color:var(--color-text-muted)] transition-colors duration-150 hover:border-[color:var(--color-primary-border)] hover:bg-[color:var(--color-primary-soft)] hover:text-[color:var(--color-primary-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                       >
                         <FiEdit2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -1056,13 +1033,41 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
                       aria-label={`Delete ${attemptTitle}`}
                       title="Delete mock test"
                       onClick={(event) => handleRequestDelete(event, attempt)}
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-rose-900/60 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
+                      className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] sm:bg-[color:var(--color-surface)] text-[color:var(--color-text-muted)] transition-colors duration-150 hover:border-[color:var(--color-danger-border)] hover:bg-[color:var(--color-danger-soft)] hover:text-[color:var(--color-danger-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                     >
                       <FaTrashAlt className="text-xs" aria-hidden="true" />
                     </button>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-white transition-transform duration-300">
-                      <FaChevronDown className={`text-xs transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                    <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-[color:var(--color-primary)] text-white">
+                      <FaChevronDown className={`text-xs transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                     </span>
+                  </div>
+
+                  {/* Unified flat 4-column metric strip on mobile; compact pills on desktop */}
+                  <div className="order-3 sm:order-2 grid w-full grid-cols-4 divide-x divide-[color:var(--color-border)] rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] py-1.5 tabular-nums sm:flex sm:w-auto sm:divide-x-0 sm:border-0 sm:bg-transparent sm:py-0 sm:gap-2">
+                    <div className="px-1.5 text-center sm:rounded-lg sm:border sm:border-[color:var(--color-border)] sm:bg-[color:var(--color-surface-muted)] sm:px-2.5 sm:py-1.5 sm:text-right">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.12em] text-[color:var(--color-text-muted)]">Score</p>
+                      <p className="mt-0.5 text-sm sm:text-base font-bold text-[color:var(--color-text)] leading-none whitespace-nowrap">
+                        {formatMockMarks(attempt.score)}<span className="text-[11px] sm:text-xs text-[color:var(--color-text-muted)] font-normal">/{formatMockMarks(attempt.maxScore)}</span>
+                      </p>
+                    </div>
+                    <div className="px-1.5 text-center sm:rounded-lg sm:border sm:border-[color:var(--color-primary-border)] sm:bg-[color:var(--color-primary-soft)] sm:px-2.5 sm:py-1.5 sm:text-right">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.12em] text-[color:var(--color-primary-text)]">Accuracy</p>
+                      <p className="mt-0.5 text-sm sm:text-base font-bold text-[color:var(--color-primary-text)] leading-none whitespace-nowrap">
+                        {formatMockPercent(attemptMetrics.accuracy)}
+                      </p>
+                    </div>
+                    <div className="px-1.5 text-center sm:rounded-lg sm:border sm:border-[color:var(--color-border)] sm:bg-[color:var(--color-surface-muted)] sm:px-2.5 sm:py-1.5 sm:text-right">
+                      <p className={`text-[10px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.12em] ${attemptMetrics.negativeMarks > 0 ? "text-[color:var(--color-danger-text)]" : "text-[color:var(--color-text-muted)]"}`}>Negative</p>
+                      <p className={`mt-0.5 text-sm sm:text-base font-bold leading-none whitespace-nowrap ${attemptMetrics.negativeMarks > 0 ? "text-[color:var(--color-danger-text)]" : "text-[color:var(--color-text)]"}`}>
+                        {formatMockNegativeMarks(attemptMetrics.negativeMarks)}
+                      </p>
+                    </div>
+                    <div className="px-1.5 text-center sm:rounded-lg sm:border sm:border-[color:var(--color-border)] sm:bg-[color:var(--color-surface-muted)] sm:px-2.5 sm:py-1.5 sm:text-right">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.12em] text-[color:var(--color-text-muted)]">Limit</p>
+                      <p className="mt-0.5 text-sm sm:text-base font-bold text-[color:var(--color-text)] leading-none whitespace-nowrap">
+                        {attempt.durationMinutes}<span className="text-[11px] sm:text-xs text-[color:var(--color-text-muted)] font-normal">m</span>
+                      </p>
+                    </div>
                   </div>
                 </div>
               </summary>

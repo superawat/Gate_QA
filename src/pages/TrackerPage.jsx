@@ -61,16 +61,16 @@ import TrackerHierarchicalTable from "../components/Tracker/TrackerHierarchicalT
 import TrackerResetModal from "../components/Tracker/TrackerResetModal";
 
 const TRACK_BADGES = {
-  cse: "bg-blue-500/10 border-blue-500/30 text-blue-400",
-  da: "bg-purple-500/10 border-purple-500/30 text-purple-400",
-  ec: "bg-amber-500/10 border-amber-500/30 text-amber-400",
-  ee: "bg-yellow-500/10 border-yellow-500/30 text-yellow-400",
-  me: "bg-rose-500/10 border-rose-500/30 text-rose-400",
-  ce: "bg-cyan-500/10 border-cyan-500/30 text-cyan-400",
+  cse: "bg-[color:var(--color-primary-soft)] border-[color:var(--color-primary-border)] text-[color:var(--color-primary-text)]",
+  da: "bg-[color:var(--color-purple-soft)] border-[color:var(--color-purple-border)] text-[color:var(--color-purple-text)]",
+  ec: "bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300",
+  ee: "bg-yellow-500/10 border-yellow-500/30 text-yellow-700 dark:text-yellow-300",
+  me: "bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300",
+  ce: "bg-cyan-500/10 border-cyan-500/30 text-cyan-700 dark:text-cyan-300",
 };
 
 const TRACK_ACTIVE_BTN = {
-  cse: "bg-blue-600 text-white",
+  cse: "bg-[color:var(--color-primary)] text-white",
   da: "bg-purple-600 text-white",
   ec: "bg-amber-600 text-white",
   ee: "bg-yellow-600 text-white",
@@ -457,70 +457,69 @@ export default function TrackerPage() {
         />
       </Helmet>
 
-      <PageShell showHeader={false} fluid={true} contentClassName="pb-[calc(4.5rem+env(safe-area-inset-bottom,16px))] sm:pb-24 pt-2.5 sm:pt-4 px-2.5 sm:px-6">
+      <PageShell showHeader={false} fluid={true} contentClassName="pb-[calc(4.75rem+env(safe-area-inset-bottom,16px))] sm:pb-24 pt-2 sm:pt-4 px-2 sm:px-6">
         {/* Top Header */}
-        <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4 border-b border-[color:var(--color-border)] pb-2.5 sm:pb-4 mb-2 sm:mb-3">
-          <div>
+        <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 border-b border-[color:var(--color-border)] pb-2 sm:pb-3.5 mb-2 sm:mb-3">
+          <div className="min-w-0">
             <div className="flex items-center gap-1.5 sm:gap-2 mb-1">
               <Link
                 to={HOME_ROUTE}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-semibold text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)] bg-[color:var(--color-surface)] border border-[color:var(--color-border)] hover:bg-[color:var(--color-surface-muted)] shadow-xs transition-all group"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-semibold text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)] bg-[color:var(--color-surface)] border border-[color:var(--color-border)] hover:bg-[color:var(--color-surface-muted)] transition-colors duration-150"
                 aria-label="Back to Home Dashboard"
                 title="Back to Home Dashboard"
               >
-                <FiArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
+                <FiArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Home</span>
               </Link>
-              <span className={`text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full border uppercase tracking-wider ${TRACK_BADGES[activeTrack] || TRACK_BADGES.cse}`}>
+              <span className={`text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-md border uppercase tracking-wider ${TRACK_BADGES[activeTrack] || TRACK_BADGES.cse}`}>
                 Paper: {activeTrackMeta.short}
               </span>
             </div>
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-normal font-display tracking-tight text-[color:var(--color-text)] text-balance">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-normal font-display tracking-tight text-[color:var(--color-text)] text-balance leading-tight">
               GATE {activeTrackMeta.short} Preparation Tracker
             </h1>
-            <p className="text-[11px] sm:text-xs text-[color:var(--color-text-muted)] mt-0.5 text-pretty line-clamp-1 sm:line-clamp-none">
-              Official syllabus coverage, honest PYQ analytics &amp; intelligent revision queue
-            </p>
           </div>
 
           {/* Track Switcher (Adapts strictly to user's selected branches) */}
-          <div className="flex items-center gap-1 sm:gap-1.5 bg-[color:var(--color-surface)] border border-[color:var(--color-border)] p-1 rounded-xl shadow-xs w-full sm:w-auto self-start sm:self-center">
+          <div className="flex items-center gap-1.5 bg-[color:var(--color-surface)] border border-[color:var(--color-border)] p-1 rounded-xl w-full sm:w-auto self-start sm:self-center">
             {branchPref.selectedBranches.map((branchCode) => {
               const disc = DISCIPLINES.find((d) => d.code === branchCode);
               const Icon = disc?.icon || FiCpu;
               const shortName = disc?.short || branchCode.toUpperCase();
               const isActive = activeTrack === branchCode;
-              const activeClass = TRACK_ACTIVE_BTN[branchCode] || "bg-blue-600 text-white";
+              const activeClass = TRACK_ACTIVE_BTN[branchCode] || "bg-[color:var(--color-primary)] text-white";
+              const isSingleBranch = branchPref.selectedBranches.length === 1;
 
               return (
                 <button
                   key={branchCode}
                   type="button"
                   onClick={() => handleTrackChange(branchCode)}
-                  className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
+                  className={`${isSingleBranch ? "flex-none" : "flex-1 sm:flex-none"} inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors duration-150 whitespace-nowrap ${
                     isActive
-                      ? `${activeClass} shadow-sm`
+                      ? activeClass
                       : "text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)] hover:bg-[color:var(--color-bg)]"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
                   <span>GATE {shortName}</span>
                 </button>
               );
             })}
+            <div className="flex-1 sm:hidden" aria-hidden="true" />
             {/* Exam Countdown Toggle Button */}
             <button
               type="button"
               onClick={toggleCountdown}
               aria-label={isCountdownVisible ? "Hide Countdown" : "Show Countdown"}
               title={isCountdownVisible ? "Hide Exam Countdown" : "Show Exam Countdown"}
-              className={`inline-flex min-h-[32px] sm:min-h-[34px] min-w-[32px] sm:min-w-0 items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-lg text-xs font-semibold transition-colors shrink-0 ${
+              className={`inline-flex min-h-[34px] min-w-[34px] sm:min-w-0 items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-lg text-xs font-semibold transition-colors duration-150 shrink-0 ${
                 isCountdownVisible
-                  ? "bg-blue-600/15 text-blue-400 border border-blue-500/30 hover:bg-blue-600/25"
+                  ? "bg-[color:var(--color-primary-soft)] text-[color:var(--color-primary-text)] border border-[color:var(--color-primary-border)]"
                   : "text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)] hover:bg-[color:var(--color-surface-muted)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"
               }`}
             >
-              <FiClock className={`w-3.5 h-3.5 ${isCountdownVisible ? "text-blue-400" : "text-[color:var(--color-text-muted)]"}`} />
+              <FiClock className={`w-3.5 h-3.5 ${isCountdownVisible ? "text-[color:var(--color-primary-text)]" : "text-[color:var(--color-text-muted)]"}`} aria-hidden="true" />
               <span className="hidden sm:inline">
                 {isCountdownVisible ? "Countdown Active" : "Countdown"}
               </span>
@@ -532,12 +531,12 @@ export default function TrackerPage() {
               aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
               aria-checked={isDarkMode}
               title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex min-h-[32px] min-w-[32px] w-[32px] sm:min-h-[34px] sm:min-w-[34px] sm:w-[34px] items-center justify-center rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-1 text-[color:var(--color-text)] shadow-xs transition hover:bg-[color:var(--color-surface-muted)] focus:outline-none focus:ring-2 focus:ring-sky-500 shrink-0"
+              className="inline-flex min-h-[34px] min-w-[34px] w-[34px] items-center justify-center rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-1 text-[color:var(--color-text)] transition-colors duration-150 hover:bg-[color:var(--color-surface-muted)] focus:outline-none focus:ring-2 focus:ring-sky-500 shrink-0"
             >
               {isDarkMode ? (
                 <FiSun className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
               ) : (
-                <FiMoon className="h-3.5 w-3.5 text-slate-600" aria-hidden="true" />
+                <FiMoon className="h-3.5 w-3.5 text-[color:var(--color-text-muted)]" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -554,25 +553,25 @@ export default function TrackerPage() {
         {/* Collapsible Preparation Summary & Metrics Section */}
         <section
           aria-label="Preparation Summary"
-          className="mb-2 sm:mb-2.5 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] shadow-xs transition-colors overflow-hidden"
+          className="mb-2 sm:mb-2.5 rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] transition-colors duration-150 overflow-hidden"
         >
           <button
             type="button"
             onClick={toggleOverview}
-            className="w-full flex items-center justify-between px-2.5 py-1.5 sm:px-3.5 sm:py-2 hover:bg-[color:var(--color-surface-muted)] transition-colors text-left"
+            className="w-full flex items-center justify-between px-2.5 py-1.5 sm:px-3.5 sm:py-2 hover:bg-[color:var(--color-surface-muted)] transition-colors duration-150 text-left"
             aria-expanded={isOverviewOpen}
             aria-controls="tracker-overview-details"
           >
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-              <div className="p-1 sm:p-1.5 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20 shrink-0">
-                <FiTrendingUp className="w-3.5 h-3.5" />
+              <div className="p-1 sm:p-1.5 rounded-lg bg-[color:var(--color-primary-soft)] text-[color:var(--color-primary-text)] border border-[color:var(--color-primary-border)] shrink-0">
+                <FiTrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
               <div className="flex items-center gap-1.5 sm:gap-2.5 flex-wrap min-w-0">
                 <span className="text-xs sm:text-sm font-bold text-[color:var(--color-text)] whitespace-nowrap">
                   Preparation Summary
                 </span>
                 {/* Glanceable metrics summary */}
-                <div className="flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs text-[color:var(--color-text-muted)] flex-wrap">
+                <div className="flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs text-[color:var(--color-text-muted)] flex-wrap tabular-nums">
                   <span className="hidden sm:inline">·</span>
                   <span>Theory: <strong className="text-[color:var(--color-text)] tabular-nums">{overallMetrics.theoryPercentage}%</strong></span>
                   <span>·</span>
@@ -582,11 +581,11 @@ export default function TrackerPage() {
                   {overallMetrics.revisionDueCount > 0 && (
                     <>
                       <span>·</span>
-                      <span className="font-semibold text-amber-500 dark:text-amber-400 tabular-nums">{overallMetrics.revisionDueCount} due</span>
+                      <span className="font-semibold text-[color:var(--color-warning-text)] tabular-nums">{overallMetrics.revisionDueCount} due</span>
                     </>
                   )}
                   {statusFilter !== "all" && (
-                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-500/15 text-blue-400 border border-blue-500/30">
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-[color:var(--color-primary-soft)] text-[color:var(--color-primary-text)] border border-[color:var(--color-primary-border)]">
                       Filter: {statusFilter}
                     </span>
                   )}
@@ -599,7 +598,7 @@ export default function TrackerPage() {
                 {isOverviewOpen ? "Collapse" : "Expand"}
               </span>
               <div className="p-1 rounded-md text-[color:var(--color-text-muted)] border border-[color:var(--color-border)] bg-[color:var(--color-bg)]">
-                <FiChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isOverviewOpen ? "rotate-180" : ""}`} />
+                <FiChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${isOverviewOpen ? "rotate-180" : ""}`} aria-hidden="true" />
               </div>
             </div>
           </button>
@@ -609,21 +608,21 @@ export default function TrackerPage() {
               {/* 3-Pillar Progress Summary */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 pt-2.5 sm:pt-3">
                 {/* Pillar 1: Theory */}
-                <div className="bg-[color:var(--color-bg)] border border-[color:var(--color-border)] rounded-xl sm:rounded-2xl p-3.5 sm:p-5 shadow-xs">
+                <div className="bg-[color:var(--color-bg)] border border-[color:var(--color-border)] rounded-xl p-3 sm:p-4">
                   <div className="flex items-center justify-between mb-1.5 sm:mb-2">
                     <span className="text-[11px] sm:text-xs font-semibold text-[color:var(--color-text-muted)] uppercase tracking-wider">Theory Progress</span>
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20 tabular-nums">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-[color:var(--color-primary-soft)] text-[color:var(--color-primary-text)] border border-[color:var(--color-primary-border)] tabular-nums">
                       {overallMetrics.theoryPercentage}%
                     </span>
                   </div>
                   <div className="text-lg sm:text-2xl font-bold mb-0.5 sm:mb-1 tabular-nums">
                     {overallMetrics.theoryCompletedCount} <span className="text-xs sm:text-sm font-normal text-[color:var(--color-text-muted)]">/ {overallMetrics.totalTopics} Subtopics Completed</span>
                   </div>
-                  <p className="text-[11px] text-[color:var(--color-text-muted)] mb-2 text-pretty">
+                  <p className="text-xs text-[color:var(--color-text-muted)] mb-2 text-pretty">
                     Across {taxonomy.subjects.length} syllabus subjects
                   </p>
                   <div className="w-full bg-[color:var(--color-border)] h-2 rounded-full overflow-hidden">
-                    <div className="bg-blue-500 h-full rounded-full transition-all duration-300" style={{ width: `${overallMetrics.theoryPercentage}%` }} />
+                    <div className="bg-[color:var(--color-primary)] h-full rounded-full transition-all duration-200" style={{ width: `${overallMetrics.theoryPercentage}%` }} />
                   </div>
                 </div>
 
@@ -734,24 +733,24 @@ export default function TrackerPage() {
 
         {/* Search & Filter Bar */}
         <section aria-label="Syllabus Filters" className="mb-2 sm:mb-2.5 p-1.5 sm:p-2 rounded-xl bg-[color:var(--color-surface)] border border-[color:var(--color-border)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-1.5 sm:gap-2">
-          <div className="relative w-full sm:w-72 md:w-80">
-            <FiSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[color:var(--color-text-muted)]" />
+          <div className="relative w-full sm:w-72 md:w-80 min-w-0">
+            <FiSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[color:var(--color-text-muted)]" aria-hidden="true" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search topics, concepts..."
-              className="w-full pl-8 pr-2.5 py-1.5 text-xs rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] text-[color:var(--color-text)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full min-h-[38px] sm:min-h-[34px] pl-8 pr-2.5 py-1.5 text-base sm:text-xs rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] text-[color:var(--color-text)] focus:outline-none focus:ring-2 focus:ring-sky-500"
             />
           </div>
 
-          <div className="flex items-center gap-1.5 w-full sm:w-auto">
+          <div className="flex items-center gap-1.5 w-full sm:w-auto min-w-0">
             {/* Subject Dropdown */}
             <select
               value={selectedSubjectFilter}
               onChange={(e) => setSelectedSubjectFilter(e.target.value)}
               aria-label="Filter by Subject"
-              className="flex-1 sm:flex-none text-xs px-2.5 py-1.5 rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] text-[color:var(--color-text)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="flex-1 min-w-0 sm:flex-none min-h-[38px] sm:min-h-[34px] text-base sm:text-xs px-2.5 py-1.5 rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] text-[color:var(--color-text)] focus:outline-none focus:ring-2 focus:ring-sky-500 truncate"
             >
               <option value="all">All Subjects ({taxonomy.subjects.length})</option>
               {taxonomy.subjects.map((s) => (
@@ -762,16 +761,16 @@ export default function TrackerPage() {
             </select>
 
             {/* High Yield Filter Toggle */}
-            <label className={`shrink-0 inline-flex items-center justify-center gap-1.5 cursor-pointer text-xs font-semibold px-2.5 py-1.5 rounded-lg border select-none transition-all ${
+            <label className={`shrink-0 inline-flex min-h-[38px] sm:min-h-[34px] items-center justify-center gap-1.5 cursor-pointer text-xs font-semibold px-2.5 py-1.5 rounded-lg border transition-colors duration-150 whitespace-nowrap ${
               onlyHighYield
-                ? "bg-blue-600/10 border-blue-500/40 text-blue-400 shadow-sm"
+                ? "bg-[color:var(--color-primary-soft)] border-[color:var(--color-primary-border)] text-[color:var(--color-primary-text)]"
                 : "border-[color:var(--color-border)] bg-[color:var(--color-bg)] text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)]"
             }`}>
               <input
                 type="checkbox"
                 checked={onlyHighYield}
                 onChange={(e) => setOnlyHighYield(e.target.checked)}
-                className="rounded text-blue-600 focus:ring-blue-500 bg-[color:var(--color-surface)] border-[color:var(--color-border)] w-3.5 h-3.5"
+                className="rounded accent-sky-600 focus:ring-sky-500 bg-[color:var(--color-surface)] border-[color:var(--color-border)] w-3.5 h-3.5"
               />
               <span>High-yield</span>
             </label>

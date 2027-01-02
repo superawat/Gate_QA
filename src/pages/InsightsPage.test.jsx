@@ -1459,7 +1459,7 @@ describe("InsightsPage", () => {
 
     expect(await screen.findByText("2 practiced")).toBeTruthy();
     const practiceLogTab = screen.getByRole("button", { name: "Practice Log" });
-    expect(practiceLogTab.textContent).toContain("New");
+    expect(practiceLogTab.textContent).not.toContain("New");
     expect(screen.getByText("1 right")).toBeTruthy();
     expect(screen.getByText("1 wrong")).toBeTruthy();
     expect(screen.getByText(/0% 1st try/i)).toBeTruthy();

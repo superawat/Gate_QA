@@ -361,7 +361,7 @@ export default function TrackerHierarchicalTable({
   }
 
   return (
-    <div className="bg-[color:var(--color-surface)] border border-[color:var(--color-border)] rounded-xl sm:rounded-2xl shadow-[var(--shadow-card)] overflow-hidden">
+    <div className="bg-[color:var(--color-surface)] border border-[color:var(--color-border)] rounded-[var(--radius-card)] sm:shadow-[var(--shadow-soft)] overflow-hidden">
       {/* Table Toolbar */}
       <div className="px-3 py-2 sm:px-4 sm:py-2.5 border-b border-[color:var(--color-border)] flex flex-wrap items-center justify-between gap-2 sm:gap-3 bg-[color:var(--color-surface-muted)]">
         <div className="flex items-center gap-2">
@@ -428,7 +428,7 @@ export default function TrackerHierarchicalTable({
                     {/* Header */}
                     <div className="flex items-center justify-between pb-3 border-b border-[color:var(--color-border)] mb-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="p-2 rounded-xl bg-blue-500/10 text-blue-400">
+                        <div className="p-2 rounded-lg bg-[color:var(--color-primary-soft)] text-[color:var(--color-primary-text)]">
                           <FiColumns className="w-4 h-4" />
                         </div>
                         <div>
@@ -457,9 +457,9 @@ export default function TrackerHierarchicalTable({
                         return (
                           <label
                             key={col.id}
-                            className={`flex items-center justify-between p-3 rounded-xl border transition-colors cursor-pointer select-none ${
+                            className={`flex items-center justify-between p-3 rounded-xl border transition-colors cursor-pointer ${
                               checked
-                                ? "bg-blue-500/10 border-blue-500/30 text-[color:var(--color-text)]"
+                                ? "bg-[color:var(--color-primary-soft)] border-[color:var(--color-primary-border)] text-[color:var(--color-text)]"
                                 : "bg-[color:var(--color-surface-muted)] border-[color:var(--color-border)] text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)]"
                             }`}
                           >
@@ -475,7 +475,7 @@ export default function TrackerHierarchicalTable({
                               type="checkbox"
                               checked={checked}
                               onChange={() => handleToggleColumn(col.id)}
-                              className="rounded text-blue-600 focus:ring-blue-500 bg-[color:var(--color-surface)] border-[color:var(--color-border)] w-4 h-4 shrink-0"
+                              className="rounded accent-sky-600 focus:ring-sky-500 bg-[color:var(--color-surface)] border-[color:var(--color-border)] w-4 h-4 shrink-0"
                             />
                           </label>
                         );
@@ -486,7 +486,7 @@ export default function TrackerHierarchicalTable({
                     <button
                       type="button"
                       onClick={() => setShowColumnMenu(false)}
-                      className="w-full mt-3.5 py-2.5 px-4 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white transition-all shadow-sm"
+                      className="w-full mt-3.5 py-2.5 px-4 rounded-xl text-xs font-bold bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-hover)] text-white transition-colors duration-150"
                     >
                       Done
                     </button>
@@ -501,7 +501,7 @@ export default function TrackerHierarchicalTable({
                     <span className="font-bold text-[color:var(--color-text)]">
                       Optional Columns
                     </span>
-                    <span className="text-[10px] font-semibold text-blue-400 bg-blue-500/10 px-1.5 py-0.5 rounded-full border border-blue-500/20">
+                    <span className="text-[10px] font-semibold text-[color:var(--color-primary-text)] bg-[color:var(--color-primary-soft)] px-1.5 py-0.5 rounded-full border border-[color:var(--color-primary-border)]">
                       {AVAILABLE_CUSTOM_COLUMNS.filter((c) => isColVisible(c.id)).length} / {AVAILABLE_CUSTOM_COLUMNS.length} active
                     </span>
                   </div>
@@ -523,7 +523,7 @@ export default function TrackerHierarchicalTable({
                             type="checkbox"
                             checked={checked}
                             onChange={() => handleToggleColumn(col.id)}
-                            className="rounded text-blue-600 focus:ring-blue-500 bg-[color:var(--color-surface)] border-[color:var(--color-border)] w-4 h-4 shrink-0 ml-3"
+                            className="rounded accent-sky-600 focus:ring-sky-500 bg-[color:var(--color-surface)] border-[color:var(--color-border)] w-4 h-4 shrink-0 ml-3"
                           />
                         </label>
                       );
@@ -537,12 +537,12 @@ export default function TrackerHierarchicalTable({
       </div>
 
       {/* Mobile Swipe Guidance Banner */}
-      <div className="sm:hidden px-3 py-1.5 bg-[color:var(--color-surface-muted)] border-b border-[color:var(--color-border)] flex items-center justify-between text-[11px] text-[color:var(--color-text-muted)]">
-        <span className="inline-flex items-center gap-1.5 font-medium text-[color:var(--color-text)]">
-          <span className="text-sky-500 dark:text-sky-400 font-bold">↔</span>
-          <span>Swipe horizontally for Theory, PYQs &amp; Actions</span>
+      <div className="sm:hidden px-3 py-1.5 bg-[color:var(--color-surface-muted)] border-b border-[color:var(--color-border)] flex items-center justify-between gap-2 text-[11px] text-[color:var(--color-text-muted)]">
+        <span className="inline-flex items-center gap-1.5 font-medium text-[color:var(--color-text)] whitespace-nowrap truncate">
+          <span className="text-[color:var(--color-primary-text)] font-bold" aria-hidden="true">↔</span>
+          <span>Swipe for PYQs &amp; Actions</span>
         </span>
-        <span className="text-[10px] text-[color:var(--color-text-muted)] font-mono tabular-nums">
+        <span className="shrink-0 text-[11px] text-[color:var(--color-text-muted)] tabular-nums whitespace-nowrap">
           {subjects.length} subjects
         </span>
       </div>
@@ -655,19 +655,19 @@ export default function TrackerHierarchicalTable({
                           aria-label={isSubjectExpanded ? `Collapse ${subject.label}` : `Expand ${subject.label}`}
                         >
                           {isSubjectExpanded ? (
-                            <FiChevronDown className="w-4 h-4 text-blue-400" />
+                            <FiChevronDown className="w-4 h-4 text-[color:var(--color-primary-text)]" />
                           ) : (
                             <FiChevronRight className="w-4 h-4" />
                           )}
                         </button>
                         <div
-                          className="cursor-pointer select-none flex-1 min-w-0 flex items-center justify-between gap-1 sm:gap-2"
+                          className="cursor-pointer flex-1 min-w-0 flex items-center justify-between gap-1 sm:gap-2"
                           onClick={() => toggleSubjectExpand(subject.id)}
                         >
                           <span className="font-bold text-xs sm:text-sm text-[color:var(--color-text)] leading-snug break-words">
                             {subject.label}
                           </span>
-                          <span className="shrink-0 whitespace-nowrap text-[9px] sm:text-[11px] font-semibold px-1.5 sm:px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 tabular-nums inline-flex items-center justify-center">
+                          <span className="shrink-0 whitespace-nowrap text-[10px] sm:text-[11px] font-semibold px-1.5 sm:px-2 py-0.5 rounded-full bg-[color:var(--color-primary-soft)] text-[color:var(--color-primary-text)] border border-[color:var(--color-primary-border)] tabular-nums inline-flex items-center justify-center">
                             {subject.topics.length} Topics
                           </span>
                         </div>
@@ -834,7 +834,7 @@ export default function TrackerHierarchicalTable({
                       <td className="py-3 px-3 text-center">
                         <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                           subject.weightageTier === "tier-1-high"
-                            ? "bg-blue-500/10 border-blue-500/30 text-blue-400"
+                            ? "bg-[color:var(--color-primary-soft)] border-[color:var(--color-primary-border)] text-[color:var(--color-primary-text)]"
                             : subject.weightageTier === "tier-2-medium"
                             ? "bg-indigo-500/10 border-indigo-500/30 text-indigo-400"
                             : "bg-slate-500/10 border-slate-500/30 text-slate-400"
@@ -897,7 +897,7 @@ export default function TrackerHierarchicalTable({
                       <button
                         type="button"
                         onClick={() => handlePracticeSubject(subject)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition-colors shadow-sm"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-hover)] text-white transition-colors duration-150"
                         title="Practice all unsolved PYQs in this subject"
                       >
                         <FiPlay className="w-3.5 h-3.5" />
@@ -935,7 +935,7 @@ export default function TrackerHierarchicalTable({
                                     aria-label={isTopicExpanded ? `Collapse ${topic.label}` : `Expand ${topic.label}`}
                                   >
                                     {isTopicExpanded ? (
-                                      <FiChevronDown className="w-3.5 h-3.5 text-blue-400" />
+                                      <FiChevronDown className="w-3.5 h-3.5 text-[color:var(--color-primary-text)]" />
                                     ) : (
                                       <FiChevronRight className="w-3.5 h-3.5 text-[color:var(--color-text-muted)]" />
                                     )}
@@ -974,7 +974,7 @@ export default function TrackerHierarchicalTable({
                                   const subtopicIds = topic.subtopics ? topic.subtopics.map((st) => st.id) : [];
                                   onToggleTheory(topic.id, !metrics.theoryCompleted, subtopicIds);
                                 }}
-                                className="text-base text-[color:var(--color-text-muted)] hover:text-blue-500 transition-colors"
+                                className="text-base text-[color:var(--color-text-muted)] hover:text-[color:var(--color-primary-text)] transition-colors"
                                 title={metrics.theoryCompleted ? "Mark Theory Incomplete" : "Mark Theory Complete"}
                               >
                                 {metrics.theoryCompleted ? (
@@ -1038,7 +1038,7 @@ export default function TrackerHierarchicalTable({
                                 </span>
                                 <div className="w-20 bg-[color:var(--color-border)] h-1 rounded-full overflow-hidden">
                                   <div
-                                    className="bg-blue-500 h-full rounded-full transition-all duration-300"
+                                    className="bg-[color:var(--color-primary)] h-full rounded-full transition-all duration-200"
                                     style={{ width: `${topicPyqCoveragePct}%` }}
                                   />
                                 </div>
@@ -1146,7 +1146,7 @@ export default function TrackerHierarchicalTable({
                                 <button
                                   type="button"
                                   onClick={() => handlePracticeTopic(topic, subject)}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition-colors shadow-sm"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-hover)] text-white transition-colors duration-150"
                                   title="Start practice for this topic"
                                 >
                                   <FiPlay className="w-3 h-3" />
@@ -1195,7 +1195,7 @@ export default function TrackerHierarchicalTable({
                                           subtopicIds: siblingSubtopicIds,
                                         });
                                       }}
-                                      className="text-sm text-[color:var(--color-text-muted)] hover:text-blue-500 transition-colors"
+                                      className="text-sm text-[color:var(--color-text-muted)] hover:text-[color:var(--color-primary-text)] transition-colors"
                                       title={subtopicTheory ? "Mark Subtopic Incomplete" : "Mark Subtopic Complete"}
                                     >
                                       {subtopicTheory ? (

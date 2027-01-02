@@ -437,19 +437,22 @@ const StatCard = ({ label, value, icon: Icon, accent = "sky", sublabel, isWideOn
   if (isWideOnMobile) {
     return (
       <div
-        className={`rounded-2xl border ${token.border} ${token.background} p-3.5 sm:p-4 shadow-[var(--shadow-soft)] transition-all hover:border-[color:var(--color-primary-border)] flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-3 min-w-0`}
+        className={`rounded-xl border ${token.border} ${token.background} p-3 sm:p-4 sm:shadow-[var(--shadow-soft)] transition-colors duration-150 hover:border-[color:var(--color-primary-border)] flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-3 min-w-0`}
       >
-        <div className="flex items-center sm:justify-between gap-2 min-w-0">
-          <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.05em] sm:tracking-[0.08em] text-[color:var(--color-text-muted)] truncate order-2 sm:order-1">{label}</p>
+        <div className="flex items-center gap-2.5 min-w-0 flex-1 sm:flex-initial sm:justify-between">
           {Icon && (
-            <div className={`flex items-center justify-center w-8 h-8 sm:w-7 sm:h-7 rounded-xl sm:rounded-lg shrink-0 ${token.iconBg} order-1 sm:order-2`}>
-              <Icon className="text-xs sm:text-[11px]" />
+            <div className={`flex items-center justify-center w-8 h-8 sm:w-7 sm:h-7 rounded-lg shrink-0 ${token.iconBg} sm:order-2`}>
+              <Icon className="text-xs" aria-hidden="true" />
             </div>
           )}
+          <div className="min-w-0 sm:order-1">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.04em] sm:tracking-[0.08em] text-[color:var(--color-text-muted)] truncate">{label}</p>
+            {sublabel && <p className="mt-0.5 text-[11px] text-[color:var(--color-text-muted)] truncate sm:hidden">{sublabel}</p>}
+          </div>
         </div>
         <div className="flex sm:block flex-col items-end sm:items-start shrink-0 min-w-0">
           <p className="text-xl sm:text-2xl font-bold tabular-nums text-[color:var(--color-text)] tracking-tight leading-none sm:leading-tight truncate">{value}</p>
-          {sublabel && <p className="mt-0.5 sm:mt-1 text-[11px] text-[color:var(--color-text-muted)] opacity-75 truncate">{sublabel}</p>}
+          {sublabel && <p className="hidden sm:block mt-1 text-[11px] text-[color:var(--color-text-muted)] truncate">{sublabel}</p>}
         </div>
       </div>
     );
@@ -457,19 +460,19 @@ const StatCard = ({ label, value, icon: Icon, accent = "sky", sublabel, isWideOn
 
   return (
     <div
-      className={`rounded-2xl border ${token.border} ${token.background} p-3.5 sm:p-4 shadow-[var(--shadow-soft)] transition-all hover:border-[color:var(--color-primary-border)] flex flex-col justify-between min-w-0`}
+      className={`rounded-xl border ${token.border} ${token.background} p-3 sm:p-4 sm:shadow-[var(--shadow-soft)] transition-colors duration-150 hover:border-[color:var(--color-primary-border)] flex flex-col justify-between min-w-0`}
     >
       <div className="flex items-center justify-between gap-1.5 min-w-0">
-        <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.05em] sm:tracking-[0.08em] text-[color:var(--color-text-muted)] truncate">{label}</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.04em] sm:tracking-[0.08em] text-[color:var(--color-text-muted)] truncate">{label}</p>
         {Icon && (
           <div className={`flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-lg shrink-0 ${token.iconBg}`}>
-            <Icon className="text-[10px] sm:text-xs" />
+            <Icon className="text-[11px] sm:text-xs" aria-hidden="true" />
           </div>
         )}
       </div>
-      <div className="mt-2 min-w-0">
-        <p className="text-xl sm:text-2xl font-bold tabular-nums text-[color:var(--color-text)] tracking-tight truncate">{value}</p>
-        {sublabel && <p className="mt-1 text-[11px] text-[color:var(--color-text-muted)] opacity-75 leading-tight truncate">{sublabel}</p>}
+      <div className="mt-1.5 sm:mt-2 min-w-0">
+        <p className="text-lg sm:text-2xl font-bold tabular-nums text-[color:var(--color-text)] tracking-tight leading-tight truncate">{value}</p>
+        {sublabel && <p className="mt-0.5 sm:mt-1 text-[11px] text-[color:var(--color-text-muted)] leading-tight truncate">{sublabel}</p>}
       </div>
     </div>
   );
@@ -1568,9 +1571,9 @@ const OverviewTab = ({ insights = {}, summary = {}, onOpenPracticeLog = null }) 
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 sm:space-y-5">
       {/* Stat cards row */}
-      <div className={`grid gap-2.5 sm:gap-3 grid-cols-2 md:grid-cols-3 ${summary.mockAttemptedQuestionCount > 0 ? "lg:grid-cols-6" : "lg:grid-cols-5"}`}>
+      <div className={`grid gap-2 sm:gap-3 grid-cols-2 md:grid-cols-3 ${summary.mockAttemptedQuestionCount > 0 ? "lg:grid-cols-6" : "lg:grid-cols-5"}`}>
         <div className="stagger-card-1">
           <StatCard
             label="Attempted"
@@ -1654,17 +1657,17 @@ const OverviewTab = ({ insights = {}, summary = {}, onOpenPracticeLog = null }) 
       {shouldShowAllBranchGaCard && (
         <CollapsibleSection
           title={
-            <div className="flex flex-wrap items-center gap-2 min-w-0">
-              <div className="flex items-center justify-center w-9 h-9 rounded-xl shrink-0 bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
-                <FaLayerGroup className="text-base" />
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex items-center justify-center w-8 h-8 rounded-lg shrink-0 bg-[color:var(--color-primary-soft)] text-[color:var(--color-primary-text)] border border-[color:var(--color-primary-border)]">
+                <FaLayerGroup className="text-sm" aria-hidden="true" />
               </div>
-              <div className="min-w-0 flex-1 flex flex-wrap items-center gap-2">
-                <h2 className="text-base sm:text-lg font-semibold text-[color:var(--color-text)]">
+              <div className="min-w-0 flex-1">
+                <h2 className="text-sm sm:text-lg font-semibold text-[color:var(--color-text)] leading-tight truncate">
                   All-Branch GATE GA
                 </h2>
-                <span className="inline-flex items-center rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] px-2 py-0.5 text-[11px] font-medium text-[color:var(--color-text-muted)]">
+                <p className="text-xs text-[color:var(--color-text-muted)] leading-tight mt-0.5 truncate">
                   GATE PYQs · Excludes Special Aptitude
-                </span>
+                </p>
               </div>
             </div>
           }
@@ -2918,9 +2921,9 @@ const ReviewQueueTab = ({ reviewQueue = [], onSwitchTab }) => {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 sm:space-y-4">
       {/* Summary stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
         <StatCard
           label="Due Reviews"
           value={formatNumber(reviewQueue.length)}
@@ -2935,46 +2938,48 @@ const ReviewQueueTab = ({ reviewQueue = [], onSwitchTab }) => {
           accent="rose"
           sublabel="High priority target"
         />
-        <StatCard
-          label="Max Overdue"
-          value={maxOverdueDays > 0 ? `${formatNumber(maxOverdueDays)}d` : "0d"}
-          icon={FaHistory}
-          accent="sky"
-          sublabel={maxOverdueDays > 0 ? "Longest pending card" : "All up to date"}
-          isWideOnMobile={true}
-        />
+        <div className="col-span-2 sm:col-span-1 min-w-0">
+          <StatCard
+            label="Max Overdue"
+            value={maxOverdueDays > 0 ? `${formatNumber(maxOverdueDays)}d` : "0d"}
+            icon={FaHistory}
+            accent="sky"
+            sublabel={maxOverdueDays > 0 ? "Longest pending card" : "All up to date"}
+            isWideOnMobile={true}
+          />
+        </div>
       </div>
 
       {/* Filter and control toolbar */}
-      <div className="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-3 sm:p-4 shadow-sm space-y-3">
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <div className="relative flex-1 min-w-[200px]">
-            <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[color:var(--color-text-muted)] pointer-events-none" />
+      <div className="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-2.5 sm:p-3.5 space-y-2">
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="relative flex-1 min-w-0 sm:min-w-[200px]">
+            <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[color:var(--color-text-muted)] pointer-events-none" aria-hidden="true" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by UID, title, or topic..."
-              className="w-full rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] pl-8 pr-8 py-2 text-xs sm:text-sm text-[color:var(--color-text)] placeholder:text-[color:var(--color-text-muted)] focus:border-[color:var(--color-primary)] focus:outline-none focus:ring-1 focus:ring-[color:var(--color-primary)]"
+              className="w-full min-h-[38px] sm:min-h-[36px] rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] pl-8 pr-8 py-1.5 text-base sm:text-sm text-[color:var(--color-text)] placeholder:text-[color:var(--color-text-muted)] focus:border-[color:var(--color-primary)] focus:outline-none focus:ring-1 focus:ring-[color:var(--color-primary)]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)] p-1"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)] p-1"
               >
                 <FaTimes />
               </button>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
             <select
               value={subjectFilter}
               onChange={(e) => setSubjectFilter(e.target.value)}
               aria-label="Filter by subject"
-              className="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-2.5 py-2 text-xs text-[color:var(--color-text)] focus:border-[color:var(--color-primary)] focus:outline-none focus:ring-1 focus:ring-[color:var(--color-primary)]"
+              className="w-full min-w-0 sm:w-auto min-h-[38px] sm:min-h-[36px] rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-2.5 py-1.5 text-base sm:text-xs text-[color:var(--color-text)] focus:border-[color:var(--color-primary)] focus:outline-none focus:ring-1 focus:ring-[color:var(--color-primary)] truncate"
             >
               <option value="all">All Subjects ({reviewQueue.length})</option>
               {subjects.map((s) => (
@@ -2986,19 +2991,21 @@ const ReviewQueueTab = ({ reviewQueue = [], onSwitchTab }) => {
               value={difficultyFilter}
               onChange={(e) => setDifficultyFilter(e.target.value)}
               aria-label="Filter by difficulty"
-              className="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-2.5 py-2 text-xs text-[color:var(--color-text)] focus:border-[color:var(--color-primary)] focus:outline-none focus:ring-1 focus:ring-[color:var(--color-primary)]"
+              className="w-full min-w-0 sm:w-auto min-h-[38px] sm:min-h-[36px] rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-2.5 py-1.5 text-base sm:text-xs text-[color:var(--color-text)] focus:border-[color:var(--color-primary)] focus:outline-none focus:ring-1 focus:ring-[color:var(--color-primary)] truncate"
             >
               <option value="all">All Difficulties</option>
               <option value="hard">Hard</option>
               <option value="medium">Medium</option>
               <option value="light">Light</option>
             </select>
+          </div>
 
+          <div className="flex items-center gap-2 sm:w-auto">
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               aria-label="Sort queue by"
-              className="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-2.5 py-2 text-xs text-[color:var(--color-text)] focus:border-[color:var(--color-primary)] focus:outline-none focus:ring-1 focus:ring-[color:var(--color-primary)]"
+              className="flex-1 min-w-0 sm:flex-initial min-h-[38px] sm:min-h-[36px] rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-2.5 py-1.5 text-base sm:text-xs text-[color:var(--color-text)] focus:border-[color:var(--color-primary)] focus:outline-none focus:ring-1 focus:ring-[color:var(--color-primary)] truncate"
             >
               <option value="urgency">Sort: Most Overdue</option>
               <option value="difficulty">Sort: Hardest First</option>
@@ -3010,16 +3017,16 @@ const ReviewQueueTab = ({ reviewQueue = [], onSwitchTab }) => {
               <button
                 type="button"
                 onClick={handleStartReviewAll}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[color:var(--color-primary)] hover:opacity-95 text-white px-3.5 py-2 text-xs font-semibold shadow-sm transition shrink-0 ml-auto sm:ml-0"
+                className="inline-flex min-h-[38px] sm:min-h-[36px] items-center gap-1.5 rounded-lg bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-hover)] text-white px-3 py-1.5 text-xs font-semibold transition-colors duration-150 shrink-0 whitespace-nowrap"
               >
-                <FaPlay className="text-[9px]" />
+                <FaPlay className="text-[10px]" aria-hidden="true" />
                 <span>Start Review ({filtered.length})</span>
               </button>
             )}
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-[color:var(--color-text-muted)] pt-1 border-t border-[color:var(--color-border)]">
+        <div className="flex items-center justify-between text-xs text-[color:var(--color-text-muted)] pt-1.5 border-t border-[color:var(--color-border)]">
           <span className="tabular-nums">
             Showing <strong className="text-[color:var(--color-text)]">{paginated.length}</strong> of <strong className="text-[color:var(--color-text)]">{filtered.length}</strong> due question{filtered.length !== 1 ? "s" : ""}
           </span>
@@ -3027,9 +3034,9 @@ const ReviewQueueTab = ({ reviewQueue = [], onSwitchTab }) => {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[color:var(--color-primary)] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[color:var(--color-primary)] hover:underline"
             >
-              <FaRedo className="text-[9px]" /> Reset Filters
+              <FaRedo className="text-[10px]" aria-hidden="true" /> Reset Filters
             </button>
           )}
         </div>
@@ -3037,19 +3044,19 @@ const ReviewQueueTab = ({ reviewQueue = [], onSwitchTab }) => {
 
       {/* Review cards list */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-8 text-center shadow-[var(--shadow-soft)]">
+        <div className="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 sm:p-8 text-center">
           <p className="text-sm font-semibold text-[color:var(--color-text)]">No review questions match your filters</p>
           <p className="mt-1 text-xs text-[color:var(--color-text-muted)]">Try adjusting your search query, subject, or difficulty criteria.</p>
           <button
             type="button"
             onClick={handleResetFilters}
-            className="mt-3.5 inline-flex items-center gap-1.5 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] px-3 py-1.5 text-xs font-semibold text-[color:var(--color-text)] hover:bg-[color:var(--color-surface)] transition"
+            className="mt-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] px-3 py-1.5 text-xs font-semibold text-[color:var(--color-text)] hover:bg-[color:var(--color-surface)] transition-colors duration-150"
           >
-            <FaRedo className="text-[9px]" /> Reset Filters
+            <FaRedo className="text-[10px]" aria-hidden="true" /> Reset Filters
           </button>
         </div>
       ) : (
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           {paginated.map((item, index) => {
             const subtopicLabels = (Array.isArray(item.subtopics) ? item.subtopics : [])
               .map((subtopic) => subtopic?.label || subtopic?.slug || "")
@@ -3063,17 +3070,17 @@ const ReviewQueueTab = ({ reviewQueue = [], onSwitchTab }) => {
                 key={`${item.storageKey}-${index}`}
                 type="button"
                 onClick={() => handleNavigateToQuestion(item.storageKey)}
-                className="group block w-full rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-3.5 sm:p-4 text-left transition-all duration-150 hover:border-[color:var(--color-primary-border)] hover:bg-[color:var(--color-surface-hover)] hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[color:var(--color-primary-border)]"
+                className="group block w-full rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-3 sm:p-3.5 text-left transition-colors duration-150 hover:border-[color:var(--color-primary-border)] hover:bg-[color:var(--color-surface-muted)] focus:outline-none focus:ring-2 focus:ring-[color:var(--color-primary-border)]"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="min-w-0 flex-1 space-y-2">
-                    <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-start justify-between gap-2.5 sm:items-center">
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       {(() => {
                         const displayTitle = resolveQuestionDisplayTitle(item, getQuestionById);
                         const isDifferent = displayTitle !== item.storageKey;
                         return (
                           <span
-                            className="text-xs sm:text-sm font-semibold text-[color:var(--color-text)] truncate max-w-[280px] sm:max-w-md"
+                            className="text-xs sm:text-sm font-semibold text-[color:var(--color-text)] truncate max-w-full sm:max-w-md"
                             title={`Question ID: ${item.storageKey}`}
                           >
                             {isDifferent ? (
@@ -3094,12 +3101,12 @@ const ReviewQueueTab = ({ reviewQueue = [], onSwitchTab }) => {
                       )}
                       <DifficultyBadge label={item.difficultyLabel} score={item.difficultyScore} />
                       {isOverdue ? (
-                        <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-amber-600 dark:text-amber-400 tabular-nums">
-                          <FaClock className="text-[9px]" />
+                        <span className="inline-flex items-center gap-1 rounded-md border border-[color:var(--color-warning-border)] bg-[color:var(--color-warning-soft)] px-1.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-[color:var(--color-warning-text)] tabular-nums">
+                          <FaClock className="text-[9px]" aria-hidden="true" />
                           {dueLabel}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                        <span className="inline-flex items-center gap-1 rounded-md border border-[color:var(--color-success-border)] bg-[color:var(--color-success-soft)] px-1.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-[color:var(--color-success-text)]">
                           {dueLabel}
                         </span>
                       )}
@@ -3108,7 +3115,7 @@ const ReviewQueueTab = ({ reviewQueue = [], onSwitchTab }) => {
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5 text-xs text-[color:var(--color-text-muted)]">
+                    <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-[color:var(--color-text-muted)]">
                       <span className="font-semibold text-[color:var(--color-text)]">{item.subjectLabel}</span>
                       {subtopicLabels.map((label) => (
                         <span
@@ -3119,19 +3126,17 @@ const ReviewQueueTab = ({ reviewQueue = [], onSwitchTab }) => {
                         </span>
                       ))}
                       {item.attempts > 0 && (
-                        <span className="text-[11px] text-[color:var(--color-text-muted)] tabular-nums sm:ml-2">
-                          <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{item.correctAttempts}✓</span>{" "}
-                          <span className="text-rose-600 dark:text-rose-400 font-semibold">{item.incorrectAttempts}✗</span> of {item.attempts}
+                        <span className="text-[11px] text-[color:var(--color-text-muted)] tabular-nums sm:ml-1">
+                          <span className="text-[color:var(--color-success-text)] font-semibold">{item.correctAttempts}✓</span>{" "}
+                          <span className="text-[color:var(--color-danger-text)] font-semibold">{item.incorrectAttempts}✗</span> of {item.attempts}
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <div className="shrink-0 flex items-center justify-end sm:flex-col sm:items-end gap-1 border-t sm:border-t-0 pt-2 sm:pt-0 border-[color:var(--color-border)]">
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[color:var(--color-primary)] group-hover:translate-x-0.5 transition-transform">
-                      <span>Review</span>
-                      <FaArrowRight className="text-[10px]" />
-                    </span>
+                  <div className="shrink-0 flex items-center gap-1 pt-0.5 sm:pt-0 text-xs font-semibold text-[color:var(--color-primary-text)]">
+                    <span className="hidden sm:inline">Review</span>
+                    <FaArrowRight className="text-[10px]" aria-hidden="true" />
                   </div>
                 </div>
               </button>
@@ -4077,25 +4082,24 @@ const InsightsPage = ({
       onResume={hasResumeRoute ? onResumePractice : null}
       resumeLabel="Continue"
     >
-      <section className="space-y-4 sm:space-y-5 pb-[calc(5rem+env(safe-area-inset-bottom,16px))] md:pb-10">
+      <section className="space-y-3 sm:space-y-4 pb-[calc(5rem+env(safe-area-inset-bottom,16px))] md:pb-10">
         {/* Hero header */}
-        <header className="rounded-2xl sm:rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-3.5 sm:p-5 shadow-[var(--shadow-card)] space-y-3 sm:space-y-4">
+        <header className="rounded-[var(--radius-card)] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-3 sm:p-5 sm:shadow-[var(--shadow-soft)] space-y-2.5 sm:space-y-3.5">
           {/* Top navigation row: Breadcrumbs/Back on left, Actions on right */}
-          <div className="flex items-center justify-between gap-2.5 sm:gap-4">
-            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink">
+          <div className="flex items-center justify-between gap-2 sm:gap-4">
+            <div className="flex items-center gap-2 min-w-0 shrink">
               <Link
                 to={HOME_ROUTE}
-                className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] text-[color:var(--color-text)] transition hover:bg-[color:var(--color-surface-muted)] shadow-xs focus:outline-none focus:ring-2 focus:ring-sky-500 shrink-0"
+                className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] text-[color:var(--color-text)] transition-colors duration-150 hover:bg-[color:var(--color-surface-muted)] focus:outline-none focus:ring-2 focus:ring-sky-500 shrink-0"
                 aria-label="Back to Home"
                 title="Home"
               >
-                <FiHome className="text-base sm:text-lg shrink-0" />
+                <FiHome className="text-base shrink-0" aria-hidden="true" />
               </Link>
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <span className="text-[color:var(--color-text-muted)] opacity-50 text-xs select-none" aria-hidden="true">/</span>
-                <span className="inline-flex items-center gap-1.5 rounded-lg bg-[color:var(--color-primary-soft)] px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] text-[color:var(--color-primary-text)] whitespace-nowrap shrink-0">
-                  <FaChartLine className="text-xs shrink-0" />
-                  <span>Insights</span>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="text-[color:var(--color-text-muted)] opacity-50 text-xs" aria-hidden="true">/</span>
+                <span className="text-xs font-semibold text-[color:var(--color-text-muted)] whitespace-nowrap">
+                  Insights
                 </span>
               </div>
             </div>
@@ -4108,20 +4112,20 @@ const InsightsPage = ({
                 aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
                 aria-checked={isDarkMode}
                 title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
-                className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] text-[color:var(--color-text)] shadow-xs transition hover:bg-[color:var(--color-surface-muted)] focus:outline-none focus:ring-2 focus:ring-sky-500 shrink-0"
+                className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] text-[color:var(--color-text)] transition-colors duration-150 hover:bg-[color:var(--color-surface-muted)] focus:outline-none focus:ring-2 focus:ring-sky-500 shrink-0"
               >
                 {isDarkMode ? (
                   <FiSun className="h-4 w-4 text-amber-400" aria-hidden="true" />
                 ) : (
-                  <FiMoon className="h-4 w-4 text-slate-600" aria-hidden="true" />
+                  <FiMoon className="h-4 w-4 text-[color:var(--color-text-muted)]" aria-hidden="true" />
                 )}
               </button>
               <Link
                 to={selectedTrack === "all" ? PRACTICE_ROUTE : `${PRACTICE_ROUTE}?track=${selectedTrack}`}
                 aria-label="Open Practice"
-                className="inline-flex h-9 sm:h-10 items-center gap-1.5 sm:gap-2 rounded-xl bg-[color:var(--color-primary)] px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white transition hover:bg-[color:var(--color-primary-hover)] shadow-xs sm:shadow-sm shrink-0"
+                className="inline-flex h-9 sm:h-10 items-center gap-1.5 sm:gap-2 rounded-lg bg-[color:var(--color-primary)] px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white transition-colors duration-150 hover:bg-[color:var(--color-primary-hover)] shrink-0"
               >
-                <FaCompass className="text-xs sm:text-sm shrink-0" />
+                <FaCompass className="text-xs sm:text-sm shrink-0" aria-hidden="true" />
                 <span>
                   <span className="hidden sm:inline">Open </span>Practice
                 </span>
@@ -4130,14 +4134,14 @@ const InsightsPage = ({
           </div>
 
           {/* Bottom row: Title & Description on left, Track Switcher on right */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pt-2 sm:pt-3 border-t border-[color:var(--color-border)]">
-            <h1 className="min-w-0 text-xl sm:text-2xl font-normal font-display tracking-normal text-[color:var(--color-text)] text-balance">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 pt-2 sm:pt-3 border-t border-[color:var(--color-border)]">
+            <h1 className="min-w-0 text-xl sm:text-2xl font-normal font-display tracking-normal text-[color:var(--color-text)] text-balance leading-tight">
               Performance &amp; Practice Analytics
             </h1>
 
             {/* Track Switcher */}
             <div className="w-full md:w-auto shrink-0 overflow-x-auto scrollbar-none">
-              <div className="inline-flex w-full md:w-auto items-center rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] p-1 text-xs font-semibold shadow-xs gap-1">
+              <div className="inline-flex w-full md:w-auto items-center rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] p-1 text-xs font-semibold gap-1">
                 {trackOptions.map((option) => {
                   const TrackIcon = TRACK_ICONS[option.id] || FaGraduationCap;
                   const isSelected = selectedTrack === option.id;
@@ -4147,13 +4151,13 @@ const InsightsPage = ({
                       type="button"
                       data-testid={`insights-track-${option.id}`}
                       onClick={() => handleTrackChange(option.id)}
-                      className={`flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-[11px] sm:text-xs rounded-lg border transition-all whitespace-nowrap ${
+                      className={`flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs rounded-md border transition-colors duration-150 whitespace-nowrap ${
                         isSelected
-                          ? "bg-[color:var(--color-surface)] text-[color:var(--color-text)] shadow-sm font-bold border-[color:var(--color-border)]"
+                          ? "bg-[color:var(--color-surface)] text-[color:var(--color-text)] font-bold border-[color:var(--color-border)]"
                           : "border-transparent text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)]"
                       }`}
                     >
-                      <TrackIcon className="text-xs shrink-0" />
+                      <TrackIcon className="text-xs shrink-0" aria-hidden="true" />
                       <span>{option.label}</span>
                     </button>
                   );
@@ -4217,7 +4221,7 @@ const InsightsPage = ({
             {/* Tab navigation */}
             <nav
               aria-label="Performance insights navigation"
-              className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none overscroll-x-contain rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] p-1 sm:p-1.5 shadow-xs"
+              className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto scrollbar-none overscroll-x-contain rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] p-1"
             >
               {TABS.map((tab) => {
                 const isActive = activeTab === tab.id;
@@ -4245,28 +4249,17 @@ const InsightsPage = ({
                     aria-label={tab.label}
                     aria-current={isActive ? "page" : undefined}
                     onClick={() => handleTabChange(tab.id)}
-                    className={`shrink-0 sm:flex-1 sm:min-w-0 min-h-[42px] inline-flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-xl border px-3 py-2 sm:px-3 sm:py-2.5 text-xs font-semibold transition-all ${
+                    className={`shrink-0 sm:flex-1 sm:min-w-0 min-h-[38px] sm:min-h-[40px] inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs font-semibold transition-colors duration-150 ${
                       isActive
-                        ? "bg-[color:var(--color-surface)] text-[color:var(--color-text)] shadow-sm font-bold border-[color:var(--color-border)]"
+                        ? "bg-[color:var(--color-surface)] text-[color:var(--color-text)] font-bold border-[color:var(--color-border)]"
                         : "border-transparent text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)] hover:bg-[color:var(--color-surface)]"
                     }`}
                   >
-                    <TabIcon className={`text-xs shrink-0 ${isActive ? "text-sky-600 dark:text-sky-400" : ""}`} />
+                    <TabIcon className={`text-xs shrink-0 ${isActive ? "text-[color:var(--color-primary-text)]" : ""}`} aria-hidden="true" />
                     <span className="text-xs sm:text-sm whitespace-nowrap">
                       <span className="inline sm:hidden">{shortLabel}</span>
                       <span className="hidden sm:inline">{tab.label}</span>
                     </span>
-                    {tab.id === "practice-log" && (
-                      <span
-                        className={`inline-flex items-center justify-center h-5 px-1.5 rounded-full text-[10px] font-bold uppercase tracking-[0.05em] leading-none border whitespace-nowrap ${
-                          isActive
-                            ? "bg-sky-500/20 text-sky-700 dark:text-sky-300 border-sky-500/30"
-                            : "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25"
-                        }`}
-                      >
-                        New
-                      </span>
-                    )}
                   </button>
                 );
               })}
