@@ -13,6 +13,7 @@ import {
   extractTimestampMap,
   mergeSolvedQuestionIds,
   mergeLwwElementSet,
+  mergeMockHistory,
   mergeStreakFreeze,
   unionMergeData,
   syncUserData,
@@ -2427,6 +2428,46 @@ describe("cloudSyncManager - Prototype-Key Guards (LOW / INFO-2)", () => {
     expect(JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.solved) || "[]")).toEqual(["go:777"]);
     expect(syncEvents).toHaveLength(1);
     vi.restoreAllMocks();
+  });
+
+  test("mergeMockHistory resolves customTitle via customTitleUpdatedAt LWW including clearing", () => {
+    const cloudOlder = {
+      id: "attempt-rename-sync",
+      submittedAt: "2027-01-02T05:34:00.000Z",
+      kindId: "custom",
+      kindTitle: "Custom Builder",
+      correctQuestions: [{ questionUid: "cs:1" }, { questionUid: "cs:2" }],
+      incorrectQuestions: [],
+      customTitle: "Old Cloud Name",
+      customTitleUpdatedAt: "2027-01-02T06:00:00.000Z",
+    };
+    const localNewer = {
+      id: "attempt-rename-sync",
+      submittedAt: "2027-01-02T05:34:00.000Z",
+      kindId: "custom",
+      kindTitle: "Custom Builder",
+      correctQuestions: [{ questionUid: "cs:1" }],
+      incorrectQuestions: [],
+      customTitle: "New Local Name",
+      customTitleUpdatedAt: "2027-01-02T07:00:00.000Z",
+    };
+
+    const mergedRename = mergeMockHistory([localNewer], [cloudOlder], []);
+    expect(mergedRename).toHaveLength(1);
+    // Richer question details preserved from cloud while newer local title wins
+    expect(mergedRename[0].correctQuestions).toHaveLength(2);
+    expect(mergedRename[0].customTitle).toBe("New Local Name");
+    expect(mergedRename[0].customTitleUpdatedAt).toBe("2027-01-02T07:00:00.000Z");
+
+    const localCleared = {
+      ...localNewer,
+      customTitleUpdatedAt: "2027-01-02T08:00:00.000Z",
+    };
+    delete localCleared.customTitle;
+
+    const mergedClear = mergeMockHistory([localCleared], [cloudOlder], []);
+    expect(mergedClear[0].customTitle).toBeUndefined();
+    expect(mergedClear[0].customTitleUpdatedAt).toBe("2027-01-02T08:00:00.000Z");
   });
 });
 

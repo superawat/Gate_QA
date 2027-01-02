@@ -1527,5 +1527,51 @@ describe("MockTestShell", () => {
     });
     expect(screen.getByTestId("preview-total").textContent).toBe("1");
   });
+
+  test("passes optional trimmed Custom Builder test name into startTest meta and omits when blank", async () => {
+    const validGa = {
+      question_uid: "go:222",
+      subject: "General Aptitude",
+      subjectSlug: "ga",
+      question: "<p>Valid GA</p>",
+      options: [{ label: "A", html: "A" }, { label: "B", html: "B" }],
+      exam: { year: 2024 },
+    };
+    mockMockTestContext.mockQuestionPool = [validGa];
+    mockMockTestContext.questionMetaByUid = {
+      "go:222": { questionUid: "go:222", section: "GA", type: "MCQ", marks: 1, scorable: true },
+    };
+    mockFilterContext = {
+      allQuestions: [validGa],
+      structuredTags: {
+        minYear: 2020,
+        maxYear: 2024,
+        subjects: [{ slug: "ga", label: "General Aptitude", count: 1 }],
+        structuredSubtopics: {},
+      },
+    };
+    mockMockTestContext.startTest.mockReturnValue(false);
+
+    renderInMockRoute(<MockTestShell onExit={vi.fn()} />);
+    fireEvent.click(screen.getByTestId("mock-portal-option-custom"));
+    fireEvent.click(screen.getByTestId("mock-portal-continue"));
+
+    fireEvent.change(screen.getByDisplayValue("25"), { target: { value: "1" } });
+    fireEvent.click(screen.getByRole("button", { name: /^Start Mock$/i }));
+    await waitFor(() => expect(mockMockTestContext.startTest).toHaveBeenCalledTimes(1));
+    expect(mockMockTestContext.startTest.mock.calls[0][0].meta.customTitle).toBeUndefined();
+
+    const nameInput = screen.getByTestId("mock-setup-custom-title");
+    fireEvent.change(nameInput, { target: { value: "  DBMS Revision #1  " } });
+    fireEvent.click(screen.getByRole("button", { name: /^Start Mock$/i }));
+
+    await waitFor(() => expect(mockMockTestContext.startTest).toHaveBeenCalledTimes(2));
+    const startedMeta = mockMockTestContext.startTest.mock.calls[1][0].meta;
+    expect(startedMeta.customTitle).toBe("DBMS Revision #1");
+    expect(startedMeta.customTitleUpdatedAt).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /^Reset$/i }));
+    expect(screen.getByTestId("mock-setup-custom-title").value).toBe("");
+  });
 });
 

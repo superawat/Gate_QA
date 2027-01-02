@@ -230,6 +230,8 @@ const normalizeAttemptEntry = (entry = {}) => {
   const sectionSummary = normalizeSectionSummary(entry.sectionSummary);
   const gaUids = normalizeUidArray(entry.gaUids);
   const csUids = normalizeUidArray(entry.csUids);
+  const customTitle = normalizeShortText(entry.customTitle, 80);
+  const customTitleUpdatedAt = normalizeShortText(entry.customTitleUpdatedAt, 40);
 
   const normalized = {
     id,
@@ -253,6 +255,12 @@ const normalizeAttemptEntry = (entry = {}) => {
     bonusQuestions,
   };
 
+  if (customTitle) {
+    normalized.customTitle = customTitle;
+  }
+  if (customTitleUpdatedAt) {
+    normalized.customTitleUpdatedAt = customTitleUpdatedAt;
+  }
   if (track) {
     normalized.track = track;
   }
@@ -562,6 +570,74 @@ export const deleteMockTestHistoryEntry = (attemptId, storage = getDefaultStorag
   };
 };
 
+export const renameMockTestHistoryEntry = (
+  attemptId,
+  nextTitle,
+  storage = getDefaultStorage()
+) => {
+  const targetId = String(attemptId || "").trim();
+  if (!targetId || !storage) {
+    return {
+      updated: false,
+      entry: null,
+      history: readMockTestHistory(storage),
+    };
+  }
+
+  const current = readMockTestHistory(storage);
+  const targetIndex = current.findIndex((entry) => entry.id === targetId);
+  if (targetIndex === -1 || current[targetIndex].kindId !== "custom") {
+    return {
+      updated: false,
+      entry: null,
+      history: current,
+    };
+  }
+
+  const cleanedTitle = normalizeShortText(nextTitle, 80);
+  const updatedAt = new Date().toISOString();
+  const baseEntry = { ...current[targetIndex] };
+  if (cleanedTitle) {
+    baseEntry.customTitle = cleanedTitle;
+  } else {
+    delete baseEntry.customTitle;
+  }
+  baseEntry.customTitleUpdatedAt = updatedAt;
+
+  const normalizedUpdated = normalizeAttemptEntry(baseEntry);
+  if (!normalizedUpdated) {
+    return {
+      updated: false,
+      entry: null,
+      history: current,
+    };
+  }
+
+  const next = [...current];
+  next[targetIndex] = normalizedUpdated;
+  const trimmedCandidate = trimMockHistoryToByteBudget(next, MAX_MOCK_HISTORY_BYTES);
+  if (!trimmedCandidate.some((item) => item.id === targetId)) {
+    return {
+      updated: false,
+      entry: null,
+      history: current,
+    };
+  }
+  const saved = writeMockTestHistory(trimmedCandidate, storage);
+  if (!saved.some((item) => item.id === targetId)) {
+    return {
+      updated: false,
+      entry: null,
+      history: saved,
+    };
+  }
+  return {
+    updated: true,
+    entry: normalizedUpdated,
+    history: saved,
+  };
+};
+
 export const clearMockTestHistory = (storage = getDefaultStorage()) => {
   if (!storage) {
     return;
@@ -677,6 +753,8 @@ export const buildMockAttemptHistoryEntry = ({
     kindId: String(attemptMeta?.kindId || "mock").trim(),
     kindTitle: String(attemptMeta?.kindTitle || "Mock Test").trim(),
     selectedPaperLabel: String(attemptMeta?.selectedPaperLabel || "").trim(),
+    customTitle: normalizeShortText(attemptMeta?.customTitle, 80) || undefined,
+    customTitleUpdatedAt: normalizeShortText(attemptMeta?.customTitleUpdatedAt, 40) || undefined,
     questionCount: Number(attemptMeta?.questionCount || questions.length || 0),
     durationMinutes: Number(attemptMeta?.durationMinutes || 0),
     track: resolvedTrack,

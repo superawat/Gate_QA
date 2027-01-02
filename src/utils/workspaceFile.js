@@ -17,6 +17,7 @@ import {
 } from "./branchPreference";
 import { LAST_SESSION_STORAGE_KEY, sanitizeLastSession } from "./lastSession";
 import { MOCK_TEST_HISTORY_REMOVALS_STORAGE_KEY, MOCK_TEST_HISTORY_STORAGE_KEY } from "./mockTestHistory";
+import { formatMockAttemptTitle } from "./mockTest";
 import { isPlainRecord, isSafeObjectKey, safeObjectEntries, safeObjectKeys, toSafeRecord } from "./safeObjectKeys";
 import { writeItemWithQuotaRecovery } from "./storageQuota";
 
@@ -882,10 +883,7 @@ const buildProgressCsvRows = ({ source, progress = {} }) => (
 const buildMockQuestionCsvRows = (mockHistory = []) => (
   (Array.isArray(mockHistory) ? mockHistory : []).flatMap((attempt) => {
     if (!attempt || typeof attempt !== "object") return [];
-    const mockTitle = [
-      attempt.kindTitle || "Mock Test",
-      attempt.selectedPaperLabel || "",
-    ].filter(Boolean).join(" - ");
+    const mockTitle = formatMockAttemptTitle(attempt);
     const groups = [
       ["correct", attempt.correctQuestions || []],
       ["incorrect", attempt.incorrectQuestions || []],

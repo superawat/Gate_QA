@@ -527,6 +527,7 @@ const buildDefaultSetupState = (minYear, maxYear, kindId = "", selectedPaperYear
     solvedFilter: "unsolved",
     customDurationMode: "adaptive",
     customDurationMinutes: 180,
+    customTitle: "",
 });
 
 const splitByCatalogSection = (rows = [], questionMetaByUid = {}) => {
@@ -1830,6 +1831,13 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
                 }
             }
 
+            if (Object.prototype.hasOwnProperty.call(cleanPatch, "customTitle")) {
+                const rawTitle = typeof cleanPatch.customTitle === "string" ? cleanPatch.customTitle : "";
+                next.customTitle = (isCommit ? rawTitle.trim() : rawTitle).slice(0, 60);
+            } else if (isCommit && typeof next.customTitle === "string") {
+                next.customTitle = next.customTitle.trim().slice(0, 60);
+            }
+
             // When selectedSubjects changes, purge orphaned subtopics whose parent was deselected
             if (Object.prototype.hasOwnProperty.call(cleanPatch, "selectedSubjects")) {
                 next.selectedSubtopics = pruneOrphanedSubtopics(
@@ -2291,6 +2299,10 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
             const isDa = detectedTrack === "da";
             const resolvedTrack = isDa ? "da" : detectedTrack;
 
+            const trimmedCustomTitle = selectedKind.id === "custom"
+                ? String(setupState.customTitle || "").trim().slice(0, 60)
+                : "";
+
             const started = startTest({
                 gaQuestions: hydratedGaQuestions,
                 csQuestions: hydratedCsQuestions,
@@ -2306,6 +2318,10 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
                     questionCount: totalQuestions,
                     selectedPaperYearSetKey,
                     selectedPaperLabel,
+                    ...(trimmedCustomTitle ? {
+                        customTitle: trimmedCustomTitle,
+                        customTitleUpdatedAt: new Date().toISOString(),
+                    } : {}),
                     ...(Object.keys(runtimeBonusByUid).length > 0 ? { runtimeBonusByUid } : {}),
                     setup: {
                         ...setupState,
@@ -2408,7 +2424,7 @@ const MockTestShell = ({ onExit, initialStage = "setup", historyId = "", onStage
     ) : null;
 
     const renderPreExamShell = (content) => (
-        <div className="mocktest-root flex min-h-screen w-full flex-col bg-[color:var(--color-bg,#f8fafc)] text-sm selection:bg-sky-100">
+        <div className="mocktest-root flex h-[100dvh] w-full flex-col overflow-hidden bg-[color:var(--color-bg,#f8fafc)] text-sm selection:bg-sky-100">
             <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
                 {setupBanner}
                 {content}

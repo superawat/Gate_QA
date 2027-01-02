@@ -10,6 +10,7 @@ import {
   FaTimesCircle,
   FaTrashAlt,
 } from "react-icons/fa";
+import { FiEdit2 } from "react-icons/fi";
 import { useInRouterContext, useNavigate } from "react-router-dom";
 
 import {
@@ -28,6 +29,7 @@ import { writeMockMissedReviewQueue } from "../../utils/mockMissedReview";
 import { reconstructMockAttemptReviewData } from "../../utils/mockHistoryReview";
 import {
   computeMockMetricsFromAttempt,
+  formatMockAttemptTitle,
   formatMockMarks,
   formatMockNegativeMarks,
   formatMockPercent,
@@ -35,7 +37,11 @@ import {
   getBranchSectionInfo,
   resolveCoreSectionTrack,
 } from "../../utils/mockTest";
-import { deleteMockTestHistoryEntry, readMockTestHistory } from "../../utils/mockTestHistory";
+import {
+  deleteMockTestHistoryEntry,
+  readMockTestHistory,
+  renameMockTestHistoryEntry,
+} from "../../utils/mockTestHistory";
 import { enqueueChange } from "../../utils/syncQueue";
 import { buildSolvePath, MOCK_ROUTE } from "../../utils/routes";
 import MockOutcomeBreakdown from "../MockTest/MockOutcomeBreakdown";
@@ -496,7 +502,7 @@ const MockAnalyticsCharts = ({ history = [] }) => {
       negativeMarks: metrics.negativeMarks,
       gaScore: Number(gaScore.toFixed(2)),
       coreScore: Number(coreScore.toFixed(2)),
-      fullLabel: attempt.selectedPaperLabel || attempt.kindTitle,
+      fullLabel: formatMockAttemptTitle(attempt),
     };
   });
 
@@ -515,6 +521,12 @@ const MockAnalyticsCharts = ({ history = [] }) => {
     padding: "8px 10px",
   };
   const labelStyle = { fontWeight: 700, color: "var(--color-text)", marginBottom: "2px", fontSize: "12px" };
+  const formatChartTooltipLabel = (label, payload) => {
+    const item = payload?.[0]?.payload;
+    const date = item?.date;
+    const title = item?.fullLabel || label;
+    return date ? `${title} · ${date}` : title;
+  };
 
   return (
     <div className="mb-4 grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -541,10 +553,7 @@ const MockAnalyticsCharts = ({ history = [] }) => {
                 contentStyle={tooltipStyle}
                 labelStyle={labelStyle}
                 wrapperStyle={{ zIndex: 20 }}
-                labelFormatter={(label, payload) => {
-                  const date = payload?.[0]?.payload?.date;
-                  return date ? `${label} · ${date}` : label;
-                }}
+                labelFormatter={formatChartTooltipLabel}
                 formatter={(value) => [`${formatMockMarks(value)} marks`, "Score"]}
               />
               <Line
@@ -581,10 +590,7 @@ const MockAnalyticsCharts = ({ history = [] }) => {
                 contentStyle={tooltipStyle}
                 labelStyle={labelStyle}
                 wrapperStyle={{ zIndex: 20 }}
-                labelFormatter={(label, payload) => {
-                  const date = payload?.[0]?.payload?.date;
-                  return date ? `${label} · ${date}` : label;
-                }}
+                labelFormatter={formatChartTooltipLabel}
                 formatter={(value) => [formatMockPercent(value), "Accuracy"]}
               />
               <Line
@@ -625,10 +631,7 @@ const MockAnalyticsCharts = ({ history = [] }) => {
                 labelStyle={labelStyle}
                 wrapperStyle={{ zIndex: 20 }}
                 cursor={{ fill: "var(--color-primary-soft)" }}
-                labelFormatter={(label, payload) => {
-                  const date = payload?.[0]?.payload?.date;
-                  return date ? `${label} · ${date}` : label;
-                }}
+                labelFormatter={formatChartTooltipLabel}
                 formatter={(value, name) => [`${formatMockMarks(value)} marks`, name]}
               />
               <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "6px" }} iconType="circle" iconSize={8} />
@@ -663,9 +666,7 @@ const DeleteMockConfirmDialog = ({ attempt, onCancel, onConfirm, errorMessage = 
 
   if (!attempt) return null;
 
-  const attemptTitle = attempt.selectedPaperLabel
-    ? `${attempt.kindTitle} - ${attempt.selectedPaperLabel}`
-    : attempt.kindTitle;
+  const attemptTitle = formatMockAttemptTitle(attempt);
 
   return (
     <div
@@ -760,6 +761,9 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
   const [mockAttemptHistory, setMockAttemptHistory] = React.useState(() => readMockTestHistory());
   const [pendingDeleteAttempt, setPendingDeleteAttempt] = React.useState(null);
   const [deleteError, setDeleteError] = React.useState("");
+  const [editingAttemptId, setEditingAttemptId] = React.useState(null);
+  const [renameDraft, setRenameDraft] = React.useState("");
+  const [renameError, setRenameError] = React.useState("");
   const [openAttemptId, setOpenAttemptId] = React.useState(() => {
     const cleanId = String(initialOpenAttemptId || "").trim();
     if (!cleanId) return null;
@@ -809,6 +813,52 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
     setDeleteError("");
     setPendingDeleteAttempt(null);
   }, []);
+
+  const handleStartRename = React.useCallback((event, attempt) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setEditingAttemptId(attempt.id);
+    setRenameDraft(String(attempt.customTitle || "").trim());
+    setRenameError("");
+  }, []);
+
+  const handleCancelRename = React.useCallback((event) => {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    setEditingAttemptId(null);
+    setRenameDraft("");
+    setRenameError("");
+  }, []);
+
+  const handleSaveRename = React.useCallback((event, attemptId) => {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    try {
+      const result = renameMockTestHistoryEntry(attemptId, renameDraft);
+      if (!result?.updated) {
+        setRenameError("Could not rename this attempt. Please try again.");
+        return;
+      }
+      setMockAttemptHistory(Array.isArray(result.history) ? result.history : readMockTestHistory());
+      if (result.entry) {
+        enqueueChange("MOCK", result.entry);
+      }
+      if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+        window.dispatchEvent(new CustomEvent("gateqa:mock-history-updated", {
+          detail: { renamedId: attemptId, history: result.history || [] },
+        }));
+      }
+      setEditingAttemptId(null);
+      setRenameDraft("");
+      setRenameError("");
+    } catch {
+      setRenameError("Could not save the test name locally. Please try again.");
+    }
+  }, [renameDraft]);
 
   const handleConfirmDelete = React.useCallback(() => {
     if (!pendingDeleteAttempt?.id) return;
@@ -868,10 +918,10 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
 
       <div className="space-y-2 sm:space-y-3">
         {mockAttemptHistory.map((attempt) => {
-          const attemptTitle = attempt.selectedPaperLabel
-            ? `${attempt.kindTitle} - ${attempt.selectedPaperLabel}`
-            : attempt.kindTitle;
+          const attemptTitle = formatMockAttemptTitle(attempt);
           const isOpen = openAttemptId === attempt.id;
+          const isEditing = editingAttemptId === attempt.id;
+          const isCustomAttempt = attempt.kindId === "custom";
           const attemptMetrics = computeMockMetricsFromAttempt(attempt);
 
           return (
@@ -883,6 +933,10 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
               <summary
                 className="cursor-pointer list-none [&::-webkit-details-marker]:hidden"
                 onClick={(event) => {
+                  if (isEditing) {
+                    event.preventDefault();
+                    return;
+                  }
                   event.preventDefault();
                   toggleAttempt(attempt.id);
                 }}
@@ -899,7 +953,63 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
                         </span>
                       ) : null}
                     </div>
-                    <h3 className="mt-1.5 text-base font-bold text-[color:var(--color-text)]">{attemptTitle}</h3>
+                    {isEditing ? (
+                      <form
+                        className="mt-1.5 flex flex-wrap items-center gap-1.5"
+                        onClick={(event) => {
+                          event.preventDefault();
+                          event.stopPropagation();
+                        }}
+                        onSubmit={(event) => handleSaveRename(event, attempt.id)}
+                      >
+                        <input
+                          type="text"
+                          autoFocus
+                          maxLength={60}
+                          value={renameDraft}
+                          data-testid={`history-rename-input-${attempt.id}`}
+                          aria-label="Custom test name"
+                          placeholder={attempt.kindTitle || "Custom Builder"}
+                          onChange={(event) => {
+                            setRenameDraft(event.target.value);
+                            if (renameError) setRenameError("");
+                          }}
+                          onKeyDown={(event) => {
+                            if (event.key === " ") {
+                              event.stopPropagation();
+                            } else if (event.key === "Escape") {
+                              handleCancelRename(event);
+                            } else if (event.key === "Enter") {
+                              handleSaveRename(event, attempt.id);
+                            }
+                          }}
+                          className="min-w-[10rem] flex-1 max-w-xs rounded-lg border border-sky-400 bg-white px-2.5 py-1 text-base sm:text-sm font-semibold text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30 dark:border-sky-500/70 dark:bg-slate-900 dark:text-slate-100"
+                        />
+                        <button
+                          type="submit"
+                          data-testid={`history-rename-save-${attempt.id}`}
+                          onClick={(event) => handleSaveRename(event, attempt.id)}
+                          className="inline-flex min-h-[34px] items-center rounded-lg bg-sky-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-sky-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                        >
+                          Save
+                        </button>
+                        <button
+                          type="button"
+                          data-testid={`history-rename-cancel-${attempt.id}`}
+                          onClick={handleCancelRename}
+                          className="inline-flex min-h-[34px] items-center rounded-lg border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                        >
+                          Cancel
+                        </button>
+                        {renameError ? (
+                          <p role="alert" className="w-full text-xs font-medium text-rose-600 dark:text-rose-400">
+                            {renameError}
+                          </p>
+                        ) : null}
+                      </form>
+                    ) : (
+                      <h3 className="mt-1.5 text-base font-bold text-[color:var(--color-text)] break-words">{attemptTitle}</h3>
+                    )}
                     <p className="mt-0.5 text-xs text-[color:var(--color-text-muted)] font-medium">{formatAttemptDate(attempt.submittedAt)}</p>
                   </div>
 
@@ -923,11 +1033,23 @@ const MockHistoryPanel = ({ onStartMockTest, initialOpenAttemptId = "" }) => {
                       </p>
                     </div>
                     <div className="rounded-lg bg-slate-50 px-2.5 py-1.5 text-right border border-slate-100 dark:border-slate-800 dark:bg-slate-900/70">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">Time</p>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">Limit</p>
                       <p className="mt-0.5 text-base font-bold text-slate-900 leading-none dark:text-slate-100">
                         {attempt.durationMinutes} <span className="text-xs text-slate-400 font-normal">min</span>
                       </p>
                     </div>
+                    {isCustomAttempt ? (
+                      <button
+                        type="button"
+                        data-testid={`history-rename-${attempt.id}`}
+                        aria-label={`Rename ${attemptTitle}`}
+                        title="Rename test"
+                        onClick={(event) => handleStartRename(event, attempt)}
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-sky-900/60 dark:hover:bg-sky-950/40 dark:hover:text-sky-300"
+                      >
+                        <FiEdit2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    ) : null}
                     <button
                       type="button"
                       data-testid={`history-delete-${attempt.id}`}

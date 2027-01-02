@@ -16,6 +16,7 @@ import {
   readMockTestHistoryRemovals,
   reconstructMockAttemptReviewData,
   recoverMockHistoryFromBackups,
+  renameMockTestHistoryEntry,
   trimMockHistoryToByteBudget,
 } from "./mockTestHistory";
 
@@ -465,5 +466,98 @@ describe("mockTestHistory", () => {
 
     expect(readMockTestHistory(window.localStorage)).toEqual([]);
     expect(JSON.parse(window.localStorage.getItem(MOCK_TEST_HISTORY_STORAGE_KEY))).toEqual([]);
+  });
+
+  test("renameMockTestHistoryEntry trims, caps length, preserves through review, and clears blank titles with timestamp", () => {
+    appendMockTestHistoryEntry({
+      id: "attempt-custom-1",
+      submittedAt: "2027-01-02T05:34:00.000Z",
+      kindId: "custom",
+      kindTitle: "Custom Builder",
+      questionCount: 1,
+      score: 2,
+      maxScore: 2,
+      attempted: 1,
+      correct: 1,
+      incorrect: 0,
+      unanswered: 0,
+      correctQuestions: [
+        { questionUid: "cs:1", section: "CS", orderIndex: 1, type: "MCQ", marks: 2, scoreDelta: 2, timeSpentSeconds: 30 },
+      ],
+    }, window.localStorage);
+
+    const renamed = renameMockTestHistoryEntry(
+      "attempt-custom-1",
+      `  ${"A".repeat(100)}  `,
+      window.localStorage
+    );
+    expect(renamed.updated).toBe(true);
+    expect(renamed.entry.customTitle).toHaveLength(80);
+    expect(renamed.entry.customTitleUpdatedAt).toBeTruthy();
+
+    const stored = readMockTestHistory(window.localStorage);
+    expect(stored[0].customTitle).toHaveLength(80);
+    expect(reconstructMockAttemptReviewData(stored[0]).attemptMeta.customTitle).toHaveLength(80);
+
+    const cleared = renameMockTestHistoryEntry("attempt-custom-1", "   ", window.localStorage);
+    expect(cleared.updated).toBe(true);
+    expect(cleared.entry.customTitle).toBeUndefined();
+    expect(cleared.entry.customTitleUpdatedAt).toBeTruthy();
+  });
+
+  test("renameMockTestHistoryEntry rejects non-custom attempts and avoids evicting an oversized oldest attempt", () => {
+    appendMockTestHistoryEntry({
+      id: "attempt-paper-1",
+      submittedAt: "2027-01-01T05:34:00.000Z",
+      kindId: "paper_mode",
+      kindTitle: "Past Paper",
+      selectedPaperLabel: "GATE CSE 2024",
+      questionCount: 1,
+      score: 1,
+      maxScore: 1,
+      attempted: 1,
+      correct: 1,
+      incorrect: 0,
+      unanswered: 0,
+      correctQuestions: [],
+    }, window.localStorage);
+
+    const rejected = renameMockTestHistoryEntry("attempt-paper-1", "My Custom Name", window.localStorage);
+    expect(rejected.updated).toBe(false);
+    expect(readMockTestHistory(window.localStorage)[0].customTitle).toBeUndefined();
+
+    // Seed an oversized pair where adding customTitle pushes total slightly past MAX_MOCK_HISTORY_BYTES
+    const buildLargeQuestionList = (count, prefix) => Array.from({ length: count }, (_, idx) => ({
+      questionUid: `${prefix}:${idx}`,
+      label: `CS-${idx + 1}`,
+      section: "CS",
+      orderIndex: idx + 1,
+      type: "MCQ",
+      marks: 1,
+      scoreDelta: 1,
+      timeSpentSeconds: 10,
+      subjectLabel: "X".repeat(75),
+      subtopicLabel: "Y".repeat(75),
+    }));
+    window.localStorage.setItem(MOCK_TEST_HISTORY_STORAGE_KEY, JSON.stringify([
+      {
+        id: "newer-heavy",
+        submittedAt: "2027-01-02T05:34:00.000Z",
+        kindId: "custom",
+        kindTitle: "Custom Builder",
+        correctQuestions: buildLargeQuestionList(900, "new"),
+      },
+      {
+        id: "older-heavy",
+        submittedAt: "2027-01-01T05:34:00.000Z",
+        kindId: "custom",
+        kindTitle: "Custom Builder",
+        correctQuestions: buildLargeQuestionList(900, "old"),
+      },
+    ]));
+
+    const evicted = renameMockTestHistoryEntry("older-heavy", "Old Attempt", window.localStorage);
+    expect(evicted.updated).toBe(false);
+    expect(evicted.entry).toBeNull();
   });
 });

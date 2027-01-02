@@ -15,6 +15,7 @@ import {
   getMockQuestionSubjectKey,
   getMockQuestionYearSetIdentity,
   formatExpectedAnswer,
+  formatMockAttemptTitle,
   formatMockTimeSpent,
   hasMeaningfulResponse,
   isTechnicalMockQuestion,
@@ -87,10 +88,31 @@ describe("mockTest utilities", () => {
     })).toBe("42 (+/- 0.01)");
   });
 
-  test("formatMockTimeSpent renders compact minute and second labels", () => {
+  test("formatMockAttemptTitle prefers customTitle over kindTitle and selectedPaperLabel", () => {
+    expect(formatMockAttemptTitle({
+      kindTitle: "Custom Builder",
+      customTitle: "  DBMS Full Revision #1  ",
+      selectedPaperLabel: "Ignored",
+    })).toBe("DBMS Full Revision #1");
+    expect(formatMockAttemptTitle({
+      kindTitle: "Past Paper",
+      selectedPaperLabel: "2024 Set 1",
+    })).toBe("Past Paper - 2024 Set 1");
+    expect(formatMockAttemptTitle({
+      kindTitle: "Past Paper",
+      selectedPaperLabel: "2024 Set 1",
+    }, { separator: " — " })).toBe("Past Paper — 2024 Set 1");
+    expect(formatMockAttemptTitle({ kindTitle: "Custom Builder" })).toBe("Custom Builder");
+    expect(formatMockAttemptTitle({}, { fallback: "Recent Mock Test" })).toBe("Recent Mock Test");
+  });
+
+  test("formatMockTimeSpent renders compact hour, minute, and second labels", () => {
     expect(formatMockTimeSpent(0)).toBe("0s");
     expect(formatMockTimeSpent(65)).toBe("1m 05s");
     expect(formatMockTimeSpent(180)).toBe("3m");
+    expect(formatMockTimeSpent(3600)).toBe("1h");
+    expect(formatMockTimeSpent(9000)).toBe("2h 30m");
+    expect(formatMockTimeSpent(9005)).toBe("2h 30m 05s");
   });
 
   test("buildMockQuestionResult scores MCQ and NAT correctly", () => {

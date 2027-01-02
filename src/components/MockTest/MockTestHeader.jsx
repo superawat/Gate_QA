@@ -131,11 +131,13 @@ const MockTestHeader = ({
     const attemptKindLabel = attemptMeta?.kindTitle
         || MOCK_KIND_LABELS[attemptMeta?.kindId]
         || "Mock Test";
+    const attemptCustomTitle = String(attemptMeta?.customTitle || "").trim();
     const attemptPaperLabel = String(attemptMeta?.selectedPaperLabel || "").trim();
-    const attemptTitle = attemptPaperLabel
-        ? (attemptPaperLabel.toLowerCase().includes("gate") ? `${attemptPaperLabel} Mock` : `${trackName} ${attemptPaperLabel} Mock`)
-        : attemptKindLabel;
-    const attemptSubtitle = attemptPaperLabel
+    const attemptTitle = attemptCustomTitle
+        || (attemptPaperLabel
+            ? (attemptPaperLabel.toLowerCase().includes("gate") ? `${attemptPaperLabel} Mock` : `${trackName} ${attemptPaperLabel} Mock`)
+            : attemptKindLabel);
+    const attemptSubtitle = attemptPaperLabel && !attemptCustomTitle
         ? `Validated paper order | ${attemptKindLabel}`
         : `${totalQuestions || attemptMeta?.questionCount || 0} validated questions`;
     const durationLabel = attemptMeta?.durationMinutes

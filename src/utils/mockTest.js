@@ -539,10 +539,34 @@ export const normalizeMockTimeSpentSeconds = (value = 0) => {
   return Math.max(0, Math.round(parsed));
 };
 
+export const formatMockAttemptTitle = (attempt = {}, { fallback = "Mock Test", separator = " - " } = {}) => {
+  const customTitle = String(attempt?.customTitle || "").trim();
+  if (customTitle) {
+    return customTitle;
+  }
+  const kindTitle = String(attempt?.kindTitle || "").trim();
+  const paperLabel = String(attempt?.selectedPaperLabel || "").trim();
+  if (paperLabel) {
+    return `${kindTitle || fallback}${separator}${paperLabel}`;
+  }
+  return kindTitle || fallback;
+};
+
 export const formatMockTimeSpent = (value = 0) => {
   const totalSeconds = normalizeMockTimeSpentSeconds(value);
-  const minutes = Math.floor(totalSeconds / 60);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
+
+  if (hours > 0) {
+    if (minutes === 0 && seconds === 0) {
+      return `${hours}h`;
+    }
+    if (seconds === 0) {
+      return `${hours}h ${minutes}m`;
+    }
+    return `${hours}h ${minutes}m ${String(seconds).padStart(2, "0")}s`;
+  }
 
   if (minutes <= 0) {
     return `${seconds}s`;

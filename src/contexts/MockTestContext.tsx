@@ -877,13 +877,13 @@ export const MockTestProvider = ({ children }) => {
 
   useEffect(() => {
     liveAttemptRef.current = {
+      ...liveAttemptRef.current,
       questions,
       responses,
-      questionTimeSpent,
       questionMetaByUid,
       attemptMeta,
     };
-  }, [attemptMeta, questions, questionMetaByUid, questionTimeSpent, responses]);
+  }, [attemptMeta, questions, questionMetaByUid, responses]);
 
   useEffect(() => {
     activeTimingUidRef.current = testActive && currentQuestionUid ? currentQuestionUid : null;
@@ -1457,6 +1457,13 @@ export const MockTestProvider = ({ children }) => {
       setResultSummary(null);
       setTestSubmitted(false);
       setTestActive(true);
+      liveAttemptRef.current = {
+        ...liveAttemptRef.current,
+        questions: restored.questions,
+        responses: restored.responses,
+        questionTimeSpent: { ...restored.questionTimeSpent },
+        attemptMeta: restored.meta,
+      };
       activeTimingUidRef.current = getCurrentUidFromSectionState(
         restored.sectionQuestionUids,
         restored.sectionIndexes,
@@ -2164,35 +2171,45 @@ export const MockTestProvider = ({ children }) => {
     return true;
   }, []);
 
-  const syncTimer = useCallback(() => {
-    const now = Date.now();
-    const elapsedMs = now - lastTickRef.current;
-    const elapsedSeconds = Math.floor(elapsedMs / 1000);
-
-    if (elapsedSeconds >= 1) {
-      lastTickRef.current = lastTickRef.current + (elapsedSeconds * 1000);
-
-      const nextTimeLeft = Math.max(0, timeLeftRef.current - elapsedSeconds);
-      timeLeftRef.current = nextTimeLeft;
-      setTimeLeft(nextTimeLeft);
-      if (nextTimeLeft === 0) {
-        finalizeSubmission();
-      }
-
-      const activeUid = activeTimingUidRef.current;
-      if (activeUid) {
-        const isVisible = typeof document === "undefined" || document.visibilityState === "visible";
-        const attributedSeconds = isVisible ? Math.min(elapsedSeconds, 5) : 0;
-        if (attributedSeconds > 0) {
-          recordQuestionTimeSpent(activeUid, attributedSeconds);
-        }
-      }
-
-      if (now - lastStorageWriteRef.current >= 5000) {
-        persistAttemptRef.current?.(false);
-      }
+  const advanceTimer = useCallback(() => {
+    if (finalizedRef.current) {
+      return -1;
     }
-  }, [finalizeSubmission, recordQuestionTimeSpent]);
+
+    const elapsedMs = Date.now() - lastTickRef.current;
+    const elapsedSeconds = Math.floor(elapsedMs / 1000);
+    if (elapsedSeconds < 1) {
+      return -1;
+    }
+
+    lastTickRef.current += elapsedSeconds * 1000;
+
+    const previousTimeLeft = timeLeftRef.current;
+    const nextTimeLeft = Math.max(0, previousTimeLeft - elapsedSeconds);
+    const consumedSeconds = Math.max(0, previousTimeLeft - nextTimeLeft);
+    timeLeftRef.current = nextTimeLeft;
+    setTimeLeft(nextTimeLeft);
+
+    const activeUid = activeTimingUidRef.current;
+    if (activeUid && consumedSeconds > 0) {
+      recordQuestionTimeSpent(activeUid, consumedSeconds);
+    }
+
+    return nextTimeLeft;
+  }, [recordQuestionTimeSpent]);
+
+  const syncTimer = useCallback(() => {
+    const nextTimeLeft = advanceTimer();
+    if (nextTimeLeft < 0) {
+      return;
+    }
+
+    if (nextTimeLeft === 0) {
+      finalizeSubmission();
+    } else if (Date.now() - lastStorageWriteRef.current >= 5000) {
+      persistAttemptRef.current?.(false);
+    }
+  }, [advanceTimer, finalizeSubmission]);
 
   useEffect(() => {
     if (!testActive || testSubmitted) {
@@ -2237,6 +2254,11 @@ export const MockTestProvider = ({ children }) => {
       return;
     }
 
+    if (advanceTimer() === 0) {
+      finalizeSubmission();
+      return;
+    }
+
     if (liveAttemptRef.current?.questionTimeSpent) {
       setQuestionTimeSpent({ ...liveAttemptRef.current.questionTimeSpent });
     }
@@ -2249,7 +2271,7 @@ export const MockTestProvider = ({ children }) => {
 
     activeTimingUidRef.current = targetUids[index] || null;
     markUidVisited(targetUids[index]);
-  }, [currentSection, getSectionUids, markUidVisited]);
+  }, [advanceTimer, currentSection, finalizeSubmission, getSectionUids, markUidVisited]);
 
   const setCurrentSection = useCallback((section) => {
     const targetSection = section === "CS" ? "CS" : "GA";
@@ -2258,11 +2280,20 @@ export const MockTestProvider = ({ children }) => {
       return;
     }
 
+    if (advanceTimer() === 0) {
+      finalizeSubmission();
+      return;
+    }
+
+    if (liveAttemptRef.current?.questionTimeSpent) {
+      setQuestionTimeSpent({ ...liveAttemptRef.current.questionTimeSpent });
+    }
+
     setCurrentSectionState(targetSection);
     const index = getSectionIndex(targetSection);
     activeTimingUidRef.current = targetUids[index] || null;
     markUidVisited(targetUids[index]);
-  }, [getSectionIndex, getSectionUids, markUidVisited]);
+  }, [advanceTimer, finalizeSubmission, getSectionIndex, getSectionUids, markUidVisited]);
 
   const goToPrevious = useCallback(() => {
     const targetUids = getSectionUids(currentSection);
@@ -2361,8 +2392,11 @@ export const MockTestProvider = ({ children }) => {
   }, [currentQuestionUid, goToNext, questionMetaByUid, responses]);
 
   const submitTest = useCallback(() => {
+    if (!finalizedRef.current) {
+      advanceTimer();
+    }
     finalizeSubmission();
-  }, [finalizeSubmission]);
+  }, [advanceTimer, finalizeSubmission]);
 
   const endMockTest = useCallback(() => {
     if (timerRef.current) {

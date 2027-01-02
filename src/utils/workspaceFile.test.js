@@ -198,6 +198,24 @@ describe("workspaceFile", () => {
     expect(result.csvContent).toContain("Mock Test,go:3,unanswered,1,0,0,2026-05-03T10:00:00.000Z,0,mock-1,Full Mock - 2026 Set 1,0");
   });
 
+  test("uses customTitle for mock test name in CSV export when present", () => {
+    const storage = createMemoryStorage();
+    writeJson(storage, MOCK_TEST_HISTORY_STORAGE_KEY, [
+      {
+        id: "mock-custom-1",
+        submittedAt: "2027-01-02T05:34:00.000Z",
+        kindId: "custom",
+        kindTitle: "Custom Builder",
+        customTitle: "DBMS Revision #1",
+        correctQuestions: [{ questionUid: "go:10", scoreDelta: 2, timeSpentSeconds: 60 }],
+      },
+    ]);
+
+    const result = saveWorkspaceCsv({ storage, win: null });
+    expect(result.ok).toBe(true);
+    expect(result.csvContent).toContain("Mock Test,go:10,correct,1,1,0,2027-01-02T05:34:00.000Z,60,mock-custom-1,DBMS Revision #1,2");
+  });
+
   // ── LOW / INFO-2: prototype-key guard + import size cap ────────────────────
   test("ignores hostile __proto__/constructor keys from imported JSON", () => {
     const storage = createMemoryStorage();

@@ -7,16 +7,20 @@ import { fireEvent, render, screen } from "@testing-library/react";
 
 const mockReadHistory = vi.fn(() => []);
 const mockDeleteHistoryEntry = vi.fn();
+const mockRenameHistoryEntry = vi.fn();
 const mockEnqueueChange = vi.fn();
 
 vi.mock("../../utils/mockTestHistory", () => ({
   readMockTestHistory: () => mockReadHistory(),
   deleteMockTestHistoryEntry: (...args) => mockDeleteHistoryEntry(...args),
+  renameMockTestHistoryEntry: (...args) => mockRenameHistoryEntry(...args),
 }));
 
 vi.mock("../../utils/syncQueue", () => ({
   enqueueChange: (...args) => mockEnqueueChange(...args),
 }));
+
+const capturedTooltipFormatters = [];
 
 vi.mock("recharts", () => {
   const Stub = ({ children }) => <div>{children}</div>;
@@ -29,7 +33,10 @@ vi.mock("recharts", () => {
     XAxis: () => null,
     YAxis: () => null,
     CartesianGrid: () => null,
-    Tooltip: () => null,
+    Tooltip: ({ labelFormatter }) => {
+      if (labelFormatter) capturedTooltipFormatters.push(labelFormatter);
+      return null;
+    },
     Legend: () => null,
     ReferenceLine: () => null,
   };
@@ -41,7 +48,9 @@ describe("MockHistoryPanel", () => {
   beforeEach(() => {
     mockReadHistory.mockReset();
     mockDeleteHistoryEntry.mockReset();
+    mockRenameHistoryEntry.mockReset();
     mockEnqueueChange.mockReset();
+    capturedTooltipFormatters.length = 0;
   });
 
   test("renders Accuracy, Negative Marks, expanded metrics, type breakdown, and Accuracy Trend chart", () => {
@@ -203,6 +212,113 @@ describe("MockHistoryPanel", () => {
       expect(screen.queryByTestId("delete-mock-confirm-dialog")).toBeNull();
       expect(screen.queryByTestId("history-delete-attempt-drop")).toBeNull();
       expect(screen.getByTestId("history-delete-attempt-keep")).toBeTruthy();
+    } finally {
+      window.removeEventListener("gateqa:mock-history-updated", eventListener);
+    }
+  });
+
+  test("shows inline rename only on Custom Builder cards and saves/cancels without toggling details", () => {
+    const customAttempt = {
+      id: "attempt-custom",
+      submittedAt: "2027-01-02T05:34:00.000Z",
+      kindId: "custom",
+      kindTitle: "Custom Builder",
+      durationMinutes: 180,
+      score: 62.33,
+      maxScore: 95,
+      attempted: 47,
+      correct: 41,
+      incorrect: 6,
+      unanswered: 15,
+      bonus: 0,
+      correctQuestions: [],
+      incorrectQuestions: [],
+      unansweredQuestions: [],
+      bonusQuestions: [],
+    };
+    const paperAttempt = {
+      id: "attempt-paper",
+      submittedAt: "2027-01-01T05:34:00.000Z",
+      kindId: "paper_mode",
+      kindTitle: "Past Paper",
+      selectedPaperLabel: "GATE CSE 2024",
+      durationMinutes: 180,
+      score: 50,
+      maxScore: 100,
+      attempted: 30,
+      correct: 25,
+      incorrect: 5,
+      unanswered: 35,
+      bonus: 0,
+      correctQuestions: [],
+      incorrectQuestions: [],
+      unansweredQuestions: [],
+      bonusQuestions: [],
+    };
+
+    mockReadHistory.mockReturnValue([customAttempt, paperAttempt]);
+    const updatedEntry = {
+      ...customAttempt,
+      customTitle: "DBMS Revision #1",
+      customTitleUpdatedAt: "2027-01-02T11:30:00.000Z",
+    };
+    mockRenameHistoryEntry.mockImplementation((id, nextTitle) => {
+      const next = {
+        ...customAttempt,
+        customTitle: nextTitle,
+        customTitleUpdatedAt: "2027-01-02T11:30:00.000Z",
+      };
+      mockReadHistory.mockReturnValue([next, paperAttempt]);
+      return {
+        updated: true,
+        entry: next,
+        history: [next, paperAttempt],
+      };
+    });
+
+    const eventListener = vi.fn();
+    window.addEventListener("gateqa:mock-history-updated", eventListener);
+    try {
+      render(<MockHistoryPanel onStartMockTest={vi.fn()} />);
+
+      // Limit label clarity from Issue 1
+      expect(screen.getAllByText("Limit").length).toBeGreaterThanOrEqual(2);
+
+      // Rename button shown ONLY for Custom Builder, not Past Paper
+      expect(screen.getByTestId("history-rename-attempt-custom")).toBeTruthy();
+      expect(screen.queryByTestId("history-rename-attempt-paper")).toBeNull();
+
+      // Open inline edit and cancel with Escape
+      fireEvent.click(screen.getByTestId("history-rename-attempt-custom"));
+      const input = screen.getByTestId("history-rename-input-attempt-custom");
+      fireEvent.change(input, { target: { value: "Temp Name" } });
+      fireEvent.keyDown(input, { key: "Escape" });
+      expect(screen.queryByTestId("history-rename-input-attempt-custom")).toBeNull();
+      expect(mockRenameHistoryEntry).not.toHaveBeenCalled();
+
+      // Open inline edit again and save with Enter
+      fireEvent.click(screen.getByTestId("history-rename-attempt-custom"));
+      const editInput = screen.getByTestId("history-rename-input-attempt-custom");
+      fireEvent.change(editInput, { target: { value: "DBMS Revision #1" } });
+      fireEvent.keyDown(editInput, { key: "Enter" });
+
+      expect(mockRenameHistoryEntry).toHaveBeenCalledWith("attempt-custom", "DBMS Revision #1");
+      expect(mockEnqueueChange).toHaveBeenCalledWith("MOCK", updatedEntry);
+      expect(eventListener).toHaveBeenCalledTimes(1);
+      expect(screen.getByText("DBMS Revision #1")).toBeTruthy();
+      // Badge stays visible
+      expect(screen.getByText("Custom Builder")).toBeTruthy();
+
+      // All 3 trend chart tooltips prefer customTitle (fullLabel)
+      const latestFormatters = capturedTooltipFormatters.slice(-3);
+      expect(latestFormatters).toHaveLength(3);
+      latestFormatters.forEach((formatter) => {
+        expect(formatter("Mock 2", [{ payload: { fullLabel: "DBMS Revision #1", date: "2 Jan" } }])).toBe("DBMS Revision #1 · 2 Jan");
+      });
+
+      // Delete dialog displays the renamed title
+      fireEvent.click(screen.getByTestId("history-delete-attempt-custom"));
+      expect(screen.getByTestId("delete-mock-confirm-dialog").textContent).toContain("DBMS Revision #1");
     } finally {
       window.removeEventListener("gateqa:mock-history-updated", eventListener);
     }

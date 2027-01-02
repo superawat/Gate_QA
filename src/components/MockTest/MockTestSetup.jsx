@@ -10,7 +10,6 @@ import {
     FaFileAlt,
     FaSlidersH,
 } from "react-icons/fa";
-import { FiArrowLeft } from "react-icons/fi";
 
 const slugifyToken = (value = "") => (
     String(value || "")
@@ -995,6 +994,31 @@ const MockTestSetup = ({
         );
     };
 
+    const renderTestNameCard = () => (
+        <div className="rounded-[var(--radius-card)] border border-slate-200 bg-white p-3.5 sm:p-4">
+            <div className="flex items-baseline justify-between gap-2">
+                <label htmlFor="mock-setup-custom-title" className="font-display text-base font-normal text-slate-950">
+                    Test name
+                </label>
+                <span className="text-[11px] font-medium text-slate-400">Optional</span>
+            </div>
+            <input
+                id="mock-setup-custom-title"
+                type="text"
+                maxLength={60}
+                data-testid="mock-setup-custom-title"
+                value={typeof setupState.customTitle === "string" ? setupState.customTitle : ""}
+                placeholder="e.g., DBMS Revision #1"
+                onChange={(event) => onPatchState({ customTitle: event.target.value })}
+                onBlur={() => onPatchState({ __commit: true })}
+                className="mocktest-input mt-2 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-base sm:text-sm font-medium text-slate-950 placeholder:text-slate-400 shadow-[var(--shadow-soft)] focus:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-100"
+            />
+            <p className="mt-1.5 text-[11px] text-slate-500 text-pretty">
+                Helps identify this attempt in Mock History. Leave blank for “Custom Builder”.
+            </p>
+        </div>
+    );
+
     const renderDurationModeCard = () => (
         <div className="rounded-[var(--radius-card)] border border-slate-200 bg-white p-3.5 sm:p-4 flex flex-col justify-between">
             <div>
@@ -1562,24 +1586,11 @@ const MockTestSetup = ({
     );
 
     return (
-        <div className="mocktest-setup-wrap flex min-h-0 flex-1 flex-col overflow-y-auto bg-[color:var(--color-bg,#f8fafc)]">
-            <div className="mocktest-setup-card w-full max-w-6xl mx-auto flex flex-1 flex-col justify-between">
-                <div className="border-b border-slate-200/80 bg-white px-4 py-3 sm:px-6 sm:py-3.5 lg:px-8">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="mocktest-setup-wrap flex min-h-0 flex-1 flex-col overflow-hidden bg-[color:var(--color-bg,#f8fafc)]">
+            <div className="mocktest-setup-card flex min-h-0 w-full flex-1 flex-col">
+                <div className="shrink-0 border-b border-slate-200/80 bg-white">
+                    <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5 lg:px-8">
                         <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
-                            {showBackButton ? (
-                                <button
-                                    type="button"
-                                    onClick={onBack}
-                                    aria-label="Return to modes"
-                                    title={backLabel}
-                                    data-testid="mock-setup-top-back"
-                                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
-                                >
-                                    <FiArrowLeft className="text-xs shrink-0" aria-hidden="true" />
-                                    <span>Modes</span>
-                                </button>
-                            ) : null}
                             <h2 className="font-display text-2xl sm:text-3xl font-normal text-slate-950">Mock Test Setup</h2>
                             <span className={joinClasses("mocktest-pill inline-flex items-center px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider", accent.badge)}>
                                 {kindMeta.title}
@@ -1588,7 +1599,8 @@ const MockTestSetup = ({
                     </div>
                 </div>
 
-                <div className={`grid items-start gap-4 p-3.5 sm:p-4 lg:gap-6 lg:p-6 ${isCustom ? "lg:grid-cols-[minmax(0,1.15fr)_380px]" : "lg:grid-cols-[minmax(0,1.2fr)_360px]"}`} style={{minHeight: 0}}>
+                <div className="min-h-0 flex-1 overflow-y-auto" data-testid="mock-setup-scroll-body">
+                    <div className={`mx-auto grid w-full max-w-6xl items-start gap-4 p-3.5 sm:p-4 lg:gap-6 lg:p-6 ${isCustom ? "lg:grid-cols-[minmax(0,1.15fr)_380px]" : "lg:grid-cols-[minmax(0,1.2fr)_360px]"}`}>
                     <section className="min-w-0 min-h-0">
                         <div className="pr-0.5">
                             {isPaperMode ? renderPaperModeContent() : null}
@@ -1634,7 +1646,10 @@ const MockTestSetup = ({
 
                         {isCustom ? (
                             <>
-                                {/* 1. Right Column: Duration Mode - at the top */}
+                                {/* 0. Right Column: Optional Test Name */}
+                                {renderTestNameCard()}
+
+                                {/* 1. Right Column: Duration Mode */}
                                 {renderDurationModeCard()}
 
                                 {/* 2. Right Column: Question Count */}
@@ -1679,39 +1694,42 @@ const MockTestSetup = ({
                             </div>
                         ) : null}
                     </aside>
+                    </div>
                 </div>
 
-                <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-200/80 bg-white/95 backdrop-blur-sm px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] sm:px-6 sm:py-3 lg:px-8">
-                    {showBackButton ? (
-                        <button
-                            type="button"
-                            onClick={onBack}
-                            className="mocktest-secondary-btn border border-slate-300 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-900 transition hover:border-slate-400 hover:bg-slate-50"
-                        >
-                            {backLabel}
-                        </button>
-                    ) : <span />}
-                    <div className="flex items-center gap-2.5">
-                        {showReset ? (
+                <div className="shrink-0 border-t border-slate-200/80 bg-white/95 backdrop-blur-sm">
+                    <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] sm:px-6 sm:py-3 lg:px-8">
+                        {showBackButton ? (
                             <button
                                 type="button"
-                                onClick={onReset}
+                                onClick={onBack}
                                 className="mocktest-secondary-btn border border-slate-300 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-900 transition hover:border-slate-400 hover:bg-slate-50"
                             >
-                                Reset
+                                {backLabel}
                             </button>
-                        ) : null}
-                        <button
-                            type="button"
-                            onClick={onStart}
-                            disabled={!canStart}
-                            className={joinClasses(
-                                "mocktest-primary-btn px-5 sm:px-6 py-2 text-xs sm:text-sm font-semibold transition disabled:cursor-not-allowed disabled:bg-slate-300",
-                                accent.button
-                            )}
-                        >
-                            Start Mock
-                        </button>
+                        ) : <span />}
+                        <div className="flex items-center gap-2.5">
+                            {showReset ? (
+                                <button
+                                    type="button"
+                                    onClick={onReset}
+                                    className="mocktest-secondary-btn border border-slate-300 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-900 transition hover:border-slate-400 hover:bg-slate-50"
+                                >
+                                    Reset
+                                </button>
+                            ) : null}
+                            <button
+                                type="button"
+                                onClick={onStart}
+                                disabled={!canStart}
+                                className={joinClasses(
+                                    "mocktest-primary-btn px-5 sm:px-6 py-2 text-xs sm:text-sm font-semibold transition disabled:cursor-not-allowed disabled:bg-slate-300",
+                                    accent.button
+                                )}
+                            >
+                                Start Mock
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -629,6 +629,353 @@ describe("MockTestContext", () => {
     });
   });
 
+  test("preserves accumulated questionTimeSpent across saveResponse edits and NAT keystrokes on direct submit", async () => {
+    const gaQuestion = buildQuestion("ga:edit-time", "General Aptitude", "2024-s1", 2024, "MCQ");
+    const csQuestion = buildQuestion("cs:edit-time", "Databases", "2024-s1", 2024, "NAT");
+    mockAllQuestions = [gaQuestion, csQuestion];
+    AnswerService.answersByQuestionUid["ga:edit-time"] = { type: "MCQ", answer: "B" };
+    AnswerService.answersByQuestionUid["cs:edit-time"] = { type: "NAT", answer: "42", tolerance: { abs: 0 } };
+    MockCatalogService.catalog = MockCatalogService.normalizeCatalog({
+      papers: [],
+      byQuestionUid: {
+        "ga:edit-time": { questionUid: "ga:edit-time", section: "GA", type: "MCQ", marks: 1, negativeMarks: 0.3333333333, yearSetKey: "2024-s1", orderIndex: 1, scorable: true, paperReady: false },
+        "cs:edit-time": { questionUid: "cs:edit-time", section: "CS", type: "NAT", marks: 2, negativeMarks: 0, yearSetKey: "2024-s1", orderIndex: 1, scorable: true, paperReady: false },
+      },
+      scorableQuestionUids: ["ga:edit-time", "cs:edit-time"],
+    });
+    MockCatalogService.loaded = true;
+
+    let latest;
+    const Probe = () => {
+      latest = useMockTest();
+      return null;
+    };
+    render(
+      <MockTestProvider>
+        <Probe />
+      </MockTestProvider>
+    );
+
+    await waitFor(() => expect(latest.catalogLoading).toBe(false));
+
+    act(() => {
+      latest.startTest({
+        gaQuestions: [gaQuestion],
+        csQuestions: [csQuestion],
+        timeSeconds: 600,
+        meta: { kindId: "custom", kindTitle: "Custom Builder", durationMinutes: 10 },
+      });
+    });
+
+    await waitFor(() => {
+      expect(latest.testActive).toBe(true);
+      expect(latest.currentQuestionUid).toBe("ga:edit-time");
+    });
+
+    // Spend 120s on Q1, select an answer, change it, spend 10s more, then move on.
+    act(() => {
+      vi.advanceTimersByTime(120000);
+      latest.saveResponse("ga:edit-time", "A");
+    });
+    act(() => {
+      vi.advanceTimersByTime(5000);
+      latest.saveResponse("ga:edit-time", "B");
+    });
+    act(() => {
+      vi.advanceTimersByTime(5000);
+      latest.saveAndNext();
+    });
+
+    await waitFor(() => expect(latest.currentQuestionUid).toBe("cs:edit-time"));
+
+    // Spend 90s on Q2, type NAT digits across multiple saveResponse calls, then submit directly.
+    act(() => {
+      vi.advanceTimersByTime(90000);
+      latest.saveResponse("cs:edit-time", "4");
+    });
+    act(() => {
+      vi.advanceTimersByTime(10000);
+      latest.saveResponse("cs:edit-time", "42");
+    });
+    act(() => {
+      vi.advanceTimersByTime(5000);
+      latest.submitTest();
+    });
+
+    await waitFor(() => {
+      expect(latest.testSubmitted).toBe(true);
+      expect(latest.resultSummary.perQuestionResult["ga:edit-time"].timeSpentSeconds).toBe(130);
+      expect(latest.resultSummary.perQuestionResult["cs:edit-time"].timeSpentSeconds).toBe(105);
+      expect(latest.resultSummary.timeAnalysis.totalSeconds).toBe(235);
+    });
+
+    expect(readMockTestHistory()[0].timeAnalysis.totalSeconds).toBe(235);
+  });
+
+  test("credits full elapsed time across hidden-tab jumps and final tick before auto-submit", async () => {
+    const gaQuestion = buildQuestion("ga:vis-time", "General Aptitude", "2024-s1", 2024, "MCQ");
+    mockAllQuestions = [gaQuestion];
+    AnswerService.answersByQuestionUid["ga:vis-time"] = { type: "MCQ", answer: "A" };
+    MockCatalogService.catalog = MockCatalogService.normalizeCatalog({
+      papers: [],
+      byQuestionUid: {
+        "ga:vis-time": { questionUid: "ga:vis-time", section: "GA", type: "MCQ", marks: 1, negativeMarks: 0.3333333333, yearSetKey: "2024-s1", orderIndex: 1, scorable: true, paperReady: false },
+      },
+      scorableQuestionUids: ["ga:vis-time"],
+    });
+    MockCatalogService.loaded = true;
+
+    const originalVisibility = Object.getOwnPropertyDescriptor(document, "visibilityState");
+    let currentVisibility = "visible";
+    Object.defineProperty(document, "visibilityState", {
+      configurable: true,
+      get: () => currentVisibility,
+    });
+
+    try {
+      let latest;
+      const Probe = () => {
+        latest = useMockTest();
+        return null;
+      };
+      render(
+        <MockTestProvider>
+          <Probe />
+        </MockTestProvider>
+      );
+
+      await waitFor(() => expect(latest.catalogLoading).toBe(false));
+
+      act(() => {
+        latest.startTest({
+          gaQuestions: [gaQuestion],
+          csQuestions: [],
+          timeSeconds: 60,
+          meta: { kindId: "custom", kindTitle: "Custom Builder", durationMinutes: 1 },
+        });
+      });
+
+      await waitFor(() => expect(latest.testActive).toBe(true));
+
+      // Simulate user switching tabs for 30s (throttled gap > 5s), then returning.
+      act(() => {
+        currentVisibility = "hidden";
+        vi.setSystemTime(Date.now() + 30000);
+        currentVisibility = "visible";
+        document.dispatchEvent(new Event("visibilitychange"));
+      });
+
+      expect(latest.timeLeft).toBe(30);
+      expect(latest.questionTimeSpent["ga:vis-time"]).toBe(30);
+
+      // Jump past expiry by 40s; only remaining 30s should be credited before auto-submit.
+      act(() => {
+        vi.setSystemTime(Date.now() + 40000);
+        vi.advanceTimersByTime(1000);
+      });
+
+      await waitFor(() => {
+        expect(latest.testSubmitted).toBe(true);
+        expect(latest.resultSummary.perQuestionResult["ga:vis-time"].timeSpentSeconds).toBe(60);
+        expect(latest.resultSummary.timeAnalysis.totalSeconds).toBe(60);
+      });
+    } finally {
+      if (originalVisibility) {
+        Object.defineProperty(document, "visibilityState", originalVisibility);
+      } else {
+        delete document.visibilityState;
+      }
+    }
+  });
+
+  test("preserves restored questionTimeSpent when saveResponse runs right after reload", async () => {
+    const uid = "ga:restore-time";
+    const q = buildQuestion(uid, "General Aptitude", "2024-s1", 2024, "MCQ");
+    mockAllQuestions = [q];
+    AnswerService.answersByQuestionUid[uid] = { type: "MCQ", answer: "B" };
+    MockCatalogService.catalog = MockCatalogService.normalizeCatalog({
+      papers: [],
+      byQuestionUid: {
+        [uid]: { questionUid: uid, section: "GA", type: "MCQ", marks: 1, negativeMarks: 0.3333333333, yearSetKey: "2024-s1", orderIndex: 1, scorable: true, paperReady: false },
+      },
+      scorableQuestionUids: [uid],
+    });
+    MockCatalogService.loaded = true;
+
+    window.localStorage.setItem("gateqa_mock_attempt_v1", JSON.stringify({
+      v: 5,
+      status: "active",
+      gaUids: [uid],
+      csUids: [],
+      questions: [q],
+      activeSection: "GA",
+      gaIndex: 0,
+      csIndex: 0,
+      responses: {},
+      questionStates: { [uid]: "not_answered" },
+      questionTimeSpent: { [uid]: 125 },
+      timeLeft: 475,
+      meta: { kindId: "custom", kindTitle: "Custom Builder", durationMinutes: 10 },
+      savedAt: Date.now(),
+    }));
+
+    let latest;
+    const Probe = () => {
+      latest = useMockTest();
+      return null;
+    };
+    render(
+      <MockTestProvider>
+        <Probe />
+      </MockTestProvider>
+    );
+
+    await waitFor(() => {
+      expect(latest.testActive).toBe(true);
+      expect(latest.questionTimeSpent[uid]).toBe(125);
+    });
+
+    act(() => {
+      latest.saveResponse(uid, "B");
+    });
+    act(() => {
+      vi.advanceTimersByTime(5000);
+      latest.submitTest();
+    });
+
+    await waitFor(() => {
+      expect(latest.testSubmitted).toBe(true);
+      expect(latest.resultSummary.perQuestionResult[uid].timeSpentSeconds).toBe(130);
+    });
+  });
+
+  test("flushes pending between-tick seconds on goToQuestion, setCurrentSection, and submitTest (and auto-submits on expiry)", async () => {
+    const gaQuestion = buildQuestion("ga:flush-1", "General Aptitude", "2024-s1", 2024, "MCQ");
+    const csQuestion = buildQuestion("cs:flush-1", "Databases", "2024-s1", 2024, "MCQ");
+    mockAllQuestions = [gaQuestion, csQuestion];
+    AnswerService.answersByQuestionUid["ga:flush-1"] = { type: "MCQ", answer: "A" };
+    AnswerService.answersByQuestionUid["cs:flush-1"] = { type: "MCQ", answer: "B" };
+    MockCatalogService.catalog = MockCatalogService.normalizeCatalog({
+      papers: [],
+      byQuestionUid: {
+        "ga:flush-1": { questionUid: "ga:flush-1", section: "GA", type: "MCQ", marks: 1, negativeMarks: 0.3333333333, yearSetKey: "2024-s1", orderIndex: 1, scorable: true, paperReady: false },
+        "cs:flush-1": { questionUid: "cs:flush-1", section: "CS", type: "MCQ", marks: 2, negativeMarks: 0.6666666667, yearSetKey: "2024-s1", orderIndex: 1, scorable: true, paperReady: false },
+      },
+      scorableQuestionUids: ["ga:flush-1", "cs:flush-1"],
+    });
+    MockCatalogService.loaded = true;
+
+    let latest;
+    const Probe = () => {
+      latest = useMockTest();
+      return null;
+    };
+    render(
+      <MockTestProvider>
+        <Probe />
+      </MockTestProvider>
+    );
+
+    await waitFor(() => expect(latest.catalogLoading).toBe(false));
+
+    act(() => {
+      latest.startTest({
+        gaQuestions: [gaQuestion],
+        csQuestions: [csQuestion],
+        timeSeconds: 100,
+        meta: { kindId: "custom", kindTitle: "Custom Builder", durationMinutes: 2 },
+      });
+    });
+
+    await waitFor(() => expect(latest.currentQuestionUid).toBe("ga:flush-1"));
+
+    // Jump wall-clock by 4.6s WITHOUT firing setInterval, then switch section to CS.
+    act(() => {
+      vi.setSystemTime(Date.now() + 4600);
+      latest.setCurrentSection("CS");
+    });
+
+    await waitFor(() => expect(latest.currentQuestionUid).toBe("cs:flush-1"));
+    expect(latest.questionTimeSpent["ga:flush-1"]).toBe(4);
+    expect(latest.questionTimeSpent["cs:flush-1"] || 0).toBe(0);
+
+    // Jump wall-clock by 6.2s WITHOUT firing setInterval, then switch back to GA via goToQuestion.
+    act(() => {
+      vi.setSystemTime(Date.now() + 6200);
+      latest.goToQuestion(0, "GA");
+    });
+
+    await waitFor(() => expect(latest.currentQuestionUid).toBe("ga:flush-1"));
+    expect(latest.questionTimeSpent["cs:flush-1"]).toBe(6);
+
+    // Jump wall-clock by 5.5s WITHOUT firing setInterval, then manually submit.
+    act(() => {
+      vi.setSystemTime(Date.now() + 5500);
+      latest.submitTest();
+    });
+
+    await waitFor(() => {
+      expect(latest.testSubmitted).toBe(true);
+      // Sub-second remainders carry forward: 4.6 + 6.2 + 5.5 = 16.3s => ga gets 4 + 6 = 10s, cs gets 6s.
+      expect(latest.resultSummary.perQuestionResult["ga:flush-1"].timeSpentSeconds).toBe(10);
+      expect(latest.resultSummary.perQuestionResult["cs:flush-1"].timeSpentSeconds).toBe(6);
+      expect(latest.resultSummary.timeAnalysis.totalSeconds).toBe(16);
+    });
+  });
+
+  test("aborts navigation and finalizes cleanly when goToQuestion flush hits timeLeft === 0", async () => {
+    const gaQuestion = buildQuestion("ga:expire-nav", "General Aptitude", "2024-s1", 2024, "MCQ");
+    const csQuestion = buildQuestion("cs:expire-nav", "Databases", "2024-s1", 2024, "MCQ");
+    mockAllQuestions = [gaQuestion, csQuestion];
+    AnswerService.answersByQuestionUid["ga:expire-nav"] = { type: "MCQ", answer: "A" };
+    AnswerService.answersByQuestionUid["cs:expire-nav"] = { type: "MCQ", answer: "B" };
+    MockCatalogService.catalog = MockCatalogService.normalizeCatalog({
+      papers: [],
+      byQuestionUid: {
+        "ga:expire-nav": { questionUid: "ga:expire-nav", section: "GA", type: "MCQ", marks: 1, negativeMarks: 0.3333333333, yearSetKey: "2024-s1", orderIndex: 1, scorable: true, paperReady: false },
+        "cs:expire-nav": { questionUid: "cs:expire-nav", section: "CS", type: "MCQ", marks: 2, negativeMarks: 0.6666666667, yearSetKey: "2024-s1", orderIndex: 1, scorable: true, paperReady: false },
+      },
+      scorableQuestionUids: ["ga:expire-nav", "cs:expire-nav"],
+    });
+    MockCatalogService.loaded = true;
+
+    let latest;
+    const Probe = () => {
+      latest = useMockTest();
+      return null;
+    };
+    render(
+      <MockTestProvider>
+        <Probe />
+      </MockTestProvider>
+    );
+
+    await waitFor(() => expect(latest.catalogLoading).toBe(false));
+
+    act(() => {
+      latest.startTest({
+        gaQuestions: [gaQuestion],
+        csQuestions: [csQuestion],
+        timeSeconds: 10,
+        meta: { kindId: "custom", kindTitle: "Custom Builder", durationMinutes: 1 },
+      });
+    });
+
+    await waitFor(() => expect(latest.currentQuestionUid).toBe("ga:expire-nav"));
+
+    act(() => {
+      vi.setSystemTime(Date.now() + 15000);
+      latest.goToQuestion(0, "CS");
+    });
+
+    await waitFor(() => {
+      expect(latest.testSubmitted).toBe(true);
+      expect(latest.currentSection).toBe("GA");
+      expect(latest.resultSummary.perQuestionResult["ga:expire-nav"].timeSpentSeconds).toBe(10);
+      expect(latest.resultSummary.perQuestionResult["cs:expire-nav"].timeSpentSeconds).toBe(0);
+    });
+  });
+
   test("wrong 1-mark MCQ applies negative marks on submission", async () => {
     const question = buildQuestion("ga:mcq-1", "General Aptitude", "2024-s1", 2024);
     mockAllQuestions = [question];

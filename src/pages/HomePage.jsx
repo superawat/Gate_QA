@@ -41,6 +41,7 @@ import { HomeSearchBar } from "../components/HomeSearch";
 import { loadStudyActivityFast } from "../utils/weakTopicAnalyzer";
 import {
   computeMockMetricsFromAttempt,
+  formatMockAttemptTitle,
   formatMockMarks,
   formatMockNegativeMarks,
   formatMockPercent,
@@ -104,9 +105,10 @@ const LatestMockAnalysisBanner = ({ attempt, onOpenMockHistory }) => {
     missedUids.push(uid);
   });
 
-  const title = attempt.selectedPaperLabel
-    ? `${attempt.kindTitle || "Mock Test"} — ${attempt.selectedPaperLabel}`
-    : (attempt.kindTitle || "Recent Mock Test");
+  const title = formatMockAttemptTitle(attempt, {
+    fallback: "Recent Mock Test",
+    separator: " — ",
+  });
   const dateLabel = formatMockAttemptDate(attempt.submittedAt);
   const hasCounts = Number.isFinite(Number(attempt.correct))
     || Number.isFinite(Number(attempt.incorrect))

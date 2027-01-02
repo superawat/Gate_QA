@@ -486,8 +486,9 @@ describe("Mock Test Two-Section Invariant & Custom Builder", () => {
         const osCard = screen.getByRole("button", { name: /hide operating system topics/i }).closest("div.rounded-lg");
         expect(osCard.className).toContain("sm:col-span-2");
 
-        // Top-header compact Modes button triggers onBack
-        fireEvent.click(screen.getByTestId("mock-setup-top-back"));
+        // Only the bottom footer Back button is rendered (no duplicate top Modes button)
+        expect(screen.queryByTestId("mock-setup-top-back")).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: /^Back$/i }));
         expect(onBack).toHaveBeenCalledTimes(1);
 
         // 1-click "Use all 12" adjusts customCount to livePreview.total

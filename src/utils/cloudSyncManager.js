@@ -954,14 +954,40 @@ export function mergeMockHistory(localHistory = [], cloudHistory = [], removals 
       map.set(key, item);
     } else {
       // If already present, prefer the entry with richer question details
+      // and resolve customTitle / customTitleUpdatedAt via last-write-wins.
       const existing = map.get(key);
       const existingDetailCount = (Array.isArray(existing.correctQuestions) ? existing.correctQuestions.length : 0)
         + (Array.isArray(existing.incorrectQuestions) ? existing.incorrectQuestions.length : 0);
       const itemDetailCount = (Array.isArray(item.correctQuestions) ? item.correctQuestions.length : 0)
         + (Array.isArray(item.incorrectQuestions) ? item.incorrectQuestions.length : 0);
-      if (itemDetailCount > existingDetailCount) {
-        map.set(key, item);
+      const winner = itemDetailCount > existingDetailCount ? item : existing;
+      const parseTitleTs = (val) => {
+        const ms = Date.parse(String(val || ""));
+        return Number.isFinite(ms) ? ms : 0;
+      };
+      const existingTitleTs = parseTitleTs(existing.customTitleUpdatedAt);
+      const itemTitleTs = parseTitleTs(item.customTitleUpdatedAt);
+      const merged = { ...winner };
+
+      if (itemTitleTs > existingTitleTs) {
+        const nextTitle = String(item.customTitle || "").trim();
+        if (nextTitle) merged.customTitle = nextTitle;
+        else delete merged.customTitle;
+        merged.customTitleUpdatedAt = item.customTitleUpdatedAt;
+      } else if (existingTitleTs > itemTitleTs) {
+        const nextTitle = String(existing.customTitle || "").trim();
+        if (nextTitle) merged.customTitle = nextTitle;
+        else delete merged.customTitle;
+        merged.customTitleUpdatedAt = existing.customTitleUpdatedAt;
+      } else {
+        const fallbackTitle = String(winner.customTitle || existing.customTitle || item.customTitle || "").trim();
+        if (fallbackTitle) merged.customTitle = fallbackTitle;
+        else delete merged.customTitle;
+        const fallbackTs = winner.customTitleUpdatedAt || existing.customTitleUpdatedAt || item.customTitleUpdatedAt;
+        if (fallbackTs) merged.customTitleUpdatedAt = fallbackTs;
       }
+
+      map.set(key, merged);
     }
   };
 
