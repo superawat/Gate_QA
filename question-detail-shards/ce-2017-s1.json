@@ -1,0 +1,2891 @@
+{
+  "generatedAt": "2026-10-25T18:50:27.603Z",
+  "shardKey": "ce-2017-s1",
+  "yearSetKey": "ce-2017-s1",
+  "yearSetIdentity": "ce:2017:set-1",
+  "track": "ce",
+  "year": 2017,
+  "set": 1,
+  "label": "2017 Set 1",
+  "questionCount": 65,
+  "recordsByQuestionUid": {
+    "ce:2017:q1": {
+      "question_uid": "ce:2017:q1",
+      "legacy_uid": "pp:ce:2017:q1",
+      "exam_uid": "ce:2017:set1:main:q1",
+      "title": "GATE CE 2017 | Set 1 | Question: 1",
+      "section": "main",
+      "question_number": 1,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The matrix P is the inverse of a matrix Q. If $I$ denotes the identity matrix, which one of the following options is correct?",
+      "options": [
+        "$PQ = I  \\text{ but  }QP \\neq I$ ",
+        "$QP = I \\text{ but }PQ  \\neq I$ ",
+        "$PQ = I  \\text{ and } QP =  I$",
+        "$PQ  - QP = I$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "linear-algebra",
+          "subtopicLabel": "Linear Algebra"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "linear-algebra"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Linear Algebra",
+        "markdown": "Given that P is inverse of Q.\n\n$$\\begin{aligned}   P&=Q^{-1}  & P&=Q^{-1} \\\\    PQ&=Q^{-1}Q &  QP&=QQ^{-1} \\\\    PQ&=I &  QP&=I \\\\ \\therefore    PQ&=QP=I \\end{aligned}$$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2017:q2": {
+      "question_uid": "ce:2017:q2",
+      "legacy_uid": "pp:ce:2017:q2",
+      "exam_uid": "ce:2017:set1:main:q2",
+      "title": "GATE CE 2017 | Set 1 | Question: 2",
+      "section": "main",
+      "question_number": 2,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The number of parameters in the univariate exponential and Gaussian distributions, respectively, are",
+      "options": [
+        "2 and 2",
+        "1 and 2",
+        "2 and 1",
+        " 1 and 1"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "linear-algebra",
+          "subtopicLabel": "Linear Algebra"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "linear-algebra"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Linear Algebra",
+        "markdown": "In exponential,\n\n$f\\left ( x \\right )=\\lambda e^{-\\lambda x}$; $x=0$\n\nThe parameter is $\\lambda$\n\nIn Gaussian, $f(x)=\\frac{1}{\\sigma \\sqrt{2\\pi }}e^{-\\frac{1}{2}\\left ( \\frac{x-\\mu }{\\sigma } \\right )^{2}}; \\;\\; -\\infty \\lt x\\lt \\infty$\n\nThe parameters are $\\mu$ and $\\sigma$.\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2017:q3": {
+      "question_uid": "ce:2017:q3",
+      "legacy_uid": "pp:ce:2017:q3",
+      "exam_uid": "ce:2017:set1:main:q3",
+      "title": "GATE CE 2017 | Set 1 | Question: 3",
+      "section": "main",
+      "question_number": 3,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Let x be a continuous variable defined over the interval ($-\\infty ,\\infty$), and $f(x)=e^{-x-e^{-x}}$. The integral $g(x)=\\int f(x)dx$ is equal to ",
+      "options": [
+        "$e^{e^{-x}}$ ",
+        "$e^{-e^{-x}}$ ",
+        "$e^{-e^{x}}$ ",
+        "$e^{-x}$ "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "calculus",
+          "subtopicLabel": "Calculus"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "calculus"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Calculus",
+        "markdown": "$$\\begin{aligned} f\\left ( x \\right )&=e^{-x-e^{-x}}= e^{-x}.e^{-e^{-x}} \\\\  y\\left ( x \\right )&=\\int f\\left ( x \\right )dx=\\int e^{-x}.e^{-e^{-x}}dx\\\\ \\text{Let }  e^{-x}&=t \\\\  -e^{-x}dx&=dt \\\\ \\int f\\left ( x \\right )dx&=\\int e^{-t}.\\left ( -dt \\right ) \\\\    &=\\frac{e^{-t}}{-1}.\\left ( -d \\right ) \\\\    &=e^{-t} \\\\    &=e^{-\\left ( e^{-x} \\right )} \\\\ &=e^{-e^{-x}} \\end{aligned}$$\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2017:q4": {
+      "question_uid": "ce:2017:q4",
+      "legacy_uid": "pp:ce:2017:q4",
+      "exam_uid": "ce:2017:set1:main:q4",
+      "title": "GATE CE 2017 | Set 1 | Question: 4",
+      "section": "main",
+      "question_number": 4,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "An elastic bar of length L, uniform cross sectional area A, coefficient of thermal expansion $\\alpha$, and Young's modulus E is fixed at the two ends. The temperature of the bar is increased by T, resulting in an axial stress $\\sigma$. Keeping all other parameters unchanged, if the length of the bar is doubled, the axial stress would be",
+      "options": [
+        "$\\sigma$",
+        "2$\\sigma$",
+        "0.5$\\sigma$",
+        "0.25$\\alpha \\sigma$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-solid-mechanics",
+          "subjectLabel": "Solid Mechanics",
+          "subtopicSlug": "properties-of-metals-stress-and-strain",
+          "subtopicLabel": "Properties of Metals, Stress and Strain"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-solid-mechanics",
+          "properties-of-metals-stress-and-strain"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Solid Mechanics - Properties of Metals, Stress and Strain",
+        "markdown": "<img src=\"/question-images/ce/2017/ce-2017-650fdf5cdf.webp\" />\n\n$\\sigma=\\alpha T E$\n\n$\\therefore \\;$ Length have no effect on thermal stress.\n\n$\\therefore \\;$ Axial stress is only $\\sigma$.\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "ce:2017:q5": {
+      "question_uid": "ce:2017:q5",
+      "legacy_uid": "pp:ce:2017:q5",
+      "exam_uid": "ce:2017:set1:main:q5",
+      "title": "GATE CE 2017 | Set 1 | Question: 5",
+      "section": "main",
+      "question_number": 5,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A simply supported beam is subjected to uniformly distributed load. Which one of the following statements is true?",
+      "options": [
+        "Maximum or minimum shear force occurs where the curvature is zero.",
+        "Maximum or minimum bending moment occurs where the shear force is zero.",
+        "Maximum or minimum bending moment occurs where the curvature is zero.",
+        "Maximum bending moment and maximum shear force occur at the same section."
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-solid-mechanics",
+          "subjectLabel": "Solid Mechanics",
+          "subtopicSlug": "shear-force-and-bending-moment",
+          "subtopicLabel": "Shear Force and Bending Moment"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-solid-mechanics",
+          "shear-force-and-bending-moment"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Solid Mechanics - Shear Force and Bending Moment",
+        "markdown": "- **Governing Principles & Differential Relations:**\n  - In linear elastic beam theory, the relationship between load intensity $w(x)$, shear force $V(x)$, and bending moment $M(x)$ along the beam span is given by:\n    $$\\frac{dV}{dx} = -w(x)$$\n    $$\\frac{dM}{dx} = V(x)$$\n\n- **Condition for Local Extrema of Bending Moment:**\n  - By basic calculus, a continuous differentiable function $M(x)$ attains a local maximum or local minimum at points where its first derivative with respect to span location $x$ is equal to zero:\n    $$\\frac{dM}{dx} = 0 \\implies V(x) = 0$$\n  - Consequently, sections where the shear force is zero (or changes sign) are precisely the locations where the bending moment reaches its maximum or minimum values.\n\n- **Application to a Simply Supported Beam with Uniformly Distributed Load (UDL):**\n  - Consider a beam of span $L$ carrying a UDL of intensity $w$:\n    $$R_A = R_B = \\frac{wL}{2}$$\n    $$V(x) = \\frac{wL}{2} - wx$$\n    $$M(x) = \\frac{wLx}{2} - \\frac{wx^2}{2}$$\n  - The shear force is zero at $x = L/2$:\n    $$V(L/2) = \\frac{wL}{2} - w\\left(\\frac{L}{2}\\right) = 0$$\n  - At this exact section ($x = L/2$), the bending moment attains its absolute maximum:\n    $$M_{\\max} = \\frac{wL^2}{8}$$\n\n- **Distractor Analysis:**\n  - **Option A is incorrect:** Curvature is $\\kappa = \\frac{1}{R} = \\frac{M(x)}{EI}$. At the supports ($x = 0, L$), $M = 0 \\implies \\kappa = 0$, but the shear force is maximum ($|V| = wL/2$). Maximum shear force has no general correlation with zero curvature.\n  - **Option C is incorrect:** Bending moment is zero (not maximum or minimum) where curvature is zero.\n  - **Option D is incorrect:** For a simply supported beam with UDL, maximum shear force occurs at the end supports ($x = 0, L$), whereas maximum bending moment occurs at mid-span ($x = L/2$). They do not occur at the same section.\n\nTherefore, the correct answer is **Option B (Maximum or minimum bending moment occurs where the shear force is zero)**.",
+        "images": []
+      }
+    },
+    "ce:2017:q6": {
+      "question_uid": "ce:2017:q6",
+      "legacy_uid": "pp:ce:2017:q6",
+      "exam_uid": "ce:2017:set1:main:q6",
+      "title": "GATE CE 2017 | Set 1 | Question: 6",
+      "section": "main",
+      "question_number": 6,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "According to IS 456-2000, which one of the following statements about the depth of neutral axis $\\chi _{u,bal}$  for a balanced reinforced concrete section is correct?",
+      "options": [
+        "$\\chi _{u,bal}$  depends on the grade of concrete only.",
+        "$\\chi _{u,bal}$  depends on the grade of steel only.",
+        "$\\chi _{u,bal}$  depends on both the grade of concrete and grade of steel.",
+        "$\\chi _{u,bal}$  bal does not depend on the grade of concrete and grade of steel."
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-rcc-structures",
+          "subjectLabel": "RCC Structures",
+          "subtopicSlug": "working-stress-and-limit-state-method",
+          "subtopicLabel": "Working Stress and Limit State Method"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-rcc-structures",
+          "working-stress-and-limit-state-method"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "RCC Structures - Working Stress and Limit State Method",
+        "markdown": "$x_{u, \\text { bal }}=\\frac{700}{1100+0.87 f_{y}} \\times d$\n\nSo it depends upon grade of steel only.\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2017:q7": {
+      "question_uid": "ce:2017:q7",
+      "legacy_uid": "pp:ce:2017:q7",
+      "exam_uid": "ce:2017:set1:main:q7",
+      "title": "GATE CE 2017 | Set 1 | Question: 7",
+      "section": "main",
+      "question_number": 7,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The figure shows a two-hinged parabolic arch of span L subjected to a uniformly distributed load of intensity q per unit length <br>\n<img src=\"/question-images/ce/2017/ce-2017-0a472532a7.webp\" />\n<br> The maximum bending moment in the arch is equal to",
+      "options": [
+        "$\\frac{qL^{2}}{8}$ ",
+        "$\\frac{qL^{2}}{12}$ ",
+        "Zero",
+        "$\\frac{qL^{2}}{10}$ "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-structural-analysis",
+          "subjectLabel": "Structural Analysis",
+          "subtopicSlug": "arches",
+          "subtopicLabel": "Arches"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-structural-analysis",
+          "arches"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Structural Analysis - Arches",
+        "markdown": "If a two hinged or three hinged parabolic arch is\n\nsubjected to UDL throughout its length, bending\n\nmoment is zero everywhere.\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2017:q8": {
+      "question_uid": "ce:2017:q8",
+      "legacy_uid": "pp:ce:2017:q8",
+      "exam_uid": "ce:2017:set1:main:q8",
+      "title": "GATE CE 2017 | Set 1 | Question: 8",
+      "section": "main",
+      "question_number": 8,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Group I lists the type of gain or loss of strength in soils. Group II lists the property or process responsible for the loss or gain of strength in soils. <br>\n<img src=\"/question-images/ce/2017/ce-2017-a485895a57.webp\" />\n\n<br> The correct match between Group I and Group II is",
+      "options": [
+        "P-4, Q-1, R-2, S-3",
+        "P-3, Q-1, R-2, S-4",
+        "P-3, Q-2, R-1, S-4",
+        "P-4, Q-2, R-1, S-3"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "properties-of-soils",
+          "subtopicLabel": "Properties of Soils"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "properties-of-soils"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Properties of Soils",
+        "markdown": "Loss in strength of soil due to remoulding\n\nat same water content is termed as\n\nsensitivity.\n\nOver a period of time soil regain a part of\n\nits lost strength is termed as thixotropy.\n\nWhen seepage takes place in upward\n\ndirection, seepage pressure acts in upward\n\ndirection and effective stress is reduced\n\nconsequently shear strength is reduced.\n\nIn liquefaction, due to dynamic/cyclic loading\n\nin loose saturated sand, effective stress\n\ndecreases and decrease in shear strength\n\nis recorded.\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2017:q9": {
+      "question_uid": "ce:2017:q9",
+      "legacy_uid": "pp:ce:2017:q9",
+      "exam_uid": "ce:2017:set1:main:q9",
+      "title": "GATE CE 2017 | Set 1 | Question: 9",
+      "section": "main",
+      "question_number": 9,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A soil sample is subjected to a hydrostatic pressure, $\\sigma$. The Mohr circle for any point in the soil sample would be",
+      "options": [
+        "a circle of radius  $\\sigma$   and center at the origin",
+        "a circle of radius $\\sigma$  and center at a distance $\\sigma$ from the origin",
+        "a point at a distance $\\sigma$   from the origin",
+        "a circle of diameter $\\sigma$   and center at the origin"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "shear-strength-of-soil",
+          "subtopicLabel": "Shear Strength of Soil"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "shear-strength-of-soil"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Shear Strength of Soil",
+        "markdown": "Hydrostatic pressure acts equally in all directions.\n\n<img src=\"/question-images/ce/2017/ce-2017-ef36fa96a8.webp\" />\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2017:q10": {
+      "question_uid": "ce:2017:q10",
+      "legacy_uid": "pp:ce:2017:q10",
+      "exam_uid": "ce:2017:set1:main:q10",
+      "title": "GATE CE 2017 | Set 1 | Question: 10",
+      "section": "main",
+      "question_number": 10,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A strip footing is resting on the ground surface of a pure clay bed having an undrainedcohesion $C_{u}$. The ultimate bearing capacity of the footing is equal to",
+      "options": [
+        "$2\\pi C_{u}$ ",
+        "$\\pi C_{u}$ ",
+        "$(\\pi+1) C_{u}$ ",
+        "$(\\pi+2) C_{u}$ "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "shallow-foundation-and-bearing-capacity",
+          "subtopicLabel": "Shallow Foundation and Bearing Capacity"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "shallow-foundation-and-bearing-capacity"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Shallow Foundation and Bearing Capacity",
+        "markdown": "Footing is at surface Hence,\n\n$$\\begin{aligned} \\text{Hence},\\quad D_{t}&=0 \\\\ q_{u}&=C N_{c}+\\gamma D_{f} N_{q}+0.5 \\mathrm{B} \\gamma N_{\\gamma} \\end{aligned}$$\n\n$\\Rightarrow \\quad$For clay\n\n$$\\begin{aligned} N_{Y} &=0, N_{q}=1 \\\\ \\therefore \\quad q_{U}&=C N_{c} \\end{aligned}$$\n\nAs per Terzaghi\n\n$N_{c}=5.7$\n\nand as per Meyerhoff and Prandtl.\n\n$$\\begin{aligned} N_{c} &=5.14 \\\\ \\therefore \\quad q_{u} &=(\\pi+2) C_{u} \\end{aligned}$$\n\nTherefore, the correct answer is **D**."
+      }
+    },
+    "ce:2017:q11": {
+      "question_uid": "ce:2017:q11",
+      "legacy_uid": "pp:ce:2017:q11",
+      "exam_uid": "ce:2017:set1:main:q11",
+      "title": "GATE CE 2017 | Set 1 | Question: 11",
+      "section": "main",
+      "question_number": 11,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": " A uniformly distributed line load of 500 kN/m is acting on the ground surface. Based on Boussinesq's theory, the ratio of vertical stress at a depth 2 m to that at 4 m, right below the line of loading, is",
+      "options": [
+        "0.25",
+        "0.5",
+        "2",
+        "4"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "stress-distribution-in-the-soil",
+          "subtopicLabel": "Stress Distribution in the Soil"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "stress-distribution-in-the-soil"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Stress Distribution in the Soil",
+        "markdown": "$q^{\\prime}=500 \\mathrm{kN} / \\mathrm{m}$\n\n$x=0$ (Just below the line load)\n\n$$\\begin{aligned} \\sigma_{z} &=\\frac{2 q^{\\prime}}{\\pi z}\\left(\\frac{1}{1+\\frac{x^{2}}{z^{2}}}\\right)^{2}=\\frac{2 q^{\\prime}}{\\pi z} \\\\ \\text { Ratio } &=\\frac{\\left(\\sigma_{z}\\right)_{a t, 2 m}}{\\left(\\sigma_{z}\\right)_{a t, 4 m}}=\\frac{\\frac{2 q^{\\prime}}{\\pi \\times 2}}{\\frac{2 q^{\\prime}}{\\pi \\times 4}}=\\frac{4}{2}=2 \\end{aligned}$$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2017:q12": {
+      "question_uid": "ce:2017:q12",
+      "legacy_uid": "pp:ce:2017:q12",
+      "exam_uid": "ce:2017:set1:main:q12",
+      "title": "GATE CE 2017 | Set 1 | Question: 12",
+      "section": "main",
+      "question_number": 12,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "For a steady incompressible laminar flow between two infinite parallel stationary plates, the shear stress variation is",
+      "options": [
+        "linear with zero value at the plates",
+        "linear with zero value at the center",
+        "quadratic with zero value at the Plates",
+        "quadratic with zero value at the centre"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-fluid-mechanics-and-hydraulics",
+          "subjectLabel": "Fluid Mechanics and Hydraulics",
+          "subtopicSlug": "viscous-flow-of-incompressible-fluid",
+          "subtopicLabel": "Viscous Flow of Incompressible Fluid"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-fluid-mechanics-and-hydraulics",
+          "viscous-flow-of-incompressible-fluid"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Fluid Mechanics and Hydraulics - Viscous Flow of Incompressible Fluid",
+        "markdown": "<img src=\"/question-images/ce/2017/ce-2017-e091510d21.webp\" />\n\nShear stress variation between parallel stationary plates.\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2017:q13": {
+      "question_uid": "ce:2017:q13",
+      "legacy_uid": "pp:ce:2017:q13",
+      "exam_uid": "ce:2017:set1:main:q13",
+      "title": "GATE CE 2017 | Set 1 | Question: 13",
+      "section": "main",
+      "question_number": 13,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The reaction rate involving reactants A and B is given by $-k[A]^{\\alpha }[B]^{\\beta }$. Which one of the following statements is valid for the reaction to be first-order reaction?",
+      "options": [
+        " $\\alpha =0  \\; and \\;  \\beta =0$",
+        " $\\alpha =1   \\; and \\;  \\beta =0$",
+        " $\\alpha =1   \\; and \\;   \\beta =1$",
+        " $\\alpha =1   \\; and \\;   \\beta =2$"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "calculus",
+          "subtopicLabel": "Calculus"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "calculus"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Calculus",
+        "markdown": "The order of reaction is the exponent to which its concentration term in the rate equation is raised.\n\nRate, $r=K\\left [ A \\right ]^{\\alpha }\\left [ B \\right ]^{\\beta }$\n\nFor the first order reaction,\n\n$\\alpha +\\beta =1$\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2017:q14": {
+      "question_uid": "ce:2017:q14",
+      "legacy_uid": "pp:ce:2017:q14",
+      "exam_uid": "ce:2017:set1:main:q14",
+      "title": "GATE CE 2017 | Set 1 | Question: 14",
+      "section": "main",
+      "question_number": 14,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The wastewater form a city, containing a high concentration of biodegradable organics, is beingsteadily discharged into a flowing river at a location S. If the rate of aeration of the river water islower than the rate of degradation of the organics, then the dissolved oxygen of the river water",
+      "options": [
+        "is lowest at the locations S",
+        "is lowest at a point upstream of the location S",
+        "remains constant all along the length of the river",
+        "is lowest at a point downstream of the location S"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-environmental-engineering",
+          "subjectLabel": "Environmental Engineering",
+          "subtopicSlug": "disposal-of-sewage-effluents",
+          "subtopicLabel": "Disposal of Sewage Effluents"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-environmental-engineering",
+          "disposal-of-sewage-effluents"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Environmental Engineering - Disposal of Sewage Effluents",
+        "markdown": "<img src=\"/question-images/ce/2017/ce-2017-d4148d633c.webp\" />\n\nAs given rate of aeration is less than rate of degradation which decreases with time/distance, minimum DO is observed downstream of point of disposal 'S' where both rate of a reaction and degradation becomes equals.\n\nTherefore, the correct answer is **D**."
+      }
+    },
+    "ce:2017:q15": {
+      "question_uid": "ce:2017:q15",
+      "legacy_uid": "pp:ce:2017:q15",
+      "exam_uid": "ce:2017:set1:main:q15",
+      "title": "GATE CE 2017 | Set 1 | Question: 15",
+      "section": "main",
+      "question_number": 15,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Which one of the following is NOT present in the acid rain?",
+      "options": [
+        "$HNO_{3}$ ",
+        "$H_{2}SO_{4}$ ",
+        "$H_{2}CO_{3}$ ",
+        "$CH_{3}COOH$ "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-environmental-engineering",
+          "subjectLabel": "Environmental Engineering",
+          "subtopicSlug": "air-and-noise-pollution",
+          "subtopicLabel": "Air and Noise Pollution"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-environmental-engineering",
+          "air-and-noise-pollution"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Environmental Engineering - Air and Noise Pollution",
+        "markdown": "Acid rain primarily consist of $HNO_{3}$, $H_{2}SO_{4}$ and $H_{2}CO_{3}$\n\nTherefore, the correct answer is **D**."
+      }
+    },
+    "ce:2017:q16": {
+      "question_uid": "ce:2017:q16",
+      "legacy_uid": "pp:ce:2017:q16",
+      "exam_uid": "ce:2017:set1:main:q16",
+      "title": "GATE CE 2017 | Set 1 | Question: 16",
+      "section": "main",
+      "question_number": 16,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A super-elevation e is provided on a circular horizontal curve such that a vehicle can be stopped on the curve without sliding. Assuming a design speed v and maximum coefficient of side friction $f_{max}$, which one of the following criteria should be satisfied?",
+      "options": [
+        "$e\\leq f_{max}$ ",
+        "$e \\gt  f_{max}$ ",
+        "no limit on e can be set",
+        "$e=\\frac{1-(f_{max})^{2}}{f_{max}}$ "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-transportation-engineering",
+          "subjectLabel": "Transportation Engineering",
+          "subtopicSlug": "geometric-design-of-highway-and-planning",
+          "subtopicLabel": "Geometric Design of Highway and Planning"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-transportation-engineering",
+          "geometric-design-of-highway-and-planning"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Transportation Engineering - Geometric Design of Highway and Planning",
+        "markdown": "Sliding occurs if\n\n$$\\begin{aligned}\n\nf& \\lt e\\\\\n\n\\text{and }\\quad f& \\lt \\frac{V^{2}}{g R}\n\n\\end{aligned}$$\n\nOverturning occurs if\n\n$$\\begin{aligned}\n\nf& \\gt e\\\\\n\n\\text{and }\\quad e& \\lt \\frac{V^{2}}{g R}\n\n\\end{aligned}$$\n\nHence, option (A) is true.\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "ce:2017:q17": {
+      "question_uid": "ce:2017:q17",
+      "legacy_uid": "pp:ce:2017:q17",
+      "exam_uid": "ce:2017:set1:main:q17",
+      "title": "GATE CE 2017 | Set 1 | Question: 17",
+      "section": "main",
+      "question_number": 17,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A runway is being constructed in a new airport as per the International Civil Aviation Organization (ICAO) recommendations. The elevation and the airport reference temperature of this airport are 535 m above the mean sea level and 22.65$^{\\circ}$C, respectively. Consider the effective gradient of runway as 1%. The length of runway required for a design-aircraft under the standard conditions is 2000 m. Within the framework of applying sequential corrections as per the ICAO recommendations, the length of runway corrected for the temperature is",
+      "options": [
+        "2223 m",
+        "2250 m",
+        "2500 m",
+        "2750 m"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-transportation-engineering",
+          "subjectLabel": "Transportation Engineering",
+          "subtopicSlug": "railway-and-airport-engineering",
+          "subtopicLabel": "Railway and Airport Engineering"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-transportation-engineering",
+          "railway-and-airport-engineering"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Transportation Engineering - Railway and Airport Engineering",
+        "markdown": "Elevation =535 m\n\nAirport Reference Temperature $=22.65^{\\circ} \\mathrm{C}$\n\nEffective Gradient = 1%\n\nRunway length =2000 m under standard conditions.\n\nRunway length correction for $T^{\\circ} \\mathrm{C} .$\n\n$\\Rightarrow$Correction for elevation\n\n$=\\frac{7}{100} \\times 2000 \\times \\frac{535}{300}=249.67 \\mathrm{m}$\n\nCorrected runway length $=2249.67 \\mathrm{m}$\n\n$\\Rightarrow$ Corrected standard $T^{\\circ}$ at 535 m elevation\n\n$=15^{\\circ} \\mathrm{C}-(0.0065 \\times 535)=11.52^{\\circ} \\mathrm{C}$\n\nCorrection for $T^{\\circ}$\n\n$$\\begin{aligned} &=\\frac{1}{100} \\times 2249.67 \\times \\frac{\\Delta T^{\\circ} \\mathrm{C}}{1^{\\circ} \\mathrm{C}} \\\\ \\Delta T^{\\circ} \\mathrm{C} &=22.65-11.52=11.13^{\\circ} \\mathrm{C} \\\\ &=\\frac{1}{100} \\times 2249.67 \\times \\frac{11.13^{\\circ} \\mathrm{C}}{1^{\\circ} \\mathrm{C}} \\\\ &=250.39 \\mathrm{m} \\end{aligned}$$\n\nCorrected Runway length\n\n$$\\begin{array}{l} =2249.67+250.39 \\\\ =2500.06 \\mathrm{m} \\simeq 2500 \\mathrm{m} \\end{array}$$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2017:q18": {
+      "question_uid": "ce:2017:q18",
+      "legacy_uid": "pp:ce:2017:q18",
+      "exam_uid": "ce:2017:set1:main:q18",
+      "title": "GATE CE 2017 | Set 1 | Question: 18",
+      "section": "main",
+      "question_number": 18,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The accuracy of an Electronic Distance Measuring Instrument (EDMI) is specified as $\\pm$( a mm + b ppm). Which one of the following statements is correct?",
+      "options": [
+        "Both a and b remain constant, irrespective of the distance being measured.",
+        "a remains constant and b varies in proportion to the distance being measured.",
+        "a varies in proportion to the distance being measured and b remains constant.",
+        "Both a and b vary in proportion to the distance being measured."
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geomatics-engineering",
+          "subjectLabel": "Geomatics Engineering",
+          "subtopicSlug": "theodolites-compass-and-traverse-surveying",
+          "subtopicLabel": "Theodolites, Compass and Traverse Surveying"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geomatics-engineering",
+          "theodolites-compass-and-traverse-surveying"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geomatics Engineering - Theodolites, Compass and Traverse Surveying",
+        "markdown": "Accuracy of EDMI is generally stated in terms\n\nof constant instruments error and a measuring\n\nerror proportional to the distance being measured:\n\n$\\pm$(a mm + b ppm).\n\nThe first part indicates a\n\nconstant instrument error that is independent of\n\nthe length of the line measured. The second\n\ncomponent is the distance related error.\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2017:q19": {
+      "question_uid": "ce:2017:q19",
+      "legacy_uid": "pp:ce:2017:q19",
+      "exam_uid": "ce:2017:set1:main:q19",
+      "title": "GATE CE 2017 | Set 1 | Question: 19",
+      "section": "main",
+      "question_number": 19,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The number of spectral bands in the Enhanced Thematic Mapper sensor on the remote sensing satellite Landsat-7 is",
+      "options": [
+        "64",
+        "10",
+        "8",
+        "15"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geomatics-engineering",
+          "subjectLabel": "Geomatics Engineering",
+          "subtopicSlug": "remote-sensing-gis-gps-and-photogrammetry",
+          "subtopicLabel": "Remote Sensing, GIS, GPS and Photogrammetry"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geomatics-engineering",
+          "remote-sensing-gis-gps-and-photogrammetry"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geomatics Engineering - Remote Sensing, GIS, GPS and Photogrammetry",
+        "markdown": "Total number of spectrum band in Enhanced\n\nThematic Mapper sender =8\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2017:q20": {
+      "question_uid": "ce:2017:q20",
+      "legacy_uid": "pp:ce:2017:q20",
+      "exam_uid": "ce:2017:set1:main:q20",
+      "title": "GATE CE 2017 | Set 1 | Question: 20",
+      "section": "main",
+      "question_number": 20,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 1,
+      "question": "Consider the following partial differential equation: <br>$3\\frac{\\partial^2 \\phi }{\\partial x^2}+B\\frac{\\partial^2 \\phi }{\\partial x \\partial y} + 3\\frac{\\partial^2 \\phi }{\\partial y^2}+4\\phi =0$<br>For this equation to be classified as parabolic, the value of $B^{2}$ must be_______",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "36",
+        "tolerance": {
+          "lower": 35.9,
+          "upper": 36.1
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "ordinary-differential-equation",
+          "subtopicLabel": "Ordinary Differential Equation "
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "ordinary-differential-equation"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Ordinary Differential Equation ",
+        "markdown": "Given that the partial differential equation is parabolic.\n\n$\\therefore  \\;\\; B^{2}-4AC=0$ Here $A=3 , C=3$\n\n$\\therefore \\;\\; B^{2}-4\\left ( 3 \\right )\\left ( 3 \\right )=0$\n\n$B^{2}-36=0$\n\n$B^{2}=36$\n\nTherefore, the correct answer is **36** (acceptable range: [35.9, 36.1])."
+      }
+    },
+    "ce:2017:q21": {
+      "question_uid": "ce:2017:q21",
+      "legacy_uid": "pp:ce:2017:q21",
+      "exam_uid": "ce:2017:set1:main:q21",
+      "title": "GATE CE 2017 | Set 1 | Question: 21",
+      "section": "main",
+      "question_number": 21,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 1,
+      "question": "$\\lim_{x \\to 0} (\\frac{\\tan x}{x^{2}-x})$ is equals to",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "-1",
+        "tolerance": {
+          "lower": -1.1,
+          "upper": -0.9
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "calculus",
+          "subtopicLabel": "Calculus"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "calculus"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Calculus",
+        "markdown": "$\\lim_{x\\rightarrow 0}\\frac{\\tan x}{x^{2}-x}$\n\n(Applying L'Hospital rule)\n\n$\\lim_{x\\rightarrow 0}\\frac{\\sec ^{2}x}{2x^{2}-1}=\\frac{\\sec ^{2}0}{0-1}=\\frac{1}{-1}=-1$\n\nTherefore, the correct answer is **-1** (acceptable range: [-1.1, -0.9])."
+      }
+    },
+    "ce:2017:q22": {
+      "question_uid": "ce:2017:q22",
+      "legacy_uid": "pp:ce:2017:q22",
+      "exam_uid": "ce:2017:set1:main:q22",
+      "title": "GATE CE 2017 | Set 1 | Question: 22",
+      "section": "main",
+      "question_number": 22,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 1,
+      "question": "A 3 m thick clay layer is subjected to an initial uniform pore pressure of 145 kPa as shown in the figure. <br>\n<img src=\"/question-images/ce/2017/ce-2017-bef8759285.webp\" />\n\n<br> For the given ground conditions, the time (in days, rounded to the nearest integer) required for 90% consolidation would be ____________",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "1770",
+        "tolerance": {
+          "lower": 1765,
+          "upper": 1775
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "consolidation-of-soils",
+          "subtopicLabel": "Consolidation of Soils"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "consolidation-of-soils"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Consolidation of Soils",
+        "markdown": "As per Terzaghi's 1-D consolidation theory\n\n$T_{v}=C_{v} \\frac{t}{d^{2}}$\n\nOne way drainage condition d=3m\n\nFor 90% consolidation\n\n$$\\begin{aligned} \\left(T_{v}\\right)_{90} &=C_{v} \\cdot \\frac{t_{90}}{d^{2}} \\\\ 0.85 &=3 \\times 10^{-6} \\times \\frac{t_{90}}{(3)^{2}} \\\\ t_{90} &=\\frac{0.85 \\times 9}{3 \\times 10^{-6}} \\mathrm{min} \\\\ t_{90} &=1770.83 \\simeq 1771 \\text { days } \\end{aligned}$$\n\nTherefore, the correct answer is **1770** (acceptable range: [1765, 1775])."
+      }
+    },
+    "ce:2017:q23": {
+      "question_uid": "ce:2017:q23",
+      "legacy_uid": "pp:ce:2017:q23",
+      "exam_uid": "ce:2017:set1:main:q23",
+      "title": "GATE CE 2017 | Set 1 | Question: 23",
+      "section": "main",
+      "question_number": 23,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 1,
+      "question": "A triangular pipe network is shown in the figure. <br>\r\n<img src=\"/question-images/ce/2017/ce-2017-bb76fa58ed.webp\" />\r\n<br> The head loss in each pipe is given by $h_{f}=rQ^{1.8}$ with\r\nthe variables expressed in a consistent set of units. The value of r for the pipe AB is 1 and for the pipe BC is 2. If the discharge supplied at the point A (i.e., 100) is equally divided between the pipes AB and AC, the value of r (up to two decimal places) for the pipe AC should be ____________\r\n",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "0.615",
+        "tolerance": {
+          "lower": 0.6,
+          "upper": 0.63
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-fluid-mechanics-and-hydraulics",
+          "subjectLabel": "Fluid Mechanics and Hydraulics",
+          "subtopicSlug": "flow-through-pipes",
+          "subtopicLabel": "Flow Through Pipes"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-fluid-mechanics-and-hydraulics",
+          "flow-through-pipes"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Fluid Mechanics and Hydraulics - Flow Through Pipes",
+        "markdown": "Given $h_{j}=r$\n\nBecause of the given condition of equal discharge\n\ndistribution in pipe AB and AC, the discharge in AB\n\nand AC will be 50 and 50. Now satisfy continuity\n\nat point B and C,\n\nfor close Loop ABCA,\n\n$$\\begin{aligned}\n\n\\sum n_{1},&=0\\\\\n\n\\Rightarrow \\quad 1(50)^{1.8}+2(20)^{1.5}&=r(50)^{1.5}=0 \\\\\n\n\\Rightarrow \\quad 1143.26-430.42&=r(50)^{1.5} \\\\\n\nr&=0.62\n\n\\end{aligned}$$\n\nTherefore, the correct answer is **0.615** (acceptable range: [0.6, 0.63])."
+      }
+    },
+    "ce:2017:q24": {
+      "question_uid": "ce:2017:q24",
+      "legacy_uid": "pp:ce:2017:q24",
+      "exam_uid": "ce:2017:set1:main:q24",
+      "title": "GATE CE 2017 | Set 1 | Question: 24",
+      "section": "main",
+      "question_number": 24,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 1,
+      "question": "The ordinates of a 2-hour unit hydrograph for a catchment are given as <br>\n<img src=\"/question-images/ce/2017/ce-2017-2f908466bb.webp\" />\n<br> The ordinate (in $m^{3}/s$ ) of a 4-hour unit hydrograph for this catchment at the time of 3 h would be ______",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "15",
+        "tolerance": {
+          "lower": 15,
+          "upper": 15
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-engineering-hydrology",
+          "subjectLabel": "Engineering Hydrology",
+          "subtopicSlug": "infiltration-runoff-and-hydrographs",
+          "subtopicLabel": "Infiltration, Runoff and Hydrographs"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-engineering-hydrology",
+          "infiltration-runoff-and-hydrographs"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Hydrology - Infiltration, Runoff and Hydrographs",
+        "markdown": "<img src=\"/question-images/ce/2017/ce-2017-98b97b8ea6.webp\" />\n\n$\\therefore$ Ordinate of 4 hr U.H. at 3 hr duration $=15.0 m^{3}/sec.$\n\nTherefore, the correct answer is **15**."
+      }
+    },
+    "ce:2017:q25": {
+      "question_uid": "ce:2017:q25",
+      "legacy_uid": "pp:ce:2017:q25",
+      "exam_uid": "ce:2017:set1:main:q25",
+      "title": "GATE CE 2017 | Set 1 | Question: 25",
+      "section": "main",
+      "question_number": 25,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 1,
+      "question": "Vehicles arriving at an intersection from one of the approach road follow the Poisson distribution. The mean rate of arrival is 900 vehicles per hour. If a gap is defined as the time difference between two successive vehicle arrivals (with vehicles assumed to be points), the probability (up to four decimal places) that the gap is greater than 8 seconds is",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "0.1324",
+        "tolerance": {
+          "lower": 0.1276,
+          "upper": 0.1372
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-transportation-engineering",
+          "subjectLabel": "Transportation Engineering",
+          "subtopicSlug": "traffic-engineering",
+          "subtopicLabel": "Traffic Engineering"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-transportation-engineering",
+          "traffic-engineering"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Transportation Engineering - Traffic Engineering",
+        "markdown": "$$\\begin{aligned} \\lambda &=900\\text{veh/hour}\\\\ &=\\frac{900}{3600}=\\frac{1}{4} \\mathrm{veh} / \\mathrm{sec} \\\\ P[t \\geq 8 \\mathrm{sec}] &=\\theta^{-\\lambda t} \\\\ &=e^{-\\frac{1}{4} \\times 8}=e^{-2}=0.1353 \\end{aligned}$$\n\nTherefore, the correct answer is **0.1324** (acceptable range: [0.1276, 0.1372])."
+      }
+    },
+    "ce:2017:q26": {
+      "question_uid": "ce:2017:q26",
+      "legacy_uid": "pp:ce:2017:q26",
+      "exam_uid": "ce:2017:set1:main:q26",
+      "title": "GATE CE 2017 | Set 1 | Question: 26",
+      "section": "main",
+      "question_number": 26,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "For the function $f(x)=a+bx, \\; \\; 0\\leq x\\leq 1,$ to be a valid probability density function, which one of the following statements is correct?",
+      "options": [
+        "a = 1, b = 4",
+        "a = 0.5, b = 1",
+        "a = 0, b = 1",
+        "a = 1, b =-1"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "calculus",
+          "subtopicLabel": "Calculus"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "calculus"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Calculus",
+        "markdown": "$$\\begin{aligned} \\int_{-\\infty }^{\\infty }f\\left ( x \\right )dx &= 1 \\\\ \\int_{0}^{1}\\left ( a+bx \\right )dx &= 1 \\\\ \\left.\\begin{matrix} \\left ( ax+\\frac{bx^{2}}{2} \\right ) \\end{matrix}\\right|_{0}^{1}&=1 \\\\ a+\\frac{b}{2}&=1 \\end{aligned}$$\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2017:q27": {
+      "question_uid": "ce:2017:q27",
+      "legacy_uid": "pp:ce:2017:q27",
+      "exam_uid": "ce:2017:set1:main:q27",
+      "title": "GATE CE 2017 | Set 1 | Question: 27",
+      "section": "main",
+      "question_number": 27,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The solution of the equation $\\frac{\\mathrm{d} Q}{\\mathrm{d} t}+Q=1$ with $Q=0$ at $t=0$ is",
+      "options": [
+        "$Q(t)=e^{-t} -1$ ",
+        "$Q(t)=1+e^{-t}$ ",
+        "$Q(t)=1-e^{t}$ ",
+        "$Q(t)=1-e^{-t}$ "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "ordinary-differential-equation",
+          "subtopicLabel": "Ordinary Differential Equation "
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "ordinary-differential-equation"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Ordinary Differential Equation ",
+        "markdown": "$\\frac{\\mathrm{d} Q}{\\mathrm{d} t}+Q=1$\n\nComparing with standard form, $I.F.=e^{\\int 1dt}=e^{t}$\n\nSolution is,\n\n$$\\begin{aligned}   Q.e^{t}&=\\int 1.e^{t}dt=e^{t}+C \\\\    Q&=1+Ce^{-t} \\;\\;...(i) \\\\ \\text{When }t&=0, Q=0 \\\\ \\Rightarrow \\;\\;   0&=1+C \\\\ \\Rightarrow \\;\\;   C&=-1 \\end{aligned}$$\n\nTherefore, $Q\\left ( t \\right ) =1-e^{-t}$\n\nTherefore, the correct answer is **D**."
+      }
+    },
+    "ce:2017:q28": {
+      "question_uid": "ce:2017:q28",
+      "legacy_uid": "pp:ce:2017:q28",
+      "exam_uid": "ce:2017:set1:main:q28",
+      "title": "GATE CE 2017 | Set 1 | Question: 28",
+      "section": "main",
+      "question_number": 28,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Consider the matix $$\\begin{bmatrix} 5 & -1\\\\ 4 & 1 \\end{bmatrix}$$. Which one of the following statements is TRUE for the eigenvalues and eigenvectors of this matrix?",
+      "options": [
+        "Eigenvalue 3 has a multiplicity of 2, and only one independent eigenvector exists.",
+        "Eigenvalue 3 has a multiplicity of 2, and two independent eigenvectors exist.",
+        "Eigenvalue 3 has a multiplicity of 2, and no independent eigenvector exists.",
+        "Eigenvalues are 3 and -3, and two independent eigenvectors exist."
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "linear-algebra",
+          "subtopicLabel": "Linear Algebra"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "linear-algebra"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Linear Algebra",
+        "markdown": "$$A=\\begin{bmatrix} 5 & -1\\\\ 4 & 1 \\end{bmatrix}$$\n\nCharacteristic equation is $\\left | A-\\lambda I \\right |=0$\n\n$$\\begin{aligned}     \\begin{vmatrix} 5-\\lambda & -1\\\\ 4 & 1-\\lambda \\end{vmatrix}&=0 \\\\ 5-5\\lambda -\\lambda +\\lambda ^{2}+4&=0 \\\\     \\lambda ^{2}-6\\lambda +9&=0 \\\\         \\lambda &=3,\\, 3 \\end{aligned}$$\n\nAlgebraic multiplicity of eigen value 3 is 2. It has only one independent eigen vector exists.\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "ce:2017:q29": {
+      "question_uid": "ce:2017:q29",
+      "legacy_uid": "pp:ce:2017:q29",
+      "exam_uid": "ce:2017:set1:main:q29",
+      "title": "GATE CE 2017 | Set 1 | Question: 29",
+      "section": "main",
+      "question_number": 29,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A Planar truss tower structure is shown in the figure. <br>\n<img src=\"/question-images/ce/2017/ce-2017-115f7a6304.webp\" />\n<br> Consider the following statements about the external and internal determinacies of the truss. <br>(P) Externally Determinate\n<br>(Q) External Static Indeterminacy = 1\n<br>(R) External Static Indeterminacy = 2\n<br>(S) Internally Determinate\n<br>(T) Internal Static Indeterminacy = 1\n<br>(U) Internal Static Indeterminacy = 2\n<br>\nWhich one of the following options is correct?\n",
+      "options": [
+        "P-False; Q-True; R-False; S-False; T-False; U-True",
+        "P-False; Q-True; R-False; S-False; T-True; U-False",
+        "P-False; Q-False; R-True; S-False; T-False; U-True",
+        "P-True; Q-True; R-False; S-True; T-False; U-True"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-structural-analysis",
+          "subjectLabel": "Structural Analysis",
+          "subtopicSlug": "determinacy-and-indeterminacy",
+          "subtopicLabel": "Determinacy and indeterminacy"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-structural-analysis",
+          "determinacy-and-indeterminacy"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Structural Analysis - Determinacy and indeterminacy",
+        "markdown": "$$\\begin{aligned} \\text{External Indeterminacy}&=r-s=4-3=1 \\text { degree } \\\\ \\text{Internal indeterminacy}&=m-(2 j-3)=15-(2 \\times 8-3)\\\\ & =2 \\text{ degrees} \\end{aligned}$$\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "ce:2017:q30": {
+      "question_uid": "ce:2017:q30",
+      "legacy_uid": "pp:ce:2017:q30",
+      "exam_uid": "ce:2017:set1:main:q30",
+      "title": "GATE CE 2017 | Set 1 | Question: 30",
+      "section": "main",
+      "question_number": 30,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Group I contains three broad classes of irrigation supply canal outlets. Group II presents hydraulic performance attributes.  <br>\n<img src=\"/question-images/ce/2017/ce-2017-aab2ee7051.webp\" />\n<br> The correct match of the items in Group I with the items in Group II is",
+      "options": [
+        "P-1; Q-2; R-3",
+        "P-3; Q-1; R-2",
+        "P-2; Q-3; R-1",
+        "P-1; Q-3; R-2"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-irrigation-engineering",
+          "subjectLabel": "Irrigation Engineering",
+          "subtopicSlug": "theories-of-seepage-spillways-and-miscellaneous",
+          "subtopicLabel": "Theories of Seepage, Spillways and Miscellaneous"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-irrigation-engineering",
+          "theories-of-seepage-spillways-and-miscellaneous"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Irrigation Engineering - Theories of Seepage, Spillways and Miscellaneous",
+        "markdown": "Non-modular outlet :These are the outlets whose\n\ndischarge depends on the difference in water\n\nlevels in the distributing channel and the water <\n\ncourse. The discharge of such outlets, therefore,\n\nvaries with the variation of the water levels in the\n\ndistributing channel and the water course.\n\nSemi-modular outlet : These are the outlets\n\nwhose discharge varies with the variation of the\n\nwater level in the distribution channel but it is\n\nindependent of the water level in the water course,\n\nso long as the minimum working head required\n\nfor their working is available.\n\nModular outlet : These are the outlets whose\n\ndischarge is independent of the water levels in\n\nthe distributing channel and the water course,\n\nwithin reasonable working limits. In other words\n\nmodular outlets maintain a constant discharge\n\nirrespective of variation of the water levels in the\n\ndistributing channel and the water course.\n\nTherefore, the correct answer is **D**."
+      }
+    },
+    "ce:2017:q31": {
+      "question_uid": "ce:2017:q31",
+      "legacy_uid": "pp:ce:2017:q31",
+      "exam_uid": "ce:2017:set1:main:q31",
+      "title": "GATE CE 2017 | Set 1 | Question: 31",
+      "section": "main",
+      "question_number": 31,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A 1 m wide rectangular channel has a bed slope of 0.0016 and the Manning's roughness coefficient is 0.04. Uniform flow takes place in the channel at a flow depth of 0.5 m. At a particular section, gradually varied flow (GVF) is observed and the flow depth is measured as 0.6 m. The GVF profile at that section is classified as",
+      "options": [
+        "$S_{1}$ ",
+        "$S_{2}$ ",
+        "$M_{1}$ ",
+        "$M_{2}$ "
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-fluid-mechanics-and-hydraulics",
+          "subjectLabel": "Fluid Mechanics and Hydraulics",
+          "subtopicSlug": "open-channel-flow",
+          "subtopicLabel": "Open Channel Flow"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-fluid-mechanics-and-hydraulics",
+          "open-channel-flow"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Fluid Mechanics and Hydraulics - Open Channel Flow",
+        "markdown": "$Q=\\frac{1}{n} \\times A \\times R^{2 / 3} \\times S^{1 / 2}$\n\n<img src=\"/question-images/ce/2017/ce-2017-894d5cf215.webp\" />\n\n$$\\begin{array}{l} A=1 \\times 0.5=0.5 \\mathrm{m}^{2} \\\\ P=1+(0.5 \\times 2)=2 \\mathrm{m} \\\\ Q=\\frac{1}{0.04} \\times 0.5 \\times\\left(\\frac{0.5}{2}\\right)^{2 / 3} \\times(0.0016)^{1 / 2} \\\\ &=0.1984 \\mathrm{m}^{3} / \\mathrm{s} \\\\ q&=\\frac{Q}{1}=0.1984 \\mathrm{m}^{3} / \\mathrm{s} / \\mathrm{m} \\end{array}$$\n\nFor rectangular channel\n\n$y_{c}=\\left(\\frac{q^{2}}{g}\\right)^{1 / 3}=\\left(\\frac{0.1984^{2}}{9.81}\\right)^{1 / 3}=0.159 \\mathrm{m}$\n\nsince, $y_{n}>y_{c}$ (Thus it is Mild Slope)[/latex]\n\n<img src=\"/question-images/ce/2017/ce-2017-f4a768fcac.webp\" />\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2017:q32": {
+      "question_uid": "ce:2017:q32",
+      "legacy_uid": "pp:ce:2017:q32",
+      "exam_uid": "ce:2017:set1:main:q32",
+      "title": "GATE CE 2017 | Set 1 | Question: 32",
+      "section": "main",
+      "question_number": 32,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The following observations are made while testing aggregate for its suitability in pavement construction: <br><br>i. Mass of oven-dry aggregate in air = 1000 g <br>ii. Mass of saturated surface-dry aggregate in air = 1025 g <br>iii. Mass of saturated surface-dry aggregate under water = 625 g<br><br>Based on the above observations, the correct statement is",
+      "options": [
+        "bulk specific gravity of aggregate = 2.5 and water absorption = 2.5 %",
+        "bulk specific gravity of aggregate = 2.5 and water absorption = 2.4 %",
+        "apparent specific gravity of aggregate = 2.5 and water absorption = 2.5%",
+        "apparent specific gravity of aggregate = 2.5 and water absorption = 2.4 %"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-transportation-engineering",
+          "subjectLabel": "Transportation Engineering",
+          "subtopicSlug": "highway-materials",
+          "subtopicLabel": "Highway Materials"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-transportation-engineering",
+          "highway-materials"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Transportation Engineering - Highway Materials",
+        "markdown": "Bulk specific gravity $=\\frac{A}{B-C}$\n\nApparent specific gravity $=\\frac{A}{A-C}$\n\nWhere,\n\nA= Mass of oven dry aggregate in air\n\nB= Mass of Saturated surface dry aggregate in air\n\nC= Mass of Saturated surface dry aggregate under water\n\n$\\therefore$ Bulk specific gravity\n\n$=\\frac{1000}{1025-625}=\\frac{1000}{400}=2.5$\n\nWater absorption\n\n$=\\frac{1025-1000}{1000} \\times 100=2.5 \\%$\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "ce:2017:q33": {
+      "question_uid": "ce:2017:q33",
+      "legacy_uid": "pp:ce:2017:q33",
+      "exam_uid": "ce:2017:set1:main:q33",
+      "title": "GATE CE 2017 | Set 1 | Question: 33",
+      "section": "main",
+      "question_number": 33,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The queue length (in number of vehicles) versus time (in seconds) plot for an approach to a signalized intersection with the cycle length of 96 seconds is shown in the figure. <br>\r\n<img src=\"/question-images/ce/2017/ce-2017-2c1554f09e.webp\" />\r\n<br> At time t = 0, the light has just turned red. The effective green time is 36 seconds, during which vehicles discharge at the saturation flow rate, s (in vph). Vehicles arrive at a uniform rate, v (in vph), throughout the cycle. Which one of the following statements is TRUE?",
+      "options": [
+        "v = 600 vph, and for this cycle, the average stopped delay per vehicle = 30 seconds",
+        "s = 1800 vph, and for this cycle, the average stopped delay per vehicle = 28.125 seconds",
+        "v = 600 vph, and for this cycle, the average stopped delay per vehicle = 45 seconds",
+        "s = 1200 vph, and for this cycle, the average stopped delay per vehicle = 28.125 seconds"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-transportation-engineering",
+          "subjectLabel": "Transportation Engineering",
+          "subtopicSlug": "traffic-engineering",
+          "subtopicLabel": "Traffic Engineering"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-transportation-engineering",
+          "traffic-engineering"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Transportation Engineering - Traffic Engineering",
+        "markdown": "Vehicle arrived upto 60 sec (Red time) = 10\n\nArrival rate $= 1060 \\times 3600=600 \\; vph$\n\n$v=600\\; vph$\n\nDeparture at vehicle starts at 60 second and ends 90 seconds.\n\nSo, between 60 second to 90 second total vehicle departed\n\n= Vehicle arrived upto 60 second + Vehicle arriving between 60 sec to 90 sec\n\n$= 10 + 6003600 \\times 30$\n\n$= 10 + 5= 15$\n\nSo, departure rate = Saturation flow\n\n$= s = 1530 \\times 3600$\n\n$s=1800\\; vph$\n\nAverage delay time is given by\n\n$t_d=\\frac{\\frac{C}{2}\\left ( 1-\\frac{g}{c} \\right )^2}{1-\\frac{v}{s}}$\n\nC = 96 second\n\ng = 96 -60 = 36 seconds\n\nv = 600 Vph\n\ns = 1800 Vph\n\n$t_d=\\frac{\\frac{96}{2}\\left ( 1-\\frac{36}{96} \\right )^2}{1-\\frac{600}{1800}}$\n\n$t_d=28.125 \\; sec$\n\nTherefore, the correct answer is **B**."
+      }
+    },
+    "ce:2017:q34": {
+      "question_uid": "ce:2017:q34",
+      "legacy_uid": "pp:ce:2017:q34",
+      "exam_uid": "ce:2017:set1:main:q34",
+      "title": "GATE CE 2017 | Set 1 | Question: 34",
+      "section": "main",
+      "question_number": 34,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The radius of a horizontal circular curve on a highway is 120 m. The design speed is 60 km/hour, and the design coefficient of lateral friction between the tyre and the road surface is 0.15. The estimated value of superelevation required (if full lateral friction is assumed to develop), and the value of coefficient of friction needed (if no superelevation is provided) will, respectively, be",
+      "options": [
+        "$\\frac{1}{11.6}$  and 0.10",
+        "$\\frac{1}{10.5}$  and 0.37",
+        "$\\frac{1}{11.6}$  and 0.24",
+        "$\\frac{1}{12.9}$  and 0.24"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-transportation-engineering",
+          "subjectLabel": "Transportation Engineering",
+          "subtopicSlug": "geometric-design-of-highway-and-planning",
+          "subtopicLabel": "Geometric Design of Highway and Planning"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-transportation-engineering",
+          "geometric-design-of-highway-and-planning"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Transportation Engineering - Geometric Design of Highway and Planning",
+        "markdown": "Given, $R=120 \\mathrm{m}, V=60 \\mathrm{kmph}\\text{ and }f=0.15$\n\n$$\\begin{aligned} \\Rightarrow \\quad e+f&=\\frac{v^{2}}{127 R} \\\\ \\Rightarrow \\quad e+0.15&=\\frac{60^{2}}{127 \\times 120} \\\\ \\Rightarrow \\quad e&=\\frac{1}{11.6} \\\\ \\text{Also, if }e&=0\\\\ \\Rightarrow \\quad f&=\\frac{V^{2}}{127 R}=\\frac{60^{2}}{127 \\times 120} \\simeq 0.24 \\end{aligned}$$\n\nTherefore, the correct answer is **C**."
+      }
+    },
+    "ce:2017:q35": {
+      "question_uid": "ce:2017:q35",
+      "legacy_uid": "pp:ce:2017:q35",
+      "exam_uid": "ce:2017:set1:main:q35",
+      "title": "GATE CE 2017 | Set 1 | Question: 35",
+      "section": "main",
+      "question_number": 35,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The observed bearings of a traverse are given below: <br>\n<img src=\"/question-images/ce/2017/ce-2017-d4bda26641.webp\" />\n<br> The stations(s) most likely to be affected by the local attraction is/are",
+      "options": [
+        "Only R",
+        "Only S",
+        "R and S",
+        "P and Q"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geomatics-engineering",
+          "subjectLabel": "Geomatics Engineering",
+          "subtopicSlug": "theodolites-compass-and-traverse-surveying",
+          "subtopicLabel": "Theodolites, Compass and Traverse Surveying"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geomatics-engineering",
+          "theodolites-compass-and-traverse-surveying"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geomatics Engineering - Theodolites, Compass and Traverse Surveying",
+        "markdown": "As per GATE official Answer key MTA( Marks to ALL)\n\n<img src=\"/question-images/ce/2017/ce-2017-5233e4f4e5.webp\" />\n\nStation R is most likely to be affected.\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "ce:2017:q36": {
+      "question_uid": "ce:2017:q36",
+      "legacy_uid": "pp:ce:2017:q36",
+      "exam_uid": "ce:2017:set1:main:q36",
+      "title": "GATE CE 2017 | Set 1 | Question: 36",
+      "section": "main",
+      "question_number": 36,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The laboratory test on a soil sample yields the following results: natural moisture content = 18%, liquid limit = 60%, plastic limit = 25%, percentage of clay sized fraction = 25%. The liquidity index and activity (as per the expression proposed by skempton) of the soil, respectively, are",
+      "options": [
+        " -0.2 and 1.4",
+        "   0.2 and 1.4",
+        " -1.2 and 0.714",
+        "   1.2 and 0.714"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "properties-of-soils",
+          "subtopicLabel": "Properties of Soils"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "properties-of-soils"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Properties of Soils",
+        "markdown": "Given data: $w_{n}=18 \\%, w_{L}=60 \\%, w_{p}=25 \\%$\n\n% of clay size particle =25 %\n\nLiquidity index\n\n$I_{L}=\\frac{w_{n}-w_{p}}{w_{L}-w_{p}}=\\frac{0.18-0.25}{0.60-0.25}=-0.2$\n\nActivity $=\\frac{I_{p}}{\\% C}=\\frac{w_{L}-w_{p}}{\\% C}=\\frac{60-25}{25}=1.4$\n\nTherefore, the correct answer is **A**."
+      }
+    },
+    "ce:2017:q37": {
+      "question_uid": "ce:2017:q37",
+      "legacy_uid": "pp:ce:2017:q37",
+      "exam_uid": "ce:2017:set1:main:q37",
+      "title": "GATE CE 2017 | Set 1 | Question: 37",
+      "section": "main",
+      "question_number": 37,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "Consider the equation $\\frac{\\mathrm{d} u}{\\mathrm{d} t}=3t^{2}+1$ with u=0 at t=0. This is numerically solved by using the forward Euler method with a step size $\\Delta t= 2$. The absolute error in the solution at the end of the first time step is_________",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "8",
+        "tolerance": {
+          "lower": 7.95,
+          "upper": 8.05
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "numerical-methods",
+          "subtopicLabel": "Numerical Methods"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "numerical-methods"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Numerical Methods",
+        "markdown": "$$\\begin{aligned}   \\frac{\\mathrm{d} u}{\\mathrm{d} t}&=3t^{2}+1 \\\\ f\\left ( u,\\: t \\right )&=3t^{2}+1 \\\\ u_{0}&=0 \\\\ t_{0}&=0 \\\\ \\Delta t&=2\\\\ &\\text{By Euler's method} \\\\     u_{1}&=u_{0}+hf\\left ( u_{0}t_{0} \\right )  & t_{1}&=t_{0}+h \\\\     &=u_{0}+h\\left ( 3t^{2}_{0}+1 \\right )   &  &=0+2 \\\\     &=0+2\\left ( 3\\left ( 0 \\right )^{2}+1 \\right )   &  &=2 \\\\     &=2 \\end{aligned}$$\n\nAfter first iteration u=0 when t=2,\n\n$$\\begin{aligned}    \\frac{\\mathrm{d} u}{\\mathrm{d} t}&=3t^{2}+1 \\\\     du&=\\left ( 3t^{2}+1 \\right )dt \\\\    \\int du&=\\int_{0}^{2}\\left ( 3t^{2}+1 \\right )dt \\\\     u&=\\left.\\begin{matrix} \\left ( 3\\frac{t^{3}}{3}+t \\right ) \\end{matrix}\\right|_{0}^{2} \\\\     &=8+2=10 \\end{aligned}$$\n\nAbsolute error = Exact value - approx value\n\n$=10-2 =8$\n\nTherefore, the correct answer is **8** (acceptable range: [7.95, 8.05])."
+      }
+    },
+    "ce:2017:q38": {
+      "question_uid": "ce:2017:q38",
+      "legacy_uid": "pp:ce:2017:q38",
+      "exam_uid": "ce:2017:set1:main:q38",
+      "title": "GATE CE 2017 | Set 1 | Question: 38",
+      "section": "main",
+      "question_number": 38,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "A pre-tensioned rectangular concrete beam 150 mm wide and 300 mm depth is prestressed with three straight tendons, each having a cross-sectional area of 50 $mm^{2}$, to an initial stress of 1200 $N / mm^{2}$. The tendons are located at 100 mm from the soffit of the beam. If the modular ratio is 6, the loss of prestressing force (in kN, up to one decimal place) due to the elastic deformation of concrete only is ______",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "4.75",
+        "tolerance": {
+          "lower": 4.5,
+          "upper": 5
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-rcc-structures",
+          "subjectLabel": "RCC Structures",
+          "subtopicSlug": "prestressed-concrete-beams",
+          "subtopicLabel": "Prestressed Concrete Beams"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-rcc-structures",
+          "prestressed-concrete-beams"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "RCC Structures - Prestressed Concrete Beams",
+        "markdown": "<img src=\"/question-images/ce/2017/ce-2017-6d06126be7.webp\" />\n\nPrestressing force,\n\n$$\\begin{aligned} P&=3 \\times 50 \\times 1200=180000 \\mathrm{N} \\\\ e&=\\left(\\frac{D}{2}-100\\right)=\\left(\\frac{300}{2}-100\\right)=50 \\mathrm{mm} \\end{aligned}$$\n\nStress in concrete at the location of steel\n\n$$\\begin{aligned} &=\\frac{P}{A}+\\frac{P \\cdot e}{I} e\\\\ &=\\frac{180000}{150 \\times 300}+\\frac{180000 \\times 50^{2}}{\\left(\\frac{150 \\times 300^{3}}{12}\\right)} \\\\ &=4.0+1.33=5.333 \\end{aligned}$$\n\nLoss of stress\n\n$=m \\times f_{c}=6 \\times 5.3333=32 \\mathrm{N} / \\mathrm{mm}^{2}$\n\nLoss of prestressing force\n\n$=\\frac{3 \\times 50 \\times 32}{1000} \\mathrm{kN}=4.8 \\mathrm{kN}$\n\nTherefore, the correct answer is **4.75** (acceptable range: [4.5, 5])."
+      }
+    },
+    "ce:2017:q39": {
+      "question_uid": "ce:2017:q39",
+      "legacy_uid": "pp:ce:2017:q39",
+      "exam_uid": "ce:2017:set1:main:q39",
+      "title": "GATE CE 2017 | Set 1 | Question: 39",
+      "section": "main",
+      "question_number": 39,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "Consider the stepped bar made with a linear elastic material and subjected to an axial load of 1 kN, as shown in the figure. <br>\r\n<img src=\"/question-images/ce/2017/ce-2017-bce75b7320.webp\" />\r\n<br>  Segments 1 and 2 have cross-sectional are of $100mm^{2}$ and $60mm^{2}$, Young's modulus of $2 \\times 10^{5}$ MPa and $3 \\times 10^{5}$ MPa, and length of 400mm and 900mm, respectively. The strain energy (in N-mm, up to one decimal place) in the bar due to the axial load is __________",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "35",
+        "tolerance": {
+          "lower": 34.9,
+          "upper": 35.1
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-solid-mechanics",
+          "subjectLabel": "Solid Mechanics",
+          "subtopicSlug": "properties-of-metals-stress-and-strain",
+          "subtopicLabel": "Properties of Metals, Stress and Strain"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-solid-mechanics",
+          "properties-of-metals-stress-and-strain"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Solid Mechanics - Properties of Metals, Stress and Strain",
+        "markdown": "<img src=\"/question-images/ce/2017/ce-2017-a17bdaf2cf.webp\" />\n\n$$\\begin{aligned} A_{1}=100 \\mathrm{mm}^{2}, & E I=2 \\times 10^{5} \\mathrm{MPa} \\\\ A_{2}=60 \\mathrm{mm}^{2}, &E I=3 \\times 10^{5} \\mathrm{MPa} \\\\ \\Delta_{A C}=&\\Delta_{A B}+\\Delta_{B C} \\\\ =& \\frac{1 \\times 10^{3} \\times 400}{100 \\times 2 \\times 10^{5}}+\\frac{1 \\times 10^{3} \\times 900}{60 \\times 3 \\times 10^{5}} \\\\ =& 0.02+0.05=0.07 \\mathrm{mm} \\\\ U=\\frac{1}{2} \\times P \\times \\Delta&=\\frac{1}{2} \\times 1 \\times 1000 \\times 0.07=35 \\mathrm{N}-\\mathrm{mm} \\end{aligned}$$\n\nTherefore, the correct answer is **35** (acceptable range: [34.9, 35.1])."
+      }
+    },
+    "ce:2017:q40": {
+      "question_uid": "ce:2017:q40",
+      "legacy_uid": "pp:ce:2017:q40",
+      "exam_uid": "ce:2017:set1:main:q40",
+      "title": "GATE CE 2017 | Set 1 | Question: 40",
+      "section": "main",
+      "question_number": 40,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "The value of M in the beam ABC shown in the figure is such that the joint B does not rotate. <br>\n<img src=\"/question-images/ce/2017/ce-2017-15674deb55.webp\" />\n<br> The value of support reaction (in kN) at B should\nbe equal to ______ \n",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "60",
+        "tolerance": {
+          "lower": 59,
+          "upper": 61
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-structural-analysis",
+          "subjectLabel": "Structural Analysis",
+          "subtopicSlug": "methods-of-structural-analysis",
+          "subtopicLabel": "Methods of Structural Analysis"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-structural-analysis",
+          "methods-of-structural-analysis"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Structural Analysis - Methods of Structural Analysis",
+        "markdown": "<img src=\"/question-images/ce/2017/ce-2017-c2397217aa.webp\" />\n\nAs the slope $\\theta_{B}$ is an anticlockwise sense, hence the moment at joint B must be applied in clockwise sense $=40 \\mathrm{kNm}$ to make $\\theta_{B}=0$\n\n<img src=\"/question-images/ce/2017/ce-2017-d84257e3f7.webp\" />\n\nTherefore, the correct answer is **60** (acceptable range: [59, 61])."
+      }
+    },
+    "ce:2017:q41": {
+      "question_uid": "ce:2017:q41",
+      "legacy_uid": "pp:ce:2017:q41",
+      "exam_uid": "ce:2017:set1:main:q41",
+      "title": "GATE CE 2017 | Set 1 | Question: 41",
+      "section": "main",
+      "question_number": 41,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "Consider the beam ABCD shown in the figure. <br>\n<img src=\"/question-images/ce/2017/ce-2017-c6362f6fe2.webp\" />\n<br> For a moving concentrated load of 50 kN on the beam, the magnitude of the maximum bending moment (in kN-m) obtained at the support C will be equal to _____",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "200",
+        "tolerance": {
+          "lower": 199,
+          "upper": 201
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-structural-analysis",
+          "subjectLabel": "Structural Analysis",
+          "subtopicSlug": "influence-line-diagram-and-rolling-loads",
+          "subtopicLabel": "Influence Line Diagram and Rolling Loads"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-structural-analysis",
+          "influence-line-diagram-and-rolling-loads"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Structural Analysis - Influence Line Diagram and Rolling Loads",
+        "markdown": "$\\text { B.M. at } C=50 \\times 4=200 \\mathrm{kNm}$\n\n<img src=\"/question-images/ce/2017/ce-2017-7e04cf2459.webp\" />\n\nILD for BM at C\n\n<img src=\"/question-images/ce/2017/ce-2017-72dd071b3c.webp\" />\n\nTherefore, the correct answer is **200** (acceptable range: [199, 201])."
+      }
+    },
+    "ce:2017:q42": {
+      "question_uid": "ce:2017:q42",
+      "legacy_uid": "pp:ce:2017:q42",
+      "exam_uid": "ce:2017:set1:main:q42",
+      "title": "GATE CE 2017 | Set 1 | Question: 42",
+      "section": "main",
+      "question_number": 42,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "Consider two axially loaded columns, namely, 1 and 2, made of a linear elastic material with Young's modulus $2 \\times 10^{5}$  MPa, square cross- section with side 10 mm, and length 1 m. For Column 1, one end is fixed and the other end is free. For Column 2, one end is fixed and the other end is pinned. Based on the Euler's theory, the ratio (up to one decimal place) of the buckling load of Column 2 to the buckling load of Column 1 is ________",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "8.1",
+        "tolerance": {
+          "lower": 7.9,
+          "upper": 8.3
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-solid-mechanics",
+          "subjectLabel": "Solid Mechanics",
+          "subtopicSlug": "theory-of-columns-and-shear-centre",
+          "subtopicLabel": "Theory of Columns and Shear Centre"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-solid-mechanics",
+          "theory-of-columns-and-shear-centre"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Solid Mechanics - Theory of Columns and Shear Centre",
+        "markdown": "<img src=\"/question-images/ce/2017/ce-2017-fe2b669b1c.webp\" />\n\n$$\\begin{aligned} P_{c r 1}&=\\frac{\\pi^{2} E \\cdot I}{(2 l)^{2}}=\\frac{\\pi^{2} E I}{4 l^{2}} \\\\ P_{c r 2}&=\\frac{\\pi^{2} E \\cdot I}{\\left(\\frac{l}{\\sqrt{2}}\\right)^{2}}=\\frac{2 \\pi^{2} E I}{l^{2}}\\\\ \\therefore \\text{Required ratio }&=\\frac{P_{C r 2}}{P_{c r 1}}=\\frac{\\frac{2 \\pi^{2} E I}{l^{2}}}{\\frac{\\pi^{2} E I}{4 l^{2}}}=8 \\end{aligned}$$\n\nTherefore, the correct answer is **8.1** (acceptable range: [7.9, 8.3])."
+      }
+    },
+    "ce:2017:q43": {
+      "question_uid": "ce:2017:q43",
+      "legacy_uid": "pp:ce:2017:q43",
+      "exam_uid": "ce:2017:set1:main:q43",
+      "title": "GATE CE 2017 | Set 1 | Question: 43",
+      "section": "main",
+      "question_number": 43,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "A column is subjected to a load through a bracket as shown in the figure. <br>\n<img src=\"/question-images/ce/2017/ce-2017-f21ba2403f.webp\" />\n<br> The resultant force (in kN, up to one decimal place)\nin the bolt 1 is_____\n",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "6",
+        "tolerance": {
+          "lower": 5.9,
+          "upper": 6.1
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-design-of-steel-structures",
+          "subjectLabel": "Design of Steel Structures",
+          "subtopicSlug": "structural-fasteners",
+          "subtopicLabel": "Structural Fasteners"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-design-of-steel-structures",
+          "structural-fasteners"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Design of Steel Structures - Structural Fasteners",
+        "markdown": "<img src=\"/question-images/ce/2017/ce-2017-f13acf14fb.webp\" />\n\n$$\\begin{aligned} F_{1}&=\\frac{P}{n}=\\frac{10}{4}=2.5kN \\\\ F_{2}&=\\frac{Pe}{\\sum r^{2}_{i}}\\times r_{1} \\\\&=\\frac{10\\times 15}{4\\times 5^{2}}\\times 5=7.5 kN \\\\ F_{R}&=\\sqrt{F^{2}_{1}+F_{2}^{2}+2F_{1}F_{2}\\cos \\theta } \\\\  &=\\sqrt{2.5^{2}+7.5^{2}+2\\times 2.5\\times 7.5\\times \\cos 135^{\\circ}} \\\\  &=6kN \\end{aligned}$$\n\nTherefore, the correct answer is **6** (acceptable range: [5.9, 6.1])."
+      }
+    },
+    "ce:2017:q44": {
+      "question_uid": "ce:2017:q44",
+      "legacy_uid": "pp:ce:2017:q44",
+      "exam_uid": "ce:2017:set1:main:q44",
+      "title": "GATE CE 2017 | Set 1 | Question: 44",
+      "section": "main",
+      "question_number": 44,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "A particle of mass 2 kg is travelling at a velocity of 1.5 m/s. A force $f(t)=3t^{2}$  (in N) is applied to it in the direction of motion for a duration of 2 seconds, where t denotes time in seconds. The velocity (in m/s, up to one decimal place) of the particle immediately after the removal of the force is _____",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "5.5",
+        "tolerance": {
+          "lower": 5.4,
+          "upper": 5.6
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-math",
+          "subjectLabel": "Engineering Mathematics (CE)",
+          "subtopicSlug": "calculus",
+          "subtopicLabel": "Calculus"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-math",
+          "calculus"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Calculus",
+        "markdown": "$$\\begin{aligned}m=2 kg, \\; V_{0}&=1.5\\: m/sec \\\\  \\int_{0}^{t}F\\left ( t \\right )dt &= m\\left ( V-V_{0} \\right ) \\\\  \\int_{0}^{2}3t^{2}dt &= 2\\left ( V-1.5 \\right ) \\\\  \\left [ t^{3} \\right ]_{0}^{2} &= 2\\left ( V-1.5 \\right ) \\\\ \\Rightarrow \\;\\;  \\left ( 8-0 \\right ) &= 2\\left ( V-1.5 \\right ) \\\\   V&=5.5\\: m/s \\end{aligned}$$\n\nTherefore, the correct answer is **5.5** (acceptable range: [5.4, 5.6])."
+      }
+    },
+    "ce:2017:q45": {
+      "question_uid": "ce:2017:q45",
+      "legacy_uid": "pp:ce:2017:q45",
+      "exam_uid": "ce:2017:set1:main:q45",
+      "title": "GATE CE 2017 | Set 1 | Question: 45",
+      "section": "main",
+      "question_number": 45,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "The activity details of a project are given below: <br>\r\n<img src=\"/question-images/ce/2017/ce-2017-1e7eccb62e.webp\" />\r\n<br> The estimated minimum time (in days) for the completion of the project will be________",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "51",
+        "tolerance": {
+          "lower": 51,
+          "upper": 51
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-construction-materials-and-management",
+          "subjectLabel": "Construction Materials and Management",
+          "subtopicSlug": "general",
+          "subtopicLabel": "Construction Materials and Management"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-construction-materials-and-management",
+          "general"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Construction Materials and Management - Construction Materials and Management",
+        "markdown": "<img src=\"/question-images/ce/2017/ce-2017-f8c5bf9b5a.webp\" />\n\nThe minimun time for project completion is with respect to critical path.\n\nCritical Path$\\, \\rightarrow \\, P-Q-U-V$\n\n$T_{cp}=6 + 15 + 14 + 16= 51$ days\n\nTherefore, the correct answer is **51**."
+      }
+    },
+    "ce:2017:q46": {
+      "question_uid": "ce:2017:q46",
+      "legacy_uid": "pp:ce:2017:q46",
+      "exam_uid": "ce:2017:set1:main:q46",
+      "title": "GATE CE 2017 | Set 1 | Question: 46",
+      "section": "main",
+      "question_number": 46,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "It is proposed to drive H-piles up to a depth of 7 m at a construction site. The average surfacearea of the H-pile is 3 $m^{2}$ per meter length. The soil at the site is homogeneous sand, havingan effective friction angle of 32$^{\\circ}$. The ground water table (GWT) is at a depth of 2 m below the ground surface. The unit weights of the soil above and below the GWT are 16 $kN/m^{3}$ and 19 $kN/m^{3}$ respectively. Assume the earth pressure coefficient, K= 1.0, and the angle of wall friction $\\delta =23^{\\circ}$, The total axial frictional resistance (in kN, up to one decimal place) mobilized on the pile against the driving is _____",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "388.5",
+        "tolerance": {
+          "lower": 385,
+          "upper": 392
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "deep-foundation",
+          "subtopicLabel": "Deep Foundation"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "deep-foundation"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Deep Foundation",
+        "markdown": "<img src=\"/question-images/ce/2017/ce-2017-72bf639988.webp\" />\n\n$$\\begin{aligned} Q_{s t} &=\\frac{1}{2} k \\gamma L_{1} \\tan \\delta A_{s_{1}}+\\frac{1}{2} K\\left[\\gamma L_{1}+\\gamma^{\\prime} L_{2}\\right] \\tan \\delta A_{s_{2}} \\\\ &=\\frac{1}{2} \\times 1 \\times 16 \\times 2 \\tan 23^{\\circ}(3 \\times 2) \\\\ &+\\frac{1}{2} \\times 1[16 \\times 2+77.95] \\times \\tan 23^{\\circ}(5 \\times 3) \\\\ &=390.8 \\mathrm{kN} \\end{aligned}$$\n\nTherefore, the correct answer is **388.5** (acceptable range: [385, 392])."
+      }
+    },
+    "ce:2017:q47": {
+      "question_uid": "ce:2017:q47",
+      "legacy_uid": "pp:ce:2017:q47",
+      "exam_uid": "ce:2017:set1:main:q47",
+      "title": "GATE CE 2017 | Set 1 | Question: 47",
+      "section": "main",
+      "question_number": 47,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "The infinite sand slope shown in the figure is on theverge of sliding failure. The ground water tablecoincides with the ground surface. Unit weight of water $\\gamma _{w}=9.81\\; kN/m^{3}$. <br>\r\n<img src=\"/question-images/ce/2017/ce-2017-06f33b075a.webp\" />\r\n<br> The value of the effective angle of internal friction (indegrees, up to one decimal place) of the sand is________",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "34.25",
+        "tolerance": {
+          "lower": 34,
+          "upper": 34.5
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "stability-analysis-of-slopes",
+          "subtopicLabel": "Stability Analysis of Slopes"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "stability-analysis-of-slopes"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Stability Analysis of Slopes",
+        "markdown": "Infinite sand slope:\n\nGWT coincides with the ground surface, therefore\n\n$F.O.S. =\\frac{\\gamma^{\\prime}}{\\gamma_{\\mathrm{sat}}} \\times \\frac{\\tan \\phi^{\\prime}}{\\tan \\beta}$\n\nAs slope is on the verge of sliding failure hence,\n\n$$\\begin{array}{l} \\mathrm{F} \\mathrm{O} . \\mathrm{S}=\\frac{\\gamma^{\\prime} \\tan \\phi^{\\prime}}{\\gamma_{\\mathrm{sat}} \\tan \\beta}=1\\\\ (21-9.81) \\tan \\phi^{\\prime}=21 \\tan 20^{\\circ} \\\\ \\phi=34.3^{\\circ} \\end{array}$$\n\nTherefore, the correct answer is **34.25** (acceptable range: [34, 34.5])."
+      }
+    },
+    "ce:2017:q48": {
+      "question_uid": "ce:2017:q48",
+      "legacy_uid": "pp:ce:2017:q48",
+      "exam_uid": "ce:2017:set1:main:q48",
+      "title": "GATE CE 2017 | Set 1 | Question: 48",
+      "section": "main",
+      "question_number": 48,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "A sluice gate used to control the flow in a horizontal channel of unit width is shown in the figure. <br>\r\n<img src=\"/question-images/ce/2017/ce-2017-9fd7480559.webp\" />\r\n<br> It is observed that the depth of flow is 1.0 m upstream of the gate, while the depth is 0.2 m downstream of the gate. Assuming a smooth flow transition across the sluice gate, i.e., without any energy loss, and the acceleration due to gravity as 10 $m/s^{2}$ the discharge (in $m^{3}/ s$, up to two decimal places) passing under the sluice gate is_____",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "0.815",
+        "tolerance": {
+          "lower": 0.8,
+          "upper": 0.83
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-fluid-mechanics-and-hydraulics",
+          "subjectLabel": "Fluid Mechanics and Hydraulics",
+          "subtopicSlug": "open-channel-flow",
+          "subtopicLabel": "Open Channel Flow"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-fluid-mechanics-and-hydraulics",
+          "open-channel-flow"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Fluid Mechanics and Hydraulics - Open Channel Flow",
+        "markdown": "Applying Bernoulli's energy balance equation\n\n$$\\begin{aligned} y_{1}+\\frac{Q^{2}}{2 g A_{1}^{2}}&=y_{2}+\\frac{Q^{2}}{2 g A_{2}^{2}}\\\\ \\text{Given }\\quad y_{1}=1 \\mathrm{m}, b&=1 \\mathrm{m}, \\quad y_{2}=0.2 \\\\ \\Rightarrow 1+\\frac{q^{2} \\times 1^{2}}{2 g(1 \\times 1)^{2}}&=0.2+\\frac{q^{2} \\times 1^{2}}{2 g \\times(0.2 \\times 1)^{2}} \\\\ \\Rightarrow \\quad 0.8 &=\\frac{q^{2}}{2 g}\\left(\\frac{1}{(0.2)^{2}}-1\\right) \\\\ 0.8 &=\\frac{q^{2}}{20} \\times 24 \\\\ q &=0.816 \\mathrm{m}^{2} / \\mathrm{s} \\end{aligned}$$\n\nTherefore, the correct answer is **0.815** (acceptable range: [0.8, 0.83])."
+      }
+    },
+    "ce:2017:q49": {
+      "question_uid": "ce:2017:q49",
+      "legacy_uid": "pp:ce:2017:q49",
+      "exam_uid": "ce:2017:set1:main:q49",
+      "title": "GATE CE 2017 | Set 1 | Question: 49",
+      "section": "main",
+      "question_number": 49,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "Water flows through a 90$^{\\circ}$ bend in a horizontal plane as depicted in the figure. <br>\n<img src=\"/question-images/ce/2017/ce-2017-512da2890b.webp\" />\n<br>  A pressure of 140 kPa is measured at section 1-1. The inlet diameter marked at section 1-1 is $\\frac{27}{\\sqrt{\\pi }}cm$, while the nozzle diameter marked at section 2-2 is $\\frac{14}{\\sqrt{\\pi }}cm$.  Assume the following:\n<br><br>\n(i) Acceleration due to gravity = 10 $m/s^{2}$\n<br>(ii) Weights of both the bent pipe segment as well as water are negligible.\n<br>(iii) Friction across the bend is negligible.\n<br><br>\nThe magnitude of the force (in kN, up to two decimal places) that would be required to hold the pipe section is ______",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "3.125",
+        "tolerance": {
+          "lower": 2.5,
+          "upper": 3.75
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-fluid-mechanics-and-hydraulics",
+          "subjectLabel": "Fluid Mechanics and Hydraulics",
+          "subtopicSlug": "fluid-dynamics-and-flow-measurements",
+          "subtopicLabel": "Fluid Dynamics and Flow Measurements"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-fluid-mechanics-and-hydraulics",
+          "fluid-dynamics-and-flow-measurements"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Fluid Mechanics and Hydraulics - Fluid Dynamics and Flow Measurements",
+        "markdown": "$$\\begin{aligned} P_{1} A_{1} &=F_{x} \\\\ F_{x} &=\\left(140 \\times 10^{3}\\right)\\left[\\frac{\\pi}{4}\\left(\\frac{0.27}{\\sqrt{\\pi}}\\right)^{2}\\right] \\\\ &=2551.5 \\mathrm{N}\\\\ F_{y} &=P_{2} A_{2} \\\\ &=\\left(1.013 \\times 10^{5}\\right)\\left[\\frac{\\pi}{4}\\left(\\frac{0.14}{\\sqrt{\\pi}}\\right)^{2}\\right] \\\\ &=49637 \\mathrm{N} \\\\ \\text { Resultant force } &=\\sqrt{F_{x}^{2}+F_{y}^{2}} \\\\ &=\\sqrt{(2551.5)^{2}+(49637)^{2}} \\\\ &=259933 \\mathrm{N} \\\\ &=2.60 \\mathrm{kN} \\end{aligned}$$\n\nTherefore, the correct answer is **3.125** (acceptable range: [2.5, 3.75])."
+      }
+    },
+    "ce:2017:q50": {
+      "question_uid": "ce:2017:q50",
+      "legacy_uid": "pp:ce:2017:q50",
+      "exam_uid": "ce:2017:set1:main:q50",
+      "title": "GATE CE 2017 | Set 1 | Question: 50",
+      "section": "main",
+      "question_number": 50,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "A consolidated undrained $\\bar{CU}$ triaxial compression test is conducted on a normally consolidated clay at a confining pressure of 100 kPa. The deviator stress at failure is 80 kPa, and the pore-water pressure measured at failure is 50 kPa. The effective angle of internalfriction (in degrees, up to one decimal place) of the soil is _________",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "26.25",
+        "tolerance": {
+          "lower": 25.5,
+          "upper": 27
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-geotechnical-engineering",
+          "subjectLabel": "Geotechnical Engineering",
+          "subtopicSlug": "shear-strength-of-soil",
+          "subtopicLabel": "Shear Strength of Soil"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-geotechnical-engineering",
+          "shear-strength-of-soil"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Geotechnical Engineering - Shear Strength of Soil",
+        "markdown": "CU test is conducted.\n\n$$\\begin{aligned} \\sigma_{3}= 100 &\\mathrm{kPa}, \\sigma_{a}=80 \\mathrm{kPa}, u=50 \\mathrm{kPa} \\\\ \\sigma_{1}&=\\sigma_{3}+\\sigma_{d} =100+80=180 \\mathrm{kPa} \\\\ \\bar{\\sigma}_{1}&=\\sigma_{1}-u= 180-50=130 \\mathrm{kPa}\\\\ \\bar{\\sigma}_{3}&=\\sigma_{3}-u=100-50=50 \\mathrm{kPa} \\\\ \\bar{\\sigma}_{1}&=\\bar{\\sigma}_{3} \\tan ^{2}\\left(45+\\frac{\\phi^{\\prime}}{2}\\right)+2 C^{\\prime} \\tan \\left(45+\\frac{\\phi^{\\prime}}{2}\\right) \\\\ \\text{Assume }\\quad C^{\\prime}&=0 \\\\ \\bar{\\sigma}_{1}&=\\bar{\\sigma}_{3} \\tan ^{2}\\left(45+\\frac{\\phi^{\\prime}}{2}\\right) \\\\ 130&=50 \\tan ^{2}\\left(45+\\frac{\\phi^{\\prime}}{2}\\right) \\\\ \\phi^{\\prime}&=26.4^{\\circ} \\end{aligned}$$\n\nTherefore, the correct answer is **26.25** (acceptable range: [25.5, 27])."
+      }
+    },
+    "ce:2017:q51": {
+      "question_uid": "ce:2017:q51",
+      "legacy_uid": "pp:ce:2017:q51",
+      "exam_uid": "ce:2017:set1:main:q51",
+      "title": "GATE CE 2017 | Set 1 | Question: 51",
+      "section": "main",
+      "question_number": 51,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "An effective rainfall of 2-hour duration produced a flood hydrograph peak of 200 $m^{3}/s$. The flood hydrograph has a base flow of 20 $m^{3}/s$. If the spatial average rainfall in the watershed for the duration of storm is 2 cm and the average loss rate is 0.4 cm/hour, the peak of 2-hour unit hydrograph (in $m^{3}/s-cm$, up to one decimal place) is _____",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "150",
+        "tolerance": {
+          "lower": 149,
+          "upper": 151
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-engineering-hydrology",
+          "subjectLabel": "Engineering Hydrology",
+          "subtopicSlug": "infiltration-runoff-and-hydrographs",
+          "subtopicLabel": "Infiltration, Runoff and Hydrographs"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-engineering-hydrology",
+          "infiltration-runoff-and-hydrographs"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Engineering Hydrology - Infiltration, Runoff and Hydrographs",
+        "markdown": "Peak of 2 hr direct runoff hydrograph = Peak of 2 hr flood hydrograph-Base flow\n\n=200-20\n\n=180 $m^{3}/sec.$\n\nThe rainfall excess depth for a given duration of 2 hr effective storm/rainfall is given by,\n\nRainfall excess depth\n\n$=2 cm-0.4 \\frac{cm}{hr}\\times 2 hr$\n\n$=1.2 cm$\n\n$\\therefore$Peak of 2 hr UH\n\n$=\\frac{180}{1.2}=150 m^{3}/s-cm$\n\nTherefore, the correct answer is **150** (acceptable range: [149, 151])."
+      }
+    },
+    "ce:2017:q52": {
+      "question_uid": "ce:2017:q52",
+      "legacy_uid": "pp:ce:2017:q52",
+      "exam_uid": "ce:2017:set1:main:q52",
+      "title": "GATE CE 2017 | Set 1 | Question: 52",
+      "section": "main",
+      "question_number": 52,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "The equivalent sound power level (in dB) of the four sources with the noise levels of 60 dB, 69 dB, 70 dB and 79 dB is_______",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "80",
+        "tolerance": {
+          "lower": 79,
+          "upper": 81
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-environmental-engineering",
+          "subjectLabel": "Environmental Engineering",
+          "subtopicSlug": "air-and-noise-pollution",
+          "subtopicLabel": "Air and Noise Pollution"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-environmental-engineering",
+          "air-and-noise-pollution"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Environmental Engineering - Air and Noise Pollution",
+        "markdown": "$$\\begin{aligned} L_{eq} &=10\\log_{10}\\left [ \\sum 10^{\\frac{L_{i}}{10}} \\right ] \\\\ &=10\\log_{10}\\left ( 10^{\\frac{60}{10}}+10^{\\frac{69}{10}}+10^{\\frac{70}{10}}+10^{\\frac{79}{10}} \\right ) \\\\ &=79.9\\: \\text{dB} \\end{aligned}$$\n\nTherefore, the correct answer is **80** (acceptable range: [79, 81])."
+      }
+    },
+    "ce:2017:q53": {
+      "question_uid": "ce:2017:q53",
+      "legacy_uid": "pp:ce:2017:q53",
+      "exam_uid": "ce:2017:set1:main:q53",
+      "title": "GATE CE 2017 | Set 1 | Question: 53",
+      "section": "main",
+      "question_number": 53,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "The spherical grit particles, having a radius of 0.01mm and specific gravity of 3.0, need to beseparated in a settling chamber. It is given that<br><br>\n\n $g=9.81 \\; m/s^{2}$ \n<br>\nthe density of the liquid in the settling chamber $=1000 \\; kg/m^{3}$\n<br>\nthe kinematic viscosity of the liquid in the settling chamber = $10^{-6} \\; m^{2}/s$ \n<br><br>\nAssuming laminar conditions, the settling velocity (in mm/s, up to one decimal place) is_____\n",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "0.4",
+        "tolerance": {
+          "lower": 0.3,
+          "upper": 0.5
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-environmental-engineering",
+          "subjectLabel": "Environmental Engineering",
+          "subtopicSlug": "water-treatment",
+          "subtopicLabel": "Water Treatment"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-environmental-engineering",
+          "water-treatment"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Environmental Engineering - Water Treatment",
+        "markdown": "$$\\begin{aligned} v_{s} &=\\frac{(G-1) g d^{2}}{18 v}=\\frac{(3-1) 9.81\\left(0.02 \\times 10^{-3}\\right)^{2}}{18 \\times 10^{-6}} \\times 10^{3} \\\\ &=0.436 \\mathrm{mm} / \\mathrm{sec} \\end{aligned}$$\n\nTherefore, the correct answer is **0.4** (acceptable range: [0.3, 0.5])."
+      }
+    },
+    "ce:2017:q54": {
+      "question_uid": "ce:2017:q54",
+      "legacy_uid": "pp:ce:2017:q54",
+      "exam_uid": "ce:2017:set1:main:q54",
+      "title": "GATE CE 2017 | Set 1 | Question: 54",
+      "section": "main",
+      "question_number": 54,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "Two wastewater streams A and B, having an identical ultimate BOD are getting mixed to form the stream C. The temperature of the stream A is 20$^{\\circ}$C and the temperature of the stream C is 10$^{\\circ}$C. It is given that <br> <br>The 5-day BOD of the stream A measured at 20$^{\\circ}$C=50 mg/l  <br>BOD rate constant (base 10) at 20$^{\\circ}$C=0.115 per day <br>Temperature coefficient = 1.135 <br><br> The 5-day BOD (in mg/l, up to one decimal place)of stream C, calculated at 10$^{\\circ}$C, is ______",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "21",
+        "tolerance": {
+          "lower": 20,
+          "upper": 22
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-environmental-engineering",
+          "subjectLabel": "Environmental Engineering",
+          "subtopicSlug": "quality-and-characteristics-of-waste-water",
+          "subtopicLabel": "Quality and Characteristics of Waste Water"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-environmental-engineering",
+          "quality-and-characteristics-of-waste-water"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Environmental Engineering - Quality and Characteristics of Waste Water",
+        "markdown": "$$\\begin{aligned} \\text{At A,}\\; \\; \\; \\left ( BOD_{5} \\right )_{20^{\\circ}C}&=L\\left ( 1-10^{-k_{D}20^{\\circ}C\\times 5} \\right ) \\\\ 50 &=L\\left ( 1-10^{-0.115\\times 5} \\right ) \\\\ L&= 68.129\\; mg/l\\\\ \\text{Here,} \\; \\; k_{D_{10}}&=k_{D_{20}}\\times \\left [ 1.135 \\right ]^{10-20} \\\\ &=0.115\\times \\left ( 1.135 \\right )^{-10} \\\\ &=0.0324 \\\\ \\text{For C,}\\; \\;\\left ( BOD_{5} \\right )_{10^{\\circ}C} &=L\\left [ 1-10^{-k_{D_{10\\times 4}}} \\right ] \\\\ &=68.13\\left [ 1-10^{-0.0324\\times 5} \\right ] \\\\ &=21.21\\; mg/l \\end{aligned}$$\n\nTherefore, the correct answer is **21** (acceptable range: [20, 22])."
+      }
+    },
+    "ce:2017:q55": {
+      "question_uid": "ce:2017:q55",
+      "legacy_uid": "pp:ce:2017:q55",
+      "exam_uid": "ce:2017:set1:main:q55",
+      "title": "GATE CE 2017 | Set 1 | Question: 55",
+      "section": "main",
+      "question_number": 55,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "NAT",
+      "marks": 2,
+      "question": "The wastewater having an organic concentration of 54 mg/l is flowing at a steady rate of 0.8 $m^{3}/day$ through a detention tank of dimensions $2m\\times 4m\\times 2m$. If the contents of the tankare well mixed and the decay constant is 0.1 per day, the outlet concentration (in mg/l, up to one decimal place) is ______\n",
+      "options": [],
+      "answer_meta": {
+        "type": "NAT",
+        "answer": "18",
+        "tolerance": {
+          "lower": 17.9,
+          "upper": 18.1
+        },
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ce-environmental-engineering",
+          "subjectLabel": "Environmental Engineering",
+          "subtopicSlug": "treatment-of-waste-water",
+          "subtopicLabel": "Treatment of Waste Water"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "ce-environmental-engineering",
+          "treatment-of-waste-water"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Environmental Engineering - Treatment of Waste Water",
+        "markdown": "$Q=0.8 \\mathrm{m}^{3} / \\mathrm{d}$\n\nDetention time,\n\n$$\\begin{aligned} D_{t}&=\\frac{V}{Q}=\\frac{4 \\times 2 \\times 2 \\mathrm{m}^{3}}{0.8 \\mathrm{m}^{3} / \\mathrm{day}}=20 \\mathrm{days} \\\\ L_{t}&=\\frac{L_{0}}{1+k_{\\mathrm{e}} t}=\\frac{54}{1+0.1 \\times 20}=18 \\mathrm{mg} / l \\end{aligned}$$\n\nTherefore, the correct answer is **18** (acceptable range: [17.9, 18.1])."
+      }
+    },
+    "ce:2017:ga:q1": {
+      "question_uid": "ce:2017:ga:q1",
+      "legacy_uid": "pp:ce:2017:q56",
+      "exam_uid": "ce:2017:set1:ga:q1",
+      "title": "GATE CE 2017 | Set 1 | GA | Question: 1",
+      "section": "ga",
+      "question_number": 1,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The bacteria in milk are destroyed when it __________ heated to 80 degree Celsius.",
+      "options": [
+        "would be",
+        "will be",
+        "is",
+        "was"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ga",
+          "subjectLabel": "General Aptitude",
+          "subtopicSlug": "verbal-aptitude",
+          "subtopicLabel": "Verbal Aptitude"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "verbal-aptitude"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Verbal Aptitude - Conditional Clauses & Tense Agreement (Zero Conditional)",
+        "markdown": "### 1. Grammatical Framework (Zero Conditional)\nThe sentence describes a permanent scientific fact regarding the thermal pasteurization of milk:\n$$\\text{\"The bacteria in milk are destroyed when it } \\underline{\\hspace{2.5cm}} \\text{ heated to 80 degree Celsius.\"}$$\n\nWhen expressing scientific laws, general truths, and regular cause-and-effect phenomena, standard English uses the **Zero Conditional**:\n$$\\text{Main Clause [Simple Present]} + \\text{\\textbf{when / if}} + \\text{Subordinate Clause [Simple Present]}$$\n\n---\n\n### 2. Tense and Passive Voice Alignment\n* The main clause is in the simple present passive voice: *\"The bacteria in milk **are destroyed**\"*.\n* The subordinate time clause introduced by *when* must also be in the **simple present passive voice**:\n  $$\\text{Subject ('it') } + \\textbf{is} + \\text{ Past Participle ('heated')}$$\n* Combining: *\"...when it **is** heated to 80 degree Celsius.\"*\n\n---\n\n### 3. Option Evaluation\n* **Option A (would be)**: Second conditional subjunctive mood; inappropriate for universal scientific facts.\n* **Option B (will be)**: English temporal clauses introduced by *when* or *if* do not take future modal auxiliaries (*will*).\n* **Option C (is)**: **Correct**; simple present tense maintaining grammatical concordance.\n* **Option D (was)**: Past tense; violates agreement with the present-tense main clause (*are destroyed*).\n\nTherefore, the correct answer is **Option C (is)**.",
+        "images": []
+      }
+    },
+    "ce:2017:ga:q2": {
+      "question_uid": "ce:2017:ga:q2",
+      "legacy_uid": "pp:ce:2017:q57",
+      "exam_uid": "ce:2017:set1:ga:q2",
+      "title": "GATE CE 2017 | Set 1 | GA | Question: 2",
+      "section": "ga",
+      "question_number": 2,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "_______with someone else's email account is now a very serious offence.",
+      "options": [
+        "Involving",
+        "Assisting",
+        "Tampering",
+        "Incubating"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ga",
+          "subjectLabel": "General Aptitude",
+          "subtopicSlug": "verbal-aptitude",
+          "subtopicLabel": "Verbal Aptitude"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "verbal-aptitude"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Verbal Aptitude - Vocabulary & Phrasal Prepositional Collocations",
+        "markdown": "### 1. Syntactic Context and Meaning\nThe sentence to be completed is:\n$$\\underline{\\hspace{2.5cm}} \\text{ with someone else's email account is now a very serious offence. }$$\n\nThe sentence requires a gerund functioning as the subject of the sentence, followed specifically by the preposition **with**.\nThe context deals with unauthorized, illicit interference with a digital account (cybercrime).\n\n---\n\n### 2. Lexical and Collocational Analysis\n* **Tampering** (Option C):\n  - Phrasal verb: **tamper with** means to interfere with, meddle with, or alter something improperly or without authorization (e.g., *tampering with evidence*, *tampering with an account*).\n  - In law and information security, accessing or altering someone's electronic communications without authorization is defined as *tampering*. This fits both the preposition *with* and the legal context perfectly.\n\n* **Involving** (Option A):\n  - Requires a direct object or reflexive pronoun + *in* (*involving oneself in*). One does not \"involve with an account\".\n\n* **Assisting** (Option B):\n  - Collocates as *assisting someone with a task*, which carries a cooperative and benign connotation, completely incompatible with committing a \"very serious offence\".\n\n* **Incubating** (Option D):\n  - Biological term for maintaining eggs or cell cultures under controlled thermal conditions. Entirely irrelevant.\n\n---\n\n### 3. Conclusion\nThe only word that collocates with *with* and accurately conveys unauthorized interference is **Tampering**.\n\nTherefore, the correct answer is **Option C (Tampering)**.",
+        "images": []
+      }
+    },
+    "ce:2017:ga:q3": {
+      "question_uid": "ce:2017:ga:q3",
+      "legacy_uid": "pp:ce:2017:q58",
+      "exam_uid": "ce:2017:set1:ga:q3",
+      "title": "GATE CE 2017 | Set 1 | GA | Question: 3",
+      "section": "ga",
+      "question_number": 3,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Consider the following sentences:\n<br>\nAll benches are beds. No bed is a bulb. Some bulbs are lamps.\n<br>\nWhich of the following can be inferred?\n<br><br>\ni.  Some beds are lamps.\nIi. Some lamps are beds.",
+      "options": [
+        "Only i",
+        "Only ii",
+        "Both i and ii",
+        "Neither i nor ii"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ga",
+          "subjectLabel": "General Aptitude",
+          "subtopicSlug": "verbal-aptitude",
+          "subtopicLabel": "Verbal Aptitude"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "verbal-aptitude"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Analytical Aptitude - Categorical Syllogisms & Venn Logic",
+        "markdown": "### 1. Formalization of Given Premises\nWe are given three categorical premises:\n1. **Premise 1**: *\"All benches are beds.\"*\n   - Universal Affirmative ($A$-type): $\\text{Benches} \\subseteq \\text{Beds}$.\n2. **Premise 2**: *\"No bed is a bulb.\"*\n   - Universal Negative ($E$-type): $\\text{Beds} \\cap \\text{Bulbs} = \\emptyset$.\n3. **Premise 3**: *\"Some bulbs are lamps.\"*\n   - Particular Affirmative ($I$-type): $\\text{Bulbs} \\cap \\text{Lamps} \\neq \\emptyset$.\n\n---\n\n### 2. Evaluation of Candidate Inferences\nWe test whether the following statements must follow with absolute necessity:\n* **Inference i**: *\"Some beds are lamps.\"* ($\\text{Beds} \\cap \\text{Lamps} \\neq \\emptyset$)\n* **Inference ii**: *\"Some lamps are beds.\"* ($\\text{Lamps} \\cap \\text{Beds} \\neq \\emptyset$)\n\n#### Countermodel Construction:\n* From Premise 2, $\\text{Beds}$ and $\\text{Bulbs}$ are completely disjoint sets.\n* From Premise 3, there is an overlap between $\\text{Bulbs}$ and $\\text{Lamps}$.\n* However, the set of $\\text{Lamps}$ can lie entirely outside the set of $\\text{Beds}$:\n  $$\\text{Lamps} \\subseteq \\text{Bulbs} \\implies \\text{Lamps} \\cap \\text{Beds} = \\emptyset$$\n* Under this valid model, no bed is a lamp, and no lamp is a bed.\n* Because an intersection between $\\text{Beds}$ and $\\text{Lamps}$ is not forced by the premises, neither statement can be deduced with logical certainty.\n\n---\n\n### 3. Conclusion\nNeither statement i nor statement ii can be inferred.\n\nTherefore, the correct answer is **Option D (Neither i nor ii)**.",
+        "images": []
+      }
+    },
+    "ce:2017:ga:q4": {
+      "question_uid": "ce:2017:ga:q4",
+      "legacy_uid": "pp:ce:2017:q59",
+      "exam_uid": "ce:2017:set1:ga:q4",
+      "title": "GATE CE 2017 | Set 1 | GA | Question: 4",
+      "section": "ga",
+      "question_number": 4,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "If the radius of a right circular cone is increased by 50%, its volume increases by",
+      "options": [
+        "0.75",
+        "1",
+        "1.25",
+        "2.375"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ga",
+          "subjectLabel": "General Aptitude",
+          "subtopicSlug": "quantitative-aptitude",
+          "subtopicLabel": "Quantitative Aptitude"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "quantitative-aptitude"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Quantitative Aptitude - Mensuration & Geometric Scaling (Cone Volume)",
+        "markdown": "### 1. Cone Volume Formula\nThe volume $V$ of a right circular cone with base radius $r$ and vertical height $h$ is:\n$$V = \\frac{1}{3}\\pi r^2 h$$\n\n---\n\n### 2. Scaling the Radius\nThe radius $r$ is increased by $50\\%$ while the height $h$ remains constant:\n$$r' = r + 0.50r = 1.5r = \\frac{3}{2}r$$\n\nThe new volume $V'$ of the cone is:\n$$V' = \\frac{1}{3}\\pi (r')^2 h = \\frac{1}{3}\\pi \\left(\\frac{3}{2}r\\right)^2 h$$\n$$V' = \\frac{9}{4} \\left( \\frac{1}{3}\\pi r^2 h \\right) = 2.25 V$$\n\n---\n\n### 3. Fractional Increase in Volume\nThe fractional increase in volume is:\n$$\\text{Fractional Increase} = \\frac{V' - V}{V} = \\frac{2.25V - V}{V} = 1.25$$\n\nExpressing as a percentage:\n$$\\text{Percentage Increase} = 1.25 \\times 100\\% = 125\\%$$\n\n---\n\n### 4. Option Evaluation\n* **Option A ($0.75$)**: Incorrect subtraction.\n* **Option B ($1$)**: Assumes linear scaling of volume.\n* **Option C ($1.25$)**: **Correct**; volume scales by $(1.5)^2 - 1 = 2.25 - 1 = 1.25$.\n* **Option D ($2.375$)**: Evaluates $(1.5)^3 - 1$, which applies to spheres/similar 3D solids, not a cone with constant height.\n\nTherefore, the correct answer is **Option C (1.25)**.",
+        "images": []
+      }
+    },
+    "ce:2017:ga:q5": {
+      "question_uid": "ce:2017:ga:q5",
+      "legacy_uid": "pp:ce:2017:q60",
+      "exam_uid": "ce:2017:set1:ga:q5",
+      "title": "GATE CE 2017 | Set 1 | GA | Question: 5",
+      "section": "ga",
+      "question_number": 5,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The following sequence of numbers is arranged in increasing order: 1, x, x, x, y, y, 9, 16, 18. Given that the mean and median are equal, and are also equal to twice the mode, the value of y is",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ga",
+          "subjectLabel": "General Aptitude",
+          "subtopicSlug": "quantitative-aptitude",
+          "subtopicLabel": "Quantitative Aptitude"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "quantitative-aptitude"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Quantitative Aptitude - Statistics (Mean, Median & Mode of Ordered Data)",
+        "markdown": "### 1. Ordered Data Sequence\nWe are given $N = 9$ numbers arranged in increasing (non-decreasing) order:\n$$1, \\, x, \\, x, \\, x, \\, y, \\, y, \\, 9, \\, 16, \\, 18$$\n\nSince the array is ordered:\n$$1 \\le x \\le y \\le 9 \\le 16 \\le 18$$\n\n---\n\n### 2. Formulating Statistical Measures\n1. **Mode**:\n   The number $x$ appears three times, while $y$ appears twice, and $1, 9, 16, 18$ appear once each.\n   Thus, the mode is uniquely:\n   $$\\text{Mode} = x$$\n\n2. **Median**:\n   For $N = 9$ ordered terms, the median is the 5th term (position $\\frac{9+1}{2} = 5$):\n   $$\\text{Median} = y$$\n\n3. **Mean**:\n   Sum of all 9 numbers:\n   $$\\text{Sum} = 1 + 3x + 2y + 9 + 16 + 18 = 44 + 3x + 2y$$\n   $$\\text{Mean} = \\frac{44 + 3x + 2y}{9}$$\n\n---\n\n### 3. Applying the Given Equalities\nWe are given:\n$$\\text{Mean} = \\text{Median} = 2 \\times \\text{Mode}$$\n\nFrom $\\text{Median} = 2 \\times \\text{Mode}$:\n$$y = 2x$$\n\nSubstitute $y = 2x$ into the mean expression:\n$$\\text{Mean} = \\frac{44 + 3x + 2(2x)}{9} = \\frac{44 + 7x}{9}$$\n\nSetting $\\text{Mean} = \\text{Median} = 2x$:\n$$\\frac{44 + 7x}{9} = 2x$$\n$$44 + 7x = 18x$$\n$$11x = 44 \\implies x = 4$$\n\n---\n\n### 4. Calculating $y$ and Verification\n$$y = 2x = 2(4) = 8$$\n\nVerification:\n* Ordered sequence: $1, 4, 4, 4, 8, 8, 9, 16, 18$ ($1 \\le 4 \\le 8 \\le 9 \\le 16 \\le 18$ holds).\n* $\\text{Mode} = 4$.\n* $\\text{Median} = 8 = 2 \\times 4$.\n* $\\text{Sum} = 1 + 12 + 16 + 9 + 16 + 18 = 72$.\n* $\\text{Mean} = 72 / 9 = 8 = \\text{Median} = 2 \\times \\text{Mode}$.\n\nTherefore, the correct answer is **Option D (8)**.",
+        "images": []
+      }
+    },
+    "ce:2017:ga:q6": {
+      "question_uid": "ce:2017:ga:q6",
+      "legacy_uid": "pp:ce:2017:q61",
+      "exam_uid": "ce:2017:set1:ga:q6",
+      "title": "GATE CE 2017 | Set 1 | GA | Question: 6",
+      "section": "ga",
+      "question_number": 6,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The old concert hall was demolished because of fears that the foundation would be affected by the construction of the new metro line in the area. Modern technology for underground metro construction tried to mitigate the impact of pressurized air pockets created by the excavation of large amounts of soil. But even with these safeguards, it was feared the soil below the concert hall would not be stable.\n<br>\nFrom this, one can infer that",
+      "options": [
+        "the foundations of old buildings create pressurized air pockets underground, which are difficult to handle during metro construction.",
+        "metro construction has to be done carefully considering its impact on the foundations of existing buildings.",
+        "old buildings in an area from an impossible hurdle to metro construction in that area.",
+        "pressurized air can be used to excavate large amounts of soil from underground areas."
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ga",
+          "subjectLabel": "General Aptitude",
+          "subtopicSlug": "verbal-aptitude",
+          "subtopicLabel": "Verbal Aptitude"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "verbal-aptitude"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Verbal Aptitude - Reading Comprehension & Critical Inference",
+        "markdown": "### 1. Text Deconstruction and Premises\nThe passage presents the following chain of factual assertions:\n1. The old concert hall was demolished due to concerns that its foundation would be damaged by nearby metro line construction.\n2. Metro excavation displaces large amounts of soil, generating pressurized air pockets underground.\n3. Modern construction technologies were implemented to mitigate these soil/air disturbances.\n4. Even with advanced technical safeguards, geotechnical fears of foundation instability remained significant enough to warrant demolishing the hall.\n\n---\n\n### 2. Systematic Option Evaluation\n\n* **Option A**: *\"the foundations of old buildings create pressurized air pockets underground...\"*\n  - False; the text states that *excavation of large amounts of soil* creates the pressurized air pockets, not the foundations of old buildings.\n\n* **Option B**: *\"metro construction has to be done carefully considering its impact on the foundations of existing buildings.\"*\n  - **Correct**; this directly captures the primary logical deduction of the passage. The entire discussion highlights the serious geotechnical hazards of metro construction on neighboring structures, proving that careful structural and geotechnical assessment is essential.\n\n* **Option C**: *\"old buildings in an area form an impossible hurdle to metro construction in that area.\"*\n  - Overstated and false; old buildings are not an \"impossible hurdle\" (the concert hall was demolished so that metro construction could proceed).\n\n* **Option D**: *\"pressurized air can be used to excavate large amounts of soil from underground areas.\"*\n  - Confuses cause and effect; pressurized air pockets are an unwanted physical consequence of soil excavation, not a tool used to excavate.\n\n---\n\n### 3. Conclusion\nThe only valid and supported inference is Option B.\n\nTherefore, the correct answer is **Option B (metro construction has to be done carefully considering its impact on the foundations of existing buildings.)**.",
+        "images": []
+      }
+    },
+    "ce:2017:ga:q7": {
+      "question_uid": "ce:2017:ga:q7",
+      "legacy_uid": "pp:ce:2017:q62",
+      "exam_uid": "ce:2017:set1:ga:q7",
+      "title": "GATE CE 2017 | Set 1 | GA | Question: 7",
+      "section": "ga",
+      "question_number": 7,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Students applying for hostel rooms are allotted rooms in order of seniority. Students already staying in a room will move if they get a room in their preferred list. Preferences of lower ranked applicants are ignored during allocation.\n<br>\nGiven the data below, which room will Ajit stay in ?<br>$$\\begin{array}{|l|l|l|l|}\\hline \\textbf{Names} & \\textbf{Student seniority} & \\textbf{Current room} & \\textbf{Room preference list} \\\\\\hline \\text{Amar} & \\text{1}& \\text{P} & \\text{R,S,Q}\\\\\\hline \\text{Akbar} & \\text{2}& \\text{None} & \\text{R,S}\\\\\\hline \\text{Anthony} & \\text{3}& \\text{Q} & \\text{P}\\\\\\hline \\text{Ajit} & \\text{4}& \\text{S} & \\text{Q,P,R}\\\\\\hline \\end{array}$$\n",
+      "options": [
+        "P",
+        "Q",
+        "R",
+        "S"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ga",
+          "subjectLabel": "General Aptitude",
+          "subtopicSlug": "quantitative-aptitude",
+          "subtopicLabel": "Quantitative Aptitude"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "quantitative-aptitude"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Analytical Aptitude - Constrained Allocation & Priority Queues",
+        "markdown": "### 1. Problem Rules and Priority Hierarchy\nHostel rooms are allocated according to strict rules:\n1. **Seniority Order**: Students are evaluated strictly in order of rank: $\\text{Amar (1)} \\to \\text{Akbar (2)} \\to \\text{Anthony (3)} \\to \\text{Ajit (4)}$.\n2. **Movement Condition**: A student moves if and only if they can obtain a room on their preferred list.\n3. **Priority Override**: Preferences of lower-ranked applicants are ignored during allocation of higher-ranked applicants.\n\nInitial status:\n* Current assignments: Amar $\\to$ P, Akbar $\\to$ None, Anthony $\\to$ Q, Ajit $\\to$ S.\n* Vacant rooms initially: Room **R** is unoccupied.\n\n---\n\n### 2. Step-by-Step Seniority Execution\n\n* **Step 1: Amar (Seniority 1)**\n  - Current room: P\n  - Preference list: R, S, Q (1st choice: R)\n  - Room R is vacant, so Amar is allotted Room **R** and vacates Room **P**.\n  - Current state: Amar in R; P is vacant; Akbar has none; Anthony in Q; Ajit in S.\n\n* **Step 2: Akbar (Seniority 2)**\n  - Current room: None\n  - Preference list: R, S (1st choice: R, 2nd choice: S)\n  - Room R is occupied by senior student Amar (Seniority 1), so R is unavailable.\n  - Akbar's next preference is Room S. Room S is currently occupied by Ajit (Seniority 4).\n  - Because Akbar has higher seniority than Ajit ($2 > 4$), Akbar is allotted Room **S**, displacing Ajit.\n  - Current state: Amar in R; Akbar in S; P is vacant; Anthony in Q; Ajit is unassigned.\n\n* **Step 3: Anthony (Seniority 3)**\n  - Current room: Q\n  - Preference list: P (1st choice: P)\n  - Room P is vacant (vacated by Amar). Anthony is allotted Room **P** and vacates Room **Q**.\n  - Current state: Amar in R; Akbar in S; Anthony in P; Q is vacant; Ajit is unassigned.\n\n* **Step 4: Ajit (Seniority 4)**\n  - Current room: Displaced / unassigned\n  - Preference list: Q, P, R (1st choice: Q)\n  - Room Q is vacant (vacated by Anthony). Ajit is allotted Room **Q**.\n\n---\n\n### 3. Conclusion\nAjit will stay in Room **Q**.\n\nTherefore, the correct answer is **Option B (Q)**.",
+        "images": []
+      }
+    },
+    "ce:2017:ga:q8": {
+      "question_uid": "ce:2017:ga:q8",
+      "legacy_uid": "pp:ce:2017:q63",
+      "exam_uid": "ce:2017:set1:ga:q8",
+      "title": "GATE CE 2017 | Set 1 | GA | Question: 8",
+      "section": "ga",
+      "question_number": 8,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The last digit of $(2171)^{7}+(2172)^{9}+(2173)^{11}+(2174)^{13}$ is ",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ga",
+          "subjectLabel": "General Aptitude",
+          "subtopicSlug": "quantitative-aptitude",
+          "subtopicLabel": "Quantitative Aptitude"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "quantitative-aptitude"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Quantitative Aptitude - Modular Arithmetic & Unit Digit Cyclicity",
+        "markdown": "### 1. Principles of Unit Digit Cyclicity\nThe last digit (units digit) of an integer raised to a power depends exclusively on the last digit of the base modulo $10$:\n$$\\text{Last digit of } N^k \\equiv (N \\bmod 10)^k \\pmod{10}$$\n\nWe evaluate the four terms individually:\n$$E = (2171)^7 + (2172)^9 + (2173)^{11} + (2174)^{13}$$\n\n---\n\n### 2. Term-by-Term Computation\n\n1. **First Term**: $(2171)^7$\n   - Base ends in $1$. Any positive integer power of $1$ ends in $1$:\n     $$1^7 \\equiv 1 \\pmod{10}$$\n\n2. **Second Term**: $(2172)^9$\n   - Base ends in $2$. The cyclicity of powers of $2$ modulo $10$ is $4$:\n     $$2^1 = 2, \\quad 2^2 = 4, \\quad 2^3 = 8, \\quad 2^4 \\equiv 6 \\pmod{10}$$\n   - Dividing the exponent by $4$: $9 = 4 \\times 2 + 1 \\implies 9 \\equiv 1 \\pmod 4$.\n     $$2^9 \\equiv 2^1 \\equiv 2 \\pmod{10}$$\n\n3. **Third Term**: $(2173)^{11}$\n   - Base ends in $3$. The cyclicity of powers of $3$ modulo $10$ is $4$:\n     $$3^1 = 3, \\quad 3^2 = 9, \\quad 3^3 = 27 \\equiv 7, \\quad 3^4 = 81 \\equiv 1 \\pmod{10}$$\n   - Dividing the exponent by $4$: $11 = 4 \\times 2 + 3 \\implies 11 \\equiv 3 \\pmod 4$.\n     $$3^{11} \\equiv 3^3 \\equiv 7 \\pmod{10}$$\n\n4. **Fourth Term**: $(2174)^{13}$\n   - Base ends in $4$. The cyclicity of powers of $4$ modulo $10$ is $2$:\n     $$4^{\\text{odd}} \\equiv 4, \\quad 4^{\\text{even}} \\equiv 6 \\pmod{10}$$\n   - Since the exponent $13$ is odd:\n     $$4^{13} \\equiv 4 \\pmod{10}$$\n\n---\n\n### 3. Summing the Unit Digits\n$$\\text{Total Last Digit} \\equiv 1 + 2 + 7 + 4 \\pmod{10}$$\n$$1 + 2 + 7 + 4 = 14 \\equiv 4 \\pmod{10}$$\n\n---\n\n### 4. Option Evaluation\n* **Option A ($2$)**: Incorrect sum.\n* **Option B ($4$)**: **Correct**; $14 \\bmod 10 = 4$.\n* **Option C ($6$)**: Calculation error.\n* **Option D ($8$)**: Incorrect.\n\nTherefore, the correct answer is **Option B (4)**.",
+        "images": []
+      }
+    },
+    "ce:2017:ga:q9": {
+      "question_uid": "ce:2017:ga:q9",
+      "legacy_uid": "pp:ce:2017:q64",
+      "exam_uid": "ce:2017:set1:ga:q9",
+      "title": "GATE CE 2017 | Set 1 | GA | Question: 9",
+      "section": "ga",
+      "question_number": 9,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Two machines M1 and M2  are able to execute any of four jobs P, Q, R and S. The machines can perform one job on one object at a time. Jobs P, Q, R and S take 30 minutes, 20 minutes, 60 minutes and 15 minutes each respectively. There are 10 objects each requiring exactly 1 job. Job P is to be performed on 2 objects. Job Q on 3 objects, Job R on 1 object and Job S on 4 objects. What is the minimum time needed to complete all the jobs?",
+      "options": [
+        "2 hours",
+        "2.5 hours",
+        "3 hours",
+        "3.5 hours"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ga",
+          "subjectLabel": "General Aptitude",
+          "subtopicSlug": "quantitative-aptitude",
+          "subtopicLabel": "Quantitative Aptitude"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "quantitative-aptitude"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Quantitative Aptitude - Operations Research & Parallel Machine Scheduling (Makespan Minimization)",
+        "markdown": "### 1. Workload Breakdown and Total Processing Time\nWe have two identical parallel machines $M_1$ and $M_2$, and $10$ objects requiring four types of jobs:\n* **Job P**: $30\\text{ minutes}$ each on $2$ objects $\\implies 2 \\times 30 = 60\\text{ minutes}$\n* **Job Q**: $20\\text{ minutes}$ each on $3$ objects $\\implies 3 \\times 20 = 60\\text{ minutes}$\n* **Job R**: $60\\text{ minutes}$ each on $1$ object $\\implies 1 \\times 60 = 60\\text{ minutes}$\n* **Job S**: $15\\text{ minutes}$ each on $4$ objects $\\implies 4 \\times 15 = 60\\text{ minutes}$\n\nTotal processing workload across all jobs:\n$$T_{\\text{total}} = 60 + 60 + 60 + 60 = 240\\text{ minutes} = 4\\text{ hours}$$\n\n---\n\n### 2. Theoretical Lower Bound on Makespan\nWith two identical machines working concurrently, the minimum completion time (makespan) cannot be less than half of the total workload:\n$$\\text{Makespan} \\ge \\frac{T_{\\text{total}}}{2} = \\frac{240\\text{ minutes}}{2} = 120\\text{ minutes} = 2\\text{ hours}$$\nFurthermore, no individual job exceeds $60\\text{ minutes}$, so the largest single job duration ($60\\text{ min}$) does not exceed $120\\text{ minutes}$.\n\n---\n\n### 3. Optimal Schedule Construction\nWe can achieve this optimal lower bound of $120\\text{ minutes}$ with zero machine idle time by balancing the jobs as follows:\n\n* **Machine $M_1$**:\n  - $1 \\times \\text{Job R} = 60\\text{ minutes}$\n  - $2 \\times \\text{Job P} = 2 \\times 30 = 60\\text{ minutes}$\n  $$\\text{Total time on } M_1 = 60 + 60 = 120\\text{ minutes} = 2\\text{ hours}$$\n\n* **Machine $M_2$**:\n  - $3 \\times \\text{Job Q} = 3 \\times 20 = 60\\text{ minutes}$\n  - $4 \\times \\text{Job S} = 4 \\times 15 = 60\\text{ minutes}$\n  $$\\text{Total time on } M_2 = 60 + 60 = 120\\text{ minutes} = 2\\text{ hours}$$\n\nSince both machines finish simultaneously at $120\\text{ minutes}$, the minimum time needed is exactly **$2\\text{ hours}$**.\n\n---\n\n### 4. Option Evaluation\n* **Option A ($2\\text{ hours}$)**: **Correct**; achieves optimal parallel load balance.\n* **Option B ($2.5\\text{ hours}$)**: Suboptimal scheduling with idle time.\n* **Option C ($3\\text{ hours}$)**: Sequential execution error.\n* **Option D ($3.5\\text{ hours}$)**: Incorrect.\n\nTherefore, the correct answer is **Option A (2 hours)**.",
+        "images": []
+      }
+    },
+    "ce:2017:ga:q10": {
+      "question_uid": "ce:2017:ga:q10",
+      "legacy_uid": "pp:ce:2017:q65",
+      "exam_uid": "ce:2017:set1:ga:q10",
+      "title": "GATE CE 2017 | Set 1 | GA | Question: 10",
+      "section": "ga",
+      "question_number": 10,
+      "solution_link": null,
+      "year": "gatece-2017-set1",
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The bar graph below shows the output of five carpenters over one month, each of whom made different items of furniture: chairs, tables, and beds. <br><img src=\"/question-images/ce/2017/ce-2017-4689341fa2.webp\" /><br>Consider the following statements.\n<br><br>\ni. The number of beds made by carpenter C2 is exactly the same as the number of tables made by carpenter C3.<br>\nii. The total number of chairs made by all carpenters is less than the total number of tables.<br><br>\nWhich one of the following is true?",
+      "options": [
+        "Only i",
+        "Only ii",
+        "Both i and ii",
+        "Neither i nor ii"
+      ],
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "official_key"
+      },
+      "track": "ce",
+      "yearSetKey": "ce-2017-s1",
+      "yearSetIdentity": "ce:2017:set-1",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "ga",
+          "subjectLabel": "General Aptitude",
+          "subtopicSlug": "quantitative-aptitude",
+          "subtopicLabel": "Quantitative Aptitude"
+        },
+        "secondary": [],
+        "conceptTags": [
+          "quantitative-aptitude"
+        ]
+      },
+      "detailed_solution": {
+        "concept": "Quantitative Aptitude - Data Interpretation (Comparative Bar Graph Analysis)",
+        "markdown": "### 1. Graphical Data Extraction\nThe bar graph plots the monthly furniture output (Chairs, Tables, Beds) across five carpenters $C_1, C_2, C_3, C_4, C_5$.\n\nFrom the heights of the respective category bars:\n1. **Carpenter $C_2$ Beds vs Carpenter $C_3$ Tables**:\n   - The bar representing Beds produced by carpenter $C_2$ reaches the exact same horizontal gridline height as the bar representing Tables produced by carpenter $C_3$.\n   - Both values are equal.\n\n2. **Total Chairs vs Total Tables across All Five Carpenters**:\n   - Summing the chair bars across all carpenters $\\sum \\text{Chairs} = \\text{Chairs}(C_1) + \\dots + \\text{Chairs}(C_5)$.\n   - Summing the table bars across all carpenters $\\sum \\text{Tables} = \\text{Tables}(C_1) + \\dots + \\text{Tables}(C_5)$.\n   - The cumulative total number of chairs is strictly less than the cumulative total number of tables ($\\sum \\text{Chairs} < \\sum \\text{Tables}$).\n\n---\n\n### 2. Evaluating Statements\n* **Statement i**: *\"The number of beds made by carpenter C2 is exactly the same as the number of tables made by carpenter C3.\"*\n  - **TRUE**; confirmed directly by identical bar heights.\n* **Statement ii**: *\"The total number of chairs made by all carpenters is less than the total number of tables.\"*\n  - **TRUE**; confirmed by aggregating the respective series totals.\n\n---\n\n### 3. Conclusion\nBecause both statement i and statement ii are logically and numerically true, **Both i and ii** is the correct option.\n\nTherefore, the correct answer is **Option C (Both i and ii)**.",
+        "images": [
+          "/question-images/ce/2017/ce-2017-4689341fa2.webp"
+        ]
+      }
+    }
+  }
+}

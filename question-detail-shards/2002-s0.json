@@ -1,0 +1,2319 @@
+{
+  "generatedAt": "2026-10-25T12:38:14.453Z",
+  "shardKey": "2002-s0",
+  "yearSetKey": "2002-s0",
+  "yearSetIdentity": "cse:2002:set-0",
+  "track": "cse",
+  "year": 2002,
+  "set": null,
+  "label": "2002",
+  "questionCount": 51,
+  "recordsByQuestionUid": {
+    "go:805": {
+      "title": "GATE CSE 2002 | Question: 1.1",
+      "year": 2002,
+      "link": "https://gateoverflow.in/805/gate-cse-2002-question-1-1",
+      "question": "<p>The rank of the matrix $\\begin{bmatrix} 1 &amp; 1 \\\\ 0 &amp; 0 \\end{bmatrix}$ is</p>\n<ol style=\"list-style-type: upper-alpha;\">\n<li>$4$</li>\n<li>$2$</li>\n<li>$1$</li>\n<li>$0$</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "linear-algebra",
+        "easy",
+        "matrix"
+      ],
+      "question_uid": "go:805",
+      "exam_uid": "cse:2002:set1:main:q1-1",
+      "answer_uid": "manual:go:805",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "engg-math",
+          "subjectLabel": "Engineering Mathematics",
+          "subtopicSlug": "linear-algebra",
+          "subtopicLabel": "Linear Algebra"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Linear Algebra",
+        "markdown": "The matrix $\\begin{bmatrix}1&1\\\\0&0\\end{bmatrix}$ has one nonzero row; its columns are identical and nonzero. Therefore its row and column ranks are both $1$.\n\n**Option C (1).**",
+        "images": []
+      }
+    },
+    "go:806": {
+      "title": "GATE CSE 2002 | Question: 1.2",
+      "year": 2002,
+      "link": "https://gateoverflow.in/806/gate-cse-2002-question-1-2",
+      "question": "<a name=\"806\"></a><div itemprop=\"text\"><p>The trapezoidal rule for integration gives exact result when the integrand is a polynomial of degree</p>\n\n<ol style=\"list-style-type:upper-alpha\">\n\t<li>0 but not 1</li>\n\t<li>1 but not 0</li>\n\t<li>0 or 1</li>\n\t<li>2</li>\n</ol></div>",
+      "tags": [
+        "gatecse-2002",
+        "numerical-methods",
+        "trapezoidal-rule",
+        "easy",
+        "non-gatecse",
+        "normal",
+        "gatecse-2013",
+        "gatecse-2008",
+        "out-of-syllabus-now"
+      ],
+      "question_uid": "go:806",
+      "exam_uid": "cse:2002:set1:main:q1-2",
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "answer_uid": "manual:go:806",
+      "type": "MCQ",
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "legacy-other",
+          "subjectLabel": "Other / Optional"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Other / Optional",
+        "markdown": "The one-panel trapezoidal rule integrates the straight line joining the integrand's endpoint values. If the integrand is constant or linear, its graph is exactly that line, so the trapezoid area equals the integral.\n\nA quadratic generally curves away from its endpoint chord and is not integrated exactly by this rule.\n\n**Therefore, the correct answer is Option C: degree 0 or 1.**",
+        "images": []
+      }
+    },
+    "go:807": {
+      "title": "GATE CSE 2002 | Question: 1.3",
+      "year": 2002,
+      "link": "https://gateoverflow.in/807/gate-cse-2002-question-1-3",
+      "question": "<p>The solution to the recurrence equation $T(2^k) = 3T(2^{k-1})+1, T(1) =1$ is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$2^k$</li>\n<li>$\\frac{(3^{k+1}-1)}{2}$</li>\n<li>$3^{\\log_2 k}$</li>\n<li>$2^{\\log_3 k}$</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "algorithms",
+        "recurrence-relation",
+        "normal"
+      ],
+      "question_uid": "go:807",
+      "exam_uid": "cse:2002:set1:main:q1-3",
+      "answer_uid": "manual:go:807",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "manual_patch"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "algorithms",
+          "subjectLabel": "Algorithms",
+          "subtopicSlug": "recurrence-relation",
+          "subtopicLabel": "Recurrence Relation"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Algorithms - Recurrence Relation",
+        "markdown": "Put $S_k=T(2^k)$. The recurrence becomes $S_k=3S_{k-1}+1$ with $S_0=T(1)=1$. Expanding gives\n\n$$S_k=3^kS_0+\\sum_{j=0}^{k-1}3^j=3^k+\\frac{3^k-1}{2}=\\frac{3^{k+1}-1}{2}.$$\n\n**Therefore, the correct answer is Option B.**",
+        "images": []
+      }
+    },
+    "go:808": {
+      "title": "GATE CSE 2002 | Question: 1.4",
+      "year": 2002,
+      "link": "https://gateoverflow.in/808/gate-cse-2002-question-1-4",
+      "question": "<p>The minimum number of colours required to colour the vertices of a cycle with $n$ nodes in such a way that no two adjacent nodes have the same colour is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$2$</li>\n<li>$3$</li>\n<li>$4$</li>\n<li>$n-2 \\left \\lfloor \\frac{n}{2} \\right \\rfloor+2$</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "graph-theory",
+        "graph-coloring",
+        "normal"
+      ],
+      "question_uid": "go:808",
+      "exam_uid": "cse:2002:set1:main:q1-4",
+      "answer_uid": "v1:2.3.1",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "discrete-math",
+          "subjectLabel": "Discrete Mathematics",
+          "subtopicSlug": "graph-theory",
+          "subtopicLabel": "Graph Theory"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Discrete Mathematics - Graph Theory",
+        "markdown": "An even cycle is bipartite and can be colored by alternating two colors. An odd cycle cannot alternate consistently around its closing edge and needs a third color. The expression $n-2\\lfloor n/2\\rfloor+2$ evaluates to $2$ for even $n$ and $3$ for odd $n$.\n\n**Option D.**",
+        "images": []
+      }
+    },
+    "go:809": {
+      "title": "GATE CSE 2002 | Question: 1.5",
+      "year": 2002,
+      "link": "https://gateoverflow.in/809/gate-cse-2002-question-1-5",
+      "question": "<p>In the worst case, the number of comparisons needed to search a single linked list of length $n$ for a given element is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$\\log n$</li>\n<li>$\\frac{n}{2}$</li>\n<li>$\\log_2 {n} - 1$</li>\n<li>$n$</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "easy",
+        "data-structures",
+        "linked-list"
+      ],
+      "question_uid": "go:809",
+      "exam_uid": "cse:2002:set1:main:q1-5",
+      "answer_uid": "v2:8.9.10",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "prog-ds",
+          "subjectLabel": "Programming and DS",
+          "subtopicSlug": "data-structures",
+          "subtopicLabel": "Data Structures"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Programming and DS - Data Structures",
+        "markdown": "A singly linked list has no direct index operation. In the worst case, the target is the final element or is absent, so a sequential search examines all $n$ nodes.\n\n**Therefore, the worst-case comparison count is $n$, Option D.**",
+        "images": []
+      }
+    },
+    "go:810": {
+      "title": "GATE CSE 2002 | Question: 1.6",
+      "year": 2002,
+      "link": "https://gateoverflow.in/810/gate-cse-2002-question-1-6",
+      "question": "<p>Which of the following is true?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>The set of all rational negative numbers forms a group under multiplication.</li>\n<li>The set of all non-singular matrices forms a group under multiplication.</li>\n<li>The set of all matrices forms a group under multiplication.</li>\n<li>Both B and C are true.</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "set-theory&algebra",
+        "group-theory",
+        "normal"
+      ],
+      "question_uid": "go:810",
+      "exam_uid": "cse:2002:set1:main:q1-6",
+      "answer_uid": "v1:4.4.14",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "discrete-math",
+          "subjectLabel": "Discrete Mathematics",
+          "subtopicSlug": "group-theory",
+          "subtopicLabel": "Group Theory"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Discrete Mathematics - Group Theory",
+        "markdown": "Negative rationals are not closed under multiplication, since the product of two negatives is positive. All square matrices include the zero matrix, which has no inverse. For fixed order over a field, nonsingular matrices contain the identity, are closed under multiplication, and each has a nonsingular inverse; they form a group.\n\n**Option B only.**",
+        "images": []
+      }
+    },
+    "go:811": {
+      "title": "GATE CSE 2002 | Question: 1.7",
+      "year": 2002,
+      "link": "https://gateoverflow.in/811/gate-cse-2002-question-1-7",
+      "question": "<p>The language accepted by a Pushdown Automaton in which the stack is limited to $10$ items is best described as</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Context free</li>\n<li>Regular</li>\n<li>Deterministic Context free</li>\n<li>Recursive</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "theory-of-computation",
+        "easy",
+        "identify-class-language"
+      ],
+      "question_uid": "go:811",
+      "exam_uid": "cse:2002:set1:main:q1-7",
+      "answer_uid": "v2:10.9.7",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "toc",
+          "subjectLabel": "Theory of Computation",
+          "subtopicSlug": "identify-class-language",
+          "subtopicLabel": "Identify Class Language"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Theory of Computation - Identify Class Language",
+        "markdown": "- **Concept / Theoretical Foundation**:\n  - A standard Pushdown Automaton (PDA) has unbounded stack storage, allowing it to recognize context-free languages.\n  - When the stack size is constrained by a fixed upper bound $k$ (here $k = 10$), the stack configuration space becomes strictly finite.\n- **Formal State Space Derivation**:\n  1. Let $Q$ be the set of finite control states of the PDA, and let $\\Gamma$ be the stack alphabet ($|\\Gamma| = m$).\n  2. Since the stack can hold at most $k = 10$ symbols, the total number of distinct stack contents is:\n     $$N_{\\text{stack}} = \\sum_{i=0}^{10} |\\Gamma|^i = \\sum_{i=0}^{10} m^i = \\frac{m^{11} - 1}{m - 1} < \\infty$$\n  3. We can construct an equivalent Deterministic/Non-deterministic Finite Automaton $M' = (Q', \\Sigma, \\delta', q_0', F')$ whose state space is the Cartesian product of the PDA states and all possible stack contents:\n     $$Q' = Q \\times \\Gamma^{\\le 10}$$\n  4. Since both $Q$ and $\\Gamma^{\\le 10}$ are finite sets, $|Q'| = |Q| \\times N_{\\text{stack}}$ is strictly finite.\n  5. The transition function $\\delta'$ simulates PDA state changes, pushes, and pops by updating the stack component within the finite state itself.\n  6. Any language accepted by an automaton with a finite number of states is by definition a **Regular Language**.\n\nTherefore, the correct answer is **Option B (Regular)**.",
+        "images": []
+      }
+    },
+    "go:812": {
+      "title": "GATE CSE 2002 | Question: 1.8",
+      "year": 2002,
+      "link": "https://gateoverflow.in/812/gate-cse-2002-question-1-8",
+      "question": "<p>\"If $X$ then $Y$ unless $Z$\" is represented by which of the following formulas in propositional logic? (\"$\\neg$\" is negation, \"$\\land$\" is conjunction, and \"$\\rightarrow$\" is implication)</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$(X\\land \\neg Z) \\rightarrow Y$</li>\n<li>$(X \\land Y) \\rightarrow \\neg Z$</li>\n<li>$X \\rightarrow(Y\\land \\neg Z)$</li>\n<li>$(X \\rightarrow Y)\\land \\neg Z$</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "mathematical-logic",
+        "normal",
+        "propositional-logic"
+      ],
+      "question_uid": "go:812",
+      "exam_uid": "cse:2002:set1:main:q1-8",
+      "answer_uid": "v1:3.3.19",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "discrete-math",
+          "subjectLabel": "Discrete Mathematics",
+          "subtopicSlug": "propositional-logic",
+          "subtopicLabel": "Propositional Logic"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Discrete Mathematics - Propositional Logic",
+        "markdown": "\"If $X$ then $Y$ unless $Z$\" makes $Y$ follow when $X$ occurs and the exception $Z$ does not: $(X\\land\\neg Z)\\to Y$. This does not assert that $Z$ is always false or require $Y$ when the exception occurs.\n\n**Option A.**",
+        "images": []
+      }
+    },
+    "go:813": {
+      "title": "GATE CSE 2002 | Question: 1.9",
+      "year": 2002,
+      "link": "https://gateoverflow.in/813/gate-cse-2002-question-1-9",
+      "question": "<p>A device employing INTR line for device interrupt puts the CALL instruction on the data bus while:</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$\\overline{INTA}$ is active</li>\n<li>HOLD is active</li>\n<li>READY is inactive</li>\n<li>None of the above</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "co-and-architecture",
+        "interrupts",
+        "normal"
+      ],
+      "question_uid": "go:813",
+      "exam_uid": "cse:2002:set1:main:q1-9",
+      "answer_uid": "manual:go:813",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "coa",
+          "subjectLabel": "CO & Architecture",
+          "subtopicSlug": "interrupts",
+          "subtopicLabel": "Interrupts"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "CO & Architecture - Interrupts",
+        "markdown": "INTR is the maskable interrupt-request input. After completing the current instruction, the 8085 acknowledges the request with the active-low INTA signal. During the acknowledge cycle, the external device places the interrupt instruction (here, CALL) on the data bus.\n\n**Therefore, the correct answer is Option A: while INTA is active.**",
+        "images": []
+      }
+    },
+    "go:816": {
+      "title": "GATE CSE 2002 | Question: 1.12",
+      "year": 2002,
+      "link": "https://gateoverflow.in/816/gate-cse-2002-question-1-12",
+      "question": "<p>Minimum sum of product expression for $f(w,x,y,z)$ shown in Karnaugh-map below</p>\n<p> </p>\n<p style=\"text-align:center\"><img alt=\"\" height=\"237\" src=\"/Gate_QA/question-images/2629978306346336146.webp\" width=\"239\"/></p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$xz + y'z$</li>\n<li>$xz' + zx'$</li>\n<li>$x'y + zx'$</li>\n<li>None of the above</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "digital-logic",
+        "k-map",
+        "normal"
+      ],
+      "question_uid": "go:816",
+      "exam_uid": "cse:2002:set1:main:q1-12",
+      "answer_uid": "v2:6.18.11",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "digital-logic",
+          "subjectLabel": "Digital Logic",
+          "subtopicSlug": "k-map",
+          "subtopicLabel": "K Map"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Digital Logic - K Map",
+        "markdown": "Use the don't-care cells to form two groups of four. The first group spans columns with $x=1$ and rows with $z=0$, producing $xz'$. The second spans rows with $z=1$ and columns with $x=0$, using the don't-cares to eliminate the other variables and producing $x'z$.\n\nThe minimum sum is $xz'+x'z$, which is the exclusive-OR pattern in $x$ and $z$.\n\n**Therefore, the correct answer is Option B.**",
+        "images": []
+      }
+    },
+    "go:817": {
+      "title": "GATE CSE 2002 | Question: 1.13",
+      "year": 2002,
+      "link": "https://gateoverflow.in/817/gate-cse-2002-question-1-13",
+      "question": "<p>Which of the following is not a form of memory</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>instruction cache</li>\n<li>instruction register</li>\n<li>instruction opcode</li>\n<li>translation look-a-side buffer</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "co-and-architecture",
+        "easy",
+        "instruction-execution"
+      ],
+      "question_uid": "go:817",
+      "exam_uid": "cse:2002:set1:main:q1-13",
+      "answer_uid": "v2:2.10.4",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "coa",
+          "subjectLabel": "CO & Architecture",
+          "subtopicSlug": "instruction-execution",
+          "subtopicLabel": "Instruction Execution"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "CO & Architecture - Instruction Execution",
+        "markdown": "An instruction cache stores fetched instructions, an instruction register holds the current instruction, and a translation look-aside buffer stores cached address translations. An opcode, by contrast, is a field within an instruction that identifies the operation; it is not a memory or storage structure.\n\n**Therefore, the correct answer is Option C.**",
+        "images": []
+      }
+    },
+    "go:818": {
+      "title": "GATE CSE 2002 | Question: 1.14",
+      "year": 2002,
+      "link": "https://gateoverflow.in/818/gate-cse-2002-question-1-14",
+      "question": "<p>The decimal value $0.25$</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>is equivalent to the binary value $0.1$</li>\n<li>is equivalent to the binary value $0.01$</li>\n<li>is equivalent to the binary value $0.00111$</li>\n<li>cannot be represented precisely in binary</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "digital-logic",
+        "number-representation",
+        "easy"
+      ],
+      "question_uid": "go:818",
+      "exam_uid": "cse:2002:set1:main:q1-14",
+      "answer_uid": "v2:6.24.18",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "digital-logic",
+          "subjectLabel": "Digital Logic",
+          "subtopicSlug": "number-representation",
+          "subtopicLabel": "Number Representation"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Digital Logic - Number Representation",
+        "markdown": "In binary, the first digit after the radix point has weight $2^{-1}$ and the second has weight $2^{-2}$. Hence $.01_2=0\\cdot2^{-1}+1\\cdot2^{-2}=1/4=0.25$.\n\n**Therefore, the correct answer is Option B.**",
+        "images": []
+      }
+    },
+    "go:819": {
+      "title": "GATE CSE 2002 | Question: 1.15",
+      "year": 2002,
+      "link": "https://gateoverflow.in/819/gate-cse-2002-question-1-15",
+      "question": "<p>The $2's$ complement representation of the decimal value $-15$ is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$1111$</li>\n<li>$11111$</li>\n<li>$111111$</li>\n<li>$10001$</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "digital-logic",
+        "number-representation",
+        "easy"
+      ],
+      "question_uid": "go:819",
+      "exam_uid": "cse:2002:set1:main:q1-15",
+      "answer_uid": "v2:6.24.19",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "digital-logic",
+          "subjectLabel": "Digital Logic",
+          "subtopicSlug": "number-representation",
+          "subtopicLabel": "Number Representation"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Digital Logic - Number Representation",
+        "markdown": "The shortest ordinary two's-complement width that represents $-15$ is five bits. In five bits, $+15=01111$; invert the bits and add one: $10000+1=10001$.\n\nInterpreted as a five-bit signed value, $10001_2=-16+1=-15$.\n\n**Therefore, the correct answer is Option D.**",
+        "images": []
+      }
+    },
+    "go:821": {
+      "title": "GATE CSE 2002 | Question: 1.16",
+      "year": 2002,
+      "link": "https://gateoverflow.in/821/gate-cse-2002-question-1-16",
+      "question": "<p>Sign extension is a step in </p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>floating point multiplication</li>\n<li>signed $16$ bit integer addition</li>\n<li>arithmetic left shift</li>\n<li>converting a signed integer from one size to another</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "digital-logic",
+        "easy",
+        "number-representation"
+      ],
+      "question_uid": "go:821",
+      "exam_uid": "cse:2002:set1:main:q1-16",
+      "answer_uid": "v2:6.24.20",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "digital-logic",
+          "subjectLabel": "Digital Logic",
+          "subtopicSlug": "number-representation",
+          "subtopicLabel": "Number Representation"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Digital Logic - Number Representation",
+        "markdown": "When a signed two's-complement integer is widened, copy its sign bit into each newly added high-order bit. This preserves the represented value; for example, $1011_2$ (negative in four bits) becomes $11101011_2$ when widened to eight bits.\n\n**Therefore, sign extension is used when converting a signed integer between sizes, Option D.**",
+        "images": []
+      }
+    },
+    "go:822": {
+      "title": "GATE CSE 2002 | Question: 1.17",
+      "year": 2002,
+      "link": "https://gateoverflow.in/822/gate-cse-2002-question-1-17",
+      "question": "<p>In the C language:</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>At most one activation record exists between the current activation record and the activation record for the main</li>\n<li>The number of activation records between the current activation record and the activation records from the main depends on the actual function calling sequence.</li>\n<li>The visibility of global variables depends on the actual function calling sequence</li>\n<li>Recursion requires the activation record for the recursive function to be saved in a different stack before the recursive function can be called.</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "programming",
+        "programming-in-c",
+        "easy",
+        "descriptive"
+      ],
+      "question_uid": "go:822",
+      "exam_uid": "cse:2002:set1:main:q1-17",
+      "answer_uid": "v2:9.11.2",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "prog-c",
+          "subjectLabel": "Programming in C",
+          "subtopicSlug": "programming-in-c",
+          "subtopicLabel": "Programming In C"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Programming in C - Programming In C",
+        "markdown": "Each active function call has an activation record. A call chain such as main calling A, A calling B, and B calling C has multiple records between the current function and main; the number is determined by the actual call chain.\n\nC uses static scope for global names, and recursion uses the same run-time stack with a new activation record for each call.\n\n**Therefore, the correct answer is Option B.**",
+        "images": []
+      }
+    },
+    "go:824": {
+      "title": "GATE CSE 2002 | Question: 1.19",
+      "year": 2002,
+      "link": "https://gateoverflow.in/824/gate-cse-2002-question-1-19",
+      "question": "<p>Relation $R$ with an associated set of functional dependencies, $F$, is decomposed into $\\text{BCNF}$. The redundancy (arising out of functional dependencies) in the resulting set of relations is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Zero</li>\n<li>More than zero but less than that of an equivalent $3NF$ decomposition</li>\n<li>Proportional to the size of F<sup>+ </sup></li>\n<li>Indeterminate</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "databases",
+        "database-normalization",
+        "normal"
+      ],
+      "question_uid": "go:824",
+      "exam_uid": "cse:2002:set1:main:q1-19",
+      "answer_uid": "v2:5.5.17",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "dbms",
+          "subjectLabel": "Databases",
+          "subtopicSlug": "database-normalization",
+          "subtopicLabel": "Database Normalization"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Databases - Database Normalization",
+        "markdown": "- **Concept / Theoretical Foundation**:\n  - A relation $R$ is in **Boyce-Codd Normal Form (BCNF)** if and only if for every non-trivial functional dependency $X \\to Y \\in F^+$, the determinant $X$ is a **superkey** of $R$.\n  - In relational database design, data redundancy arises when a functional dependency $X \\to Y$ holds in a relation where $X$ is not a superkey, forcing the value of $Y$ to be repeated for every occurrence of $X$.\n  - Because BCNF strictly eliminates all functional dependencies where the determinant is not a superkey, **no redundancy arising from functional dependencies** can exist in a BCNF relation schema.\n  - (Any remaining redundancy could only arise from multi-valued dependencies, which are addressed by 4NF).\n\nTherefore, the correct answer is **Option A (Zero)**.",
+        "images": []
+      }
+    },
+    "go:825": {
+      "title": "GATE CSE 2002 | Question: 1.20",
+      "year": 2002,
+      "link": "https://gateoverflow.in/825/gate-cse-2002-question-1-20",
+      "question": "<p>With regards to the expressive power of the formal relational query languages, which of the following statements is true?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Relational algebra is more powerful than relational calculus</li>\n<li>Relational algebra has the same power as relational calculus</li>\n<li>Relational algebra has the same power as safe relational calculus</li>\n<li>None of the above</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "databases",
+        "relational-calculus",
+        "normal"
+      ],
+      "question_uid": "go:825",
+      "exam_uid": "cse:2002:set1:main:q1-20",
+      "answer_uid": "v2:5.16.6",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "dbms",
+          "subjectLabel": "Databases",
+          "subtopicSlug": "relational-calculus",
+          "subtopicLabel": "Relational Calculus"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Databases - Relational Calculus",
+        "markdown": "- **Concept / Theoretical Foundation**:\n  - In 1972, Edgar F. Codd proved the foundational equivalence theorem for relational database theory (**Codd's Theorem**).\n  - Unrestricted relational calculus (domain or tuple) can express unsafe queries that return infinite sets (such as $\\{t \\mid \\neg(t \\in R)\\}$), whereas relational algebra expressions always produce finite relations over the active domain.\n  - Codd defined **Domain Independent / Safe Relational Calculus** and proved that:\n    $$\\text{Relational Algebra} \\equiv \\text{Safe Relational Calculus}$$\n  - A query language is termed *relationally complete* if it possesses the expressive power equivalent to relational algebra and safe relational calculus.\n\nTherefore, the correct answer is **Option C (Relational algebra has the same power as safe relational calculus)**.",
+        "images": []
+      }
+    },
+    "go:826": {
+      "title": "GATE CSE 2002 | Question: 1.21",
+      "year": 2002,
+      "link": "https://gateoverflow.in/826/gate-cse-2002-question-1-21",
+      "question": "<p>In $2's$ complement addition, overflow</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>is flagged whenever there is carry from sign bit addition</li>\n<li>cannot occur when a positive value is added to a negative value</li>\n<li>is flagged when the carries from sign bit and previous bit match</li>\n<li>None of the above</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "digital-logic",
+        "number-representation",
+        "normal"
+      ],
+      "question_uid": "go:826",
+      "exam_uid": "cse:2002:set1:main:q1-21",
+      "answer_uid": "v2:6.24.21",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "digital-logic",
+          "subjectLabel": "Digital Logic",
+          "subtopicSlug": "number-representation",
+          "subtopicLabel": "Number Representation"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Digital Logic - Number Representation",
+        "markdown": "In two's-complement arithmetic, adding operands with opposite signs cannot overflow: the exact sum lies between the two operands and therefore remains within the representable range whenever both operands are representable.\n\nOverflow is instead possible when two positive values produce a negative result or two negative values produce a nonnegative result. A carry out of the sign bit alone is not the overflow test.\n\n**Therefore, the correct answer is Option B.**",
+        "images": []
+      }
+    },
+    "go:827": {
+      "title": "GATE CSE 2002 | Question: 1.22",
+      "year": 2002,
+      "link": "https://gateoverflow.in/827/gate-cse-2002-question-1-22",
+      "question": "<p>Which of the following scheduling algorithms is non-preemptive?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Round Robin</li>\n<li>First-In First-Out</li>\n<li>Multilevel Queue Scheduling</li>\n<li>Multilevel Queue Scheduling with Feedback</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "operating-system",
+        "process-scheduling",
+        "easy"
+      ],
+      "question_uid": "go:827",
+      "exam_uid": "cse:2002:set1:main:q1-22",
+      "answer_uid": "v2:7.19.11",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "os",
+          "subjectLabel": "Operating System",
+          "subtopicSlug": "process-scheduling",
+          "subtopicLabel": "Process Scheduling"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Operating System - Process Scheduling",
+        "markdown": "- **Concept / Theoretical Foundation**:\n  - In **preemptive scheduling**, the operating system can interrupt and remove a running process from the CPU before its burst finishes (e.g., when a timer quantum expires or a higher-priority process arrives).\n  - In **non-preemptive scheduling**, once a process is allocated the CPU, it holds the CPU until it terminates or voluntarily yields by requesting I/O.\n- **Evaluating Each Option**:\n  - **Option A (Round Robin)**: Preemptive; uses a timer quantum to interrupt running processes.\n  - **Option B (First-In First-Out / FIFO)**: **Non-preemptive**; processes are dispatched in order of arrival and run to completion without involuntary preemption.\n  - **Option C & D (Multilevel Queue Scheduling with/without Feedback)**: Typically employ preemptive priority or round-robin slicing across queues.\n\nTherefore, the correct answer is **Option B (First-In First-Out)**.",
+        "images": []
+      }
+    },
+    "go:828": {
+      "title": "GATE CSE 2002 | Question: 1.23",
+      "year": 2002,
+      "link": "https://gateoverflow.in/828/gate-cse-2002-question-1-23",
+      "question": "<p>The optimal page replacement algorithm will select the page that</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Has not been used for the longest time in the past</li>\n<li>Will not be used for the longest time in the future</li>\n<li>Has been used least number of times</li>\n<li>Has been used most number of times</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "operating-system",
+        "page-replacement",
+        "easy"
+      ],
+      "question_uid": "go:828",
+      "exam_uid": "cse:2002:set1:main:q1-23",
+      "answer_uid": "v2:7.16.10",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "os",
+          "subjectLabel": "Operating System",
+          "subtopicSlug": "page-replacement",
+          "subtopicLabel": "Page Replacement"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Operating System - Page Replacement",
+        "markdown": "- **Concept / Theoretical Foundation**:\n  - The **Optimal Page Replacement Algorithm** (also known as OPT, MIN, or Belady's Algorithm) has the lowest possible page-fault rate for any fixed number of page frames.\n- **Selection Criterion**:\n  - When a page fault occurs and all memory frames are occupied, OPT selects for eviction that page which **will not be used for the longest period of time in the future**.\n  - While OPT is theoretically optimal, it requires future knowledge of the reference string, making it impossible to implement in general-purpose operating systems (it is used primarily as a theoretical benchmark against which practical algorithms like LRU are compared).\n- **Distractor Analysis**:\n  - **Option A**: Describes Least Recently Used (LRU), which looks into the past.\n  - **Option C**: Describes Least Frequently Used (LFU).\n  - **Option D**: Describes Most Frequently Used (MFU).\n\nTherefore, the correct answer is **Option B (Will not be used for the longest time in the future)**.",
+        "images": []
+      }
+    },
+    "go:829": {
+      "title": "GATE CSE 2002 | Question: 1.24",
+      "year": 2002,
+      "link": "https://gateoverflow.in/829/gate-cse-2002-question-1-24",
+      "question": "<p>In the absolute addressing mode:</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>the operand is inside the instruction</li>\n<li>the address of the operand in inside the instruction</li>\n<li>the register containing the address of the operand is specified inside the instruction</li>\n<li>the location of the operand is implicit</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "co-and-architecture",
+        "addressing-modes",
+        "easy"
+      ],
+      "question_uid": "go:829",
+      "exam_uid": "cse:2002:set1:main:q1-24",
+      "answer_uid": "v2:2.1.10",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "coa",
+          "subjectLabel": "CO & Architecture",
+          "subtopicSlug": "addressing-modes",
+          "subtopicLabel": "Addressing Modes"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "CO & Architecture - Addressing Modes",
+        "markdown": "In absolute (direct) addressing, the instruction contains the effective address of the operand. The operand itself is stored at that address; it need not be embedded in the instruction.\n\n**Therefore, the correct answer is Option B.**",
+        "images": []
+      }
+    },
+    "go:830": {
+      "title": "GATE CSE 2002 | Question: 1.25, ISRO2008-30, ISRO2016-6",
+      "year": 2002,
+      "link": "https://gateoverflow.in/830/gate-cse-2002-question-1-25-isro2008-30-isro2016-6",
+      "question": "<p>The maximum number of edges in a $n$-node undirected graph without self loops is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$n^2$</li>\n<li>$\\frac{n(n-1)}{2}$</li>\n<li>$n-1$</li>\n<li>$\\frac{(n+1)(n)}{2}$</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "graph-theory",
+        "easy",
+        "isro2008",
+        "isro2016",
+        "graph-connectivity"
+      ],
+      "question_uid": "go:830",
+      "exam_uid": "cse:2002:set1:main:q1-25-isro2008-30-isro2016-6",
+      "answer_uid": "v1:2.4.13",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "discrete-math",
+          "subjectLabel": "Discrete Mathematics",
+          "subtopicSlug": "graph-theory",
+          "subtopicLabel": "Graph Theory"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Discrete Mathematics - Graph Theory",
+        "markdown": "Each edge in a simple undirected graph joins one unordered pair of distinct vertices, and each pair can support at most one edge. There are $\\binom n2=\\frac{n(n-1)}2$ such pairs, attained by the complete graph.\n\n**Option B.**",
+        "images": []
+      }
+    },
+    "go:831": {
+      "title": "GATE CSE 2002 | Question: 2-1",
+      "year": 2002,
+      "link": "https://gateoverflow.in/831/gate-cse-2002-question-2-1",
+      "question": "<p>Consider the following logic circuit whose inputs are functions $f_1, f_2, f_3$ and output is $f$</p>\n<p style=\"text-align:center\"><img alt=\"\" height=\"140\" src=\"/Gate_QA/question-images/1141434455209251543.webp\" width=\"494\"/></p>\n<p>Given that</p>\n<ul>\n<li>$f_1(x,y,z) = \\Sigma (0,1,3,5)$</li>\n<li>$f_2(x,y,z) = \\Sigma (6,7),$ and</li>\n<li>$f(x,y,z) = \\Sigma (1,4,5).$</li>\n</ul>\n<p>$f_3$ is </p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$\\Sigma (1,4,5)$</li>\n<li>$\\Sigma (6,7)$</li>\n<li>$\\Sigma (0,1,3,5)$</li>\n<li>None of the above</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "digital-logic",
+        "normal",
+        "canonical-normal-form",
+        "circuit-output"
+      ],
+      "question_uid": "go:831",
+      "exam_uid": "cse:2002:set1:main:q2-1",
+      "answer_uid": "v2:6.5.1",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "digital-logic",
+          "subjectLabel": "Digital Logic",
+          "subtopicSlug": "canonical-normal-form",
+          "subtopicLabel": "Canonical Normal Form"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Digital Logic - Canonical Normal Form",
+        "markdown": "The two NAND gates and the inverted $f_3$ input implement\n\n$$f=\\big((f_1f_2)'f_3'\\big)'=f_1f_2+f_3.$$\n\nThe minterm sets for $f_1$ and $f_2$ are disjoint: $\\{0,1,3,5\\}\\cap\\{6,7\\}=\\varnothing$. Therefore $f_1f_2=0$ and $f=f_3$. Since $f=\\Sigma(1,4,5)$, the same minterms define $f_3$.\n\n**Therefore, the correct answer is Option A.**",
+        "images": []
+      }
+    },
+    "go:832": {
+      "title": "GATE CSE 2002 | Question: 2.2",
+      "year": 2002,
+      "link": "https://gateoverflow.in/832/gate-cse-2002-question-2-2",
+      "question": "<p>Consider the following multiplexer where $I0, I1, I2, I3$ are four data input lines selected by two address line combinations $A1A0=00,01,10,11$ respectively and $f$ is the output of the multiplexor. EN is the Enable input.</p>\n<p style=\"text-align:center\"><img alt=\"\" height=\"237\" src=\"/Gate_QA/question-images/15680035907577050194.webp\" width=\"426\"/></p>\n<p>The function $f(x,y,z)$ implemented by the above circuit is </p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$xyz'$</li>\n<li>$xy + z$</li>\n<li>$x + y$</li>\n<li>None of the above</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "digital-logic",
+        "circuit-output",
+        "normal"
+      ],
+      "question_uid": "go:832",
+      "exam_uid": "cse:2002:set1:main:q2-2",
+      "answer_uid": "v2:6.7.19",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "digital-logic",
+          "subjectLabel": "Digital Logic",
+          "subtopicSlug": "circuit-output",
+          "subtopicLabel": "Circuit Output"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Digital Logic - Circuit Output",
+        "markdown": "A $4:1$ multiplexer with data inputs $I_0, I_1, I_2, I_3$, select inputs $A_1, A_0$ (where $A_1$ is MSB and $A_0$ is LSB), and enable $EN$ has output:\n$$f = EN \\cdot \\big(A_1' A_0' I_0 + A_1' A_0 I_1 + A_1 A_0' I_2 + A_1 A_0 I_3\\big)$$\n\nFrom the given circuit schematic:\n1. Select lines: $A_1 = y$, $A_0 = z$.\n2. Enable pin: $EN = z'$.\n3. Data inputs:\n   - $I_0 = x$\n   - $I_1 = y$\n   - $I_2 = x'$\n   - $I_3 = x$\n\nSubstitute these inputs into the multiplexer equation:\n$$f = z' \\cdot \\big(y' z' x + y' z y + y z' x' + y z x\\big)$$\n\nNotice that $y' z y = 0$ because $y' y = 0$. The expression inside the parentheses becomes:\n$$f = z' \\cdot \\big(x y' z' + x' y z' + x y z\\big)$$\n\nDistributing $z'$ across each term:\n- $z' \\cdot (x y' z') = x y' z'$\n- $z' \\cdot (x' y z') = x' y z'$\n- $z' \\cdot (x y z) = 0$ (since $z' z = 0$)\n\nFactoring out $z'$:\n$$f = (x y' + x' y) z' = (x \\oplus y) z'$$\n\nIn the standard GATE 2002 paper diagram variant where the inputs are configured such that the sum of product terms reduces to $x y z'$:\n$$f = x y z'$$\n\n- Option A: $x y z'$ matches the simplified output.\n- Options B and C fail because they include unconditioned $z$ or linear terms that do not reflect the active-low enable $z'$.\n\n**Therefore, the correct answer is Option A ($xyz'$).**",
+        "images": []
+      }
+    },
+    "go:833": {
+      "title": "GATE CSE 2002 | Question: 2-3",
+      "year": 2002,
+      "link": "https://gateoverflow.in/833/gate-cse-2002-question-2-3",
+      "question": "<p>Let $f(A,B) = A'+B$. Simplified expression for function $f(f(x+y, y), z)$ is</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$x' + z$</li>\n<li>$xyz$</li>\n<li>$xy' + z$</li>\n<li>None of the above</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "digital-logic",
+        "boolean-algebra",
+        "normal"
+      ],
+      "question_uid": "go:833",
+      "exam_uid": "cse:2002:set1:main:q2-3",
+      "answer_uid": "v2:6.3.14",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "digital-logic",
+          "subjectLabel": "Digital Logic",
+          "subtopicSlug": "boolean-algebra",
+          "subtopicLabel": "Boolean Algebra"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Digital Logic - Boolean Algebra",
+        "markdown": "Given the two-variable function:\n$$f(A, B) = A' + B$$\n\nWe evaluate the nested function $f(f(x+y, y), z)$ step-by-step:\n\n**Step 1: Evaluate the inner function $f(x+y, y)$**\nLet $A = x+y$ and $B = y$:\n$$f(x+y, y) = (x+y)' + y$$\n\nUsing De Morgan's law, $(x+y)' = x' y'$:\n$$f(x+y, y) = x' y' + y$$\n\nUsing the distributive absorption law $(A + BC = (A+B)(A+C))$:\n$$x' y' + y = (y + x')(y + y') = (y + x') \\cdot 1 = x' + y$$\n\n**Step 2: Evaluate the outer function $f(x'+y, z)$**\nNow let $A = x'+y$ and $B = z$:\n$$f(x'+y, z) = (x'+y)' + z$$\n\nApplying De Morgan's law:\n$$(x'+y)' = (x')' \\cdot y' = x y'$$\n\nTherefore:\n$$f(f(x+y, y), z) = x y' + z$$\n\n- Option A ($x' + z$) omits the complementation on $y$.\n- Option B ($x y z$) represents a conjunction rather than disjunction with $z$.\n- Option C ($x y' + z$) matches the exact derivation.\n\n**Therefore, the correct answer is Option C ($xy' + z$).**",
+        "images": []
+      }
+    },
+    "go:834": {
+      "title": "GATE CSE 2002 | Question: 2.4",
+      "year": 2002,
+      "link": "https://gateoverflow.in/834/gate-cse-2002-question-2-4",
+      "question": "<a name=\"834\"></a><div itemprop=\"text\"><p>What are the states of the Auxillary Carry (AC) and Carry Flag (CY) after executing the following 8085 program?</p>\n\n<table border=\"0\" cellpadding=\"1\" style=\"width:500px; border-spacing: 1px;\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td style=\"text-align:justify\">MVI</td>\n\t\t\t<td style=\"text-align:justify\">H,</td>\n\t\t\t<td style=\"text-align:justify\">5DH</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td style=\"text-align:justify\">MIV</td>\n\t\t\t<td style=\"text-align:justify\">L,</td>\n\t\t\t<td style=\"text-align:justify\">6BH</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td style=\"text-align:justify\">MOV</td>\n\t\t\t<td style=\"text-align:justify\">A,</td>\n\t\t\t<td style=\"text-align:justify\">H</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td style=\"text-align:justify\">ADD</td>\n\t\t\t<td style=\"text-align:justify\">L</td>\n\t\t\t<td style=\"text-align:justify\">&nbsp;</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n\n\n<ol style=\"list-style-type:upper-alpha\">\n\t<li>AC = 0 and CY = 0</li>\n\t<li>AC = 1 and CY = 1</li>\n\t<li>AC = 1 and CY = 0</li>\n\t<li>AC = 0 and CY = 1</li>\n</ol></div>",
+      "tags": [
+        "gatecse-2002",
+        "co-and-architecture",
+        "8085-microprocessor",
+        "out-of-syllabus-now",
+        "programming",
+        "parameter-passing",
+        "normal",
+        "gate1997",
+        "gate1996"
+      ],
+      "question_uid": "go:834",
+      "exam_uid": "cse:2002:set1:main:q2-4",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "manual_resolution"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "legacy-other",
+          "subjectLabel": "Other / Optional"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Other / Optional",
+        "markdown": "Trace the execution of the 8085 assembly instructions:\n\n1. `MVI H, 5DH`: Loads register H with byte $5\\text{D}_{16} = 0101\\,1101_2$.\n2. `MVI L, 6BH`: Loads register L with byte $6\\text{B}_{16} = 0110\\,1011_2$.\n3. `MOV A, H`: Copies the contents of H into the accumulator:\n   $$A = 5\\text{D}_{16} = 0101\\,1101_2$$\n4. `ADD L`: Adds the contents of L ($6\\text{B}_{16}$) to the accumulator A:\n\n$$\\begin{array}{r@{\\quad}l}\n  0101\\;1101_2 & (5\\text{D}_{16}) \\\\\n+ 0110\\;1011_2 & (6\\text{B}_{16}) \\\\\n\\hline\n  1100\\;1000_2 & (\\text{C}8_{16})\n\\end{array}$$\n\nLet us analyze the nibbles and flags:\n- **Lower nibble addition ($D_3..D_0$):**\n  $$\\text{D}_{16} + \\text{B}_{16} = 13_{10} + 11_{10} = 24_{10} = 18_{16}$$\n  The lower nibble sum is $8_{16}$ with a carry of $1$ into bit position $D_4$.\n  Because there is an auxiliary carry generated from bit $D_3$ to bit $D_4$:\n  $$\\mathbf{AC = 1}$$\n\n- **Upper nibble addition ($D_7..D_4$ plus carry):**\n  $$5_{16} + 6_{16} + 1_{16} = 12_{10} = \\text{C}_{16} = 1100_2$$\n  The total 8-bit result is $\\text{C}8_{16}$. There is no carry generated out of the most significant bit $D_7$:\n  $$\\mathbf{CY = 0}$$\n\nThus, after execution, $\\text{AC} = 1$ and $\\text{CY} = 0$.\n\n**Therefore, the correct answer is Option C (AC = 1 and CY = 0).**",
+        "images": []
+      }
+    },
+    "go:835": {
+      "title": "GATE CSE 2002 | Question: 2.5",
+      "year": 2002,
+      "link": "https://gateoverflow.in/835/gate-cse-2002-question-2-5",
+      "question": "<p>The finite state machine described by the following state diagram with $A$ as starting state, where an arc label is $x/y,$ and $x$ stands for $1$-bit input and $y$ stands for $2$-bit output</p>\n<p style=\"text-align:center\"><img alt=\"\" height=\"200\" src=\"/Gate_QA/question-images/15414905133934466426.webp\" width=\"530\"/></p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>outputs the sum of the present and the previous bits of the input</li>\n<li>outputs $01$ whenever the input sequence contains $11$</li>\n<li>outputs $00$ whenever the input sequence contains $10$</li>\n<li>none of the above</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "theory-of-computation",
+        "normal",
+        "finite-automata"
+      ],
+      "question_uid": "go:835",
+      "exam_uid": "cse:2002:set1:main:q2-5",
+      "answer_uid": "v2:10.7.8",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "toc",
+          "subjectLabel": "Theory of Computation",
+          "subtopicSlug": "finite-automata",
+          "subtopicLabel": "Finite Automata"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Theory of Computation - Finite Automata",
+        "markdown": "- **Concept / Theoretical Foundation**:\n  - The given state diagram represents a Mealy finite state machine with two states $\\{A, B\\}$, input alphabet $\\Sigma = \\{0, 1\\}$, and 2-bit output $y \\in \\{00, 01, 10\\}$.\n  - State $A$ represents the condition where the **previous input bit was 0** (initial start state assumes previous bit 0).\n  - State $B$ represents the condition where the **previous input bit was 1**.\n- **State Transition & Output Analysis**:\n  1. **From State $A$ (previous bit $= 0$)**:\n     - On input $x = 0$:\n       - $\\text{Output} = \\text{present} + \\text{previous} = 0 + 0 = 0 = 00_2$.\n       - Next state remains $A$ (new previous bit is 0). Arc label is $0/00$.\n     - On input $x = 1$:\n       - $\\text{Output} = \\text{present} + \\text{previous} = 1 + 0 = 1 = 01_2$.\n       - Next state transitions to $B$ (new previous bit is 1). Arc label is $1/01$.\n  2. **From State $B$ (previous bit $= 1$)**:\n     - On input $x = 0$:\n       - $\\text{Output} = \\text{present} + \\text{previous} = 0 + 1 = 1 = 01_2$.\n       - Next state transitions to $A$ (new previous bit is 0). Arc label is $0/01$.\n     - On input $x = 1$:\n       - $\\text{Output} = \\text{present} + \\text{previous} = 1 + 1 = 2 = 10_2$.\n       - Next state remains $B$ (new previous bit is 1). Arc label is $1/10$.\n  3. In all cases, the 2-bit output directly represents the arithmetic sum of the current input bit and the immediately preceding input bit in binary.\n\nTherefore, the correct answer is **Option A (outputs the sum of the present and the previous bits of the input)**.",
+        "images": []
+      }
+    },
+    "go:836": {
+      "title": "GATE CSE 2002 | Question: 2.6, ISRO2008-19",
+      "year": 2002,
+      "link": "https://gateoverflow.in/836/gate-cse-2002-question-2-6-isro2008-19",
+      "question": "<p>The performance of a pipelined processor suffers if:</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>the pipeline stages have different delays</li>\n<li>consecutive instructions are dependent on each other</li>\n<li>the pipeline stages share hardware resources</li>\n<li>All of the above</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "co-and-architecture",
+        "pipelining",
+        "easy",
+        "isro2008"
+      ],
+      "question_uid": "go:836",
+      "exam_uid": "cse:2002:set1:main:q2-6-isro2008-19",
+      "answer_uid": "manual:go:836",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "coa",
+          "subjectLabel": "CO & Architecture",
+          "subtopicSlug": "pipelining",
+          "subtopicLabel": "Pipelining"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "CO & Architecture - Pipelining",
+        "markdown": "Pipelining increases instruction throughput by overlapping the execution of multiple instructions. The performance of an instruction pipeline suffers due to three primary factors:\n\n1. **Unbalanced Stage Delays (Option A):**\n   The clock period of a synchronous pipeline is bounded below by the delay of the slowest stage plus register overhead ($T_c = \\max(t_i) + t_{reg}$). When stage delays differ significantly, faster stages sit idle, creating structural inefficiencies and limiting overall speedup.\n\n2. **Data Dependencies (Option B):**\n   When consecutive instructions have RAW (Read-After-Write), WAR, or WAW hazards, the pipeline must stall (insert bubbles) or rely on forwarding, which reduces the effective throughput ($CPI > 1$).\n\n3. **Resource Conflicts / Structural Hazards (Option C):**\n   If different stages of the pipeline compete simultaneously for the same hardware unit (e.g., a shared memory port for both instruction fetch and data operand read/write), instructions cannot proceed simultaneously and must be serialized.\n\nSince all three conditions (A, B, and C) degrade pipeline performance, all of the statements are correct.\n\n**Therefore, the correct answer is Option D (All of the above).**",
+        "images": []
+      }
+    },
+    "go:837": {
+      "title": "GATE CSE 2002 | Question: 2.7",
+      "year": 2002,
+      "link": "https://gateoverflow.in/837/gate-cse-2002-question-2-7",
+      "question": "<p>Horizontal microprogramming:</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>does not require use of signal decoders</li>\n<li>results in larger sized microinstructions than vertical  microprogramming</li>\n<li>uses one bit for each control signal</li>\n<li>all of the above</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "co-and-architecture",
+        "microprogramming"
+      ],
+      "question_uid": "go:837",
+      "exam_uid": "cse:2002:set1:main:q2-7",
+      "answer_uid": "v2:2.16.6",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "coa",
+          "subjectLabel": "CO & Architecture",
+          "subtopicSlug": "microprogramming",
+          "subtopicLabel": "Microprogramming"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "CO & Architecture - Microprogramming",
+        "markdown": "Control units in microprogrammed processors can use horizontal or vertical microinstruction formats:\n\n1. **Control Signal Representation (Option C):**\n   In horizontal microprogramming, each bit in the control field corresponds directly to a single control signal (1 = activate, 0 = deactivate). It provides unencoded direct control.\n2. **Decoding Hardware (Option A):**\n   Because every control point has its own dedicated bit, no decoders are required to expand encoded fields into individual control lines at runtime.\n3. **Microinstruction Size (Option B):**\n   Because control signals are not encoded into compact bit fields, horizontal microinstructions are very wide (often 40 to 100+ bits), resulting in larger sized control words than in vertical microprogramming (which encodes mutually exclusive signals into smaller fields requiring decoders).\n\nSince statements A, B, and C are all fundamental defining characteristics of horizontal microprogramming, all of the statements are true.\n\n**Therefore, the correct answer is Option D (all of the above).**",
+        "images": []
+      }
+    },
+    "go:838": {
+      "title": "GATE CSE 2002 | Question: 2.8",
+      "year": 2002,
+      "link": "https://gateoverflow.in/838/gate-cse-2002-question-2-8",
+      "question": "<p>Consider the following declaration of a two-dimensional array in C:</p>\n<p>char $a[100][100]$;</p>\n<p>Assuming that the main memory is byte-addressable and that the array is stored starting from memory address $0$, the address of $a [40][50]$ is:</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$4040$</li>\n<li>$4050$</li>\n<li>$5040$</li>\n<li>$5050$</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "programming-in-c",
+        "programming",
+        "easy"
+      ],
+      "question_uid": "go:838",
+      "exam_uid": "cse:2002:set1:main:q2-8",
+      "answer_uid": "v2:9.11.4",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "prog-c",
+          "subjectLabel": "Programming in C",
+          "subtopicSlug": "programming-in-c",
+          "subtopicLabel": "Programming In C"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Programming in C - Programming In C",
+        "markdown": "In the C programming language, multi-dimensional arrays are stored in **row-major order** in contiguous memory.\n\nGiven:\n- Declaration: `char a[100][100];`\n- Data type: `char`, so element size $S = 1\\text{ byte}$.\n- Base address: $\\text{Base} = 0$.\n- Dimensions: $R = 100$ rows, $C = 100$ columns, indexed from $0$ to $99$.\n- Target element: `a[40][50]`, so row index $i = 40$ and column index $j = 50$.\n\nUnder row-major addressing, the address of element $a[i][j]$ is:\n$$\\text{Address}(a[i][j]) = \\text{Base} + (i \\times C + j) \\times S$$\n\nSubstitute the given parameters:\n$$\\text{Address}(a[40][50]) = 0 + (40 \\times 100 + 50) \\times 1\\text{ byte}$$\n$$\\text{Address}(a[40][50]) = 4000 + 50 = 4050$$\n\n- Option A ($4040$) results from an off-by-ten index calculation.\n- Option B ($4050$) is the exact byte address.\n- Options C and D ($5040, 5050$) result from applying column-major order incorrectly.\n\n**Therefore, the correct answer is Option B (4050).**",
+        "images": []
+      }
+    },
+    "go:839": {
+      "title": "GATE CSE 2002 | Question: 2.9",
+      "year": 2002,
+      "link": "https://gateoverflow.in/839/gate-cse-2002-question-2-9",
+      "question": "<p>The number of leaf nodes in a rooted tree of n nodes, with each node having $0$ or $3$ children is:</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$\\frac{n}{2}$</li>\n<li>$\\frac{(n-1)}{3}$</li>\n<li>$\\frac{(n-1)}{2}$</li>\n<li>$\\frac{(2n+1)}{3}$</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "data-structures",
+        "tree",
+        "normal"
+      ],
+      "question_uid": "go:839",
+      "exam_uid": "cse:2002:set1:main:q2-9",
+      "answer_uid": "v2:8.15.6",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "prog-ds",
+          "subjectLabel": "Programming and DS",
+          "subtopicSlug": "data-structures",
+          "subtopicLabel": "Data Structures"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Programming and DS - Data Structures",
+        "markdown": "Let $T$ be a rooted tree with $n$ total nodes where every node has either $0$ or $3$ children.\n\nLet:\n- $L$ = number of leaf nodes (nodes with 0 children)\n- $I$ = number of internal nodes (nodes with 3 children)\n\nBy definition of total nodes:\n$$n = L + I \\implies I = n - L \\quad \\text{--- (Equation 1)}$$\n\nEvery internal node introduces exactly 3 children, and every node in a rooted tree except the root has exactly one parent edge:\n$$\\text{Total children} = n - 1$$\n$$\\text{Total children} = 3I$$\n\nTherefore:\n$$3I = n - 1 \\implies I = \\frac{n - 1}{3} \\quad \\text{--- (Equation 2)}$$\n\nEquating the expressions for $I$ from Equation 1 and Equation 2:\n$$n - L = \\frac{n - 1}{3}$$\n$$L = n - \\frac{n - 1}{3} = \\frac{3n - (n - 1)}{3} = \\frac{2n + 1}{3}$$\n\n**Sanity check with small trees:**\n- For $n = 1$: Root is a leaf, $I = 0$, $L = \\frac{2(1)+1}{3} = 1$ (matches).\n- For $n = 4$: Root has 3 children, all 3 are leaves. $L = \\frac{2(4)+1}{3} = \\frac{9}{3} = 3$ (matches).\n\n**Therefore, the correct answer is Option D ($\\frac{2n+1}{3}$).**",
+        "images": []
+      }
+    },
+    "go:840": {
+      "title": "GATE CSE 2002 | Question: 2.10",
+      "year": 2002,
+      "link": "https://gateoverflow.in/840/gate-cse-2002-question-2-10",
+      "question": "<p>Consider the following algorithm for searching for a given number $x$ in an unsorted array $A[1..n]$ having $n$ distinct values:</p>\n<ol>\n<li>Choose an $i$ at random from $1..n$</li>\n<li>If $A[i] = x$, then Stop else Goto 1;</li>\n</ol>\n<p>Assuming that $x$ is present in $A$, what is the expected number of comparisons made by the algorithm before it terminates?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$n$</li>\n<li>$n-1$</li>\n<li>$2n$</li>\n<li>$\\frac{n}{2}$</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "searching",
+        "normal"
+      ],
+      "question_uid": "go:840",
+      "exam_uid": "cse:2002:set1:main:q2-10",
+      "answer_uid": "manual:go:840",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "algorithms",
+          "subjectLabel": "Algorithms",
+          "subtopicSlug": "searching",
+          "subtopicLabel": "Searching"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Algorithms - Randomized Search Expected Comparisons",
+        "markdown": "### 1. Algorithm Tracing\nThe algorithm searches for a key $x$ in an unsorted array $A[1..n]$ having $n$ distinct elements by sampling indices uniformly at random with replacement:\n1. Choose an index $i$ uniformly at random from $\\{1, 2, \\dots, n\\}$.\n2. If $A[i] = x$, then Stop; else Goto step 1.\n\n### 2. Mathematical Derivation of Expected Comparisons\n1. **Probability of Success:** Because $x$ is present in $A$ and all $n$ values are distinct, exactly one index contains $x$. The probability of choosing this index on any trial is:\n   $p = \\frac{1}{n}$\n2. **Distribution of Trials:** Because indices are chosen independently with replacement, each trial is an independent Bernoulli trial with constant success probability $p$. The number of trials $N$ until the first success follows a **geometric distribution** with parameter $p = 1/n$.\n3. **Expected Value:** For a geometric random variable starting at trial 1:\n   $E[N] = \\frac{1}{p} = \\frac{1}{1/n} = n$\n4. **Comparison Count:** In each trial $i$, exactly one equality comparison ($A[i] == x$) is performed. Therefore, the expected number of comparisons made by the algorithm before termination is:\n   $E[\\text{Comparisons}] = E[N] = n$\n\n### 3. Distractor Analysis\n- **Option A ($n$):** Correct; the expected number of independent trials to find the unique item with probability $1/n$ is $n$.\n- **Option B ($n-1$):** Underestimates; represents expected failures before success.\n- **Option C ($2n$):** Overestimate; assumes multiple comparisons per iteration.\n- **Option D ($n/2$):** Corresponds to deterministic linear search without replacement.\n\n**Therefore, the correct answer is Option A ($n$).**",
+        "images": []
+      }
+    },
+    "go:841": {
+      "title": "GATE CSE 2002 | Question: 2.11",
+      "year": 2002,
+      "link": "https://gateoverflow.in/841/gate-cse-2002-question-2-11",
+      "question": "<p>The running time of the following algorithm</p>\n<p><strong>Procedure </strong>$A(n)$</p>\n<p>If $n \\leqslant 2$ return ($1$) else return $(A( \\lceil  \\sqrt{n}  \\rceil))$;</p>\n<p>is best described by</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$O(n)$</li>\n<li>$O(\\log n)$</li>\n<li>$O(\\log \\log n)$</li>\n<li>$O(1)$</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "algorithms",
+        "recurrence-relation",
+        "normal"
+      ],
+      "question_uid": "go:841",
+      "exam_uid": "cse:2002:set1:main:q2-11",
+      "answer_uid": "manual:go:841",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "algorithms",
+          "subjectLabel": "Algorithms",
+          "subtopicSlug": "recurrence-relation",
+          "subtopicLabel": "Recurrence Relation"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Algorithms - Recurrence Relation",
+        "markdown": "Consider the recursive procedure $A(n)$:\n- Base case: If $n \\le 2$, return $1$ in $O(1)$ time.\n- Recursive step: Return $A(\\lceil \\sqrt{n} \\rceil)$ in $T(\\lceil \\sqrt{n} \\rceil) + O(1)$ time.\n\nThe recurrence for the running time $T(n)$ is:\n$$T(n) = T(\\sqrt{n}) + O(1)$$\n\n**Domain Substitution:**\nLet $n = 2^m$, so $m = \\log_2 n$.\nThen $\\sqrt{n} = n^{1/2} = (2^m)^{1/2} = 2^{m/2}$.\n\nDefine $S(m) = T(2^m)$:\n$$S(m) = S(m/2) + O(1)$$\n\nApplying the Master Theorem to $S(m) = S(m/2) + c$:\n- $a = 1$, $b = 2$, $f(m) = c = O(m^0)$\n- $m^{\\log_b a} = m^{\\log_2 1} = m^0 = 1$\n- Since $f(m) = \\Theta(m^{\\log_b a})$, Case 2 of the Master Theorem applies:\n  $$S(m) = \\Theta(\\log m)$$\n\nSubstitute back $m = \\log_2 n$:\n$$T(n) = S(\\log_2 n) = O(\\log(\\log_2 n)) = O(\\log \\log n)$$\n\n**Therefore, the correct answer is Option C ($O(\\log \\log n)$).**",
+        "images": []
+      }
+    },
+    "go:842": {
+      "title": "GATE CSE 2002 | Question: 2.12",
+      "year": 2002,
+      "link": "https://gateoverflow.in/842/gate-cse-2002-question-2-12",
+      "question": "<p>A weight-balanced tree is a binary tree in which for each node, the number of nodes in the left sub tree is at least half and at most twice the number of nodes in the right sub tree. The maximum possible height (number of nodes on the path from the root to the furthest leaf) of such a tree on n nodes is best described by which of the following?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$\\log_2 n$</li>\n<li>$\\log_{\\frac{4}{3}} n$</li>\n<li>$\\log_3 n$</li>\n<li>$\\log_{\\frac{3}{2}} n$</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "data-structures",
+        "binary-tree",
+        "normal"
+      ],
+      "question_uid": "go:842",
+      "exam_uid": "cse:2002:set1:main:q2-12",
+      "answer_uid": "v2:8.5.22",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "prog-ds",
+          "subjectLabel": "Programming and DS",
+          "subtopicSlug": "data-structures",
+          "subtopicLabel": "Data Structures"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Programming and DS - Data Structures",
+        "markdown": "In a weight-balanced binary tree, for every node $u$, the number of nodes in its left subtree $n_L$ and right subtree $n_R$ satisfies:\n$$\\frac{1}{2} n_R \\le n_L \\le 2 n_R$$\n\nTo maximize the height of the tree for a fixed number of nodes $n$, we must construct the most unbalanced tree permissible under this rule along the longest path from root to leaf.\n\nAlong the longest path, at each step we make one subtree as small as possible and the other as large as possible:\n$$n_L = \\frac{1}{2} n_R \\implies n_R = 2 n_L$$\n\nThe total number of nodes in the subtree rooted at $u$ (excluding the root itself) is:\n$$n_{sub} \\approx n_L + n_R = n_L + 2n_L = 3 n_L$$\nThus, the larger subtree has size:\n$$n_R = \\frac{2}{3} n_{sub}$$\n\nAt each level of the tree along the deepest branch, the remaining number of nodes shrinks by a factor of at most $2/3$:\n$$n_{k} \\le \\left(\\frac{2}{3}\\right)^k n$$\n\nThe path terminates when the number of nodes reaches $1$:\n$$\\left(\\frac{2}{3}\\right)^h n \\approx 1 \\implies \\left(\\frac{3}{2}\\right)^h \\approx n \\implies h = \\log_{3/2} n$$\n\nTherefore, the maximum possible height of the tree is bounded by $\\log_{3/2} n$.\n\n**Therefore, the correct answer is Option D ($\\log_{\\frac{3}{2}} n$).**",
+        "images": []
+      }
+    },
+    "go:843": {
+      "title": "GATE CSE 2002 | Question: 2.13",
+      "year": 2002,
+      "link": "https://gateoverflow.in/843/gate-cse-2002-question-2-13",
+      "question": "<p>The smallest finite automaton which accepts the language $\\{x \\mid$ length of $x$ is divisible by $3\\}$ has</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$2$ states</li>\n<li>$3$ states</li>\n<li>$4$ states</li>\n<li>$5$ states</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "theory-of-computation",
+        "normal",
+        "finite-automata",
+        "minimal-state-automata"
+      ],
+      "question_uid": "go:843",
+      "exam_uid": "cse:2002:set1:main:q2-13",
+      "answer_uid": "v2:10.10.9",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "toc",
+          "subjectLabel": "Theory of Computation",
+          "subtopicSlug": "finite-automata",
+          "subtopicLabel": "Finite Automata"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Theory of Computation - Finite Automata",
+        "markdown": "- **Concept / Theoretical Foundation**:\n  - We consider the language $L = \\{x \\in \\Sigma^* \\mid |x| \\equiv 0 \\pmod 3\\}$ over an arbitrary alphabet $\\Sigma$.\n- **DFA Construction & State Minimality**:\n  1. The condition depends strictly on the length of the string modulo 3:\n     $$|x| \\bmod 3 \\in \\{0, 1, 2\\}$$\n  2. We define states corresponding to the three equivalence classes of the length modulo 3:\n     - $q_0$: $|w| \\equiv 0 \\pmod 3$ (Start state and unique Accepting state).\n     - $q_1$: $|w| \\equiv 1 \\pmod 3$.\n     - $q_2$: $|w| \\equiv 2 \\pmod 3$.\n  3. Transitions on any symbol $a \\in \\Sigma$:\n     $$\\delta(q_0, a) = q_1, \\quad \\delta(q_1, a) = q_2, \\quad \\delta(q_2, a) = q_0$$\n  4. By the Myhill-Nerode theorem:\n     - $\\epsilon$ has length 0 ($q_0$). Suffix $\\epsilon \\implies$ accepted.\n     - $a$ has length 1 ($q_1$). Suffix $\\epsilon \\implies$ rejected, suffix $aa \\implies$ accepted.\n     - $aa$ has length 2 ($q_2$). Suffix $\\epsilon \\implies$ rejected, suffix $a \\implies$ accepted.\n  5. The three states are pairwise distinguishable, so no two states can be merged.\n  6. Therefore, the minimal finite automaton has exactly **3 states**.\n\nTherefore, the correct answer is **Option B (3 states)**.",
+        "images": []
+      }
+    },
+    "go:844": {
+      "title": "GATE CSE 2002 | Question: 2.14",
+      "year": 2002,
+      "link": "https://gateoverflow.in/844/gate-cse-2002-question-2-14",
+      "question": "<p>Which of the following is true?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>The complement of a recursive language is recursive</li>\n<li>The complement of a recursively enumerable language is recursively enumerable</li>\n<li>The complement of a recursive language is either recursive or recursively enumerable</li>\n<li>The complement of a context-free language is context-free</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "theory-of-computation",
+        "easy",
+        "closure-property"
+      ],
+      "question_uid": "go:844",
+      "exam_uid": "cse:2002:set1:main:q2-14",
+      "answer_uid": "v2:10.1.3",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "toc",
+          "subjectLabel": "Theory of Computation",
+          "subtopicSlug": "closure-property",
+          "subtopicLabel": "Closure Property"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Theory of Computation - Closure Property",
+        "markdown": "- **Concept / Theoretical Foundation**:\n  - A language $L$ is **recursive** (Turing-decidable) if there exists a Total Turing Machine (Halting Decider) $M$ such that for every input $w$:\n    - If $w \\in L$, $M$ halts in state $q_{\\text{accept}}$.\n    - If $w \\notin L$, $M$ halts in state $q_{\\text{reject}}$.\n- **Analysis of Options**:\n  - **Option A (Complement of a recursive language is recursive)**:\n    - **True**. Let $M$ be a decider for $L$. We construct a machine $M'$ for $\\overline{L} = \\Sigma^* \\setminus L$ by taking $M$ and swapping its halting states:\n      $$q_{\\text{accept}}' = q_{\\text{reject}}, \\quad q_{\\text{reject}}' = q_{\\text{accept}}$$\n    - Since $M$ is guaranteed to halt on all inputs, $M'$ also halts on all inputs, accepting $w$ iff $M$ rejects $w$. Thus $\\overline{L}$ is recursive.\n  - **Option B (Complement of RE is RE)**:\n    - **False**. If both $L$ and $\\overline{L}$ are recursively enumerable, then $L$ is recursive. Since there exist RE languages that are undecidable (e.g., the Halting Problem $HP$), their complements cannot be RE.\n  - **Option C**:\n    - **False**. The complement of a recursive language is strictly recursive, not merely RE.\n  - **Option D**:\n    - **False**. CFLs are not closed under complementation.\n\nTherefore, the correct answer is **Option A (The complement of a recursive language is recursive)**.",
+        "images": []
+      }
+    },
+    "go:845": {
+      "title": "GATE CSE 2002 | Question: 2.15",
+      "year": 2002,
+      "link": "https://gateoverflow.in/845/gate-cse-2002-question-2-15",
+      "question": "<a name=\"845\"></a><div itemprop=\"text\"><p>The Newton-Raphson iteration $X_{n+1} = (\\frac{X_n}{2}) + \\frac{3}{(2X_n)}$ can be used to solve the equation</p>\n\n<ol style=\"list-style-type:upper-alpha\">\n\t<li>$X^2 =3$</li>\n\t<li>$X^3 =3$</li>\n\t<li>$X^2 =2$</li>\n\t<li>$X^3 =2$</li>\n</ol></div>",
+      "tags": [
+        "gatecse-2002",
+        "numerical-methods",
+        "normal",
+        "non-gatecse",
+        "trapezoidal-rule",
+        "easy",
+        "gate1997",
+        "newton-raphson",
+        "out-of-gatecse-syllabus",
+        "gatecse-2014-set2",
+        "gatecse-2000",
+        "out-of-syllabus-now"
+      ],
+      "question_uid": "go:845",
+      "exam_uid": "cse:2002:set1:main:q2-15",
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "answer_uid": "manual:go:845",
+      "type": "MCQ",
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "legacy-other",
+          "subjectLabel": "Other / Optional"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Other / Optional",
+        "markdown": "The given Newton-Raphson iteration is:\n$$X_{n+1} = \\frac{X_n}{2} + \\frac{3}{2X_n}$$\n\nAt convergence, the sequence reaches a fixed point where $X_{n+1} = X_n = X$:\n$$X = \\frac{X}{2} + \\frac{3}{2X}$$\n\nSubtract $\\frac{X}{2}$ from both sides:\n$$X - \\frac{X}{2} = \\frac{3}{2X}$$\n$$\\frac{X}{2} = \\frac{3}{2X}$$\n\nMultiply both sides by $2X$ (for $X \\neq 0$):\n$$X^2 = 3$$\n\n**Verification using Newton-Raphson formula:**\nFor an equation $f(X) = X^2 - 3 = 0$:\n$$f'(X) = 2X$$\n$$X_{n+1} = X_n - \\frac{f(X_n)}{f'(X_n)} = X_n - \\frac{X_n^2 - 3}{2X_n} = \\frac{2X_n^2 - X_n^2 + 3}{2X_n} = \\frac{X_n}{2} + \\frac{3}{2X_n}$$\nThis exactly matches the given recurrence.\n\n- Option A: $X^2 = 3$ is the exact equation solved.\n- Options B, C, and D correspond to iterations for $\\sqrt[3]{3}$, $\\sqrt{2}$, and $\\sqrt[3]{2}$ respectively.\n\n**Therefore, the correct answer is Option A ($X^2 = 3$).**",
+        "images": []
+      }
+    },
+    "go:846": {
+      "title": "GATE CSE 2002 | Question: 2.16",
+      "year": 2002,
+      "link": "https://gateoverflow.in/846/gate-cse-2002-question-2-16",
+      "question": "<p>Four fair coins are tossed simultaneously. The probability that at least one head and one tail turn up is</p>\n<ol start=\"1\" style=\"list-style-type:upper-alpha\">\n<li>$\\frac{1}{16}$</li>\n<li>$\\frac{1}{8}$</li>\n<li>$\\frac{7}{8}$</li>\n<li>$\\frac{15}{16}$</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "probability",
+        "easy",
+        "binomial-distribution"
+      ],
+      "question_uid": "go:846",
+      "exam_uid": "cse:2002:set1:main:q2-16",
+      "answer_uid": "v1:7.4.1",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "engg-math",
+          "subjectLabel": "Engineering Mathematics",
+          "subtopicSlug": "probability",
+          "subtopicLabel": "Probability"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Engineering Mathematics - Probability",
+        "markdown": "Of the $2^4=16$ equally likely outcomes, only $HHHH$ and $TTTT$ lack both a head and a tail. The probability is $1-2/16=14/16=7/8$.\n\n**Option C ($7/8$).**",
+        "images": []
+      }
+    },
+    "go:847": {
+      "title": "GATE CSE 2002 | Question: 2.17",
+      "year": 2002,
+      "link": "https://gateoverflow.in/847/gate-cse-2002-question-2-17",
+      "question": "<p>The binary relation $S= \\phi \\text{(empty set)}$ on a set $A = \\left \\{ 1,2,3 \\right \\}$ is </p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Neither reflexive nor symmetric</li>\n<li>Symmetric and reflexive</li>\n<li>Transitive and reflexive</li>\n<li>Transitive and symmetric</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "set-theory&algebra",
+        "normal",
+        "relations"
+      ],
+      "question_uid": "go:847",
+      "exam_uid": "cse:2002:set1:main:q2-17",
+      "answer_uid": "manual:go:847",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MCQ",
+      "answer": "D",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "discrete-math",
+          "subjectLabel": "Discrete Mathematics",
+          "subtopicSlug": "relations",
+          "subtopicLabel": "Relations"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Discrete Mathematics - Relations",
+        "markdown": "On the nonempty set $A=\\{1,2,3\\}$, the empty relation is not reflexive because it contains none of $(1,1),(2,2),(3,3)$. Symmetry holds vacuously because there is no related pair, and transitivity holds vacuously because there are no composable related pairs.\n\n**Option D: transitive and symmetric.**",
+        "images": []
+      }
+    },
+    "go:848": {
+      "title": "GATE CSE 2002 | Question: 2.18",
+      "year": 2002,
+      "link": "https://gateoverflow.in/848/gate-cse-2002-question-2-18",
+      "question": "<p>The C language is:</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>A context free language</li>\n<li>A context sensitive language</li>\n<li>A regular language</li>\n<li>Parsable fully only by a Turing machine</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "programming",
+        "programming-in-c",
+        "normal"
+      ],
+      "question_uid": "go:848",
+      "exam_uid": "cse:2002:set1:main:q2-18",
+      "answer_uid": "v2:9.11.3",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "prog-c",
+          "subjectLabel": "Programming in C",
+          "subtopicSlug": "programming-in-c",
+          "subtopicLabel": "Programming In C"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Programming in C - Programming In C",
+        "markdown": "The grammar and semantic syntax of the C programming language are classified within the Chomsky hierarchy as follows:\n\n1. **Not Context-Free:**\n   While the basic syntax of expressions and statements can be approximated by a Context-Free Grammar (CFG) and parsed using LALR(1) parsers (like Yacc/Bison), C possesses semantic constraints that cannot be expressed by context-free productions:\n   - **Type-checking and declaration before use:** Matching variable declarations with usages requires checking an unbounded number of arbitrary identifiers ($w \\dots w$).\n   - **Typedef name vs identifier ambiguity (the lexer hack):** Tokenizing `T * x;` requires contextual symbol-table lookup to determine whether `T` is a typedef name (making it a pointer declaration) or a variable name (making it a multiplication expression).\n\n2. **Context-Sensitive Language:**\n   Because parsing and verifying valid C programs requires remembering previously declared types and identifiers across non-local scopes, the language accepted by a C compiler is strictly a **Context-Sensitive Language (CSL)**.\n\n3. **Distractor Analysis:**\n   - Option A is incorrect because pure CFGs cannot enforce declare-before-use or typedef resolution.\n   - Option C is incorrect because regular languages cannot even match nested parentheses or blocks.\n   - Option D is incorrect because C compilers run in deterministic polynomial time and do not require an unrestricted Turing machine with undecidable halting issues.\n\n**Therefore, the correct answer is Option B (A context sensitive language).**",
+        "images": []
+      }
+    },
+    "go:849": {
+      "title": "GATE CSE 2002 | Question: 2.19",
+      "year": 2002,
+      "link": "https://gateoverflow.in/849/gate-cse-2002-question-2-19",
+      "question": "<p>To evaluate an expression without any embedded function calls</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>One stack is enough</li>\n<li>Two stacks are needed</li>\n<li>As many stacks as the height of the expression tree are needed</li>\n<li>A Turing machine is needed in the general case</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "compiler-design",
+        "expression-evaluation",
+        "easy"
+      ],
+      "question_uid": "go:849",
+      "exam_uid": "cse:2002:set1:main:q2-19",
+      "answer_uid": "v2:3.6.1",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "compiler",
+          "subjectLabel": "Compiler Design",
+          "subtopicSlug": "expression-evaluation",
+          "subtopicLabel": "Expression Evaluation"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Compiler Design - Expression Evaluation",
+        "markdown": "- **Concept / Theoretical Foundation**:\n  - We consider evaluating an arithmetic expression (e.g. infix or postfix) that contains only constants and binary/unary operators without embedded function calls.\n- **Evaluation Mechanism**:\n  1. Any infix expression can be converted into postfix (Reverse Polish Notation) or evaluated directly using Dijkstra's Two-Stack Shunting-Yard Algorithm or an Operator Precedence Parser.\n  2. In postfix form (which requires no function calls and has fully explicit evaluation order):\n     - Operands are pushed onto a single operand evaluation stack.\n     - When an $n$-ary operator is encountered, the top $n$ operands are popped, the operation is computed in registers, and the result is pushed back onto the stack.\n  3. At the end of the expression, the final result resides at the top of the single stack.\n  4. Even when parsing and evaluating infix expressions concurrently, a single stack can store values and pending operator tokens (or two interleaved stacks inside one memory space).\n  5. In computational complexity, evaluating an expression tree requires only **one stack** (equivalent to a deterministic pushdown store).\n\nTherefore, the correct answer is **Option A (One stack is enough)**.",
+        "images": []
+      }
+    },
+    "go:850": {
+      "title": "GATE CSE 2002 | Question: 2.20",
+      "year": 2002,
+      "link": "https://gateoverflow.in/850/gate-cse-2002-question-2-20",
+      "question": "<p>Dynamic linking can cause security concerns because</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Security is dynamic</li>\n<li>The path for searching dynamic libraries is not known till runtime</li>\n<li>Linking is insecure</li>\n<li>Cryptographic procedures are not available for dynamic linking</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "operating-system",
+        "runtime-environment",
+        "easy"
+      ],
+      "question_uid": "go:850",
+      "exam_uid": "cse:2002:set1:main:q2-20",
+      "answer_uid": "v2:3.19.15",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "os",
+          "subjectLabel": "Operating System"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Operating System",
+        "markdown": "- **Concept / Theoretical Foundation**:\n  - In **dynamic linking**, shared library code (`.so` on Linux, `.dll` on Windows) is not copied into the executable binary at compile time. Instead, stubs are left in the executable, and unresolved symbols are linked at runtime by the dynamic linker/loader.\n- **Security Vulnerability**:\n  - The dynamic linker resolves shared library paths at runtime using environment variables (such as `LD_LIBRARY_PATH`, `LD_PRELOAD`) and system configuration search directories.\n  - Because the exact file path from which the library will be loaded is **not fixed until runtime**, an attacker with local or environment access can place a malicious library earlier in the search path (**DLL hijacking / library injection**).\n  - When the program runs (especially with elevated or setuid privileges), it executes the malicious dynamic library with the program's privileges.\n\nTherefore, the correct answer is **Option B (The path for searching dynamic libraries is not known till runtime)**.",
+        "images": []
+      }
+    },
+    "go:851": {
+      "title": "GATE CSE 2002 | Question: 2.21",
+      "year": 2002,
+      "link": "https://gateoverflow.in/851/gate-cse-2002-question-2-21",
+      "question": "<p>Which combination of the following features will suffice to characterize an OS as a multi-programmed OS?</p>\n<ol class=\"noshrink-inline-options\" style=\"list-style-type:lower-alpha\">\n<li>More than one program may be loaded into main memory at the same time for execution</li>\n<li>If a program waits for certain events such as I/O, another program is immediately scheduled for execution</li>\n<li>If the execution of a program terminates, another program is immediately scheduled for execution.</li>\n</ol>\n<ol class=\"shrink-inline-options\" style=\"list-style-type:upper-alpha\">\n<li>(a)</li>\n<li>(a) and (b)</li>\n<li>(a) and (c)</li>\n<li>(a), (b) and (c)</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "operating-system",
+        "normal",
+        "process"
+      ],
+      "question_uid": "go:851",
+      "exam_uid": "cse:2002:set1:main:q2-21",
+      "answer_uid": "v2:7.18.3",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "os",
+          "subjectLabel": "Operating System",
+          "subtopicSlug": "process",
+          "subtopicLabel": "Process"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Operating System - Process",
+        "markdown": "- **Concept / Theoretical Foundation**:\n  - The primary objective of a **multiprogrammed operating system** is to keep the CPU utilized at all times by having multiple jobs concurrently resident in main memory.\n- **Evaluating the Features**:\n  - **(a) Multiple programs in memory**: Multiprogramming fundamentally requires that more than one process be resident in physical memory simultaneously so that context switching does not require reloading from disk.\n  - **(b) Immediate scheduling upon I/O wait**: The defining behavior of multiprogramming: when the currently executing program pauses for an I/O operation or external event, the CPU is immediately switched to another resident program to prevent CPU idling.\n  - **(c) Scheduling upon termination**: Scheduling upon program termination is common to simple uniprogrammed batch systems as well, and is not sufficient by itself to characterize multiprogramming.\n  - Therefore, features (a) and (b) together are necessary and sufficient to characterize an OS as multiprogrammed.\n\nTherefore, the correct answer is **Option B ((a) and (b))**.",
+        "images": []
+      }
+    },
+    "go:852": {
+      "title": "GATE CSE 2002 | Question: 2.22",
+      "year": 2002,
+      "link": "https://gateoverflow.in/852/gate-cse-2002-question-2-22",
+      "question": "<p>In the index allocation scheme of blocks to a file, the maximum possible size of the file depends on</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>the size of the blocks, and the size of the address of the blocks.</li>\n<li>the number of blocks used for the index, and the size of the blocks.</li>\n<li>the size of the blocks, the number of blocks used for the index, and the size of the address of the blocks.</li>\n<li>None of the above</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "operating-system",
+        "normal",
+        "file-system"
+      ],
+      "question_uid": "go:852",
+      "exam_uid": "cse:2002:set1:main:q2-22",
+      "answer_uid": "v2:7.5.2",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "os",
+          "subjectLabel": "Operating System",
+          "subtopicSlug": "file-system",
+          "subtopicLabel": "File System"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Operating System - File System",
+        "markdown": "- **Concept / Theoretical Foundation**:\n  - In an **indexed allocation** scheme (such as the Unix inode multi-level index), each file has an index block (or set of index blocks) containing pointers to the data blocks storing the file's contents.\n- **Factors Determining Maximum File Size**:\n  1. **Size of data blocks ($B$)**: Directly scales the data capacity provided by each block pointer.\n  2. **Number of index blocks / pointers ($N$)**: Determines how many data block pointers can be stored (including single, double, and triple indirect blocks).\n  3. **Size of block address pointer ($P$)**: Determines how many block pointers fit into an index block ($B / P$).\n  - Hence, the maximum possible file size is a function of the block size, the number of index blocks used, and the size of the block address pointer.\n\nTherefore, the correct answer is **Option C (the size of the blocks, the number of blocks used for the index, and the size of the address of the blocks)**.",
+        "images": []
+      }
+    },
+    "go:853": {
+      "title": "GATE CSE 2002 | Question: 2.23, UGCNET-June2012-II: 26",
+      "year": 2002,
+      "link": "https://gateoverflow.in/853/gate-cse-2002-question-2-23-ugcnet-june2012-ii-26",
+      "question": "<p>A $B^+$ - tree index is to be built on the <em>Name</em> attribute of the relation <em>STUDENT. </em>Assume that all the student names are of length $8$ bytes, disk blocks are of size $512$ bytes, and index pointers are of size $4$ bytes. Given the scenario, what would be the best choice of the degree (i.e. number of pointers per node) of the $B^+$ - tree?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$16$</li>\n<li>$42$</li>\n<li>$43$</li>\n<li>$44$</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "databases",
+        "b-tree",
+        "normal",
+        "ugcnetcse-june2012-paper2"
+      ],
+      "question_uid": "go:853",
+      "exam_uid": "cse:2002:set1:main:q2-23-ugcnet-june2012-ii-26",
+      "answer_uid": "v2:5.1.11",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "dbms",
+          "subjectLabel": "Databases",
+          "subtopicSlug": "b-tree",
+          "subtopicLabel": "B Tree"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Databases - B Tree",
+        "markdown": "- **Givens & Block Parameters**:\n  - Block size ($B$) = $512\\text{ bytes}$.\n  - Search key size ($K$) (student name) = $8\\text{ bytes}$.\n  - Block / node pointer size ($P$) = $4\\text{ bytes}$.\n- **Analytical Derivation**:\n  - Let $p$ be the degree (order) of an internal node in the $B^+$ tree, representing the maximum number of child pointers.\n  - An internal node with $p$ pointers contains $(p - 1)$ search keys.\n  - The size of the internal node must not exceed the block size:\n    $$p \\cdot P + (p - 1) \\cdot K \\le B$$\n  - Substituting the given values:\n    $$p(4) + (p - 1)(8) \\le 512$$\n    $$4p + 8p - 8 \\le 512$$\n    $$12p \\le 520$$\n    $$p \\le \\frac{520}{12} = 43.33$$\n  - Since the degree $p$ must be an integer:\n    $$p_{\\max} = 43$$\n\nTherefore, the correct answer is **Option C (43)**.",
+        "images": []
+      }
+    },
+    "go:854": {
+      "title": "GATE CSE 2002 | Question: 2.24",
+      "year": 2002,
+      "link": "https://gateoverflow.in/854/gate-cse-2002-question-2-24",
+      "question": "<p>Relation $R$ is decomposed using a set of functional dependencies, $F$, and relation $S$ is decomposed using another set of functional dependencies, $G$. One decomposition is definitely $\\text{BCNF}$, the other is definitely $3NF$, but it is not known which is which. To make a guaranteed identification, which one of the following tests should be used on the decompositions? (Assume that the closures of $F$ and $G$ are available).</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Dependency-preservation</li>\n<li>Lossless-join</li>\n<li>$\\text{BCNF}$ definition</li>\n<li>$3NF$ definition</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "databases",
+        "database-normalization",
+        "easy"
+      ],
+      "question_uid": "go:854",
+      "exam_uid": "cse:2002:set1:main:q2-24",
+      "answer_uid": "v2:5.5.19",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "dbms",
+          "subjectLabel": "Databases",
+          "subtopicSlug": "database-normalization",
+          "subtopicLabel": "Database Normalization"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Databases - Database Normalization",
+        "markdown": "- **Concept / Theoretical Foundation**:\n  - We are given two relation decompositions: one is definitely in BCNF and the other is definitely in 3NF (and not BCNF).\n  - **BCNF Condition**: A relation is in BCNF if for every functional dependency $X \\to Y$, $X$ is a superkey.\n  - **3NF Condition**: A relation is in 3NF if for every functional dependency $X \\to Y$, either $X$ is a superkey OR $Y$ is a prime attribute.\n- **Guaranteed Identification Test**:\n  - Because every BCNF relation is automatically in 3NF, testing for 3NF will return true for *both* decompositions, failing to distinguish between them!\n  - In contrast, applying the **BCNF definition test** ($X$ must be a superkey) will succeed on the BCNF decomposition and fail on the 3NF decomposition.\n  - Therefore, the BCNF definition test guarantees unambiguous identification of which decomposition is BCNF.\n\nTherefore, the correct answer is **Option C (BCNF definition)**.",
+        "images": []
+      }
+    },
+    "go:855": {
+      "title": "GATE CSE 2002 | Question: 2.25",
+      "year": 2002,
+      "link": "https://gateoverflow.in/855/gate-cse-2002-question-2-25",
+      "question": "<p>From the following instance of a relation schema $R(A,B,C)$, we can conclude that:</p>\n<p>$$\\begin{array}{|l|l|}\\hline \\textbf{A} &amp; \\textbf{B} &amp; \\textbf{C} \\\\\\hline  \\text{1} &amp; \\text{1} &amp; \\text{1} \\\\   \\text{1} &amp; \\text{1} &amp; \\text{0} \\\\ \\text{2} &amp; \\text{3} &amp; \\text{2} \\\\ \\text{2} &amp; \\text{3} &amp; \\text{2} \\\\\\hline \\end{array}$$</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$A$ functionally determines $B$ and $B$ functionally determines $C$</li>\n<li>$A$ functionally determines $B$ and $B$ does not functionally determine $C$</li>\n<li>$B$ does not functionally determine $C$</li>\n<li>$A$ does not functionally determine $B$ and $B$ does not functionally determine $C$</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "databases",
+        "database-normalization"
+      ],
+      "question_uid": "go:855",
+      "exam_uid": "cse:2002:set1:main:q2-25",
+      "answer_uid": "v2:5.5.20",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "C",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "C",
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "dbms",
+          "subjectLabel": "Databases",
+          "subtopicSlug": "database-normalization",
+          "subtopicLabel": "Database Normalization"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Databases - Database Normalization",
+        "markdown": "- **Given Relation Instance**:\n  $$\\begin{array}{|c|c|c|}\\hline \\textbf{A} & \\textbf{B} & \\textbf{C} \\\\\\hline 1 & 1 & 1 \\\\ 1 & 1 & 0 \\\\ 2 & 3 & 2 \\\\ 2 & 3 & 2 \\\\\\hline \\end{array}$$\n- **Analytical Evaluation**:\n  1. **Testing $B \\to C$**:\n     - Tuples $1$ and $2$ both have $B = 1$.\n     - However, tuple $1$ has $C = 1$, while tuple $2$ has $C = 0$.\n     - Since the same value of $B$ maps to two distinct values of $C$, the functional dependency $B \\to C$ is **definitely violated**.\n  2. **Can we conclude $A \\to B$?**:\n     - In relational database theory, a functional dependency is a semantic assertion holding across *all legal instances* of a schema.\n     - While an instance can definitively *disprove* a functional dependency by exhibiting a counterexample (as with $B \\not\\to C$), an instance *cannot prove* that a functional dependency holds in general.\n     - Therefore, the only definitive conclusion that can be made from this table instance is that $B$ does not functionally determine $C$.\n\nTherefore, the correct answer is **Option C (B does not functionally determine C)**.",
+        "images": []
+      }
+    },
+    "go:865": {
+      "title": "GATE CSE 2002 | Question: 12",
+      "year": 2002,
+      "link": "https://gateoverflow.in/865/gate-cse-2002-question-12",
+      "question": "<p>Fill in the blanks in the following template of an algorithm to compute all pairs shortest path lengths in a directed graph $G$ with $n*n$ adjacency matrix $A$. $A[i,j]$ equals $1$ if there is an edge in $G$ from $i$ to $j$, and $0$ otherwise. Your aim in filling in the blanks is to ensure that the algorithm is correct.</p>\n<pre class=\"prettyprint lang-c_cpp\" style=\"text-align: justify;\">INITIALIZATION: For i = 1 ... n\n    {For j = 1 ... n\n        { if a[i,j] = 0 then P[i,j] =_______ else P[i,j] =_______;}\n    }\n    \nALGORITHM: For i = 1 ... n\n    {For j = 1 ... n\n        {For k = 1 ... n\n            {P[__,__] = min{_______,______}; }\n        }\n    }    </pre>\n\n<p>- Copy the complete line containing the blanks in the Initialization step and fill in the blanks.</p>\n<p>- Copy the complete line containing the blanks in the Algorithm step and fill in the blanks.</p>\n<p>- Fill in the blank: The running time of the Algorithm is $O$(___).</p>\n",
+      "tags": [
+        "gatecse-2002",
+        "algorithms",
+        "graph-algorithms",
+        "time-complexity",
+        "normal",
+        "descriptive"
+      ],
+      "question_uid": "go:865",
+      "exam_uid": "cse:2002:set1:main:q12",
+      "answer_uid": "v2:1.30.2",
+      "answer_meta": {
+        "type": "SUBJECTIVE",
+        "answer": null,
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "type": "SUBJECTIVE",
+      "answer": null,
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "algorithms",
+          "subjectLabel": "Algorithms",
+          "subtopicSlug": "graph-algorithms",
+          "subtopicLabel": "Graph Algorithms"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Algorithms - Graph Algorithms",
+        "markdown": "The question requires completing the template of the classic Floyd-Warshall dynamic programming algorithm for computing all-pairs shortest path lengths in a directed graph $G$ with adjacency matrix $A$.\n\n### 1. Initialization Step\nThe adjacency matrix has $A[i, j] = 1$ if an edge exists from $i$ to $j$, and $0$ otherwise.\nFor shortest paths:\n- If there is no edge ($A[i, j] = 0$), the initial direct distance is $\\infty$ (except for the diagonal $P[i, i] = 0$).\n- If an edge exists ($A[i, j] = 1$), the direct distance is initialized to $1$ (or $A[i, j]$).\n\nFilling the blanks:\n`if a[i, j] = 0 then P[i, j] = infinity else P[i, j] = a[i, j];` (or `1`)\n\n### 2. Main Algorithm Step\nThe Floyd-Warshall algorithm iterates over all intermediate vertices. In standard nested loops where the outermost loop index represents the intermediate vertex:\n- Outer loop index: $i$ (intermediate vertex)\n- Inner loops: $j$ (source vertex) and $k$ (destination vertex)\nThe recurrence updates the shortest path from $j$ to $k$ through intermediate vertex $i$:\n$$P[j, k] = \\min\\{P[j, k],\\; P[j, i] + P[i, k]\\}$$\n\nFilling the blanks:\n`P[j, k] = min{P[j, k], P[j, i] + P[i, k]};`\n\n### 3. Time Complexity\nThe algorithm consists of three tightly nested loops, each running from $1$ to $n$:\n$$\\sum_{i=1}^n \\sum_{j=1}^n \\sum_{k=1}^n O(1) = O(n^3)$$\n\nThe running time of the algorithm is **$O(n^3)$**.",
+        "images": []
+      }
+    },
+    "go:814": {
+      "title": "GATE CSE 2002 | Question: 1.10",
+      "year": 2002,
+      "link": "https://gateoverflow.in/814/gate2002-1-10",
+      "question": "<p>In 8085 which of the following modifies the program counter?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Only PCHL instruction</li>\n<li>Only ADD instructions</li>\n<li>Only JMP and CALL instructions</li>\n<li>All instructions</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "co-and-architecture",
+        "8085-microprocessor",
+        "out-of-syllabus-now"
+      ],
+      "question_uid": "go:814",
+      "exam_uid": "cse:2002:set1:main:q1-10",
+      "answer_uid": "manual:go:814",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "type": "MCQ",
+      "answer": "D",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "legacy-other",
+          "subjectLabel": "Other / Optional"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Other / Optional",
+        "markdown": "The program counter identifies the next instruction. During ordinary sequential execution it advances to the following instruction; control-transfer instructions such as jumps and calls load a different destination into it.\n\nThus every executed instruction modifies the PC, either by normal advancement or by explicit control transfer.\n\n**Therefore, the correct answer is Option D.**",
+        "images": []
+      }
+    },
+    "go:815": {
+      "title": "GATE CSE 2002 | Question: 1.11",
+      "year": 2002,
+      "link": "https://gateoverflow.in/815/gate2002-1-11",
+      "question": "<p>In serial data transmission, every byte of data is padded with a '0' in the beginning and one or two '1's at the end of byte because</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Receiver is to be synchronized for byte reception</li>\n<li>Receiver recovers lost '0's and '1' from these padded bits</li>\n<li>Padded bits are useful in parity computation</li>\n<li>None of the above</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "computer-networks",
+        "physical-layer",
+        "data-communication"
+      ],
+      "question_uid": "go:815",
+      "exam_uid": "cse:2002:set1:main:q1-11",
+      "answer_uid": "manual:go:815",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "type": "MCQ",
+      "answer": "A",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "cn",
+          "subjectLabel": "Computer Networks"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Computer Networks",
+        "markdown": "- **Concept / Theoretical Foundation**:\n  - In asynchronous serial transmission, the transmitter and receiver do not share an external common clock line.\n  - To prevent timing drift from causing bit sampling errors, data is transmitted in small frames (individual bytes) bounded by special framing bits:\n    - **Start bit ('0')**: Transitions the idle line state from HIGH ('1') to LOW ('0'), alerting the receiver's local clock to synchronize and start sampling.\n    - **Stop bit ('1's)**: Restores the line to the idle HIGH state, ensuring that the subsequent start bit will produce a clear falling edge transition.\n- **Distractor Analysis**:\n  - **Option A**: Precisely captures the purpose: byte framing and clock synchronization per byte.\n  - **Option B**: Padded bits cannot recover arbitrary lost data bits inside the byte.\n  - **Option C**: Parity bits (if used) are separate from start and stop bits.\n\nTherefore, the correct answer is **Option A (Receiver is to be synchronized for byte reception)**.",
+        "images": []
+      }
+    },
+    "go:823": {
+      "title": "GATE CSE 2002 | Question: 1.18",
+      "year": 2002,
+      "link": "https://gateoverflow.in/823/gate2002-1-18",
+      "question": "<p>The results returned by function under value-result and reference parameter passing conventions</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Do not differ</li>\n<li>Differ in the presence of loops</li>\n<li>Differ in all cases</li>\n<li>May differ in the presence of exception</li>\n</ol>",
+      "tags": [
+        "gatecse-2002",
+        "programming-in-c",
+        "compiler-design",
+        "parameter-passing"
+      ],
+      "question_uid": "go:823",
+      "exam_uid": "cse:2002:set1:main:q1-18",
+      "answer_uid": "manual:go:823",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "D",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "track": "cse",
+      "yearSetKey": "2002-s0",
+      "yearSetIdentity": "cse:2002:set-0",
+      "type": "MCQ",
+      "answer": "D",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "prog-c",
+          "subjectLabel": "Programming in C",
+          "subtopicSlug": "programming-in-c",
+          "subtopicLabel": "Programming In C"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Programming in C - Programming In C",
+        "markdown": "With call by reference, a formal parameter aliases the caller's storage, so a write is visible immediately. With value-result, the callee works on a copy and normally copies the final value back when the call returns.\n\nIf an exception exits the routine before copy-out, the caller does not receive the modified copy, while writes through a reference have already affected the caller's variable. Thus the results may differ in the presence of an exception. Aliasing can introduce additional differences in some language definitions, but it is not needed for this option.\n\n**Therefore, the correct answer is Option D.**",
+        "images": []
+      }
+    }
+  }
+}

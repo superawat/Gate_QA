@@ -1,0 +1,467 @@
+{
+  "generatedAt": "2026-12-07T10:34:54.841Z",
+  "shardKey": "1989-s0",
+  "yearSetKey": "1989-s0",
+  "yearSetIdentity": "cse:1989:set-0",
+  "track": "cse",
+  "year": 1989,
+  "set": null,
+  "label": "1989",
+  "questionCount": 9,
+  "recordsByQuestionUid": {
+    "go:10905": {
+      "title": "GATE CSE 1989 | Question: 1-vii, ISRO2015-14",
+      "year": 1989,
+      "link": "https://gateoverflow.in/10905/gate-cse-1989-question-1-vii-isro2015-14",
+      "question": "<p>A hash table with ten buckets with one slot per bucket is shown in the following figure. The symbols $S1$ to $S7$ initially entered using a hashing function with linear probing. The maximum number of comparisons needed in searching an item that is not present is</p>\n<p style=\"text-align:center\"><img alt=\"\" height=\"294\" src=\"/Gate_QA/question-images/13587038966801485214.webp\" width=\"68\"/></p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$4$</li>\n<li>$5$</li>\n<li>$6$</li>\n<li>$3$</li>\n</ol>",
+      "tags": [
+        "hashing",
+        "isro2015",
+        "gate1989",
+        "algorithms",
+        "normal"
+      ],
+      "question_uid": "go:10905",
+      "exam_uid": "cse:1989:set1:main:q1-vii-isro2015-14",
+      "answer_uid": "v2:1.16.1",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "B",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "B",
+      "track": "cse",
+      "yearSetKey": "1989-s0",
+      "yearSetIdentity": "cse:1989:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "algorithms",
+          "subjectLabel": "Algorithms",
+          "subtopicSlug": "hashing",
+          "subtopicLabel": "Hashing"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Data Structures & Algorithms - Hash Table Search with Linear Probing (Unsuccessful Search)",
+        "markdown": "### 1. Hash Table Configuration\nA hash table has $M = 10$ buckets indexed $0$ through $9$ with linear probing. The occupancy status is:\n- Index $0$: $S_7$ (Occupied)\n- Index $1$: $S_1$ (Occupied)\n- Index $2$: **Empty**\n- Index $3$: $S_4$ (Occupied)\n- Index $4$: $S_2$ (Occupied)\n- Index $5$: **Empty**\n- Index $6$: $S_5$ (Occupied)\n- Index $7$: **Empty**\n- Index $8$: $S_6$ (Occupied)\n- Index $9$: $S_3$ (Occupied)\n\n---\n\n### 2. Mechanism of Unsuccessful Search in Linear Probing\nWhen searching for a key $K$ that is not present in the table:\n1. The search begins at bucket $h(K)$.\n2. If bucket $h(K)$ is occupied, the key is compared with the occupant, and probing continues sequentially to bucket $(h(K) + 1) \\bmod 10$.\n3. Probing terminates when an **empty bucket** is reached, confirming the key is absent.\n4. The number of comparisons equals the number of occupied buckets inspected along the probe sequence plus $1$ (for the empty bucket that terminates the search).\n\n---\n\n### 3. Analysis of All Possible Hash Starting Locations\n- **Hash starts at index $8$**:\n  Probes $8$ ($S_6$), $9$ ($S_3$), wraps to $0$ ($S_7$), $1$ ($S_1$), and terminates at $2$ (**Empty**).\n  $$\\text{Comparisons} = 1 + 1 + 1 + 1 + 1 = 5$$\n- **Hash starts at index $9$**:\n  Probes $9$ ($S_3$), $0$ ($S_7$), $1$ ($S_1$), and terminates at $2$ (**Empty**).\n  $$\\text{Comparisons} = 1 + 1 + 1 + 1 = 4$$\n- **Hash starts at index $0$**:\n  Probes $0$ ($S_7$), $1$ ($S_1$), and terminates at $2$ (**Empty**).\n  $$\\text{Comparisons} = 1 + 1 + 1 = 3$$\n- **Hash starts at index $3$**:\n  Probes $3$ ($S_4$), $4$ ($S_2$), and terminates at $5$ (**Empty**).\n  $$\\text{Comparisons} = 1 + 1 + 1 = 3$$\n- **Hash starts at index $6$**:\n  Probes $6$ ($S_5$), and terminates at $7$ (**Empty**).\n  $$\\text{Comparisons} = 1 + 1 = 2$$\n- **Hash starts at an empty slot ($2, 5, 7$)**:\n  Terminates immediately after $1$ comparison.\n\n---\n\n### 4. Maximum Comparisons\nThe longest cluster wraps around the end of the table ($8 \\to 9 \\to 0 \\to 1 \\to 2$), requiring **5 comparisons**.\n\n---\n\n### 5. Conclusion\nTherefore, the maximum number of comparisons needed in searching an item that is not present is **5 (Option B)**.",
+        "images": []
+      }
+    },
+    "go:87095": {
+      "title": "GATE CSE 1989 | Question: 3-i",
+      "year": 1989,
+      "link": "https://gateoverflow.in/87095/gate-cse-1989-question-3-i",
+      "question": "<p>An unrestricted use of the \"go to\" statement is harmful because of which of the following reason (s):</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>It makes it more difficult to verify programs.</li>\n<li>It makes programs more inefficient.</li>\n<li>It makes it more difficult to modify existing programs.</li>\n<li>It results in the compiler generating longer machine code.</li>\n</ol>",
+      "tags": [
+        "gate1989",
+        "normal",
+        "programming",
+        "goto"
+      ],
+      "question_uid": "go:87095",
+      "exam_uid": "cse:1989:set1:main:q3-i",
+      "answer_uid": "v2:9.4.1",
+      "answer_meta": {
+        "type": "MCQ",
+        "answer": "A",
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": "A",
+      "track": "cse",
+      "yearSetKey": "1989-s0",
+      "yearSetIdentity": "cse:1989:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "prog-c",
+          "subjectLabel": "Programming in C",
+          "subtopicSlug": "goto",
+          "subtopicLabel": "Goto"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MCQ",
+      "detailed_solution": {
+        "concept": "Programming in C & Software Engineering - Structured Programming & Dijkstra's Goto Argument",
+        "markdown": "### 1. Historical & Theoretical Context: Structured Programming\nIn 1968, Edsger W. Dijkstra published his seminal letter *\"Go To Statement Considered Harmful\"*, which laid the theoretical foundations for modern structured programming.\n- Dijkstra demonstrated that a programmer's ability to reason about and formally verify program correctness depends on establishing a clear correspondence between the **static textual structure** of the program and its **dynamic execution process**.\n- Structured programming primitives (sequencing, selection `if-then-else`, and iteration `while-do`) maintain strict single-entry, single-exit execution paths where program state invariants can be attached to textual coordinates using Hoare logic and inductive assertions.\n\n---\n\n### 2. Why Unrestricted \"Go To\" is Harmful\nWhen unrestricted `goto` statements are introduced:\n- **Destruction of Static-Dynamic Equivalence**: Control can jump arbitrarily between non-local code segments (\"spaghetti code\"), creating arbitrary execution paths.\n- **Difficulty of Formal Verification**: To prove that a program meets its specification (e.g., establishing loop invariants, pre-conditions, and post-conditions), one must account for every possible entry path into each statement. Unrestricted `goto` makes computing precondition/postcondition assertions mathematically intractable.\n- **Program Correctness**: Consequently, verifying that the program behaves correctly under all possible inputs becomes exceedingly difficult.\n\n---\n\n### 3. Distractor Analysis\n- **Option A (It makes it more difficult to verify programs)**: This is the precise reason identified by Dijkstra and computer science foundations.\n- **Option B (It makes programs more inefficient)**: False. A `goto` statement translates into a single unconditional jump instruction (`JMP`), which is execution-efficient at the machine level.\n- **Option C (It makes it more difficult to modify existing programs)**: While modification is practically cumbersome, the fundamental computer science reason against `goto` is the mathematical intractability of formal program verification.\n- **Option D (It results in the compiler generating longer machine code)**: False. Direct jumps generate very compact branch instructions (often fewer bytes than loop setup and guard blocks).\n\n---\n\n### 4. Conclusion\nTherefore, unrestricted use of the \"go to\" statement is harmful primarily because **it makes it more difficult to verify programs (Option A)**.",
+        "images": []
+      }
+    },
+    "go:87117": {
+      "title": "GATE CSE 1989 | Question: 3-ii",
+      "year": 1989,
+      "link": "https://gateoverflow.in/87117/gate-cse-1989-question-3-ii",
+      "question": "<p>Context-free languages and regular languages are both closed under the operation (s) of :</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Union</li>\n<li>Intersection</li>\n<li>Concatenation</li>\n<li>Complementation</li>\n</ol>",
+      "tags": [
+        "gate1989",
+        "easy",
+        "theory-of-computation",
+        "closure-property",
+        "multiple-selects"
+      ],
+      "question_uid": "go:87117",
+      "exam_uid": "cse:1989:set1:main:q3-ii",
+      "answer_uid": "v2:10.1.1",
+      "answer_meta": {
+        "type": "MSQ",
+        "answer": [
+          "A",
+          "C"
+        ],
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": [
+        "A",
+        "C"
+      ],
+      "track": "cse",
+      "yearSetKey": "1989-s0",
+      "yearSetIdentity": "cse:1989:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "toc",
+          "subjectLabel": "Theory of Computation",
+          "subtopicSlug": "closure-property",
+          "subtopicLabel": "Closure Property"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MSQ",
+      "detailed_solution": {
+        "concept": "Theory of Computation - Closure Properties of Regular and Context-Free Languages",
+        "markdown": "### 1. Closure Properties of Regular Languages\nRegular languages ($RL$) are recognized by finite automata and are closed under virtually all standard language operations:\n- **Union**: If $L_1, L_2 \\in RL$, then $L_1 \\cup L_2 \\in RL$ (via NFA with $\\epsilon$-transitions to start states).\n- **Concatenation**: If $L_1, L_2 \\in RL$, then $L_1 L_2 \\in RL$.\n- **Intersection**: If $L_1, L_2 \\in RL$, then $L_1 \\cap L_2 \\in RL$ (via product DFA).\n- **Complementation**: If $L \\in RL$, then $\\overline{L} = \\Sigma^* \\setminus L \\in RL$ (via inverting accepting/non-accepting states in a DFA).\n\n---\n\n### 2. Closure Properties of Context-Free Languages\nContext-Free Languages ($CFL$) are generated by context-free grammars and recognized by pushdown automata (PDA):\n- **Union (Closed $\\implies$ Option A)**:\n  Let $G_1 = (V_1, \\Sigma, R_1, S_1)$ and $G_2 = (V_2, \\Sigma, R_2, S_2)$ generate $L_1$ and $L_2$. Create a new start symbol $S$ with rule:\n  $$S \\to S_1 \\mid S_2$$\n  The resulting grammar generates $L_1 \\cup L_2$, proving CFLs are closed under union.\n\n- **Concatenation (Closed $\\implies$ Option C)**:\n  Using new start symbol $S$ with rule:\n  $$S \\to S_1 S_2$$\n  The resulting grammar generates $L_1 L_2$, proving CFLs are closed under concatenation.\n\n- **Intersection (NOT Closed $\\implies$ Option B)**:\n  Consider the classic CFLs:\n  $$L_1 = \\{a^n b^n c^m \\mid n, m \\ge 0\\}, \\quad L_2 = \\{a^m b^n c^n \\mid m, n \\ge 0\\}$$\n  Both $L_1$ and $L_2$ are context-free. However, their intersection is:\n  $$L_1 \\cap L_2 = \\{a^n b^n c^n \\mid n \\ge 0\\}$$\n  which requires comparing counts of three independent symbols, a non-context-free language (proven via the Pumping Lemma for CFLs).\n\n- **Complementation (NOT Closed $\\implies$ Option D)**:\n  By De Morgan's Law:\n  $$L_1 \\cap L_2 = \\overline{\\overline{L_1} \\cup \\overline{L_2}}$$\n  If CFLs were closed under complementation, they would also be closed under intersection, which they are not. Hence, CFLs are not closed under complementation.\n\n---\n\n### 3. Conclusion\nBoth context-free languages and regular languages are closed under **Union (Option A)** and **Concatenation (Option C)**.",
+        "images": []
+      }
+    },
+    "go:87123": {
+      "title": "GATE CSE 1989 | Question: 3-iii",
+      "year": 1989,
+      "link": "https://gateoverflow.in/87123/gate-cse-1989-question-3-iii",
+      "question": "<p>Which of the following problems are undecidable?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Membership problem in context-free languages.</li>\n<li>Whether a given context-free language is regular.</li>\n<li>Whether a finite state automation halts on all inputs.</li>\n<li>Membership problem for type $0$ languages.</li>\n</ol>",
+      "tags": [
+        "gate1989",
+        "normal",
+        "theory-of-computation",
+        "decidability",
+        "multiple-selects"
+      ],
+      "question_uid": "go:87123",
+      "exam_uid": "cse:1989:set1:main:q3-iii",
+      "answer_uid": "v2:10.5.4",
+      "answer_meta": {
+        "type": "MSQ",
+        "answer": [
+          "B",
+          "D"
+        ],
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": [
+        "B",
+        "D"
+      ],
+      "track": "cse",
+      "yearSetKey": "1989-s0",
+      "yearSetIdentity": "cse:1989:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "toc",
+          "subjectLabel": "Theory of Computation",
+          "subtopicSlug": "decidability",
+          "subtopicLabel": "Decidability"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MSQ",
+      "detailed_solution": {
+        "concept": "Theory of Computation - Decidability of Formal Languages & Automata",
+        "markdown": "### 1. Overview of Decision Problems in Formal Languages\nA problem is **decidable** if there exists a Turing Machine (algorithm) that halts on all inputs and correctly answers \"yes\" or \"no\". Otherwise, it is **undecidable**.\n\n---\n\n### 2. Analysis of Each Statement\n\n#### (A) Membership Problem in Context-Free Languages ($w \\in L(G)$?)\n- Given a Context-Free Grammar $G$ and a string $w$ of length $n$:\n- We can convert $G$ to Chomsky Normal Form (CNF) and apply the **CYK algorithm** (Cocke-Younger-Kasami dynamic programming), which decides membership in $O(n^3 \\cdot |G|)$ time.\n- Alternatively, Earley's algorithm decides it in $O(n^3)$ time.\n- Therefore, the membership problem for CFLs is **Decidable**.\n\n#### (B) Whether a Given Context-Free Language is Regular ($L(G)$ is regular?)\n- Given an arbitrary CFG $G$, deciding whether there exists an equivalent DFA / regular grammar is famously **Undecidable**.\n- This is proven by reduction from the Post Correspondence Problem (PCP) or by reducing the validity of computation histories of a Turing Machine to the regularity of a context-free grammar.\n- Therefore, this problem is **Undecidable $\\implies$ Option B**.\n\n#### (C) Whether a Finite State Automaton Halts on All Inputs\n- A Deterministic Finite Automaton (DFA) on an input string $w = a_1 a_2 \\dots a_n$ processes exactly one symbol per step across total transition function $\\delta: Q \\times \\Sigma \\to Q$.\n- After consuming all $n$ symbols in exactly $n$ steps, the DFA stops and checks whether its current state $q \\in F$. It has no internal looping mechanism or unbounded tape that could prevent halting.\n- Therefore, a finite state automaton **always halts** on all finite inputs, making this question trivially **Decidable**.\n\n#### (D) Membership Problem for Type 0 Languages ($w \\in L(M)$?)\n- In the Chomsky Hierarchy, Type 0 languages are the **Recursively Enumerable (RE)** languages, which are recognized by general Turing Machines.\n- Deciding whether an arbitrary Turing Machine $M$ accepts an arbitrary string $w$ is the classical **Halting / Acceptance Problem** ($A_{TM} = \\{\\langle M, w \\rangle \\mid M \\text{ accepts } w\\}$).\n- By Turing's theorem (1936), $A_{TM}$ is **Undecidable**.\n- Therefore, this problem is **Undecidable $\\implies$ Option D**.\n\n---\n\n### 3. Conclusion\nThe undecidable problems are **Option B** (Whether a given CFL is regular) and **Option D** (Membership problem for Type 0 languages).",
+        "images": []
+      }
+    },
+    "go:87143": {
+      "title": "GATE CSE 1989 | Question: 3-ixa",
+      "year": 1989,
+      "link": "https://gateoverflow.in/87143/gate-cse-1989-question-3-ixa",
+      "question": "<p>Which one of the following statements (s) is/are FALSE?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Overlaying is used to run a program, which is longer than the address space of the computer.</li>\n<li>Optimal binary search tree construction can be performed efficiently by using dynamic programming.</li>\n<li>Depth first search cannot be used to find connected components of a graph.</li>\n<li>Given the prefix and postfix walls over a binary tree, the binary tree can be uniquely constructed.</li>\n</ol>",
+      "tags": [
+        "normal",
+        "gate1989",
+        "binary-tree",
+        "graph-search",
+        "multiple-selects"
+      ],
+      "question_uid": "go:87143",
+      "exam_uid": "cse:1989:set1:main:q3-ixa",
+      "answer_uid": "v2:8.5.6",
+      "answer_meta": {
+        "type": "MSQ",
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "track": "cse",
+      "yearSetKey": "1989-s0",
+      "yearSetIdentity": "cse:1989:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "prog-ds",
+          "subjectLabel": "Programming and DS",
+          "subtopicSlug": "binary-tree",
+          "subtopicLabel": "Binary Tree"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MSQ",
+      "detailed_solution": {
+        "concept": "Data Structures & Systems - Overlays, DFS Components, Tree Reconstructions, and Optimal BSTs",
+        "markdown": "### 1. Evaluation of Each Statement\n\n#### Statement A: \"Overlaying is used to run a program, which is longer than the address space of the computer.\"\n- **Analysis**:\n  - Overlays were developed before virtual memory to run programs whose total memory requirement exceeded the available **physical main memory** (RAM).\n  - The programmer breaks the program into independent logical modules (an overlay driver and mutually exclusive phases). Only active modules reside in RAM at any given time.\n  - However, all overlay modules must still fit and be addressed within the **logical address space** supported by the CPU architecture (e.g., a 16-bit processor has a 64 KB address space; an overlay cannot exceed the computer's address space).\n  - Stating that overlaying runs a program longer than the address space of the computer is **FALSE $\\implies$ Option A**.\n\n#### Statement B: \"Optimal binary search tree construction can be performed efficiently by using dynamic programming.\"\n- **Analysis**:\n  - Given $n$ sorted keys $k_1 < k_2 < \\dots < k_n$ with search probabilities, the optimal BST minimizes expected search cost.\n  - Using Knuth's dynamic programming formulation, optimal subtrees are computed recursively using subproblems of size $O(n^2)$.\n  - The standard DP algorithm runs in $O(n^3)$ time (and $O(n^2)$ using Knuth's quadrangle inequality optimization).\n  - Hence, optimal BST construction can be performed efficiently using dynamic programming.\n  - This statement is **TRUE**.\n\n#### Statement C: \"Depth first search cannot be used to find connected components of a graph.\"\n- **Analysis**:\n  - In an undirected graph $G = (V, E)$, a single Depth First Search (DFS) call starting at vertex $v$ visits every vertex in the connected component containing $v$.\n  - By wrapping DFS in an outer loop over all vertices $V$, we discover each connected component in linear time:\n    $$T(V, E) = O(|V| + |E|)$$\n  - Therefore, stating that DFS *cannot* be used is **FALSE $\\implies$ Option C**.\n\n#### Statement D: \"Given the prefix and postfix walls [traversals] over a binary tree, the binary tree can be uniquely constructed.\"\n- **Analysis**:\n  - A preorder (prefix) traversal lists $\\text{Root} \\to \\text{Left} \\to \\text{Right}$.\n  - A postorder (postfix) traversal lists $\\text{Left} \\to \\text{Right} \\to \\text{Root}$.\n  - For a general binary tree where nodes may have only a single child, preorder and postorder traversals **cannot uniquely reconstruct the tree**.\n  - **Counterexample**:\n    - Tree 1: Root $A$, left child $B$. Preorder = $A, B$; Postorder = $B, A$.\n    - Tree 2: Root $A$, right child $B$. Preorder = $A, B$; Postorder = $B, A$.\n    - Both trees have identical prefix and postfix traversals, making unique reconstruction impossible without an inorder traversal (or the strict condition that every internal node has two children / full binary tree).\n  - Therefore, this statement is **FALSE $\\implies$ Option D**.\n\n---\n\n### 2. Conclusion\nThe statements that are FALSE are **Option A**, **Option C**, and **Option D**.",
+        "images": []
+      }
+    },
+    "go:87126": {
+      "title": "GATE CSE 1989 | Question: 3-v",
+      "year": 1989,
+      "link": "https://gateoverflow.in/87126/gate-cse-1989-question-3-v",
+      "question": "<p>Which of the following well-formed formulas are equivalent?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>$P \\rightarrow Q$</li>\n<li>$\\neg Q \\rightarrow \\neg P$</li>\n<li>$\\neg P \\vee Q$</li>\n<li>$\\neg Q \\rightarrow P$</li>\n</ol>",
+      "tags": [
+        "gate1989",
+        "normal",
+        "mathematical-logic",
+        "propositional-logic",
+        "multiple-selects"
+      ],
+      "question_uid": "go:87126",
+      "exam_uid": "cse:1989:set1:main:q3-v",
+      "answer_uid": "v1:3.3.3",
+      "answer_meta": {
+        "type": "MSQ",
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "track": "cse",
+      "yearSetKey": "1989-s0",
+      "yearSetIdentity": "cse:1989:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "discrete-math",
+          "subjectLabel": "Discrete Mathematics",
+          "subtopicSlug": "propositional-logic",
+          "subtopicLabel": "Propositional Logic"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MSQ",
+      "detailed_solution": {
+        "concept": "Discrete Mathematics - Propositional Logic",
+        "markdown": "An implication has the equivalent forms\n\n$$P\\rightarrow Q\\equiv\\neg P\\vee Q\\equiv\\neg Q\\rightarrow\\neg P.$$\n\nThus A, B, and C have the same truth value for every assignment. D, $\\neg Q\\rightarrow P$, is not equivalent: for $P=T,Q=F$, it is true while $P\\rightarrow Q$ is false.\n\n**Therefore, the correct answers are Options A, B, and C.**",
+        "images": []
+      }
+    },
+    "go:37264": {
+      "title": "GATE CSE 1989 | Question: 3-viii",
+      "year": 1989,
+      "link": "https://gateoverflow.in/37264/gate-cse-1989-question-3-viii",
+      "question": "<p>In which of the following case(s) is it possible to obtain different results for call-by-reference and call-by-name parameter passing?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>Passing an expression as a parameter</li>\n<li>Passing an array as a parameter</li>\n<li>Passing a pointer as a parameter</li>\n<li>Passing as array element as a parameter</li>\n</ol>",
+      "tags": [
+        "gate1989",
+        "parameter-passing",
+        "runtime-environment",
+        "compiler-design",
+        "multiple-selects"
+      ],
+      "question_uid": "go:37264",
+      "exam_uid": "cse:1989:set1:main:q3-viii",
+      "answer_uid": "v2:3.16.3",
+      "answer_meta": {
+        "type": "MSQ",
+        "answer": [
+          "A",
+          "D"
+        ],
+        "tolerance": null,
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": [
+        "A",
+        "D"
+      ],
+      "track": "cse",
+      "yearSetKey": "1989-s0",
+      "yearSetIdentity": "cse:1989:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "compiler",
+          "subjectLabel": "Compiler Design",
+          "subtopicSlug": "parameter-passing",
+          "subtopicLabel": "Parameter Passing"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "MSQ",
+      "detailed_solution": {
+        "concept": "Compiler Design & Programming Languages - Call-by-Reference vs Call-by-Name Discrepancies",
+        "markdown": "### 1. Semantic Differences between Call-by-Reference and Call-by-Name\n- **Call-by-Reference**:\n  The l-value (memory address) of the actual parameter is evaluated **once** at the procedure call site. The formal parameter is bound to this fixed memory address throughout the execution of the subroutine.\n- **Call-by-Name (Algol 60)**:\n  The formal parameter is textually substituted with the actual argument expression (implemented via an executable closure called a **thunk**). The argument's l-value and r-value are **re-evaluated in the caller's environment every time** the formal parameter is accessed.\n\n---\n\n### 2. Evaluation of Candidate Cases\n- **Case A: Passing an expression as a parameter (e.g., $x + y$)**\n  - In *call-by-reference*, an expression has no existing l-value; the compiler evaluates $x + y$ once, places the result in a temporary memory location, and passes its address. Even if the procedure alters $x$ or $y$ via side effects, the parameter retains the initial value.\n  - In *call-by-name*, the expression $x + y$ is re-evaluated dynamically on every access. If $x$ or $y$ changes during execution, subsequent reads yield new values. Hence, different results can occur $\\implies$ **Option A is correct**.\n\n- **Case D: Passing an array element as a parameter (e.g., $A[i]$)**\n  - This is the famous **Jensen's Device / Swap Anomaly**.\n  - Suppose a procedure `swap(x, y)` assigns $x$ and $y$, and is invoked with `swap(i, A[i])`.\n  - In *call-by-reference*, the index $i$ is evaluated once at procedure entry (say $i = 1$), fixing the address of $A[1]$.\n  - In *call-by-name*, formal parameter $y$ is replaced by $A[i]$. If the procedure updates $i$ (e.g., $i$ becomes $2$), a subsequent assignment to $y$ writes to $A[2]$ rather than $A[1]$! Hence, different results occur $\\implies$ **Option D is correct**.\n\n- **Cases B & C: Passing an entire array or a simple pointer**\n  - Passing an entire array or pointer simply passes the base address, which remains invariant under repeated evaluation unless indexed by dynamically changing expressions.\n\n---\n\n### 3. Conclusion\nTherefore, different results can be obtained when **passing an expression as a parameter (Option A)** and **passing an array element as a parameter (Option D)**.",
+        "images": []
+      }
+    },
+    "go:93172": {
+      "title": "GATE CSE 1989 | Question: 13a",
+      "year": 1989,
+      "link": "https://gateoverflow.in/93172/gate-cse-1989-question-13a",
+      "question": "A language uses an alphabet of six letters, $\\left\\{a, b, c, d, e, f\\right\\}$. The relative frequency of use of each letter of the alphabet in the language is as given below: $$\\begin{array}{c|c}\\hline \\text{LETTER} &amp; \\text{RELATIVE FREQUENCY OF USE}\\\\\\hline a &amp; 0.19  \\\\ b &amp; 0.05  \\\\ c &amp; 0.17  \\\\ d &amp; 0.08  \\\\ e &amp; 0.40 \\\\ f &amp; 0.11  \\\\\\hline \\end{array}$$Design a prefix binary code for the language which would minimize the average length of the encoded words of the language.",
+      "tags": [
+        "descriptive",
+        "gate1989",
+        "algorithms",
+        "huffman-code"
+      ],
+      "question_uid": "go:93172",
+      "exam_uid": "cse:1989:set1:main:q13a",
+      "answer_uid": "v2:1.17.1",
+      "answer_meta": {
+        "type": "NAT",
+        "answer": 2.33,
+        "tolerance": {
+          "abs": 0.01
+        },
+        "source": "question_uid"
+      },
+      "paper_scope": "official_cse",
+      "source_branch": "CSE",
+      "cse_set": null,
+      "source_session": null,
+      "answer": 2.33,
+      "track": "cse",
+      "yearSetKey": "1989-s0",
+      "yearSetIdentity": "cse:1989:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "algorithms",
+          "subjectLabel": "Algorithms",
+          "subtopicSlug": "huffman-code",
+          "subtopicLabel": "Huffman Code"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "type": "NAT",
+      "detailed_solution": {
+        "concept": "Algorithms - Huffman Coding & Average Codeword Length Minimization",
+        "markdown": "### 1. Problem Formulation\nWe are given an alphabet of 6 symbols with the following relative frequencies:\n$$\\begin{array}{c|c}\n\\hline\n\\text{Symbol} & \\text{Relative Frequency} \\\\\n\\hline\na & 0.19 \\\\\nb & 0.05 \\\\\nc & 0.17 \\\\\nd & 0.08 \\\\\ne & 0.40 \\\\\nf & 0.11 \\\\\n\\hline\n\\end{array}$$\nWe construct an optimal prefix binary code using **Huffman's Greedy Algorithm** to minimize the expected codeword length $L = \\sum_{i} f_i \\cdot l_i$.\n\n---\n\n### 2. Step-by-Step Huffman Tree Construction\nWe initialize a priority queue (min-heap) of nodes sorted by frequency:\n$$Q = \\{b: 0.05,\\; d: 0.08,\\; f: 0.11,\\; c: 0.17,\\; a: 0.19,\\; e: 0.40\\}$$\n\n1. **Iteration 1**:\n   - Extract two lowest frequencies: $b (0.05)$ and $d (0.08)$.\n   - Combine into parent node $(bd)$ with weight $0.05 + 0.08 = 0.13$.\n   - Queue: $\\{f: 0.11,\\; (bd): 0.13,\\; c: 0.17,\\; a: 0.19,\\; e: 0.40\\}$\n\n2. **Iteration 2**:\n   - Extract two lowest: $f (0.11)$ and $(bd) (0.13)$.\n   - Combine into parent node $(f(bd))$ with weight $0.11 + 0.13 = 0.24$.\n   - Queue: $\\{c: 0.17,\\; a: 0.19,\\; (f(bd)): 0.24,\\; e: 0.40\\}$\n\n3. **Iteration 3**:\n   - Extract two lowest: $c (0.17)$ and $a (0.19)$.\n   - Combine into parent node $(ca)$ with weight $0.17 + 0.19 = 0.36$.\n   - Queue: $\\{(f(bd)): 0.24,\\; (ca): 0.36,\\; e: 0.40\\}$\n\n4. **Iteration 4**:\n   - Extract two lowest: $(f(bd)) (0.24)$ and $(ca) (0.36)$.\n   - Combine into parent node $((f(bd))(ca))$ with weight $0.24 + 0.36 = 0.60$.\n   - Queue: $\\{e: 0.40,\\; ((f(bd))(ca)): 0.60\\}$\n\n5. **Iteration 5**:\n   - Extract the final two nodes: $e (0.40)$ and $((f(bd))(ca)) (0.60)$.\n   - Combine into the root node with weight $0.40 + 0.60 = 1.00$.\n\n---\n\n### 3. Codeword Length Assignment\nTracing the tree depth (number of edges from root to each leaf):\n- $e$: Direct child of root $\\implies \\mathbf{l_e = 1}$ bit (e.g., `0`)\n- $c$: Child of $(ca)$ at level 2 $\\implies \\mathbf{l_c = 3}$ bits (e.g., `110`)\n- $a$: Child of $(ca)$ at level 2 $\\implies \\mathbf{l_a = 3}$ bits (e.g., `111`)\n- $f$: Child of $(f(bd))$ at level 2 $\\implies \\mathbf{l_f = 3}$ bits (e.g., `100`)\n- $b$: Child of $(bd)$ at level 3 $\\implies \\mathbf{l_b = 4}$ bits (e.g., `1010`)\n- $d$: Child of $(bd)$ at level 3 $\\implies \\mathbf{l_d = 4}$ bits (e.g., `1011`)\n\n*Verification with Kraft's Inequality*:\n$$\\sum 2^{-l_i} = 2^{-1} + 2^{-3} + 2^{-3} + 2^{-3} + 2^{-4} + 2^{-4} = \\frac{1}{2} + \\frac{3}{8} + \\frac{2}{16} = 1.0$$\n\n---\n\n### 4. Average Codeword Length Calculation\nThe average length of encoded words is:\n$$L = \\sum_{i} f_i \\cdot l_i$$\n$$L = (0.40 \\times 1) + (0.19 \\times 3) + (0.17 \\times 3) + (0.11 \\times 3) + (0.08 \\times 4) + (0.05 \\times 4)$$\n$$L = 0.40 + 0.57 + 0.51 + 0.33 + 0.32 + 0.20 = 2.33$$\n\n---\n\n### 5. Conclusion\nThe average length of the encoded words is **2.33 bits/character**.",
+        "images": []
+      }
+    },
+    "go:87141": {
+      "title": "GATE CSE 1989 | Question: 3-vii",
+      "year": 1989,
+      "link": "https://gateoverflow.in/87141/gate1989-3-vii",
+      "question": "<p>Answer the following:</p><p>Which of the following statements are FALSE?</p>\n<ol style=\"list-style-type:upper-alpha\">\n<li>\n<p>For poisson distribution, the mean is twice the variance.</p>\n</li>\n<li>\n<p>In queuing theory, if arrivals occur according to poisson distribution, then the inter-arrival time is exponentially distributed.</p>\n</li>\n<li>\n<p>The distribution of waiting time is independent of the service discipline used in selecting the waiting customers for service.</p>\n</li>\n<li>\n<p>If the time between successive arrivals is exponential, then the time between the occurences of every third arrival is also exponential.</p>\n</li>\n</ol>",
+      "tags": [
+        "gate1989",
+        "engineering-mathematics",
+        "probability",
+        "normal"
+      ],
+      "question_uid": "go:87141",
+      "exam_uid": "cse:1989:set1:main:q3-vii",
+      "answer_uid": "manual:go:87141",
+      "answer_meta": {
+        "type": "MSQ",
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "tolerance": null,
+        "source": "manual_patch"
+      },
+      "paper_scope": "core",
+      "source_branch": "cse",
+      "cse_set": null,
+      "source_session": null,
+      "type": "MSQ",
+      "answer": [
+        "A",
+        "C"
+      ],
+      "track": "cse",
+      "yearSetKey": "1989-s0",
+      "yearSetIdentity": "cse:1989:set-0",
+      "taxonomy": {
+        "primary": {
+          "subjectSlug": "engg-math",
+          "subjectLabel": "Engineering Mathematics",
+          "subtopicSlug": "probability",
+          "subtopicLabel": "Probability"
+        },
+        "secondary": [],
+        "conceptTags": []
+      },
+      "detailed_solution": {
+        "concept": "Poisson Processes, Exponential Inter-Arrival Times & Queueing Disciplines",
+        "markdown": "### Concept & Governing Principle\nIn a homogeneous Poisson arrival process with rate $\\lambda$, the number of arrivals in an interval of length $t$ follows $\\text{Poisson}(\\lambda t)$, and successive inter-arrival times $T_1, T_2, \\dots$ are independent and identically distributed (i.i.d.) $\\text{Exp}(\\lambda)$ random variables.\n\n### Evaluation of Each Statement\n- **Statement A (FALSE):** *\"For Poisson distribution, the mean is twice the variance.\"*\n  For $X \\sim \\text{Poisson}(\\lambda)$, both the mean and the variance equal $\\lambda$ ($\\mathbb{E}[X] = \\text{Var}(X) = \\lambda$), so the mean is equal to (not twice) the variance.\n- **Statement B (TRUE):** *\"In queuing theory, if arrivals occur according to Poisson distribution, then the inter-arrival time is exponentially distributed.\"*\n  By definition of a Poisson process, $P(T_1 > t) = P(N(t) = 0) = e^{-\\lambda t}$, so $T_1 \\sim \\text{Exp}(\\lambda)$.\n- **Statement C (FALSE):** *\"The distribution of waiting time is independent of the service discipline used in selecting the waiting customers for service.\"*\n  While the *expected* (mean) waiting time in an $M/M/1$ queue is invariant across work-conserving, non-preemptive disciplines that do not inspect service times, the **probability distribution** (and variance/tail) of waiting time depends strongly on the discipline (e.g., FCFS vs. LCFS vs. SIRO).\n- **Statement D (FALSE):** *\"If the time between successive arrivals is exponential, then the time between the occurrences of every third arrival is also exponential.\"*\n  The time between every third arrival is the sum of three independent $\\text{Exp}(\\lambda)$ inter-arrival times ($S_3 = T_1 + T_2 + T_3$), which follows an **Erlang-3** (or $\\text{Gamma}(3, \\lambda)$) distribution with PDF $f(t) = \\frac{\\lambda^3 t^2 e^{-\\lambda t}}{2!}$, **not** an exponential distribution.\n\nTherefore, the FALSE statements are **A, C, and D** (`[\"A\", \"C\", \"D\"]`).",
+        "images": []
+      }
+    }
+  }
+}
