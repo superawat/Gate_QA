@@ -8,7 +8,7 @@ import { BorderBeam } from '../UI/BorderBeam';
 
 const HomeSearchBarCore = ({
   onNavigateToExplore,
-  placeholder = 'Search topics, subjects, questions...',
+  placeholder = 'Search questions or topics...',
   className = '',
   routerNavigate = null,
   enableBorderBeam = false,

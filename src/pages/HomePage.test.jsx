@@ -121,7 +121,7 @@ describe("HomePage", () => {
     expect(heroBg.getAttribute("src")).toContain("searchbar.webp");
 
     // Search bar input
-    const searchInput = screen.getByPlaceholderText("Search topics, subjects, questions...");
+    const searchInput = screen.getByPlaceholderText("Search questions or topics...");
     expect(searchInput).toBeTruthy();
   });
 
@@ -351,7 +351,7 @@ describe("HomePage", () => {
 
     renderHomePage();
 
-    expect(screen.getByText("Start a new streak today! 💪")).toBeTruthy();
+    expect(screen.getByText("Solve 1 to begin")).toBeTruthy();
 
     loadStudyActivityFastMock.mockReturnValue({
       currentStreak: 5,
@@ -419,7 +419,7 @@ describe("HomePage", () => {
   test("renders search bar without moving light (border beam) on homepage", () => {
     const { container } = renderHomePage();
 
-    const searchInput = screen.getByPlaceholderText("Search topics, subjects, questions...");
+    const searchInput = screen.getByPlaceholderText("Search questions or topics...");
     expect(searchInput).toBeTruthy();
 
     const inputBox = container.querySelector(".home-search-input-box");

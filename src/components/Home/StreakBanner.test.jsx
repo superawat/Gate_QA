@@ -129,7 +129,7 @@ describe("StreakBanner", () => {
 
   test("renders appropriate motivational text based on streak count", () => {
     const { rerender } = render(<StreakBanner activity={{ ...mockActivity, currentStreak: 0 }} />);
-    expect(screen.getByText("Start a new streak today! 💪")).toBeTruthy();
+    expect(screen.getByText("Solve 1 to begin")).toBeTruthy();
 
     rerender(<StreakBanner activity={{ ...mockActivity, currentStreak: 1 }} />);
     expect(screen.getByText("Great start. Come back tomorrow.")).toBeTruthy();

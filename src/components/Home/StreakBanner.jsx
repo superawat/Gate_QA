@@ -13,7 +13,7 @@ const formatAura = (aura) => {
 };
 
 const getMotivationalText = (streak) => {
-  if (Number(streak || 0) === 0) return "Start a new streak today! 💪";
+  if (Number(streak || 0) === 0) return "Solve 1 to begin";
   if (streak === 1) return "Great start. Come back tomorrow.";
   return "Keep your streak moving today.";
 };

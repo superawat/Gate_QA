@@ -123,39 +123,10 @@ const QuestionPickerList = ({
               </div>
 
               <div className="min-w-0 flex-1">
-                <div className="flex items-start justify-between gap-2 md:block">
-                  <p className="practice-question-title min-w-0 text-[13.5px] sm:text-[15px] font-semibold leading-snug text-[color:var(--color-text)] line-clamp-2 md:line-clamp-3">
-                    <span className="mr-1.5 text-xs font-medium tabular-nums text-[color:var(--color-text-muted)] md:hidden">#{sequenceNumber}</span>
-                    {titleText}
-                  </p>
-                  <div className="flex shrink-0 items-center gap-1 pt-0.5 md:hidden">
-                    {isSolved ? (
-                      <span className="inline-flex items-center" title="Solved">
-                        <FaCheckCircle
-                          className="h-3.5 w-3.5 text-[color:var(--color-success-text)]"
-                          aria-hidden="true"
-                        />
-                        <span className="sr-only">Solved</span>
-                      </span>
-                    ) : isBookmarked ? (
-                      <span className="inline-flex items-center" title="Saved">
-                        <FaStar
-                          className="h-3.5 w-3.5 text-[color:var(--color-warning-text)]"
-                          aria-hidden="true"
-                        />
-                        <span className="sr-only">Saved</span>
-                      </span>
-                    ) : null}
-                    {typeToken ? (
-                      <span
-                        title={typeToken === "mta" ? MTA_EXPLANATION_TEXT : undefined}
-                        className={`inline-flex rounded-md px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-none ring-1 ring-inset ${typeStyles[typeToken] || typeStyles.unknown}`}
-                      >
-                        {typeToken === "multi_nat" ? "Multi-NAT" : typeToken}
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
+                <p className="practice-question-title min-w-0 text-xs sm:text-[15px] font-semibold leading-snug text-[color:var(--color-text)] line-clamp-2 md:line-clamp-3">
+                  <span className="mr-1 sm:mr-1.5 text-xs font-medium tabular-nums text-[color:var(--color-text-muted)] md:hidden">#{sequenceNumber}</span>
+                  {titleText}
+                </p>
                 <div className="practice-question-meta mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs leading-tight text-[color:var(--color-text-muted)] md:hidden">
                   {isIsroQuestionByMetadata(question) ? (
                     <span
@@ -221,7 +192,36 @@ const QuestionPickerList = ({
                 </div>
               </div>
 
-              <FaChevronRight className="h-3 w-3 shrink-0 text-[color:var(--color-text-muted)]/60 md:hidden" aria-hidden="true" />
+              <div className="flex shrink-0 items-center gap-1.5 self-stretch md:hidden">
+                <div className="flex min-w-[2.5rem] flex-col items-end justify-between gap-1 self-stretch py-0.5">
+                  {typeToken ? (
+                    <span
+                      title={typeToken === "mta" ? MTA_EXPLANATION_TEXT : undefined}
+                      className={`inline-flex rounded-md px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-none ring-1 ring-inset ${typeStyles[typeToken] || typeStyles.unknown}`}
+                    >
+                      {typeToken === "multi_nat" ? "Multi-NAT" : typeToken}
+                    </span>
+                  ) : <span />}
+                  {isSolved ? (
+                    <span className="inline-flex items-center" title="Solved">
+                      <FaCheckCircle
+                        className="h-3.5 w-3.5 text-[color:var(--color-success-text)]"
+                        aria-hidden="true"
+                      />
+                      <span className="sr-only">Solved</span>
+                    </span>
+                  ) : isBookmarked ? (
+                    <span className="inline-flex items-center" title="Saved">
+                      <FaStar
+                        className="h-3.5 w-3.5 text-[color:var(--color-warning-text)]"
+                        aria-hidden="true"
+                      />
+                      <span className="sr-only">Saved</span>
+                    </span>
+                  ) : null}
+                </div>
+                <FaChevronRight className="h-3 w-3 shrink-0 text-[color:var(--color-text-muted)]/60" aria-hidden="true" />
+              </div>
 
               <div className="hidden text-sm font-medium text-[color:var(--color-text)] md:flex md:flex-col md:items-start md:gap-0.5">
                 <span className="tabular-nums">{question?.yearSetLabel || "Unknown Year"}</span>

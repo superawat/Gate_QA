@@ -47,7 +47,7 @@ describe('HomeSearchBar component', () => {
       </MemoryRouter>
     );
 
-    const input = screen.getByPlaceholderText('Search topics, subjects, questions...');
+    const input = screen.getByPlaceholderText('Search questions or topics...');
     expect(input).toBeTruthy();
   });
 
