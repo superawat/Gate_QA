@@ -137,7 +137,7 @@ test("axe audit: explore route", async ({ page }) => {
   await expectAccessibilityStructure(page, "Explore", {
     landmarks: ["header", "main", "aside"],
     headings: ["Explore questions"],
-    controls: [/Search keywords/i, /Open/i],
+    controls: [/Search questions/i, /Open/i],
   });
   await expectNoA11yViolations(page, "Explore");
 });
